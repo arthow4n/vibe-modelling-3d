@@ -4,7 +4,7 @@ A slim, two-piece travel box (`75.8 × 52.8 × 264 mm` closed shell), currently 
 
 ## At a Glance: What to Do Now
 
-- **Current status: case and repaired controls printed and working.** Matching [two-part repair STEP](rotary_matte_repair.step) / [STL](rotary_matte_repair.stl). Reuse the printed body/lid and existing keyed wheel/nut. The new cap has a thicker 2 mm face/rim; the solid coarse screw matches it.
+- **Current status: the lined box was usable but too heavy, and its matte PLA lock teeth broke during a lid lift.** The shell and lock need a revision. Historical [two-part repair STEP](rotary_matte_repair.step) / [STL](rotary_matte_repair.stl). Reuse the printed body/lid and existing keyed wheel/nut. The new cap has a thicker 2 mm face/rim; the solid coarse screw matches it.
 - **Print setup:** PLA, 0.4 mm nozzle, 0.2 mm layers, **4 walls / 100% rectilinear / supports off**. Supplied cap face and screw head face the bed. [Settings, installation and evidence](notes/matte_rotary.md).
 - **Do not repeat the old thin cap/screw:** the previous covered control kits have reported matte-PLA print trouble and demonstrated STEP defects. Keep the matching new cap and longer screw together. Old exposed/short screws and the hollow fine-thread axle are historical.
 
@@ -14,11 +14,11 @@ A slim, two-piece travel box (`75.8 × 52.8 × 264 mm` closed shell), currently 
 
 The [repaired rotary controls](notes/matte_rotary.md) preserve the full wraparound scalloped cover and two keyed hub connections. Face and rim grow from 1.2 to 2 mm, maximum span from 37.6 to 39.2 mm, and outward projection from 1.6 to 2.4 mm. A matching flush conical-head screw keeps the existing solid 4.6 mm thread core and printed nut, with a gentler rising thread flank and simpler socket roof. Body, lid, wheel and nut remain unchanged; the box still has a 30 mm sleeve, 27 mm engagement and 3 mm seam reveal.
 
-Optional **uniform L20 TPU liner for this rotary box:** [STEP](../dental_travel_case_liner/rotary_l20_uniform_liner.step) / [STL](../dental_travel_case_liner/rotary_l20_uniform_liner.stl). Revised floors and walls both use 0.8/0.4/0.8 mm; the previous floor-defect print is superseded. [Current setup and 255.4 mm inside-length limit](../dental_travel_case_liner/notes/uniform_l20.md). The rigid box is unchanged.
+The **uniform L20 TPU liner is part of the intended build:** [STEP](../dental_travel_case_liner/rotary_l20_uniform_liner.step) / [STL](../dental_travel_case_liner/rotary_l20_uniform_liner.stl). Revised floors and walls both use 0.8/0.4/0.8 mm; the previous floor-defect print is superseded. [Current setup and 255.4 mm inside-length limit](../dental_travel_case_liner/notes/uniform_l20.md). The rigid box is unchanged.
 
 ![Thicker cap and matching screw in print orientation](renders/print/matte/rotary_matte_repair_isometric.png)
 
-The body and lid are printed; the old cap/screw have matte-PLA print trouble and STEP import warnings. The user now reports the case, replacement cap and screw are printed and everything works well (2026-10-23). [Current limits and status](notes/matte_rotary.md#verification-and-remaining-limits). [Previous covered design and evidence](notes/covered_rotary.md) remain historical.
+The first report on the thicker cap and screw was positive (2026-10-23). The later report identifies combined weight and lock-tooth failure as the next design priorities. [Print feedback](notes/matte_rotary.md#user-feedback). [Previous covered design and evidence](notes/covered_rotary.md) remain historical.
 
 <a id="how-the-current-design-works"></a>
 

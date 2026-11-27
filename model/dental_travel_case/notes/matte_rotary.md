@@ -26,13 +26,27 @@ This is a modest section increase, not a claim that matte PLA has been calibrate
 
 ## User feedback
 
+On 2026-11-27 the user reported that the box with both the rigid shell and TPU
+liner was usable but too heavy. The next shell should target roughly two to three
+extrusion lines in ordinary wall sections and retain enough material at joints
+and load-bearing features. The liner is now part of the intended build.
+
+The matte PLA rotary lock teeth broke during an incidental lift of the lid.
+The user observed that the teeth were oriented so the load was carried by the
+printed XY layer planes and suspects this contributed to the failure. The
+fracture path and the contribution of material or print settings are unconfirmed.
+The next lock should resist an incidental lift by changing how it carries the
+load. Exact artifact hashes, measured weight, printer and process settings are
+unknown.
+
+
 On 2026-10-23 the user reports the case, new wheel cap and matching screw are printed and everything works well. This supersedes the replacement pair's untested status. Exact print material/profile, loaded contents and long-term testing are unspecified.
 
 The user reports that the body/lid are printed, but the wheel cap's thin walls are difficult to print in matte PLA and the screw is also troublesome. The import warning was specifically **STEP import**; the exact warning text and printed file hashes/settings are unknown. The user authorized small exterior changes and a wheel change if necessary, while prioritizing compatibility with the printed shells. No wheel or nut change was needed.
 
 The earlier complete PLA quick rotary trial worked, with slight looseness at correct temperature. That trial qualifies its tested mechanism, not this new facecap/screw or matte-PLA strength. PETG has not been physically tried. No cause is inferred for the reported layer separation.
 
-## Verification and remaining limits
+## Repair verification and remaining limits
 
 [CAD checks](matte_rotary/cad.json) compose the retained full-case guide, seating, detent-before-release, lock and withdrawal checks with affected cover motion, key insertion, positive relative-turn obstruction, key-removed controls and translated spring-envelope clearance. Body, lid, wheel and nut are compared against the previous covered source and retain identical material. The new thread is checked against the unchanged nut along sampled screw withdrawal, with a separate axial pull obstruction witness. These are rigid geometry checks, not measured effort or strength.
 
@@ -45,7 +59,7 @@ The 2 mm face prints as ten nominal layers and the rim rises vertically from a b
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
 | Test pieces | **Yes — earlier quick PLA trial** | `rotary_quick_test.step` and earlier custom fasteners | Mechanism worked; slight looseness; exact settings/hash unknown. No new coupon needed. |
-| Existing full box | **Yes — case works with repaired controls** | `rotary_covered_case.step` / `.stl` | Reuse these shells; old matte-PLA cap/screw print trouble reported. Case now reported working with repaired controls. |
+| Existing full box | **Yes — case works with repaired controls** | `rotary_covered_case.step` / `.stl` | Reuse these shells; old matte-PLA cap/screw print trouble reported. Combined shell and liner usable but too heavy. Rotary lock teeth later broke during a lid lift. |
 | Replacement final controls | **Yes — printed and works well, 2026-10-23** | `rotary_matte_repair.py` / `.step` / `.stl` | User reports case, new cap and screw all work well; no measured force or long-term wear result. |
 | PETG physical trial | **No** | None reported | Development remains focused on PLA. |
 

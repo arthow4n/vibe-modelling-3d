@@ -102,10 +102,10 @@ All-printed PLA/PETG hand locks. D has assembled/open/assembly CAD views and an 
 
 #### Dental travel case — [`model/dental_travel_case/`](model/dental_travel_case/README.md)
 Slim two-piece rotary-lock box (`75.8 × 52.8 × 264 mm`) for a toothbrush and toothpaste, currently developed in PLA.
-- **Action / Print:** Working [replacement cap + screw STEP](model/dental_travel_case/rotary_matte_repair.step) / [STL](model/dental_travel_case/rotary_matte_repair.stl). Retain printed body/lid and existing wheel/nut. Thicker 2 mm face/rim, solid coarse screw, same scalloped grip. PLA 0.4/0.2 mm, four walls, solid fill, supports off. [Settings and assembly](model/dental_travel_case/notes/matte_rotary.md).
+- **Action / Print:** Revise the shell and lock before repeating the lined build. Target roughly two to three extrusion lines in ordinary shell walls and redesign retention for incidental lid lifts. [Physical feedback](model/dental_travel_case/notes/matte_rotary.md#user-feedback).
 - **Do not print / Closed:** Old thin covered cap/screw (matte-PLA trouble and STEP defects), exposed/short screws with the new cap, obsolete hollow fine-thread axle, assembled inspection files and discarded hinged/snap designs.
 - **Test pieces:** **Yes — complete PLA rotary trial works**, stays together, slightly loose at correct temperature. Earlier indexed shell binding had suspected chamber overheating; cause unconfirmed. C2 snap trial rejected for effort; C8 hinge broke. Wheel underside overhang finish was subsequently rejected; old matte-PLA wheel cap/screw had print trouble and STEP import warnings; their replacements now work well. PETG untested.
-- **Final object:** New rotary box **Yes — case, replacement cap and screw printed and reported working well**. Printed M1 packed brush/paste diagonally but had weak retention. Full rotary force, side-impact retention and wear remain untested.
+- **Final object:** **Yes — usable with TPU liner, but too heavy.** Matte PLA lock teeth broke during a lid lift. Print-layer orientation may have contributed. Earlier M1 fit the contents diagonally but had weak retention.
 - **Provenance:** [Current record and attribution](model/dental_travel_case/notes/matte_rotary.md#engineering-notes-and-attribution) · [Historical evidence](model/dental_travel_case/README.md) · **Agent effort:** [Historical record](model/dental_travel_case/notes/agent_effort.md)
 
 #### TPU damping box & wall-support research — [`model/tpu_damping_box/`](model/tpu_damping_box/README.md)
