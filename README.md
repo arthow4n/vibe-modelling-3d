@@ -101,10 +101,9 @@ All-printed PLA/PETG hand locks. D has assembled/open/assembly CAD views and an 
 - **Provenance:** [Attribution](model/tpu_coil_cord/README.md#attribution-and-reproduction)
 
 #### Dental travel case — [Model and instructions](model/dental_travel_case/README.md)
-Slim PLA and TPU lined travel box with a captive sliding bolt, for a toothbrush and toothpaste.
-- **Print files** · [PLA shell and bolt STEP](model/dental_travel_case/light_slide_case.step) / [STL](model/dental_travel_case/light_slide_case.stl) · [TPU button STEP](model/dental_travel_case/light_slide_button.step) / [STL](model/dental_travel_case/light_slide_button.stl). Reuse the uniform L20 liners.
-- **New revision** · 27% less rigid shell material in CAD. The new bolt distributes lid pull across two body guides and a wide lid eye. Revised case awaits a physical print. [Assembly and checks](model/dental_travel_case/notes/light_slide.md).
-- **Previous print** · The lined rotary box was usable but too heavy. Matte PLA lock teeth broke during a lid lift. Earlier trials and attribution remain in the [project record](model/dental_travel_case/README.md#previous-rotary-box).
+Slim two-piece travel box for a toothbrush and toothpaste with uniform L20 TPU liners.
+- **Closure redesign** · The exposed sliding lock was rejected on appearance before a reported print. The next lock must keep every part captive after initial assembly and be reviewed for everyday handling. [Design feedback](model/dental_travel_case/notes/light_slide.md#design-feedback).
+- **Previous print** · The lined rotary box was usable but too heavy. Matte PLA lock teeth broke during a lid lift. [Physical report](model/dental_travel_case/notes/matte_rotary.md#user-feedback).
 
 #### TPU damping box & wall-support research — [`model/tpu_damping_box/`](model/tpu_damping_box/README.md)
 30–34 mm TPU 95A test coupons used to qualify impact damping, tall-wall support durability, and surface finish before full liner prints.
@@ -114,7 +113,7 @@ Slim PLA and TPU lined travel box with a captive sliding bolt, for a toothbrush 
 - **Provenance:** [Record](model/tpu_damping_box/README.md#attribution) · **Agent effort:** N/A — no performance study requested
 
 #### Dental box L20 TPU liner — [`model/dental_travel_case_liner/`](model/dental_travel_case_liner/README.md)
-Two preformed L20 TPU 95A cups used by both the earlier rotary box and the lightweight sliding-bolt revision.
+Two preformed L20 TPU 95A cups for the earlier rotary box and the lightweight case redesign.
 - **Action / Print:** Revised [uniform two-cup STEP](model/dental_travel_case_liner/rotary_l20_uniform_liner.step) / [STL](model/dental_travel_case_liner/rotary_l20_uniform_liner.stl). **Same 0.8/0.4/0.8 in walls and floors as the experiment**. TPU 0.4/0.2 mm, Classic, two walls, four top/bottom layers, solid material fill, supports off. [Setup and fit limits](model/dental_travel_case_liner/notes/uniform_l20.md).
 - **Test pieces:** After printing G08/G16, user selects **updated L20** as sufficient for the dental application. Existing exports use that recipe; see the full liner result below.
 - **Final object:** Uniform L20 liner **Yes — usable** (2026-10-24): walls/overall appearance fine; insertion difficult but doable. Interior bottom uneven; ironing off, effect unknown. [Report](model/dental_travel_case_liner/notes/uniform_l20.md#physical-print-report--2026-10-24). Prior dental print **Partial — canceled for floor defects**. Old M1 S16 damaged/rejected.

@@ -3,17 +3,12 @@
 A slim two-piece travel box for a 255 mm electric toothbrush and toothpaste,
 with two TPU liner cups and a captive sliding bolt.
 
-## Current revision
+## Closure redesign
 
-- **PLA shell and bolt** · [STEP](light_slide_case.step) · [STL](light_slide_case.stl)
-- **TPU 95A thumb button** · [STEP](light_slide_button.step) · [STL](light_slide_button.stl)
-- **Existing uniform L20 liners** · [STEP](../dental_travel_case_liner/rotary_l20_uniform_liner.step) · [STL](../dental_travel_case_liner/rotary_l20_uniform_liner.stl)
-
-The new shell uses about **27% less CAD material**. A transverse bolt carries a lid
-pull through two body guides and a wide lid eye. This revision has passed CAD
-checks and awaits a physical print. [Print settings, assembly and verification](notes/light_slide.md).
-
-![Closed case and bolt section](renders/assembled/light_slide/light_slide_assembled_inspections/sheet.png)
+The user rejected the exposed sliding lock on appearance before a reported print.
+The next closure must be easy to operate and retain all of its parts after
+initial assembly. The lightweight shell and existing L20 cups are the starting
+point. [Design feedback and archived slide-bolt build](notes/light_slide.md#design-feedback).
 
 ## Previous rotary box
 

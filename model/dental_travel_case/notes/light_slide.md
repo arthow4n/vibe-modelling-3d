@@ -1,6 +1,16 @@
 # Lightweight lined case with a sliding bolt
 
-Print the [PLA body, lid and bolt](../light_slide_case.step) and the small
+## Design feedback
+
+On 2026-11-27 the user rejected the appearance of the exposed sliding lock and
+asked to iterate on both aesthetics and practical use. Every lock component
+must remain captive after initial assembly, including when the lid is removed.
+This was a design review. No physical print result was reported for this bolt
+revision. The CAD and slicer results below document the historical build.
+
+## Historical layout
+
+The archived layouts include the [PLA body, lid and bolt](../light_slide_case.step) and the small
 [TPU 95A thumb button](../light_slide_button.step). The matching meshes are
 [PLA STL](../light_slide_case.stl) and [TPU STL](../light_slide_button.stl).
 Reuse the two [uniform L20 liner cups](../../dental_travel_case_liner/notes/uniform_l20.md).
