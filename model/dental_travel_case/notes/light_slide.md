@@ -6,7 +6,8 @@ On 2026-11-27 the user rejected the appearance of the exposed sliding lock and
 asked to iterate on both aesthetics and practical use. Every lock component
 must remain captive after initial assembly, including when the lid is removed.
 This was a design review. No physical print result was reported for this bolt
-revision. The CAD and slicer results below document the historical build.
+revision. [Recessed closure concepts](recessed_closure.md) carry the feedback forward.
+The CAD and slicer results below document the historical build.
 
 ## Historical layout
 

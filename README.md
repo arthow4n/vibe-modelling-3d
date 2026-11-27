@@ -102,7 +102,7 @@ All-printed PLA/PETG hand locks. D has assembled/open/assembly CAD views and an 
 
 #### Dental travel case — [Model and instructions](model/dental_travel_case/README.md)
 Slim two-piece travel box for a toothbrush and toothpaste with uniform L20 TPU liners.
-- **Closure redesign** · The exposed sliding lock was rejected on appearance before a reported print. The next lock must keep every part captive after initial assembly and be reviewed for everyday handling. [Design feedback](model/dental_travel_case/notes/light_slide.md#design-feedback).
+- **Closure redesign** · A recessed slider and an inset dial are available for appearance and handling review. The slider fixture checks that the thumb pad and bolt remain captive with the lid off. [Comparison and CAD views](model/dental_travel_case/notes/recessed_closure.md).
 - **Previous print** · The lined rotary box was usable but too heavy. Matte PLA lock teeth broke during a lid lift. [Physical report](model/dental_travel_case/notes/matte_rotary.md#user-feedback).
 
 #### TPU damping box & wall-support research — [`model/tpu_damping_box/`](model/tpu_damping_box/README.md)

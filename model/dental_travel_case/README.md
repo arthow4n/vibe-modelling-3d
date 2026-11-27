@@ -3,12 +3,18 @@
 A slim two-piece travel box for a 255 mm electric toothbrush and toothpaste,
 with two TPU liner cups and a captive sliding bolt.
 
+<a id="current-revision"></a>
+
 ## Closure redesign
 
-The user rejected the exposed sliding lock on appearance before a reported print.
-The next closure must be easy to operate and retain all of its parts after
-initial assembly. The lightweight shell and existing L20 cups are the starting
-point. [Design feedback and archived slide-bolt build](notes/light_slide.md#design-feedback).
+The lead design puts a small recessed slider in a smooth case face. A short
+thumb movement releases the lid. A separate CAD fixture checks captured pad
+and bolt travel with the lid off. An inset dial is available to compare.
+[Closure comparison, CAD views and review status](notes/recessed_closure.md).
+
+The [exposed slider](notes/light_slide.md#design-feedback) was rejected on
+appearance before a reported print. The lightweight shell and existing L20
+cups are the starting point for the redesign.
 
 ## Previous rotary box
 
