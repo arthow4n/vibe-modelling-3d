@@ -1,12 +1,12 @@
 # TPU Liners for the Dental Travel Case
 
-Two preformed **L20 TPU 95A cups** for the latest [wraparound-wheel rotary box](../dental_travel_case/README.md). The long cup lines the body and sleeve; the short cup lines the lid above the sleeve.
+Two preformed **L20 TPU 95A cups** developed for the [wraparound-wheel rotary box](../dental_travel_case/notes/matte_rotary.md) and reused in the [sliding-bolt revision](../dental_travel_case/notes/light_slide.md). The long cup lines the body and sleeve; the short cup lines the lid above the sleeve.
 
 <a id="what-to-print-now"></a>
 
 ## Current uniform L20 print
 
-- **Selected after the G08/G16 comparison:** [Updated L20 two-cup STEP](rotary_l20_uniform_liner.step) · [STL](rotary_l20_uniform_liner.stl) · [Python](rotary_l20_uniform_liner.py). The body and lid liner are both included, closed ends down. Keep the existing rigid box and working controls.
+- **Selected after the G08/G16 comparison:** [Updated L20 two-cup STEP](rotary_l20_uniform_liner.step) · [STL](rotary_l20_uniform_liner.stl) · [Python](rotary_l20_uniform_liner.py). The body and lid liner are both included, closed ends down. Reuse these liner cups in the sliding-bolt shell.
 - **One section everywhere:** **0.8 mm skin / 0.4 mm air / 0.8 mm skin = 2.0 mm**, in walls and both floors. Both this liner and the experiment import the same [standard source](../tpu_damping_box/l20_standard.py).
 - **Setup:** TPU 95A, 0.4 mm nozzle / 0.2 mm layers, Classic, thin-wall detection off, two walls, 100% rectilinear fill, **four top and bottom layers**, supports off, 9 mm³/s. Use the shared [uniform process](../tpu_damping_box/profiles/l20-uniform-process.json). Ironing remains 50% / 30 mm/s / 0.15 mm. [Printing and installation](notes/uniform_l20.md).
 - **Status:** User selects updated L20 as sufficient for this application despite G16's modest damping benefit. **Printed and usable (2026-10-24):** walls/overall appearance fine; pinching and pushing into the existing case was difficult but doable. Interior bottom still uneven; ironing was off, with unknown effect. [Full report and future considerations](notes/uniform_l20.md#physical-print-report--2026-10-24). No model changes requested. The old print was canceled for broken/cracking interior floor while early walls looked okay. Do not repeat the old `rotary_l20_liner` or rejected M1 S16 files as the corrected standard.

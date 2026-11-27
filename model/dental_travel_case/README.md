@@ -1,24 +1,25 @@
 # Dental Travel Case
 
-A slim, two-piece travel box (`75.8 × 52.8 × 264 mm` closed shell), currently developed in PLA, designed to hold a `255 mm` electric toothbrush (up to `30 mm` handle diameter) and a `160 × 55 × 40 mm` toothpaste tube without internal clips or dividers.
+A slim two-piece travel box for a 255 mm electric toothbrush and toothpaste,
+with two TPU liner cups and a captive sliding bolt.
 
-## At a Glance: What to Do Now
+## Current revision
 
-- **Current status: the lined box was usable but too heavy, and its matte PLA lock teeth broke during a lid lift.** The shell and lock need a revision. Historical [two-part repair STEP](rotary_matte_repair.step) / [STL](rotary_matte_repair.stl). Reuse the printed body/lid and existing keyed wheel/nut. The new cap has a thicker 2 mm face/rim; the solid coarse screw matches it.
-- **Print setup:** PLA, 0.4 mm nozzle, 0.2 mm layers, **4 walls / 100% rectilinear / supports off**. Supplied cap face and screw head face the bed. [Settings, installation and evidence](notes/matte_rotary.md).
-- **Do not repeat the old thin cap/screw:** the previous covered control kits have reported matte-PLA print trouble and demonstrated STEP defects. Keep the matching new cap and longer screw together. Old exposed/short screws and the hollow fine-thread axle are historical.
+- **PLA shell and bolt** · [STEP](light_slide_case.step) · [STL](light_slide_case.stl)
+- **TPU 95A thumb button** · [STEP](light_slide_button.step) · [STL](light_slide_button.stl)
+- **Existing uniform L20 liners** · [STEP](../dental_travel_case_liner/rotary_l20_uniform_liner.step) · [STL](../dental_travel_case_liner/rotary_l20_uniform_liner.stl)
 
----
+The new shell uses about **27% less CAD material**. A transverse bolt carries a lid
+pull through two body guides and a wide lid eye. This revision has passed CAD
+checks and awaits a physical print. [Print settings, assembly and verification](notes/light_slide.md).
 
-## Current rotary refinement
+![Closed case and bolt section](renders/assembled/light_slide/light_slide_assembled_inspections/sheet.png)
 
-The [repaired rotary controls](notes/matte_rotary.md) preserve the full wraparound scalloped cover and two keyed hub connections. Face and rim grow from 1.2 to 2 mm, maximum span from 37.6 to 39.2 mm, and outward projection from 1.6 to 2.4 mm. A matching flush conical-head screw keeps the existing solid 4.6 mm thread core and printed nut, with a gentler rising thread flank and simpler socket roof. Body, lid, wheel and nut remain unchanged; the box still has a 30 mm sleeve, 27 mm engagement and 3 mm seam reveal.
+## Previous rotary box
 
-The **uniform L20 TPU liner is part of the intended build:** [STEP](../dental_travel_case_liner/rotary_l20_uniform_liner.step) / [STL](../dental_travel_case_liner/rotary_l20_uniform_liner.stl). Revised floors and walls both use 0.8/0.4/0.8 mm; the previous floor-defect print is superseded. [Current setup and 255.4 mm inside-length limit](../dental_travel_case_liner/notes/uniform_l20.md). The rigid box is unchanged.
-
-![Thicker cap and matching screw in print orientation](renders/print/matte/rotary_matte_repair_isometric.png)
-
-The first report on the thicker cap and screw was positive (2026-10-23). The later report identifies combined weight and lock-tooth failure as the next design priorities. [Print feedback](notes/matte_rotary.md#user-feedback). [Previous covered design and evidence](notes/covered_rotary.md) remain historical.
+The lined rotary box was usable but too heavy. Its matte PLA lock teeth broke
+during a lid lift. The earlier two-part repair addressed facecap and screw print
+defects. [Physical report and prior repair record](notes/matte_rotary.md).
 
 <a id="how-the-current-design-works"></a>
 
@@ -34,7 +35,7 @@ The first report on the thicker cap and screw was positive (2026-10-23). The lat
   - **Review:** [Actual CAD sections](renders/assembled/smooth_case_sections.svg) · [design and evidence](notes/smooth_exterior.md) · [closed inspection STEP](short_lap_case_smooth_assembled.step).
 - **What NOT to Do / Closed Branches:**
   - **Do NOT print the hinged cases (`C6`, `C7`, `C8`):** The `C8` shortened loop broke on its first push and the hinged direction is **permanently discarded**.
-  - **Do NOT print `M1`–`M5` deep-sleeve cases:** `M1` was printed and works as a shell (and currently hosts the [TPU liner experiment](../dental_travel_case_liner/README.md)), but its `78 mm` sleeve and cantilever hooks had weak retention and pulled apart too easily.
+  - **Do NOT print `M1`–`M5` deep-sleeve cases:** `M1` was printed and works as a shell (and was used for the original [TPU liner experiment](../dental_travel_case_liner/README.md)), but its `78 mm` sleeve and cantilever hooks had weak retention and pulled apart too easily.
   - **Use matching variants:** Smooth C adds a new internal cap stop and seam reveal. Use its matching pair; the older `2 mm` and three-line variants also have different mating offsets. The wrap-grip files are retained as a superseded comparison.
   - **Old coupled-contact branch remains closed:** The new C retention review uses fresh pull/compliance and side-bearing screens. Earlier incomplete side-knock solves remain `INCONCLUSIVE`; a static screen does not qualify actual bag impacts.
 
@@ -98,10 +99,10 @@ With a `0.4 mm` nozzle and 3 configured wall loops in OrcaSlicer, a `2 mm` wall 
 
 | Variant / Phase | Status | Printable STEP / STL | Notes |
 | --- | --- | --- | --- |
-| **Covered keyed control kit** | **Current printable upgrade; physical result unknown** | [STEP](rotary_covered_mechanism.step) · [STL](rotary_covered_mechanism.stl) | Same-shape facecap, keyed wheel and longer screw; [instructions](notes/covered_rotary.md). |
+| **Covered keyed control kit** | **Historical control kit** | [STEP](rotary_covered_mechanism.step) · [STL](rotary_covered_mechanism.stl) | Same-shape facecap, keyed wheel and longer screw; [instructions](notes/covered_rotary.md). |
 | **Conical wheel + screw** | **Previous exposed-wheel files; print status unknown** | [Wheel STEP](rotary_conical_wheel.step) · [screw STEP](rotary_conical_screw.step) | Matched 45° recess / flush hex-key head; body/cap/nut reusable. |
 | **Previous exposed full rotary case** | **Superseded; unprinted** | [STEP](rotary_travel_case.step) · [STL](rotary_travel_case.stl) | Tighter guide, full-width keeper; [instructions](notes/rotary_case.md). |
-| **50 mm open-ended trial** | **Printed in PLA; works, slightly loose** | [STEP](rotary_quick_test.step) · [STL](rotary_quick_test.stl) | Historical accepted body/cap/wheel baseline; use the current conical pair for the printability revision. [Instructions](notes/quick_rotary.md). |
+| **50 mm open-ended trial** | **Printed in PLA; works, slightly loose** | [STEP](rotary_quick_test.step) · [STL](rotary_quick_test.stl) | Historical accepted body/cap/wheel baseline; the later conical pair addressed wheel printability. [Instructions](notes/quick_rotary.md). |
 | **Coarse printed replacement pair** | **Included in successful complete PLA trial** | [STEP](rotary_printed_fasteners.step) · [STL](rotary_printed_fasteners.stl) | Historical external-hex screw; reuse its nut with the new conical pair. Do not mix its screw with the new wheel. [Instructions](notes/quick_rotary.md). |
 | Indexed spring sample | PLA shells printed; guide sliding rejected; old screw superseded | [Original STEP](rotary_index_test.step) · [STL](rotary_index_test.stl) | Guide bound with wheel removed; accidental chamber heating now suspected by user. Fine M6 screw also has a confirmed hollow CAD core. Superseded by the shorter trial. |
 | **R1a swivel-tab trial** | **Printed; action works okay; exposed form rejected for final box** | [`rotary_r1_test.step`](rotary_r1_test.step) · [`.stl`](rotary_r1_test.stl) | Three printed parts + M3×12 + two M3 nuts; [instructions](notes/rotary_r1.md). |
@@ -126,7 +127,7 @@ With a `0.4 mm` nozzle and 3 configured wall loops in OrcaSlicer, a `2 mm` wall 
 
 ### Verification & Scope Limits
 
-- **Current covered rotary:** Continuous wraparound skirt, scalloped profile, spring clearance screens, keyed co-rotation with play/negative control, full-case lock paths and solid thread pass CAD checks. The control kit uses four walls/100% infill; actual key paths and short pocket roofs are reviewed. The support probe flags a small plug in one key pocket; the selected control print keeps supports off. Body/lid supports remain exterior. [Current evidence and instructions](notes/matte_rotary.md#verification-and-remaining-limits). The latest case/cap/screw now have a successful user print/use report; quantified key torque capacity and bag bumps remain untested.
+- **Historical covered rotary:** Continuous wraparound skirt, scalloped profile, spring clearance screens, keyed co-rotation with play/negative control, full-case lock paths and solid thread pass CAD checks. The control kit uses four walls/100% infill; actual key paths and short pocket roofs are reviewed. The support probe flags a small plug in one key pocket; the selected control print keeps supports off. Body/lid supports remain exterior. [Prior repair evidence and instructions](notes/matte_rotary.md#verification-and-remaining-limits). The case, cap and screw initially worked. Later physical feedback documented broken lock teeth.
 - **Smooth C CAD:** Valid geometry; 20 actual wall/outline sections and six strengthened-sleeve sections, internal hard-seat contact and overclosing obstruction, six independent-catch witnesses, 13 sampled opening poses and individual brush/tube passages pass ([CAD record](notes/smooth_case/cad.json)). OrcaSlicer 2.4.2 accepts the matching layout with the stated profile, no notices and no generated support ([slice report](notes/smooth_case/print_review.json), [publication association](notes/smooth_case/publication.json)). The [verification report](notes/smooth_case/verification.json) keeps physical requirements UNKNOWN.
 - **Previous wrap-grip evidence (historical):** Valid CadQuery geometry, 66 section thickness checks, individual brush (`30 mm`) and tube (`55 × 40 mm`) passage gauges, and OrcaSlicer 2.4.2 smoke slices (`0` notices, no supports, verified 3-stroke wall toolpaths) pass for `slim-short-lap-three-line-grip` ([report](notes/grip_human/finished_verification.json)).
 - **Force & side evidence:** [Fresh pull model](notes/smooth_case/retention/final/pull.json) and [side-bearing comparison](notes/smooth_case/retention/final/side.json). Pull compliance is mesh-stable below 0.7% change. The X side point-value precision target remains INCONCLUSIVE; the stiffening decision is supported by consistently lower coarse/fine responses in both directions. Neither is printed-force or impact validation.
@@ -143,7 +144,7 @@ With a `0.4 mm` nozzle and 3 configured wall loops in OrcaSlicer, a `2 mm` wall 
 [Reusable historical C2 inspections](inspections.py) expose whole, seam and catch
 sections through the [shared camera framework](../../cad_inspection/README.md).
 They demonstrate repeatable views of the retained comparison geometry; they do
-not replace the current rotary design or its print status.
+not replace the sliding-bolt revision or its print status.
 [Inspection sheet](renders/framework/inspections_inspections/sheet.png) ·
 [Resolved view receipt](notes/camera_framework.json).
 

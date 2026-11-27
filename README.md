@@ -100,13 +100,11 @@ All-printed PLA/PETG hand locks. D has assembled/open/assembly CAD views and an 
 - **Final object:** N/A — short sample only; 70 mm version remains deferred.
 - **Provenance:** [Attribution](model/tpu_coil_cord/README.md#attribution-and-reproduction)
 
-#### Dental travel case — [`model/dental_travel_case/`](model/dental_travel_case/README.md)
-Slim two-piece rotary-lock box (`75.8 × 52.8 × 264 mm`) for a toothbrush and toothpaste, currently developed in PLA.
-- **Action / Print:** Revise the shell and lock before repeating the lined build. Target roughly two to three extrusion lines in ordinary shell walls and redesign retention for incidental lid lifts. [Physical feedback](model/dental_travel_case/notes/matte_rotary.md#user-feedback).
-- **Do not print / Closed:** Old thin covered cap/screw (matte-PLA trouble and STEP defects), exposed/short screws with the new cap, obsolete hollow fine-thread axle, assembled inspection files and discarded hinged/snap designs.
-- **Test pieces:** **Yes — complete PLA rotary trial works**, stays together, slightly loose at correct temperature. Earlier indexed shell binding had suspected chamber overheating; cause unconfirmed. C2 snap trial rejected for effort; C8 hinge broke. Wheel underside overhang finish was subsequently rejected; old matte-PLA wheel cap/screw had print trouble and STEP import warnings; their replacements now work well. PETG untested.
-- **Final object:** **Yes — usable with TPU liner, but too heavy.** Matte PLA lock teeth broke during a lid lift. Print-layer orientation may have contributed. Earlier M1 fit the contents diagonally but had weak retention.
-- **Provenance:** [Current record and attribution](model/dental_travel_case/notes/matte_rotary.md#engineering-notes-and-attribution) · [Historical evidence](model/dental_travel_case/README.md) · **Agent effort:** [Historical record](model/dental_travel_case/notes/agent_effort.md)
+#### Dental travel case — [Model and instructions](model/dental_travel_case/README.md)
+Slim PLA and TPU lined travel box with a captive sliding bolt, for a toothbrush and toothpaste.
+- **Print files** · [PLA shell and bolt STEP](model/dental_travel_case/light_slide_case.step) / [STL](model/dental_travel_case/light_slide_case.stl) · [TPU button STEP](model/dental_travel_case/light_slide_button.step) / [STL](model/dental_travel_case/light_slide_button.stl). Reuse the uniform L20 liners.
+- **New revision** · 27% less rigid shell material in CAD. The new bolt distributes lid pull across two body guides and a wide lid eye. Revised case awaits a physical print. [Assembly and checks](model/dental_travel_case/notes/light_slide.md).
+- **Previous print** · The lined rotary box was usable but too heavy. Matte PLA lock teeth broke during a lid lift. Earlier trials and attribution remain in the [project record](model/dental_travel_case/README.md#previous-rotary-box).
 
 #### TPU damping box & wall-support research — [`model/tpu_damping_box/`](model/tpu_damping_box/README.md)
 30–34 mm TPU 95A test coupons used to qualify impact damping, tall-wall support durability, and surface finish before full liner prints.
@@ -116,10 +114,10 @@ Slim two-piece rotary-lock box (`75.8 × 52.8 × 264 mm`) for a toothbrush and t
 - **Provenance:** [Record](model/tpu_damping_box/README.md#attribution) · **Agent effort:** N/A — no performance study requested
 
 #### Dental box L20 TPU liner — [`model/dental_travel_case_liner/`](model/dental_travel_case_liner/README.md)
-Two preformed L20 TPU 95A cups for the latest rotary dental travel box.
+Two preformed L20 TPU 95A cups used by both the earlier rotary box and the lightweight sliding-bolt revision.
 - **Action / Print:** Revised [uniform two-cup STEP](model/dental_travel_case_liner/rotary_l20_uniform_liner.step) / [STL](model/dental_travel_case_liner/rotary_l20_uniform_liner.stl). **Same 0.8/0.4/0.8 in walls and floors as the experiment**. TPU 0.4/0.2 mm, Classic, two walls, four top/bottom layers, solid material fill, supports off. [Setup and fit limits](model/dental_travel_case_liner/notes/uniform_l20.md).
 - **Test pieces:** After printing G08/G16, user selects **updated L20** as sufficient for the dental application. Existing exports use that recipe; see the full liner result below.
-- **Final object:** Uniform L20 liner **Yes — usable** (2026-10-24): walls/overall appearance fine; insertion difficult but doable. Interior bottom uneven; ironing off, effect unknown. [Report](model/dental_travel_case_liner/notes/uniform_l20.md#physical-print-report--2026-10-24). Prior dental print **Partial — canceled for floor defects**; old M1 S16 damaged/rejected. Keep the printed rigid case.
+- **Final object:** Uniform L20 liner **Yes — usable** (2026-10-24): walls/overall appearance fine; insertion difficult but doable. Interior bottom uneven; ironing off, effect unknown. [Report](model/dental_travel_case_liner/notes/uniform_l20.md#physical-print-report--2026-10-24). Prior dental print **Partial — canceled for floor defects**. Old M1 S16 damaged/rejected.
 - **Provenance:** [Current record](model/dental_travel_case_liner/notes/uniform_l20.md#engineering-notes-and-attribution) · [Historical attribution](model/dental_travel_case_liner/README.md#attribution) · **Agent effort:** N/A — no performance study requested
 
 #### Postcard displays — [`model/postcard_display/`](model/postcard_display/README.md)
