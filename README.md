@@ -145,9 +145,9 @@ Standalone mechanical study comparing an upright catch (`A`) vs. a flat lower-tr
 ### 3. Unprinted Prototypes & Calibration Objects
 
 #### Biltema 19.5 cm U-lock anti-rattle ring — [Fit guide](model/biltema_lock_ring/README.md)
-One continuous TPU spacer for the exposed shoulder gap on article 27-0643.
-- **First trial** — Print one [STEP](model/biltema_lock_ring/biltema_lock_ring.step) or [STL](model/biltema_lock_ring/biltema_lock_ring.stl). Remove if normal full engagement changes.
-- **Test pieces** — N/A. **Final object** — Unknown. Q2C TPU slice passed. Fit and rattle reduction await physical testing.
+Compare the plain spacer and a three-strip grip ring for article 27-0643.
+- **Print both together** — [Two-ring STEP](model/biltema_lock_ring/grip_pair.step) or [tested STL](model/biltema_lock_ring/grip_pair.stl). Try one at a time. Remove if full engagement changes.
+- **Test pieces** — N/A. **Final objects** — Unknown. Q2C TPU slices passed. Retention, fit and rattle reduction await physical testing.
 - **Provenance** — [Attribution](model/biltema_lock_ring/README.md#attribution)
 
 #### Physical-analysis phone stand (V3) — [`model/analysis_phone_stand/`](model/analysis_phone_stand/README.md)

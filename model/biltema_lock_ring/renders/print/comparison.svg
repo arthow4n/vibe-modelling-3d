@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="552" viewBox="0 0 1160 552">
+<title>Biltema 27-0643 • Plain and grip TPU ring sections</title>
+<defs>
+ <style>text{font-family:DejaVu Sans,sans-serif;fill:#153449;font-size:17px}.head{font-weight:bold;font-size:23px}.small{font-size:15px}.metal{fill:#dce4eb;stroke:#475f72;stroke-dasharray:5 4;stroke-width:1.6}.rim{fill:#1c6d78}.leaf{fill:#e79942}.arrow{stroke:#153449;stroke-width:2;marker-end:url(#tip)}</style>
+ <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#153449"/></marker>
+ <clipPath id="inside"><circle r="121.8"/></clipPath>
+</defs>
+<rect width="1160" height="552" fill="white"/>
+<text x="30" y="40" style="font-size:26px;font-weight:bold">Biltema 27-0643  /  Two ways to fit a Ø16 mm shackle</text>
+<path d="M30 62H1130M738 82V470" stroke="#c4d2da"/>
+<g text-anchor="middle">
+ <text x="187" y="103" class="head">A · Plain</text><text x="550" y="103" class="head">B · Grip</text>
+ <text x="940" y="103" class="head">B · Side section</text>
+ <g transform="translate(187 284)">
+  <circle r="148.8" class="rim"/><circle r="98.4" fill="white"/><circle r="96" class="metal"/>
+  <text y="5">Ø16.4 bore</text>
+ </g>
+ <g transform="translate(550 284)">
+  <circle r="148.8" class="rim"/><circle r="121.8" fill="white"/><circle r="96" class="metal"/>
+  <g clip-path="url(#inside)" class="leaf">
+   <rect x="91.8" y="-90" width="13.8" height="180"/>
+   <rect x="91.8" y="-90" width="13.8" height="180" transform="rotate(120)"/>
+   <rect x="91.8" y="-90" width="13.8" height="180" transform="rotate(240)"/>
+  </g>
+  <circle r="96" class="metal" style="fill:none"/>
+  <text y="5">Flex</text><path class="arrow" d="M30 0H114"/><path class="arrow" d="M-15 -26L-57 -99"/><path class="arrow" d="M-15 26L-57 99"/>
+ </g>
+ <text x="187" y="467">0.20 mm radial clearance</text><text x="550" y="467">0.35 mm radial overlap</text>
+</g>
+<!-- Axial half section, one strip centre. 30 px/mm. Body above, shoulder below. -->
+<g transform="translate(867 416) scale(30 -30)">
+ <rect x="-1.6" y="-.4" width="1.6" height="9.6" fill="#dce4eb"/>
+ <rect x="2.15" y="0" width="2.25" height="8.8" class="rim"/>
+ <path d="M.25 0L-.35 1V7.2L.25 8.2H1.05L.8 7.2V1L1.4 0Z" class="leaf"/>
+</g>
+<path d="M867 140V428" stroke="#475f72" stroke-dasharray="5 4" stroke-width="1.6"/>
+<path d="M812 152H1008M812 416H1008" stroke="#153449"/>
+<text x="816" y="135" class="small">Lock body</text><text x="816" y="452" class="small">Shoulder / print bed</text>
+<path d="M843 246V177" class="arrow"/><text x="849" y="372" transform="rotate(-90 849 372)" class="small">Insert leg</text>
+<path d="M897 170L920 192H1014" stroke="#153449" fill="none"/>
+<text x="1022" y="188" class="small">0.6 mm</text><text x="1022" y="208" class="small">recess</text>
+<text x="1015" y="283" class="small">8.8 mm</text><text x="1015" y="303" class="small">outer seat</text>
+<path d="M902 347H1010" stroke="#153449"/>
+<text x="1017" y="353" class="small">Relief</text>
+<rect x="30" y="493" width="1100" height="44" rx="8" fill="#f0f5f8"/>
+<text x="47" y="521" class="small">Teal = seat · Orange = flexible strips (same TPU) · Grey = nominal shaft · Free shapes before flexing · Slide back off to remove</text>
+</svg>
