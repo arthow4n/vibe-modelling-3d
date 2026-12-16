@@ -144,6 +144,12 @@ Standalone mechanical study comparing an upright catch (`A`) vs. a flat lower-tr
 
 ### 3. Unprinted Prototypes & Calibration Objects
 
+#### Biltema 19.5 cm U-lock anti-rattle ring — [Fit guide](model/biltema_lock_ring/README.md)
+One continuous TPU spacer for the exposed shoulder gap on article 27-0643.
+- **First trial** — Print one [STEP](model/biltema_lock_ring/biltema_lock_ring.step) or [STL](model/biltema_lock_ring/biltema_lock_ring.stl). Remove if normal full engagement changes.
+- **Test pieces** — N/A. **Final object** — Unknown. Q2C TPU slice passed. Fit and rattle reduction await physical testing.
+- **Provenance** — [Attribution](model/biltema_lock_ring/README.md#attribution)
+
 #### Physical-analysis phone stand (V3) — [`model/analysis_phone_stand/`](model/analysis_phone_stand/README.md)
 Compact `105 × 140 mm` fully printed pedestal phone stand with a concealed three-angle (`45°`/`60°`/`75°`) spring-latch lock.
 - **Action / Print:** Unprinted prototype — [`phone_stand_v3.step`](model/analysis_phone_stand/phone_stand_v3.step) ([`.stl`](model/analysis_phone_stand/phone_stand_v3.stl)) + optional TPU feet [`phone_stand_v3_feet.step`](model/analysis_phone_stand/phone_stand_v3_feet.step) ([`.stl`](model/analysis_phone_stand/phone_stand_v3_feet.stl)). Ignore rejected `V1`/`V2`.
