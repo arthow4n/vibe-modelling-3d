@@ -21,6 +21,10 @@ For a simple clearance screen, let y run along a straight strip, with y = 0 at i
 
 This is a possible displacement in one cross-section. It does not solve elasticity, ramp coupling, local root strain, friction or the actual tip path. Restoring force and surface friction must suffice to resist gravity and handling while still permitting hand removal. The full print is the smallest representative test. Check both faces for continuous support before installation.
 
+## Plain and grip comparison at Ø16.00
+
+At mid-height, radial CAD intersections on three axes 120° apart gave radii 8.00–12.40 mm for the revised plain ring alone and in the plate. The grip retained the strip and seat radii above. Vertical sections through each seat reached 8.80 mm. Both standalone STLs and both plate positions had extrusion through Z = 8.8 mm. In the positive X section at Z = 4.4 mm, the plain inner edge estimated from the extrusion widths lay at radius 7.988 mm both alone and in the pair. The compensated first-layer estimate was 8.144 mm. Neither estimate measures cooled polymer.
+
 ## Toolpath decision
 
 The initial 1.15 mm constant-thickness exit left a 0.31 mm void between the two wall lines at Z = 8.2 mm. Tapering the back to an 0.80 mm end thickness brings the lines together at the final slice plane while preserving the lead angle and straight grip.

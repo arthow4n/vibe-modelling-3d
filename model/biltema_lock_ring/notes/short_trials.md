@@ -4,7 +4,7 @@
 
 ## What changed
 
-The 8.8 mm grip stayed on the shackle but release was difficult. To test the axial-compression hypothesis, [the builder](../short_grip.py) removes a 0.20 or 0.30 mm slice at the middle of the straight portion of the [original grip](../grip.py). It brings the ends together without scaling either ramp. The straight contact length changes from 6.2 to 6.0 or 5.9 mm, so identical holding force cannot be assumed. Both keep the 0.6 mm body recess, Ø24.8 outside and three 1.15 mm strips.
+The [common Ø16.00 reference](../ring_dimensions.py) leaves the three-strip geometry unchanged. The 8.8 mm grip stayed on the shackle but release was difficult. To test the axial-compression hypothesis, [the builder](../short_grip.py) removes a 0.20 or 0.30 mm slice at the middle of the straight portion of the [original grip](../grip.py). It brings the ends together without scaling either ramp. The straight contact length changes from 6.2 to 6.0 or 5.9 mm, so identical holding force cannot be assumed. Both keep the 0.6 mm body recess, Ø24.8 outside and three 1.15 mm strips.
 
 If the closed gap is 8.6–8.7 mm, the 8.5 design leaves 0.1–0.2 mm free and 8.6 leaves 0–0.1 mm. The earlier 8.8 design would require 0.1–0.2 mm compression. These comparisons exclude printed size error, shaft tilt and part deformation. One layer separates the new sizes. Compare measured heights first.
 
@@ -31,7 +31,7 @@ Front sections sampled every 0.05 mm across each layer give approximately 0.39 m
 
 The owner described a tiny axial gap, with approximately Ø16 bare and Ø18 over the coating. These figures do not establish the opening diameter, a load-bearing shoulder or the closed gap. Even an ideal concentric Ø16-to-18 step would give just 1 mm of radial land. The [product page](https://www.biltema.se/cykel-elcykel/cykeltillbehor/cykellas/bygellas-195-cm-2000044596) did not establish the common external seat. Do not install these samples or slide them into the gap.
 
-The Ø16.4 × Ø18 sample rings deliberately test a narrow 0.8 mm band on the bed. They have no verified retention. At Z = 0.20 both show two circular wall tracks, 128 positive-extrusion moves per sample totalling about 107.9 mm of travel at 0.50 mm line width. Only the right sample continues to Z = 0.30, again 128 moves at 0.42 mm. The profile applies 0.15 mm first-layer edge compensation. These numbers describe commanded paths. Measure the cooled samples away from the lock and inspect for tearing, distortion or fused edges. Neither value is an established minimum printable or usable washer thickness.
+The current Ø16.00 × Ø18 sample rings have a 1.00 mm radial band. CadQuery sections at three angles confirmed radii 8 and 9 mm on both samples. At Z = 0.20 mm both show two 0.50 mm circular wall tracks, 138 positive-extrusion moves on the left and 137 on the right, about 106.64 mm travel each. Only the right sample continues to Z = 0.30 mm. Its 197 moves include two 0.42 mm walls and a narrow 0.187 mm gap-fill path, totalling about 159.95 mm. No strength assumption depends on the narrow fill. The profile applies 0.15 mm first-layer edge compensation. These numbers describe commanded paths. Measure the cooled samples away from the lock and inspect for tearing, distortion or fused edges. Neither value is an established minimum printable or usable washer thickness.
 
 ![Off-lock samples, first layer in teal and second in orange](../renders/print/off_lock_paths.png)
 

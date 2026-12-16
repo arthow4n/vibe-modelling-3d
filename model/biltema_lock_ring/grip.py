@@ -4,8 +4,8 @@ from math import sqrt
 
 import cadquery as cq
 
-SHAFT_DIAMETER = 16.0
-OUTSIDE_DIAMETER = 24.8
+from ring_dimensions import NOMINAL_DIAMETER, RING_OUTSIDE_DIAMETER
+
 AXIAL_GAP = 8.7
 AXIAL_ALLOWANCE = 0.1
 SEAT_WIDTH = 2.25  # Unbroken annulus, independent of the flexible strips.
@@ -17,9 +17,10 @@ EXIT_THICKNESS = 0.80  # Bring the two 0.42 mm paths together at the last slice 
 BODY_RECESS = 0.6
 
 length = AXIAL_GAP + AXIAL_ALLOWANCE
-outer = OUTSIDE_DIAMETER / 2
+outer = RING_OUTSIDE_DIAMETER / 2
 seat = outer - SEAT_WIDTH
-contact = SHAFT_DIAMETER / 2 - RADIAL_PRELOAD
+# The centred free contact circle is smaller than the nominal shaft.
+contact = NOMINAL_DIAMETER / 2 - RADIAL_PRELOAD
 back = contact + STRIP_THICKNESS
 height = length - BODY_RECESS
 

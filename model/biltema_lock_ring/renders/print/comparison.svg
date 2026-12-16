@@ -12,8 +12,8 @@
  <text x="187" y="103" class="head">A · Plain</text><text x="550" y="103" class="head">B · Grip</text>
  <text x="940" y="103" class="head">B · Side section</text>
  <g transform="translate(187 284)">
-  <circle r="148.8" class="rim"/><circle r="98.4" fill="white"/><circle r="96" class="metal"/>
-  <text y="5">Ø16.4 bore</text>
+  <circle r="148.8" class="rim"/><circle r="96" fill="white"/><circle r="96" class="metal"/>
+  <text y="5">Ø16.00 bore</text>
  </g>
  <g transform="translate(550 284)">
   <circle r="148.8" class="rim"/><circle r="121.8" fill="white"/><circle r="96" class="metal"/>
@@ -23,9 +23,9 @@
    <rect x="91.8" y="-90" width="13.8" height="180" transform="rotate(240)"/>
   </g>
   <circle r="96" class="metal" style="fill:none"/>
-  <text y="5">Flex</text><path class="arrow" d="M30 0H114"/><path class="arrow" d="M-15 -26L-57 -99"/><path class="arrow" d="M-15 26L-57 99"/>
+  <text y="5" class="small">Ø15.30</text><path class="arrow" d="M44 0H114"/><path class="arrow" d="M-15 -26L-57 -99"/><path class="arrow" d="M-15 26L-57 99"/>
  </g>
- <text x="187" y="467">0.20 mm radial clearance</text><text x="550" y="467">0.35 mm radial overlap</text>
+ <text x="187" y="467">Zero nominal clearance</text><text x="550" y="467">0.35 mm radial overlap</text>
 </g>
 <!-- Axial half section, one strip centre. 30 px/mm. Body above, shoulder below. -->
 <g transform="translate(867 416) scale(30 -30)">

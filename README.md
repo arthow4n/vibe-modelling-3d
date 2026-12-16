@@ -88,10 +88,10 @@ Modular 5-card display bases and 15-card compact archival box sharing a clear PE
 ### 2. Active Prototypes, Print Trials & Partial Results
 
 #### Biltema 19.5 cm U-lock anti-rattle rings — [Fit guide and feedback](model/biltema_lock_ring/README.md)
-Article 27-0643. Both 8.8 mm rings were printed. The plain ring was much too loose. The grip stayed put but release was difficult. The other leg still rattled.
-- **Bench trials only** — [8.5 and 8.6 together, STEP](model/biltema_lock_ring/short_pair.step) or [STL](model/biltema_lock_ring/short_pair.stl). Try 8.5 first, one ring at a time. Require normal full engagement and release.
-- **Do not repeat either 8.8 mm print.** Keep the opposite leg clear. Thickness coupons are for off-lock measurements only.
-- **Print status** — Short grips and coupons unknown. Q2C TPU slices checked. [Provenance](model/biltema_lock_ring/README.md#attribution)
+Article 27-0643. All current trials use a Ø16.00 mm reference. The [revised plain ring](model/biltema_lock_ring/biltema_lock_ring.step) ([STL](model/biltema_lock_ring/biltema_lock_ring.stl)) has zero nominal clearance. Its fit is unknown.
+- **Bench trials** — [Engraved 8.5 and 8.6 STEP](model/biltema_lock_ring/short_pair.step) or [STL](model/biltema_lock_ring/short_pair.stl). Try 8.5 first, one at a time. Require normal full engagement and release.
+- **Prior prints** — The old Ø16.4 plain ring was too loose. The unchanged 8.8 mm grip stayed put but release was difficult. The opposite leg rattled. Do not repeat the old grip or install thickness coupons.
+- **Print status** — Revised plain, short grips and off-lock samples unknown. Q2C TPU slices checked. [Provenance](model/biltema_lock_ring/README.md#attribution)
 
 #### Two-ended cord / key-ring connector — [D first CAD increment](model/double_ended_connector/README.md)
 All-printed PLA/PETG hand locks. D has assembled/open/assembly CAD views and an eight-part prototype; E then F remain next.
