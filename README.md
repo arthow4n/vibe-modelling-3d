@@ -87,6 +87,11 @@ Modular 5-card display bases and 15-card compact archival box sharing a clear PE
 
 ### 2. Active Prototypes, Print Trials & Partial Results
 
+#### Biltema 19.5 cm U-lock anti-rattle rings — [Print feedback](model/biltema_lock_ring/README.md)
+Both 8.8 mm rings for article 27-0643 were printed. The plain ring was much too loose. The grip stayed put but the lock was hard to pull apart. The other leg still rattled.
+- **Do not repeat either 8.8 mm print.** Full engagement remains unconfirmed. Shorter grip trials are pending.
+- **Test pieces** — N/A. **Final objects** — Both printed. [Provenance](model/biltema_lock_ring/README.md#attribution)
+
 #### Two-ended cord / key-ring connector — [D first CAD increment](model/double_ended_connector/README.md)
 All-printed PLA/PETG hand locks. D has assembled/open/assembly CAD views and an eight-part prototype; E then F remain next.
 - **Action / View:** [D assembled](model/double_ended_connector/renders/d/d_barrel_gate_inspections/closed.png), [assembly instructions](model/double_ended_connector/notes/d_model.md); [D STEP](model/double_ended_connector/d_barrel_gate.step) / [STL](model/double_ended_connector/d_barrel_gate.stl) are separated for printing. Old A/B/C superseded.
@@ -143,12 +148,6 @@ Standalone mechanical study comparing an upright catch (`A`) vs. a flat lower-tr
 ---
 
 ### 3. Unprinted Prototypes & Calibration Objects
-
-#### Biltema 19.5 cm U-lock anti-rattle ring — [Fit guide](model/biltema_lock_ring/README.md)
-Compare the plain spacer and a three-strip grip ring for article 27-0643.
-- **Print both together** — [Two-ring STEP](model/biltema_lock_ring/grip_pair.step) or [tested STL](model/biltema_lock_ring/grip_pair.stl). Try one at a time. Remove if full engagement changes.
-- **Test pieces** — N/A. **Final objects** — Unknown. Q2C TPU slices passed. Retention, fit and rattle reduction await physical testing.
-- **Provenance** — [Attribution](model/biltema_lock_ring/README.md#attribution)
 
 #### Physical-analysis phone stand (V3) — [`model/analysis_phone_stand/`](model/analysis_phone_stand/README.md)
 Compact `105 × 140 mm` fully printed pedestal phone stand with a concealed three-angle (`45°`/`60°`/`75°`) spring-latch lock.
