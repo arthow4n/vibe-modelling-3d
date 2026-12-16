@@ -4,7 +4,9 @@
 
 For the [Biltema 19.5 cm U-lock (Bygellås), article 27-0643](https://www.biltema.se/cykel-elcykel/cykeltillbehor/cykellas/bygellas-195-cm-2000044596).
 
-**Ø16.00 mm is the common design reference.** The [revised plain ring](biltema_lock_ring.step) and off-lock samples have true Ø16.00 circular bores. The grips already used a Ø16.00 shaft reference. Their three flexible strips still touch a centred Ø15.30 circle before fitting.
+**For the 1 cm thickness test**, print the [flat pair STEP](flat_coupons.step) or [STL](flat_coupons.stl). The square-corner piece is 0.20 mm thick and the clipped one is 0.30 mm. [Dimensioned preview](renders/print/flat_coupons.png) · [Source](flat_coupons.py). Keep both off the lock.
+
+**Ø16.00 mm is the ring reference.** The [revised plain ring](biltema_lock_ring.step) and circular off-lock samples have true Ø16.00 circular bores. The grips already used a Ø16.00 shaft reference. Their three flexible strips still touch a centred Ø15.30 circle before fitting.
 
 **Try the engraved 8.5 first, off the bicycle.** Compare 8.6 separately only if 8.5 engages and releases normally but leaves play. For a plain-bore comparison, print the revised plain ring alone. Its 8.8 mm height could still hinder release. Do not repeat the unchanged 8.8 grip or install anything on the opposite leg.
 
@@ -41,11 +43,19 @@ A larger grip opening at the ramp and the spaces behind the strips allow inserti
 4. Seat both legs normally. Confirm the bare-lock seating positions, normal key operation and full engagement of each leg with a firm pull after key removal. Unlock and check that the lock pulls apart normally. Repeat several times before relying on it. **Stop and remove the ring for any extra effort, partial seating, doubtful engagement or difficult release. Never force the lock.** Recheck without the ring.
 5. Only after those checks, compare movement and sound on each leg. If 8.5 already works, keep the extra clearance. If 8.5 binds, stop the comparison. Never stack the rings or use a loose coupon to fill remaining play.
 
-## Opposite leg • do not install the samples
+## Flat thickness test • off the lock
+
+Both pieces measure 10.00 × 6.00 mm in plan. The 6 mm width gives room to pick them up and measure away from the edges. A 2 × 2 mm corner cut distinguishes the thicker piece without changing its thickness. The preview colours and lettering are annotations only. Print flat at 100% in one TPU, supports off, with a 0.20 mm first layer and 0.10 mm subsequent layers.
+
+![Square corners on the left, clipped corner on the right](renders/print/flat_coupons.png)
+
+Let the pieces cool and lift them without stretching. Check for tears, open lines or curling. Compare their centres with light measuring pressure. First-layer spread, bed texture and gauge pressure can obscure the 0.10 mm difference. These are bench samples only. Do not put either into the lock or its gap. See [STEP and toolpath checks](notes/short_trials.md).
+
+## Opposite leg • separate circular samples only
 
 The owner clarified that the tiny gap is axial. The approximate Ø16 bare and Ø18 coated diameters do not tell us where a washer could safely bear. The next useful reference is **one straight-on, scale-referenced photo of the detached opposite-leg shoulder beside its matching socket**, showing the full lip and flat bearing surfaces. The fully closed gap also remains unknown.
 
-[Off-lock coupon STEP](off_lock_coupons.step) · [STL](off_lock_coupons.stl) · [Source](off_lock_coupons.py) · [Sliced paths](renders/print/off_lock_paths.png). Measure the left 0.20 mm and right 0.30 mm samples on the bench only. Keep them away from the lock. Neither is a fit recommendation.
+[Earlier Ø18 circular coupon STEP](off_lock_coupons.step) · [STL](off_lock_coupons.stl) · [Source](off_lock_coupons.py) · [Sliced paths](renders/print/off_lock_paths.png). Measure the left 0.20 mm and right 0.30 mm samples on the bench only. Keep them away from the lock. Neither is a fit recommendation.
 
 ## Owner feedback on the earlier prints
 
@@ -96,7 +106,8 @@ OrcaSlicer 2.4.2 completed each 8.8 mm STL on one centred plate, 44 layers, with
 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
-| Test pieces | Unknown | `off_lock_coupons.step`, `off_lock_coupons.stl` | Off-lock thickness and survival only |
+| Flat test pieces | Unknown | `flat_coupons.step`, `flat_coupons.stl` | Check cooled heights and handling off the lock |
+| Circular test pieces | Unknown | `off_lock_coupons.step`, `off_lock_coupons.stl` | Off-lock thickness and survival only |
 | Short grip trials | Unknown | `grip_85.step`, `grip_85.stl`, `grip_86.step`, `grip_86.stl`, `short_pair.step`, `short_pair.stl` | Height, legibility, grip, engagement, release and noise |
 | Revised plain A | Unknown | `biltema_lock_ring.step`, `biltema_lock_ring.stl` | Check zero-clearance fit, engagement and release |
 | Earlier plain A | Yes | `biltema_lock_ring.step` / `biltema_lock_ring.stl` at `c4a15a5` | Ø16.4 too loose, exact printed file unknown |
@@ -120,3 +131,5 @@ Keep the object’s Python files together, including `ring_dimensions.py`. Subst
 The user supplied the concept and approximate dimensions. Primary model GPT-6.3 Astra, medium reasoning effort (user-provided attribution). Environment OpenAI Codex Cloud. Provider OpenAI.
 
 The owner supplied the print feedback, shorter trial heights, opposite-leg clarification and Ø16.00 revision. The same GPT-6.3 Astra attribution and medium reasoning effort apply to the revisions.
+
+The owner requested the 10 mm flat samples. Primary model GPT-6.3 Astra, medium reasoning effort (user-provided attribution), OpenAI Codex Cloud, OpenAI.

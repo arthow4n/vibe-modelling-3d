@@ -27,6 +27,19 @@ The repository's `orca_linear_paths` and `section_coverage` readers checked actu
 
 Front sections sampled every 0.05 mm across each layer give approximately 0.39 mm recess at the point and middle bar of the 8. The lower-left stroke of the 6 showed 0.388 mm versus 0.009 mm at the open side of the 5. The sampled depth maps for single and paired prints agreed within 0.003 mm. Printed readability, actual dimensions and GUI STEP import remain unchecked.
 
+## Flat 10 mm thickness pair
+
+The flat pair is a separate experiment because an Ø18 mm ring cannot have a 10 mm overall length. The two broad faces start directly on the bed, 12 mm apart, with no bridges or supports. Both fit in 32 × 6 mm before print aids. In CadQuery 2.8.0 the source and reimported paired STEP had identical corner coordinates to six decimals. Each spans ±5 mm in X and ±3 mm in Y about its own centre. The left part spans Z = 0–0.20 mm, the right Z = 0–0.30 mm. The right upper corner runs from local (5, 1) to (3, 3) mm.
+
+OrcaSlicer 2.4.2 completed the matching centred STL with the same QIDI Q2C TPU 95A profile above, no notices and no automatic supports. The first layer was 0.20 mm, then 0.10 mm. The shared Orca path reader found these positive-extrusion moves on the parts.
+
+| Piece | Z = 0.20 mm | Z = 0.30 mm |
+| --- | --- | --- |
+| Left, square corners | 40 moves, wall and bottom surface | None |
+| Right, one clipped corner | 42 moves, walls and bottom surface | 26 moves, wall and top surface |
+
+At local X = 4 mm the upper edge from the path widths reached Y ≈ 2.85 mm on the square part and 1.79 mm on the clipped first layer, then 2.00 mm on the clipped top layer. This confirms the identifier survived slicing. The first layer has 0.15 mm edge compensation. The width approximation left small gaps near the square part's perimeter, including about 0.06 mm at the centre section. Check cohesion after peeling. No printed dimension, mechanical fit or GUI STEP import has been verified.
+
 ## Opposite leg • off-lock only
 
 The owner described a tiny axial gap, with approximately Ø16 bare and Ø18 over the coating. These figures do not establish the opening diameter, a load-bearing shoulder or the closed gap. Even an ideal concentric Ø16-to-18 step would give just 1 mm of radial land. The [product page](https://www.biltema.se/cykel-elcykel/cykeltillbehor/cykellas/bygellas-195-cm-2000044596) did not establish the common external seat. Do not install these samples or slide them into the gap.
@@ -49,7 +62,7 @@ process = json.loads(p.read_text())
 process.update(layer_height='0.1', name='Biltema TPU 95A 0.10 with 0.20 first layer')
 Path('.execution/ring/short_process.json').write_text(json.dumps(process, indent=2))
 PY
-for name in grip_85 grip_86 short_pair off_lock_coupons; do
+for name in grip_85 grip_86 short_pair off_lock_coupons flat_coupons; do
   ./evaluate_model.py model/biltema_lock_ring/$name.py --views none \
     --slice --slice-placement center --slice-keep-run \
     --slice-printer .codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json \
