@@ -1,0 +1,31 @@
+{
+  "user_requirements": [
+    {
+      "id": "mount",
+      "text": "Detachable keyed inside flange on 163 × 77 × 3 test plate, leaving Ø60 open",
+      "source": {
+        "reference": "README.md#brief",
+        "statement": "Detachable keyed inside flange on 163 × 77 × 3 test plate, leaving Ø60 open"
+      },
+      "acceptance_criteria": []
+    },
+    {
+      "id": "motion",
+      "text": "Captured Ø38 continuous swivel and double-supported Ø6 hinge folding 0–180° with nail access, Ø25 opening and 4–5 mm band",
+      "source": {
+        "reference": "README.md#brief",
+        "statement": "Captured Ø38 continuous swivel and double-supported Ø6 hinge folding 0–180° with nail access, Ø25 opening and 4–5 mm band"
+      },
+      "acceptance_criteria": []
+    },
+    {
+      "id": "kit",
+      "text": "All printed, positive retainers, replaceable friction, separate print bodies",
+      "source": {
+        "reference": "README.md#brief",
+        "statement": "All printed, positive retainers, replaceable friction, separate print bodies"
+      },
+      "acceptance_criteria": []
+    }
+  ]
+}

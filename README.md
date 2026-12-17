@@ -151,6 +151,12 @@ Standalone mechanical study comparing an upright catch (`A`) vs. a flat lower-tr
 
 ### 3. Unprinted Prototypes & Calibration Objects
 
+#### P3 detachable finger ring — [bench guide](model/phone_ring/README.md)
+Fully printed folding ring and captive swivel on a 163 × 77 × 3 mm test plate. Keep valuable loads off the fixture.
+- **Print** the [PETG kit](model/phone_ring/phone_ring.step) ([STL](model/phone_ring/phone_ring.stl)) and dry-fit before adding [TPU washers](model/phone_ring/friction.step) ([STL](model/phone_ring/friction.stl)).
+- **Test pieces** N/A. **Final object** Unknown. CAD and slicing checked, awaiting physical retention and motion tests.
+- [Provenance](model/phone_ring/README.md#source-and-attribution)
+
 #### Physical-analysis phone stand (V3) — [`model/analysis_phone_stand/`](model/analysis_phone_stand/README.md)
 Compact `105 × 140 mm` fully printed pedestal phone stand with a concealed three-angle (`45°`/`60°`/`75°`) spring-latch lock.
 - **Action / Print:** Unprinted prototype — [`phone_stand_v3.step`](model/analysis_phone_stand/phone_stand_v3.step) ([`.stl`](model/analysis_phone_stand/phone_stand_v3.stl)) + optional TPU feet [`phone_stand_v3_feet.step`](model/analysis_phone_stand/phone_stand_v3_feet.step) ([`.stl`](model/analysis_phone_stand/phone_stand_v3_feet.stl)). Ignore rejected `V1`/`V2`.
