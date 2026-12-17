@@ -35,6 +35,15 @@
         "statement": "Mount, remove and pocket the complete ring module as one unit without handling any loose parts"
       },
       "acceptance_criteria": []
+    },
+    {
+      "id": "dust",
+      "text": "Try a print-in-place hinge and protect attached and detached mechanisms from dust without exposed tabs or dirt traps",
+      "source": {
+        "reference": "README.md#brief",
+        "statement": "Try a print-in-place hinge and protect attached and detached mechanisms from dust without exposed tabs or dirt traps"
+      },
+      "acceptance_criteria": []
     }
   ]
 }

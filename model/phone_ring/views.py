@@ -12,8 +12,8 @@ import mechanism as m
 
 OUT = Path(__file__).parent/'renders'
 INK, TEAL, LIGHT = '#112e43', '#007a79', '#f2f6f8'
-COLORS = dict(frame='#b3c6d2', flange='#506e87', bezel='#234764', swivel='#3898a6',
-              ring='#0aa392', axle='#ffb544', left='#b1558b', right='#b1558b', pad='#b1558b')
+COLORS = dict(frame='#aebfce', cap='#ae5087', bezel='#234764', swivel='#417b9a',
+              ring='#00a586', yoke='#e98836')
 
 
 def scene(fig, rect, parts, direction, center, height):
@@ -76,84 +76,132 @@ def page(height, title, subtitle):
     return fig
 
 
-def assembled(parts):
-    fig = page(9,'P4    /    Detachable finger ring','163 × 77 × 3 mm test plate     •     Ø60 mm clear window plus key slots     •     Bench prototype')
-    views = [
-        ((.015,.115,.62,.75),m.pose(parts,83,51),(1,-.68,.78),(0,0,12),137,'Open    /    Ø25 mm finger opening'),
-        ((.65,.54,.33,.32),m.pose(parts,0,20),(.7,-1,.87),(0,3,10),69,'Folded    /    4.8 mm band'),
-        ((.65,.115,.33,.32),parts,(.25,-.45,-1),(0,0,-4),82,'Inside    /    leave both clips installed')]
-    for rect,pose,direction,center,height,title in views:
-        _,_,window = scene(fig,rect,pose,direction,center,height)
-        window.Finalize()
-        fig.text(rect[0]+rect[2]/2,rect[1]-.045,title,ha='center',color=INK,weight='bold',fontsize=13)
+def panel(fig,rect,p,direction,center,height,title):
+    _,_,window = scene(fig,rect,p,direction,center,height)
+    window.Finalize()
+    fig.text(rect[0]+rect[2]/2,rect[1]-.033,title,ha='center',color=INK,weight='bold',fontsize=12)
+
+
+def assembled(p):
+    fig = page(9,'P5    /    Enclosed swivel and captive hinge',
+               'Flat 163 × 77 × 3 mm TPU test plate     •     PETG loop and carrier     •     Unprinted bench prototype')
+    panel(fig,(.01,.13,.62,.72),m.pose(p,80,46),(1,-.68,.78),(0,0,12),137,'Open    /    Ø25 mm finger opening')
+    panel(fig,(.65,.54,.33,.32),m.pose(p,180,25),(.7,-1,.87),(0,-2,10),76,'Folded    /    4 mm band')
+    panel(fig,(.65,.13,.33,.32),p,(.25,-.45,-1),(0,0,-4),89,'Inside    /    flush TPU cap')
     fig.savefig(OUT/'assembled.png',dpi=145)
 
 
-def exploded(parts):
-    fig = page(13,'P4    /    Module assembly    /    service only','Plate omitted    •    Dimensions in mm     •     PETG structure and clips     •     Optional TPU washers in purple')
-    shifts = dict(frame=(0,0,0),flange=(0,0,-36),south=(0,0,-63),north=(0,0,-63),
-                  pad=(0,0,31),swivel=(0,0,45),bezel=(0,0,86),ring=(0,0,108),
-                  axle=(-58,0,108),latch=(26,0,108),left=(-14,0,108),right=(14,0,108))
-    display = {key:part.translate(shifts[key]) for key,part in m.pose(parts,78,0).items() if key != 'frame'}
-    ax,project,window = scene(fig,(0,.03,1,.89),display,(.22,-1,.33),(0,0,46),259)
-    for side,y,point,label,detail in [
-        (1,.933,(0,5,162),'Finger ring','Ø25 inside  /  4.8 section'),
-        (0,.878,(-58,0,123.8),'Hinge pin','Ø6  /  head on left'),
-        (1,.816,(43,0,123.8),'Short clip','Slide across the pin'),
-        (0,.762,(-22,0,123.8),'Two thrust washers','1.0  /  1.2  /  1.4 each'),
-        (1,.669,(23,-15,92),'Front bezel','Ø59.4 pilot  /  two ears'),
-        (0,.566,(-17,-7,56),'Swivel','Ø38 journal  /  Ø45 foot'),
-        (1,.459,(15,-4,35),'Friction washer','1.4  /  1.6  /  2.0'),
-        (1,.226,(22,-17,-35),'Inside flange','70 wide  /  2.8 thick'),
-        (0,.09,(-7,-26,-67),'Two long clips','Keep both fitted for removal')]:
-        text_x,lead = (.735,.718) if side else (.039,.277)
-        anchor = project(point)
-        ax.annotate('',xy=anchor,xytext=(lead,y),textcoords='axes fraction',
-                    arrowprops=dict(arrowstyle='-',color='#547184',lw=1.1))
-        ax.plot(*anchor,'o',ms=5,color='#ffad3b',mec='white')
-        ax.text(text_x,y+.004,label,transform=ax.transAxes,color=INK,fontsize=14,weight='bold')
-        ax.text(text_x,y-.021,detail,transform=ax.transAxes,color=TEAL,fontsize=11)
+def exploded(p):
+    fig = page(10,'P5    /    Assemble once, from the back',
+               'Keep the green loop and orange carrier together. The plate goes on last.')
+    offsets = dict(yoke=3,ring=3,swivel=75,bezel=108,cap=-20)
+    display = {k:p[k].translate((0,0,v)) for k,v in offsets.items()}
+    # Display ordering is separated for part recognition.
+    ax,project,window = scene(fig,(.015,.075,.62,.82),display,(.43,-1,.37),(0,0,51),180)
+    for y,point,title,detail in [
+        (.53,(0,-3,57),'01   Free the printed hinge','Flex gently. Keep the loop upright.'),
+        (.285,(15,0,16),'02   Orange carrier','Feed the loop up through the blue rotor.'),
+        (.675,(19,0,78),'03   Ø38 rotor','Slide both up into the navy housing.'),
+        (.865,(28,0,110),'04   Rigid flange','The wide face stays inside the plate.'),
+        (.10,(17,0,-24),'05   TPU back cap','Seat its bead all around the groove.')]:
+        pt = project(point)
+        ax.annotate('',xy=pt,xytext=(.99,y),textcoords='axes fraction',
+                    arrowprops=dict(arrowstyle='-',color='#547184',lw=1.2))
+        ax.plot(*pt,'o',ms=5,color='#ffad3b',mec='white')
+        fig.text(.65,.075+y*.82,title,fontsize=15,color=INK,weight='bold')
+        fig.text(.65,.04+y*.82,detail,fontsize=12,color=TEAL)
     window.Finalize()
     fig.savefig(OUT/'exploded.png',dpi=145)
 
 
-def removal(parts):
-    fig = page(8.7,'P4    /    Remove the ring as one unit',
-               'Work over a padded surface with the inside accessible.    Leave all three orange clips locked.')
-    upright = m.pose(parts,90,0)
-    panels = [
-        ((.025,.42,.3,.43),upright,(0,-.08,1),(0,0,0),101,
-         '1   Stand the loop upright','Push the two plate tabs apart.'),
-        ((.35,.42,.3,.43),m.removal(parts,29),(.34,-1,.29),(0,0,-6),103,
-         '2   Slide toward the inside','Hold the tabs clear until the ears pass.'),
-        ((.675,.42,.3,.43),{'frame':parts['frame']},(.1,-.42,1),(0,0,0),107,
-         '3   Release the tabs','Only the plate remains.   Ø60 clear.')]
-    for index,(rect,pose,direction,center,height,title,detail) in enumerate(panels):
-        ax,project,window = scene(fig,rect,pose,direction,center,height)
-        if index < 2:
-            arrows = [((sign*m.PUSH_X,sign*27,3),(sign*m.PUSH_X,sign*43,3))
-                      for sign in (-1,1)] if index == 0 else [((41,0,11),(41,0,-27))]
-            for start,end in arrows:
-                ax.annotate('',xy=project(end),xytext=project(start),
-                            arrowprops=dict(arrowstyle='-|>',lw=3,color='#bd294f',mutation_scale=21))
-        window.Finalize()
-        x = rect[0]+rect[2]/2
-        fig.text(x,.385,title,ha='center',color=INK,weight='bold',fontsize=14)
-        fig.text(x,.352,detail,ha='center',color=TEAL,fontsize=11)
-    folded = m.pose(parts,0,0)
+def removal(p):
+    fig = page(9,'P5    /    Peel the plate, keep the module whole',
+               'Expose the inside first. Support the rigid flange and work over padding. Reverse the sequence to install.')
+    released = m.removal(p,25)
+    for i,(parts,direction,center,height,title,detail) in enumerate([
+        (p,(.4,-1,.7),(0,0,13),114,'1    Stand the loop up','Start at one narrow side of the oval.'),
+        (released,(.35,-1,.25),(0,0,-5),108,'2    Peel over the ridge','Guide the housing toward the inside.'),
+        ({'frame':p['frame']},(0,-.3,1),(0,0,0),111,'3    Let the rim relax','Only the open 60 × 68 mm plate stays.')]):
+        left = .015+.33*i
+        panel(fig,(left,.46,.31,.39),parts,direction,center,height,title)
+        fig.text(left+.155,.392,detail,ha='center',fontsize=11,color=TEAL)
+    folded = m.pose(p,180,0)
     del folded['frame']
-    for left,view in [(.02,(.55,-1,.82)),(.31,(.4,-1,-1.2))]:
-        _,_,window = scene(fig,(left,.015,.29,.30),folded,view,(0,3,6),67)
-        window.Finalize()
-    fig.text(.62,.24,'Pocket together',fontsize=17,color=INK,weight='bold')
-    fig.text(.62,.17,'Flange, bezel, swivel, loop and axle',fontsize=13,color=TEAL)
-    fig.text(.62,.12,'Both long clips and the short pin clip',fontsize=13,color=TEAL)
-    fig.text(.62,.07,'All installed TPU washers inside the joints',fontsize=13,color=TEAL)
+    for left,d in [(.02,(.55,-1,.9)),(.31,(.5,-1,-1.45))]:
+        panel(fig,(left,.075,.29,.265),folded,d,(0,-3,6),63,
+              'Pocket together' if left<.1 else 'No keeper to remove')
+    fig.text(.63,.29,'Press the navy housing only',fontsize=16,color=INK,weight='bold')
+    fig.text(.63,.212,'Leave the cap seated. The rotor, carrier\nand loop stay inside the same assembly.',fontsize=12,color=TEAL)
+    fig.text(.63,.104,'Middle view shows clearance with the rim\nexpanded evenly. Actual peeling is local.',fontsize=12,color=TEAL)
     fig.savefig(OUT/'removal.png',dpi=145)
 
 
+def section(fig,rect,p,xlim,zlim):
+    import cadquery as cq
+    ax = fig.add_axes(rect)
+    ax.set_aspect('equal')
+    ax.set(xlim=xlim,ylim=zlim)
+    ax.axis('off')
+    for name,part in p.items():
+        cut = cq.Workplane('XZ').newObject([part.val()]).section()
+        for face in cut.faces().vals():
+            for wire,colour in [(face.outerWire(),COLORS[name])]+[(w,LIGHT) for w in face.innerWires()]:
+                pts = wire.sample(.006)[0]
+                ax.fill([v.x for v in pts],[v.z for v in pts],color=colour,lw=0)
+    return ax
+
+
+def details(p,paths):
+    from matplotlib.collections import LineCollection
+    fig = page(9,'P5    /    Print the hinge in place',
+               'No inserted pin     •     Two opposed PETG cones     •     Pale gaps are clearance, not support material')
+    section(fig,(.025,.51,.58,.36),p,(-18,18),(6,24))
+    fig.text(.65,.78,'Through the pivot axis',fontsize=16,weight='bold',color=INK)
+    fig.text(.65,.60,'Orange carrier   /   green barrel\n\nØ6 at each socket mouth\n0.60 mm end gap\n0.70 mm radial cone clearance\n0.49 mm normal to the slope',fontsize=13,color=TEAL)
+    for idx,layer in enumerate((12,27,43)):
+        ax = fig.add_axes((.03+idx*.325,.11,.29,.33))
+        ax.set(xlim=(3,14),ylim=(-4.9,4.9))
+        ax.set_aspect('equal')
+        ax.axis('off')
+        fig.canvas.draw()
+        scale = ax.get_window_extent().width*72/fig.dpi/11
+        for fixed,name in [(True,'yoke'),(False,'ring')]:
+            rows = paths[layer,fixed]
+            ax.add_collection(LineCollection([[(x,y),(u,v)] for x,y,u,v,w in rows],
+                              linewidths=[w*scale for *_,w in rows],colors=COLORS[name],capstyle='round'))
+        fig.text(.175+idx*.325,.075,f'Orca layer {layer}   /   Z {layer*.2:.1f} mm',ha='center',weight='bold',color=INK,fontsize=12)
+    fig.text(.5,.02,'Right pivot in bed plan. Stroke widths use Orca metadata. Stringing and actual separation require a print.',
+             fontsize=11,ha='center',color=TEAL)
+    fig.savefig(OUT/'hinge.png',dpi=145)
+
+    fig = page(8,'P5    /    Where lint can still enter',
+               'Axial CAD section    •    The paths turn behind the faces. Moving seams remain open to fine dust.')
+    ax = section(fig,(.015,.40,.97,.45),p,(-39,39),(-8,12))
+    for label,pt,loc in [('Rotor',(-19.15,7.4),(-23,11)),('Carrier',(16.6,7.8),(19,11)),
+                         ('Plate',(30,3),(34,10)),('Cap',(-22.65,-5.4),(-29,-7.6))]:
+        ax.annotate(label,xy=pt,xytext=loc,ha='center',color='#bf2951',fontsize=12,weight='bold',
+                    arrowprops=dict(arrowstyle='->',color='#bf2951',lw=1.6))
+    for left,title,detail in [
+        (.04,'Rotor and carrier','0.30 mm radial journal gap\n3.2 mm shoulder overlap\n0.45 mm at the carrier ends'),
+        (.37,'Plate and flange','0.25 mm pilot gap on axes\n1.25 mm ridge interference\nOpen window when detached'),
+        (.69,'Inside face','0.30 mm cap skirt gap\n1.0 mm radial bead capture\nNo rear pin or through hole')]:
+        fig.text(left,.30,title,fontsize=15,weight='bold',color=INK)
+        fig.text(left,.15,detail,fontsize=12,color=TEAL,linespacing=1.4)
+    fig.text(.04,.046,'Navy housing   /   blue rotor   /   orange carrier   /   green loop   /   purple cap   /   grey plate',
+             fontsize=12,color=INK)
+    fig.savefig(OUT/'dust.png',dpi=145)
+    with matplotlib.rc_context({'svg.fonttype':'none','svg.hashsalt':'P5'}):
+        svg = OUT/'release.svg'
+        fig.savefig(svg,metadata={'Date':None})
+        svg.write_text(''.join(line.rstrip()+'\n' for line in svg.read_text().splitlines()))
+
+
 if __name__ == '__main__':
+    import sys
+    from model.phone_ring.hinge_paths import from_report
+    paths = from_report(sys.argv[1])
     geometry = m.parts()
     assembled(geometry)
     exploded(geometry)
     removal(geometry)
+    details(geometry,paths)
