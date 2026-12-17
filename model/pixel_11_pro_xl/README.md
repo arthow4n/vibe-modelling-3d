@@ -2,7 +2,7 @@
 
 ## At a Glance
 
-**Revision 2 · Print the two end coupons first.** The earlier full print seemed to seat in the owner's case, but the top hole and all bottom openings missed. These revised locations are photo estimates awaiting a physical trial. Body, camera and key geometry are unchanged. Do not repeat the earlier print for port alignment.
+**Revision 2 · Print the two end coupons first.** The earlier full print seemed to seat in the owner's case, but the top hole and all bottom openings missed. The owner printed one revision 2 coupon and confirmed its openings lined up with the case. The tested end was not specified, so this does not verify both ends or the revised full print. Body, camera and key geometry are unchanged. Do not repeat the earlier print for port alignment.
 
 | Part | Primary file | Matching mesh | Orientation guide |
 | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Both ends retain the full 76.5 mm width. Their 20 mm length covers each R12.5 co
 | --- | --- | --- | --- |
 | Earlier external model | Yes | Purchased print, revision unknown | Fit failed. Date, printer, material, orientation, profile and scale unknown. |
 | Previous trial | Yes | [In-house exterior reference STEP](https://github.com/arthow4n/vibe-modelling-3d/blob/9f025d3a72307709f4b44171357f2917449bf285/model/pixel_11_pro_xl/pixel_11_pro_xl.step) | 2026-12-17: The user printed the reconstruction, tried it in a phone case, and reported that it seemed to fit. Exact print input, printer, material, orientation, slicer profile and scale were not reported. The owner later reported misalignment of the top hole and every bottom opening. Direction, amount, case model and clearances unknown. |
-| Test piece(s) | Unknown | [Top](top_coupon.step) and [bottom](bottom_coupon.step) | Revision 2 sliced, registration in the case unverified. Full revision 2 also untested. |
+| Test piece(s) | Partial | [Top](top_coupon.step) and [bottom](bottom_coupon.step), revision 2 (`c13c903`) | 2026-12-17: The owner printed one coupon. It seated in the phone case, and the owner confirmed its openings were in the right places relative to the case apertures. The tested end, print settings and measured clearances were not reported. This does not verify both coupons or the revised full model. |
 | Final printable object(s) | N/A | None | This is an exterior reference, not a finished phone case or accessory. |
 
 ## Dimensions and limits
@@ -44,7 +44,7 @@ All distances in mm. Looking at the **back**, X increases right, Y up. XY origin
 | Top microphone | Estimated X −25 ± 1.2, diameter 1.3 ± 0.4. |
 | All end marks | Estimated Z 4.5 ± 0.6. The 0.6 recess is a visual aid. Internal depths, top speaker slit, SIM details and regional differences unknown or omitted. |
 
-See [end photographs, orientation, projection checks and prior values](notes/end_alignment.md). The owner's report establishes a failed alignment trial. It gives no measured correction. Final fit needs physical confirmation of the end positions, cross-section, controls and island root and crown.
+See [end photographs, orientation, projection checks and prior values](notes/end_alignment.md). The earlier print established an alignment failure; the later revision 2 report confirms local alignment on one unspecified end, not measured coordinates. Final fit needs physical confirmation of the end positions, cross-section, controls and island root and crown.
 
 ## Reconstruction evidence
 
