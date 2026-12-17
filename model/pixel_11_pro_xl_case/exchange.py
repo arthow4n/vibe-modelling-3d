@@ -21,5 +21,5 @@ def delivered():
         "case": case.rotate((0, 0, 0), (0, 1, 0), 180),
         "guard": guard.translate((0, shell.BAR_Y-106, -shell.GUARD_SEAT-shell.FOOT)),
         "carrier": disc.translate((24, 0, grip.Z0)),
-        "hoop": loop.translate((-37, 10, grip.AXIS-grip.BOTTOM)),
+        "hoop": loop.translate((-37, 15.8, grip.AXIS-grip.BOTTOM)),
     }

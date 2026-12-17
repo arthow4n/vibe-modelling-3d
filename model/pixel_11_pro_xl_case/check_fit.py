@@ -62,6 +62,9 @@ def controls():
         assert phone.isInside((-38.74, y, -7.2))
         assert not case.isInside((-38.94, y, -7.2))
         assert all(case.isInside((-x, y, -7.2)) for x in (39, 39.5, 40, 40.6))
+        for z in (-9, -5.4):
+            assert not case.isInside((-39.44, y, z))
+            assert case.isInside((-39.48, y, z))
 
 
 def optics():
@@ -69,6 +72,11 @@ def optics():
     assert guard.distance(body("phone")) >= .49
     for direction in (-1, 1):
         catches(guard.translate((0, 0, direction*.4)), body("case"))
+    # Tolerance for lateral misregistration in each direction at the seated depth.
+    for dx, dy in ((.3, 0), (-.3, 0), (0, .3), (0, -.3)):
+        moved = guard.translate((dx, dy, 0))
+        clear(moved, body("case"))
+        clear(moved, body("phone"))
     # Outward cone envelope around the entire capsule at the nominal crown.
     # Piecewise constant supersets, slope 2.2 (~65.6 degrees off normal).
     for step in range(10):
@@ -78,7 +86,7 @@ def optics():
     for y in (55.45-15, 55.45+15):
         assert guard.isInside((0, y, 1.48))
     assert body("phone").isInside((0, 55.45, .59))
-    # For photography park the short fold with its crown toward the bottom.
+    # For photography park the fold with its crown toward the bottom.
     parked = body("hoop").rotate((0,0,0), (0,0,1), 180)
     for start, z in ((.6, 1.5), (1.5, 3), (3, 6), (6, 8), (8, 10)):
         # Conservative bands covering everything outward from the nominal crown.
@@ -94,7 +102,7 @@ def optics():
 
 def mounting():
     case, carrier = body("case"), body("carrier")
-    clear(case, fit.disk(24.99, -14, 1).val())
+    clear(case, fit.disk(18.19, -14, 1).val())
     assert body("phone").distance(carrier) > .59
     clear(carrier.translate((0, 0, -.29)), case)
     catches(carrier.translate((0, 0, -.35)), case)
@@ -104,15 +112,15 @@ def mounting():
         assert pad.cut(case).Volume() < 1e-6 and pad.cut(shifted).Volume() < 1e-6
     # Passage with empty case, relaxed flange seat and prescribed local
     # expansion of the TPU web. No material or snap-force model.
-    expanded = case.cut(fit.disk(26, -fit.WEB-.01, 1).val())
+    expanded = case.cut(fit.disk(19.2, -fit.WEB-.01, 1).val())
     upright = grip.folded(body("hoop"), 90)
     for travel in (0, .3, 1, 2, 3, 5, 9, 14, 22, 32, 42, 55):
         for part in (carrier, upright):
             clear(part.translate((0, 0, -travel)), expanded)
     # Only the upright hoop should be threaded through the opening.
     clear(upright.translate((0, 0, -18)), case)
-    # The whole upright loop fits within radius 19.2 at all axial offsets.
-    assert upright.cut(fit.disk(19.2, -2, 41).val()).Volume() < 1e-6
+    # The whole upright loop fits within radius 17.5 at all axial offsets.
+    assert upright.cut(fit.disk(17.5, -2, 41).val()).Volume() < 1e-6
     catches(body("hoop").translate((0, 0, -5)), case)
 
 
@@ -127,10 +135,10 @@ def bearing():
 
     seat, disc = shoulder(case), shoulder(carrier)
     patch = seat.intersect(disc)
-    assert abs(patch.Area() - pi*(35.35**2-25.25**2)) < .01
-    assert patch.Area() > 2*pi*(34.7**2-30**2), "Flat area below twice V2"
+    assert abs(patch.Area() - pi*(35.35**2-18.45**2)) < .01
+    assert patch.Area() > 1.48*pi*(35.35**2-25.25**2), "Flat area below 1.48 times V3"
     # Full-thickness land and overlap even at lateral travel, all azimuths.
-    land = fit.disk(35.04, -1.4, 0).cut(fit.disk(25.26, -2, 1)).val()
+    land = fit.disk(35.04, -1.4, 0).cut(fit.disk(18.46, -2, 1)).val()
     assert land.cut(case).Volume() < 1e-6
     for sign in (-1, 1):
         offset = carrier.translate((sign*.30, 0, 0))
@@ -143,7 +151,7 @@ def bearing():
             return shape.rotate((0,0,0), (0,0,1), azimuth)
         tilted = turn(carrier.rotate((0,0,-1.4), (0,1,-1.4), -.5))
         assert tilted.distance(phone) > .28
-        for r in (26, 30, 34):
+        for r in (21, 26, 30, 34):
             for sign in (-1, 1):
                 pad = turn(cq.Workplane("XY", origin=(sign*r,0,-1.32)).box(.6, 4, .12).val())
                 assert pad.cut(case).Volume() < 1e-6

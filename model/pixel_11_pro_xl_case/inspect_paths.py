@@ -37,7 +37,7 @@ def separation(paths, index, boundary):
 def section(paths, y, left, right, layers):
     counts, widths = [], []
     for i in layers:
-        hits = [w for x,a,u,b,z,w,_ in paths if z == i/5 and w >= .38 and min(a,b) <= y < max(a,b)
+        hits = [w for x,a,u,b,z,w,_ in paths if z == i/100 and w >= .38 and min(a,b) <= y < max(a,b)
                 and left < x+(u-x)*(y-a)/(b-a) < right]
         assert len(hits) >= 2, (i, y, hits)
         counts.append(len(hits))
@@ -45,25 +45,36 @@ def section(paths, y, left, right, layers):
     print("Y, min/max strokes, widths", y, min(counts), max(counts), min(widths), max(widths))
 
 
-def review(flex, rigid):
+def roofs(paths, x0, y0):
+    """Longest X move Orca marks as an overhang wall at each lower opening."""
+    for dx, limit in ((-17.5, 4), (0, 7), (17.5, 4)):
+        span = max(abs(u-x) for x,y,u,v,z,w,r in paths if r == "Overhang wall"
+                   and abs((x+u)/2-x0-dx) < 7 and abs(y-y0) < 3 and z > 9)
+        print("Lower opening, longest X move", dx, span)
+        assert span < limit
+
+
+def review(flex, rigid, trial):
     tpu = read(flex, "pixel_11_pro_xl_case")
     petg = read(rigid, "ring")
+    roofs(tpu, 134.8, 33)
+    roofs(read(trial, "trial"), 128.8, 68)
     separation(tpu, 1, 201)
     separation(petg, 0, 154)
-    # Fixed plate datums from the V3 bed arrangements. Check every key and
+    # Fixed plate datums from the V4 bed arrangements. Check every key and
     # the narrow ends of the camera neck, including the first layer.
     for y in (28.95, 10.4, .4):
-        section(tpu, 115.2+y, 173, 176, range(28, 46))
+        section(tpu, 115.2+y, 173, 176, range(564, 901, 16))
     for left in (95.7, 170):
-        section(tpu, 221.2, left, left+4, range(1, 21))
+        section(tpu, 221.2, left, left+4, range(20, 401, 16))
     for left in (156, 187):
-        section(petg, 127, left, left+6, range(1, 21))
+        section(petg, 127, left, left+6, range(20, 401, 20))
     # Limit the step to about half a line along the +X retaining ramp.
     # Earlier stepped lead jumped .506 mm in one .2 layer at this section.
     edge = []
     for i in range(13, 20):
         edge.append(max(a+(b-a)*(135-y)/(v-y) for a,y,b,v,z,w,r in petg
-                        if z == i/5 and min(y,v) <= 135 < max(y,v) and 135 < a < 141))
+                        if z == i/5 and min(y,v) <= 135 < max(y,v) and 128 < a < 135))
     step = max(b-a for a,b in zip(edge, edge[1:]))
     assert step < .25, step
     print("Largest outward step at rim witness", step)
@@ -81,7 +92,7 @@ def review(flex, rigid):
         else:
             for z in (7.8, 8.0):
                 span = sections[z]
-                gap = min(a for a,b in span if a > 129.2) - max(b for a,b in span if a < 129.2)
+                gap = min(a for a,b in span if a > 135) - max(b for a,b in span if a < 135)
                 assert gap > 4.7, (x,z,gap)
                 print("Socket X, Z, nominal open span", x,z,gap)
 

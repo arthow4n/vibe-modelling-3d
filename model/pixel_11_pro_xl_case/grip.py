@@ -4,7 +4,7 @@ from model.pixel_11_pro_xl_case import interface as fit
 
 DECK = 1.8
 AXIS = DECK + 3.25
-Y = -5.8
+Y = 0.
 INNER, BAND, ARM = 13.1, 4.2, 16.4
 OUTER = INNER + BAND
 PLAY, PIN, RADIAL, ENGAGE = .28, 2.3, .24, 2.35
@@ -63,4 +63,4 @@ def folded(loop, angle):
 def plate():
     return (cq.Assembly(name="rigid")
             .add(carrier(), name="carrier", loc=cq.Location((-24, 0, -Z0)))
-            .add(hoop(), name="hoop", loc=cq.Location((37, -10, BOTTOM-AXIS))))
+            .add(hoop(), name="hoop", loc=cq.Location((37, -15.8, BOTTOM-AXIS))))

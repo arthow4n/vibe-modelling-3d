@@ -15,9 +15,10 @@ END = H / 2 + GAP + WALL
 BAR_Y = 55.45
 KEY_Z = GLASS - 4.7
 KEYS = ((28.95, 12.2), (5.4, 21.3))
-KEY_AIR = .22
+KEY_AIR, SKIN = .22, .84
 PORT_Z = GLASS - 4.5
 GUARD_SEAT, FOOT, RISE = 1.7, 1.2, 4.4
+GUARD_GAP = .35
 WINDOW = 3.0  # parallel offset from camera capsule
 
 
@@ -26,18 +27,18 @@ def capsule(offset, bottom, top):
             .slot2D(69.5 + 2*offset, 24.6 + 2*offset).extrude(top-bottom))
 
 
-def ledge(bottom, top, width):
+def ledge(bottom, top, width, gap=0):
     # Keep the flange clear of both phone rails.
     limit = cq.Workplane("XY", origin=(0, BAR_Y, 0)).box(width, 50, 20)
-    return capsule(4.7, bottom, top).intersect(limit)
+    return capsule(4.7-gap, bottom, top).intersect(limit)
 
 
 def guard():
     """Inside face down in its own print coordinates, +Z toward table."""
-    base = ledge(0, FOOT, 75.9).edges("|Z").fillet(.5)
-    neck = capsule(WINDOW-.2, FOOT-.2, RISE)
-    bead = (capsule(WINDOW+.7, GUARD_SEAT+FOOT-.1, RISE).edges("<Z").chamfer(.9)
-            .edges(">Z").fillet(.6))
+    base = ledge(0, FOOT, 76.3-2*GUARD_GAP, GUARD_GAP).edges("|Z").fillet(.5)
+    neck = capsule(WINDOW-GUARD_GAP, FOOT-.2, RISE)
+    bead = (capsule(WINDOW+.55, GUARD_SEAT+FOOT, RISE).edges("<Z").chamfer(.9)
+            .edges(">Z").fillet(.45))
     rim = base.union(neck).union(bead).cut(capsule(1.35, -1, 6))
     inner = cq.selectors.NearestToPointSelector((0, BAR_Y-13.65, RISE))
     return rim.edges(inner).chamfer(1.05)
@@ -68,28 +69,33 @@ def build():
              .edges().filter(fit.edge(fit.BORE, fit.WEB)).fillet(fit.LIP)
              .edges().filter(fit.edge(fit.BORE, 0)).chamfer(fit.BED))
 
-    # Recess from the inside only. Separate rounded landmarks for both rocker ends.
+    # Continuous two-line diaphragm with three short raised contact lands.
+    skin_x = SIDE - SKIN
     for y, length in KEYS:
         pocket = (cq.Workplane("YZ", origin=(W/2 - 1, y, KEY_Z))
-                  .slot2D(length + 1.8, 5.6).extrude(1 + .5 + KEY_AIR)
-                  .edges(">X").chamfer(.55))
+                  .rect(length + 4, 7.2).extrude(skin_x - (W/2 - 1))
+                  .edges("|X").fillet(1.6).edges(">X").chamfer(1.1))
         shell = shell.cut(pocket)
-    for y, length in ((KEYS[0][0], 9), (KEYS[1][0]+5, 6), (KEYS[1][0]-5, 6)):
+    for y, length in ((KEYS[0][0], 7), (KEYS[1][0]+5, 5), (KEYS[1][0]-5, 5)):
+        pad = (cq.Workplane("YZ", origin=(W/2+.5+KEY_AIR, y, KEY_Z))
+               .slot2D(length, 2.3).extrude(.65).edges("<X").chamfer(.45))
         bump = (cq.Workplane("YZ", origin=(SIDE-.2, y, KEY_Z))
-                .slot2D(length, 2.4).extrude(.65).edges(">X").fillet(.55))
-        shell = shell.union(bump)
+                .slot2D(length, 2.2).extrude(.6).edges(">X").fillet(.4))
+        shell = shell.union(pad).union(bump)
 
     # Ease into the roofs to shorten TPU bridges without shrinking the plug gauge.
     for x, half, floor, shoulder, crown, flat in (
-        (0, 7, -3.6, 2.6, 4.2, 3.8),
-        (-17.5, 6.8, -2.2, 1.55, 3.2, 3.3),
-        (17.5, 6.8, -2.2, 1.55, 3.2, 3.3)
+        (0, 7, -3.6, 2.6, 4.7, 2.95),
+        (-17.5, 6.8, -2.2, 1.35, 4.25, 1.1),
+        (17.5, 6.8, -2.2, 1.35, 4.25, 1.1)
     ):
         profile = [(-half, floor), (half, floor), (half, shoulder),
                    (flat, crown), (-flat, crown), (-half, shoulder)]
         hole = (cq.Workplane("XZ", origin=(x, -END+4, PORT_Z))
-                .polyline(profile).close().extrude(8).edges("|Y").fillet(.85))
+                .polyline(profile).close().extrude(8).edges("|Y").fillet(.6))
         shell = shell.cut(hole)
-    mic = (cq.Workplane("XY", origin=(25, END, PORT_Z))
-           .box(5.2, 8, 4).edges("|Y").fillet(1.9))
+    mic = (cq.Workplane("XZ", origin=(25, END+3, PORT_Z))
+           .polyline([(-2.6,-2), (2.6,-2), (2.6,1), (.5,3.1),
+                      (-.5,3.1), (-2.6,1)]).close().extrude(8)
+           .edges("|Y").fillet(.65))
     return shell.cut(mic).faces(">Y or <Y").edges("%CIRCLE").fillet(.3)

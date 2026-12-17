@@ -2,7 +2,7 @@
 import cadquery as cq
 
 BACK, WEB, FLANGE_T = 3.4, 1.4, 1.4
-BORE, FLANGE = 25., 35.8  # radii
+BORE, FLANGE = 18.2, 35.8  # radii
 PLAY = .30
 ROOT, LIP, BED = .45, .25, .2
 JOURNAL = BORE - PLAY
