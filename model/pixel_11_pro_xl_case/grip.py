@@ -19,8 +19,9 @@ def shaft(x, length, radius):
 
 
 def carrier():
-    flange = fit.disk(fit.FLANGE, Z0, -fit.WEB).edges("<Z").chamfer(.3).edges(">Z").fillet(.3)
+    flange = fit.disk(fit.FLANGE, Z0, -fit.WEB).edges("<Z").chamfer(.3).edges(">Z").fillet(fit.ROOT)
     body = flange.union(fit.disk(fit.JOURNAL, -fit.WEB, DECK))
+    body = body.edges().filter(fit.edge(fit.JOURNAL, -fit.WEB)).fillet(fit.LIP)
     # One short lead, expanded by rolling the free TPU edge over it.
     lead = fit.BEAD - fit.JOURNAL
     stop = (fit.disk(fit.BEAD, .1 - (fit.BORE-fit.JOURNAL), DECK)

@@ -5,12 +5,13 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.colors import to_rgb
+import cadquery as cq
 import vtk
 from vtk.util.numpy_support import vtk_to_numpy
 
 from model.pixel_11_pro_xl_case.assembly import installed
 
-OUT = Path(__file__).parent/"renders/v2"
+OUT = Path(__file__).parent/"renders/v3"
 INK, TEAL, LIGHT = '#112e43', '#007a79', '#f2f6f8'
 COLORS = dict(case="#2a6d76", guard="#38b7ad", phone="#394451", carrier="#e38a40", hoop="#ffe3a5")
 
@@ -86,19 +87,54 @@ def posed(fold, spin, *, bare=False):
     return {n: entry.obj for n, entry in scene.objects.items() if entry.obj is not None}
 
 
+def section():
+    """Sample true XZ sections through the rotation axis, right-hand half."""
+    fig = page(7.4, 'V3    /    What holds the ring in',
+               'Radial cut through the right edge of the swivel     •     Outside up     •     Dimensions in mm')
+    ax = fig.add_axes((.035,.13,.93,.70))
+    ax.set(xlim=(18,39.5), ylim=(-5.4,3.5), aspect="equal")
+    ax.axis('off')
+    pieces = posed(90, 0)
+    for name in ("phone", "case", "carrier"):
+        sectioned = cq.Workplane("XZ").add(pieces[name].val()).section()
+        for wire in sectioned.wires().vals():
+            pts, _ = wire.sample(.003)
+            ax.fill([v.x for v in pts], [v.z for v in pts], color=COLORS[name], ec=INK, lw=.7)
+    def label(x, z, text, color=INK):
+        ax.text(x, z, text, color=color, ha="center", va="center", weight="bold", fontsize=13)
+    label(21.5, .23, 'PETG swivel')
+    label(31.0, -.70, 'TPU seat   /   1.4', 'white')
+    label(30.3, -2.10, 'Hidden PETG flange   /   1.4')
+    label(31, -4.32, 'Phone', 'white')
+    label(22, -3.11, '0.6 gap')
+    label(21.5, 3.16, 'Pull')
+    ax.annotate('', xy=(21.5,2.87), xytext=(21.5,1.03),
+                arrowprops=dict(arrowstyle='-|>',lw=2.6,color=INK))
+    for x in (25.25,35.35):
+        ax.plot([x,x], [-1.4,1.79], '--', color=INK, lw=1.1)
+    ax.annotate('', xy=(25.25,1.73), xytext=(35.35,1.73),
+                arrowprops=dict(arrowstyle='<->',lw=1.6,color=INK))
+    label(30.3, 2.23, '10.1 flat overlap when centred')
+    ax.plot([25.25,35.35],[-1.4,-1.4],lw=3.5,color='#fff0aa')
+    fig.text(.05,.068,'Yellow line   /   The wide flange bears on the underside of the teal lip. Push inward with the phone removed.',
+             fontsize=12,color=INK)
+    fig.savefig(OUT/'section.png',dpi=145)
+    fig.savefig(OUT/'section.svg')
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    fig = page(9, 'Pixel 11 Pro XL    /    V2 fit trial',
-               'Teal TPU shell and camera guard     •     Orange PETG swivel and cream PETG hoop     •     Grey phone reference')
+    section()
+    fig = page(9.6, 'Pixel 11 Pro XL    /    V3 rotating grip',
+               'Teal TPU shell and guard     •     Orange PETG swivel and cream PETG hoop     •     Grey phone reference')
     for i, (objects, direction, caption) in enumerate((
-        (posed(0,0,bare=True), (-.56,-.56,-1), '01    Closed controls and screen lip'),
-        (posed(0,0,bare=True), (.2,-.25,1), '02    Guard fitted, module out'),
-        (posed(0,0), (.22,-.25,1), '03    Folded'),
-        (posed(90,32), (.85,-.6,1), '04    Open and turned'))):
-        panel(fig,(.25*i,.12,.25,.74),objects,direction,(0,0,-3),184,caption)
+        (posed(0,180), (.28,-.35,1), '01    Folded toward the bottom'),
+        (posed(90,32), (.89,-.66,1), '02    Open and turned'),
+        (posed(0,0,bare=True), (-.32,-.32,1), '03    Removed   /   Ø50 opening'))):
+        panel(fig,(i/3,.113,.333,.75),objects,direction,(0,0,-3),181,caption)
     fig.savefig(OUT/'assembled.png',dpi=140)
     fig = page(8, 'Mount from inside    /    Fit the phone last',
-               'Spread the two arms once to seat the pins. Keep the hoop on the disc during case removal.')
+               'Spread the two arms once to seat the pins. Stand the hoop upright to pass through the Ø50 opening.')
     items = posed(90,0)
     items.pop('phone')
     items['guard'] = items['guard'].translate((0,0,-24))
@@ -109,7 +145,7 @@ def main():
     for name in ('case','guard'):
         items.pop(name)
     items['hoop'] = items['hoop'].translate((0,0,11))
-    panel(fig,(.50,.16,.49,.68),items,(.67,-1,.47),(0,0,-40),80,
+    panel(fig,(.50,.16,.49,.68),items,(.67,-1,.47),(0,0,-40),88,
           'Hinge detail   /   align pins with blind sockets')
     fig.savefig(OUT/'installation.png',dpi=140)
 

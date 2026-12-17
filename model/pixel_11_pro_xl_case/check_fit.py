@@ -1,6 +1,7 @@
 """Registration against the delivered STEP in the assembled rear frame."""
 from itertools import combinations, product
-from math import sqrt
+from math import pi, sqrt
+from model.pixel_11_pro_xl_case.exchange import delivered
 import cadquery as cq
 from model.pixel_11_pro_xl_case.assembly import parts
 from model.pixel_11_pro_xl_case import shell, grip, interface as fit
@@ -15,7 +16,7 @@ def catches(a, b):
 
 
 def body(name):
-    return parts()[name].val()
+    return parts()["phone"].val() if name == "phone" else delivered()[name]
 
 
 def seating():
@@ -93,51 +94,92 @@ def optics():
 
 def mounting():
     case, carrier = body("case"), body("carrier")
-    clear(case, fit.disk(29.99, -14, 1).val())
+    clear(case, fit.disk(24.99, -14, 1).val())
     assert body("phone").distance(carrier) > .59
-    catches(carrier.translate((0, 0, -.3)), case)
+    clear(carrier.translate((0, 0, -.29)), case)
+    catches(carrier.translate((0, 0, -.35)), case)
     shifted = carrier.translate((0, 0, .2))
     for i, j in product((-1, 1), repeat=2):
         pad = cq.Workplane("XY", origin=(i*22.85, j*22.85, -1.3)).box(3, 3, .2).val()
         assert pad.cut(case).Volume() < 1e-6 and pad.cut(shifted).Volume() < 1e-6
     # Passage with empty case, relaxed flange seat and prescribed local
     # expansion of the TPU web. No material or snap-force model.
-    expanded = case.cut(fit.disk(31, -fit.WEB-.01, 1).val())
-    upright = grip.folded(parts()["hoop"], 90).val()
+    expanded = case.cut(fit.disk(26, -fit.WEB-.01, 1).val())
+    upright = grip.folded(body("hoop"), 90)
     for travel in (0, .3, 1, 2, 3, 5, 9, 14, 22, 32, 42, 55):
         for part in (carrier, upright):
             clear(part.translate((0, 0, -travel)), expanded)
-    # The free hoop passes through an unexpanded opening even when upright.
+    # Only the upright hoop should be threaded through the opening.
     clear(upright.translate((0, 0, -18)), case)
+    # The whole upright loop fits within radius 19.2 at all axial offsets.
+    assert upright.cut(fit.disk(19.2, -2, 41).val()).Volume() < 1e-6
+    catches(body("hoop").translate((0, 0, -5)), case)
+
+
+def bearing():
+    case, carrier, phone = map(body, ("case", "carrier", "phone"))
+    # Measure the common planar footprint on the delivered mating faces.
+    def shoulder(part):
+        faces = [f for f in part.Faces() if f.geomType() == "PLANE"
+                 and abs(f.Center().z+1.4) < .0001 and f.Area() > 1000]
+        assert len(faces) == 1
+        return faces[0]
+
+    seat, disc = shoulder(case), shoulder(carrier)
+    patch = seat.intersect(disc)
+    assert abs(patch.Area() - pi*(35.35**2-25.25**2)) < .01
+    assert patch.Area() > 2*pi*(34.7**2-30**2), "Flat area below twice V2"
+    # Full-thickness land and overlap even at lateral travel, all azimuths.
+    land = fit.disk(35.04, -1.4, 0).cut(fit.disk(25.26, -2, 1)).val()
+    assert land.cut(case).Volume() < 1e-6
+    for sign in (-1, 1):
+        offset = carrier.translate((sign*.30, 0, 0))
+        clear(offset, case)
+        assert land.translate((0, 0, -1.4)).cut(offset).Volume() < 1e-6
+    # Prescribed tilt is a forbidden rigid pose. Identify the catching
+    # sector and the free opposite edge, without inferring material force.
+    for azimuth in range(0, 360, 45):
+        def turn(shape):
+            return shape.rotate((0,0,0), (0,0,1), azimuth)
+        tilted = turn(carrier.rotate((0,0,-1.4), (0,1,-1.4), -.5))
+        assert tilted.distance(phone) > .28
+        for r in (26, 30, 34):
+            for sign in (-1, 1):
+                pad = turn(cq.Workplane("XY", origin=(sign*r,0,-1.32)).box(.6, 4, .12).val())
+                assert pad.cut(case).Volume() < 1e-6
+                if sign > 0:
+                    assert pad.cut(tilted).Volume() < 1e-6
+                else:
+                    clear(pad, tilted)
 
 
 def motion():
     base = body("carrier")
-    loop = parts()["hoop"]
+    loop = body("hoop")
     for fold in range(0, 181, 5):
-        hoop = grip.folded(loop, fold).val()
+        hoop = grip.folded(loop, fold)
         assert hoop.distance(base) > .22, fold
         assert hoop.BoundingBox().zmin > 2.2, fold
     for sign in (-1, 1):
         for shift in ((sign*.6,0,0), (0,sign*.6,0), (0,0,sign*.7)):
-            catches(loop.val().translate(shift), base)
+            catches(loop.translate(shift), base)
     # Carrier below deck is a solid of revolution. Confirm its full angular
     # envelope clears the stationary parts, including at the camera end.
     for angle in range(0, 360, 30):
         carrier = base.rotate((0,0,0), (0,0,1), angle)
         clear(carrier, body("case"))
-        assert carrier.distance(body("guard")) > 3
+        assert carrier.distance(body("guard")) > 2.5
         assert carrier.distance(body("phone")) > .59
     # Spreading each pin outward clears the central boss for one-time
     # assembly. Local half-body proxies omit the curved bending crown.
     for sign in (-1, 1):
         box = cq.Workplane("XY", origin=(sign*12, grip.Y, grip.AXIS)).box(24, 12, 10)
-        end = loop.val().intersect(box.val()).translate((sign*2.6, 0, 0))
+        end = loop.intersect(box.val()).translate((sign*2.6, 0, 0))
         for height in (0, 1, 2, 4, 6, 8):
             clear(end.translate((0, 0, height)), base)
 
 
 if __name__ == "__main__":
-    for check in (seating, controls, optics, mounting, motion):
+    for check in (seating, controls, optics, mounting, bearing, motion):
         check()
         print(check.__name__, "passed")

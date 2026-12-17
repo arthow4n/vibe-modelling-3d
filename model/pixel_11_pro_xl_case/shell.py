@@ -62,8 +62,11 @@ def build():
     shell = shell.edges(inner).fillet(.4)
     shell = shell.cut(capsule(WINDOW, -1, BACK+1))
     shell = shell.cut(ledge(GUARD_SEAT, BACK+1, 76.3))
-    shell = shell.cut(fit.disk(fit.BORE, -1, BACK+1))
-    shell = shell.cut(fit.disk(fit.FLANGE + .3, fit.WEB, BACK+1))
+    pocket = fit.FLANGE + fit.PLAY
+    seat = fit.disk(pocket, fit.WEB, BACK+1).edges("<Z").fillet(fit.ROOT)
+    shell = (shell.cut(seat).cut(fit.disk(fit.BORE, -1, BACK+1))
+             .edges().filter(fit.edge(fit.BORE, fit.WEB)).fillet(fit.LIP)
+             .edges().filter(fit.edge(fit.BORE, 0)).chamfer(fit.BED))
 
     # Recess from the inside only. Separate rounded landmarks for both rocker ends.
     for y, length in KEYS:

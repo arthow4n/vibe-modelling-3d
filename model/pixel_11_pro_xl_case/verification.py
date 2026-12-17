@@ -9,13 +9,14 @@ INTENT = (
     ("access", "Keep ports accessible and buttons protected."),
     ("camera", "Protect the camera on a table and leave the optics usable."),
     ("mount", "Capture the ring by an inside flange and remove it as one unit for magnetic access."),
+    ("bearing", "Make the connection area of the ring and case much bigger."),
     ("motion", "Print a PETG finger ring that unfolds and spins around the module centre."),
 )
 REQ = tuple(UserRequirement(k, t, UserSource("README.md#owner-brief", t)) for k, t in INTENT)
 
 
 def make_plan(variant):
-    if variant != "V2":
+    if variant != "V3":
         raise ValueError(variant)
     protect_recorded_intent(Path(__file__).parent, REQ)
     scope = dict(design=variant, configuration="Nominal STEP and prescribed local passage envelopes")
@@ -25,13 +26,14 @@ def make_plan(variant):
         ("access", checks.controls, "Aligned end gauges and covered key locations", "Cable and key response"),
         ("camera", checks.optics, "Tilt screen and nominal parked cone", "Table clearance, flash and wide angle"),
         ("mount", checks.mounting, "Flange contacts and upright removal", "Peel, pocket handling and magnetic fit"),
+        ("bearing", checks.bearing, "Larger flat contact and sector stops under tilt", "Off-axis retention and wear"),
         ("motion", checks.motion, "Pin capture, folding and swivel clearance", "Assembly, play, torque and wear"),
     ):
         questions.append(Question(run.__name__, key, criterion, mode="CAD"))
-        runs.append(assertion_check("v2."+run.__name__, ((key,run.__name__),), run, "check_fit.py", scope))
+        runs.append(assertion_check("v3."+run.__name__, ((key,run.__name__),), run, "check_fit.py", scope))
         questions.append(Question("trial", key, trial, mode="physical"))
     return Plan(variant, REQ, scope, tuple(runs), questions=tuple(questions))
 
 
 if __name__ == "__main__":
-    raise SystemExit(cli(make_plan, ("V2",)))
+    raise SystemExit(cli(make_plan, ("V3",)))

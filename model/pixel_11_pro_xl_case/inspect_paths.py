@@ -50,7 +50,7 @@ def review(flex, rigid):
     petg = read(rigid, "ring")
     separation(tpu, 1, 201)
     separation(petg, 0, 154)
-    # Fixed plate datums from the V2 bed arrangements. Check every key and
+    # Fixed plate datums from the V3 bed arrangements. Check every key and
     # the narrow ends of the camera neck, including the first layer.
     for y in (28.95, 10.4, .4):
         section(tpu, 115.2+y, 173, 176, range(28, 46))
@@ -63,13 +63,13 @@ def review(flex, rigid):
     edge = []
     for i in range(13, 20):
         edge.append(max(a+(b-a)*(135-y)/(v-y) for a,y,b,v,z,w,r in petg
-                        if z == i/5 and min(y,v) <= 135 < max(y,v) and 140 < a < 147))
+                        if z == i/5 and min(y,v) <= 135 < max(y,v) and 135 < a < 141))
     step = max(b-a for a,b in zip(edge, edge[1:]))
     assert step < .25, step
     print("Largest outward step at rim witness", step)
     # Both pin tips need bed strokes and material up the barrel. At the
     # opposite sockets check the central void at axis height, including widths.
-    for x in (163, 185.7, 101.5, 125.2):
+    for x in (163.4, 186.1, 101.9, 125.6):
         sections = defaultdict(list)
         for a,y,b,v,z,w,_ in petg:
             if min(a,b) <= x < max(a,b):

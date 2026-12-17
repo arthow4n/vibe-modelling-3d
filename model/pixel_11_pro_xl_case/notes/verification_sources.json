@@ -44,6 +44,15 @@
         "statement": "Print a PETG finger ring that unfolds and spins around the module centre."
       },
       "acceptance_criteria": []
+    },
+    {
+      "id": "bearing",
+      "text": "Make the connection area of the ring and case much bigger.",
+      "source": {
+        "reference": "README.md#owner-brief",
+        "statement": "Make the connection area of the ring and case much bigger."
+      },
+      "acceptance_criteria": []
     }
   ]
 }

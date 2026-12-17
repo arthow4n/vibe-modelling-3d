@@ -36,14 +36,14 @@ def view(title, direction, fold=0, spin=0, *, bare=False, section=None,
                    if n in subject.objects and (not components or n in components))
     return Inspection(subject, View(Camera(direction, up=up), frame=Frame(region, margin_mm=3),
                       colors=colors, section=section, components=components),
-                      purpose="V2  /  nominal STEP fit", title=title)
+                      purpose="V3  /  nominal STEP fit", title=title)
 
 
 result = installed(90, 30)
 inspections = {
     "open": lambda: view("Open  /  swivel at 30 degrees", (.75, -.65, 1), 90, 30),
     "folded": lambda: view("Folded  /  smooth carrier", (0, 0, 1)),
-    "bare": lambda: view("Removed  /  clear diameter 60", (-.5, -.45, 1), bare=True),
+    "bare": lambda: view("Removed  /  clear diameter 50", (-.5, -.45, 1), bare=True),
     "front": lambda: view("Screen lip and closed controls", (-.65, -.55, -1), bare=True),
     "ports": lambda: view("Bottom  /  plug and audio", (0, -1, 0), bare=True, up=(0, 0, 1)),
     "top": lambda: view("Top  /  microphone and guard", (0, 1, 0), bare=True, up=(0, 0, 1)),
