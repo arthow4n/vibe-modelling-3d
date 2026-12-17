@@ -8,7 +8,7 @@ For the [Biltema 19.5 cm U-lock (Bygellås), article 27-0643](https://www.biltem
 
 **Ø16.00 mm is the ring reference.** The [revised plain ring](biltema_lock_ring.step) and circular off-lock samples have true Ø16.00 circular bores. The grips already used a Ø16.00 shaft reference. Their three flexible strips still touch a centred Ø15.30 circle before fitting.
 
-**Try the engraved 8.5 first, off the bicycle.** Compare 8.6 separately only if 8.5 engages and releases normally but leaves play. For a plain-bore comparison, print the revised plain ring alone. Its 8.8 mm height could still hinder release. Do not repeat the unchanged 8.8 grip or install anything on the opposite leg.
+**Preferred trial: the engraved [8.5 mm grip ring](grip_85.step).** The owner printed both short rings and reported that 8.5 mm seemed to work well enough. No separate fit verdict was given for 8.6 mm. Check normal full engagement and release off the bicycle before relying on either ring. For a plain-bore comparison, print the revised plain ring alone. Its 8.8 mm height could still hinder release. Do not repeat the unchanged 8.8 grip or install anything on the opposite leg.
 
 | Bench trials | STEP | Sliced STL | Source |
 | --- | --- | --- | --- |
@@ -108,7 +108,7 @@ OrcaSlicer 2.4.2 completed each 8.8 mm STL on one centred plate, 44 layers, with
 | --- | --- | --- | --- |
 | Flat test pieces | Unknown | `flat_coupons.step`, `flat_coupons.stl` | Check cooled heights and handling off the lock |
 | Circular test pieces | Unknown | `off_lock_coupons.step`, `off_lock_coupons.stl` | Off-lock thickness and survival only |
-| Short grip trials | Unknown | `grip_85.step`, `grip_85.stl`, `grip_86.step`, `grip_86.stl`, `short_pair.step`, `short_pair.stl` | Height, legibility, grip, engagement, release and noise |
+| Short grip trials (8.5 and 8.6 mm) | Yes, both | [8.5 STEP](grip_85.step) · [8.6 STEP](grip_86.step) · [Pair STEP](short_pair.step) | 2026-12-17 owner report: 8.5 mm seemed to work well enough. No separate 8.6 fit result, measured print dimensions, print settings, or explicit engagement and release checks were reported. Short-ring geometry is unchanged since `f7764e0`; exact print input unknown. |
 | Revised plain A | Unknown | `biltema_lock_ring.step`, `biltema_lock_ring.stl` | Check zero-clearance fit, engagement and release |
 | Earlier plain A | Yes | `biltema_lock_ring.step` / `biltema_lock_ring.stl` at `c4a15a5` | Ø16.4 too loose, exact printed file unknown |
 | Unchanged grip B | Yes | `grip.step`, `grip.stl` | Retained, difficult release. Engagement unconfirmed. |
