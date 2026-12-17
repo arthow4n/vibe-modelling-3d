@@ -19,7 +19,7 @@ def body(name):
     return parts()["phone"].val() if name == "phone" else delivered()[name]
 
 
-def seating():
+def seating(body):
     for a, b in combinations(parts(), 2):
         clear(body(a), body(b))
     case, phone = body("case"), body("phone")
@@ -51,7 +51,7 @@ def seating():
     assert phone.isInside((0, 0, -11.89)) and not phone.isInside((0, 0, -11.91))
 
 
-def controls():
+def controls(body, skin):
     case, phone = body("case"), body("phone")
     for x, sign, w, h in ((0, -1, 12, 6), (-17.5, -1, 11, 3),
                            (17.5, -1, 11, 3), (-25, 1, 3, 2)):
@@ -63,11 +63,11 @@ def controls():
         assert not case.isInside((-38.94, y, -7.2))
         assert all(case.isInside((-x, y, -7.2)) for x in (39, 39.5, 40, 40.6))
         for z in (-9, -5.4):
-            assert not case.isInside((-39.44, y, z))
-            assert case.isInside((-39.48, y, z))
+            assert not case.isInside((-shell.SIDE+skin+.02, y, z))
+            assert case.isInside((-shell.SIDE+skin-.02, y, z))
 
 
-def optics():
+def optics(body):
     guard = body("guard")
     assert guard.distance(body("phone")) >= .49
     for direction in (-1, 1):
@@ -100,9 +100,9 @@ def optics():
     assert table.distance(guard) < .1 and table.distance(body("case")) < .1
 
 
-def mounting():
+def mounting(body, bore, upright_radius):
     case, carrier = body("case"), body("carrier")
-    clear(case, fit.disk(18.19, -14, 1).val())
+    clear(case, fit.disk(bore-.01, -14, 1).val())
     assert body("phone").distance(carrier) > .59
     clear(carrier.translate((0, 0, -.29)), case)
     catches(carrier.translate((0, 0, -.35)), case)
@@ -112,19 +112,19 @@ def mounting():
         assert pad.cut(case).Volume() < 1e-6 and pad.cut(shifted).Volume() < 1e-6
     # Passage with empty case, relaxed flange seat and prescribed local
     # expansion of the TPU web. No material or snap-force model.
-    expanded = case.cut(fit.disk(19.2, -fit.WEB-.01, 1).val())
+    expanded = case.cut(fit.disk(bore+1, -fit.WEB-.01, 1).val())
     upright = grip.folded(body("hoop"), 90)
     for travel in (0, .3, 1, 2, 3, 5, 9, 14, 22, 32, 42, 55):
         for part in (carrier, upright):
             clear(part.translate((0, 0, -travel)), expanded)
     # Only the upright hoop should be threaded through the opening.
     clear(upright.translate((0, 0, -18)), case)
-    # The whole upright loop fits within radius 17.5 at all axial offsets.
-    assert upright.cut(fit.disk(17.5, -2, 41).val()).Volume() < 1e-6
+    # Bound the full upright loop at every axial offset.
+    assert upright.cut(fit.disk(upright_radius, -2, 41).val()).Volume() < 1e-6
     catches(body("hoop").translate((0, 0, -5)), case)
 
 
-def bearing():
+def bearing(body, bore):
     case, carrier, phone = map(body, ("case", "carrier", "phone"))
     # Measure the common planar footprint on the delivered mating faces.
     def shoulder(part):
@@ -135,10 +135,10 @@ def bearing():
 
     seat, disc = shoulder(case), shoulder(carrier)
     patch = seat.intersect(disc)
-    assert abs(patch.Area() - pi*(35.35**2-18.45**2)) < .01
+    assert abs(patch.Area() - pi*(35.35**2-(bore+.25)**2)) < .01
     assert patch.Area() > 1.48*pi*(35.35**2-25.25**2), "Flat area below 1.48 times V3"
     # Full-thickness land and overlap even at lateral travel, all azimuths.
-    land = fit.disk(35.04, -1.4, 0).cut(fit.disk(18.46, -2, 1)).val()
+    land = fit.disk(35.04, -1.4, 0).cut(fit.disk(bore+.26, -2, 1)).val()
     assert land.cut(case).Volume() < 1e-6
     for sign in (-1, 1):
         offset = carrier.translate((sign*.30, 0, 0))
@@ -161,7 +161,7 @@ def bearing():
                     clear(pad, tilted)
 
 
-def motion():
+def motion(body):
     base = body("carrier")
     loop = body("hoop")
     for fold in range(0, 181, 5):
@@ -185,9 +185,3 @@ def motion():
         end = loop.intersect(box.val()).translate((sign*2.6, 0, 0))
         for height in (0, 1, 2, 4, 6, 8):
             clear(end.translate((0, 0, height)), base)
-
-
-if __name__ == "__main__":
-    for check in (seating, controls, optics, mounting, bearing, motion):
-        check()
-        print(check.__name__, "passed")

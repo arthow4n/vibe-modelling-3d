@@ -51,6 +51,10 @@ def rounded(offset, z, height):
 
 
 def build():
+    return with_keys(skin=SKIN, air=KEY_AIR, split=False, bore=fit.BORE)
+
+
+def with_keys(*, skin, air, split, bore):
     if not (0 < GAP < WALL and 0 < BITE < CORNER and LIP > .8):
         raise ValueError("Check capture and lip blend")
     shell = (rounded(GAP + WALL, 0, HEIGHT)
@@ -65,20 +69,31 @@ def build():
     shell = shell.cut(ledge(GUARD_SEAT, BACK+1, 76.3))
     pocket = fit.FLANGE + fit.PLAY
     seat = fit.disk(pocket, fit.WEB, BACK+1).edges("<Z").fillet(fit.ROOT)
-    shell = (shell.cut(seat).cut(fit.disk(fit.BORE, -1, BACK+1))
-             .edges().filter(fit.edge(fit.BORE, fit.WEB)).fillet(fit.LIP)
-             .edges().filter(fit.edge(fit.BORE, 0)).chamfer(fit.BED))
+    shell = (shell.cut(seat).cut(fit.disk(bore, -1, BACK+1))
+             .edges().filter(fit.edge(bore, fit.WEB)).fillet(fit.LIP)
+             .edges().filter(fit.edge(bore, 0)).chamfer(fit.BED))
 
-    # Continuous two-line diaphragm with three short raised contact lands.
-    skin_x = SIDE - SKIN
+    # Continuous diaphragm with three short raised contact lands.
+    skin_x = SIDE - skin
+    height = 7.5 if split else 7.2
     for y, length in KEYS:
         pocket = (cq.Workplane("YZ", origin=(W/2 - 1, y, KEY_Z))
-                  .rect(length + 4, 7.2).extrude(skin_x - (W/2 - 1))
+                  .rect(length + 4, height).extrude(skin_x - (W/2 - 1))
                   .edges("|X").fillet(1.6).edges(">X").chamfer(1.1))
+        if split:
+            pocket = pocket.edges(">X").fillet(.32)
         shell = shell.cut(pocket)
+    if split:
+        # Tie the two long edges together at the rocker fulcrum. Leave
+        # more rest clearance here than under either actuation pad.
+        rib = (cq.Workplane("YZ", origin=(W/2+.5+air+.10, KEYS[1][0], KEY_Z))
+               .rect(2.0, 7.2).extrude(.8).edges("|X").fillet(.65)
+               .edges("<X").fillet(.35))
+        shell = shell.union(rib)
+    pad_x = W/2+.5+air
     for y, length in ((KEYS[0][0], 7), (KEYS[1][0]+5, 5), (KEYS[1][0]-5, 5)):
-        pad = (cq.Workplane("YZ", origin=(W/2+.5+KEY_AIR, y, KEY_Z))
-               .slot2D(length, 2.3).extrude(.65).edges("<X").chamfer(.45))
+        pad = (cq.Workplane("YZ", origin=(pad_x, y, KEY_Z))
+               .slot2D(length, 2.3).extrude(skin_x-pad_x+.16).edges("<X").chamfer(.45))
         bump = (cq.Workplane("YZ", origin=(SIDE-.2, y, KEY_Z))
                 .slot2D(length, 2.2).extrude(.6).edges(">X").fillet(.4))
         shell = shell.union(pad).union(bump)

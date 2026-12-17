@@ -13,7 +13,8 @@ def parts():
     return dict(case=shell.build().rotate((0, 0, 0), (0, 1, 0), 180),
                 guard=shell.guard().translate((0, 0, -shell.GUARD_SEAT-shell.FOOT)),
                 phone=cq.importers.importStep(str(shell.PHONE)).translate((0, 0, -shell.GLASS)),
-                carrier=grip.carrier(), hoop=grip.hoop())
+                carrier=grip.carrier(bore=shell.fit.BORE, inner=grip.INNER),
+                hoop=grip.hoop(inner=grip.INNER))
 
 
 def installed(fold, spin, *, bare=False):

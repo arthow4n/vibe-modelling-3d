@@ -87,9 +87,9 @@ Modular 5-card display bases and 15-card compact archival box sharing a clear PE
 
 ### 2. Active Prototypes, Print Trials & Partial Results
 
-#### Pixel 11 Pro XL V4 — [TPU case and removable PETG swivel](model/pixel_11_pro_xl_case/README.md)
-- Try the [TPU fit trial](model/pixel_11_pro_xl_case/trial.step) before the [shell and camera guard](model/pixel_11_pro_xl_case/pixel_11_pro_xl_case.step) and matching [disc and finger hoop](model/pixel_11_pro_xl_case/ring.step). [Assembled views](model/pixel_11_pro_xl_case/renders/v4/assembled.png)
-- **Test pieces** V4 unknown. **Final objects** V4 unknown. Hold earlier reprints. Case printed, presumed V3. Owner reported poor camera guard fit and hard button actuation. Ring and exact revision unknown. V1 printed too loose in TPU. Do not repeat V1 or [the rejected standalone ring](model/pixel_11_pro_xl_case/notes/ring_history.md).
+#### Pixel 11 Pro XL V4S — [TPU case and removable PETG swivel](model/pixel_11_pro_xl_case/README.md)
+- Start with the [supported fit trial](model/pixel_11_pro_xl_case/supported_trial.step) or [button comparison](model/pixel_11_pro_xl_case/buttons.step). [Supported TPU shell](model/pixel_11_pro_xl_case/supported_case.step) · [Matching PETG swivel](model/pixel_11_pro_xl_case/compact_ring.step) · [Removal diagram](model/pixel_11_pro_xl_case/renders/v4s/ports.png)
+- **Test pieces** V4S unknown. **Final objects** V4S unknown. The owner reported printing problems at both audio ports, USB and the top mic. Exact layout unknown. Presumed V3 had poor camera fit and stiff controls. V1 was loose. Hold earlier reprints and [the rejected standalone ring](model/pixel_11_pro_xl_case/notes/ring_history.md).
 - [Attribution](model/pixel_11_pro_xl_case/README.md#attribution)
 
 #### Biltema 19.5 cm U-lock anti-rattle rings — [Fit guide and feedback](model/biltema_lock_ring/README.md)
