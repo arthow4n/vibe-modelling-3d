@@ -2,17 +2,17 @@
 
 ## At a Glance
 
-Use this [STEP](pixel_11_pro_xl.step) for preliminary layout only. The body dimensions are published nominal values. **Do not freeze a close fit from this model.** The camera rim, key positions, ports and edge curvature still need physical confirmation. No print or slicing setup applies.
+Use this [STEP](pixel_11_pro_xl.step) for preliminary layout only. The body dimensions are published nominal values. **Do not freeze a close fit from this model.** The camera rim, key positions, ports and edge curvature still need physical confirmation. A user trial print looked correct overall; individual features and close case fit have not been verified.
 
 [Dimension chart](renders/assembled/pixel_11_pro_xl_inspections/dimensions.png) · [Front](renders/assembled/pixel_11_pro_xl_inspections/front.png) · [Back](renders/assembled/pixel_11_pro_xl_inspections/back.png) · [Side](renders/assembled/pixel_11_pro_xl_inspections/side.png) · [Bottom](renders/assembled/pixel_11_pro_xl_inspections/bottom.png) · [All views](renders/assembled/pixel_11_pro_xl_inspections/sheet.png) · [CadQuery parameters](pixel_11_pro_xl.py)
 
-**Rejected reference.** The user reported incorrect body and camera dimensions and positions in a purchased model. They printed it and the print failed to fit a known-working phone case. This rules it out as a useful reference. The test supplies no dimensions, cannot isolate the mismatch or exclude print error, and gives no validation of this independent reconstruction. No purchased geometry was used.
+**Rejected reference.** The user reported incorrect body and camera dimensions and positions in a purchased model. They printed it and the print failed to fit a known-working phone case. This rules it out as a useful reference. The test supplies no dimensions, cannot isolate the mismatch or exclude print error, and does not validate this independent reconstruction. No purchased geometry was used.
 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
 | Earlier external model | Yes | Purchased print, revision unknown | Fit failed. Date, printer, material, orientation, profile and scale unknown. |
-| Test piece(s) | N/A | None | No gauge |
-| Final printable object(s) | N/A | None | Reference only. No physical comparison of the replacement. |
+| Test piece(s) | Yes | [In-house exterior reference STEP](https://github.com/arthow4n/vibe-modelling-3d/blob/9f025d3a72307709f4b44171357f2917449bf285/model/pixel_11_pro_xl/pixel_11_pro_xl.step) | 2026-12-17: The user printed the reconstruction and reported that it seemed correct. Exact print input, printer, material, orientation, slicer profile and scale were not reported. No measured dimensions, feature-specific checks or case-fit result were reported. |
+| Final printable object(s) | N/A | None | This is an exterior reference, not a finished phone case or accessory. |
 
 ## Dimensions and limits
 
@@ -59,4 +59,4 @@ CadQuery 2.8.0 produced valid geometry and five inspected views. Only STEP and o
 
 ## Attribution
 
-OpenAI GPT-6.3 Astra, medium reasoning effort (task-supplied identity), OpenAI Codex cloud environment. The owner supplied the prior fit report. Source imagery remains with its publishers.
+OpenAI GPT-6.3 Astra, medium reasoning effort (task-supplied identity), OpenAI Codex cloud environment. The owner supplied both physical print reports. Source imagery remains with its publishers.
