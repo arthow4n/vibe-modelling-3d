@@ -186,6 +186,13 @@ Open-lattice five-finger insert for airing and drying gloves.
 
 ---
 
+#### Google Pixel 11 Pro XL — [provisional reference](model/pixel_11_pro_xl/README.md)
+- **CAD only.** Use the [STEP](model/pixel_11_pro_xl/pixel_11_pro_xl.step) and [dimension chart](model/pixel_11_pro_xl/renders/assembled/pixel_11_pro_xl_inspections/dimensions.png) for layout. Camera and edge fit remain unverified.
+- **Test pieces / final prints** N/A. The user printed a separate purchased model that failed to fit a known-working case. Discard that reference.
+- [Evidence and attribution](model/pixel_11_pro_xl/README.md#attribution)
+
+---
+
 ### 4. Discontinued Objects — History Only
 
 #### Circular vent enclosure V3 — [`model/circular_vent_enclosure/`](model/circular_vent_enclosure/README.md)
