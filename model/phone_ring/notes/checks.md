@@ -1,5 +1,13 @@
 # P5 engineering record
 
+## What the P5 print changed
+
+The [owner’s P5 report](../README.md#p5-print-report) supersedes the bench recommendation. The sections below preserve the original design, digital checks and trial plan. The embedded dimensions and slicer profiles describe the repository reference.
+
+P5 reused the nominal 0.70 mm radial and 0.60 mm end gaps of the [earlier sunglasses coupon](../../../.codex/skills/cadquery-3d-design/references/print-in-place-hinges.md#interpret-clearance-and-physical-evidence) even though the owner had already requested less play. That was a poor basis for selecting a hinge fit. The [subsequent case history](../../sunglasses_case/notes/mechanism_history.md) records play in the full case and tilt even in a tighter sample. The [dental rotary trial](../../dental_travel_case/notes/quick_rotary.md) likewise worked while feeling slightly loose. The latter used a different mechanism and supplies no hinge tolerance.
+
+The toolpath check asks whether modeled extrusion strokes remain separate. The motion check turns a centred loop about a prescribed axis. Neither measures how far the printed loop shifts or tilts under the finger, or the torque needed to fold it. A larger gap can help separation while allowing unwanted motion. The report establishes unacceptable feel without identifying its cause. Likewise, reducing rear projection alone left both the hinge and housing unacceptably bulky for the intended case.
+
 ## What changed
 
 P4 kept the unit together but left fork tips, slits and a long catch on each side. A bayonet would need a separate anti-rotation stop and open entry paths. A rigid plate with concealed slides would still have moving pockets. P5 uses the elasticity of the entire TPU aperture and a continuous keyed oval. The flexible plate is a deliberate change from P4. This design cannot be substituted directly into a rigid case. No joint needs a removable key.

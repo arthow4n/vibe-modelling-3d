@@ -141,7 +141,9 @@ M1 compact full-text corner IDs and authorizes the full T08/T16 cup/pad pairs;
 The user reports that this printer is generally precise. Do not assume poor
 accuracy or use generous generic FDM clearances without an interface reason.
 Choose insertion allowance, seated play and retention separately; this report
-does not supply a universal measured tolerance. The successful PLA rotary-case
+does not supply a universal measured tolerance. For print-in-place hinges the
+owner has repeatedly flagged excessive play. Check [prior hinge feedback](reusable-model-lessons.md#print-in-place-hinge-play)
+before carrying over a gap from a freely moving print. The successful PLA rotary-case
 trial was slightly loose at the corrected temperature; the user explicitly
 requests modestly smaller allowances for this precise printer. The bounded
 revision reduces only guide/keeper play, preserving the working printed thread

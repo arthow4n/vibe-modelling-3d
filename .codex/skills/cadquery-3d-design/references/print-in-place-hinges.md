@@ -50,6 +50,8 @@ exterior. The revised 0.6/0.5 mm gaps and rounded crown passed CAD and slicer
 checks but had not been physically retested at handoff. These values describe
 this PETG case; they are not general clearance recommendations.
 
+Before reusing coupon gaps, check the [later physical results](../../../../model/sunglasses_case/notes/mechanism_history.md). Even a tighter sample tilted. The [P5 phone ring](reusable-model-lessons.md#print-in-place-hinge-play) illustrates why the earlier coupon gaps should not be a default. Separate toolpaths address fusion risk. Evaluate side play, rocking at the point of use and folding resistance independently.
+
 Both the coupon and complete case use the same hinge builder. The coupon keeps
 local wall sections, webs and print orientation, but does not test the full
 case's latch or compression resistance.

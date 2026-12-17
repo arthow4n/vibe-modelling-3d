@@ -2,7 +2,21 @@
 
 ## At a Glance
 
-**Print both layouts for an off-device bench trial.** The ring prints captive in its carrier. There is no separate hinge pin. Peel the flexible plate over a continuous ridge to take the whole module off. The new housing replaces P4's exposed forks and push tabs. Skip the P3 and P4 files for this trial.
+**Printed and rejected. Do not reprint P5.** The ring hinge is too loose and the base is too bulky. Development is paused at the owner's request.
+
+## P5 print report
+
+The owner reported printing [P5, reference revision b47f85abb2d7e8b8dd5912da5db198f11f589592](https://github.com/arthow4n/vibe-modelling-3d/tree/b47f85abb2d7e8b8dd5912da5db198f11f589592/model/phone_ring).
+
+- **Hinge feel.** The print-in-place joint connecting the ring is too loose. The report does not distinguish side play, rocking or low resistance to folding. It makes no separate finding about the swivel.
+- **Case integration.** Both the hinge and the surrounding housing are too bulky. The owner rejected their appearance and practicality in the intended phone case. No physical phone fit test was reported.
+- **For a later revision only.** Address hinge looseness and reduce the bulk of both parts together. Judge the folded base in the context of the case. No new design or print trial is authorized now.
+
+The exact printed files, parts printed individually, material, printer, profile, orientation, actual clearances and measured play were not supplied. The [fit lesson and prior reports](notes/checks.md#what-the-p5-print-changed) explain why the earlier digital passes did not settle hinge feel.
+
+## P5 reference files
+
+The following files, settings, images and procedures document the original bench trial. The settings describe the repository slice only. P3 and P4 remain historical.
 
 | QIDI Q2C • 0.4 mm nozzle • 0.20 mm layers | STEP | Matching STL | Walls / adaptive cubic | Brim |
 |---|---|---|---|---|
@@ -51,16 +65,12 @@ The moving seams, hinge ends and space beneath the barrel can still admit fine d
 
 ## Verification, limits and print status
 
-All six CAD groups and both Orca layouts passed their digital checks. Physical performance is unknown. The conical pivots replace the cylindrical pin, with Ø6 at the socket mouths. The rear cap replaces the separate friction washers. Expect play and no guaranteed angle holding. Neither printed retention nor strength, wear, phone fit, pocket comfort or magnetic performance is established.
-
-- Check the empty hinge through both folds and rotate the swivel through a full turn at multiple fold angles. Confirm nail access and check the cap after every mounting cycle.
-- Over padding, invert the empty fixture and apply gentle centred and off-axis pulls. Watch the ear spacing, barrel, heel, flange and plate edge. Stop for spreading, permanent movement, cracks, a rolling rim or cap lift. Keep valuable loads away.
-- Compare motion before and after repeated cycles and pocket-fabric contact, mounted and detached. Check for lint at the seams, trapped fibres, scuffing, binding or loss of capture. Record the print settings and first failure location. See the [bench plan](notes/checks.md#physical-trial) before load testing.
+All six CAD groups and both Orca layouts passed their original digital checks. The owner rejected the printed hinge feel and base size. Retention, strength, wear, pocket comfort, dust resistance and magnetic performance remain unverified. The [original bench plan](notes/checks.md#physical-trial) is retained for context.
 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 |---|---|---|---|
-| Test pieces | N/A | No separate coupon | The actual hinge pair can be checked before fitting. |
-| Final object | Unknown | [PETG](phone_ring.step) and [TPU](friction.step) | No physical P5 result reported. |
+| Test pieces | N/A | No separate coupon | No separate coupon result applies. |
+| Final object | Yes | P5 reference layouts [phone_ring.step](phone_ring.step) and [friction.step](friction.step) | Printed and rejected for hinge looseness and excessive hinge and housing bulk. Individual layout coverage unknown. |
 
 ## Source and attribution
 

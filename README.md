@@ -87,6 +87,11 @@ Modular 5-card display bases and 15-card compact archival box sharing a clear PE
 
 ### 2. Active Prototypes, Print Trials & Partial Results
 
+#### P5 detachable finger ring — [physical feedback](model/phone_ring/README.md#p5-print-report)
+**Printed and rejected. Do not reprint P5.** The ring hinge is too loose. Both the hinge and its housing are too bulky for the intended phone case in appearance and practical use.
+- **Status** Development paused. [P5 files and checks for reference](model/phone_ring/README.md#p5-reference-files).
+- **Test pieces** N/A. **Final object** Yes, owner report. [Provenance](model/phone_ring/README.md#source-and-attribution)
+
 #### Biltema 19.5 cm U-lock anti-rattle rings — [Fit guide and feedback](model/biltema_lock_ring/README.md)
 Article 27-0643. All ring trials use a Ø16.00 mm reference. The [revised plain ring](model/biltema_lock_ring/biltema_lock_ring.step) ([STL](model/biltema_lock_ring/biltema_lock_ring.stl)) has zero nominal clearance. Its fit is unknown.
 - **Bench trials** — [Engraved 8.5 and 8.6 STEP](model/biltema_lock_ring/short_pair.step) or [STL](model/biltema_lock_ring/short_pair.stl). Try 8.5 first, one at a time. Require normal full engagement and release.
@@ -150,12 +155,6 @@ Standalone mechanical study comparing an upright catch (`A`) vs. a flat lower-tr
 ---
 
 ### 3. Unprinted Prototypes & Calibration Objects
-
-#### P5 detachable finger ring — [bench guide](model/phone_ring/README.md)
-Print-in-place hinge and enclosed swivel. Peel the flexible test plate off the intact module. P4 is superseded.
-- **Print both** [PETG mechanism](model/phone_ring/phone_ring.step) ([STL](model/phone_ring/phone_ring.stl)) and [TPU plate and cap](model/phone_ring/friction.step) ([STL](model/phone_ring/friction.stl)). Keep the hinge pair grouped.
-- **Test pieces** N/A. **Final object** Unknown. CAD and Orca checked. Hinge release, load retention and dust resistance await a physical trial.
-- [Provenance](model/phone_ring/README.md#source-and-attribution)
 
 #### Physical-analysis phone stand (V3) — [`model/analysis_phone_stand/`](model/analysis_phone_stand/README.md)
 Compact `105 × 140 mm` fully printed pedestal phone stand with a concealed three-angle (`45°`/`60°`/`75°`) spring-latch lock.
