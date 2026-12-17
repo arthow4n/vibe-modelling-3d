@@ -54,6 +54,12 @@ Start with a substantially smaller shell opening and a narrower rotating neck th
 
 Compare actual minimum radial overlap and available bearing area against V3 (9.8 mm and 1,923 mm² nominal). Check that the smaller opening still allows assembly and that the neck and TPU shelf resist angled pull without binding or peeling. More overlap alone does not establish printed strength. This is a design brief, not an instruction to start modelling or a change to the V3 files.
 
+### Next revision: reduce unsupported TPU bridges at openings
+
+The owner reports that the open holes are hard to print cleanly. The V3 slicer also flagged the end openings. Identify the spans in the TPU layer preview, starting with the port roofs. Prefer a self-supporting chamfer or arch, or a shorter bridge, wherever the functional opening allows it. Preserve USB-C plug clearance and the alignment and clearance of microphone and speaker openings; do not simply shrink them. If a necessary span still sags, compare a local removable support or a different print orientation rather than adding support throughout the shell. Check the removal path before using breakaway support in TPU.
+
+For the next CAD revision, compare the unsupported spans in Orca on the QIDI Q2C profile and, if useful, print a small section in the intended TPU to check sag, cleanup and functional clearance before reprinting the whole case. This is pending design work, not a change to V3.
+
 ## Verification and print status
 
 All six [CAD groups](verification.py) passed on reimported STEP parts. Six physical results remain unknown. The real OrcaSlicer 2.4.2 Q2C jobs completed both matching STLs. The TPU support probe flagged the end openings, where sag still needs checking. PETG had no proposed support. [Engineering evidence, reproduction and limits](notes/v3.md) · [Native assembly](assembly.py)
