@@ -2,7 +2,7 @@
 
 ## At a glance
 
-**Print the TPU plate first and check retention without the grip.** Use the matched V3 plates together. The wider hidden flange and smaller outer disc double the available flat bearing area. Carrying strength remains untested. The owner printed V1 and found it too loose. Do not reprint V1 or the standalone P5 ring.
+**Hold V3 reprints.** The printed case has unresolved camera guard and button issues. The wider hidden flange and smaller outer disc double the available flat bearing area. Carrying strength remains untested. The owner printed V1 and found it too loose. Do not reprint V1 or the standalone P5 ring.
 
 | Print one of each layout | STEP | Matching mesh | QIDI Q2C • 0.4 mm nozzle • 0.20 mm layers |
 |---|---|---|---|
@@ -62,14 +62,16 @@ For the next CAD revision, compare the unsupported spans in Orca on the QIDI Q2C
 
 ## Verification and print status
 
-All six [CAD groups](verification.py) passed on reimported STEP parts. Six physical results remain unknown. The real OrcaSlicer 2.4.2 Q2C jobs completed both matching STLs. The TPU support probe flagged the end openings, where sag still needs checking. PETG had no proposed support. [Engineering evidence, reproduction and limits](notes/v3.md) · [Native assembly](assembly.py)
+Owner report recorded 2026-12-17. “the camera protection isn't fitting well” and “the button part is hard to press.” The case print is presumed V3 from context. V2 shares both features. Exact file, direction and location of the mismatch, affected key, dimensions, material, orientation, printer and profile are unknown. Other fit and ring results were not reported.
+
+All six [CAD groups](verification.py) passed on reimported STEP parts. Rigid clearance and coverage did not predict seating or pressing effort. The real OrcaSlicer 2.4.2 Q2C jobs completed both matching STLs. The TPU support probe flagged the end openings, where sag still needs checking. PETG had no proposed support. [Engineering evidence, reproduction and limits](notes/v3.md) · [Native assembly](assembly.py)
 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 |---|---|---|---|
 | Test piece(s) | N/A | None | Whole corners, window and flexible rails interact. |
 | Previous shell | Yes | [V1 STEP](https://github.com/arthow4n/vibe-modelling-3d/blob/acfa5acdd877c7ae37ea75c92c6e98e46eea62f5/model/pixel_11_pro_xl_case/pixel_11_pro_xl_case.step) | 2026-12-17. Owner printed TPU and reported loose fit. Other checks and actual hardness, dimensions and settings unknown. |
 | Previous assembly | Unknown | [V2 files and evidence](https://github.com/arthow4n/vibe-modelling-3d/tree/fb3c118e14463686102fdb883a11685e716964c2/model/pixel_11_pro_xl_case) | No physical result supplied. Do not mix V2 and V3 plates. |
-| Final printable object(s) | Unknown | [V3 TPU](pixel_11_pro_xl_case.step) and [V3 PETG](ring.step) | Physical fit, optical performance, load capacity, durability and grip feel untested. |
+| Final printable object(s) | Case yes, presumed V3. Ring unknown | [V3 TPU](pixel_11_pro_xl_case.step) and [V3 PETG](ring.step) | Poor camera protection fit and difficult button press. See owner report above. |
 
 The owner suspects underestimated TPU flexibility. Side clearance, lip engagement and wall compliance remain possible contributors. A rigid stop alone did not establish real retention. [V1 record and files](https://github.com/arthow4n/vibe-modelling-3d/tree/acfa5acdd877c7ae37ea75c92c6e98e46eea62f5/model/pixel_11_pro_xl_case) · [Rejected ring history and requirements](notes/ring_history.md)
 

@@ -88,8 +88,8 @@ Modular 5-card display bases and 15-card compact archival box sharing a clear PE
 ### 2. Active Prototypes, Print Trials & Partial Results
 
 #### Pixel 11 Pro XL V3 — [TPU case and removable PETG swivel](model/pixel_11_pro_xl_case/README.md)
-- Check [shell and camera guard](model/pixel_11_pro_xl_case/pixel_11_pro_xl_case.step) first, then [disc and finger hoop](model/pixel_11_pro_xl_case/ring.step). [Assembled views](model/pixel_11_pro_xl_case/renders/v3/assembled.png)
-- **Test pieces** N/A. **Final objects** V3 and V2 unknown. V1 printed too loose in TPU. Do not repeat V1 or [the rejected standalone ring](model/pixel_11_pro_xl_case/notes/ring_history.md).
+- Hold reprints of the [shell and camera guard](model/pixel_11_pro_xl_case/pixel_11_pro_xl_case.step) and matching [disc and finger hoop](model/pixel_11_pro_xl_case/ring.step). [Assembled views](model/pixel_11_pro_xl_case/renders/v3/assembled.png)
+- **Test pieces** N/A. **Final objects** Case printed, presumed V3. Owner reported poor camera guard fit and hard button actuation. Ring and exact revision unknown. V1 printed too loose in TPU. Do not repeat V1 or [the rejected standalone ring](model/pixel_11_pro_xl_case/notes/ring_history.md).
 - [Attribution](model/pixel_11_pro_xl_case/README.md#attribution)
 
 #### Biltema 19.5 cm U-lock anti-rattle rings — [Fit guide and feedback](model/biltema_lock_ring/README.md)
