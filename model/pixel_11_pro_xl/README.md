@@ -2,7 +2,7 @@
 
 ## At a Glance
 
-Use this [STEP](pixel_11_pro_xl.step) for preliminary layout only. The body dimensions are published nominal values. **Do not freeze a close fit from this model.** The camera rim, key positions, ports and edge curvature still need physical confirmation. A user trial print looked correct overall; individual features and close case fit have not been verified.
+Use this [STEP](pixel_11_pro_xl.step) for preliminary layout only. The body dimensions are published nominal values. **The owner tested a print in a phone case and reported that it seemed to fit.** That is evidence for the tested case only. The camera rim, key positions, ports, edge curvature and exact clearances were not individually checked.
 
 [Dimension chart](renders/assembled/pixel_11_pro_xl_inspections/dimensions.png) · [Front](renders/assembled/pixel_11_pro_xl_inspections/front.png) · [Back](renders/assembled/pixel_11_pro_xl_inspections/back.png) · [Side](renders/assembled/pixel_11_pro_xl_inspections/side.png) · [Bottom](renders/assembled/pixel_11_pro_xl_inspections/bottom.png) · [All views](renders/assembled/pixel_11_pro_xl_inspections/sheet.png) · [CadQuery parameters](pixel_11_pro_xl.py)
 
@@ -11,7 +11,7 @@ Use this [STEP](pixel_11_pro_xl.step) for preliminary layout only. The body dime
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
 | Earlier external model | Yes | Purchased print, revision unknown | Fit failed. Date, printer, material, orientation, profile and scale unknown. |
-| Test piece(s) | Yes | [In-house exterior reference STEP](https://github.com/arthow4n/vibe-modelling-3d/blob/9f025d3a72307709f4b44171357f2917449bf285/model/pixel_11_pro_xl/pixel_11_pro_xl.step) | 2026-12-17: The user printed the reconstruction and reported that it seemed correct. Exact print input, printer, material, orientation, slicer profile and scale were not reported. No measured dimensions, feature-specific checks or case-fit result were reported. |
+| Test piece(s) | Yes | [In-house exterior reference STEP](https://github.com/arthow4n/vibe-modelling-3d/blob/9f025d3a72307709f4b44171357f2917449bf285/model/pixel_11_pro_xl/pixel_11_pro_xl.step) | 2026-12-17: The user printed the reconstruction, tried it in a phone case, and reported that it seemed to fit. Exact print input, printer, material, orientation, slicer profile and scale were not reported. The case model, measured clearances and feature-specific checks were not reported. |
 | Final printable object(s) | N/A | None | This is an exterior reference, not a finished phone case or accessory. |
 
 ## Dimensions and limits
