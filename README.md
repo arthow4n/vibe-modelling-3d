@@ -186,10 +186,10 @@ Open-lattice five-finger insert for airing and drying gloves.
 
 ---
 
-#### Google Pixel 11 Pro XL — [provisional reference](model/pixel_11_pro_xl/README.md)
-- **Case fit tested.** The owner tried the in-house print in a phone case and reported that it seemed to fit. Use the [STEP](model/pixel_11_pro_xl/pixel_11_pro_xl.step) and [dimension chart](model/pixel_11_pro_xl/renders/assembled/pixel_11_pro_xl_inspections/dimensions.png) for layout; exact tolerances and fit in other cases remain unverified.
-- **Test pieces / final prints:** Reference trial printed; no finished object. Discard the separate purchased model that failed to fit a known-working case.
-- [Evidence and attribution](model/pixel_11_pro_xl/README.md#attribution)
+#### Google Pixel 11 Pro XL — [end alignment trials](model/pixel_11_pro_xl/README.md)
+- **Print the two 20 mm ends first.** [Top STEP](model/pixel_11_pro_xl/top_coupon.step) · [Bottom STEP](model/pixel_11_pro_xl/bottom_coupon.step) · [Revised full reference](model/pixel_11_pro_xl/pixel_11_pro_xl.step)
+- **Test pieces** Unknown for revision 2. Both coupons sliced on Q2C. The earlier full print seemed to seat in one case but the top and all bottom openings missed. Discard the separate purchased reference that failed to fit.
+- **Final object** N/A. [Measurements](model/pixel_11_pro_xl/notes/end_alignment.md) · [Attribution](model/pixel_11_pro_xl/README.md#attribution)
 
 ---
 
