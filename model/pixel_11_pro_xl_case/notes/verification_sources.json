@@ -1,0 +1,49 @@
+{
+  "user_requirements": [
+    {
+      "id": "fit",
+      "text": "Grip the phone more securely in TPU while keeping it removable.",
+      "source": {
+        "reference": "README.md#owner-brief",
+        "statement": "Grip the phone more securely in TPU while keeping it removable."
+      },
+      "acceptance_criteria": []
+    },
+    {
+      "id": "access",
+      "text": "Keep ports accessible and buttons protected.",
+      "source": {
+        "reference": "README.md#owner-brief",
+        "statement": "Keep ports accessible and buttons protected."
+      },
+      "acceptance_criteria": []
+    },
+    {
+      "id": "camera",
+      "text": "Protect the camera on a table and leave the optics usable.",
+      "source": {
+        "reference": "README.md#owner-brief",
+        "statement": "Protect the camera on a table and leave the optics usable."
+      },
+      "acceptance_criteria": []
+    },
+    {
+      "id": "mount",
+      "text": "Capture the ring by an inside flange and remove it as one unit for magnetic access.",
+      "source": {
+        "reference": "README.md#owner-brief",
+        "statement": "Capture the ring by an inside flange and remove it as one unit for magnetic access."
+      },
+      "acceptance_criteria": []
+    },
+    {
+      "id": "motion",
+      "text": "Print a PETG finger ring that unfolds and spins around the module centre.",
+      "source": {
+        "reference": "README.md#owner-brief",
+        "statement": "Print a PETG finger ring that unfolds and spins around the module centre."
+      },
+      "acceptance_criteria": []
+    }
+  ]
+}

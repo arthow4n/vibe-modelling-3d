@@ -1,0 +1,92 @@
+"""Shell and captured camera surround. Bed frame is the phone STEP rotated 180 degrees about Y."""
+from pathlib import Path
+
+import cadquery as cq
+from model.pixel_11_pro_xl_case import interface as fit
+
+PHONE = Path(__file__).resolve().parents[1] / "pixel_11_pro_xl/pixel_11_pro_xl.step"
+W, H, D, CORNER = 76.5, 162.7, 8.5, 12.5
+BACK, GAP, WALL = fit.BACK, .05, 2.0
+LIP, BITE = 1.5, 1.44
+GLASS = BACK + D
+HEIGHT = GLASS + LIP
+SIDE = W / 2 + GAP + WALL
+END = H / 2 + GAP + WALL
+BAR_Y = 55.45
+KEY_Z = GLASS - 4.7
+KEYS = ((28.95, 12.2), (5.4, 21.3))
+KEY_AIR = .22
+PORT_Z = GLASS - 4.5
+GUARD_SEAT, FOOT, RISE = 1.7, 1.2, 4.4
+WINDOW = 3.0  # parallel offset from camera capsule
+
+
+def capsule(offset, bottom, top):
+    return (cq.Workplane("XY", origin=(0, BAR_Y, bottom))
+            .slot2D(69.5 + 2*offset, 24.6 + 2*offset).extrude(top-bottom))
+
+
+def ledge(bottom, top, width):
+    # Keep the flange clear of both phone rails.
+    limit = cq.Workplane("XY", origin=(0, BAR_Y, 0)).box(width, 50, 20)
+    return capsule(4.7, bottom, top).intersect(limit)
+
+
+def guard():
+    """Inside face down in its own print coordinates, +Z toward table."""
+    base = ledge(0, FOOT, 75.9).edges("|Z").fillet(.5)
+    neck = capsule(WINDOW-.2, FOOT-.2, RISE)
+    bead = (capsule(WINDOW+.7, GUARD_SEAT+FOOT-.1, RISE).edges("<Z").chamfer(.9)
+            .edges(">Z").fillet(.6))
+    rim = base.union(neck).union(bead).cut(capsule(1.35, -1, 6))
+    inner = cq.selectors.NearestToPointSelector((0, BAR_Y-13.65, RISE))
+    return rim.edges(inner).chamfer(1.05)
+
+
+def rounded(offset, z, height):
+    return (cq.Workplane("XY", origin=(0, 0, z))
+            .box(W + 2 * offset, H + 2 * offset, height, centered=(True, True, False))
+            .edges("|Z").fillet(CORNER + offset))
+
+
+def build():
+    if not (0 < GAP < WALL and 0 < BITE < CORNER and LIP > .8):
+        raise ValueError("Check capture and lip blend")
+    shell = (rounded(GAP + WALL, 0, HEIGHT)
+             .edges("<Z").chamfer(.85).edges(">Z").fillet(1.2))
+    # A 45 degree return over the rolled glass edge, then a soft entry.
+    seat = rounded(GAP, BACK, D + .72).edges(">Z").chamfer(GAP + BITE)
+    throat = rounded(-BITE, GLASS, LIP + 1)
+    shell = shell.cut(seat.union(throat))
+    inner = cq.selectors.BoxSelector((-W/2, -H/2, HEIGHT-.01), (W/2, H/2, HEIGHT+.01))
+    shell = shell.edges(inner).fillet(.4)
+    shell = shell.cut(capsule(WINDOW, -1, BACK+1))
+    shell = shell.cut(ledge(GUARD_SEAT, BACK+1, 76.3))
+    shell = shell.cut(fit.disk(fit.BORE, -1, BACK+1))
+    shell = shell.cut(fit.disk(fit.FLANGE + .3, fit.WEB, BACK+1))
+
+    # Recess from the inside only. Separate rounded landmarks for both rocker ends.
+    for y, length in KEYS:
+        pocket = (cq.Workplane("YZ", origin=(W/2 - 1, y, KEY_Z))
+                  .slot2D(length + 1.8, 5.6).extrude(1 + .5 + KEY_AIR)
+                  .edges(">X").chamfer(.55))
+        shell = shell.cut(pocket)
+    for y, length in ((KEYS[0][0], 9), (KEYS[1][0]+5, 6), (KEYS[1][0]-5, 6)):
+        bump = (cq.Workplane("YZ", origin=(SIDE-.2, y, KEY_Z))
+                .slot2D(length, 2.4).extrude(.65).edges(">X").fillet(.55))
+        shell = shell.union(bump)
+
+    # Ease into the roofs to shorten TPU bridges without shrinking the plug gauge.
+    for x, half, floor, shoulder, crown, flat in (
+        (0, 7, -3.6, 2.6, 4.2, 3.8),
+        (-17.5, 6.8, -2.2, 1.55, 3.2, 3.3),
+        (17.5, 6.8, -2.2, 1.55, 3.2, 3.3)
+    ):
+        profile = [(-half, floor), (half, floor), (half, shoulder),
+                   (flat, crown), (-flat, crown), (-half, shoulder)]
+        hole = (cq.Workplane("XZ", origin=(x, -END+4, PORT_Z))
+                .polyline(profile).close().extrude(8).edges("|Y").fillet(.85))
+        shell = shell.cut(hole)
+    mic = (cq.Workplane("XY", origin=(25, END, PORT_Z))
+           .box(5.2, 8, 4).edges("|Y").fillet(1.9))
+    return shell.cut(mic).faces(">Y or <Y").edges("%CIRCLE").fillet(.3)

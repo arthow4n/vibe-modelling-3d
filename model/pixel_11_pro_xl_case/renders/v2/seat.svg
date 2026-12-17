@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520">
+<defs>
+<path id="disc" d="M0 0H157Q196 0 196 39V54L130 120V192H430Q448 192 448 210V258L430 276H0Z" fill="#f2a04c"/>
+<marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#182f42"/></marker>
+</defs>
+<rect width="1100" height="520" fill="#f3f7f9"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#182f42">
+<text x="34" y="45" font-size="26" font-weight="bold">Swivel edge   /   radial section • outside up</text>
+<g font-size="18">
+<text x="34" y="85">01   Outward pull seats the flange</text>
+<text x="584" y="85">02   Phone out • stretch the opening</text>
+<g transform="translate(34 110)">
+<use href="#disc"/>
+<path d="M148 108H490V312H466V192H148Z" fill="#277476"/>
+<path d="M0 312H490V348H0Z" fill="#455665"/>
+<path d="M72 136V24M320 253V195" stroke="#182f42" stroke-width="4" marker-end="url(#tip)"/>
+<text x="243" y="160" fill="white">TPU • 1.4 mm</text>
+<text x="132" y="242">PETG flange</text>
+<text x="130" y="302">0.6 mm air gap</text>
+<text x="205" y="336" fill="white">Phone</text>
+</g>
+<g transform="translate(584 110)">
+<use href="#disc" y="66"/>
+<path d="M208 108H490V312H466V192H208Z" fill="#277476"/>
+<path d="M90 138V301M212 146H298" stroke="#182f42" stroke-width="4" marker-end="url(#tip)"/>
+<text x="308" y="151" fill="white">Roll TPU out</text>
+<text x="130" y="310">Push disc inside</text>
+<text x="2" y="42">Keep hoop upright</text>
+</g>
+<text x="34" y="495">5 mm radial overlap • white space is clearance. Right panel shows a prescribed 1 mm local opening.</text>
+</g></g></svg>

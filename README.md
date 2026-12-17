@@ -87,10 +87,10 @@ Modular 5-card display bases and 15-card compact archival box sharing a clear PE
 
 ### 2. Active Prototypes, Print Trials & Partial Results
 
-#### Pixel 11 Pro XL TPU case — [first fit trial](model/pixel_11_pro_xl_case/README.md)
-- **Printed and too loose; do not reprint unchanged.** [Trial STEP](model/pixel_11_pro_xl_case/pixel_11_pro_xl_case.step) · [Trial STL](model/pixel_11_pro_xl_case/pixel_11_pro_xl_case.stl).
-- **Test pieces:** N/A. **Final object:** Yes (retention failed in TPU; stronger grip needed). [Attribution](model/pixel_11_pro_xl_case/README.md#attribution)
-- [Standalone ring retired](model/pixel_11_pro_xl_case/notes/ring_history.md). P5 was printed and rejected for loose hinge and excessive bulk. The new carrier is a drawing only.
+#### Pixel 11 Pro XL V2 — [TPU case and removable PETG swivel](model/pixel_11_pro_xl_case/README.md)
+- Check [shell and camera guard](model/pixel_11_pro_xl_case/pixel_11_pro_xl_case.step) first, then [disc and finger hoop](model/pixel_11_pro_xl_case/ring.step). [Assembled views](model/pixel_11_pro_xl_case/renders/v2/assembled.png)
+- **Test pieces** N/A. **Final objects** V2 unknown. V1 printed too loose in TPU. Do not repeat V1 or [the rejected standalone ring](model/pixel_11_pro_xl_case/notes/ring_history.md).
+- [Attribution](model/pixel_11_pro_xl_case/README.md#attribution)
 
 #### Biltema 19.5 cm U-lock anti-rattle rings — [Fit guide and feedback](model/biltema_lock_ring/README.md)
 Article 27-0643. All ring trials use a Ø16.00 mm reference. The [revised plain ring](model/biltema_lock_ring/biltema_lock_ring.step) ([STL](model/biltema_lock_ring/biltema_lock_ring.stl)) has zero nominal clearance. Its fit is unknown.
