@@ -1,35 +1,52 @@
-# P3 detachable finger ring
+# P4 detachable finger ring
 
 ## At a Glance
 
-Print the **PETG plate** first and dry-fit all nine pieces over a tray. Add the optional TPU washers one joint at a time. This is an unprinted, off-device bench prototype. Keep phones and other valuable loads away.
+**P4 comes off in one piece.** Both release tabs are part of the flat test plate. Leave the three service clips installed, even for pocket carry. Skip P3, which required disassembly during removal.
+
+Print the **PETG plate** first and dry-fit the eight module parts over a tray. Add the optional TPU washers one joint at a time. This is an unprinted, off-device bench prototype. Keep phones and other valuable loads away.
 
 | Print once | STEP | Matching STL | QIDI Q2C, 0.4 mm nozzle, 0.20 mm layers |
 |---|---|---|---|
 | Nine structural parts | [PETG](phone_ring.step) | [PETG mesh](phone_ring.stl) | Generic PETG, 4 walls, 30% adaptive cubic |
 | Three sets of replaceable washers | [TPU](friction.step) | [TPU mesh](friction.stl) | TPU 95A, 2 walls, 7% adaptive cubic |
 
-Keep each layout flat, centred and at 100%. Preserve the grouping and orientations on import. Use automatic brim, supports off. The bezel prints face down with its keys up, the axle stands on its head, the fork clips lie on their sides and the ring lies flat. Leave the washers in column order until labelled. Check the preview for open slots and two separate prongs per clip. Remove brim, strings and loose material before testing.
+Keep each layout flat, centred and at 100%. Preserve the grouping and orientations on import. Use automatic brim, supports off. The bezel prints face down with its keys up, the axle stands on its head, the fork clips lie on their sides and the ring lies flat. Leave the washers in column order until labelled. Check the preview for free tab ends, open slots and two separate prongs per clip. Remove brim, strings and loose material before testing.
 
-[Assembled and folded views](renders/assembled.png) · [Exploded assembly with dimensions](renders/exploded.png) · [CAD and slicing evidence](notes/checks.md)
+[Removal sequence](renders/removal.png) · [Assembled and folded views](renders/assembled.png) · [Exploded assembly with dimensions](renders/exploded.png) · [CAD and slicing evidence](notes/checks.md)
 
-![P3 open, folded and viewed from inside](renders/assembled.png)
+![P4 open, folded and viewed from inside](renders/assembled.png)
 
 ## Brief
 
 The owner requested a fully printed, detachable, keyed mechanism on a flat 163 × 77 × 3 mm plate. Removal leaves a Ø60 mm window with two key cutouts for future accessory experiments. The brief calls for positive printed retention, tunable friction, a Ø38 swivel with continuous rotation, a centred double-supported Ø6 hinge folding 0–180°, a Ø25 opening and a 4–5 mm band with nail access. No magnets, glue, metal hardware, dummy phone or ballast are needed.
 
-The inside must be accessible. The rear posts extend 9.2 mm behind the plate. The hinge centre sits 15.8 mm above its front face. This deliberately bulky fixture has no verified phone, case or magnetic accessory fit. The loop centre is offset 24 mm from the hinge and its outer edge reaches 41.3 mm from the swivel axis. Allow for a small overhang across the narrow side of the plate. The band is 4.8 × 4.8 mm with rounded finger edges.
+The owner's follow-up requires the complete module to stay together during mounting, removal and pocket carry. Only intentional service may free small parts. The Ø59.4 pilot now sits inside the window, lowering the hinge centre from 15.8 to 12.8 mm above the front. The 70 mm wide flange bears on the inside of the plate under outward pull. The rear posts still project 8.6 mm behind the plate. The folded assembly is about 31 mm thick including these posts. The loop centre is offset 24 mm and the rim reaches 41.3 mm from the swivel axis, so it can overhang the narrow edge. Phone fit, pocket comfort and magnetic accessory performance are unknown.
+
+## Mount and remove
+
+![Spread the two tabs and slide the upright unit inward](renders/removal.png)
+
+1. **Expose the inside first.** Work above a padded surface. Stand the loop at 90° and align the pin across the short dimension of the plate. Support the module from behind. For a first trial, have a helper support it while you operate the tabs.
+2. **Spread both tabs.** Place a nail in each small opening beside the bezel at diagonally opposite free ends. Slide the tabs toward opposite short ends of the plate, about 6 mm at the arrows. Keep them in the plate plane. Stop if they bind or whiten.
+3. **Withdraw straight toward the inside.** Once both navy ears are behind the plate, release the tabs and guide the upright loop through the window. Fold it after it clears. The pale plate keeps only its integral tabs and a clear Ø60 opening with key cutouts.
+4. **To mount**, spread the tabs, feed the upright loop from inside, line up both ears and seat the flange flat. Release the tabs. Verify both return beneath the ears and the bezel cannot turn or push through. Pull gently on the loop over the pad to check the flange.
+
+The flange, bezel, swivel, ring, headed axle, two long clips, short clip and any installed washers travel together. The render colours distinguish PETG parts by role. Only the purple washers are TPU. Red arrows show motion.
+
+![Keeper section and tab travel](renders/release.svg)
 
 ## Assembly and release
 
-![Dimensioned P3 components](renders/exploded.png)
+![Module parts for initial assembly or service](renders/exploded.png)
 
-1. **Capture the swivel first.** With the bezel keys pointing towards you, feed the two cheeks through its centre from the keyed side. The Ø45 foot stays behind the Ø38.6 lip. Support the foot until the rear flange is secured.
-2. **Fit the mounting parts.** Set the Ø70 inside flange into the plate from behind, small central boss facing out. If using TPU, centre one large washer on the boss. Lower the bezel keys through the matching slots from the front. Hold the flange and bezel together.
-3. **Lock the back.** Slide one long clip through each key from the side, tapered fork first, flat against the rear flange. Pinch the tips together just enough to pass. Both shoulders must spring fully out beyond the post and the wide head must stay outside the opposite end. Check both clips before releasing your grip.
-4. **Fit the hinge.** Drop the upright loop barrel between the cheeks. For TPU, place one small washer at each end of the barrel. Start the headed pin from the left and align each hole as you go. Turn the exposed slot across the pin so the short fork can slide through parallel to the plate. Pinch and insert the short clip, then check both shoulders. Never drive the pin or pry the cheeks apart.
-5. **Remove the module** by supporting the swivel, pinching the long clip tips and drawing the heads back. Lift the front assembly away and remove the washer and inside flange. Keep the foot supported to avoid dropping it. For hinge service, pinch out the short clip and withdraw the pin by its head. The pin must come out before the swivel can pass back through the bezel.
+Keep the plate aside for this step. With the bezel face down and its posts up, feed the swivel cheeks through from the post side. Seat the Ø45 foot behind the lip. Centre one optional large washer around the flange boss and bring the flange boss-first over the posts, trapping the washer against the foot.
+
+Slide one long fork through each post against the back of the flange. Pinch the prongs together only enough to pass. Check both shoulders spring fully out behind each post with the wide head on the other side. Turn the module over.
+
+Lower the upright barrel between the cheeks with an optional small washer at each end. Feed the headed pin from the left. Align the pin slot parallel to the plate, pinch the short fork and slide it across the pin. Check both shoulders before letting go. Never force the pin or spread the cheeks.
+
+For intentional service over a tray, pinch out the short fork and withdraw the pin to change hinge washers. To change only the swivel washer, lay the module face down with the loop supported, hold the flange down, pinch and withdraw both long clips and lift the flange. Keep the swivel seated. Recheck all clips after service.
 
 ## Tuning and bench checks
 
@@ -43,19 +60,19 @@ The foot, lip, rear flange, printed axle and three clips provide capture even wi
 
 Start with the middle column after dry fit. The large washer has 1.6 mm available with the faces seated, up to about 1.8 with clip play. The two small washers share 2.4 mm. For an intermediate hinge trial, combine 1.2 and 1.4. The thickest choices could require excessive compression. Revert to thinner washers if the clip slots or pin do not align freely. Never stack large washers. Printed thickness, surface texture and TPU stiffness determine the actual drag.
 
-- First check the forks recover, the posts resist rotation, and gentle hand separation cannot free either joint. A clip that slides out, cracks, whitens or stays pinched fails the trial.
+- First check both plate tabs and all forks recover, the posts resist rotation, and gentle hand separation cannot free either joint. A clip that slides out, cracks, whitens or stays pinched fails the trial.
 - Over a padded bench, move the empty ring through both folded positions and turn the swivel fully at several angles. Lift the far edge with a nail. Check pinch points, binding, rocking and unintended clip movement before putting a finger through.
-- Repeat after several cycles and after resting under washer compression. Record actual pin and hole sizes, washer thickness, clip recovery and which combination holds position yet moves by hand. Stop at any damage or release. No safe load, service life or drop protection is established.
+- Try empty inverted holds over padding. Brush the detached module against pocket fabric over the pad and reject any snag that moves a keeper. Repeat after several cycles and after resting under washer compression. Record actual pin and hole sizes, washer thickness, clip recovery and which combination holds position yet moves by hand. Stop at any damage or release. No safe load, service life or drop protection is established.
 
 ## Source and attribution
 
 [PETG layout](phone_ring.py) · [TPU layout](friction.py) · [Parametric mechanism](mechanism.py) · [Verification](verification.py) · [Views](views.py)
 
-Primary model GPT-6.3 Astra, medium reasoning effort, as identified in the owner's session handoff. Environment OpenAI Codex Cloud. Provider OpenAI. The owner supplied the integrated P3 brief and nominal dimensions.
+P4 and original P3 primary model GPT-6.3 Astra, medium reasoning effort, as identified in the owner's session handoff. Environment OpenAI Codex Cloud. Provider OpenAI. The owner supplied the P3 brief, nominal dimensions and one-unit removal requirement. [P3 source, files and evidence at 89a35f2](https://github.com/arthow4n/vibe-modelling-3d/tree/89a35f2663351a637d8fe31ac07e5bda79e3a19a/model/phone_ring) remain available for reproduction.
 
 ## Physical print status
 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 |---|---|---|---|
 | Test pieces | N/A | No separate coupon | Washer choices belong to the integrated trial. |
-| Final object | Unknown | [P3](phone_ring.step) and [washers](friction.step) | Awaiting print, assembly, motion, retention, friction, comfort and wear checks. |
+| Final object | Unknown | [P4](phone_ring.step) and [washers](friction.step) | Awaiting print, assembly, motion, retention, friction, comfort and wear checks. |

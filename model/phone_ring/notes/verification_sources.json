@@ -26,6 +26,15 @@
         "statement": "All printed, positive retainers, replaceable friction, separate print bodies"
       },
       "acceptance_criteria": []
+    },
+    {
+      "id": "carry",
+      "text": "Mount, remove and pocket the complete ring module as one unit without handling any loose parts",
+      "source": {
+        "reference": "README.md#brief",
+        "statement": "Mount, remove and pocket the complete ring module as one unit without handling any loose parts"
+      },
+      "acceptance_criteria": []
     }
   ]
 }

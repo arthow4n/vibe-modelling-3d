@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="445" viewBox="0 0 1000 445">
+<title>Section at the centre of one key, looking along the hinge</title>
+<defs>
+ <g id="module">
+  <path fill="#234764" d="M60 0H82V-33H99V-72L95-76H60Z"/>
+  <rect x="60" y="0" width="16" height="28" fill="#506e87"/>
+ </g>
+ <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path fill="#bf2951" d="M0 0L6 3L0 6Z"/></marker>
+</defs>
+<rect width="1000" height="445" fill="#f2f6f8"/>
+<g font-family="sans-serif" fill="#112e43">
+ <text x="38" y="42" font-size="25" font-weight="bold">P4   /   How the plate holds one ear</text>
+ <text x="38" y="76" font-size="17">Local section at x = 0, same scale throughout. Outside above, inside below. Dimensions in mm.</text>
+ <g font-size="19" font-weight="bold">
+  <text x="38" y="124">1   Seated</text><text x="360" y="124">2   Spread both tabs</text><text x="686" y="124">3   Withdraw inward</text>
+ </g>
+ <g transform="translate(85 250)">
+  <use href="#module"/><rect x="85" y="-30" width="24" height="30" fill="#0b9793"/>
+  <rect x="180" y="-30" width="46" height="30" fill="#b3c6d2"/>
+ </g>
+ <g transform="translate(407 250)">
+  <use href="#module"/><rect x="111.8" y="-30" width="24" height="30" fill="#0b9793"/>
+  <rect x="180" y="-30" width="46" height="30" fill="#b3c6d2"/>
+  <path d="M100 -51H140" stroke="#bf2951" stroke-width="3" marker-end="url(#arrow)"/>
+ </g>
+ <g transform="translate(733 250)">
+  <use href="#module" y="82"/><rect x="85" y="-30" width="24" height="30" fill="#0b9793"/>
+  <rect x="180" y="-30" width="46" height="30" fill="#b3c6d2"/>
+  <path d="M75 -74V-12" stroke="#bf2951" stroke-width="3" marker-end="url(#arrow)"/>
+ </g>
+ <g font-size="16">
+  <text x="38" y="321">1.4 overlap, 0.3 axial play</text>
+  <text x="360" y="321">6 at the push point, about 2.7 here</text>
+  <text x="686" y="389">Release once the ears clear.</text>
+  <text x="38" y="380" fill="#234764">Navy bezel</text><text x="168" y="380" fill="#506e87">Slate flange</text>
+  <text x="38" y="410" fill="#007a79">Teal flexible tab</text><text x="200" y="410">Pale blue plate body</text>
+  <text x="38" y="350">The broad side lands of the flange carry outward pull outside this section.</text>
+ </g>
+</g></svg>

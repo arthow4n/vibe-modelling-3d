@@ -1,12 +1,17 @@
-"""P3. Millimetres, outside +Z, fold about X, swivel about Z."""
+"""P4. Millimetres, outside +Z, fold about X, swivel about Z."""
 import cadquery as cq
 
 PLATE = (77, 163, 3)
 WINDOW, PLUG, FLANGE = 60, 59.4, 70
-KEY_Y, KEY_X, KEY_DEPTH, KEY_CLEAR = 28, 14, 8, .3
+KEY_Y, KEY_X, KEY_DEPTH, KEY_CLEAR = 26.4, 14, 6.4, .3
 JOURNAL, FOOT, RADIAL = 38, 45, .30
 LIP, TRACK, FOOT_T = 2.8, 4.8, 3.2
-SEAT = PLATE[2]
+SEAT = 0
+BACK = 2.8
+TAB_Y, TAB_W, TAB_END = 32.5, 2.4, 24
+ROOT_X, PUSH_X, STROKE = -33, 21, 6
+DOG_Y, DOG_X, DOG_TIP = TAB_Y-.3, 14, TAB_Y+1.4
+DOG_Z = PLATE[2]+.3
 SHOULDER = SEAT + TRACK
 DECK = SHOULDER + LIP + .6
 AXIS = DECK + 7.6
@@ -38,14 +43,43 @@ def keyed(part):
     return part
 
 
-def frame():
-    blank = block(*PLATE[:2], 0, SEAT).edges('|Z').fillet(9)
-    return keyed(blank.cut(disk(WINDOW, -1, SEAT+2)))
+def relief():
+    # Keep solid key guides on both sides. A separate finger opening reaches
+    # the free end. Round the two slit ends at the cantilever root.
+    guide = DOG_X/2 + KEY_CLEAR
+    shape = cq.Workplane("XY").polyline([
+        (ROOT_X,TAB_Y-2), (-guide,TAB_Y-2), (-guide,26), (guide,26),
+        (guide,TAB_Y-2), (16,TAB_Y-2), (16,28.5), (25,28.5), (25,42),
+        (ROOT_X,42)]).close().extrude(PLATE[2])
+    for y in (TAB_Y-1, TAB_Y+TAB_W+1):
+        shape = shape.union(disk(2,0,PLATE[2]).translate((ROOT_X,y,0)))
+    return shape
+
+
+def tongue(travel):
+    # Prescribed cantilever envelope, not a force or recovery prediction.
+    def edge(x):
+        t = (x-ROOT_X)/(PUSH_X-ROOT_X)
+        return TAB_Y + travel*(t*t*(3-t)/2 if t <= 1 else 1+1.5*(t-1))
+    xs = list(range(ROOT_X,TAB_END+1,3))
+    points = [(x,edge(x)) for x in xs] + [(x,edge(x)+TAB_W) for x in reversed(xs)]
+    return (cq.Workplane('XY').polyline(points).close().extrude(PLATE[2])
+            .edges('|Z').edges('>X').fillet(.6))
+
+
+def frame(north=0, south=0):
+    blank = block(*PLATE[:2], 0, PLATE[2]).edges('|Z').fillet(9)
+    blank = blank.cut(disk(WINDOW, -1, PLATE[2]+2))
+    for angle,travel in [(0,north),(180,south)]:
+        blank = blank.cut(relief().rotate(O,Z,angle))
+        blank = blank.union(tongue(travel).rotate(O,Z,angle))
+    return blank
 
 
 def flange():
-    plug = disk(FLANGE, -3, 3).union(disk(PLUG, 0, SEAT))
-    return keyed(plug).union(disk(27, SEAT, 1))
+    # Flats leave both sliding tongues clear of the flange.
+    base = disk(FLANGE, -BACK, BACK).edges('<Z').chamfer(.6)
+    return keyed(base.intersect(block(72,63.2,-BACK,0))).union(disk(27, SEAT, 1))
 
 
 def slot_profile():
@@ -56,14 +90,17 @@ def slot_profile():
 
 
 def bezel():
-    rim = disk(FLANGE, SEAT, TRACK, FOOT+2*RADIAL)
-    rim = rim.union(disk(FLANGE, SHOULDER, LIP, JOURNAL+2*RADIAL))
+    rim = disk(PLUG, SEAT, TRACK, FOOT+2*RADIAL)
+    rim = rim.union(disk(PLUG, SHOULDER, LIP, JOURNAL+2*RADIAL))
     for side in (-1, 1):
-        tenon = block(KEY_X, KEY_DEPTH, -9.2, SEAT)
-        slot = cq.Workplane('YZ', origin=(-KEY_X/2-1, 0, -2.8)).polyline(
+        stem = block(DOG_X, DOG_Y-27, SEAT, TRACK+LIP).translate((0,(DOG_Y+27)/2,0))
+        cap = block(10, DOG_TIP-28, DOG_Z, TRACK+LIP).translate((0,(DOG_TIP+28)/2,0))
+        rim = rim.union(stem.union(cap).rotate(O,Z,90*(1-side)))
+        tenon = block(KEY_X, KEY_DEPTH, -8.6, SEAT).edges('<Z').chamfer(.45)
+        slot = cq.Workplane('YZ', origin=(-KEY_X/2-1, 0, -BACK+.2)).polyline(
             [(u,-v) for u,v in slot_profile()]).close().extrude(KEY_X+2)
         rim = rim.union(tenon.cut(slot).translate((0, side*KEY_Y, 0)))
-    return rim
+    return rim.edges('>Z').chamfer(.4)
 
 
 def axial(d, x, length):
@@ -117,7 +154,7 @@ def keeper(span, squeeze=0):
 
 
 def rear_clip(y, squeeze=0):
-    return keeper(KEY_X, squeeze).translate((0, y, -5.4))
+    return keeper(KEY_X, squeeze).translate((0, y, -BACK-CLIP_T))
 
 
 def lock_clip(squeeze=0):
@@ -151,6 +188,12 @@ def pose(pieces, fold, spin):
     return out
 
 
+def removal(pieces, distance):
+    """Both integral tabs spread. All other bodies move as one toward -Z."""
+    return {key: (frame(STROKE,STROKE) if key == 'frame' else part.translate((0,0,-distance)))
+            for key,part in pose(pieces,90,0).items()}
+
+
 def lay(assembly, name, part, x, y):
     b = part.val().BoundingBox()
     assembly.add(part.translate((x-b.center.x, y-b.center.y, -b.zmin)), name=name)
@@ -161,7 +204,7 @@ def rigid_plate():
     pieces['bezel'] = pieces['bezel'].rotate(O, X, 180)
     pieces['axle'] = pieces['axle'].rotate(O, (0,1,0), -90)
     pieces['latch'] = keeper(PIN)
-    plate = cq.Assembly(name='P3_PETG')
+    plate = cq.Assembly(name='P4_PETG')
     for name,x,y in [('frame',-72,0), ('bezel',10,41), ('flange',10,-41),
                      ('swivel',76,53), ('ring',76,-6), ('axle',61,-48),
                      ('latch',85,-48), ('south',67,-65), ('north',97,-65)]:
@@ -170,7 +213,7 @@ def rigid_plate():
 
 
 def friction_plate():
-    plate = cq.Assembly(name='P3_TPU')
+    plate = cq.Assembly(name='P4_TPU')
     for x, shift in [(-42,-.2), (0,0), (42,.2)]:
         for kind, y, h in [('base',0,TRACK-FOOT_T), ('ear',28,THRUST), ('ear',44,THRUST)]:
             height = h+shift if kind == "ear" or shift <= 0 else h+.4

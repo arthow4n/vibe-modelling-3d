@@ -77,11 +77,11 @@ def page(height, title, subtitle):
 
 
 def assembled(parts):
-    fig = page(9,'P3    /    Detachable finger ring','163 × 77 × 3 mm test plate     •     Ø60 mm clear window plus key slots     •     Bench prototype')
+    fig = page(9,'P4    /    Detachable finger ring','163 × 77 × 3 mm test plate     •     Ø60 mm clear window plus key slots     •     Bench prototype')
     views = [
         ((.015,.115,.62,.75),m.pose(parts,83,51),(1,-.68,.78),(0,0,12),137,'Open    /    Ø25 mm finger opening'),
         ((.65,.54,.33,.32),m.pose(parts,0,20),(.7,-1,.87),(0,3,10),69,'Folded    /    4.8 mm band'),
-        ((.65,.115,.33,.32),parts,(.25,-.45,-1),(0,0,-4),82,'Inside    /    remove both long clips')]
+        ((.65,.115,.33,.32),parts,(.25,-.45,-1),(0,0,-4),82,'Inside    /    leave both clips installed')]
     for rect,pose,direction,center,height,title in views:
         _,_,window = scene(fig,rect,pose,direction,center,height)
         window.Finalize()
@@ -90,23 +90,22 @@ def assembled(parts):
 
 
 def exploded(parts):
-    fig = page(13,'P3    /    Assembly guide','Dimensions in mm     •     PETG structure and clips     •     Optional TPU washers in purple')
+    fig = page(13,'P4    /    Module assembly    /    service only','Plate omitted    •    Dimensions in mm     •     PETG structure and clips     •     Optional TPU washers in purple')
     shifts = dict(frame=(0,0,0),flange=(0,0,-36),south=(0,0,-63),north=(0,0,-63),
                   pad=(0,0,31),swivel=(0,0,45),bezel=(0,0,86),ring=(0,0,108),
                   axle=(-58,0,108),latch=(26,0,108),left=(-14,0,108),right=(14,0,108))
-    display = {key:part.translate(shifts[key]) for key,part in m.pose(parts,78,0).items()}
+    display = {key:part.translate(shifts[key]) for key,part in m.pose(parts,78,0).items() if key != 'frame'}
     ax,project,window = scene(fig,(0,.03,1,.89),display,(.22,-1,.33),(0,0,46),259)
     for side,y,point,label,detail in [
-        (1,.933,(0,6,164),'Finger ring','Ø25 inside  /  4.8 section'),
-        (0,.878,(-58,0,126.8),'Hinge pin','Ø6  /  head on left'),
-        (1,.816,(43,0,126.8),'Short clip','Slide across the pin'),
-        (0,.762,(-22,0,126.8),'Two thrust washers','1.0  /  1.2  /  1.4 each'),
-        (1,.669,(26,-16,93),'Front bezel','Ø38.6 bore  /  two keys'),
+        (1,.933,(0,5,162),'Finger ring','Ø25 inside  /  4.8 section'),
+        (0,.878,(-58,0,123.8),'Hinge pin','Ø6  /  head on left'),
+        (1,.816,(43,0,123.8),'Short clip','Slide across the pin'),
+        (0,.762,(-22,0,123.8),'Two thrust washers','1.0  /  1.2  /  1.4 each'),
+        (1,.669,(23,-15,92),'Front bezel','Ø59.4 pilot  /  two ears'),
         (0,.566,(-17,-7,56),'Swivel','Ø38 journal  /  Ø45 foot'),
         (1,.459,(15,-4,35),'Friction washer','1.4  /  1.6  /  2.0'),
-        (0,.339,(-28,-21,3),'Test plate','163 × 77 × 3  /  Ø60 window'),
-        (1,.226,(22,-17,-35),'Inside flange','Ø70  /  Ø59.4 pilot'),
-        (0,.09,(-7,-28,-67),'Two long clips','Pinch the fork tips to release')]:
+        (1,.226,(22,-17,-35),'Inside flange','70 wide  /  2.8 thick'),
+        (0,.09,(-7,-26,-67),'Two long clips','Keep both fitted for removal')]:
         text_x,lead = (.735,.718) if side else (.039,.277)
         anchor = project(point)
         ax.annotate('',xy=anchor,xytext=(lead,y),textcoords='axes fraction',
@@ -118,7 +117,43 @@ def exploded(parts):
     fig.savefig(OUT/'exploded.png',dpi=145)
 
 
+def removal(parts):
+    fig = page(8.7,'P4    /    Remove the ring as one unit',
+               'Work over a padded surface with the inside accessible.    Leave all three orange clips locked.')
+    upright = m.pose(parts,90,0)
+    panels = [
+        ((.025,.42,.3,.43),upright,(0,-.08,1),(0,0,0),101,
+         '1   Stand the loop upright','Push the two plate tabs apart.'),
+        ((.35,.42,.3,.43),m.removal(parts,29),(.34,-1,.29),(0,0,-6),103,
+         '2   Slide toward the inside','Hold the tabs clear until the ears pass.'),
+        ((.675,.42,.3,.43),{'frame':parts['frame']},(.1,-.42,1),(0,0,0),107,
+         '3   Release the tabs','Only the plate remains.   Ø60 clear.')]
+    for index,(rect,pose,direction,center,height,title,detail) in enumerate(panels):
+        ax,project,window = scene(fig,rect,pose,direction,center,height)
+        if index < 2:
+            arrows = [((sign*m.PUSH_X,sign*27,3),(sign*m.PUSH_X,sign*43,3))
+                      for sign in (-1,1)] if index == 0 else [((41,0,11),(41,0,-27))]
+            for start,end in arrows:
+                ax.annotate('',xy=project(end),xytext=project(start),
+                            arrowprops=dict(arrowstyle='-|>',lw=3,color='#bd294f',mutation_scale=21))
+        window.Finalize()
+        x = rect[0]+rect[2]/2
+        fig.text(x,.385,title,ha='center',color=INK,weight='bold',fontsize=14)
+        fig.text(x,.352,detail,ha='center',color=TEAL,fontsize=11)
+    folded = m.pose(parts,0,0)
+    del folded['frame']
+    for left,view in [(.02,(.55,-1,.82)),(.31,(.4,-1,-1.2))]:
+        _,_,window = scene(fig,(left,.015,.29,.30),folded,view,(0,3,6),67)
+        window.Finalize()
+    fig.text(.62,.24,'Pocket together',fontsize=17,color=INK,weight='bold')
+    fig.text(.62,.17,'Flange, bezel, swivel, loop and axle',fontsize=13,color=TEAL)
+    fig.text(.62,.12,'Both long clips and the short pin clip',fontsize=13,color=TEAL)
+    fig.text(.62,.07,'All installed TPU washers inside the joints',fontsize=13,color=TEAL)
+    fig.savefig(OUT/'removal.png',dpi=145)
+
+
 if __name__ == '__main__':
     geometry = m.parts()
     assembled(geometry)
     exploded(geometry)
+    removal(geometry)
