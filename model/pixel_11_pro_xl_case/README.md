@@ -2,7 +2,7 @@
 
 ## At a glance
 
-**Print one shell for a fit trial.** [STEP](pixel_11_pro_xl_case.step) · [Matching STL](pixel_11_pro_xl_case.stl) · [Front and controls](renders/assembled/pixel_11_pro_xl_case_inspections/front.png) · [Bottom ports](renders/assembled/pixel_11_pro_xl_case_inspections/ports.png) · [Top mic](renders/assembled/pixel_11_pro_xl_case_inspections/top.png) · [Back](renders/assembled/pixel_11_pro_xl_case_inspections/back.png)
+**Printed and too loose; do not reprint this revision unchanged.** The links below identify the tested design, not a recommended print. [Trial STEP](pixel_11_pro_xl_case.step) · [Matching STL](pixel_11_pro_xl_case.stl) · [Front and controls](renders/assembled/pixel_11_pro_xl_case_inspections/front.png) · [Bottom ports](renders/assembled/pixel_11_pro_xl_case_inspections/ports.png) · [Top mic](renders/assembled/pixel_11_pro_xl_case_inspections/top.png) · [Back](renders/assembled/pixel_11_pro_xl_case_inspections/back.png)
 
 | Printer and material | Placement | Process |
 |---|---|---|
@@ -10,7 +10,7 @@
 
 Watch the end openings for droop. **The camera stands 2.6 mm proud** of the case on the reference. Keep it off rough surfaces. No ring parts are needed. Do not reprint the [retired standalone ring](notes/ring_history.md).
 
-## First fit
+## First-fit procedure for the next revision
 
 1. Let the part cool. Clear brim and strings, especially inside the key pockets and across the ports. Check the flat back for curl and the corner lips for splits.
 2. Over padding, start with the reference print if available. Seat the button side first, guide the camera through its opening, then roll the opposite corners over one at a time. Stop if a key catches, a lip folds under or the back bows.
@@ -42,7 +42,9 @@ The only phone input was the [in-house revision 2 STEP](../pixel_11_pro_xl/pixel
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 |---|---|---|---|
 | Test piece(s) | N/A | None | A full shell tests coupled corner seating and flex. |
-| Final printable object(s) | Unknown | [Case STEP](pixel_11_pro_xl_case.step) · [STL](pixel_11_pro_xl_case.stl) | First trial pending the checks above. |
+| Final printable object(s) | Yes | [Trial STEP](pixel_11_pro_xl_case.step) · [STL](pixel_11_pro_xl_case.stl) | 2026-12-17: owner printed the TPU shell and reported that it fit too loosely. Retention failed; other fit checks were not reported. |
+
+**Lesson for the next revision:** The owner suspects the shell flexes more than the design allowed for. The rigid overlap check and successful slice did not verify holding force; the report does not establish whether the looseness came from side clearance, lip engagement, wall flex or a combination. Actual TPU hardness, print settings and cooled dimensions were not reported. Design for stronger retention in TPU, then check whether the corners stay seated and the shell stays on during normal handling and grip, while remaining removable without pulling against keys or putting pressure on the glass. Do not rely on the shell to carry a ring load until its retention has been tested.
 
 ## Attribution
 

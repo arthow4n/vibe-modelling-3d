@@ -88,8 +88,8 @@ Modular 5-card display bases and 15-card compact archival box sharing a clear PE
 ### 2. Active Prototypes, Print Trials & Partial Results
 
 #### Pixel 11 Pro XL TPU case — [first fit trial](model/pixel_11_pro_xl_case/README.md)
-- Print the shell alone, back flat. [STEP](model/pixel_11_pro_xl_case/pixel_11_pro_xl_case.step) · [STL](model/pixel_11_pro_xl_case/pixel_11_pro_xl_case.stl). Check port roofs, seating and key feel.
-- **Test pieces** N/A. **Final object** Unknown. [Attribution](model/pixel_11_pro_xl_case/README.md#attribution)
+- **Printed and too loose; do not reprint unchanged.** [Trial STEP](model/pixel_11_pro_xl_case/pixel_11_pro_xl_case.step) · [Trial STL](model/pixel_11_pro_xl_case/pixel_11_pro_xl_case.stl).
+- **Test pieces:** N/A. **Final object:** Yes (retention failed in TPU; stronger grip needed). [Attribution](model/pixel_11_pro_xl_case/README.md#attribution)
 - [Standalone ring retired](model/pixel_11_pro_xl_case/notes/ring_history.md). P5 was printed and rejected for loose hinge and excessive bulk. The new carrier is a drawing only.
 
 #### Biltema 19.5 cm U-lock anti-rattle rings — [Fit guide and feedback](model/biltema_lock_ring/README.md)
