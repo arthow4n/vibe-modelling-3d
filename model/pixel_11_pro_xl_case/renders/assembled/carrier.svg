@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="870" viewBox="0 0 1320 870">
+<defs>
+ <g id="shell">
+  <rect x="-160.6" y="-333" width="321.2" height="666" rx="57.6" fill="#227775"/>
+  <rect x="-157.2" y="-329.6" width="314.4" height="659.2" rx="54.2" fill="#338b86"/>
+  <rect x="-145.8" y="-277.8" width="291.6" height="112" rx="56" fill="#f3f6f5"/>
+  <rect x="-139" y="-271" width="278" height="98.4" rx="49.2" fill="#203849"/>
+  <path d="M-161 -131v30m0 50v18m0 20V5" stroke="#144b50" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ <marker id="arrow" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3"><path d="M0 0L6 3L0 6Z" fill="#bb4c22"/></marker>
+</defs>
+<rect width="1320" height="870" fill="#f3f6f5"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#203849">
+ <text x="42" y="52" font-weight="bold" font-size="32">Pixel 11 Pro XL  /  A flat back with room for a grip</text>
+ <g font-size="19" font-weight="bold">
+ <text x="42" y="102">01   PRINT • TPU shell</text>
+ <text x="434" y="102" fill="#ab411d">02   STUDY • removable unit</text>
+ <text x="830" y="102">03   STUDY • rail section</text>
+ </g>
+ <g transform="translate(203 460)">
+  <use href="#shell"/>
+  <circle r="120" stroke="#e1fff0" stroke-width="2.5" stroke-dasharray="7 7" fill="none"/>
+  <path d="M-14 0h28M0 -14v28" stroke="white" stroke-width="2"/>
+  <g fill="white" font-size="18" text-anchor="middle">
+   <text y="-44">Ø60 clear surface</text><text y="47">1.4 mm backing</text>
+   <text y="222">No socket or plug</text>
+  </g>
+ </g>
+ <g transform="translate(595 460)">
+  <use href="#shell"/>
+  <circle r="132" stroke="white" stroke-width="2" fill="none" stroke-dasharray="4 6"/>
+  <path fill="#de773d" d="M-169 36H-90Q-74 36 -65 10H65Q74 36 90 36H169V84H-169Z"/>
+  <circle r="76" fill="#ad4829"/>
+  <circle r="65" fill="#db7240"/>
+  <circle cy="-66" r="58" fill="none" stroke="#ffda91" stroke-width="16"/>
+  <path d="M-35 0H35" stroke="#ffda91" stroke-width="17" stroke-linecap="round"/>
+  <path d="M-13 0h26M0 -13v26" stroke="#203849" stroke-width="3"/>
+  <g fill="white" font-size="17" text-anchor="middle">
+   <text y="181">Axis at body centre</text><text y="210">Ø66 sweep budget</text>
+   <text y="249">Shoes below rocker</text>
+  </g>
+ </g>
+ <g font-size="17">
+ <text x="830" y="146">Looking across the grip, 15 mm below</text>
+ <text x="830" y="170">centre. Section enlarged in thickness.</text>
+ <rect x="861" y="301" width="388" height="103" rx="23" fill="#203849"/>
+ <path d="M862 290v24h-10v91h406v-91h-10v-24h32v137H830V290Z" fill="#338b86"/>
+ <path d="M849 291h-26v145h464V291h-26" fill="none" stroke="#de773d" stroke-width="13" stroke-linejoin="round"/>
+ <path d="M850 251v29m412 -29v29M1055 452v54" fill="none" stroke="#bb4c22" stroke-width="3" marker-end="url(#arrow)"/>
+ <text x="1055" y="237" text-anchor="middle" font-weight="bold">Shoe toes bear on TPU lip</text>
+ <text x="1055" y="278" text-anchor="middle">Screen side</text>
+ <text x="1055" y="359" text-anchor="middle" fill="white">Phone</text>
+ <text x="1055" y="533" text-anchor="middle">Outward pull on carrier</text>
+ <path d="M834 579h-42" fill="none" stroke="#bb4c22" stroke-width="3" marker-end="url(#arrow)"/>
+ <text x="850" y="585" font-weight="bold">Release the left shoe</text>
+ <text x="830" y="622">Back off the captive screw. Slide the</text>
+ <text x="830" y="648">shoe out 4 mm, tip the bridge away,</text>
+ <text x="830" y="674">then lift off the fixed hook.</text>
+ <text x="830" y="725" fill="#ab411d">Orange • rigid printed carrier and swivel</text>
+ <text x="830" y="753">Gold • folding loop   /   Teal • TPU</text>
+ <text x="830" y="781">Navy • phone   /   White • open gap</text>
+ <text x="42" y="839" font-weight="bold">Rear views at equal scale   /   Dashed circles are guides. All grip parts are concept only and absent from the print.</text>
+ </g>
+</g>
+</svg>

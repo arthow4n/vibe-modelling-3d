@@ -202,7 +202,7 @@ Preserve the accepted local hinge/keeper interface; reassess changed integration
 
 Check the history of play as well as whether a hinge freed successfully.
 
-**Evidence:** The [P5 phone ring](../../../../model/phone_ring/notes/checks.md#what-the-p5-print-changed) had separated Orca paths and clear nominal travel. The owner found the printed hinge too loose. The [sunglasses trials](../../../../model/sunglasses_case/notes/mechanism_history.md) also recorded tilt in a tighter sample.
+**Evidence:** The [P5 phone ring](../../../../model/pixel_11_pro_xl_case/notes/checks.md#what-the-p5-print-changed) had separated Orca paths and clear nominal travel. The owner found the printed hinge too loose. The [sunglasses trials](../../../../model/sunglasses_case/notes/mechanism_history.md) also recorded tilt in a tighter sample.
 
 **Scope and limits:** Assess unwanted movement at the working end separately from folding resistance and freedom from fusion. Neither report establishes a universal clearance or a specific cause for P5.
 
