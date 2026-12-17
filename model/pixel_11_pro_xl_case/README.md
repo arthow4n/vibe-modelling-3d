@@ -46,6 +46,14 @@ Only the seat and matching disc changed from V2. The port and camera details bel
 
 The owner requested stronger removable TPU retention after V1, protected controls and ports, camera protection with slight table tilt acceptable, and a printable spinning PETG ring. They selected the recessed inside flange and accepted taking the case off for removal. The module should stay together and preserve magnetic access when removed. For V3 Sheng-Han asked for a much larger connection area and suggested shrinking the exposed rotating core.
 
+### Next revision: increase mechanical capture
+
+Do not size the opening around magnetic accessories. The owner expects a suitable accessory to attach through the case with the grip removed, as it would with a normal case. A large opening is not a requirement; magnetic holding force has not been measured.
+
+Start with a substantially smaller shell opening and a narrower rotating neck through it, while retaining a wide flange captive behind the TPU. Reducing the visible disc alone does not increase capture: the shell opening must shrink relative to the flange. Size the outer hinge support for the hinge and the load it carries, not for the flange diameter. Preserve the finger opening, free rotation, and removal as a single module once the phone is out. No target diameter was agreed.
+
+Compare actual minimum radial overlap and available bearing area against V3 (9.8 mm and 1,923 mm² nominal). Check that the smaller opening still allows assembly and that the neck and TPU shelf resist angled pull without binding or peeling. More overlap alone does not establish printed strength. This is a design brief, not an instruction to start modelling or a change to the V3 files.
+
 ## Verification and print status
 
 All six [CAD groups](verification.py) passed on reimported STEP parts. Six physical results remain unknown. The real OrcaSlicer 2.4.2 Q2C jobs completed both matching STLs. The TPU support probe flagged the end openings, where sag still needs checking. PETG had no proposed support. [Engineering evidence, reproduction and limits](notes/v3.md) · [Native assembly](assembly.py)
