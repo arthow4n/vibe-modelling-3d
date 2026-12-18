@@ -41,7 +41,7 @@ A Ø32 passage intersects the upright V4S hoop. The V4 hoop also fails the new �
 
 ## QIDI Q2C toolpaths
 
-OrcaSlicer 2.4.2 completed all four centred layouts with no primary log notices. The [path checks](../supported_paths.py) compare each input with the shipped STL and require zero automatic support strokes. The separate 30° probe still proposes interfaces at the three lower port positions on both case layouts. Use the built-in inserts alone for the trial. GUI STEP import and real printing are untested.
+OrcaSlicer 2.4.2 completed all four centred layouts with no primary log notices. The [path checks](../supported_paths.py) compare each input with the shipped STL and require zero automatic support strokes. The separate 30° probe still proposes interfaces at the three lower port positions on both case layouts. Use the built-in inserts alone for the trial. See [full shell import and local export](import.md) for the corrected STEP. Physical printing remains unverified.
 
 | Layout | Material estimate | Estimated time |
 |---|---:|---:|

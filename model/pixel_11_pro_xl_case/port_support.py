@@ -13,9 +13,11 @@ DEPTH = 1.8
 def pointed(case):
     # Retain the original throat everywhere. The diamond extends beyond
     # both existing 45 degree roof faces to a single rounded apex.
+    # Clear the old lower rim fillet. The previous 2.55, -2.12 corners
+    # left a sliver that collapsed during STL export and STEP remeshing.
     r = 3.95
     relief = (cq.Workplane("XZ", origin=(25, shell.END+2, shell.PORT_Z))
-              .polyline([(-r,0), (0,r), (r,0), (2.55,-2.12), (0,-3.2), (-2.55,-2.12)]).close()
+              .polyline([(-r,0), (0,r), (r,0), (2.65,-2.20), (0,-3.2), (-2.65,-2.20)]).close()
               .extrude(7).edges("|Y").fillet(.25))
     return case.cut(relief)
 

@@ -69,7 +69,10 @@ def with_keys(*, skin, air, split, bore):
     shell = shell.cut(ledge(GUARD_SEAT, BACK+1, 76.3))
     pocket = fit.FLANGE + fit.PLAY
     seat = fit.disk(pocket, fit.WEB, BACK+1).edges("<Z").fillet(fit.ROOT)
-    shell = (shell.cut(seat).cut(fit.disk(bore, -1, BACK+1))
+    # Keep the circular seam off the coordinate planes. Orca 2.4.2 split
+    # the V4S chamfer vertex on Y=0 into two indices during STEP import.
+    throat = fit.disk(bore, -1, BACK+1).rotate((0,0,0), (0,0,1), 30)
+    shell = (shell.cut(seat).cut(throat)
              .edges().filter(fit.edge(bore, fit.WEB)).fillet(fit.LIP)
              .edges().filter(fit.edge(bore, 0)).chamfer(fit.BED))
 

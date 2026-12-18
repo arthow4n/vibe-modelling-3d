@@ -2,7 +2,9 @@
 
 ## At a glance
 
-**Start with [the supported TPU trial](supported_trial.step).** It includes all four openings, the camera seat and the revised buttons. Clip out the three bottom inserts before fitting. Use the matching compact ring with the full V4S case. These parts await physical testing.
+**For the full case, download the [corrected STEP](supported_case.step) and import it into a new plate.** Discard the earlier slice. If STEP import still warns, use the [model-only 3MF](supported_case.3mf) with your own Q2C profile. Keep the case and guard together. Either model needs slicing. Check Preview before exporting the sliced plate.
+
+For a shorter test, start with [the supported TPU trial](supported_trial.step). It includes all four openings, the camera seat and the revised buttons. Clip out the three bottom inserts before fitting. Use the matching compact ring with the full V4S case. These parts await physical testing.
 
 | Layout | STEP | Matching mesh | QIDI Q2C • 0.4 mm nozzle • 100% scale |
 |---|---|---|---|
@@ -78,6 +80,8 @@ Owner report recorded 2026-12-17. “the camera protection isn't fitting well”
 
 Port feedback recorded 2026-12-17. The owner clarified “All 3 have problems not just C” about USB-C and both lower audio openings, then “Even the top one was not print friendly consider make that diamond shape instead”. Revision, trial versus full print, exact defects, material, printer, profile and orientation are unknown. The V4 automatic probe flagged USB only. It could not establish clean printing on the other three openings.
 
+Full-case report recorded 2026-12-18. The owner reported “orca says abnormal file can't print although slice success go fix” and confirmed the whole case. Exact file, Orca version, point of rejection, transfer method and firmware are unknown. The earlier V4S STEP produced a reproducible four-edge warning in Orca 2.4.2. The corrected STEP imported cleanly and exported a local sliced plate. Printer acceptance remains unknown. [Import fix, verification and troubleshooting](notes/import.md)
+
 Earlier rigid checks did not predict guard fit or pressing effort. Nine V4S [CAD checks](verification.py) passed on reimported parts. All nine physical questions remain open. [Maker references, path checks and limits](notes/v4s.md) · [V4 engineering history](notes/v4.md)
 
 **Support-free reference only.** The unchanged V4 [shell](pixel_11_pro_xl_case.step), [trial](trial.step) and [ring](ring.step) remain available with [their original sources and settings](https://github.com/arthow4n/vibe-modelling-3d/tree/7adde79e17ae95b41e2de9d738d1029b24118774/model/pixel_11_pro_xl_case). Do not mix V4 and V4S modules or use the earlier trial to qualify V4S.
@@ -90,6 +94,7 @@ Earlier rigid checks did not predict guard fit or pressing effort. Nine V4S [CAD
 | Previous shell | Yes | [V1 STEP](https://github.com/arthow4n/vibe-modelling-3d/blob/acfa5acdd877c7ae37ea75c92c6e98e46eea62f5/model/pixel_11_pro_xl_case/pixel_11_pro_xl_case.step) | 2026-12-17. Owner printed TPU and reported loose fit. Other checks and actual hardness, dimensions and settings unknown. |
 | Previous assembly | Unknown | [V2 files and evidence](https://github.com/arthow4n/vibe-modelling-3d/tree/fb3c118e14463686102fdb883a11685e716964c2/model/pixel_11_pro_xl_case) | No physical result supplied. Do not mix V2 and V3 plates. |
 | Earlier case | Case yes, presumed V3. Ring unknown | [V3 files and report](https://github.com/arthow4n/vibe-modelling-3d/tree/73f9913f4c35295e90611da8625af5a8f5b9ee87/model/pixel_11_pro_xl_case) | Poor camera protection fit and difficult button press. See owner report above. |
+| Earlier V4S case | Unknown | [Original full shell](https://github.com/arthow4n/vibe-modelling-3d/blob/9ad30d92112e7eccc26c9cd0493577efa7672406/model/pixel_11_pro_xl_case/supported_case.step) | Reported abnormal file after slicing. Exact input unconfirmed. |
 | Final printable object(s) | Unknown | [supported_case.step](supported_case.step) and [compact_ring.step](compact_ring.step) | Test fit, retention, optics, actuation, sound, magnetic coupling, grip and wear. |
 
 The owner suspects underestimated TPU flexibility. Side clearance, lip engagement and wall compliance remain possible contributors. A rigid stop alone did not establish real retention. [V1 record and files](https://github.com/arthow4n/vibe-modelling-3d/tree/acfa5acdd877c7ae37ea75c92c6e98e46eea62f5/model/pixel_11_pro_xl_case) · [Rejected ring history and requirements](notes/ring_history.md)
