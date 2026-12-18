@@ -33,15 +33,15 @@ def ledge(bottom, top, width, gap=0):
     return capsule(4.7-gap, bottom, top).intersect(limit)
 
 
-def guard():
+def guard(*, margin=1.35, flare=1.05):
     """Inside face down in its own print coordinates, +Z toward table."""
     base = ledge(0, FOOT, 76.3-2*GUARD_GAP, GUARD_GAP).edges("|Z").fillet(.5)
     neck = capsule(WINDOW-GUARD_GAP, FOOT-.2, RISE)
     bead = (capsule(WINDOW+.55, GUARD_SEAT+FOOT, RISE).edges("<Z").chamfer(.9)
             .edges(">Z").fillet(.45))
-    rim = base.union(neck).union(bead).cut(capsule(1.35, -1, 6))
-    inner = cq.selectors.NearestToPointSelector((0, BAR_Y-13.65, RISE))
-    return rim.edges(inner).chamfer(1.05)
+    rim = base.union(neck).union(bead).cut(capsule(margin, -1, 6))
+    inner = cq.selectors.NearestToPointSelector((0, BAR_Y-12.3-margin, RISE))
+    return rim.edges(inner).chamfer(flare)
 
 
 def rounded(offset, z, height):
@@ -54,7 +54,7 @@ def build():
     return with_keys(skin=SKIN, air=KEY_AIR, split=False, bore=fit.BORE)
 
 
-def with_keys(*, skin, air, split, bore):
+def with_keys(*, skin, air, split, bore, dock=None):
     if not (0 < GAP < WALL and 0 < BITE < CORNER and LIP > .8):
         raise ValueError("Check capture and lip blend")
     shell = (rounded(GAP + WALL, 0, HEIGHT)
@@ -67,14 +67,17 @@ def with_keys(*, skin, air, split, bore):
     shell = shell.edges(inner).fillet(.4)
     shell = shell.cut(capsule(WINDOW, -1, BACK+1))
     shell = shell.cut(ledge(GUARD_SEAT, BACK+1, 76.3))
-    pocket = fit.FLANGE + fit.PLAY
-    seat = fit.disk(pocket, fit.WEB, BACK+1).edges("<Z").fillet(fit.ROOT)
-    # Keep the circular seam off the coordinate planes. Orca 2.4.2 split
-    # the V4S chamfer vertex on Y=0 into two indices during STEP import.
-    throat = fit.disk(bore, -1, BACK+1).rotate((0,0,0), (0,0,1), 30)
-    shell = (shell.cut(seat).cut(throat)
-             .edges().filter(fit.edge(bore, fit.WEB)).fillet(fit.LIP)
-             .edges().filter(fit.edge(bore, 0)).chamfer(fit.BED))
+    if dock is not None:
+        shell = dock(shell)
+    else:
+        pocket = fit.FLANGE + fit.PLAY
+        seat = fit.disk(pocket, fit.WEB, BACK+1).edges("<Z").fillet(fit.ROOT)
+        # Keep the circular seam off the coordinate planes. Orca 2.4.2 split
+        # the V4S chamfer vertex on Y=0 into two indices during STEP import.
+        throat = fit.disk(bore, -1, BACK+1).rotate((0,0,0), (0,0,1), 30)
+        shell = (shell.cut(seat).cut(throat)
+                 .edges().filter(fit.edge(bore, fit.WEB)).fillet(fit.LIP)
+                 .edges().filter(fit.edge(bore, 0)).chamfer(fit.BED))
 
     # Continuous diaphragm with three short raised contact lands.
     skin_x = SIDE - skin
@@ -109,11 +112,16 @@ def with_keys(*, skin, air, split, bore):
     ):
         profile = [(-half, floor), (half, floor), (half, shoulder),
                    (flat, crown), (-flat, crown), (-half, shoulder)]
-        hole = (cq.Workplane("XZ", origin=(x, -END+4, PORT_Z))
+        if dock is not None:
+            # Open scallops through the lip. Never close a TPU bridge.
+            start = 3.3 if x == 0 else 1.9
+            profile = [(-half,floor),(half,floor),(half,start),
+                       (half-2,6),(half-2,8),(2-half,8),(2-half,6),(-half,start)]
+        hole = (cq.Workplane("XZ", origin=(x, -END+(6 if dock else 4), PORT_Z))
                 .polyline(profile).close().extrude(8).edges("|Y").fillet(.6))
         shell = shell.cut(hole)
     mic = (cq.Workplane("XZ", origin=(25, END+3, PORT_Z))
            .polyline([(-2.6,-2), (2.6,-2), (2.6,1), (.5,3.1),
                       (-.5,3.1), (-2.6,1)]).close().extrude(8)
            .edges("|Y").fillet(.65))
-    return shell.cut(mic).faces(">Y or <Y").edges("%CIRCLE").fillet(.3)
+    return shell.cut(mic).faces(">Y" if dock else ">Y or <Y").edges("%CIRCLE").fillet(.3)

@@ -8,10 +8,10 @@ from physical_analysis.manufacturing import section_coverage, orca_linear_paths
 from model.pixel_11_pro_xl_case.inspect_paths import read
 
 
-def review(report, stem):
+def review(report, stem, *, ox=135, shift=0, crown=191):
     layers = defaultdict(list)
     for x,y,u,v,z,w,role in read(report, stem):
-        layers[round(5*z)].append((x-135,y-135,u-135,v-135,z,w,role))
+        layers[round(5*z)-shift].append((x-ox,y-135,u-ox,v-135,z-shift/5,w,role))
 
     def spans(i,x,*,along=False):
         rows = layers[i]
@@ -23,8 +23,8 @@ def review(report, stem):
     for i in range(24,34):
         for x in (-14,0,14):
             assert any(a < -1 and b > 1 for a,b in spans(i,x)), (i,x,spans(i,x))
-    for i in (34,191):
-        print("bridge layer",i/5, max(abs(u-x) for x,y,u,v,z,w,r in layers[i] if r == "Overhang wall"))
+    for i in (34,crown-shift):
+        print("bridge layer",(i+shift)/5, max(abs(u-x) for x,y,u,v,z,w,r in layers[i] if r == "Overhang wall"))
     gaps = []
     for i in range(34,55):
         for x in (-11,-8.8,-6.5,6.5,8.8,11):
@@ -49,7 +49,7 @@ def review(report, stem):
     print("Minimum axial section gap",min(ends))
     assert min(gaps+ends) > .12
     run = Path(json.loads(Path(report).read_text())["slice"]["kept_run_directory"])
-    probe = [(x-135,y-135,z) for x,y,u,v,z,w,r in orca_linear_paths(run/"support_probe/plate_1.gcode")
+    probe = [(x-ox,y-135,z) for x,y,u,v,z,w,r in orca_linear_paths(run/"support_probe/plate_1.gcode")
              if r == "Support interface"]
     if probe:
         print("Probe interface bounds",[(min(t),max(t)) for t in zip(*probe)])

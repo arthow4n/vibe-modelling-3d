@@ -3,10 +3,11 @@ from functools import partial
 from pathlib import Path
 from product_verification import (Plan, Question, UserRequirement, UserSource,
                                   assertion_check, cli, protect_recorded_intent)
-from model.pixel_11_pro_xl_case import check_captive as captive, check_fit as checks, check_supported as supported, shell
+from model.pixel_11_pro_xl_case import check_captive as captive, check_slide as slide, check_fit as checks, check_supported as supported, shell
 
-VARIANTS = ("V4", "V4S", "V4C")
+VARIANTS = ("V4", "V4S", "V4C", "V5")
 INTENT = (
+    ("outside", "Remove the complete ring from outside without tools while the phone stays in the case."),
     ("captive", "Keep the hoop mechanically captive at the hinge and the swivel captured in the installed case."),
     ("fit", "Grip the phone more securely in TPU while keeping it removable."),
     ("access", "Keep ports accessible and buttons protected."),
@@ -24,6 +25,24 @@ def make_plan(variant):
     protect_recorded_intent(Path(__file__).parent, REQ)
     scope = dict(design=variant, configuration="Nominal STEP and prescribed local passage envelopes")
     runs, questions = [], []
+    if variant == "V5":
+        groups = (
+            ("fit", slide.registration, "Stops and loading path", "Corner recovery after scalloping"),
+            ("access", slide.controls, "Gauge clearance and retained V4S controls and mic", "Acoustics and key feel"),
+            ("camera", slide.camera, "Tighter guard, shifted optical envelope and parked ring", "Bar fit and flare"),
+            ("bearing", slide.foundation, "Keyed plate and peel stops", "Local TPU stretch and tear"),
+            ("motion", slide.rotation, "Hinge inheritance, race capture and rotation", "Bridge sag and free play"),
+            ("captive", slide.locks, "Both gates, lift, yaw and tilt stops", "Single catch hold and snag response"),
+            ("mount", slide.outside, "Captured carrier release path", "Reseating, wear and magnetic access"),
+            ("outside", slide.outside, "Dual press, slide and lift", "Reach, squeeze force and jamming"),
+        )
+        for key, run, criterion, trial in groups:
+            questions.append(Question(run.__name__, key, criterion, mode="CAD"))
+            questions.append(Question("trial", key, trial, mode="physical"))
+        for run in dict.fromkeys(g[1] for g in groups):
+            targets = tuple((key,run.__name__) for key,f,_,_ in groups if f == run)
+            runs.append(assertion_check("v5."+run.__name__, targets, run, "check_slide.py", scope))
+        return Plan(variant, REQ, scope, tuple(runs), questions=tuple(questions))
     pip = variant == "V4C"
     supported_shell = variant != "V4"
     groups = (

@@ -1,6 +1,6 @@
 # V4C • Through-axle trial
 
-Print the [coupon](../hinge_trial.step) before the [complete grip](../captive_ring.step). See the [section and clipping guide](../README.md#free-the-captive-ring-and-test-over-padding). Both fit tests assume the same PETG, cooling, line widths and orientation. The coupon keeps the full lever arm and both bearing roots but omits most of the flange. It cannot qualify swivel retention, bed warp or cooling of the full plate.
+Print the [coupon](../hinge_trial.step) before the [complete grip](../captive_ring.step). See the [section and clipping guide](https://github.com/arthow4n/vibe-modelling-3d/blob/e3cd1bf42d9dc3dd5a1663776533075afae1e019/model/pixel_11_pro_xl_case/README.md#free-the-captive-ring-and-test-over-padding). Both fit tests assume the same PETG, cooling, line widths and orientation. The coupon keeps the full lever arm and both bearing roots but omits most of the flange. It cannot qualify swivel retention, bed warp or cooling of the full plate.
 
 ## Why change the joint?
 

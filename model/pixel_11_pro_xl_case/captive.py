@@ -20,6 +20,10 @@ def shaft(radius):
 
 def carrier():
     base = grip.swivel(port_support.BORE)
+    return bearings(base)
+
+
+def bearings(base):
     for x in BEARINGS:
         block = (cq.Workplane("XY", origin=(x,0,grip.DECK-.1))
                  .box(WIDTH,8.6,AXIS+4.2-grip.DECK+.1, centered=(True,True,False))
@@ -28,17 +32,17 @@ def carrier():
     return base
 
 
-def loop():
+def loop(*, rise=0.):
     # Short flat bridge tangent to 45 degree shoulders above a Ø24 gauge.
     centre = AXIS + grip.ARM
     a = INNER / 2**.5
-    b = 2*a - 13.1
+    b = 2*a - (13.1+rise)
     band = (cq.Workplane("XZ", origin=(0,2.3,0))
-            .moveTo(OUTER, FOOT).lineTo(OUTER,centre)
-            .threePointArc((0,centre+OUTER),(-OUTER,centre))
+            .moveTo(OUTER, FOOT).lineTo(OUTER,centre+rise)
+            .threePointArc((0,centre+rise+OUTER),(-OUTER,centre+rise))
             .lineTo(-OUTER, FOOT).lineTo(-INNER,FOOT).lineTo(-INNER,centre)
             .radiusArc((-a,centre+a),INNER)
-            .lineTo(-b,centre+13.1).lineTo(b,centre+13.1).lineTo(a,centre+a)
+            .lineTo(-b,centre+13.1+rise).lineTo(b,centre+13.1+rise).lineTo(a,centre+a)
             .radiusArc((INNER,centre),INNER).lineTo(INNER,FOOT).close().extrude(4.6)
             .edges("|X and <Z").chamfer(.75)
             .edges("|Z and >X").fillet(.7))

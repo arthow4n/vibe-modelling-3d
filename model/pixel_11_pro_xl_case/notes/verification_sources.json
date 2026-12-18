@@ -62,6 +62,15 @@
         "statement": "Keep the hoop mechanically captive at the hinge and the swivel captured in the installed case."
       },
       "acceptance_criteria": []
+    },
+    {
+      "id": "outside",
+      "text": "Remove the complete ring from outside without tools while the phone stays in the case.",
+      "source": {
+        "reference": "README.md#owner-brief",
+        "statement": "Remove the complete ring from outside without tools while the phone stays in the case."
+      },
+      "acceptance_criteria": []
     }
   ]
 }
