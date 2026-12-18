@@ -3,10 +3,12 @@ from functools import partial
 from pathlib import Path
 from product_verification import (Plan, Question, UserRequirement, UserSource,
                                   assertion_check, cli, protect_recorded_intent)
-from model.pixel_11_pro_xl_case import check_captive as captive, check_slide as slide, check_fit as checks, check_supported as supported, shell
+from model.pixel_11_pro_xl_case import check_captive as captive, check_key as keyway, check_slide as slide, check_fit as checks, check_supported as supported, shell
 
-VARIANTS = ("V4", "V4S", "V4C", "V5")
+VARIANTS = ("V4", "V4S", "V4C", "V5", "V6")
 INTENT = (
+    ("flat", "Leave a flush accessory contact face under the camera with the whole module removed."),
+    ("selector", "Turn a flat-sided base independently of the swivel, then pull along a short track without a button."),
     ("outside", "Remove the complete ring from outside without tools while the phone stays in the case."),
     ("captive", "Keep the hoop mechanically captive at the hinge and the swivel captured in the installed case."),
     ("fit", "Grip the phone more securely in TPU while keeping it removable."),
@@ -25,7 +27,7 @@ def make_plan(variant):
     protect_recorded_intent(Path(__file__).parent, REQ)
     scope = dict(design=variant, configuration="Nominal STEP and prescribed local passage envelopes")
     runs, questions = [], []
-    if variant == "V5":
+    if variant in ("V5","V6"):
         groups = (
             ("fit", slide.registration, "Stops and loading path", "Corner recovery after scalloping"),
             ("access", slide.controls, "Gauge clearance and retained V4S controls and mic", "Acoustics and key feel"),
@@ -36,12 +38,25 @@ def make_plan(variant):
             ("mount", slide.outside, "Captured carrier release path", "Reseating, wear and magnetic access"),
             ("outside", slide.outside, "Dual press, slide and lift", "Reach, squeeze force and jamming"),
         )
+        if variant == "V6":
+            groups = (
+                ("fit", keyway.registration, "Stops, seating path and handset clearance", "Retention and pressure marks"),
+                ("access", keyway.controls, "Unchanged ports, buttons and gauges", "Audio and presses"),
+                ("camera", keyway.camera, "V5 guard and optical envelope", "Flash, view and fit"),
+                ("flat", keyway.marks, "Bare surface and accessory support", "Rocking and charging"),
+                ("bearing", keyway.bearing, "Measured contact at both keyed ears", "TPU peel and wear"),
+                ("captive", keyway.capture, "Direct and oblique mechanical stops", "Snags and load response"),
+                ("motion", keyway.swivel, "Continuous race and inherited hinge", "Swivel drag and folding feel"),
+                ("selector", keyway.release, "Independent turn and aligned travel", "Detent effort and selector grip"),
+                ("mount", keyway.release, "Inside ears and complete removal", "Magnetic accessory fit"),
+                ("outside", keyway.release, "Exterior release with phone seated", "Reach, jamming and reseating"),
+            )
         for key, run, criterion, trial in groups:
             questions.append(Question(run.__name__, key, criterion, mode="CAD"))
             questions.append(Question("trial", key, trial, mode="physical"))
         for run in dict.fromkeys(g[1] for g in groups):
             targets = tuple((key,run.__name__) for key,f,_,_ in groups if f == run)
-            runs.append(assertion_check("v5."+run.__name__, targets, run, "check_slide.py", scope))
+            runs.append(assertion_check(variant.lower()+"."+run.__name__, targets, run, run.__module__.split(".")[-1]+".py", scope))
         return Plan(variant, REQ, scope, tuple(runs), questions=tuple(questions))
     pip = variant == "V4C"
     supported_shell = variant != "V4"

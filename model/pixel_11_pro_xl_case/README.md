@@ -1,44 +1,42 @@
-# Pixel 11 Pro XL • V5 slide-off grip
+# Pixel 11 Pro XL • V6 turn-and-slide grip
 
 ## At a glance
 
-**Use both V5 plates, printed separately.** The grip is designed to slide off from outside with the phone installed. Only the initial fitting of the fixed receiver requires an empty case. This release awaits its first physical trial. Keep supporting the phone independently.
+**Print the PETG grip and TPU track coupon first.** Try the release over padding before committing to the full case. The complete grip comes out from the back with the phone installed. No receiver stays behind. The bare TPU lies flat under the camera but leaves part of the handset exposed. This prototype has no physical trial yet.
 
-| Part | STEP | Mesh | QIDI Q2C • 0.4 mm nozzle |
+| QIDI Q2C • 0.4 mm | STEP | Mesh | Estimated time |
 |---|---|---|---|
-| Shell and camera surround | [V5 TPU](slide_case.step) | [STL](slide_case.stl) | TPU 95A assumed, 0.20 mm first then 0.16 mm, two walls, 7% adaptive cubic, auto brim |
-| Fixed receiver and complete ring cartridge | [V5 PETG](slide_ring.step) | [STL](slide_ring.stl) | Generic PETG, 0.20 mm, six walls, 60% adaptive cubic, brim off |
+| Track test • TPU | [key_trial.step](key_trial.step) | [STL](key_trial.stl) | 56 min |
+| Complete cartridge • PETG | [key_ring.step](key_ring.step) | [STL](key_ring.stl) | 39 min |
+| Full case and camera surround • TPU | [key_case.step](key_case.step) | [STL](key_case.stl) | 4 h 02 min |
 
-Use a fresh plate for each material at 100% centred. Turn off generated supports. Keep each STEP grouped as supplied. Do not split, reorient or auto-arrange the moving frame and rotor. Check Preview for the clear swivel seam and hinge gaps. **No inserts to remove from any TPU port.** The three small clip points under the PETG axle are intentional.
+Use a fresh centred plate for each file at 100%. Keep each STEP grouped in its supplied orientation. Leave automatic supports off. Use TPU 95A (assumed), 0.20 mm first layer then 0.16 mm, two walls, 7% adaptive cubic and auto brim. Use Generic PETG at 0.20 mm, six walls, 60% adaptive cubic and no brim. Check the swivel seam and hinge gaps in Preview. [Settings, measurements and checks](notes/key.md)
 
-![V5 rear release shown in four steps](renders/v5/release.png)
+![Locked, aligned, slid toward USB and bare](renders/v6/release.png)
 
-## First assembly
+## Fit and release
 
-1. Cool both plates. Clear brim and strings. Compare the three open bottom scallops and pointed top mic with the [section](renders/v5/section.png). Check the printed camera surround for blobs.
-2. The PETG piece with two rails stays on the case. The other print is the removable cartridge. Wear eye protection. Support the hoop near its axle, then use fine flush cutters to trim just the three narrow PETG webs under the axle and arms as in the [inherited hinge detail](renders/v4c/hinge.png). Remove fragments. Rock near the axle, then fold and spin gently. Do not spread the arms or force a fused joint. Check both side pads spring back independently.
-3. With the phone out, fit the camera surround from inside. Roll one curved end through first. Seat its broad foot evenly. Feed the receiver rails through the two slots from inside, closed ends toward the camera and short isolated stops toward USB. Ease the TPU over each lip a little at a time. Stop for tearing, whitening or force. Both broad feet must sit below the phone seat. Check for hard protrusions or bowing.
-4. Practise on the empty shell over padding. Hold the hoop upright. Align the blue frame in the diagram just below both rails, red pads toward USB. Slide toward the camera. Squeeze both pads as they approach the short stops. Once the pads enter the guides, release pressure and continue to the closed ends. Both pads must spring out into the side windows. Pull back gently to check both stops. Never use a cartridge with a stuck or missing catch.
+1. Let the parts cool. Clear brim and strings. With eye protection on, support the hoop near its axle and use fine flush cutters to clip only the three narrow webs under the axle and arms. See the [inherited hinge detail](renders/v4c/hinge.png). Clear fragments and gently free the fold and swivel. Stop if either binds. Never spread the arms or cut the swivel seam.
+2. Face the smooth bed side of the coupon toward you, with the diagonal opening at the bottom sloping down to the right. Support the edges. Raise the hoop. Line up the hidden ears with that opening, lower them through and slide the base **31 mm toward the camera**. Turn the outer blue flats **40° counterclockwise** until horizontal. Check both ears are under the shelf.
+3. To remove, face the back with the camera up. Pinch the two outer edges of the blue base and turn it **40° clockwise** to the stop. Pull the base **31 mm toward USB**, then lift the whole grip straight out. Expect slight resistance during the turn and early slide. Keep the orange swivel free. Do not lever on the hoop or force the base past a stop.
 
-## Remove from outside
+![Cross section, folded height and accessory contact](renders/v6/section.png)
 
-Raise the hoop. Pinch both recessed pads inward together, then slide the **frame** toward USB. Keep squeezing for the first few millimetres until the pads enter the guides. Continue sliding about 42 mm total, past both rails, then lift the complete cartridge. Leave the receiver in place. If it binds, return to the seated position and check both pads. Do not pry up on the hoop. Brush lint from the open rails before refitting.
+## First physical checks
 
-![Receiver, captured rotor, dovetails and open lower rail](renders/v5/section.png)
-
-## Check the first print
-
-- With the shell empty, try a gentle outward pull, an angled pull, a twist and a slide with neither pad pressed, then with each pad separately. Reject unintended movement past either gate, flange lift, rail spreading, TPU peeling, cracks or unreliable return. Cycle the release and check again after resting.
-- Remove the cartridge. Seat the phone over padding, button side first. Check all four corners, glass clearance, bottom-edge flexibility, key clicks and return, rocker crosstalk, cable fit, recording and playback. Check camera-bar seating, the widest lens and flash. Look for shadow, glare and pressure marks. Stop if the receiver or guard bears on the phone.
-- With the phone supported separately, repeat the attachment and removal checks gently. Fold toward USB for photography. The upright hoop can enter the camera view. Check for snagging and try accessories separately. The fixed plate remains over the magnetic area. No drop, retention, charging or sealing rating.
-
-[Engineering checks, profiles and limits](notes/slide.md) · [Actual crown paths](renders/v5/crown.png) · [Owner report](#verification-and-print-status)
+- Over padding, try gentle straight, angled and sideways pulls while locked on the coupon and again on the empty case. Fold and spin the hoop while watching the flats. Reject creeping rotation, peeling, whitening, cracks, unreliable stops or a sticky bearing. Repeat after cycling and resting. The coupon lacks the case rails and phone support.
+- Clear all three lower scallops of brim. They have no inserts. Roll one curved end of the guard through from inside the empty shell and seat the broad foot evenly below the phone seat. With the grip removed, fit the phone button side first. Check corners, front lip, key return and rocker independence, cable, recording, playback, upper mic, camera seating, widest lens and flash.
+- Support the phone independently. Check for grit before fitting the grip. Repeat the sequence gently and inspect for rear contact marks or pinching. Fold toward USB for photography. Check any accessory for rocking while supported by hand. Avoid suspending the phone from the grip until retention, wear and behaviour under snags have been tested. No drop, charging or sealing rating.
 
 ## Tested baseline
+
+V5 remains available as a separate pair with a fixed receiver and pinch catches. [V5 TPU](slide_case.step) · [V5 PETG](slide_ring.step) · [V5 checks](notes/slide.md) · [V5 assembly guide](https://github.com/arthow4n/vibe-modelling-3d/blob/14ae0d1287aa1a583d28c14a0db2edb22142f238/model/pixel_11_pro_xl_case/README.md). Do not mix revisions.
 
 Keep [V4S case](supported_case.step) and [V4C grip](captive_ring.step) available for comparison. The buttons and ring worked in the owner trial. Avoid repeating the trapped TPU supports. The [full previous release](https://github.com/arthow4n/vibe-modelling-3d/blob/e3cd1bf42d9dc3dd5a1663776533075afae1e019/model/pixel_11_pro_xl_case/README.md) preserves its pairing, coupons and assembly steps. The older [spread-arm design](compact_ring.step) was questioned on visual review. These modules do not fit V5.
 
 ## Owner brief
+
+V6 summarises Sheng-Han's latest direction. Leave a flush accessory contact face under the camera with the whole module removed. Turn a flat-sided base independently of the swivel, then pull along a short track without a button. Keep the liked V4C hinge and hoop, the shorter crown bridge and the case improvements.
 
 For V5 the owner asked to tighten camera clearance, resolve all three lower port supports, reduce crown bridging and retain the working buttons and hinge. Remove the complete ring from outside without tools while the phone stays in the case. This supersedes the earlier case-off removal workflow. Normal swivel torque and outward loads must not operate the separate release. Magnetic access is secondary to anchoring.
 
@@ -76,12 +74,14 @@ Earlier rigid checks did not predict guard fit or pressing effort. V4C passed ni
 | Earlier case | Case yes, presumed V3. Ring unknown | [V3 files and report](https://github.com/arthow4n/vibe-modelling-3d/tree/73f9913f4c35295e90611da8625af5a8f5b9ee87/model/pixel_11_pro_xl_case) | Poor camera protection fit and difficult button press. See owner report above. |
 | Earlier V4S case | Unknown | [Original full shell](https://github.com/arthow4n/vibe-modelling-3d/blob/9ad30d92112e7eccc26c9cd0493577efa7672406/model/pixel_11_pro_xl_case/supported_case.step) | Reported abnormal file after slicing. Exact input unconfirmed. |
 | V4C test piece | Unknown | [hinge_trial.step](hinge_trial.step) | Check bridge sag, web removal, motion, play and folding resistance. |
+| V6 test piece | Unknown | [Track](key_trial.step) | Check both detents, capture and release with the V6 grip. |
+| V6 final printable objects | Unknown | [Case](key_case.step) and [grip](key_ring.step) | Check the complete sequence above, including phone clearance and bare accessory contact. |
 | V5 test pieces | N/A | Full layouts only | The earlier coupon omits both the slide and the revised crown. |
-| V5 final printable objects | Unknown | [Case](slide_case.step) and [ring](slide_ring.step) | Try the complete sequence above. |
+| V5 final printable objects | Unknown | [Case](slide_case.step) and [ring](slide_ring.step) | Use the V5 assembly guide linked above. |
 | V4S and V4C | Yes, owner trial | [supported_case.step](supported_case.step) and [captive_ring.step](captive_ring.step) | Buttons and ring worked; camera gap too large. Support removal failed: too difficult to remove. Other physical checks remain open. |
 
 The owner suspects underestimated TPU flexibility. Side clearance, lip engagement and wall compliance remain possible contributors. A rigid stop alone did not establish real retention. [V1 record and files](https://github.com/arthow4n/vibe-modelling-3d/tree/acfa5acdd877c7ae37ea75c92c6e98e46eea62f5/model/pixel_11_pro_xl_case) · [Rejected ring history and requirements](notes/ring_history.md)
 
 ## Attribution
 
-OpenAI Codex Cloud, provider OpenAI. V4S, V4C and V5 continue the session identified in the handoff as GPT-6.3 Astra, medium reasoning effort. No independent runtime effort label was exposed. V1 attribution is preserved in the linked record. Sheng-Han supplied the physical feedback and selected the flange architecture.
+OpenAI Codex Cloud, provider OpenAI. V4S, V4C, V5 and V6 continue the session identified in the handoff as GPT-6.3 Astra, medium reasoning effort. No independent runtime effort label was exposed. V1 attribution is preserved in the linked record. Sheng-Han supplied the physical feedback and selected the flange architecture.

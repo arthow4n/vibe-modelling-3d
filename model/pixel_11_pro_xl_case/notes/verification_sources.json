@@ -71,6 +71,24 @@
         "statement": "Remove the complete ring from outside without tools while the phone stays in the case."
       },
       "acceptance_criteria": []
+    },
+    {
+      "id": "flat",
+      "text": "Leave a flush accessory contact face under the camera with the whole module removed.",
+      "source": {
+        "reference": "README.md#owner-brief",
+        "statement": "Leave a flush accessory contact face under the camera with the whole module removed."
+      },
+      "acceptance_criteria": []
+    },
+    {
+      "id": "selector",
+      "text": "Turn a flat-sided base independently of the swivel, then pull along a short track without a button.",
+      "source": {
+        "reference": "README.md#owner-brief",
+        "statement": "Turn a flat-sided base independently of the swivel, then pull along a short track without a button."
+      },
+      "acceptance_criteria": []
     }
   ]
 }

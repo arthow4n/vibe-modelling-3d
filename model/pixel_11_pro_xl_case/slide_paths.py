@@ -6,8 +6,8 @@ from model.pixel_11_pro_xl_case.inspect_paths import read
 from physical_analysis.manufacturing import section_coverage
 
 
-def soft(report):
-    paths = read(report,"slide_case")
+def soft(report, stem="slide_case"):
+    paths = read(report,stem)
     ox,oy = 134.8,115.375
     supported_paths.keys(paths,ox,oy,.76)
     for dx in (-17.5,0,17.5):
