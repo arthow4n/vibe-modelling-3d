@@ -107,6 +107,15 @@
         "statement": "Slide a flat rectangular base along passive rails, with one captive rotary lug independent of the finger ring as the only lock."
       },
       "acceptance_criteria": []
+    },
+    {
+      "id": "axial",
+      "text": "Use axial insertion and lift with broad opposed captive lugs on an independent rotary control and a passive flat case.",
+      "source": {
+        "reference": "README.md#owner-brief",
+        "statement": "Use axial insertion and lift with broad opposed captive lugs on an independent rotary control and a passive flat case."
+      },
+      "acceptance_criteria": []
     }
   ]
 }

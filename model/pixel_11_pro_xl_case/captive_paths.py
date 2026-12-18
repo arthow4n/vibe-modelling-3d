@@ -8,7 +8,8 @@ from physical_analysis.manufacturing import section_coverage, orca_linear_paths
 from model.pixel_11_pro_xl_case.inspect_paths import read
 
 
-def review(report, stem, *, ox=135, oy=135, shift=0, crown=191, webs_at=lambda layer: (-14,0,14)):
+def review(report, stem, *, ox=135, oy=135, shift=0, crown=191, webs_at=lambda layer: (-14,0,14),
+           eyes=(6.5,8.8,11), end=12):
     layers = defaultdict(list)
     for x,y,u,v,z,w,role in read(report, stem):
         layers[round(5*z)-shift].append((x-ox,y-oy,u-ox,v-oy,z-shift/5,w,role))
@@ -27,7 +28,7 @@ def review(report, stem, *, ox=135, oy=135, shift=0, crown=191, webs_at=lambda l
         print("bridge layer",(i+shift)/5, max(abs(u-x) for x,y,u,v,z,w,r in layers[i] if r == "Overhang wall"))
     gaps = []
     for i in range(34,55):
-        for x in (-11,-8.8,-6.5,6.5,8.8,11):
+        for x in (*eyes,*(-p for p in eyes)):
             row = spans(i,x)
             a = max(b for a,b in row if a < -3)
             b = min(a for a,b in row if b > 3)
@@ -43,8 +44,8 @@ def review(report, stem, *, ox=135, oy=135, shift=0, crown=191, webs_at=lambda l
             row = spans(i,y,along=True)
             for sign in (-1,1):
                 intervals = sorted((min(sign*a,sign*b),max(sign*a,sign*b)) for a,b in row)
-                left = max(b for a,b in intervals if 5 < a < 11.8)
-                right = min(a for a,b in intervals if b > 12)
+                left = max(b for a,b in intervals if eyes[0]-1.5 < a < end-.2)
+                right = min(a for a,b in intervals if b > end)
                 ends.append(right-left)
     print("Minimum axial section gap",min(ends))
     assert min(gaps+ends) > .12
