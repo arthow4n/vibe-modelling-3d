@@ -3,10 +3,11 @@ from functools import partial
 from pathlib import Path
 from product_verification import (Plan, Question, UserRequirement, UserSource,
                                   assertion_check, cli, protect_recorded_intent)
-from model.pixel_11_pro_xl_case import check_captive as captive, check_key as keyed, check_indexed as indexed, check_slide as slide, check_fit as checks, check_supported as supported, shell
+from model.pixel_11_pro_xl_case import check_quarter as quarter, check_captive as captive, check_key as keyed, check_indexed as indexed, check_slide as slide, check_fit as checks, check_supported as supported, shell
 
-VARIANTS = ("V4", "V4S", "V4C", "V5", "V6", "V7")
+VARIANTS = ("V4", "V4S", "V4C", "V5", "V6", "V7", "V8")
 INTENT = (
+    ("lug", "Slide a flat rectangular base along passive rails, with one captive rotary lug independent of the finger ring as the only lock."),
     ("effort", "Make unlocking deliberate and shrink and lower the swivel host while retaining independent rotation."),
     ("flat", "Leave a flush accessory contact face under the camera with the whole module removed."),
     ("selector", "Turn a flat-sided base independently of the swivel, then pull along a short track without a button."),
@@ -28,7 +29,7 @@ def make_plan(variant):
     protect_recorded_intent(Path(__file__).parent, REQ)
     scope = dict(design=variant, configuration="Nominal STEP and prescribed local passage envelopes")
     runs, questions = [], []
-    if variant in ("V5","V6","V7"):
+    if variant in ("V5","V6","V7","V8"):
         groups = (
             ("fit", slide.registration, "Stops and loading path", "Corner recovery after scalloping"),
             ("access", slide.controls, "Gauge clearance and retained V4S controls and mic", "Acoustics and key feel"),
@@ -55,6 +56,21 @@ def make_plan(variant):
             )
         if variant == "V7":
             groups += (("effort", indexed.contacts, "Reduced height and paired engagement with clearance loss", "Unlock effort and inadvertent release"),)
+        if variant == "V8":
+            # The earlier selector action is superseded. Preserve its provenance.
+            groups = (
+                ("fit", quarter.registration, "Handset stops, clearance and matching trial", "TPU recovery and phone contact"),
+                ("access", quarter.controls, "Ports, microphone and protected keys", "Acoustics and tactile return"),
+                ("camera", quarter.camera, "Guard registration and parked cone", "Optics and table tilt"),
+                ("flat", quarter.marks, "Planar support patches below camera", "Accessory rocking"),
+                ("bearing", quarter.rails, "Independent broad rails, peel and tilt", "Shelf deformation and durability"),
+                ("motion", quarter.swivel, "Hoop fold and swivel independent of the dial", "Bearing feel and jamming"),
+                ("captive", quarter.rotary, "Dial capture, arc and end stops", "Pinching and unintended dial rotation"),
+                ("lug", quarter.lock, "Lug alone obstructs the exit", "Back-driving and ledge wear"),
+                ("mount", quarter.release, "Complete cartridge clears opening", "Practical seating and accessory use"),
+                ("outside", quarter.release, "Reversible straight slide and lift", "Grip and access"),
+                ("effort", quarter.rotary, "Independent deliberate turn without preload", "Ease of dial operation and drift"),
+            )
         for key, run, criterion, trial in groups:
             questions.append(Question(run.__name__, key, criterion, mode="CAD"))
             questions.append(Question("trial", key, trial, mode="physical"))

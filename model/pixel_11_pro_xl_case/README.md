@@ -1,40 +1,42 @@
-# Pixel 11 Pro XL • V7 turn-and-slide grip
+# Pixel 11 Pro XL • V8 straight rails and a quarter-turn lock
 
 ## At a glance
 
-**Print the V7 track in TPU and the grip in PETG first.** The V6 all-PETG trial could drop out. V7 uses a smaller base and two larger pairs of detents designed to flex in TPU. Do not use PETG for this track or mix V6 and V7 parts. The new parts have only been checked digitally.
+**Start with the two trial files, each on its own plate.** The TPU track has two fixed rails and one fixed ledge. The recessed orange dial on the PETG base turns a single lug behind that ledge. The base stays square and the ring swivels independently. No spring or detent holds the dial in position. This design awaits a physical trial.
 
-| QIDI Q2C • 0.4 mm | STEP | Mesh | Estimated time |
+| QIDI Q2C • 0.4 mm | STEP | Mesh | Estimate |
 |---|---|---|---|
-| Track test • TPU | [indexed_trial.step](indexed_trial.step) | [STL](indexed_trial.stl) | 1 h 01 min |
-| Complete cartridge • PETG | [indexed_ring.step](indexed_ring.step) | [STL](indexed_ring.stl) | 35 min |
-| Full case and camera surround • TPU | [indexed_case.step](indexed_case.step) | [STL](indexed_case.stl) | 4 h 06 min |
+| 1. TPU track coupon | [quarter_trial.step](quarter_trial.step) | [STL](quarter_trial.stl) | 56 min |
+| 2. PETG trial base with captive dial | [quarter_key.step](quarter_key.step) | [STL](quarter_key.stl) | 13 min |
+| 3. Complete PETG grip including base and dial | [quarter_ring.step](quarter_ring.step) | [STL](quarter_ring.stl) | 44 min |
+| 4. TPU case and guard | [quarter_case.step](quarter_case.step) | [STL](quarter_case.stl) | 3 h 56 min |
 
-Use a fresh centred plate for each file at 100%. Keep each STEP grouped in its supplied orientation. Leave automatic supports off. Use TPU 95A (assumed), 0.20 mm first layer then 0.16 mm, two walls, 7% adaptive cubic and auto brim. Use Generic PETG at 0.20 mm, six walls, 60% adaptive cubic and no brim. Check the swivel seam and hinge gaps in Preview. [Settings, measurements and checks](notes/indexed.md)
+The trial base omits the hoop and rotor. It is a separate sample. No piece from the trial goes into the final assembly. Use a fresh centred plate at 100% for each file, keep each STEP grouped as supplied and leave generated supports off. The orange, blue and cream parts in the images print together in one PETG colour. [Profiles, measurements and evidence](notes/quarter.md)
 
-![Locked, aligned, slid toward USB and bare](renders/v7/release.png)
+![Folded and open V8 grip with a section through both rails](renders/v8/assembled.png)
 
-## Fit and release
+## Try the lock first
 
-1. Let the parts cool. Clear brim and strings. With eye protection on, support the hoop near its axle and use fine flush cutters to clip only the three narrow webs under the axle and arms. The two outer webs now lean outwards from the swivel. Clip them at both ends. Clear fragments and gently free the fold and swivel. Stop if either binds. Never spread the arms or cut the swivel seam.
-2. Face the smooth bed side of the coupon toward you, with the diagonal opening at the bottom sloping down to the right. Lay the coupon flat on a clean hard surface to keep it from bowing. Raise the hoop. Line up the hidden ears with that opening, lower them through and slide the base **31 mm toward the camera**. Turn the outer blue flats **40° counterclockwise** until horizontal. Check both ears are under the shelf.
-3. To remove, face the back with the camera up. Pinch the two outer edges of the blue base and turn it **40° clockwise** to the stop. Pull the base **31 mm toward USB**, then lift the whole grip straight out. Check for two distinct resistance peaks, one during the turn and another early in the slide. Stop if either is missing or requires levering. Keep the orange swivel free. Do not lever on the hoop or force the base past a stop.
+1. Cool both parts and remove brim and strings. Find the recessed groove on the small dial. It prints diagonally, halfway between the two stops. Gently rotate it with a fingertip or fingernail. Stop if fused. There is no separate key.
+2. Put the coupon smooth bed face up, narrow extension at the upper right and wide cross opening at the bottom. Back it with a clean flat surface. Hold the base with the dial at the upper right. Turn the groove **vertical**. Lower the broad wings through the cross opening and slide straight up 22.5 mm toward the camera end.
+3. At the upper stop, turn **only the dial clockwise 90°** until the groove is horizontal. The lug is now behind the ledge. Check both sides are under their rails. Expect a little movement before the lug takes load. Nothing clicks into place.
+4. Test over padding. With the dial horizontal, pull gently toward USB, then outward and at an angle. Try different orientations and repeat ten cycles. Reject dial drift, lift-out, peeling, cracking or any need to bend the track. Verify the slot is horizontal each time. A partly turned dial can allow substantial travel.
+5. To remove, support the phone or coupon and push the base toward the camera to unload the lug. Turn the dial **90° counterclockwise** to vertical. Slide straight toward USB 22.5 mm, then lift the whole module out. If it sticks, return it to the top and check alignment. Never pry with the hoop.
 
-![Sections showing where the turning and sliding contacts occur](renders/v7/contact.png)
+![Dial positions and horizontal sections through the lug](renders/v8/lock.png)
 
-## First physical checks
+## Try the complete grip
 
-- Over padding, try gentle straight, angled and sideways pulls while locked on the coupon and again on the empty case. Fold and spin the hoop while watching the flats. Reject creeping rotation, peeling, whitening, cracks, unreliable stops or a sticky bearing. Repeat after cycling and resting. The coupon lacks the case rails and phone support.
-- Clear all three lower scallops of brim. They have no inserts. Roll one curved end of the guard through from inside the empty shell and seat the broad foot evenly below the phone seat. With the grip removed, fit the phone button side first. Check corners, front lip, key return and rocker independence, cable, recording, playback, upper mic, camera seating, widest lens and flash.
-- Support the phone independently. Check for grit before fitting the grip. Repeat the sequence gently and inspect for rear contact marks or pinching. Fold toward USB for photography. Check any accessory for rocking while supported by hand. Avoid suspending the phone from the grip until retention, wear and behaviour under snags have been tested. No drop, charging or sealing rating.
+- With eye protection, support the hoop near the axle. Clip the three narrow PETG webs under the axle and arms at both ends. The two outer webs lean outward. Remove fragments and free the hinge and swivel gently. Do not cut the bearing seams. Try the complete grip on the coupon, then on the empty case.
+- Raise the hoop for access to the dial. With the lock horizontal, fold and spin the ring through a full turn. Stop if it rubs, turns the dial, jams or causes the rails to lift. Check the slot after pocket handling. Do not suspend a phone from this untested grip.
+- Clear brim from all three lower scallops. With the grip removed, roll one curved end of the camera guard through from inside and seat the foot evenly. Fit the phone button side first over padding. Check the lip and corners, buttons and rocker return, cable, microphones, sound, widest lens and flash.
+- Keep the phone supported while fitting and removing the module. Inspect for grit, pressure marks and bowing. Fold toward USB for photography. The bare back is flush below the camera, but its opening exposes the phone and can let small accessories rock. Charging, sealing and retention remain unverified.
 
-## What changed
-
-The raised base shrank from 39.8 × 35.3 to 32.8 × 30.2 mm and from 3.2 to 2.0 mm high. The grip folds to 10.05 mm above the TPU. The same 60 mm paddle now sits under more of the shelf. Removing the grip leaves a flush back with an opening that exposes the handset. Keep grit out of it.
-
-![V6 and V7 at the same scale with sections through the ears](renders/v7/compare.png)
+![Quarter-turn release, straight withdrawal and flush bare back](renders/v8/release.png)
 
 ## Earlier designs and trials
+
+V7 used a turning base and TPU detents. Keep [V7 instructions](https://github.com/arthow4n/vibe-modelling-3d/blob/69acabc2daf46ac634bc008626d1f6105c7bedbe/model/pixel_11_pro_xl_case/README.md) and [V7 evidence](notes/indexed.md) for comparison. Do not mix the tracks and modules.
 
 [Earlier V6 mechanism](notes/key.md) · [V6 trial](key_trial.step) · [V6 grip](key_ring.step) · [V6 shell](key_case.step). The owner reported inadequate engagement with both pieces printed in PETG. Keep these for comparison only.
 
@@ -43,6 +45,8 @@ V5 remains available as a separate pair with a fixed receiver and pinch catches.
 Keep [V4S case](supported_case.step) and [V4C grip](captive_ring.step) available for comparison. The buttons and ring worked in the owner trial. Avoid repeating the trapped TPU supports. The [full previous release](https://github.com/arthow4n/vibe-modelling-3d/blob/e3cd1bf42d9dc3dd5a1663776533075afae1e019/model/pixel_11_pro_xl_case/README.md) preserves its pairing, coupons and assembly steps. The older [spread-arm design](compact_ring.step) was questioned on visual review. These modules do not fit V5.
 
 ## Owner brief
+
+V8 replaces the V6 and V7 selector action. Slide a flat rectangular base along passive rails, with one captive rotary lug independent of the finger ring as the only lock. The owner rejected the 3B spring and slider sketch. Control play through clearances. No preload, spring, translating bolt, second catch or loose tool.
 
 V7 follows the PETG trial. Make unlocking deliberate and shrink and lower the swivel host while retaining independent rotation.
 
@@ -86,8 +90,10 @@ Earlier rigid checks did not predict guard fit or pressing effort. V4C passed ni
 | Earlier case | Case yes, presumed V3. Ring unknown | [V3 files and report](https://github.com/arthow4n/vibe-modelling-3d/tree/73f9913f4c35295e90611da8625af5a8f5b9ee87/model/pixel_11_pro_xl_case) | Poor camera protection fit and difficult button press. See owner report above. |
 | Earlier V4S case | Unknown | [Original full shell](https://github.com/arthow4n/vibe-modelling-3d/blob/9ad30d92112e7eccc26c9cd0493577efa7672406/model/pixel_11_pro_xl_case/supported_case.step) | Reported abnormal file after slicing. Exact input unconfirmed. |
 | V4C test piece | Unknown | [hinge_trial.step](hinge_trial.step) | Check bridge sag, web removal, motion, play and folding resistance. |
+| V8 test pieces | Unknown | [Track](quarter_trial.step) and [trial base](quarter_key.step) | Check dial access and drift, sliding fit, stops and capture. |
+| V8 final printable objects | Unknown | [Case](quarter_case.step) and [ring](quarter_ring.step) | Check independent motion, pressure, accidental release, wear, controls and camera. |
 | V7 test piece | Unknown | [indexed_trial.step](indexed_trial.step) | TPU only. Verify two resistance peaks, positive capture, release and recovery with the V7 grip. |
-| V7 final printable objects | Unknown | [indexed_case.step](indexed_case.step) and [indexed_ring.step](indexed_ring.step) | Check empty case first. Confirm contact, free swivel, control feel, optics and phone clearance. |
+| V7 final printable objects | Unknown | [indexed_case.step](indexed_case.step) and [indexed_ring.step](indexed_ring.step) | V7 pairing only. See the earlier fit guide. |
 | V6 test piece and base plate | Yes, PETG | Exact files unknown, [track reference](key_trial.step) | Almost no unlock resistance, base could drop out. TPU result unknown. |
 | V6 final printable objects | Unknown | [Case](key_case.step) and [grip](key_ring.step) | Full TPU assembly unconfirmed. Do not rely on retention. |
 | V5 test pieces | N/A | Full layouts only | The earlier coupon omits both the slide and the revised crown. |
@@ -98,4 +104,4 @@ The owner suspects underestimated TPU flexibility. Side clearance, lip engagemen
 
 ## Attribution
 
-OpenAI Codex Cloud, provider OpenAI. V4S, V4C, V5, V6 and V7 continue the session identified in the handoff as GPT-6.3 Astra, medium reasoning effort. No independent runtime effort label was exposed. V1 attribution is preserved in the linked record. Sheng-Han supplied the physical feedback and selected the flange architecture.
+OpenAI Codex Cloud, provider OpenAI. V4S, V4C, V5, V6, V7 and V8 continue the session identified in the handoff as GPT-6.3 Astra, medium reasoning effort. No independent runtime effort label was exposed. V1 attribution is preserved in the linked record. Sheng-Han supplied the physical feedback and selected the flange architecture.
