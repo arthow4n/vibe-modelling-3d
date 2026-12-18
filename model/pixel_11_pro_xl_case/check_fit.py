@@ -100,7 +100,7 @@ def optics(body):
     assert table.distance(guard) < .1 and table.distance(body("case")) < .1
 
 
-def mounting(body, bore, upright_radius):
+def mounting(body, bore, upright_radius, *, upright=None):
     case, carrier = body("case"), body("carrier")
     clear(case, fit.disk(bore-.01, -14, 1).val())
     assert body("phone").distance(carrier) > .59
@@ -113,7 +113,8 @@ def mounting(body, bore, upright_radius):
     # Passage with empty case, relaxed flange seat and prescribed local
     # expansion of the TPU web. No material or snap-force model.
     expanded = case.cut(fit.disk(bore+1, -fit.WEB-.01, 1).val())
-    upright = grip.folded(body("hoop"), 90)
+    if upright is None:
+        upright = grip.folded(body("hoop"), 90)
     for travel in (0, .3, 1, 2, 3, 5, 9, 14, 22, 32, 42, 55):
         for part in (carrier, upright):
             clear(part.translate((0, 0, -travel)), expanded)

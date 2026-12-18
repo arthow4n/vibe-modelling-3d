@@ -1,0 +1,60 @@
+"""Local linear stroke sections, clipped to V4C on the centred Q2C plate."""
+from collections import defaultdict
+from pathlib import Path
+import json
+import sys
+
+from physical_analysis.manufacturing import section_coverage, orca_linear_paths
+from model.pixel_11_pro_xl_case.inspect_paths import read
+
+
+def review(report, stem):
+    layers = defaultdict(list)
+    for x,y,u,v,z,w,role in read(report, stem):
+        layers[round(5*z)].append((x-135,y-135,u-135,v-135,z,w,role))
+
+    def spans(i,x,*,along=False):
+        rows = layers[i]
+        if along:
+            rows = [(y,a,v,b,z,w,r) for a,y,b,v,z,w,r in rows]
+        return section_coverage(rows,x_mm=x,z_mm=i/5,span_mm=(-18,18))["intervals_mm"]
+
+    print(stem)
+    for i in range(24,34):
+        for x in (-14,0,14):
+            assert any(a < -1 and b > 1 for a,b in spans(i,x)), (i,x,spans(i,x))
+    for i in (34,191):
+        print("bridge layer",i/5, max(abs(u-x) for x,y,u,v,z,w,r in layers[i] if r == "Overhang wall"))
+    gaps = []
+    for i in range(34,55):
+        for x in (-11,-8.8,-6.5,6.5,8.8,11):
+            row = spans(i,x)
+            a = max(b for a,b in row if a < -3)
+            b = min(a for a,b in row if b > 3)
+            pin = [(p,q) for p,q in row if a < p and q < b]
+            assert pin, (i,x,row)
+            gaps.extend((pin[0][0]-a,b-pin[-1][1]))
+    print("Minimum sampled radial section gap",min(gaps))
+    ends = []
+    # Between each arm and eye the through-shaft is intentional. Above
+    # its crown only the two axial end gaps should remain.
+    for i in range(57,62):
+        for y in (-1,0,1):
+            row = spans(i,y,along=True)
+            for sign in (-1,1):
+                intervals = sorted((min(sign*a,sign*b),max(sign*a,sign*b)) for a,b in row)
+                left = max(b for a,b in intervals if 5 < a < 11.8)
+                right = min(a for a,b in intervals if b > 12)
+                ends.append(right-left)
+    print("Minimum axial section gap",min(ends))
+    assert min(gaps+ends) > .12
+    run = Path(json.loads(Path(report).read_text())["slice"]["kept_run_directory"])
+    probe = [(x-135,y-135,z) for x,y,u,v,z,w,r in orca_linear_paths(run/"support_probe/plate_1.gcode")
+             if r == "Support interface"]
+    if probe:
+        print("Probe interface bounds",[(min(t),max(t)) for t in zip(*probe)])
+
+
+if __name__ == "__main__":
+    for report, stem in zip(sys.argv[1:], ("hinge_trial","captive_ring"), strict=True):
+        review(report,stem)

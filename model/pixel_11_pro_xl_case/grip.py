@@ -15,9 +15,7 @@ def shaft(x, length, radius):
     return cq.Workplane("YZ", origin=(x, Y, AXIS)).circle(radius).extrude(length)
 
 
-def carrier(*, bore, inner):
-    half = inner - PLAY
-    tip = half - ENGAGE
+def swivel(bore):
     journal, bead = bore-fit.PLAY, bore+.8
     flange = fit.disk(fit.FLANGE, Z0, -fit.WEB).edges("<Z").chamfer(.3).edges(">Z").fillet(fit.ROOT)
     body = flange.union(fit.disk(journal, -fit.WEB, DECK))
@@ -27,6 +25,13 @@ def carrier(*, bore, inner):
     stop = (fit.disk(bead, .1 - (bore-journal), DECK)
             .edges("<Z").chamfer(lead).edges(">Z").fillet(.65))
     body = body.union(stop)
+    return body
+
+
+def carrier(*, bore, inner):
+    half = inner - PLAY
+    tip = half - ENGAGE
+    body = swivel(bore)
     # Blind sockets, small circular roofs. The solid middle keeps grit out.
     boss = (cq.Workplane("XY", origin=(0, Y, DECK-.2))
             .box(2*half, 8.6, AXIS-DECK+4.2, centered=(True, True, False))

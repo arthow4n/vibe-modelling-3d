@@ -53,6 +53,15 @@
         "statement": "Make the connection area of the ring and case much bigger."
       },
       "acceptance_criteria": []
+    },
+    {
+      "id": "captive",
+      "text": "Keep the hoop mechanically captive at the hinge and the swivel captured in the installed case.",
+      "source": {
+        "reference": "README.md#owner-brief",
+        "statement": "Keep the hoop mechanically captive at the hinge and the swivel captured in the installed case."
+      },
+      "acceptance_criteria": []
     }
   ]
 }
