@@ -85,6 +85,8 @@ Port feedback recorded 2026-12-17. The owner clarified “All 3 have problems no
 
 Full-case report recorded 2026-12-18. The owner reported “orca says abnormal file can't print although slice success go fix” and confirmed the whole case. Exact file, Orca version, point of rejection, transfer method and firmware are unknown. The earlier V4S STEP produced a reproducible four-edge warning in Orca 2.4.2. The corrected STEP imported cleanly and exported a local sliced plate. Printer acceptance remains unknown. [Import fix, verification and troubleshooting](notes/import.md)
 
+V4C ring printability observation, 2026-12-18 (design baseline `cc99f5a`): the owner reports too much bridging at the top of the ring. Reduce the amount of unsupported bridging at the top of the hoop in the next revision, and check that area in the sliced layer preview. The exact spans, settings and effect on the finished part have not been established. The owner has not yet tested the ring or case; this observation does not establish fit, hinge performance or retention.
+
 Earlier rigid checks did not predict guard fit or pressing effort. V4C passed nine [CAD checks](verification.py) with the reimported parts. All nine physical questions remain open. [V4C trial and evidence](notes/captive.md) · [Maker references, path checks and limits](notes/v4s.md) · [V4 engineering history](notes/v4.md)
 
 **Support-free reference only.** The unchanged V4 [shell](pixel_11_pro_xl_case.step), [trial](trial.step) and [ring](ring.step) remain available with [their original sources and settings](https://github.com/arthow4n/vibe-modelling-3d/tree/7adde79e17ae95b41e2de9d738d1029b24118774/model/pixel_11_pro_xl_case). Do not mix V4 and V4S modules or use the earlier trial to qualify V4S.
