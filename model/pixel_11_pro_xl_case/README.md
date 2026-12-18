@@ -2,7 +2,7 @@
 
 ## At a glance
 
-**Print the PETG grip and TPU track coupon first.** Try the release over padding before committing to the full case. The complete grip comes out from the back with the phone installed. No receiver stays behind. The bare TPU lies flat under the camera but leaves part of the handset exposed. This prototype has no physical trial yet.
+**Hold V6 for comparison.** The base can drop out in the owner's PETG trial. Do not rely on it to carry a phone. The following layouts and procedure document the intended TPU pairing.
 
 | QIDI Q2C • 0.4 mm | STEP | Mesh | Estimated time |
 |---|---|---|---|
@@ -50,6 +50,8 @@ The owner requested this combined V4S revision with three removable lower suppor
 
 ## Verification and print status
 
+2026-12-18 • V6 trial by context (ded5fa6). Sheng-Han printed the test piece and base plate **both in PETG**. The basic idea looked right, but turning to unlock required almost no deliberate effort, contact felt nearly absent and the base could drop out. Exact files, settings, motion at separation and forces are unknown. The intended TPU fixture remains untested. Nominal CAD bump interference and extrusion paths did not establish real engagement. The owner wants a very deliberate unlock and a shorter, smaller, lower base with independent swivel.
+
 Owner report recorded 2026-12-17. “the camera protection isn't fitting well” and “the button part is hard to press.” The case print is presumed V3 from context. V2 shares both features. Exact file, direction and location of the mismatch, affected key, dimensions, material, orientation, printer and profile are unknown. Other fit and ring results were not reported.
 
 Port feedback recorded 2026-12-17. The owner clarified “All 3 have problems not just C” about USB-C and both lower audio openings, then “Even the top one was not print friendly consider make that diamond shape instead”. Revision, trial versus full print, exact defects, material, printer, profile and orientation are unknown. The V4 automatic probe flagged USB only. It could not establish clean printing on the other three openings.
@@ -74,8 +76,8 @@ Earlier rigid checks did not predict guard fit or pressing effort. V4C passed ni
 | Earlier case | Case yes, presumed V3. Ring unknown | [V3 files and report](https://github.com/arthow4n/vibe-modelling-3d/tree/73f9913f4c35295e90611da8625af5a8f5b9ee87/model/pixel_11_pro_xl_case) | Poor camera protection fit and difficult button press. See owner report above. |
 | Earlier V4S case | Unknown | [Original full shell](https://github.com/arthow4n/vibe-modelling-3d/blob/9ad30d92112e7eccc26c9cd0493577efa7672406/model/pixel_11_pro_xl_case/supported_case.step) | Reported abnormal file after slicing. Exact input unconfirmed. |
 | V4C test piece | Unknown | [hinge_trial.step](hinge_trial.step) | Check bridge sag, web removal, motion, play and folding resistance. |
-| V6 test piece | Unknown | [Track](key_trial.step) | Check both detents, capture and release with the V6 grip. |
-| V6 final printable objects | Unknown | [Case](key_case.step) and [grip](key_ring.step) | Check the complete sequence above, including phone clearance and bare accessory contact. |
+| V6 test piece and base plate | Yes, PETG | Exact files unknown, [track reference](key_trial.step) | Almost no unlock resistance, base could drop out. TPU result unknown. |
+| V6 final printable objects | Unknown | [Case](key_case.step) and [grip](key_ring.step) | Full TPU assembly unconfirmed. Do not rely on retention. |
 | V5 test pieces | N/A | Full layouts only | The earlier coupon omits both the slide and the revised crown. |
 | V5 final printable objects | Unknown | [Case](slide_case.step) and [ring](slide_ring.step) | Use the V5 assembly guide linked above. |
 | V4S and V4C | Yes, owner trial | [supported_case.step](supported_case.step) and [captive_ring.step](captive_ring.step) | Buttons and ring worked; camera gap too large. Support removal failed: too difficult to remove. Other physical checks remain open. |
