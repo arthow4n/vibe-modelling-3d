@@ -3,10 +3,11 @@ from functools import partial
 from pathlib import Path
 from product_verification import (Plan, Question, UserRequirement, UserSource,
                                   assertion_check, cli, protect_recorded_intent)
-from model.pixel_11_pro_xl_case import check_captive as captive, check_key as keyway, check_slide as slide, check_fit as checks, check_supported as supported, shell
+from model.pixel_11_pro_xl_case import check_captive as captive, check_key as keyed, check_indexed as indexed, check_slide as slide, check_fit as checks, check_supported as supported, shell
 
-VARIANTS = ("V4", "V4S", "V4C", "V5", "V6")
+VARIANTS = ("V4", "V4S", "V4C", "V5", "V6", "V7")
 INTENT = (
+    ("effort", "Make unlocking deliberate and shrink and lower the swivel host while retaining independent rotation."),
     ("flat", "Leave a flush accessory contact face under the camera with the whole module removed."),
     ("selector", "Turn a flat-sided base independently of the swivel, then pull along a short track without a button."),
     ("outside", "Remove the complete ring from outside without tools while the phone stays in the case."),
@@ -27,7 +28,7 @@ def make_plan(variant):
     protect_recorded_intent(Path(__file__).parent, REQ)
     scope = dict(design=variant, configuration="Nominal STEP and prescribed local passage envelopes")
     runs, questions = [], []
-    if variant in ("V5","V6"):
+    if variant in ("V5","V6","V7"):
         groups = (
             ("fit", slide.registration, "Stops and loading path", "Corner recovery after scalloping"),
             ("access", slide.controls, "Gauge clearance and retained V4S controls and mic", "Acoustics and key feel"),
@@ -38,7 +39,8 @@ def make_plan(variant):
             ("mount", slide.outside, "Captured carrier release path", "Reseating, wear and magnetic access"),
             ("outside", slide.outside, "Dual press, slide and lift", "Reach, squeeze force and jamming"),
         )
-        if variant == "V6":
+        if variant in ("V6","V7"):
+            keyway = indexed.test if variant == "V7" else keyed.v6
             groups = (
                 ("fit", keyway.registration, "Stops, seating path and handset clearance", "Retention and pressure marks"),
                 ("access", keyway.controls, "Unchanged ports, buttons and gauges", "Audio and presses"),
@@ -51,6 +53,8 @@ def make_plan(variant):
                 ("mount", keyway.release, "Inside ears and complete removal", "Magnetic accessory fit"),
                 ("outside", keyway.release, "Exterior release with phone seated", "Reach, jamming and reseating"),
             )
+        if variant == "V7":
+            groups += (("effort", indexed.contacts, "Reduced height and paired engagement with clearance loss", "Unlock effort and inadvertent release"),)
         for key, run, criterion, trial in groups:
             questions.append(Question(run.__name__, key, criterion, mode="CAD"))
             questions.append(Question("trial", key, trial, mode="physical"))

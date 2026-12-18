@@ -87,9 +87,9 @@ Modular 5-card display bases and 15-card compact archival box sharing a clear PE
 
 ### 2. Active Prototypes, Print Trials & Partial Results
 
-#### Pixel 11 Pro XL V6 — [TPU case and turn-and-slide grip](model/pixel_11_pro_xl_case/README.md)
-- Hold V6 for comparison only. [TPU track coupon](model/pixel_11_pro_xl_case/key_trial.step) · [complete PETG grip](model/pixel_11_pro_xl_case/key_ring.step) · [TPU case and guard](model/pixel_11_pro_xl_case/key_case.step). [Release sequence](model/pixel_11_pro_xl_case/renders/v6/release.png) · [Section](model/pixel_11_pro_xl_case/renders/v6/section.png)
-- **Test pieces** V6 test piece and base plate printed in PETG, exact files unknown. Unlock felt almost effortless and the base could drop out. No TPU trial confirmed. **Final objects** V6 and V5 physical trials unknown. The owner printed the corrected V4S case and tried the V4C ring. Buttons and ring worked. Camera margin was excessive, all three TPU supports resisted removal and the ring crown had too much bridging. Avoid reprinting those supports. [Earlier evidence and limitations](model/pixel_11_pro_xl_case/README.md#verification-and-print-status) · [Retired standalone ring](model/pixel_11_pro_xl_case/notes/ring_history.md)
+#### Pixel 11 Pro XL V7 — [TPU case and turn-and-slide grip](model/pixel_11_pro_xl_case/README.md)
+- Print the [V7 TPU track](model/pixel_11_pro_xl_case/indexed_trial.step) with the [PETG grip](model/pixel_11_pro_xl_case/indexed_ring.step) first. Check both detents before printing the [TPU case and guard](model/pixel_11_pro_xl_case/indexed_case.step). [Before and after](model/pixel_11_pro_xl_case/renders/v7/compare.png) · [Unlock contact](model/pixel_11_pro_xl_case/renders/v7/contact.png)
+- **Test pieces** V7 track unknown. V6 test piece and base plate printed in PETG, exact files unknown. Unlock felt almost effortless and the base could drop out. No TPU trial confirmed. **Final objects** V7, V6 and V5 physical trials unknown. The owner printed the corrected V4S case and tried the V4C ring. Buttons and ring worked. Camera margin was excessive, all three TPU supports resisted removal and the ring crown had too much bridging. Avoid reprinting those supports. [Earlier evidence and limitations](model/pixel_11_pro_xl_case/README.md#verification-and-print-status) · [Retired standalone ring](model/pixel_11_pro_xl_case/notes/ring_history.md)
 - [Attribution](model/pixel_11_pro_xl_case/README.md#attribution)
 
 #### Biltema 19.5 cm U-lock anti-rattle rings — [Fit guide and feedback](model/biltema_lock_ring/README.md)

@@ -89,6 +89,15 @@
         "statement": "Turn a flat-sided base independently of the swivel, then pull along a short track without a button."
       },
       "acceptance_criteria": []
+    },
+    {
+      "id": "effort",
+      "text": "Make unlocking deliberate and shrink and lower the swivel host while retaining independent rotation.",
+      "source": {
+        "reference": "README.md#owner-brief",
+        "statement": "Make unlocking deliberate and shrink and lower the swivel host while retaining independent rotation."
+      },
+      "acceptance_criteria": []
     }
   ]
 }

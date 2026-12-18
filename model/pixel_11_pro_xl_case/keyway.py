@@ -30,10 +30,10 @@ def detents(*,slide=SLIDE_BUMP,turn=ROTATE_BUMP):
         disc(s*r*cos(a),s*r*sin(a),2.4,WEB,4) for s in (-1,1)]
 
 
-def cutout(blank, *, bumps=True):
+def cutout(blank, *, bumps=True, half=HALF, lobes=detents):
     # Exterior prints face down. The inside relief widens above the web.
     mouth = (cq.Workplane("XY",origin=(0,-TRAVEL/2,-1))
-             .slot2D(TRAVEL+2*(HALF+RUN),2*(HALF+RUN),90).extrude(6))
+             .slot2D(TRAVEL+2*(half+RUN),2*(half+RUN),90).extrude(6))
     exit_slot = paddle(RUN,-1,5).rotate(*ZAXIS,TURN).translate((0,-TRAVEL,0))
     # Offset the swept diagonal segment by the ear radius.
     swept = (cq.Workplane("XY",origin=(0,0,WEB))
@@ -46,7 +46,7 @@ def cutout(blank, *, bumps=True):
     pocket = (swept.union(arc).union(arc.rotate(*ZAXIS,180))
               .union(paddle(RUN,WEB,5)))
     if bumps:
-        a,b,c,e = detents()
+        a,b,c,e = lobes()
         mouth = mouth.cut(a).cut(b)
         pocket = pocket.cut(c).cut(e)
     return blank.cut(mouth).cut(exit_slot).cut(pocket)

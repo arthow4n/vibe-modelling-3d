@@ -10,7 +10,7 @@ OUT = Path(__file__).parent/"renders/v6"
 BLUE = "#55bbef"
 
 
-def installed(angle=0,travel=0,*,bare=False,fold=90):
+def installed(s,angle=0,travel=0,*,bare=False,fold=90):
     items = {k:wp(s.body(k)) for k in ("phone","case","guard")}
     if not bare:
         items.update(frame=wp(s.move(s.body("frame"),angle,travel)),
@@ -19,14 +19,14 @@ def installed(angle=0,travel=0,*,bare=False,fold=90):
     return items
 
 
-def sequence():
-    fig = views.page(9.1,"V6    /    Turn the base, then slide",
+def sequence(s, variant, output):
+    fig = views.page(9.1,f"{variant}    /    Turn the base, then slide",
                      "Rear view    •    Blue selector and hidden ears move together. The orange swivel turns independently.")
     steps = [
-        (installed(), "01    Locked", "Raise the hoop"),
-        (installed(s.ALIGN), "02    Turn blue flats", "40° clockwise to the stop"),
-        (installed(s.ALIGN,23), "03    Pull toward USB", "31 mm total, then lift"),
-        (installed(bare=True), "04    Bare back", "No fixed part above TPU")]
+        (installed(s), "01    Locked", "Raise the hoop"),
+        (installed(s,s.ALIGN), "02    Turn blue flats", "40° clockwise to the stop"),
+        (installed(s,s.ALIGN,23), "03    Pull toward USB", "31 mm total, then lift"),
+        (installed(s,bare=True), "04    Bare back", "No fixed part above TPU")]
     for i,(items,label,note) in enumerate(steps):
         x = i*.244+.012
         ax,project,window = views.scene(fig,(x,.16,.244,.70),items,(0,0,1),(0,0,-3),182)
@@ -48,7 +48,7 @@ def sequence():
         window.Finalize()
         fig.text(x+.122,.12,label,ha="center",weight="bold",color=INK,fontsize=13)
         fig.text(x+.122,.079,note,ha="center",color=TEAL,fontsize=11)
-    fig.savefig(OUT/"release.png",dpi=155)
+    fig.savefig(output/"release.png",dpi=155)
 
 
 def section():
@@ -60,9 +60,9 @@ def section():
     for x,t,color in ((.19,"Ear under TPU",TEAL),(.50,"Through-axle and round swivel",INK),
                       (.81,"Ear under TPU",TEAL)):
         fig.text(x,.50,t,ha="center",fontsize=13,color=color,weight="bold")
-    views.panel(fig,(.035,.115,.43,.33),installed(fold=180),(.58,-.6,1),(0,-6,3),62,
+    views.panel(fig,(.035,.115,.43,.33),installed(s,fold=180),(.58,-.6,1),(0,-6,3),62,
                 "Folded    /    11.25 mm above the back")
-    ax,project,window = views.scene(fig,(.524,.115,.44,.33),installed(bare=True),
+    ax,project,window = views.scene(fig,(.524,.115,.44,.33),installed(s,bare=True),
                                     (0,0,1),(0,-12,0),91)
     x,y = project((0,0,0))
     ax.add_patch(Circle((x,y),project((28,0,0))[0]-x,fc="none",ec="#ffbb57",lw=2))
@@ -74,5 +74,5 @@ def section():
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     views.COLORS.update(frame=BLUE,upright=views.COLORS["hoop"])
-    sequence()
+    sequence(s, "V6", OUT)
     section()

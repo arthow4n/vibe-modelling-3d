@@ -8,7 +8,7 @@ from physical_analysis.manufacturing import section_coverage, orca_linear_paths
 from model.pixel_11_pro_xl_case.inspect_paths import read
 
 
-def review(report, stem, *, ox=135, shift=0, crown=191):
+def review(report, stem, *, ox=135, shift=0, crown=191, webs_at=lambda layer: (-14,0,14)):
     layers = defaultdict(list)
     for x,y,u,v,z,w,role in read(report, stem):
         layers[round(5*z)-shift].append((x-ox,y-135,u-ox,v-135,z-shift/5,w,role))
@@ -21,7 +21,7 @@ def review(report, stem, *, ox=135, shift=0, crown=191):
 
     print(stem)
     for i in range(24,34):
-        for x in (-14,0,14):
+        for x in webs_at(i):
             assert any(a < -1 and b > 1 for a,b in spans(i,x)), (i,x,spans(i,x))
     for i in (34,crown-shift):
         print("bridge layer",(i+shift)/5, max(abs(u-x) for x,y,u,v,z,w,r in layers[i] if r == "Overhang wall"))
