@@ -2,7 +2,7 @@
 
 ## At a glance
 
-**Start with the two trial files, each on its own plate.** The TPU track has two fixed rails and one fixed ledge. The recessed orange dial on the PETG base turns a single lug behind that ledge. The base stays square and the ring swivels independently. No spring or detent holds the dial in position. This design awaits a physical trial.
+**V8 was declined at design review. Keep these files for comparison only.** The TPU track has two fixed rails and one fixed ledge. The recessed orange dial on the PETG base turns a single lug behind that ledge. The base stays square and the ring swivels independently. No spring or detent holds the dial in position. This design awaits a physical trial.
 
 | QIDI Q2C • 0.4 mm | STEP | Mesh | Estimate |
 |---|---|---|---|
@@ -64,6 +64,16 @@ The owner requested this combined V4S revision with three removable lower suppor
 
 ## Verification and print status
 
+### V8 design review • 2026-12-18
+
+Sheng-Han thought [V8](https://github.com/arthow4n/vibe-modelling-3d/commit/01918992a126eb692712f78116a021d2551ca8b7) looked better and declined to print it. These are design concerns and requested changes. No physical failure, measured load or fit result was reported.
+
+1. Replace the single lug. Direct and oblique pulls should meet broad stops without driving the lock open or lifting over a catch. Isolate ordinary folding and swivel torque from the deliberate rotary release. Use no preload, spring, sliding bolt, loose key, friction lock or TPU clamp.
+2. Prefer axial insertion, turn only the actuator, then lift axially when aligned. Keep opposed lugs captive on the removable PETG module and fixed buttressed shelves on the passive TPU case. Key the stationary base if necessary.
+3. Only if axial capture is impractical, use a short recessed guide aligned with the case edges and integrate the visible fin. Keep the bare contact surface thin and flush either way.
+4. Shrink the actual base and hinge housing. Bring the supports together or merge them if stability and printability allow. Reduce bridging.
+5. Move the control closer to the phone centre, outside the normal grip. Round and recess it for deliberate fingertip operation.
+
 2026-12-18 • V6 trial by context (ded5fa6). Sheng-Han printed the test piece and base plate **both in PETG**. The basic idea looked right, but turning to unlock required almost no deliberate effort, contact felt nearly absent and the base could drop out. Exact files, settings, motion at separation and forces are unknown. The intended TPU fixture remains untested. Nominal CAD bump interference and extrusion paths did not establish real engagement. The owner wants a very deliberate unlock and a shorter, smaller, lower base with independent swivel.
 
 Owner report recorded 2026-12-17. “the camera protection isn't fitting well” and “the button part is hard to press.” The case print is presumed V3 from context. V2 shares both features. Exact file, direction and location of the mismatch, affected key, dimensions, material, orientation, printer and profile are unknown. Other fit and ring results were not reported.
@@ -90,8 +100,8 @@ Earlier rigid checks did not predict guard fit or pressing effort. V4C passed ni
 | Earlier case | Case yes, presumed V3. Ring unknown | [V3 files and report](https://github.com/arthow4n/vibe-modelling-3d/tree/73f9913f4c35295e90611da8625af5a8f5b9ee87/model/pixel_11_pro_xl_case) | Poor camera protection fit and difficult button press. See owner report above. |
 | Earlier V4S case | Unknown | [Original full shell](https://github.com/arthow4n/vibe-modelling-3d/blob/9ad30d92112e7eccc26c9cd0493577efa7672406/model/pixel_11_pro_xl_case/supported_case.step) | Reported abnormal file after slicing. Exact input unconfirmed. |
 | V4C test piece | Unknown | [hinge_trial.step](hinge_trial.step) | Check bridge sag, web removal, motion, play and folding resistance. |
-| V8 test pieces | Unknown | [Track](quarter_trial.step) and [trial base](quarter_key.step) | Check dial access and drift, sliding fit, stops and capture. |
-| V8 final printable objects | Unknown | [Case](quarter_case.step) and [ring](quarter_ring.step) | Check independent motion, pressure, accidental release, wear, controls and camera. |
+| V8 test pieces | Declined before printing | [Track](quarter_trial.step) and [trial base](quarter_key.step) | Check dial access and drift, sliding fit, stops and capture. |
+| V8 final printable objects | Declined before printing | [Case](quarter_case.step) and [ring](quarter_ring.step) | Check independent motion, pressure, accidental release, wear, controls and camera. |
 | V7 test piece | Unknown | [indexed_trial.step](indexed_trial.step) | TPU only. Verify two resistance peaks, positive capture, release and recovery with the V7 grip. |
 | V7 final printable objects | Unknown | [indexed_case.step](indexed_case.step) and [indexed_ring.step](indexed_ring.step) | V7 pairing only. See the earlier fit guide. |
 | V6 test piece and base plate | Yes, PETG | Exact files unknown, [track reference](key_trial.step) | Almost no unlock resistance, base could drop out. TPU result unknown. |
