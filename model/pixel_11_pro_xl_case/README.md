@@ -67,6 +67,8 @@ The owner requested this combined V4S revision with three removable lower suppor
 
 Sheng-Han printed both V9 test pieces in **PETG**, including the socket meant for TPU ([V9 baseline](https://github.com/arthow4n/vibe-modelling-3d/commit/cd825b7f8de9768ce25b303cc318ed5e46757ff7)). The assembled test interface felt strong enough to the owner. Loads, print settings and exact input format were not reported. This trial does not establish retention with a TPU socket or with the complete case and grip. Before testing, the owner flagged the small lug overlap as a possible pull-through risk because the TPU shelf can flex. That is a design concern, not an observed failure. For a future revision, the owner would like the assembled interface to keep out dust. No sealing performance was tested and no geometry change is authorized yet.
 
+The owner also suggested revisiting the wider PETG flange from the earlier approved ring base so the base sits snugly against the case. Treat the flange as a candidate for reducing rocking and covering the seam, not as evidence of pull-out strength or a dust seal. Preserve deliberate release and a flush case back with the module removed.
+
 ### V8 design review • 2026-12-18
 
 Sheng-Han thought [V8](https://github.com/arthow4n/vibe-modelling-3d/commit/01918992a126eb692712f78116a021d2551ca8b7) looked better and declined to print it. These are design concerns and requested changes. No physical failure, measured load or fit result was reported.
