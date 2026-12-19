@@ -1,6 +1,6 @@
 # Pixel 11 Pro XL • V9 lift-off ring
 
-**Print the two samples first.** Four PETG lugs turn behind fixed TPU shelves. The keyed hub stays still while the hoop swivels and folds. The grip comes straight out with the phone installed. All moving parts leave together. V9 is an untested prototype. Keep the phone supported.
+**Print the two samples first.** Four PETG lugs turn behind fixed TPU shelves. The keyed hub stays still while the hoop swivels and folds. The grip comes straight out with the phone installed. All moving parts leave together. The two-piece PETG trial felt strong enough; retention with the intended TPU socket is still unverified. Keep the phone supported.
 
 | Order • QIDI Q2C 0.4 mm | STEP | Mesh | Estimate |
 |---|---|---|---|
@@ -63,6 +63,10 @@ The owner requested this combined V4S revision with three removable lower suppor
 
 ## Verification and print status
 
+### V9 PETG trial • 2026-12-19
+
+Sheng-Han printed both V9 test pieces in **PETG**, including the socket meant for TPU ([V9 baseline](https://github.com/arthow4n/vibe-modelling-3d/commit/cd825b7f8de9768ce25b303cc318ed5e46757ff7)). The assembled test interface felt strong enough to the owner. Loads, print settings and exact input format were not reported. This trial does not establish retention with a TPU socket or with the complete case and grip. Before testing, the owner flagged the small lug overlap as a possible pull-through risk because the TPU shelf can flex. That is a design concern, not an observed failure. For a future revision, the owner would like the assembled interface to keep out dust. No sealing performance was tested and no geometry change is authorized yet.
+
 ### V8 design review • 2026-12-18
 
 Sheng-Han thought [V8](https://github.com/arthow4n/vibe-modelling-3d/commit/01918992a126eb692712f78116a021d2551ca8b7) looked better and declined to print it. These are design concerns and requested changes. No physical failure, measured load or fit result was reported.
@@ -101,7 +105,7 @@ Earlier rigid checks did not predict guard fit or pressing effort. V4C passed ni
 | Earlier case | Case yes, presumed V3. Ring unknown | [V3 files and report](https://github.com/arthow4n/vibe-modelling-3d/tree/73f9913f4c35295e90611da8625af5a8f5b9ee87/model/pixel_11_pro_xl_case) | Poor camera protection fit and difficult button press. See owner report above. |
 | Earlier V4S case | Unknown | [Original full shell](https://github.com/arthow4n/vibe-modelling-3d/blob/9ad30d92112e7eccc26c9cd0493577efa7672406/model/pixel_11_pro_xl_case/supported_case.step) | Reported abnormal file after slicing. Exact input unconfirmed. |
 | V4C test piece | Unknown | [hinge_trial.step](hinge_trial.step) | Check bridge sag, web removal, motion, play and folding resistance. |
-| V9 test pieces | Unknown | [Socket](bayonet_trial.step) and [collar](bayonet_pair.step) | Check seating, key alignment, release and wear. |
+| V9 test pieces | Yes, both PETG | [Socket](bayonet_trial.step) and [collar](bayonet_pair.step) | Owner reported adequate retention by feel. TPU retention, wear and dust ingress are unverified. |
 | V9 final printable objects | Unknown | [Case](bayonet_case.step) and [grip](bayonet_ring.step) | Check hinge, drift, oblique pull, pressure and camera. |
 | V8 test pieces | Declined before printing | [Track](quarter_trial.step) and [trial base](quarter_key.step) | Check dial access and drift, sliding fit, stops and capture. |
 | V8 final printable objects | Declined before printing | [Case](quarter_case.step) and [ring](quarter_ring.step) | Check independent motion, pressure, accidental release, wear, controls and camera. |
