@@ -116,6 +116,15 @@
         "statement": "Use axial insertion and lift with broad opposed captive lugs on an independent rotary control and a passive flat case."
       },
       "acceptance_criteria": []
+    },
+    {
+      "id": "cover",
+      "text": "Cover the opening with a wider stationary removable flange and keep lint out while increasing lug engagement.",
+      "source": {
+        "reference": "README.md#owner-brief",
+        "statement": "Cover the opening with a wider stationary removable flange and keep lint out while increasing lug engagement."
+      },
+      "acceptance_criteria": []
     }
   ]
 }

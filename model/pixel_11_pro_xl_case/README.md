@@ -1,26 +1,34 @@
-# Pixel 11 Pro XL • V9 lift-off ring
+# Pixel 11 Pro XL • V10 covered lift-off grip
 
-**Print the two samples first.** Four PETG lugs turn behind fixed TPU shelves. The keyed hub stays still while the hoop swivels and folds. The grip comes straight out with the phone installed. All moving parts leave together. The two-piece PETG trial felt strong enough; retention with the intended TPU socket is still unverified. Keep the phone supported.
+**Print the TPU socket and PETG sample first.** The wide blue cover stays still while the orange lock turns underneath it. The grip lifts out in one piece. The soft lip stays flush with the case. Only the earlier V9 sample pair was tested, both in PETG. Keep the phone supported.
 
 | Order • QIDI Q2C 0.4 mm | STEP | Mesh | Estimate |
 |---|---|---|---|
-| 1. TPU 95A socket | [bayonet_trial.step](bayonet_trial.step) | [STL](bayonet_trial.stl) | 43 min |
-| 2. PETG hub and collar | [bayonet_pair.step](bayonet_pair.step) | [STL](bayonet_pair.stl) | 9 min |
-| 3. Complete PETG grip | [bayonet_ring.step](bayonet_ring.step) | [STL](bayonet_ring.stl) | 39 min |
-| 4. TPU case and guard | [bayonet_case.step](bayonet_case.step) | [STL](bayonet_case.stl) | 4 h 19 min |
+| 1. TPU 95A socket | [covered_trial.step](covered_trial.step) | [STL](covered_trial.stl) | 60 min |
+| 2. PETG cover and collar | [covered_pair.step](covered_pair.step) | [STL](covered_pair.stl) | 28 min |
+| 3. Complete PETG grip | [covered_ring.step](covered_ring.step) | [STL](covered_ring.stl) | 58 min |
+| 4. TPU case and guard | [covered_case.step](covered_case.step) | [STL](covered_case.stl) | 4 h 21 min |
 
-Use a separate centred plate for each file. Keep each STEP grouped at 100% in the supplied orientation with generated supports off. The small hub sample omits the centre swivel and hoop. The complete grip prints together in one PETG colour. [Settings, dimensions and test evidence](notes/bayonet.md)
+Use four separate centred plates at 100%, grouped as supplied. Print TPU outside down. The two PETG layouts each include four temporary support pieces. Orca flags a floating cantilever on both PETG plates. The TPU groove also has tangential bridge paths up to 19.22 mm over the recess. Inspect it for sag before inserting the skirt. Inspect the first cover layers over these supports in Preview. Leave automatic support off to protect the moving joints. The colours below identify parts of one PETG print. [Settings, dimensions and evidence](notes/covered.md)
 
-![Folded and raised ring, axial removal and bare back](renders/v9/assembled.png)
+![Folded and raised ring, lift-off and bare back](renders/v10/assembled.png)
 
-## Try the lock on the sample
+## Prepare the sample
 
-1. Cool both prints. Remove brim and strings. Put the TPU bed face up on a clean flat backing, with the narrow key slot at 12 o’clock. Match it to the long blue tongue in the drawing. The collar prints halfway between stops. Hold the tongue and turn the collar gently using the two rounded finger recesses. Reject fused parts.
-2. Viewed from the rear, turn **only the collar counterclockwise** to the stop. The gap sits left of the tongue. Lower the four lugs straight through the windows. If they catch, lift and realign. Never force the TPU.
-3. Turn the collar **clockwise 38°** to the opposite stop, gap on the right. Draw gently outward to seat the lugs. There is no click. Try a gentle turn under outward load. Reject any sample that slips out of the seats, drifts open, peels or cracks.
-4. To release, ease the collar back toward the case by about 0.50 mm to clear the square stops. Rotate counterclockwise to the stop, then lift straight out. The tongue stays aligned throughout. Repeat ten times and check for wear. Partial turns are unsafe.
+1. Cool both prints. Clear TPU brim and strings from the opening and the two shallow circular grooves. Inspect the thin lip for gaps or tearing.
+2. Turn the PETG sample bed side up. Wear eye protection. Hold the cover near a tab, then ease that tab toward you, away from the cover. Each support has one 0.60 × 0.80 break point at the white circle. Peel the four pieces off individually. Trim only the remaining nib on the underside of the skirt. Leave the four rounded diagonal lugs intact. Stop if a support is fused. Check the circular underside for sag or burrs before fitting. The complete grip uses the same supports.
+3. Hold the wide cover by its edges. Use the two rounded recesses to turn the collar gently between its stops. It prints halfway. Reject binding or separation. The sample omits the hoop and central swivel.
 
-![Same-scale views and sections through the captured and released lugs](renders/v9/lock.png)
+![Underside supports, collar positions and print section](renders/v10/guide.png)
+
+## Try the lock
+
+1. Lay the socket outside up on clean, flat backing with its short notch at 12 o’clock. Match the cover’s raised hood to that notch. Viewed from outside, turn **only the collar counterclockwise** to the stop and insert straight down. Never stretch the windows to force a fit.
+2. Turn **clockwise 38°** to the other stop and draw the collar gently outward into the seats. The two finger recesses are now near 4:45 and 7:45. There is no click. Test a gentle turn while pulling outward. Reject any lift-out, peeling or unintended turning.
+3. Relax the pull, invert the backed sample, brush across the collar and simulate pocket movement over padding. **Unloaded, the collar can drift.** Reject any sample that moves toward release during handling. Check the recess positions before every pull.
+4. Ease the collar toward the case roughly 0.4 mm to clear the shoulders. Turn counterclockwise to the stop and lift straight out. Repeat ten times. With a clean contrasting card behind the socket, inspect for fibres after exposure to a clean fabric pocket. Inspect the lip for folding and uneven contact marks. Compare seated and gently pulled conditions. Never introduce grit near a phone.
+
+![Sections showing the stationary lip, loaded lug, open window and bare case](renders/v10/section.png)
 
 ## Check the complete grip
 
@@ -30,6 +38,8 @@ Use a separate centred plate for each file. Keep each STEP grouped at 100% in th
 - The bare back has no runners or raised socket, but the opening exposes the handset. Keep grit out. Small accessories can rock. Charging, sealing and retention are unverified.
 
 ## Earlier designs and trials
+
+V9 remains available. The owner tested its [socket](bayonet_trial.step) and [hub](bayonet_pair.step) in PETG. [V9 case](bayonet_case.step) · [V9 ring](bayonet_ring.step) · [Measurements](notes/bayonet.md) · [Instructions](https://github.com/arthow4n/vibe-modelling-3d/blob/4df2cf8785cb4a4f2eeb063fdb1c144a93e3c025/model/pixel_11_pro_xl_case/README.md). Keep the revisions separate.
 
 The owner declined V8 before printing. [V8 files and comparison](notes/quarter.md) · [Original instructions](https://github.com/arthow4n/vibe-modelling-3d/blob/01918992a126eb692712f78116a021d2551ca8b7/model/pixel_11_pro_xl_case/README.md). Do not mix revisions.
 
@@ -42,6 +52,8 @@ V5 remains available as a separate pair with a fixed receiver and pinch catches.
 Keep [V4S case](supported_case.step) and [V4C grip](captive_ring.step) available for comparison. The buttons and ring worked in the owner trial. Avoid repeating the trapped TPU supports. The [full previous release](https://github.com/arthow4n/vibe-modelling-3d/blob/e3cd1bf42d9dc3dd5a1663776533075afae1e019/model/pixel_11_pro_xl_case/README.md) preserves its pairing, coupons and assembly steps. The older [spread-arm design](compact_ring.step) was questioned on visual review. These modules do not fit V5.
 
 ## Owner brief
+
+V10 follows the PETG trial. Cover the opening with a wider stationary removable flange and keep lint out while increasing lug engagement.
 
 V9 supersedes the slide. Use axial insertion and lift with broad opposed captive lugs on an independent rotary control and a passive flat case.
 
@@ -65,7 +77,7 @@ The owner requested this combined V4S revision with three removable lower suppor
 
 ### V9 PETG trial • 2026-12-19
 
-Sheng-Han printed both V9 test pieces in **PETG**, including the socket meant for TPU ([V9 baseline](https://github.com/arthow4n/vibe-modelling-3d/commit/cd825b7f8de9768ce25b303cc318ed5e46757ff7)). The assembled test interface felt strong enough to the owner. Loads, print settings and exact input format were not reported. This trial does not establish retention with a TPU socket or with the complete case and grip. Before testing, the owner flagged the small lug overlap as a possible pull-through risk because the TPU shelf can flex. That is a design concern, not an observed failure. For a future revision, the owner would like the assembled interface to keep out dust. No sealing performance was tested and no geometry change is authorized yet.
+Sheng-Han printed both V9 test pieces in **PETG**, including the socket meant for TPU ([V9 baseline](https://github.com/arthow4n/vibe-modelling-3d/commit/cd825b7f8de9768ce25b303cc318ed5e46757ff7)). The assembled test interface felt strong enough to the owner. Loads, print settings and exact input format were not reported. This trial does not establish retention with a TPU socket or with the complete case and grip. Before testing, the owner flagged the small lug overlap as a possible pull-through risk because the TPU shelf can flex. That is a design concern, not an observed failure. For a future revision, the owner would like the assembled interface to keep out dust. No sealing performance was tested. The owner subsequently authorized V10 on December 19.
 
 The owner also suggested revisiting the wider PETG flange from the earlier approved ring base so the base sits snugly against the case. Treat the flange as a candidate for reducing rocking and covering the seam, not as evidence of pull-out strength or a dust seal. Preserve deliberate release and a flush case back with the module removed.
 
@@ -107,6 +119,8 @@ Earlier rigid checks did not predict guard fit or pressing effort. V4C passed ni
 | Earlier case | Case yes, presumed V3. Ring unknown | [V3 files and report](https://github.com/arthow4n/vibe-modelling-3d/tree/73f9913f4c35295e90611da8625af5a8f5b9ee87/model/pixel_11_pro_xl_case) | Poor camera protection fit and difficult button press. See owner report above. |
 | Earlier V4S case | Unknown | [Original full shell](https://github.com/arthow4n/vibe-modelling-3d/blob/9ad30d92112e7eccc26c9cd0493577efa7672406/model/pixel_11_pro_xl_case/supported_case.step) | Reported abnormal file after slicing. Exact input unconfirmed. |
 | V4C test piece | Unknown | [hinge_trial.step](hinge_trial.step) | Check bridge sag, web removal, motion, play and folding resistance. |
+| V10 test pieces | Unknown | [Socket](covered_trial.step) and [lock](covered_pair.step) | Inspect support removal, lip contact, drift, TPU peel and lint. |
+| V10 final printable objects | Unknown | [Case](covered_case.step) and [grip](covered_ring.step) | Check swivel isolation, release, pull-through, controls and camera. |
 | V9 test pieces | Yes, both PETG | [Socket](bayonet_trial.step) and [collar](bayonet_pair.step) | Owner reported adequate retention by feel. TPU retention, wear and dust ingress are unverified. |
 | V9 final printable objects | Unknown | [Case](bayonet_case.step) and [grip](bayonet_ring.step) | Check hinge, drift, oblique pull, pressure and camera. |
 | V8 test pieces | Declined before printing | [Track](quarter_trial.step) and [trial base](quarter_key.step) | Check dial access and drift, sliding fit, stops and capture. |
@@ -123,4 +137,4 @@ The owner suspects underestimated TPU flexibility. Side clearance, lip engagemen
 
 ## Attribution
 
-OpenAI Codex Cloud, provider OpenAI. V4S, V4C, V5, V6, V7, V8 and V9 continue the session identified in the handoff as GPT-6.3 Astra, medium reasoning effort. No independent runtime effort label was exposed. V1 attribution is preserved in the linked record. Sheng-Han supplied the physical feedback and selected the flange architecture.
+OpenAI Codex Cloud, provider OpenAI. V4S, V4C, V5, V6, V7, V8, V9 and V10 continue the session identified in the handoff as GPT-6.3 Astra, medium reasoning effort. No independent runtime effort label was exposed. V1 attribution is preserved in the linked record. Sheng-Han supplied the physical feedback and selected the flange architecture.
