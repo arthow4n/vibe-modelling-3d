@@ -27,12 +27,14 @@ def marking(length: float) -> cq.Workplane:
     for x, digit in zip((-offset, offset), f"{length:.1f}".split(".")):
         for z in (0, (height - STROKE) / 2, (STROKE - height) / 2):
             mask = mask.union(bar(x, z, width, STROKE))
-        # All three digits share upper left and lower right strokes.
-        for side, half in ((-1, 1), (1, -1), (-1, -1), (1, 1)):
-            if (half == 1 and side == 1 and digit != "8") or (
-                half == -1 and side == -1 and digit == "5"
-            ):
-                continue
+        # Side strokes for the engraved block digits, read from -Y.
+        sides = {
+            "3": ((1, -1), (1, 1)),
+            "5": ((-1, 1), (1, -1)),
+            "6": ((-1, 1), (1, -1), (-1, -1)),
+            "8": ((-1, 1), (1, -1), (-1, -1), (1, 1)),
+        }
+        for side, half in sides[digit]:
             mask = mask.union(bar(x + side * (width - STROKE) / 2,
                                   half * height / 4, STROKE, height / 2))
     core = cq.Workplane("XY").circle(grip.outer - DEPTH).extrude(length)
@@ -41,8 +43,8 @@ def marking(length: float) -> cq.Workplane:
 
 def build(length: float) -> cq.Workplane:
     """Remove a central slice, preserving both original ramps and the body recess."""
-    if length not in (8.5, 8.6):
-        raise ValueError("The engraved trials are 8.5 or 8.6 mm.")
+    if length not in (8.3, 8.5, 8.6):
+        raise ValueError("The engraved trials are 8.3, 8.5 or 8.6 mm.")
     trim = grip.length - length
     middle = grip.height / 2
     if not 0 < trim < middle - grip.LEAD_HEIGHT:

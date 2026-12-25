@@ -94,6 +94,7 @@ Modular 5-card display bases and 15-card compact archival box sharing a clear PE
 
 #### Biltema 19.5 cm U-lock anti-rattle rings — [Fit guide and feedback](model/biltema_lock_ring/README.md)
 Article 27-0643. All ring trials use a Ø16.00 mm reference. The [revised plain ring](model/biltema_lock_ring/biltema_lock_ring.step) ([STL](model/biltema_lock_ring/biltema_lock_ring.stl)) has zero nominal clearance. Its fit is unknown.
+- **New 8.3 mm trial** — [STEP](model/biltema_lock_ring/grip_83.step) · [STL](model/biltema_lock_ring/grip_83.stl). Same radial grip and ramps as 8.5 mm; shortened and engraved, not yet physically tested.
 - **Short grip trials** — Both heights were printed; the owner reported that [8.5 mm](model/biltema_lock_ring/grip_85.step) worked well enough. No separate 8.6 fit verdict. Require normal full engagement and release.
 - **Prior prints** — The old Ø16.4 plain ring was too loose. The unchanged 8.8 mm grip stayed put but release was difficult. The opposite leg rattled. Do not repeat the old grip or install thickness coupons.
 - **Off-lock thickness trial** — [10 mm flat pair STEP](model/biltema_lock_ring/flat_coupons.step) or [STL](model/biltema_lock_ring/flat_coupons.stl). Square corners 0.20 mm, clipped corner 0.30 mm.

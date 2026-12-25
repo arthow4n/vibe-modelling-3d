@@ -2,6 +2,9 @@
 
 ## At a Glance
 
+**New shorter trial:** [8.3 mm STEP](grip_83.step) · [STL](grip_83.stl) · [CadQuery](grip_83.py).
+The 8.3 mm version keeps the 8.5 mm ring’s radial grip, both ramps and body-side recess. It removes another 0.20 mm from the straight middle and is engraved “8.3”. The 8.5 mm ring is still the only short size with a positive fit report. The 8.3 mm trial is not yet physically tested.
+
 For the [Biltema 19.5 cm U-lock (Bygellås), article 27-0643](https://www.biltema.se/cykel-elcykel/cykeltillbehor/cykellas/bygellas-195-cm-2000044596).
 
 **For the 1 cm thickness test**, print the [flat pair STEP](flat_coupons.step) or [STL](flat_coupons.stl). The square-corner piece is 0.20 mm thick and the clipped one is 0.30 mm. [Dimensioned preview](renders/print/flat_coupons.png) · [Source](flat_coupons.py). Keep both off the lock.
@@ -14,14 +17,17 @@ For the [Biltema 19.5 cm U-lock (Bygellås), article 27-0643](https://www.biltem
 | --- | --- | --- | --- |
 | [Plain Ø16.00 × 8.8 mm](renders/print/biltema_lock_ring_isometric.png) | [Plain](biltema_lock_ring.step) | [Plain](biltema_lock_ring.stl) | [Plain](biltema_lock_ring.py) |
 | Two rings, 8.6 left and 8.5 right | [Pair](short_pair.step) | [Pair](short_pair.stl) | [Layout](short_pair.py) |
+| 8.3 mm trial | [8.3](grip_83.step) | [8.3](grip_83.stl) | [8.3](grip_83.py) |
 | [8.5 mm preview](renders/print/grip_85.png) | [8.5](grip_85.step) | [8.5](grip_85.stl) | [8.5](grip_85.py) |
 | [8.6 mm preview](renders/print/grip_86.png) | [8.6](grip_86.step) | [8.6](grip_86.stl) | [8.6](grip_86.py) |
 
-Use one file at 100%, bore upright. QIDI Q2C, TPU 95A trial profile, 0.4 mm nozzle, Classic two walls, 7% adaptive cubic, supports off. Use 0.20 mm layers for the 8.8 mm rings. For engraved rings and bench coupons use **0.20 mm first layer and 0.10 mm thereafter**. Check the sliced tops reach 8.50 and 8.60 mm. A uniform 0.20 mm step cannot reproduce this comparison.
+Use one file at 100%, bore upright. QIDI Q2C, TPU 95A trial profile, 0.4 mm nozzle, Classic two walls, 7% adaptive cubic, supports off. Use 0.20 mm layers for the 8.8 mm rings. For engraved rings and bench coupons use **0.20 mm first layer and 0.10 mm thereafter**. Check the sliced top matches the chosen height (8.30, 8.50 or 8.60 mm). A uniform 0.20 mm step cannot reproduce this comparison.
 
 ![8.6 on the left and 8.5 on the right](renders/print/short_pair.png)
 
 Dark shading highlights the engraved recesses. Both rings print in a single material. The [shared builder](short_grip.py) keeps the original grip cross-section and both ramps, trimming the straight middle. See [CAD measurements, sliced lettering and print settings](notes/short_trials.md).
+
+The 8.3 mm CAD was checked in locked CadQuery 2.8.0 for the 8.30 mm height, 24.80 mm outer diameter, three grip strips, both ramps, exit recess and the exterior digit. The 8.5 and 8.6 solids are unchanged. OrcaSlicer 2.4.2 accepted the centred STL using the Q2C 0.4 mm, TPU 95A, 0.20 mm first and 0.10 mm subsequent layers, two walls and 7% adaptive cubic; 82 layers ended at Z = 8.30 mm. The target run had supports off and no plate warning; the matching automatic tree-support probe generated none. An alternate normal-support probe on the preliminary mesh did generate supports, so this is not a blanket result for other support settings. The managed evaluator worker could not start in this sandbox; CAD was run in the locked environment and the STL sliced directly. No physical fit or Orca GUI STEP import verified.
 
 ## Fit dimensions
 
@@ -108,6 +114,7 @@ OrcaSlicer 2.4.2 completed each 8.8 mm STL on one centred plate, 44 layers, with
 | --- | --- | --- | --- |
 | Flat test pieces | Unknown | `flat_coupons.step`, `flat_coupons.stl` | Check cooled heights and handling off the lock |
 | Circular test pieces | Unknown | `off_lock_coupons.step`, `off_lock_coupons.stl` | Off-lock thickness and survival only |
+| Short grip trial (8.3 mm) | Not tested | [8.3 STEP](grip_83.step) | CAD and STL slicing checked. Compare play, full engagement and normal release against the 8.5 mm ring. |
 | Short grip trials (8.5 and 8.6 mm) | Yes, both | [8.5 STEP](grip_85.step) · [8.6 STEP](grip_86.step) · [Pair STEP](short_pair.step) | 2026-12-17 owner report: 8.5 mm seemed to work well enough. No separate 8.6 fit result, measured print dimensions, print settings, or explicit engagement and release checks were reported. Short-ring geometry is unchanged since `f7764e0`; exact print input unknown. |
 | Revised plain A | Unknown | `biltema_lock_ring.step`, `biltema_lock_ring.stl` | Check zero-clearance fit, engagement and release |
 | Earlier plain A | Yes | `biltema_lock_ring.step` / `biltema_lock_ring.stl` at `c4a15a5` | Ø16.4 too loose, exact printed file unknown |
@@ -133,3 +140,5 @@ The user supplied the concept and approximate dimensions. Primary model GPT-6.3 
 The owner supplied the print feedback, shorter trial heights, opposite-leg clarification and Ø16.00 revision. The same GPT-6.3 Astra attribution and medium reasoning effort apply to the revisions.
 
 The owner requested the 10 mm flat samples. Primary model GPT-6.3 Astra, medium reasoning effort (user-provided attribution), OpenAI Codex Cloud, OpenAI.
+
+The 8.3 mm trial was requested by the owner. Primary model and reasoning effort not exposed; OpenAI Dot cloud computer, OpenAI.
