@@ -488,8 +488,13 @@ coupon represented local latch mechanics, omitting full enclosure, actual hinge
 motion, contents and browsing. It was not physical validation, and even a successful
 print could not settle whether the product was desirable.
 
-Earlier architecture guidance alone did not prevent premature commitment. Use
-[adaptive development and feedback](design-decisions.md#feedback-and-autonomous-continuation):
+Earlier architecture guidance alone did not prevent premature commitment.
+For another unresolved storage architecture, look for established ways of
+browsing and retaining comparable contents through
+[design research](design-research.md), then compare whole-product alternatives
+before developing a particular latch. This is a proposed preventive route,
+not evidence that external research would have prevented the historical rejection.
+Use [adaptive development and feedback](design-decisions.md#feedback-and-autonomous-continuation):
 make the uncertain complete form and operation reviewable cheaply, and stop for
 consequential concept judgment before dependent mechanisms, simulation, slicing
 or coupon recommendations. Do not diagnose unobserved tolerance/material causes

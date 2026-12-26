@@ -3,6 +3,7 @@
 Read only the sections that govern the pending decision. Entry points:
 
 - Next deliverable or unresolved feedback: [adaptive development](#adaptive-development-and-the-next-deliverable) and [continuation](#feedback-and-autonomous-continuation).
+- Unresolved mechanism, architecture or consequential form: [design research](design-research.md) before selecting a concept.
 - New mechanism/multipart product: [architecture gate](#product-architecture-gate) before detailed interfaces or analysis, then [handling](#whole-object-form-and-handling).
 - Consequential fit/load uncertainty or oversized split: [concept screen](#pre-cad-concept-screen) before CAD/joint commitment and [load paths](#structural-load-paths-and-joint-screens).
 - Justified mechanism: [interface/motion checks](#deterministic-motion-and-interface-checks) and [effort/retention](#actuation-effort-and-cheap-mechanics) before offering a retention sample.
@@ -188,9 +189,15 @@ Choose limited views to answer specific questions: proportions and overall form,
 contents in place, hand/tool approach, major component relationships, meaningful
 open/closed/operating states, or understandable normal use. Use comparable scale
 and context, noting dimensions when separately framed renders are auto-fitted.
-Surface detail alone may not distinguish visual directions. No final textures or
-perfect presentation are required. Assess objective conflicts and explain
-subjective tradeoffs; never substitute an automated aesthetic score for the user's
+Surface detail alone may not distinguish visual directions. Compare the outer
+form to the relevant visual precedents and the actual held item/setting: dominant
+volumes and proportions, unused space, alignment of seams and openings, transitions
+between surfaces and the scale of exposed controls. Establish these relationships
+while geometry is cheap to change. Check the assembled appearance in the intended
+material or a neutral approximation, without diagnostic colours or cutaways
+masking protrusions and awkward transitions. No final textures or perfect
+presentation are required. Assess objective conflicts and explain subjective
+tradeoffs; never substitute an automated aesthetic score for the user's
 preference. Use the feedback rules above to decide whether to hand off or continue.
 If the deciding uncertainty is printed texture, finish or feel, renders cannot
 settle it; choose a representative physical comparison instead.
@@ -215,6 +222,16 @@ sensitivity. Is the whole object proportionate to its task? A locally elegant
 mechanism can still make a poor product. Prefer an ordinary arrangement that works
 when added mechanics provide no compelling benefit. Having `SnapFitQuestion`,
 FEA, IPC or other tools available is never a reason to invent a mechanism.
+
+For an unresolved architecture, use the [design research](design-research.md)
+findings to compare credible alternatives at the level of physical principle,
+product layout and user operation. Compare against a plausible simple baseline
+(including omitting the mechanism when viable). Changing latch thickness, catch
+count or corner radii explores parameters of one family; when that family's
+suitability is open, compare a different retention/release or support principle.
+Explain which candidate offers the best whole-product tradeoff under the actual
+constraints. Resolve the choice in the existing concept record; no fixed variant
+count or additional gate is required.
 
 For noise-control products, establish the suspected source and transmission path
 before choosing where to add a shield or enclosure. An apparent outlet need not
@@ -342,6 +359,16 @@ improved enough to justify construction and operation. Awkward proportions,
 handling requiring too much explanation, poor central-task performance or
 accumulating compensating reliefs/guides/windows/shields/stops are stopping
 conditions: reconsider or abandon the concept before further engineering.
+Other warning signs include a mechanism dominating the usable volume/footprint,
+fixes that repeatedly move a problem to another interface, tolerance or assembly
+burden disproportionate to the task, and repeated user rejection of the whole
+form. These are reasons to revisit the physical principle, not automatic
+redesigns. Identify the unmet user outcome, separate actual requirements from
+inherited design decisions, and compare the present architecture against a
+credible simpler or different-family alternative. Use the cheapest discriminating
+sketch, reference, geometry or observation; preserve successful interfaces only
+where they remain useful. Do not treat an unaccepted revision as an accepted
+architecture merely because its checks passed.
 
 For consequential subjective qualities (appearance, proportions, intuitive handling,
 whether the object is worth owning), present the rough object for human review
@@ -509,9 +536,22 @@ remains unqualified.
 Check whether protruding catches or unprotected flexible arms could snag, receive
 unintended handling loads or obstruct a grip. Consider recessing or protecting
 them when useful, while preserving contact travel, access and manufacturability.
-Make insertion and opening understandable from the grip and geometry. Coordinate
-edge treatment and transitions; asymmetry or an exposed mechanism can be
-appropriate when it serves the intended use. Do not impose symmetry, concealed
+Make insertion and opening understandable from the grip and geometry. Inspect
+normal assembled and operating views as a person unfamiliar with the CAD: where
+would they hold or press, what would they move and in which direction, and how
+would they recognize seating, locking and release? Inspect the unannotated
+product first, then use an annotated state sequence or section for the hidden
+mechanics. If a necessary control is indistinguishable from decoration or the
+user must infer a hidden multi-step action, consider a clearer shape, motion or
+modest cue before adding instructions. A plausible visual cue or detent does not
+establish actual discoverability or tactile feedback; test those when they matter.
+When a consequential concept choice or repeated rejection warrants a fresh
+perspective, an independent review (if available and authorized) can compare
+requirements, references and normal-use views before seeing the designer's
+rationale. Use concrete criticisms to change the design or explain the tradeoff,
+without a mandatory review agent or numerical aesthetic/usability score.
+Coordinate edge treatment and transitions; asymmetry or an exposed mechanism can
+be appropriate when it serves the intended use. Do not impose symmetry, concealed
 mechanisms or decoration as universal requirements.
 
 For a grip intended to separate parts, identify which part each hand contacts

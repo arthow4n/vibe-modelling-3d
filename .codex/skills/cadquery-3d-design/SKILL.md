@@ -44,15 +44,22 @@ assembly tools and stock hardware before committing to fasteners. Search the
 interface or problem, then consult only the applicable linked source and limits.
 Project requirements remain with their object; latest user instructions prevail.
 
+Before committing to an unresolved mechanism, product architecture or consequential
+appearance/interaction choice, use [design research](references/design-research.md)
+to find relevant established physical solutions and visual precedents. Reopen
+discovery when the existing concept is rejected or repeatedly needs compensating
+features. A sufficient supplied or proven precedent can settle the choice directly;
+simple known objects and isolated revisions do not need routine web research.
+
 Choose the deliverable from the uncertainty that could change the next decision:
 
 | Situation | Next useful investment |
 | --- | --- |
 | Straightforward, clear object | Complete it directly with applicable CAD, FDM and delivery checks; no compulsory variants, coupons or intermediate approvals. |
-| Consequential form or interaction remains open | Compare a few inexpensive rough directions using [form exploration](references/design-decisions.md#inexpensive-visual-and-form-exploration) and the user's SVG-first preference. |
+| Consequential form or interaction remains open | Compare reference-grounded rough directions using [form exploration](references/design-decisions.md#inexpensive-visual-and-form-exploration) and the user's SVG-first preference. |
 | New mechanism or functional multipart/moving product | Apply the [architecture gate](references/design-decisions.md#product-architecture-gate) before detailed interfaces, tolerance studies, simulation or final slicing. Review rough complete geometry with actual contents and normal use; local mechanics cannot justify a poor product. |
 | Unqualified interface or coupled physical behavior | After establishing product value, qualify the critical relationship with targeted geometry, simple mechanics or a representative experiment before dependent full-product refinement. |
-| Established-product revision | Preserve accepted architecture, successful interfaces and valid evidence. Review affected relationships, including changed surrounding stiffness or print conditions; do not restart the whole process. |
+| Established-product revision | Preserve genuinely accepted architecture, successful interfaces and valid evidence. Review affected relationships, including changed surrounding stiffness or print conditions; reopen the architecture if [concept-level defects](references/design-decisions.md#product-architecture-gate) emerge. |
 
 Screen rough fit, engagement, assembly travel, print envelope and relevant loads
 before detailed CAD when these can reject a concept. Reject an approach that fails

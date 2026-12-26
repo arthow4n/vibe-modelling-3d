@@ -55,7 +55,13 @@ For a candidate improvement, establish:
 3. **Existing coverage:** was guidance missing, ambiguous, hard to discover,
    already adequate but not applied, or was a tool contract insufficient?
    Strengthen routing or the concrete check when guidance already exists;
-   do not append another copy of the same warning.
+   do not append another copy of the same warning. For rejected appearance,
+   confusing operation or disproportionate mechanisms despite local passes,
+   distinguish reference/concept selection, whole-product integration or handling
+   review failures from implementation or physical-fit failures. Inspect the
+   actual proposals and feedback before attributing a cause; improve the early
+   [design research](../cadquery-3d-design/references/design-research.md) or
+   architecture route when the evidence supports it.
 4. **Transfer and cost:** which other contexts benefit, what stays local, and
    whether the improvement reduces total work without losing required evidence.
    One demonstrated consumer can justify shared functionality; hypothetical
