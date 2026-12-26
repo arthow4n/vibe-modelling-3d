@@ -44,7 +44,7 @@ def make_plan(variant):
     scope={'design':variant,'sources':recorded_design_scope(ROOT),
            'material':'TPU-candidate' if variant=='tpu-fixture' else 'reported-print-process-unknown'}
     retained=(Evidence('case.full-print',(('case.operation','use'),),Status.PASS,
-        'User reports current reduced full case works really well; exact printed hash/material/profile not recorded',
+        'Owner reports the reduced case works well and the hinges are bulky. Printed hash, material and profile unknown.',
         RECORD+'#physical-print-status',{'design':'accepted-e','sources':'migration-reviewed','material':'reported-print-process-unknown'}),)
     retained+=tuple(Evidence('case.sample-'+sample,(('case.operation','use'),),Status.PASS,
         'User found '+sample+' sample satisfactory; E slightly preferred; coupon is not the integrated case or durability trial',

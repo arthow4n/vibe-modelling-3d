@@ -141,6 +141,9 @@ def test_pair_and_motion_use_full_geometry_and_exact_hierarchical_pose():
     from product_verification import engineering_evidence
     evidence = engineering_evidence('path',(('operation','path'),),motion.answer,'inspection','CAD samples')
     assert evidence.status.value == 'FAIL'
+    assert 'travel 5 mm' in evidence.summary and 'overlap 8 mm³ (max 0)' in evidence.summary
+    reach = engineering_evidence('gap', (('operation','fit'),), pair.answer, 'inspection', {'design': 'initial'})
+    assert 'gap 3 mm (min 2)' in reach.summary
 
 
 def test_json_strict_boundary():

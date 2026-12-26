@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 from product_verification import (UserRequirement, UserSource, Question, Check,
-    Evidence, Status, Plan, DesignDecision, Hypothesis, cli, protect_recorded_intent)
+    Evidence, Status, Plan, DesignDecision, Directive, Hypothesis, cli, protect_recorded_intent)
 
 ROOT=Path(__file__).resolve().parent
 RECEIPT=ROOT/'notes/v3_myoarm_interaction.json'
@@ -133,6 +133,8 @@ def make_plan(variant):
                 'notes/v3_myoarm_interaction.json',scope))
         return tuple(records)
     return Plan(variant,REQUIREMENTS,scope,
+        directives=(Directive('stand.declined','Owner declined the stand before printing, including V3.',
+            UserSource('README.md','It did not look useful enough to print.')),),
         checks=(Check('human.release',(('stand.adjustment','endpoint'),('stand.adjustment','access')),evidence),),
         questions=QUESTIONS,
         decisions=(DesignDecision('stand.human-proxy','Conservative CAD boxes and unchanged MyoSim MyoArm collision anatomy screen kinematic access only; prior studies retain their own scope','README.md#articulated-release-access'),),

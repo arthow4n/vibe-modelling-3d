@@ -182,6 +182,7 @@ def test_open_hypotheses_and_directives_are_not_scored():
         directives=(Directive('stop','Discontinued',S('README.md','User ended work')),), questions=QUESTIONS).evaluate()
     assert 'status' not in report['hypotheses'][0]
     assert 'status' not in report['directives'][0]
+    assert human_report(report).index('Discontinued') < human_report(report).index('USER REQUIREMENTS')
     assert 'OPEN roughness' in human_report(report)
 
 

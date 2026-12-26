@@ -140,12 +140,31 @@ def assertion_check(id, targets, run, reference, scope):
 
 
 def engineering_evidence(id, targets, answer, reference, scope):
-    """Consume PairResult/MotionResult without require_passed or huge traces."""
+    """Keep the useful measurement or failed pose without copying a motion trace."""
     statuses = {'passed': Status.PASS, 'failed': Status.FAIL, 'inconclusive': Status.INCONCLUSIVE}
     if answer.status not in statuses:
         raise ValueError(f'Unsupported engineering status: {answer.status}')
-    return Evidence(id, targets, statuses[answer.status],
-                    f'{answer.status}; sampled/pair evidence only', reference, scope)
+    parts = [answer.status]
+    if hasattr(answer, 'results'):
+        parts.append(f'{len(answer.samples)} sampled poses')
+        # A failed pose can follow an inconclusive one. Show the reason for
+        # the reported status, never an arbitrary pose from a successful path.
+        if answer.status != 'passed':
+            t, pair = next((t, p) for t, p in zip(answer.samples, answer.results)
+                           if p.status == answer.status)
+            parts.append(f'{answer.parameter} {t:g} {answer.units}')
+            answer = pair
+    if hasattr(answer, 'requirement'):
+        parts.append(answer.requirement.intent)
+        if answer.error:
+            parts.append(answer.error)
+        for field, unit in (('gap_mm', 'mm'), ('overlap_mm3', 'mm³')):
+            value = getattr(answer, field)
+            if value is not None:
+                limits = ', '.join(f'{name} {limit:g}' for name in ('min', 'max')
+                                   if (limit := getattr(answer.requirement, name+'_'+field)) is not None)
+                parts.append(f'{field.split("_")[0]} {value:.6g} {unit} ({limits})')
+    return Evidence(id, targets, statuses[answer.status], ' · '.join(parts), reference, scope)
 
 
 def protect_user_requirements(previous, current, *, changes=None):
@@ -295,14 +314,18 @@ class Plan:
                 coverage=('non_applicable' if reason else 'evidence' if questions and
                           all(q['coverage'] == 'evidence' for q in questions) else 'uncovered')))
         return dict(variant=self.variant, scope=self.scope, focused=selected is not None,
-                    requirements=rows, evidence=[asdict(e) for e in evidence],
+                    directives=[asdict(x) for x in self.directives],
                     decisions=[asdict(x) for x in self.decisions],
-                    hypotheses=[asdict(x) for x in self.hypotheses],
-                    directives=[asdict(x) for x in self.directives])
+                    requirements=rows, evidence=[asdict(e) for e in evidence],
+                    hypotheses=[asdict(x) for x in self.hypotheses])
 
 
 def human_report(report):
     lines = [f"Verification: {report['variant']}" + (' (focused; omitted checks remain uncovered)' if report['focused'] else '')]
+    for key, title in (('directives', 'PROJECT DIRECTIVES / STATE'), ('decisions', 'CURRENT DESIGN DECISIONS')):
+        if report[key]:
+            lines.append(title)
+            lines.extend(f"  INFO {x['id']}: {x['text']}" for x in report[key])
     for kind, title in (('user', 'USER REQUIREMENTS'), ('derived', 'DERIVED REQUIREMENTS')):
         lines.append(title)
         for r in report['requirements']:
@@ -320,11 +343,9 @@ def human_report(report):
                     lines.append(f"  {q['status']} {r['id']}/{q['id']} [{q['mode']}, {q['coverage']}]: {q['criterion']}")
                     if q['out_of_scope']:
                         lines.append('    Out of scope: '+', '.join(q['out_of_scope']))
-    for key, title, tag in (('decisions', 'CURRENT DESIGN DECISIONS', 'INFO'),
-                             ('hypotheses', 'ASSUMPTIONS / HYPOTHESES', 'OPEN'),
-                             ('directives', 'PROJECT DIRECTIVES / STATE', 'INFO')):
-        lines.append(title)
-        lines.extend(f"  {tag} {x['id']}: {x['text']}" for x in report[key])
+    if report['hypotheses']:
+        lines.append('ASSUMPTIONS / HYPOTHESES')
+        lines.extend(f"  OPEN {x['id']}: {x['text']}" for x in report['hypotheses'])
     lines.append('EVIDENCE (including retained physical/history; never a new physical trial)')
     used={id for r in report['requirements'] if not r['non_applicable']
           for q in r['questions'] for id in q['evidence']}
@@ -366,8 +387,8 @@ def cli(make_plan, variants, *, argv=None):
     """
     args = argparse.Namespace(variant=None, check=None, help=False)
     result = dict(schema_version=1, variant=args.variant, selected_checks=None,
-                  available_variants=[], available_checks=None,
-                  exit_reason=None, error=None, report=None, help=None)
+                  exit_reason=None, error=None, report=None, help=None,
+                  available_variants=[], available_checks=None)
     stage = 'arguments'
     try:
         variants = tuple(variants)
