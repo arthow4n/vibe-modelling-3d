@@ -1,3 +1,5 @@
+<a id="at-a-glance"></a>
+
 # Pixel 11 Pro XL • V10 covered lift-off grip
 
 **Print the TPU socket and PETG sample first.** The wide blue cover stays still while the orange lock turns underneath it. The grip lifts out in one piece. The soft lip stays flush with the case. Only the earlier V9 sample pair was tested, both in PETG. Keep the phone supported.

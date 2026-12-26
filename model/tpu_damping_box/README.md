@@ -18,7 +18,7 @@ A small `38.4 × 38.4 × 42.4 mm` rigid test enclosure (two M3 screws/nuts + a l
 
 ![Uniform wall/floor standard](renders/print/uniform_l20/profile.png)
 
-> **Reuse your existing rigid test shell:** All `T08`, `L20`/`L18`, `B08`/`B16`, and `S16` liners fit the original `38.4 mm` rigid enclosure (`test_enclosure.step` / `.stl`). Do **not** reprint the rigid box.
+> **Reuse your existing rigid test shell:** All `T08`, `L20`/`L18`, `B08`/`B16`, and `S16` liners fit the original `38.4 mm` rigid enclosure (`tpu_damping_box.step` / `.stl`). Do **not** reprint the rigid box.
 
 ---
 
@@ -119,19 +119,19 @@ Because `50%` top-surface ironing on `S16` improved smoothness but still left sl
 <a id="user-intent"></a>
 ## 5. Earlier Damping Baselines (`S16` / `S12`, `I22` / `I30` / `I10`, `A`–`I`)
 
-All physical TPU liner comparisons were printed at **user-confirmed `0.2 mm` layer height** (correcting an early `0.16 mm` planning note).
+The owner confirmed **0.2 mm layers** for these trials, including earlier requests for 0.1 mm. Use the [corrected settings](notes/development_record.md#actual-liner-layer-height-correction--2026-10-16).
 
 ### Phase 3 — Closed-Skin `S16` & `S12` (2026-10-16, Approved Historical Baseline)
 Built after open-backed `I10` tore on its shell side, `S16` (`1.6 mm` total: `0.4 mm` backing + `0.8 mm` air channel + `0.4 mm` inner skin, `0.9 mm` straight ribs at `4.4 mm` pitch) and `S12` (`1.2 mm` total: `0.4 mm` air channel) restored continuous inner and outer skins:
 - **Physical result:** Both `S16` and `S12` printed intact and damped well; **`S16` was preferred** (Noticeably quieter than `S12` with only `0.4 mm` per side thickness penalty) and successfully powered the [sunglasses-case liner](../sunglasses_case_liner/README.md).
-- **Files:** [`skin_liners_batch.step`](skin_liners_batch.step) ([`.stl`](skin_liners_batch.stl), [`skin_liners_batch.py`](skin_liners_batch.py), process [`profiles/tpu-skin-process.json`](profiles/tpu-skin-process.json)).
+- **Files:** [`liners_closed.step`](liners_closed.step) ([`.stl`](liners_closed.stl), [`liners_closed.py`](liners_closed.py), process [`profiles/tpu-closed-process.json`](profiles/tpu-closed-process.json)).
 
 ### Phase 2 — Thinner `I` Derivatives: `I30`, `I22`, `I10` (2026-10-16)
-Tested `3.0 mm` (`I30`), `2.2 mm` (`I22`), and `1.0 mm` open-backed (`I10`) derivatives of `I` ([`thin_liners_batch.step`](thin_liners_batch.step) / [`.stl`](thin_liners_batch.stl)) with enlarged `10 mm` bold labels:
-- **Physical result:** **`I22` (`2.2 mm`)** damped nearly as well as `I30` ("good enough", though internal lines looked close to touching). **`I10` (`1.0 mm` open-backed) failed** with broken shell-side regions, proving that **both continuous inner and outer TPU skins are mandatory**.
+Tested `3.0 mm` (`I30`), `2.2 mm` (`I22`), and `1.0 mm` open-backed (`I10`) derivatives of `I` ([`liners_thin.step`](liners_thin.step) / [`.stl`](liners_thin.stl)) with enlarged `10 mm` bold labels:
+- **Physical result:** **`I22` (`2.2 mm`)** damped nearly as well as `I30` ("good enough", though internal lines looked close to touching). **`I10` (`1.0 mm` open-backed) failed** with broken shell-side regions, so the owner required both continuous skins for the follow-up.
 
 ### Phase 1 — Initial `4.0 mm` Damping Batch: `A`, `E`, `H`, `I` (2026-10-15 – 2026-10-16)
-Informed by [corrugated/chevron TPU energy-absorption literature](https://doi.org/10.3390/polym17192622) and [linear frame compliance screening](notes/compliance_screen.json), the focused batch [`quiet_liners_selected.step`](quiet_liners_selected.step) ([`.stl`](quiet_liners_selected.stl)) and rigid enclosure [`test_enclosure.step`](test_enclosure.step) ([`.stl`](test_enclosure.stl)) compared four `4.0 mm` designs (`A` solid control, `E` two-stage offset ribs, `H` alternating oblique parallelogram webs, `I` opposed chevron diamond core; earlier 6-liner batch in [`liners_batch.step`](liners_batch.step)):
+Informed by [corrugated/chevron TPU energy-absorption literature](https://doi.org/10.3390/polym17192622) and [linear frame compliance screening](notes/compliance_screen.json), the focused batch [`liners_selected.step`](liners_selected.step) ([`.stl`](liners_selected.stl)) and rigid enclosure [`tpu_damping_box.step`](tpu_damping_box.step) ([`.stl`](tpu_damping_box.stl)) compared four `4.0 mm` designs (`A` solid control, `E` two-stage offset ribs, `H` alternating oblique parallelogram webs, `I` opposed chevron diamond core; earlier 6-liner batch in [`liners_batch.step`](liners_batch.step)):
 - **Physical result:** `A` remained noisy; `E` and `H` gave moderate damping; **`I` (opposed chevron core) was much quieter and explicitly approved**, launching the thin-liner series. (`6 mm` labels were too small, fixed in all subsequent batches.)
 
 ---

@@ -12,7 +12,8 @@ by a physical failure. The reason is unknown.
 ## Recessed lock on hold
 
 - **[55 mm sample and feedback](notes/inset_mini.md#physical-feedback).**
-  The nominal slice estimated 2 h 18 min and 84 g of PLA. The
+  The nominal slice estimated 2 h 18 min and 84 g of PLA. A
+  [round contact can foul the rim](notes/inset_mini.md#reaching-the-slider). The
   [motion drawing](renders/assembled/mini_lock/operation.png) illustrates
   how the lock was meant to work. A [partial slide can still catch](notes/inset_mini.md#can-a-tug-confirm-locking)
   in CAD. A tug alone cannot confirm full locking.

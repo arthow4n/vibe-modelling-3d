@@ -26,8 +26,7 @@ insufficient evidence of a usable architecture for other shapes. Do not replace
 it with separate folding tiles. The existing rigid test box and its lid are
 reused, not additional printed liner components.
 
-The retained [dental wall report](../../dental_travel_case_liner/README.md#wall-
-print-feedback--2026-10-19) records local breaks on both skins of the tall
+The retained [dental wall report](../../dental_travel_case_liner/notes/development_record.md#wall-print-feedback--2026-10-19) records local breaks on both skins of the tall
 liner. The short sunglasses liner was successful; exact causes and printed
 dental revision remain unknown. The separate R1 missing-wall slice failure and
 R2 Classic repair are different evidence: paths existing in a slice do not prove
