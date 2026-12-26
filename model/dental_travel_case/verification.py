@@ -35,6 +35,9 @@ QUESTIONS = (
 
 
 def make_plan(variant):
+    if variant == 'inset-mini':
+        from inset_mini_checks import make_plan as mini_plan
+        return mini_plan(variant, REQUIREMENTS)
     if variant == 'inset-pla':
         from inset_checks import make_plan as inset_plan
         return inset_plan(variant, REQUIREMENTS)
@@ -135,4 +138,4 @@ def make_plan(variant):
 
 
 if __name__ == '__main__':
-    raise SystemExit(cli(make_plan, ('measured-two-lane', 'rounded-c', 'plain-cylinder', 'slim-m1', 'slim-m2b', 'slim-m3', 'slim-m4', 'slim-m5', 'research-minimal-closures', 'research-short-closures', 'clamshell-c6', 'hinge-c7-mini', 'spine-c8-mini', 'slim-short-lap', 'slim-short-lap-three-line', 'grip-band-placement', 'slim-short-lap-three-line-grip', 'slim-short-lap-smooth-c', 'rotary-full-pla', 'rotary-covered-pla', 'rotary-matte-pla', 'light-slide-pla', 'recessed-slider-study', 'inset-pla')))
+    raise SystemExit(cli(make_plan, ('measured-two-lane', 'rounded-c', 'plain-cylinder', 'slim-m1', 'slim-m2b', 'slim-m3', 'slim-m4', 'slim-m5', 'research-minimal-closures', 'research-short-closures', 'clamshell-c6', 'hinge-c7-mini', 'spine-c8-mini', 'slim-short-lap', 'slim-short-lap-three-line', 'grip-band-placement', 'slim-short-lap-three-line-grip', 'slim-short-lap-smooth-c', 'rotary-full-pla', 'rotary-covered-pla', 'rotary-matte-pla', 'light-slide-pla', 'recessed-slider-study', 'inset-pla', 'inset-mini')))

@@ -3,6 +3,15 @@
 A slim two-piece travel box for a 255 mm electric toothbrush and toothpaste,
 with two TPU liner cups and a captive sliding bolt.
 
+## Try the lock first
+
+**[55 mm mini box STEP](inset_mini.step)** · [STL](inset_mini.stl) ·
+[How the lock works](renders/assembled/mini_lock/operation.png) · [Print and assembly](notes/inset_mini.md)
+
+The short body and lid use the full lock. Clip both ties before inserting the
+bolt. With the window facing you, slide left to lock and right to open.
+Unprinted, estimated 2 h 18 min and 84 g of PLA. No liners needed.
+
 <a id="current-revision"></a>
 
 ## Recessed lock · full prototype
@@ -136,7 +145,7 @@ With a `0.4 mm` nozzle and 3 configured wall loops in OrcaSlicer, a `2 mm` wall 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
 | **Test pieces** | R1a Yes — fit nice; older indexed shells tight; complete quick trial Yes — works, slightly loose | `rotary_quick_test.step` / `.stl` and `rotary_printed_fasteners.step` / `.stl`; [current record](notes/quick_rotary.md) | Earlier PLA guide bound with wheel removed; overheating now suspected, unconfirmed. Quick trial and printed pair now reported working; full-size adoption with modest tighter fit/wider keeper authorized. Subsequently, wheel face-down overhang finish was rejected; the conical pair addresses it. Earlier: initial clip/socket worked (2026-10-14); M1 joint partly worked (2026-10-15); short wall snaps had high effort/noise and C8 hinge broke (2026-10-19). |
-| **Inset full case** | Unknown | [STEP](inset_case.step) · [STL](inset_case.stl) | Prototype. [Outstanding checks](notes/inset.md#physical-validation). No new coupon. |
+| **Inset full case** | Unknown | [STEP](inset_case.step) · [STL](inset_case.stl) | Prototype. [Outstanding checks](notes/inset.md#physical-validation). [Mini lock test](notes/inset_mini.md). |
 | **Previous rotary object** | **Yes — initially worked, later teeth broke** | `rotary_covered_case.step` plus new `rotary_matte_repair.step` / `.stl` | Replacement pair now reported printed and working (2026-10-23). The old wheel cap and screw have print-quality trouble in matte PLA and STEP import warnings. Later lid-lift failure supersedes the earlier success. M1 physically packed brush/paste diagonally but had weak retention. Old snap C and wrap-grip full cases remain unprinted. |
 
 ### Verification & Scope Limits
