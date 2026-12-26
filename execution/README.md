@@ -102,6 +102,12 @@ internal questions. Remove disposable scratch output before staging. Reuse saved
 images instead of rebuilding just to open them. A saved path is not visual evidence:
 inspect a successful image when a visual question requires it.
 
+Use [`--review`](../cad_inspection/README.md#review-in-chat) for a portable 3D
+review and a same-scale shaded PNG when EGL is available. Use the current
+`review.path` and `review_image.path`. Inspect any `review.warning` if the PNG is
+unavailable. The HTML template is an automatic input. Both files follow the
+same publication rules as ordinary views.
+
 For arbitrary cameras, close-ups, sections and annotated repeated views, use
 [CAD inspections](../cad_inspection/README.md). Object-owned `inspections` maps
 names to lazy factories. `--list-inspections` lists names without calling them;
@@ -163,8 +169,9 @@ Retain native evidence when useful, without rebuilding it into a second schema:
 
 `--report` resolves from the command's working directory, creates parents and
 atomically replaces an existing report under output ownership/input guards.
-`--summary` requires `--report`, prints compact stage status, errors, notices,
-probe and full-report path; consult the full report for effective settings.
+`--summary` alone prints compact stage status, inspection checks, errors,
+notices and the support probe without saving a report. Combine the two for a
+short response with a path to the full settings, inputs and diagnostics.
 Report-write failure is a separate error with exit 1 and preserves completed
 stage statuses. Saving is optional and is not a new dependency declaration.
 Retain valid historical reports and record revision/input identity when needed.

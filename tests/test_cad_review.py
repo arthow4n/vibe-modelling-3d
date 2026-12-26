@@ -1,0 +1,169 @@
+"""Portable display data must follow the actual CAD checks and leave exports alone."""
+from base64 import b64decode
+import gzip
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+import cadquery as cq
+import numpy as np
+from PIL import Image
+import pytest
+
+from assembly_geometry import Configuration, PairRequirement
+from cad_inspection import Camera, Section, View, motion_inspection
+from cad_inspection import review
+from cad_inspection.render import prepare
+from evaluate_model import REPO_ROOT, _inspection_summary
+
+
+def payload(document):
+    encoded = document.split(b'id="data">', 1)[1].split(b'</script>', 1)[0]
+    return json.loads(encoded)
+
+
+def points(data, part):
+    record = data['meshes'][part['mesh']]
+    raw = gzip.decompress(b64decode(record['data']))
+    xyz = np.frombuffer(raw, '<f4', count=record['vertices']*3).reshape(-1, 3)
+    ids = np.frombuffer(raw, '<u4', offset=xyz.nbytes)
+    assert ids.size % 3 == 0 and ids.max() < len(xyz)
+    return xyz
+
+
+def test_legacy_named_scene_escaping_and_egl_failure(monkeypatch):
+    box = cq.Workplane().box(1, 2, 3)
+    name = '</script><img src="bad">'
+    monkeypatch.setattr(review.subprocess, 'run', lambda *a, **k: subprocess.CompletedProcess(
+        a, -1, stdout=b'', stderr=b'graphics unavailable'))
+    html, image, report = review.build(Path('legacy.py'), box, [(box, name, '#12ab34')], [], {})
+    assert image is None and 'graphics unavailable' in report['warning']
+    assert name.encode() not in html and b'<script src=' not in html
+    assert payload(html)['scenes'][0]['parts'] == [dict(name=name, mesh=0, color='#12ab34')]
+
+
+def test_nested_assembly_world_coordinates(monkeypatch):
+    monkeypatch.setattr(review, '_shading', lambda *_: (None, 'unavailable'))
+    part = cq.Workplane().box(8, 6, 4)
+    nested = cq.Assembly(name='kit').add(part, name='end', loc=cq.Location((5, 0, 0)), color=cq.Color('red'))
+    assembly = cq.Assembly(name='root', loc=cq.Location((0, 10, 0))).add(nested, loc=cq.Location((1, 2, 0)))
+    data = payload(review.build(Path('fixture.py'), assembly, [], [], {})[0])
+    entry, = data['scenes'][0]['parts']
+    assert entry['name'] == 'kit/end' and entry['color'] == '#ff0000'
+    assert points(data, entry).min(0) == pytest.approx((2, 9, -2))
+
+
+@pytest.mark.parametrize('moves_across', [False, True])
+def test_actual_poses_and_cut_plane(moves_across, tmp_path, monkeypatch):
+    monkeypatch.setattr(review, '_shading', lambda *_: (None, 'unavailable'))
+    part = cq.Workplane().box(2, 2, 2)
+    root = cq.Assembly(name='root', loc=cq.Location((0, 2, 0)))
+    parent = cq.Assembly(part, name='lever', loc=cq.Location((3, -2, 0)))
+    parent.add(part, loc=cq.Location((6, 0, 0)), name='child')
+    root.add(parent)
+    root.add(part, name='end', loc=cq.Location((0, 1, 0)))
+    state = Configuration.explicit(root, name='fixture')
+    calls = []
+
+    def transform(turn):
+        calls.append(turn)
+        return cq.Location((0, 0, .5 if moves_across and turn else 0), (0, 0, 1), turn)
+
+    checked = motion_inspection(
+        state, 'lever', 'end', PairRequirement('Free rotation', max_overlap_mm3=0),
+        samples=(0, 90), parameter='angle', units='deg', transform=transform,
+        view=View(Camera((1, 2, 3)), section=Section((0, 0, 0), (0, 0, 2), 'cutaway')),
+        select='first_unsuccessful', purpose='Turn the lever')
+    drawing = tmp_path/'fixed.png'
+    drawing.write_bytes(b'original')
+    inspection = checked.inspection
+    retained = {'lever': (inspection, prepare(inspection), checked)}
+    html = review.build(Path('fixture.py'), root, [], [dict(name='lever', path=drawing)], retained)[0]
+    data = payload(html)
+    scene, = data['scenes']
+    assert b64decode(scene['drawing']) == b'original'
+    assert scene['purpose'] == 'Turn the lever'
+    assert calls == [0, 90]
+    ev = scene['evidence']
+    assert ev['moving'] == 'lever' and ev['selected'] == 1
+    assert [r['status'] for r in ev['results']] == ['passed', 'failed']
+    pieces = {p['name']: points(data, p) for p in scene['parts']}
+    assert pieces['lever/child'].mean(0) == pytest.approx((9, 0, 0))
+    observed = np.array(ev['matrices']) @ [*pieces['lever'].mean(0), 1]
+    assert np.allclose(observed, [(3, 0, 0), (0, 3, .5 if moves_across else 0)])
+    if moves_across:
+        assert scene['cut'] is None
+    else:
+        assert scene['plane'] == [0, 0, 1, 0]
+        for p in scene['cut']:
+            coords = points(data, p)
+            assert coords.max(0)[2] == pytest.approx(0, abs=1e-6)
+            assert coords.min(0) == pytest.approx(pieces[p['name']].min(0), abs=1e-6)
+
+    compact = _inspection_summary(dict(ok=True, selected_sample=90, evidence=checked.answer.to_dict()))
+    assert compact['ok'] and compact['check']['status'] == 'failed'
+    assert compact['check']['first_nonpassing'] == dict(sample=90, status='failed')
+    assert compact['check']['requirement']['max_overlap_mm3'] == 0
+
+
+def call(source, *options):
+    return subprocess.run([sys.executable, str(REPO_ROOT/'evaluate_model.py'), str(source),
+                           '--review', '--summary', *options], text=True, capture_output=True)
+
+
+def test_managed_review_publication_reuse_and_failed_inspection(tmp_path, monkeypatch):
+    monkeypatch.setenv('ENGINEERING_DATA', str(tmp_path/'execution'))
+    source = tmp_path/'example.py'
+    source.write_text('''import cadquery as cq
+from cad_inspection import Camera, View, Inspection
+result = cq.Workplane().box(8, 6, 4)
+show_object(cq.Workplane().box(90, 90, 90), name="reference")
+def good():
+    return Inspection(result, View(Camera.named('front')), purpose='Inspect the rim')
+def bad():
+    raise RuntimeError('damaged')
+inspections = {'rim': good, 'bad': bad}
+''')
+    folder = tmp_path/'renders'/'scratch'
+    path = folder/'example_review.html'
+    run = call(source, '--isolated', '--export')
+    assert run.returncode == 0, run.stderr+run.stdout
+    report = json.loads(run.stdout)
+    assert 'report_path' not in report and not list(tmp_path.glob('*.json'))
+    assert report['review']['path'] == str(path)
+    data = payload(path.read_bytes())
+    item, = data['scenes'][0]['parts']
+    assert np.ptp(points(data, item), axis=0) == pytest.approx([8, 6, 4])
+    if 'review_image' in report:
+        picture = folder/'example_review.png'
+        assert report['review_image']['path'] == str(picture)
+        assert b64decode(data['fallback']) == picture.read_bytes()
+        # A nonempty render has four views. Front and right must preserve
+        # the same mm-to-pixel scale, including a narrower side silhouette.
+        with Image.open(picture) as image:
+            w, h = image.width//2, image.height//2
+            pixels = np.asarray(image)
+            assert pixels[:h, :w].min() < 150
+            profile = (pixels[h+65:, :, 0] < 185).sum(axis=0) > 10
+            assert profile[:w].sum()/profile[w:].sum() == pytest.approx(8/6, abs=.04)
+    else:
+        assert 'warning' in report['review']  # hosts without EGL keep the HTML
+    exports = {p: p.read_bytes() for p in (source.with_suffix('.step'), source.with_suffix('.stl'))}
+    for _ in range(2):
+        run = call(source, '--inspect', 'rim', '--reuse')
+        assert run.returncode == 0, run.stderr+run.stdout
+        result = json.loads(run.stdout)
+        assert result['review']['scenes'] == ['rim']
+        assert result['review']['revision'] != report['review']['revision']
+        assert result['inspections'][0]['ok']
+        assert payload(path.read_bytes())['scenes'][0]['axes'][2] == [0, -1, 0]
+    saved = path.read_bytes()
+    failed = call(source, '--inspect', 'bad', '--reuse')
+    assert failed.returncode == 1 and 'review' not in json.loads(failed.stdout)
+    assert saved == path.read_bytes()
+    for p, original in exports.items():
+        assert p.read_bytes() == original
+    for args in [('--list-inspections',), ('--dependency', str(path)), ('--slice-existing', str(source.with_suffix('.stl')))]:
+        assert call(source, *args).returncode == 2
+    assert saved == path.read_bytes()

@@ -1,0 +1,169 @@
+"""Portable, offline review of the evaluator's current result or inspected poses."""
+from base64 import b64encode
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+import cadquery as cq
+import numpy as np
+
+from assembly_geometry import MotionResult
+from .render import shape_digest, subject_parts, world_point
+from .spec import Camera
+
+TEMPLATE = Path(__file__).with_name('review.html')
+DEFAULT = '#73958f'
+
+
+def _mesh(shape):
+    # Display meshing must never change a native part or inherit coarser
+    # triangles from an export. Keep the per-face seams for sharp edges.
+    copy = shape.copy(mesh=False)
+    vertices, triangles = copy.tessellate(.08, .16)
+    if not triangles:
+        raise ValueError('Interactive review needs surfaces. Use --inspect for line work.')
+    xyz = np.array([v.toTuple() for v in vertices], dtype='<f4')
+    faces = np.array(triangles, dtype='<u4')
+    if not np.isfinite(xyz).all() or faces.max() >= len(xyz):
+        raise ValueError('Invalid display mesh')
+    raw = xyz.tobytes() + faces.tobytes()
+    return dict(vertices=len(xyz), data=b64encode(gzip.compress(raw, 4, mtime=0)).decode())
+
+
+def _result_parts(subject, shown):
+    """Preserve names in ordinary assemblies and legacy show_object scripts."""
+    if shown:
+        from evaluate_model import selected_shape
+        for index, (obj, name, color) in enumerate(shown, 1):
+            yield name or f'Part {index}', selected_shape(obj), color
+    elif isinstance(subject, cq.Assembly):
+        for shape, path, location, color in subject:
+            rgb = None
+            if color:
+                rgb = '#' + ''.join(f'{round(x*255):02x}' for x in color.toTuple()[:3])
+            yield path.removeprefix(subject.name + '/'), shape.moved(location), rgb
+    else:
+        part = subject_parts(subject)[0]['subject']
+        solids = part.Solids()
+        if len(solids) > 1 and sum(len(s.Faces()) for s in solids) == len(part.Faces()):
+            for index, solid in enumerate(solids, 1):
+                yield f'Part {index}', solid, None
+        else:
+            yield 'Model', part, None
+
+
+def _evidence(checked):
+    if checked is None:
+        return None
+    answer = checked.answer
+    if not isinstance(answer, MotionResult):
+        return dict(pair=answer.to_dict())
+    # The displayed assembly is already AT selected_sample. Recover world
+    # deltas from recorded absolute poses. Never call a motion function twice
+    # or move a subtree when only the named geometry was checked.
+    selected = answer.samples.index(checked.selected_sample)
+    inverse = cq.Location(*answer.poses[selected]).inverse
+    matrices = []
+    for pose in answer.poses:
+        delta = (cq.Location(*pose) * inverse).wrapped.Transformation()
+        matrices.append([[delta.Value(i, j) for j in (1, 2, 3, 4)] for i in (1, 2, 3)])
+    return dict(moving=answer.moving, selected=selected, matrices=matrices,
+                parameter=answer.parameter, units=answer.units, samples=answer.samples,
+                status=answer.status, results=[r.to_dict() for r in answer.results])
+
+
+def _fixed_section(section, evidence):
+    """A cap can move with the part only if every pose preserves the same half-space."""
+    if not section or section.mode != 'cutaway':
+        return False
+    normal = np.asarray(section.normal)
+    normal /= np.linalg.norm(normal)
+    for matrix in (evidence or {}).get('matrices', ()):
+        if not np.allclose(normal @ matrix, [*normal, 0], rtol=0, atol=1e-10):
+            return False
+    return True
+
+
+def _shading(meshes, scenes):
+    """Keep missing or crashing GL drivers out of the CAD worker and exports."""
+    data = json.dumps(dict(meshes=meshes, scenes=scenes)).encode()
+    env = os.environ.copy()
+    env['VTK_SMP_MAX_THREADS'] = env['LP_NUM_THREADS'] = env.get('ENGINEERING_LEASE_THREADS', '1')
+    env['MESA_SHADER_CACHE_DISABLE'] = 'true'
+    result = subprocess.run([sys.executable, '-I', str(TEMPLATE.with_name('shading.py'))],
+                            input=data, capture_output=True, env=env)
+    if result.returncode or not result.stdout.startswith(b'\x89PNG\r\n\x1a\n'):
+        reason = result.stderr.decode(errors='replace')[-600:] or f'exit {result.returncode}'
+        return None, 'Shaded PNG unavailable. Check VTK/EGL. '+reason
+    return result.stdout, None
+
+
+def build(source, subject, shown, inspections, retained):
+    """Make a self-contained HTML file. Drawings stay at the exact inspected pose."""
+    meshes, indices, scenes = [], {}, []
+
+    def components(parts):
+        items = []
+        for name, shape, color in parts:
+            key = shape_digest(shape)
+            if key not in indices:
+                indices[key] = len(meshes)
+                meshes.append(_mesh(shape))
+            if not isinstance(color, str) or not re.fullmatch(r'#[0-9a-fA-F]{6}', color):
+                color = DEFAULT
+            items.append(dict(name=str(name), mesh=indices[key], color=color))
+        if not items or len(set(p['name'] for p in items)) != len(items):
+            raise ValueError('Review needs distinct part names')
+        return items
+
+    def axes(camera):
+        return [v.toTuple() for v in camera.axes]
+
+    for row in inspections:
+        name = row['name']
+        inspection, (displayed, _), checked = retained[name]
+        parts, _, locations = subject_parts(inspection.subject)
+        view = inspection.view
+        colors = dict(view.colors)
+        visible = components((key, parts[key], colors.get(key)) for key in (view.components or parts))
+        evidence = _evidence(checked)
+        cut = frame = plane = None
+        if _fixed_section(view.section, evidence):
+            # Reuse the actual CAD cut from the drawing, back in world coordinates.
+            inverse = view.camera.matrix().inverse()
+            cut = components((key, shape.transformShape(inverse), colors.get(key))
+                             for key, shape in displayed.items())
+            n = cq.Vector(*view.section.normal).normalized()
+            plane = (*n.toTuple(), n.dot(cq.Vector(*view.section.origin)))
+        if view.frame.region:
+            frame = [world_point(p, locations) for p in view.frame.region.corners()]
+        scenes.append(dict(name=name, title=inspection.title or name.replace('_', ' '),
+                           purpose=checked.caption if checked and checked.caption else inspection.purpose,
+                           axes=axes(view.camera), parts=visible, frame=frame, cut=cut, plane=plane,
+                           evidence=evidence, section=view.section.mode if view.section else None,
+                           drawing=b64encode(Path(row['path']).read_bytes()).decode()))
+    if scenes:
+        views = [dict(title=s['title'], axes=s['axes'], parts=s['cut'] or s['parts']) for s in scenes]
+    else:
+        scenes.append(dict(name='result', title='Model', purpose='', axes=axes(Camera.named('isometric')),
+                           parts=components(_result_parts(subject, shown))))
+        views = [dict(title=view.title(), axes=axes(Camera.named(view)), parts=scenes[0]['parts'])
+                 for view in ('isometric', 'top', 'front', 'right')]
+    image, warning = _shading(meshes, views)
+    data = dict(source=source.name, scenes=scenes, meshes=meshes)
+    if image and not inspections:
+        data['fallback'] = b64encode(image).decode()
+    payload = json.dumps(data, ensure_ascii=True, allow_nan=False, separators=(',', ':'))
+    # Never parse model names, part labels, or commentary as markup or code.
+    revision = hashlib.sha256(payload.encode()).hexdigest()[:12]
+    contents = TEMPLATE.read_text().replace('REVIEW_ID', revision).replace(
+        'REVIEW_DATA', payload.replace('<', r'\u003c'))
+    details = dict(revision=revision, scenes=[s['name'] for s in scenes], unique_meshes=len(meshes))
+    if warning:
+        details['warning'] = warning
+    return contents.encode(), image, details

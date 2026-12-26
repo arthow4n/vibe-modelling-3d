@@ -94,6 +94,10 @@ def run_cad(request,pool,cancelled,deadline,isolated=False,progress=None):
         for view in managed['views']:
             name=f"{Path(request['source']).stem}_{view}.png"
             remap[str(Path(directory)/name)]=str(Path(managed['output_dir'])/name)
+        if managed.get('review'):
+            for ext in ('html', 'png'):
+                name = Path(request['source']).stem + '_review.' + ext
+                remap[str(Path(directory)/name)] = str(Path(managed['output_dir'])/name)
         if cad_identity(request['source'],request['dependencies'],request['environment'])!=request['identity']:
             raise RuntimeError('CAD inputs changed while queued; run the current source')
         persistent=pool is not None and request.get('reuse') and not isolated
@@ -156,7 +160,8 @@ def run_cad(request,pool,cancelled,deadline,isolated=False,progress=None):
                 validate_output_paths(remap.values(), [request['source'], *request['dependencies']])
                 if cad_identity(request['source'],request['dependencies'],request['environment'])!=request['identity']:
                     raise RuntimeError('CAD inputs changed during execution; managed artifacts were not published')
-                for item in [*report.get('exports',[]),*report.get('views',[])]:
+                for item in [*report.get('exports',[]), *report.get('views',[]),
+                             report.get('review', {}), report.get('review_image', {})]:
                     if item.get('ok'):
                         staged=Path(item['path']);target=Path(remap[str(staged)]);target.parent.mkdir(parents=True,exist_ok=True)
                         from evaluate_model import atomic_bytes

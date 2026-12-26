@@ -172,14 +172,18 @@ def evaluate_request(args, cache=None, progress=None):
             from execution.source import install
             install(path)
             outputs = []
+            shown = []
             def show_object(obj, *unused, **options):
                 outputs.append(obj)
+                style = options.get('options')
+                shown.append((obj, options.get('name'), style.get('color') if isinstance(style, dict) else None))
             before = time.monotonic()
             identity=args.get("identity")
             reused=cache is not None and cache.get("identity")==identity
             if reused:
                 shape=cache["shape"]
                 subject=cache['subject']
+                shown=cache['shown']
                 inspections=cache['inspections']
                 report["geometry"]=cache["geometry"].copy()
                 report["reuse"]={"geometry":True,"identity":identity,
@@ -191,7 +195,11 @@ def evaluate_request(args, cache=None, progress=None):
                 report["timings_seconds"]["build"] = time.monotonic() - before
                 before=time.monotonic()
                 with span("cad.selection"):
-                    subject = namespace.get("result") if namespace.get("result") is not None else outputs
+                    subject = namespace.get("result")
+                    if subject is None:
+                        subject = outputs
+                    else:
+                        shown = []  # never mix optional references into a selected result
                     shape = selected_shape(subject)
                     inspections = namespace.get('inspections')
                     if not isinstance(subject, (cq.Shape, cq.Workplane, cq.Assembly)):
@@ -203,7 +211,7 @@ def evaluate_request(args, cache=None, progress=None):
                 report["reuse"]={"geometry":False,"identity":identity}
                 if cache is not None and report["geometry"]["valid"]:
                     cache.clear()
-                    cache.update(identity=identity,shape=shape,subject=subject,inspections=inspections,
+                    cache.update(identity=identity,shape=shape,subject=subject,shown=shown,inspections=inspections,
                         inspection_results={},geometry=report["geometry"].copy(),
                         build_seconds=report["timings_seconds"]["build"])
             if not report["geometry"]["valid"]:
@@ -263,12 +271,26 @@ def evaluate_request(args, cache=None, progress=None):
                 except Exception as exc:
                     report["views"].append({"view": view, "ok": False})
                     error("render", exc, view=view)
+            retained = cache['inspection_results'] if cache is not None else {}
             if args.get('inspect') or args.get('list_inspections') or args.get('inspection_specs'):
                 from cad_inspection.evaluation import evaluate as inspect_views
                 before = time.monotonic()
-                inspect_views(inspections, subject, args, report, artifacts,
-                              cache['inspection_results'] if cache is not None else {}, atomic_bytes, error)
+                inspect_views(inspections, subject, args, report, artifacts, retained, atomic_bytes, error)
                 report['timings_seconds']['inspections'] = time.monotonic()-before
+            if args.get('review') and not report['errors']:
+                before = time.monotonic()
+                try:
+                    from cad_inspection.review import build
+                    target = Path(args['output_dir']) / f'{path.stem}_review.html'
+                    contents, image, details = build(path, subject, shown, report.get('inspections', ()), retained)
+                    if image:
+                        atomic_bytes(target.with_suffix('.png'), image)
+                        report['review_image'] = dict(ok=True, path=str(target.with_suffix('.png')))
+                    atomic_bytes(target, contents)
+                    report['review'] = dict(ok=True, path=str(target), **details)
+                except Exception as exc:
+                    error('review', exc)
+                report['timings_seconds']['review'] = time.monotonic()-before
         except Exception as exc:
             error("build", exc)
     os.chdir(previous_cwd);sys.path[:]=previous_path
@@ -636,19 +658,36 @@ def emit_report(report, args):
     if args.summary:
         output = {key: report[key] for key in
                   ("ok", "file_path", "geometry", "views", "exports", "errors",
-                   "inspections", "inspection_sheet", "available_inspections",
+                   "inspections", "inspection_sheet", "available_inspections", "review", "review_image",
                    "timings_seconds", "versions", "diagnostics", "reuse") if key in report}
         if 'inspections' in report:
-            output['inspections'] = [{key: row[key] for key in
-                ('name', 'ok', 'path', 'svg_path', 'reused', 'recipe_reused', 'evidence_reused', 'selected_sample') if key in row}
-                for row in report['inspections']]
+            output['inspections'] = [_inspection_summary(row) for row in report['inspections']]
         if "slice" in report:
             output["slice"] = {key: report["slice"][key] for key in
                                ("ok", "message", "review_required", "support_probe", "log_notices", "reused", "identity", "setup_selection")
                                if key in report["slice"]}
-        if not any(error.get("stage") == "report" for error in report.get("errors", [])):
+        if args.report and not any(error.get("stage") == "report" for error in report.get("errors", [])):
             output["report_path"] = str(args.report)
     print(json.dumps(output, indent=2))
+
+
+def _inspection_summary(row):
+    """Image production can succeed even when a motion is obstructed."""
+    keys = ('name', 'ok', 'path', 'svg_path', 'reused', 'recipe_reused', 'evidence_reused', 'selected_sample')
+    item = {key: row[key] for key in keys if key in row}
+    if answer := row.get('evidence'):
+        keys = ('status', 'calculation_completed', 'parameter', 'units', 'minimum_sampled_gap',
+                'maximum_sampled_overlap', 'first', 'second', 'gap_mm', 'overlap_mm3', 'error')
+        check = {k: answer[k] for k in keys if answer.get(k) is not None}
+        pair = answer
+        if 'results' in answer:
+            pair = answer['results'][answer['samples'].index(row['selected_sample'])]
+            check.update(moving=answer['moving'], obstacle=answer['obstacle'], selected_status=pair['status'])
+            if first := answer['first_failure']:
+                check['first_nonpassing'] = dict(sample=first['parameter'], status=first['result']['status'])
+        check['requirement'] = {k: v for k, v in pair['requirement'].items() if v is not None}
+        item['check'] = check
+    return item
 
 
 @operation("cad.command")
@@ -673,6 +712,8 @@ def main(argv=None):
                         help="Include hidden edges in rendered views")
     parser.add_argument('--inspect', action='append', default=[], metavar='NAME',
                         help='Run a named lazy inspection; repeat for several, or use all')
+    parser.add_argument('--review', action='store_true',
+                        help='Offline interactive HTML of the result or ordered --inspect poses, plus a shaded PNG with EGL')
     parser.add_argument('--list-inspections', action='store_true',
                         help='List object inspection names without invoking their factories')
     parser.add_argument('--view-spec', type=Path, action='append', default=[], metavar='JSON',
@@ -704,12 +745,12 @@ def main(argv=None):
                         help="Also save the complete native report; path relative to the current directory, "
                              "parent directories created, existing report replaced")
     parser.add_argument("--summary", action="store_true",
-                        help="With --report, print a compact stage summary instead of the complete report")
+                        help="Print compact stage and check results. Add --report to retain the complete evidence")
     args = parser.parse_args(argv)
     if len(set(args.inspect)) != len(args.inspect) or ('all' in args.inspect and args.inspect != ['all']):
         parser.error('--inspect requires distinct names, or all alone')
-    if args.list_inspections and args.inspect:
-        parser.error('--list-inspections cannot be combined with --inspect')
+    if args.list_inspections and (args.inspect or args.review):
+        parser.error('--list-inspections cannot be combined with --inspect or --review')
     if (args.inspect or args.view_spec) and (args.width < 200 or args.height < 200):
         parser.error('Inspection image dimensions must be at least 200 pixels')
     inspection_specs = {}
@@ -739,8 +780,6 @@ def main(argv=None):
     from execution.resources import cores,cpu_capacity
     try:args.threads=cores(args.threads,cpu_capacity())
     except ValueError as exc:parser.error(str(exc))
-    if args.summary and not args.report:
-        parser.error("--summary requires --report so complete evidence is retained")
     if args.report:
         args.report = args.report.resolve()
         if args.report.suffix.lower() != ".json":
@@ -757,7 +796,7 @@ def main(argv=None):
     if args.slice_existing and (args.file_path or args.slice or args.export):
         parser.error("--slice-existing takes an STL or 3MF instead of a CAD source or --slice/--export")
     if args.slice_existing and (args.views != "none"
-                                or args.inspect or args.list_inspections or args.view_spec
+                                or args.inspect or args.list_inspections or args.view_spec or args.review
                                 or args.output_dir != "renders/scratch" or args.show_hidden
                                 or args.width != 800 or args.height != 600):
         parser.error("CAD view options cannot be used with --slice-existing")
@@ -811,6 +850,9 @@ def main(argv=None):
             paths.add(path)
             exports.append({"path": str(path), "format": name})
     destinations = {output_dir / f"{source.stem}_{view}.png" for view in views}
+    if args.review:
+        args.dependency.append(REPO_ROOT / 'cad_inspection/review.html')
+        destinations.update(output_dir / f'{source.stem}_review.{ext}' for ext in ('html', 'png'))
     if source in destinations or paths & destinations:
         parser.error("Source, view and export paths must be distinct")
     from execution.artifacts import validate_output_paths
@@ -823,7 +865,7 @@ def main(argv=None):
     request = {"file_path": str(source), "views": views, "output_dir": str(output_dir),
                "width": args.width, "height": args.height,
                "show_hidden": args.show_hidden, "exports": exports,"fresh":args.fresh}
-    request.update(inspect=args.inspect, list_inspections=args.list_inspections,
+    request.update(inspect=args.inspect, list_inspections=args.list_inspections, review=args.review,
                    inspection_specs=inspection_specs)
     from execution.identity import cad_identity, digest, runtime_identity
     from execution.cad import execute as execute_cad

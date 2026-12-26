@@ -6,6 +6,52 @@ compose with existing assembly/check APIs. The evaluator owns execution, caching
 and publication. Rendering success is not requirement acceptance or physical
 validation.
 
+## Review in chat
+
+```sh
+./evaluate_model.py model/storage_tray/storage_tray.py --review --summary
+./evaluate_model.py model/dental_travel_case/inset_mini_views.py --review --summary \
+  --inspect outside --inspect seated --inspect short --inspect released --inspect lift
+```
+
+Open the **current** `review_image.path` to judge the silhouette, footprint,
+proportions and reach. For a plain model it shows four angles. Named views give
+one panel each, in order, at one physical scale. They center each whole subject
+independently. Use a common datum in the geometry to show movement. Try an
+assembly with its contents and surroundings before spending time on details.
+For close fits, dimensions or annotations use the CAD drawings below.
+
+Send the useful image with the recommendation. Offer `review.path` when turning
+the object around, pointing or trying motion would help. Both files default to
+`renders/scratch/<stem>_review.{png,html}`. The shaded board uses CadQuery's VTK
+in a separate process. If EGL fails, check `review.warning` and use the drawings.
+No browser, server or additional service is needed to generate the review.
+
+* Open the downloaded HTML in a current browser with WebGL 2. It contains the
+  display meshes and any drawings, requires no network and saves no state.
+  If 3D is unavailable it can still show embedded images. GitHub may show raw HTML.
+* Drag to orbit, pan with Shift-drag or two fingers, pinch or scroll to zoom.
+  **Only** isolates and frames a part. Try one finish to see if the form still
+  explains the controls. The free cut slider leaves open edges. **CAD cutaway**
+  uses the actual section solids with hatched faces at the cut.
+* Tap a surface or **Measure** between two points. **Copy for chat** identifies
+  this review, view, part, sampled position and approximate world coordinates.
+  Recheck on native geometry before editing. A point on a section can be
+  inside the original solid. Distances are straight chords on a display mesh.
+* With a [motion inspection](#compose-with-engineering-evidence), the slider
+  visits only the supplied samples. The moving geometry follows the recorded
+  world poses. Try the same lift across the three lock positions above. A
+  failed lift means the bolt obstructs the loop. There is no contact response
+  or force prediction. Read `check.status` separately from image `ok`.
+  **Drawing** returns to the fixed selected sample. If a motion crosses the
+  cut plane, or the section is planar, only the drawing shows the section.
+
+The plain review follows the evaluator's selection including named assemblies
+or legacy `show_object` calls. Use distinct names. Six-digit hex colors carry
+through, surfaces are opaque. A selected `result` excludes other shown objects.
+Named inspections use the specified components, cameras and colors. They may
+show different assemblies entirely. Review files are never manufacturing inputs.
+
 ## Run a view
 
 From the repository root:

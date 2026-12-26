@@ -11,11 +11,13 @@ class CheckedInspection:
     inspection: Inspection
     answer: object  # native PairResult/MotionResult; usable by engineering_evidence()
     selected_sample: float | None = None
+    caption: str = ''  # purpose without a snapshot-specific verdict during playback
 
 
 def pair_inspection(configuration, first, second, requirement, *, view, purpose,
                     title='', question_ids=()):
     """Check current full parts, then annotate distance witnesses when available."""
+    caption = purpose
     answer = configuration.check(first, second, requirement)
     annotations = list(view.annotations)
     if answer.closest_points_mm is not None:
@@ -25,7 +27,7 @@ def pair_inspection(configuration, first, second, requirement, *, view, purpose,
         purpose += f' Calculation inconclusive: {answer.error}'
     purpose += f' Pair check: {answer.status}.'
     return CheckedInspection(Inspection(configuration, replace(view, annotations=tuple(annotations)),
-                                        purpose, title, question_ids), answer)
+                                        purpose, title, question_ids), answer, caption=caption)
 
 
 def motion_inspection(configuration, moving, obstacle, requirement, *, samples,
@@ -74,6 +76,7 @@ def motion_inspection(configuration, moving, obstacle, requirement, *, samples,
     if pair.closest_points_mm is not None:
         a, b = pair.closest_points_mm
         annotations.append(Arrow(a, b, f'unsigned gap {pair.gap_mm:g} mm'))
-    purpose += f' {parameter}={answer.samples[index]:g} {units}; sample {pair.status}; path {answer.status}. Sampled poses only.'
+    caption = purpose
+    purpose += f' {parameter}={answer.samples[index]:g} {units}. Sample {pair.status}. Path {answer.status}. Sampled poses only.'
     return CheckedInspection(Inspection(pose, replace(view, annotations=tuple(annotations)), purpose,
-                                        title, question_ids), answer, answer.samples[index])
+                                        title, question_ids), answer, answer.samples[index], caption)

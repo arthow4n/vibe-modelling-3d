@@ -7,6 +7,7 @@ Parametric 3D-printable objects and engineering experiments in CadQuery, mainly 
 ## Start here
 
 - **Browse and print** using the [catalog](#models). Follow each object's linked record for matching parts, settings, older versions to avoid and feedback.
+- **Review a design in chat.** Ask the agent to show it in use or compare alternatives at the same scale. The [interactive review](cad_inspection/README.md#review-in-chat) opens as a single HTML file. Tap a surface and copy the point back into chat. A picture or ordinary description also works.
 - **Build or slice from source:** Use [Modelling tools](#modelling-tools) and the [execution guide](execution/README.md#running-scripts).
 - **Explore engineering lessons:** Each object's `README.md` links to its deeper `notes/` and solver reports; transferable lessons are indexed in [reusable model lessons](.codex/skills/cadquery-3d-design/references/reusable-model-lessons.md).
 - **Agent rules & documentation style:** See [AGENTS.md](AGENTS.md) and [Documentation writing](.codex/skills/documentation-writing/SKILL.md).

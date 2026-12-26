@@ -202,8 +202,8 @@ def test_report_cannot_replace_repository_profile_from_another_working_directory
 
 
 @pytest.mark.parametrize("options", [
-    ["--summary"], ["--report", "piece.py"], ["--report", "profile.json", "--slice"]])
-def test_report_options_reject_missing_evidence_or_input_collision(tmp_path, options):
+    ["--report", "piece.py"], ["--report", "profile.json", "--slice"]])
+def test_report_options_reject_input_collision(tmp_path, options):
     source = tmp_path / "piece.py"
     original = "import cadquery as cq\nresult = cq.Workplane('XY').box(3, 4, 5)\n"
     source.write_text(original)

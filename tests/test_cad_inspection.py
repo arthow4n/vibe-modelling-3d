@@ -382,7 +382,7 @@ def change():
     return Inspection(result,View(Camera.named('front')),'source guard')
 inspections = {'change': change}
 ''')
-    run = call(source,'--inspect','change','--isolated')
+    run = call(source,'--inspect','change','--review','--isolated')
     assert run.returncode==1 and 'inputs changed during execution' in run.stdout
     assert not (tmp_path/'renders').exists()
 
