@@ -1,6 +1,6 @@
 # TPU Liners for the Dental Travel Case
 
-Two preformed **L20 TPU 95A cups** developed for the [wraparound-wheel rotary box](../dental_travel_case/notes/matte_rotary.md) and retained for the [lightweight case redesign](../dental_travel_case/README.md#closure-redesign). The long cup lines the body and sleeve; the short cup lines the lid above the sleeve.
+Two preformed **L20 TPU 95A cups** developed for the [wraparound-wheel rotary box](../dental_travel_case/notes/matte_rotary.md). The [lightweight case redesign](../dental_travel_case/README.md#closure-redesign) is on hold after a failed hand trial of its lock. Keep these cups for reference. The long cup lines the body and sleeve, the short cup lines the lid above the sleeve.
 
 <a id="what-to-print-now"></a>
 

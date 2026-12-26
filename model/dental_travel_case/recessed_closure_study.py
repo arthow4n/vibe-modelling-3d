@@ -183,7 +183,7 @@ def make_plan(variant, baseline):
         for (req_id, check_id), criterion in zip(
             exterior + capture,
             ('The thumb pad travels within the exterior recess',
-             'Sampled thumb positions clear the shell and lid',
+             'The plastic pad clears the shell and lid at sampled positions. No finger is present.',
              'Both lock pieces resist rigid extraction in the lid-off fixture',
              'The lid eye lifts clear in OPEN and encounters the bolt in LOCK'),
             strict=True,

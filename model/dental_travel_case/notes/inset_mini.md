@@ -1,4 +1,17 @@
-# Try the lock on a 55 mm box
+# Inset lock on a 55 mm box · failed hand operation
+
+## Physical feedback
+
+**Do not repeat this print or move on to the full case.** On 2026-12-26
+the owner reported printing the new dental travel box test piece and
+being unable to operate its lock by hand. This is a functional failure.
+The description matches the 55 mm demonstrator introduced in
+[`3912bf2`](https://github.com/arthow4n/vibe-modelling-3d/commit/3912bf2)
+by context. Exact files, material, settings, finishing, where motion stopped
+and the cause are unknown. The full case shares the control. Its use has
+not been tested by this print.
+
+The files and intended sequence below identify the trial for comparison.
 
 [Three-piece STEP plate](../inset_mini.step) · [Matching STL](../inset_mini.stl) ·
 [Exterior and lid lifted](../renders/assembled/inset_mini_views_inspections/sheet.png) ·
@@ -10,7 +23,9 @@ you take the lid away.
 
 ![Insert, open, lock and the spring stop in CAD section](../renders/assembled/mini_lock/operation.png)
 
-## Try it
+<a id="try-it"></a>
+
+## Intended sequence before the failure
 
 1. Print all three pieces together, no liner. **[Clip both temporary ties](inset.md#thumb-window)
    flush at top and bottom** with small cutters. Clear debris and inspect the channel
@@ -27,6 +42,42 @@ you take the lid away.
    that the grooves are at the left end and gently test the lid while holding
    the base. A little play is expected, but the loop should catch. Release
    tension, slide right to OPEN and lift straight up.
+
+## Reaching the slider
+
+The old check passed. A **1 × 5 mm strip** reached one ridge at each
+sample. The guide then told the owner to finish insertion with a thumb
+and slide 16.65 mm using the grooves. Those actions ask much more.
+
+Try **Starting grip** and **End of stroke** in the [review](#reproduce).
+The pink ball starts on that ridge with just 0.015 mm between it and the
+body. At the other end the same contact would put 12.31 mm³ inside the rim.
+The positions are imposed, including the impossible one.
+
+Even ignoring the grooves and choosing the best centred straight path,
+the ball clips the rim. The outer opening is 25.1 × 8.7 mm. At 1.65 mm
+setback a 6.5 mm radius ball presents a chord
+`2√(2 × 6.5 × 1.65 − 1.65²) = 8.66 mm` at the face.
+That leaves just 16.44 mm to travel. The [CAD check](../inset_checks.py)
+measures the nearest rim along the entire centre line.
+
+| Assumed contact | Gap to rim minus radius |
+| --- | ---: |
+| [Earlier pad study](../recessed_closure_study.py), 0.7 mm deep, 12 mm stroke | +0.965 mm |
+| Inset, slider 0.25 mm forward | +0.123 mm |
+| Inset, centred | −0.068 mm |
+| Inset, pressed 0.25 mm back | −0.254 mm |
+
+The radius comes from the right distal thumb capsule in
+[`myo-sim` 0.2.3](grip_human/native_search.md#contact-side-audit-and-lesson)
+(`myohands`, `distal_thumb_coll_r`). A 5 mm radius would clear the centred
+path. The gauge omits the rest of the hand. Skin can deform, roll or slip
+and the user might regrip. This is a preprint warning, **not a diagnosis**.
+The earlier pad was an exterior study with no demonstrated lock.
+
+Pressing in also loads the guide. The old ramp calculation drove the
+bolt directly. [Balancing the hand and guide forces](inset.md#can-the-hand-drive-the-bolt)
+reveals a conflict even if the contact can be reached.
 
 ## Can a tug confirm locking?
 
@@ -90,20 +141,20 @@ samples is 2.34 mm. Check bridge finish and tie removal before inserting.
 The short box retains the full perimeter, 30 mm sleeve, four seats, both
 guides, lid eye, port, detents, stops and the original bolt. Two 1 mm end
 plates close the crop just below the notch and above the sleeve. The
-[CAD checks](inset_mini/verification.json) compare the common volume in both
+[Preprint CAD checks](inset_mini/verification.json) compare the common volume in both
 directions, including the print ties and trimmed state. They sample insertion
 and travel with prescribed spring bends, lid-off escape attempts and lift.
 Even with 1.52 mm of bolt travel toward the opposite position, OPEN clears
 through a 60 mm lift and LOCK obstructs a 1.6 mm lift with both guides engaged.
 
-**Unprinted.** Spring return, click feel, sag and actual operation remain
-unknown. Short ends change stiffness and leverage. This test cannot establish
+**The printed lock could not be operated by hand.** Spring return, click
+feel and sag were not reported separately. Short ends change stiffness and leverage. This test cannot establish
 full-length fit, liner clearance, rocking resistance, load capacity or durability.
 
 | Scope | Printed | Files | Purpose |
 | --- | --- | --- | --- |
-| Test pieces | Unknown | [STEP](../inset_mini.step) · [STL](../inset_mini.stl) | Understand the captive lock |
-| Full object | N/A | [Separate prototype](inset.md) | Unchanged |
+| Test pieces | Yes, identified by context | [Reference STEP](../inset_mini.step) · [STL](../inset_mini.stl) | Hand operation failed |
+| Full object | Unknown | [Separate prototype](inset.md) | On hold |
 
 ## Reproduce
 
@@ -116,7 +167,7 @@ D=model/dental_travel_case
 ./execute.py "$D/inset_mini_guide.py"
 ./evaluate_model.py "$D/inset_mini_views.py" --inspect outside --inspect lift --inspect open --inspect locked --output-dir renders/assembled
 ./evaluate_model.py "$D/inset_mini_views.py" --review --summary \
-  --inspect outside --inspect seated --inspect short --inspect released --inspect lift
+  --inspect outside --inspect grip --inspect end --inspect seated --inspect short --inspect released
 ./evaluate_model.py "$D/inset_mini.py" --views none --slice --slice-placement preserve \
   --slice-keep-run --slice-printer .codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json \
   --slice-process "$D/notes/inset/process.json" --slice-filament "$D/notes/inset/pla.json" --summary

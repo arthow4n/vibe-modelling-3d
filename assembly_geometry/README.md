@@ -135,7 +135,7 @@ min_gap_mm=..., max_gap_mm=...)` supplies only the relevant criteria:
 
 Limits are inclusive and finite/nonnegative, with no default CAD tolerance. State
 why the product uses its threshold. Contradictory limits are rejected. Volume
-criteria require solid-bearing geometry; gap-only checks also support faces.
+criteria require solid-bearing geometry. Gap-only checks also support faces and edges.
 This package reuses CadQuery's intersection and OpenCascade's distance algorithm;
 it does not implement geometric collision algorithms or infer product intent.
 Only requested measurements run: a volume-only sweep does not calculate distance.
@@ -147,6 +147,29 @@ establish positive clearance. Gap questions retain a kernel distance witness pai
 when available. These points are not a contact patch, penetration depth, force or
 invented collision location. Invalid booleans, failed distances and nonfinite
 measurements cannot become a zero measurement or a passing result.
+
+### Try the action
+
+For a round gauge that must reach and **follow** a control, draw its centre
+path. Check the nearest distance from the *whole edge* to the fixed obstacle.
+This tests every position along that path with one kernel query.
+
+```python
+path = cq.Edge.makeLine(start_mm, end_mm)
+reach = check_pair(path, housing, PairRequirement(
+    'Can the ball stay on the slider for the stroke?', min_gap_mm=radius_mm))
+print(reach.gap_mm, reach.closest_points_mm)
+```
+
+The ball clears if the distance is at least its radius. Allow separately
+for manufacturing variation. This only tests the chosen spherical sweep.
+For a tool check the handle, approach and room to turn too. For a finger
+ask where it gets purchase, which way it can push and what resists that
+push. Test the return and a plausible partial stroke. A smaller gauge
+passing can hide the problem, a rigid finger failing can miss skin
+compliance or a change of grasp. See the [printed slider](../model/dental_travel_case/notes/inset_mini.md#reaching-the-slider).
+
+For other shapes try prescribed relative poses.
 
 ```python
 path = sample_motion(pose, 'moving', 'fixed', PairRequirement(

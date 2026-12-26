@@ -1,7 +1,7 @@
 """Geometry checks for the short closed lock demonstration only."""
 import inset_design as lock
 import inset_mini_design as mini
-from inset_checks import displaced, stroke
+from inset_checks import displaced, handling, stroke
 from light_slide_checks import clear, overlap
 from rotary_refinement_design import seating_stops
 
@@ -74,8 +74,8 @@ def make_plan(variant, baseline):
     requirements = full_plan('inset-pla', baseline).requirements + (
         UserRequirement('closure.demo', 'Demonstrate the production lock on a short working box', source),)
     scope = {'design': variant, 'material': 'PLA', 'purpose': 'unlined lock demonstrator'}
-    questions = [Question('demo', 'closure.demo', 'Actual assembly and operation are understandable', 'physical')]
-    checks = []
+    questions, checks, retained, decisions = handling(mini.shells, scope)
+    questions.append(Question('demo', 'closure.demo', 'Actual assembly and operation are understandable', 'physical'))
     for check, req, criterion in (
             (crop, 'closure.demo', 'Closed short shells retain both parent sections and trim to working geometry'),
             (travel, 'closure.captive', 'Prescribed assembly and stroke, lid-off stops and indexing'),
@@ -83,4 +83,5 @@ def make_plan(variant, baseline):
         key = 'mini.'+check.__name__
         questions.append(Question(key, req, criterion, 'CAD'))
         checks.append(assertion_check(key, ((req, key),), check, 'inset_mini_checks.py#'+check.__name__, scope))
-    return Plan(variant, requirements, scope, questions=questions, checks=tuple(checks))
+    return Plan(variant, requirements, scope, questions=tuple(questions), checks=tuple(checks),
+                retained=retained, decisions=decisions)

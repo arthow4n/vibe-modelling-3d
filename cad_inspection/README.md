@@ -11,7 +11,7 @@ validation.
 ```sh
 ./evaluate_model.py model/storage_tray/storage_tray.py --review --summary
 ./evaluate_model.py model/dental_travel_case/inset_mini_views.py --review --summary \
-  --inspect outside --inspect seated --inspect short --inspect released --inspect lift
+  --inspect outside --inspect grip --inspect end --inspect seated --inspect short --inspect released
 ```
 
 Open the **current** `review_image.path` to judge the silhouette, footprint,
@@ -33,7 +33,11 @@ No browser, server or additional service is needed to generate the review.
 * Drag to orbit, pan with Shift-drag or two fingers, pinch or scroll to zoom.
   **Only** isolates and frames a part. Try one finish to see if the form still
   explains the controls. The free cut slider leaves open edges. **CAD cutaway**
-  uses the actual section solids with hatched faces at the cut.
+  uses the section solids with hatched faces at the cut. For a checked
+  pair with positive CAD overlap, yellow stripes can locate shared area
+  on the visible cut faces. Try **End of stroke**. The marker needs stencil
+  support, uses display triangles and can miss contact outside this plane.
+  Use the reported volume for the complete parts.
 * Tap a surface or **Measure** between two points. **Copy for chat** identifies
   this review, view, part, sampled position and approximate world coordinates.
   Recheck on native geometry before editing. A point on a section can be

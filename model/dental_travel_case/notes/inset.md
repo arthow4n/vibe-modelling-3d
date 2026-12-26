@@ -1,12 +1,17 @@
 # Inset slider · complete lined prototype
 
+**On hold. Do not print.** The owner could not operate the lock on the
+[printed short box](inset_mini.md#physical-feedback) by hand. This design
+has the same control and travel. No full-size result has been reported.
+The files and build procedure below are retained for diagnosis.
+
 [PLA set STEP](../inset_case.step) · [matching STL](../inset_case.stl) ·
 [print source](../inset_case.py) · [dimensions and components](../inset_design.py) ·
 [sections and operating views](../renders/assembled/inset_assembled_inspections/sheet.svg)
 
 The matching body, lid and slider replace the entire rigid box. Reuse the two
 [uniform L20 cups](../../dental_travel_case_liner/notes/uniform_l20.md).
-**Prototype for evaluation. Support the base when carrying it.** A positive
+The prototype requires support under the base when carried. A positive
 crossbolt replaces the [failed matte rotary teeth](matte_rotary.md#user-feedback).
 The [previous concept](recessed_closure.md) put a separate pad on a bolt.
 Here the finger grooves and indexing spring are integral with the bolt.
@@ -58,7 +63,7 @@ The print uses these two integral supports with slicer supports off.
 The [trim check](../inset_checks.py) removes the ties with two straight
 external cuts and compares the whole remaining body in both directions
 with the original working geometry (less than 0.001 mm³ difference).
-This preserves the thumb path, entry port, lid-off stops, 16.65 mm stroke
+This preserves the window geometry, entry port, lid-off stops, 16.65 mm stroke
 and 3.08 mm adverse-case guide engagement. No lid, bolt or liner changes
 are needed. Flush removal, marks at the cuts and actual sag remain physical
 checks.
@@ -177,6 +182,41 @@ the work already exceeds its barrier. Repeated shocks, direct rubbing or
 simultaneous rocking and sliding remain credible release routes. A weak
 click, migration or a spring that takes a set disqualifies travel use.
 
+## Can the hand drive the bolt?
+
+The 3.32 N estimate above does not answer this. Try a deliberately simple
+alternative after the [failed hand trial](inset_mini.md#physical-feedback).
+Assume the slider is pressed back against the guide, just climbing the
+last bit of ramp while opening. Use the same middle stiffness and μ of 0.20
+for both printed contacts. Ignore gravity along the guide, lid tension,
+skew and any positive purchase from the groove.
+
+- At 1.90 mm travel the extra 0.25 mm inward shift raises spring bend to
+  1.30 mm. The ideal ramp reaction is 2.575 N outward (S) and 3.597 N
+  against travel (C), using the wedge term above.
+- At thumb pressure P in newtons the back guide carries P − S. The thumb
+  must deliver sideways T = C + 0.20(P − S) = 3.082 + 0.20P. With **assumed**
+  thumb friction 0.50, T ≤ 0.50P needs P ≥ 10.27 N.
+- Also balance moments. In assembly XY the ramp acts at (−16.90, 27.8),
+  thumb at (−0.40, 34.6) on the ridge used by the strip check, and guide
+  resultant at (x, 28.6). The prescribed bent leaf leaves the straight
+  back bearing from root to bevel, x within 3.95–21.25 mm. Even allowing
+  both ends to support, this restricts P to **3.36–5.82 N**. These ranges
+  do not intersect. The assumed contact state cannot do the job.
+
+To reproduce, substitute both x limits into
+`(−16.9 − x) S + 0.8 C + (x + 0.4) P + 6 T = 0`.
+An independent [contact balance](../../../physical_analysis/README.md#contact-balance)
+uses load (C, S), two guide resultant directions (0.20, 1) with zero
+additional friction and one thumb normal (0, −1). It also rules out this
+state. The analytical friction threshold is 0.729. Shifting the thumb
+3 mm along +X to the next ridge lowers it to 0.443, but the rim obstructs
+that start for the same rigid gauge. Grip placement matters.
+
+This tests one opening pose. Real hands deform, the bar can tip to another
+support, and printed friction, binding and the actual failure step are
+unknown. Neither the force nor the geometric screen identifies the cause.
+
 ## Printing
 
 Use the STEP as one layout in the supplied orientation. PLA, Q2C 0.4 mm,
@@ -236,7 +276,8 @@ triangles or unmatched mesh edges. Orca GUI STEP import remains untested.
 
 ## Physical validation
 
-The full halves matter for sleeve rocking, grasp, packing and the upright
+The failed hand trial stops progression. The following was the original
+test plan. The full halves matter for sleeve rocking, grasp, packing and the upright
 bridges. A loose short coupon cannot qualify those conditions. First confirm
 lid-off capture, free seating, distinct end positions and a comfortable
 unloaded stroke over repeated cycles. Stop on sticking, weak return, whitening
@@ -250,13 +291,13 @@ would leave shocks, aging and cycle life open.
 
 | Item | Print status | Artifact | Remaining checks |
 | --- | --- | --- | --- |
-| New coupons | N/A | None | Full assembly selected |
-| Full rigid set | Unknown | [STEP](../inset_case.step) · [STL](../inset_case.stl) | First assembly, operation, loaded retention and durability |
+| Short lock sample | Yes, by context | [Print report](inset_mini.md#physical-feedback) | Could not operate by hand |
+| Full rigid set | Unknown | [STEP](../inset_case.step) · [STL](../inset_case.stl) | On hold after the short sample failed |
 | Existing uniform L20 | Yes, reported usable in earlier shell | [Liner record](../../dental_travel_case_liner/notes/uniform_l20.md) | Fit in this shell, packing and total weight |
 
 ## Reproduce
 
-From the repository root, the [verification report](inset/verification.json)
+The [pre-print verification report](inset/verification.json)
 contains seven scoped passes and keeps physical results UNKNOWN. The slicer
 review returns 2 when the automatic support probe generates paths.
 

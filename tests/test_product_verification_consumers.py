@@ -37,6 +37,30 @@ def statuses(report,rid):
     return {q['id']:q['status'] for r in report['requirements'] if r['id']==rid for q in r['questions']}
 
 
+def test_dental_hand_trial_and_gauge_have_different_scopes():
+    import math
+    with product('dental_travel_case') as m:
+        mini = m.make_plan('inset-mini').evaluate(['round-contact'])
+        full = m.make_plan('inset-pla').evaluate(['inset.grip', 'round-contact'])
+        for report in (mini, full):
+            assert statuses(report, 'closure.handling')['round-contact'] == 'FAIL'
+            gauge = next(e for e in report['evidence'] if e['id']=='round-contact')
+            assert 'mm (min 6.5)' in gauge['summary']
+        assert statuses(mini, 'closure.handling')['hand'] == 'FAIL'
+        assert statuses(full, 'closure.handling')['hand'] == 'UNKNOWN'
+        assert statuses(full, 'closure.handling')['inset.grip'] == 'PASS'
+        hand = next(q for r in full['requirements'] for q in r['questions'] if q['id']=='hand')
+        assert hand['out_of_scope'] == ['mini.print']
+
+        from inset_checks import round_contact
+        import inset_design as d
+        body = d.shells()[0]
+        # Limiting corner of the chamfered mouth in the plane of travel.
+        assert round_contact(body).gap_mm == pytest.approx(math.hypot((25.1-16.65)/2, 6.5-1.65))
+        assert round_contact(body, radius=5).status == 'passed'
+        assert round_contact(body, front=d.FRONT+d.GAP).status == 'passed'
+
+
 @pytest.mark.parametrize('name,variant,user_ids',[
     ('sunglasses_case','accepted-e',{'case.cavity','case.operation'}),
     ('vaseline_container','accepted-thread',{'jar.envelope','jar.use'}),

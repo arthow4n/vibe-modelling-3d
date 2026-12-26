@@ -78,7 +78,8 @@ doesn't support the insert until it moves. Check that displaced state too.
   load direction, contact set and friction uncertainty compare with that
   difference. No coefficient here is a printer or material calibration.
 
-See the [off-centre load example](../model/analysis_phone_stand/notes/v3_engineering.md#analysis-and-verification)
+See the [slider that needed more inward pressure than its supports could balance](../model/dental_travel_case/notes/inset.md#can-the-hand-drive-the-bolt),
+the [off-centre load example](../model/analysis_phone_stand/notes/v3_engineering.md#analysis-and-verification)
 and [analytic controls](../tests/test_statics.py). For the underlying mechanics
 see [Lynch and Park on friction](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-1-friction/)
 and [Caron on contact wrenches](https://scaron.info/robotics/wrench-friction-cones.html).

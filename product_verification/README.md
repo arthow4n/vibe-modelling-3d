@@ -173,6 +173,12 @@ clearly, instead of becoming plausible product outcomes. When adapting a legacy
 kernel/solver boundary, explicitly translate its known unsuccessful calculations;
 do not broadly swallow exceptions or treat invalid/absent values as zero.
 `engineering_evidence()` directly consumes PairResult/MotionResult statuses.
+It retains measurements for a pair or the first sampled pose explaining a
+failed or inconclusive motion. Read `exit_reason`, directives, decisions and
+the applicable physical evidence first. A declined product may still have
+excellent numerical results. For an example compare the printed
+[`inset-mini`](../model/dental_travel_case/notes/inset_mini.md) and untried
+full case. Both share the access warning. Only one has a failed hand trial.
 Physical-question consumers should retain their existing `read_evidence()` /
 `QuestionStudy` identity/quality/acceptance contracts; solver completion is not a
 product or material PASS. No new physical-analysis API is introduced here.

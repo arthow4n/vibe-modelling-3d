@@ -1,51 +1,29 @@
-# Dental Travel Case
+# Dental travel case
 
-A slim two-piece travel box for a 255 mm electric toothbrush and toothpaste,
-with two TPU liner cups and a captive sliding bolt.
+**Do not print the inset lock or either box that uses it.** On 2026-12-26
+the owner reported printing the new test box and being unable to operate
+the lock by hand. The earlier concern about complexity is now accompanied
+by a physical failure. The reason is unknown.
 
 <a id="try-the-lock-first"></a>
-
-## Review the lock before printing
-
-The owner questioned the complexity of the new lock on 2026-12-26.
-Both sizes are unprinted. The slider stays captive by design, at the cost of
-trimming two ties and a one-way installation. In use the lid must be seated,
-the bolt slid fully across, then unloaded and retracted before lifting.
-A [partial slide can still catch](notes/inset_mini.md#can-a-tug-confirm-locking)
-in CAD. A tug alone cannot confirm full locking. See the [sequence](notes/inset_mini.md#try-it)
-before deciding whether the test is worthwhile.
-
-**[55 mm mini box STEP](inset_mini.step)** · [STL](inset_mini.stl) ·
-[How the lock works](renders/assembled/mini_lock/operation.png) · [Print and assembly](notes/inset_mini.md)
-
-The short body and lid use the full lock. Clip both ties before inserting the
-bolt. With the window facing you, slide left to lock and right to open.
-Unprinted, estimated 2 h 18 min and 84 g of PLA. No liners needed.
-
+<a id="closure-redesign"></a>
 <a id="current-revision"></a>
 
-## Recessed lock · full prototype
+## Recessed lock on hold
 
-**[STEP for all three PLA parts](inset_case.step)** · [matching STL](inset_case.stl) ·
-[CadQuery](inset_case.py) · [assembly, settings and engineering limits](notes/inset.md)
+- **[55 mm sample and feedback](notes/inset_mini.md#physical-feedback).**
+  The nominal slice estimated 2 h 18 min and 84 g of PLA. The
+  [motion drawing](renders/assembled/mini_lock/operation.png) illustrates
+  how the lock was meant to work. A [partial slide can still catch](notes/inset_mini.md#can-a-tug-confirm-locking)
+  in CAD. A tug alone cannot confirm full locking.
+- **[Full-size case](notes/inset.md).** No reported print. It uses the same
+  recessed grooves, spring and bolt, with the same two ties to trim and
+  one-way installation. The case is sized for a 255 mm brush, toothpaste and
+  [two L20 liner cups](../dental_travel_case_liner/notes/uniform_l20.md).
+  The previous lined rotary shell was usable until its teeth broke.
 
-Reuse the [uniform L20 cups](../dental_travel_case_liner/notes/uniform_l20.md).
-The body, lid and one-piece slider are a new matching set. Slide the grip toward
-the side opening to unlock, then lift with the body supported. Slide toward
-the lid eye to lock. The finger grooves, spring and bolt stay together in the body.
-
-**Unprinted prototype.** Use the supplied orientation, Arachne, 0.4 mm nozzle,
-0.2 mm layers, three walls, solid rectilinear fill, **90° bridge angle** and
-slicer supports off. **[Clip both window ties flush](notes/inset.md#thumb-window)
-before installing the slider.** Read the [assembly sequence](notes/inset.md#assembly-and-use)
-for the one-way installation. Spring recovery, bridge finish, loaded
-lifting and bag retention remain unverified. Keep supporting the base.
-
-![Closed and open views with sections through the captive slider](renders/assembled/inset_assembled_inspections/sheet.png)
-
-[Earlier appearance studies](notes/recessed_closure.md) and the
-[exposed slider](notes/light_slide.md#design-feedback) are historical.
-The exposed slider was rejected on appearance before a reported print.
+No replacement has been selected. Earlier files below are retained for
+identification and engineering history.
 
 ## Previous rotary box
 
@@ -155,7 +133,8 @@ With a `0.4 mm` nozzle and 3 configured wall loops in OrcaSlicer, a `2 mm` wall 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
 | **Test pieces** | R1a Yes — fit nice; older indexed shells tight; complete quick trial Yes — works, slightly loose | `rotary_quick_test.step` / `.stl` and `rotary_printed_fasteners.step` / `.stl`; [current record](notes/quick_rotary.md) | Earlier PLA guide bound with wheel removed; overheating now suspected, unconfirmed. Quick trial and printed pair now reported working; full-size adoption with modest tighter fit/wider keeper authorized. Subsequently, wheel face-down overhang finish was rejected; the conical pair addresses it. Earlier: initial clip/socket worked (2026-10-14); M1 joint partly worked (2026-10-15); short wall snaps had high effort/noise and C8 hinge broke (2026-10-19). |
-| **Inset full case** | Unknown | [STEP](inset_case.step) · [STL](inset_case.stl) | Prototype. [Outstanding checks](notes/inset.md#physical-validation). [Mini lock test](notes/inset_mini.md). |
+| **Inset mini** | Yes, identified by context | [Reference STEP](inset_mini.step) · [STL](inset_mini.stl) | [Hand operation failed](notes/inset_mini.md#physical-feedback). |
+| **Inset full case** | Unknown | [STEP](inset_case.step) · [STL](inset_case.stl) | On hold. [Scope of the short trial](notes/inset.md#physical-validation). |
 | **Previous rotary object** | **Yes — initially worked, later teeth broke** | `rotary_covered_case.step` plus new `rotary_matte_repair.step` / `.stl` | Replacement pair now reported printed and working (2026-10-23). The old wheel cap and screw have print-quality trouble in matte PLA and STEP import warnings. Later lid-lift failure supersedes the earlier success. M1 physically packed brush/paste diagonally but had weak retention. Old snap C and wrap-grip full cases remain unprinted. |
 
 ### Verification & Scope Limits

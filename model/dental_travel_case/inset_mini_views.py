@@ -2,9 +2,9 @@
 import cadquery as cq
 
 from assembly_geometry import Configuration, PairRequirement
-from cad_inspection import Camera, Frame, Inspection, Region, Section, View, motion_inspection
+from cad_inspection import Camera, Frame, Inspection, Region, Section, View, motion_inspection, pair_inspection
 from inset_mini_design import pose, shells
-from inset_design import Z, TRAVEL, LAND, POCKET, PARK, TIP, RAMP, NOSE, EYE, SIDE
+from inset_design import Z, TRAVEL, LAND, POCKET, PARK, TIP, RAMP, NOSE, EYE, SIDE, FRONT
 
 result = pose(travel=0, lift=0)
 colors = (('body', '#17685e'), ('lid', '#345b9a'), ('slide', '#dd5815'))
@@ -51,9 +51,32 @@ def tug(travel, title, explanation):
         view=front_section(detail=False), title=title, purpose=explanation)
 
 
+def touch(travel):
+    """Follow the actual ridge used in the original 1 mm strip test."""
+    from inset_checks import RADIUS
+    assembly = pose(travel=travel, lift=0)
+    centre = (1.5-travel, FRONT+RADIUS, Z)
+    assembly.add(cq.Workplane('XY', origin=centre).sphere(RADIUS), name='gauge')
+    state = Configuration.explicit(assembly, name='contact', parameters={'slide_mm': travel})
+    axis = (-5, 37, Z)
+    view = View(Camera((0, 0, 1), up=(0, 1, 0)), frame=Frame(Region.around(axis, (42, 24, 1))),
+                section=Section(axis, (0, 0, 1), mode='cutaway'),
+                colors=colors+(('gauge', '#ae407e'),))
+    return pair_inspection(
+        state, 'gauge', 'body', PairRequirement('Can a round gauge touch this ridge without cutting into the rim?',
+                                               max_overlap_mm3=.001),
+        view=view, title='End of stroke' if travel else 'Starting grip',
+        purpose=('The same contact would run into the green rim. Skin may deform or slip. '
+                 'This is one possible difficulty.' if travel else
+                 'The pink ball just reaches an orange ridge. A rigid size check only. Follow it to End of stroke.'))
+
+
 inspections = {
-    'outside': lambda: Inspection(result, View(camera, colors=colors), title='Dental case · lock trial',
-                                  purpose='Slide left to lock. Can a tug tell you the bolt is all the way in?'),
+    'outside': lambda: Inspection(result, View(camera, colors=colors), title='Failed hand trial',
+                                  purpose='The owner could not operate the printed lock by hand. '
+                                          'Examine access and a false sign of locking. Cause unknown.'),
+    'grip': lambda: touch(0),
+    'end': lambda: touch(TRAVEL),
     'lift': lambda: Inspection(pose(travel=TRAVEL, lift=38), View(camera, colors=colors),
                                title='Lid lifted', purpose='The bolt stays in the lower half.'),
     'open': lambda: cut(TRAVEL),

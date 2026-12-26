@@ -166,8 +166,7 @@ def window_trim():
 
 def grip():
     body, lid = d.shells()
-    # A central ridge must remain reachable through the entire opening
-    # stroke with the case assembled. Prism models access, not thumb anatomy.
+    # Historical 1 x 5 mm witness. Establishes exposure at samples only.
     for travel in stroke():
         probe = d.block(1-travel, 2-travel, d.FRONT, d.FACE+6, d.Z-2.5, d.Z+2.5)
         clear(probe, body)
@@ -175,6 +174,42 @@ def grip():
         moved = d.bolt().translate((-travel, 0, 0))
         assert overlap(probe.translate((0, -.2, 0)), moved) > .6, 'Grip out of reach'
         clear(moved, d.block(-40, 40, d.FACE-1, d.FACE+2, d.Z-7, d.Z+7))
+
+
+# Radius of MyoHand distal_thumb_coll_r, myo-sim 0.2.3. See notes/inset_mini.md.
+RADIUS = 6.5
+
+
+def round_contact(body, *, radius=RADIUS, front=d.FRONT):
+    """Best-centred constant contact on a fictitious plane across the ridges."""
+    import cadquery as cq
+    from assembly_geometry import PairRequirement, check_pair
+
+    x = (sum(d.SLOT) + d.TRAVEL)/2
+    path = cq.Edge.makeLine((x, front+radius, d.Z), (x-d.TRAVEL, front+radius, d.Z))
+    return check_pair(path, body, PairRequirement('Round gauge clears the body for the whole stroke',
+                      min_gap_mm=radius), first='gauge centre path', second='trimmed body')
+
+
+def handling(shells, scope):
+    from product_verification import Check, DesignDecision, Evidence, Question, Status, engineering_evidence
+
+    record = 'notes/inset_mini.md#physical-feedback'
+    hand = ('closure.handling', 'hand')
+    gauge = ('closure.handling', 'round-contact')
+    trial = Evidence('mini.print', (hand,), Status.FAIL,
+                     'Owner could not operate the new test lock by hand. Mini identified by context. Cause unknown.',
+                     record, {'design': 'inset-mini'})
+    hold = DesignDecision('inset.hold', 'Hand operation failed on the test piece. Hold both prints.', record)
+
+    def measure():
+        return (engineering_evidence(gauge[1], (gauge,), round_contact(shells()[0]),
+                                     'inset_checks.py#round_contact', scope),)
+
+    return ([Question(hand[1], hand[0], 'Operate the lock by hand', 'physical'),
+             Question(gauge[1], gauge[0], f'Carry a rigid R{RADIUS:g} mm gauge across the crest plane',
+                      'CAD', 'Single fixed contact, centred guide. No skin compliance, regrip or drive force.')],
+            [Check(gauge[1], (gauge,), measure)], (trial,), (hold,))
 
 
 def make_plan(variant, baseline):
@@ -185,18 +220,19 @@ def make_plan(variant, baseline):
         raise ValueError(variant)
     requirements = study('recessed-slider-study', baseline).requirements
     scope = {'design': variant, 'material': 'PLA', 'liner': 'uniform L20'}
-    questions = [Question('use', r.id, 'Actual use with both cups and contents', 'physical')
-                 for r in requirements]
-    checks = []
+    questions, checks, retained, decisions = handling(d.shells, scope)
+    questions.extend(Question('use', r.id, 'Actual use with both cups and contents', 'physical')
+                     for r in requirements)
     for run, req, criterion in (
             (fit, 'closure.short-overlap', 'L20 envelopes clear four-land seating and sampled OPEN lift'),
             (motion, 'closure.captive', 'Prescribed entry and slide, indexed parks and lid-off stops'),
             (retention, 'lined.lid-lift', 'Bilateral bolt support and obstruction under prescribed rocking'),
             (window_trim, 'closure.handling', 'Clipping both print webs restores the exact operating shell'),
-            (grip, 'closure.handling', 'Recessed gripping ridge stays accessible throughout the stroke'),
+            (grip, 'closure.handling', 'A 1 × 5 mm strip reaches a ridge at sampled slide positions'),
             (screen, 'research.force', 'Provisional load, ramp work and flexure screens in stated scenarios'),
             (weight, 'lined.shell-weight', 'Reduce rigid CAD volume at least 20% including slide')):
         key = 'inset.'+run.__name__
         questions.append(Question(key, req, criterion, 'analytical' if run is screen else 'CAD'))
         checks.append(assertion_check(key, ((req, key),), run, 'inset_checks.py#'+run.__name__, scope))
-    return Plan(variant, requirements, scope, questions=questions, checks=tuple(checks))
+    return Plan(variant, requirements, scope, questions=tuple(questions), checks=tuple(checks),
+                retained=retained, decisions=decisions)
