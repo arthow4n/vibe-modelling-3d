@@ -11,8 +11,9 @@ The owner questioned the complexity of the new lock on 2026-12-26.
 Both sizes are unprinted. The slider stays captive by design, at the cost of
 trimming two ties and a one-way installation. In use the lid must be seated,
 the bolt slid fully across, then unloaded and retracted before lifting.
-See the [sequence](notes/inset_mini.md#try-it) before deciding whether the
-test is worthwhile.
+A [partial slide can still catch](notes/inset_mini.md#can-a-tug-confirm-locking)
+in CAD. A tug alone cannot confirm full locking. See the [sequence](notes/inset_mini.md#try-it)
+before deciding whether the test is worthwhile.
 
 **[55 mm mini box STEP](inset_mini.step)** · [STL](inset_mini.stl) ·
 [How the lock works](renders/assembled/mini_lock/operation.png) · [Print and assembly](notes/inset_mini.md)
