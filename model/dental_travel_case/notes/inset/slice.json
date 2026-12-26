@@ -1,0 +1,141 @@
+{
+  "ok": true,
+  "file_path": "/workspace/vibe-modelling-3d/model/dental_travel_case/inset_case.py",
+  "errors": [],
+  "views": [],
+  "exports": [
+    {
+      "path": "/workspace/vibe-modelling-3d/model/dental_travel_case/inset_case.step",
+      "ok": true,
+      "reused": false
+    },
+    {
+      "path": "/workspace/vibe-modelling-3d/model/dental_travel_case/inset_case.stl",
+      "ok": true,
+      "reused": false
+    }
+  ],
+  "timings_seconds": {
+    "dependency_initialization": 0.00163911000004191,
+    "build": 2.1082156600000417,
+    "selection": 0.0009205320000091888,
+    "validation": 0.08299899799999366,
+    "export_step": 0.13093610099997477,
+    "export_stl": 0.32635580999999547,
+    "worker": 2.728252637999958,
+    "total": 109.1228094810001,
+    "slice": 106.21110447399997
+  },
+  "versions": {
+    "python": "3.14.11",
+    "cadquery": "2.8.0"
+  },
+  "geometry": {
+    "valid": true
+  },
+  "reuse": {
+    "geometry": false,
+    "identity": "ae7b00ab0e3f1ee28200ad8d804ca78f4c688b4a8cdb231c84ed3f19c1993c1a",
+    "artifact_identity": "f737ecc4e21eb03ade28b691b74657ba5fbd2802d0403bb0f3adf7aa901172f1"
+  },
+  "slice": {
+    "ok": true,
+    "model": "/workspace/vibe-modelling-3d/model/dental_travel_case/inset_case.stl",
+    "profiles": {
+      "printer": "/workspace/vibe-modelling-3d/.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json",
+      "process": "/workspace/vibe-modelling-3d/model/dental_travel_case/notes/inset/process.json",
+      "filament": "/workspace/vibe-modelling-3d/model/dental_travel_case/notes/inset/pla.json"
+    },
+    "slicer_version": "2.4.2",
+    "placement": "preserve",
+    "effective_settings": {
+      "printer_model": "Qidi Q2C",
+      "printer_variant": "0.4",
+      "nozzle_diameter": [
+        "0.4"
+      ],
+      "printable_area": [
+        "0x0",
+        "270x0",
+        "270x270",
+        "0x270"
+      ],
+      "printable_height": "256",
+      "bed_exclude_area": [
+        "0x0",
+        "11x0",
+        "11x16",
+        "0x16"
+      ],
+      "filament_type": [
+        "PLA"
+      ],
+      "filament_settings_id": [
+        "QIDI PLA Rapido Matte @Qidi Q2C 0.4 nozzle"
+      ],
+      "nozzle_temperature": [
+        "210"
+      ],
+      "nozzle_temperature_initial_layer": [
+        "210"
+      ],
+      "hot_plate_temp": [
+        "60"
+      ],
+      "hot_plate_temp_initial_layer": [
+        "60"
+      ],
+      "print_settings_id": "Inset case solid 0.20",
+      "layer_height": "0.2",
+      "wall_loops": "3",
+      "line_width": "0.42",
+      "outer_wall_line_width": "0.42",
+      "inner_wall_line_width": "0.45",
+      "initial_layer_line_width": "0.5",
+      "brim_type": "auto_brim",
+      "brim_width": "5",
+      "brim_object_gap": "0.1",
+      "enable_support": "0",
+      "support_type": "tree(auto)",
+      "support_threshold_angle": "30",
+      "bridge_no_support": "0",
+      "max_bridge_length": "10",
+      "filament_flow_ratio": [
+        "1"
+      ],
+      "enable_arc_fitting": "0",
+      "sparse_infill_density": "100%",
+      "sparse_infill_pattern": "rectilinear"
+    },
+    "sliced_plates": [
+      1
+    ],
+    "support_probe": {
+      "ok": true,
+      "generated": true,
+      "supported_plates": [
+        {
+          "plate": 1,
+          "roles": [
+            "Support",
+            "Support interface"
+          ]
+        }
+      ],
+      "effective_support_type": "tree(auto)",
+      "effective_support_threshold_angle": "30",
+      "effective_max_bridge_length_mm": "10"
+    },
+    "log_notices": [],
+    "review_required": true,
+    "reused": false,
+    "identity": "f112b82543b00831f194405938a9c9b29b9534a32d7c5749794a086fe71a2453",
+    "input_sha256": "956e74de423463b295d9d99876f88eb77c2620d954765f54fb2a8bf461ab0bbe",
+    "kept_run_directory": "/tmp/orca-slicer-review-45_nqn34",
+    "setup_selection": {
+      "profiles": "supplied",
+      "placement": "explicit",
+      "scope": "Selected-profile slice acceptance only; production setup agreement and physical print behavior are not established"
+    }
+  }
+}
