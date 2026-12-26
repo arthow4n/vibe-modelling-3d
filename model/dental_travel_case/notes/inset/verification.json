@@ -32,6 +32,7 @@
     "inset.fit",
     "inset.motion",
     "inset.retention",
+    "inset.window_trim",
     "inset.grip",
     "inset.screen",
     "inset.weight"
@@ -975,6 +976,21 @@
             "out_of_scope": []
           },
           {
+            "id": "inset.window_trim",
+            "criterion": "Clipping both print webs restores the exact operating shell",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "inset.window_trim"
+            ],
+            "evidence": [
+              "inset.window_trim"
+            ],
+            "out_of_scope": []
+          },
+          {
             "id": "inset.grip",
             "criterion": "Recessed gripping ridge stays accessible throughout the stroke",
             "mode": "CAD",
@@ -1065,6 +1081,23 @@
         "status": "PASS",
         "summary": "Existing assertion group passed; see linked criteria/limits",
         "reference": "inset_checks.py#retention",
+        "scope": {
+          "design": "inset-pla",
+          "material": "PLA",
+          "liner": "uniform L20"
+        }
+      },
+      {
+        "id": "inset.window_trim",
+        "targets": [
+          [
+            "closure.handling",
+            "inset.window_trim"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Existing assertion group passed; see linked criteria/limits",
+        "reference": "inset_checks.py#window_trim",
         "scope": {
           "design": "inset-pla",
           "material": "PLA",

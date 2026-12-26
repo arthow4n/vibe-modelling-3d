@@ -17,8 +17,9 @@ the lid eye to lock. The finger grooves, spring and bolt stay together in the bo
 
 **Unprinted prototype.** Use the supplied orientation, Arachne, 0.4 mm nozzle,
 0.2 mm layers, three walls, solid rectilinear fill, **90° bridge angle** and
-supports off. Read the [assembly sequence](notes/inset.md#assembly-and-use)
-before inserting the captive slider. Spring recovery, bridge finish, loaded
+slicer supports off. **[Clip both window ties flush](notes/inset.md#thumb-window)
+before installing the slider.** Read the [assembly sequence](notes/inset.md#assembly-and-use)
+for the one-way installation. Spring recovery, bridge finish, loaded
 lifting and bag retention remain unverified. Keep supporting the base.
 
 ![Closed and open views with sections through the captive slider](renders/assembled/inset_assembled_inspections/sheet.png)

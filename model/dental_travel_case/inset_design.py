@@ -31,6 +31,9 @@ PARK = .35
 RAMP = 1.55
 LEAD = .65
 SLOT = (-16.5, 7.5)
+WINDOW_HALF = 3.8
+BEVEL = .55
+WEB_CENTERS = tuple(sum(SLOT)/2+offset for offset in (-3.5, 3.5))
 
 
 def block(x1, x2, y1, y2, z1, z2):
@@ -96,11 +99,11 @@ def shells():
 
     foot = Z-HEIGHT/2-4.5
     notch = block(EYE[0]-SIDE, EYE[1]+SIDE, 25.85, FACE+1, foot-.65, d.seam+1)
-    window = (block(*SLOT, FRONT-1, FACE+1, Z-3.8, Z+3.8)
+    window = (block(*SLOT, FRONT-1, FACE+1, Z-WINDOW_HALF, Z+WINDOW_HALF)
               .edges('|Y').fillet(1.7))
     body = body.cut(notch).cut(track()).cut(window)
     mouth = cq.selectors.BoxSelector((-17, FACE-.01, Z-4), (8, FACE+.01, Z+4))
-    body = body.edges(mouth).chamfer(.55)
+    body = body.edges(mouth).chamfer(BEVEL)
     cap = shell_skin([(d.rim, rise), (186.5, rise), (216.5, 0), (d.length, 0)], lid=True)
     cap = cap.cut(relief(216.5, -1, 30))
     cap = cap.cut(prism(71.2+2*d.guide_clearance, 48.2+2*d.guide_clearance,
@@ -136,8 +139,27 @@ def pose(*, travel, lift):
             .add(bolt().translate((-travel, 0, 0)), name='slide'))
 
 
+def window_web(x):
+    """Print-only tie across the flat land, scored at both ends for flush cutters."""
+    h = WINDOW_HALF
+    side = [(.5, -h), (.5, -h+.4), (1., -h+1.), (1., h-1.), (.5, h-.4), (.5, h)]
+    outline = side + [(-u, v) for u, v in reversed(side)]
+    return (cq.Workplane('XZ', origin=(x, FACE-BEVEL, Z))
+            .polyline(outline).close().extrude(FACE-BEVEL-BORE[1]))
+
+
+@cache
+def print_body():
+    """As printed. All operating poses use the flush-trimmed body from shells()."""
+    body, _ = shells()
+    for x in WEB_CENTERS:
+        body = body.union(window_web(x))
+    return body.clean()
+
+
 def layout():
-    body, cap = shells()
+    _, cap = shells()
+    body = print_body()
     return (cq.Assembly(name='inset_print')
             .add(body.translate((55, 60, 0)), name='body')
             .add(cap.rotate((0, 0, 0), (1, 0, 0), 180)

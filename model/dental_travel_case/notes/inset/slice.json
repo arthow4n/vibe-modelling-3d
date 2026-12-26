@@ -16,15 +16,16 @@
     }
   ],
   "timings_seconds": {
-    "dependency_initialization": 0.00163911000004191,
-    "build": 2.1082156600000417,
-    "selection": 0.0009205320000091888,
-    "validation": 0.08299899799999366,
-    "export_step": 0.13093610099997477,
-    "export_stl": 0.32635580999999547,
-    "worker": 2.728252637999958,
-    "total": 109.1228094810001,
-    "slice": 106.21110447399997
+    "dependency_initialization": 0.004596719000119265,
+    "build": 2.3197545540001556,
+    "selection": 0.0011853089999931399,
+    "validation": 0.09711507099996197,
+    "export_step": 0.15121338799986006,
+    "export_stl": 0.36826236999991124,
+    "inspections": 1.33283357099981,
+    "worker": 4.353737279999905,
+    "total": 109.519118983,
+    "slice": 100.66432084300004
   },
   "versions": {
     "python": "3.14.11",
@@ -35,9 +36,99 @@
   },
   "reuse": {
     "geometry": false,
-    "identity": "ae7b00ab0e3f1ee28200ad8d804ca78f4c688b4a8cdb231c84ed3f19c1993c1a",
-    "artifact_identity": "f737ecc4e21eb03ade28b691b74657ba5fbd2802d0403bb0f3adf7aa901172f1"
+    "identity": "aa5933f19b3d5530aa70ff77de9bf558773e520b72d2e8cad4cd7317af5e04f0",
+    "artifact_identity": "2d618cc9daddac310b2cb5dbeb1933a3b7614af104f8afc25297db2cabeea5f6"
   },
+  "available_inspections": [
+    "window"
+  ],
+  "inspections": [
+    {
+      "name": "window",
+      "ok": true,
+      "path": "/workspace/vibe-modelling-3d/model/dental_travel_case/renders/print/inset_case_inspections/window.png",
+      "svg_path": "/workspace/vibe-modelling-3d/model/dental_travel_case/renders/print/inset_case_inspections/window.svg",
+      "reused": false,
+      "recipe_reused": false,
+      "evidence_reused": null,
+      "settings": {
+        "view": {
+          "camera": {
+            "direction": [
+              0.22,
+              1.0,
+              0.18
+            ],
+            "up": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "frame": {
+            "region": {
+              "minimum": [
+                -25.5,
+                32.5,
+                154.5
+              ],
+              "maximum": [
+                16.5,
+                40.5,
+                173.5
+              ],
+              "component": null
+            },
+            "margin_mm": 2
+          },
+          "section": null,
+          "components": [],
+          "colors": [],
+          "annotations": [],
+          "show_hidden": false
+        },
+        "purpose": "Clip the two narrow ties flush at both ends. Leave the side port open.",
+        "title": "Before assembly",
+        "question_ids": [],
+        "configuration": null,
+        "subject_sha256": {
+          "subject": "d14be6b3b844771071b97b611941ae626647a00d1e429b61f08be0d91d458f01"
+        },
+        "component_locations": {
+          "subject": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -0.0,
+              0.0
+            ]
+          ]
+        },
+        "removed_by_section": [],
+        "width": 800,
+        "height": 600,
+        "projected_frame_mm": [
+          -11.13162576369259,
+          142.7043367803104,
+          35.60633609932214,
+          168.33261594928646
+        ],
+        "pixels_per_mm": 16.08970460038571,
+        "translation_px": [
+          203.10457025985676,
+          2812.7463446116735
+        ],
+        "annotation_pixels": [],
+        "limits": "Orthographic line drawing; annotations are overlays, not visibility/contact proof. Rendering success is not engineering PASS."
+      },
+      "evidence": null,
+      "selected_sample": null
+    }
+  ],
   "slice": {
     "ok": true,
     "model": "/workspace/vibe-modelling-3d/model/dental_travel_case/inset_case.stl",
@@ -129,9 +220,9 @@
     "log_notices": [],
     "review_required": true,
     "reused": false,
-    "identity": "f112b82543b00831f194405938a9c9b29b9534a32d7c5749794a086fe71a2453",
-    "input_sha256": "956e74de423463b295d9d99876f88eb77c2620d954765f54fb2a8bf461ab0bbe",
-    "kept_run_directory": "/tmp/orca-slicer-review-45_nqn34",
+    "identity": "5a02f3dbaa51bc0bb44cf35cf0490c441355594aac3c609d36c13cc8e1599017",
+    "input_sha256": "32f25bd30ffa36e44fed9b77e87a897e9933784d9c3ec548974664edf91aebf3",
+    "kept_run_directory": "/tmp/orca-slicer-review-w7f0a__i",
     "setup_selection": {
       "profiles": "supplied",
       "placement": "explicit",

@@ -147,6 +147,23 @@ def screen():
     return far, eye_motion, guide, eye, bolt, results
 
 
+def window_trim():
+    body, _ = d.shells()
+    printed = d.print_body()
+    assert len(printed.val().Solids()) == 1, 'Disconnected bridge web'
+    # Clip straight through each waist from outside, stopping at the
+    # channel face. The entire remaining body must match the working CAD.
+    trimmed = printed
+    for x in d.WEB_CENTERS:
+        cut = d.block(x-1.1, x+1.1, d.BORE[1], d.FACE+1,
+                      d.Z-d.WINDOW_HALF, d.Z+d.WINDOW_HALF)
+        assert overlap(printed, cut) > 10, 'Missing web'
+        clear(d.bolt().translate((0, d.GAP, 0)), cut)
+        trimmed = trimmed.cut(cut)
+    for a, b in ((body, trimmed), (trimmed, body)):
+        assert sum(s.Volume() for s in a.cut(b).val().Solids()) < .001, 'Trim changed shell'
+
+
 def grip():
     body, lid = d.shells()
     # A central ridge must remain reachable through the entire opening
@@ -175,6 +192,7 @@ def make_plan(variant, baseline):
             (fit, 'closure.short-overlap', 'L20 envelopes clear four-land seating and sampled OPEN lift'),
             (motion, 'closure.captive', 'Prescribed entry and slide, indexed parks and lid-off stops'),
             (retention, 'lined.lid-lift', 'Bilateral bolt support and obstruction under prescribed rocking'),
+            (window_trim, 'closure.handling', 'Clipping both print webs restores the exact operating shell'),
             (grip, 'closure.handling', 'Recessed gripping ridge stays accessible throughout the stroke'),
             (screen, 'research.force', 'Provisional load, ramp work and flexure screens in stated scenarios'),
             (weight, 'lined.shell-weight', 'Reduce rigid CAD volume at least 20% including slide')):

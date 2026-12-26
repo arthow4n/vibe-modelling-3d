@@ -14,7 +14,8 @@ There is no button to pull off, loose end plug, adhesive or fastener.
 
 ## Assembly and use
 
-1. Print with the settings below. Before inserting the slider, clear any
+1. Print with the settings below. **[Clip the two window ties](#thumb-window)
+   before inserting the slider.** Clear any
    first-layer lip and inspect the roof of the channel through the side port.
    Check the empty lid slides onto all four stops with the eye in the notch.
    Remove it. The slider installation is meant to be permanent.
@@ -34,6 +35,33 @@ There is no button to pull off, loose end plug, adhesive or fastener.
    **toward the port**, release the grip and lift the lid straight up. The
    35 mm view clears the sleeve. Allow about 110 mm to clear the brush and eye.
    If closed with the lid off, retract the bolt before replacing the lid.
+
+### Thumb window
+
+![Clip both narrow ties before assembly](../renders/print/inset_case_inspections/window.png)
+
+The two narrow vertical ties **are temporary**. Before inserting the bolt,
+use small flush cutters from the outside. Clip each tie at both narrow ends
+with the flat side toward the lip. Lift out the pieces, clear the channel
+and trim any remaining nibs level with the edge. Do not twist the ties off
+or cut into the rail. Check for a smooth, unobstructed opening before
+committing to the one-way installation.
+
+The earlier [f1674ec layout](https://github.com/arthow4n/vibe-modelling-3d/tree/f1674ec9eb657d9440a0eed85187e02a2e6fca64/model/dental_travel_case)
+left the full window unsupported. A 45° arch across its 20.6 mm straight
+span would need 10.3 mm above the opening. Only 6.2 mm remains to the seam,
+including the roof of the guide. The two ties instead use the flat 0.85 mm
+land between the chamfer and the track. The 1 mm necks can be cut from
+outside. No support material needs to be removed from behind the lip.
+The print uses these two integral supports with slicer supports off.
+
+The [trim check](../inset_checks.py) removes the ties with two straight
+external cuts and compares the whole remaining body in both directions
+with the original working geometry (less than 0.001 mm³ difference).
+This preserves the thumb path, entry port, lid-off stops, 16.65 mm stroke
+and 3.08 mm adverse-case guide engagement. No lid, bolt or liner changes
+are needed. Flush removal, marks at the cuts and actual sag remain physical
+checks.
 
 ## What fits
 
@@ -160,11 +188,11 @@ load-bearing strands run in the bed plane. Check that slicing leaves the
 spring slit open. Keep proven temperatures and chamber conditions for the
 actual PLA.
 
-The three rigid parts use 124.30 cm³ of CAD material versus 159.32 cm³
+After trimming, the three rigid parts use 124.30 cm³ of CAD material versus 159.32 cm³
 for the previous rotary shells alone, down 22.0%. The liner is unchanged.
 The [OrcaSlicer 2.4.2 receipt](inset/slice.json) covers the matching STL
-at supplied placement. The diagnostic estimate is 122.45 cm³, 173.88 g at
-the profile's 1.42 g/cm³, 4 h 29 min. It excludes both cups. Actual lined
+at supplied placement. The diagnostic estimate is 122.47 cm³, 173.91 g at
+the profile's 1.42 g/cm³, 4 h 30 min. It excludes both cups. Actual lined
 weight and comparison with the owner's print remain unknown.
 
 The primary STL slice completed without notices. The separate automatic
@@ -173,10 +201,28 @@ and at the window lip (167.2–167.6). Pulling support out through the
 side port risks leaving debris in the spring seats. Keep it off. In an
 earlier automatic-angle slice bridge lines ran 43.74 mm along the channel.
 The final 90° setup runs them across it. Longest labeled bridge segments
-were 8.36 mm at the body rail and 5.26 mm at the eye. A separate 20.64 mm
-overhang wall bridges the exterior window between its rounded ends.
-Its sag can spoil the edge or obstruct the grip. Confirm the channel and
-window are clear before assembly.
+were 8.36 mm at the body rail and 5.26 mm at the eye. The probe still proposes material under parts
+of the window. No support roles occur in the intended slice.
+
+| Same placement and profile, actual G-code | f1674ec | With ties |
+| --- | ---: | ---: |
+| Longest gap beneath either window roof path | 21.74 mm | 6.88 mm |
+| Longest rail / eye bridge segments | 8.36 / 5.26 mm | 8.36 / 5.26 mm |
+| Minimum sampled open spring slit | 2.34 mm | 2.34 mm |
+| Body / lid wall paths | 2 / 3 | 2 / 3 |
+
+The old 20.64 mm figure described one overhang move. To avoid counting
+shorter commands as shorter spans, compare the actual support beneath
+the two Z168 mm roof lines. At Y95.348 and 95.802, the previous layer
+(Z167.8) had no deposited material between X39.628 and 61.372. The new
+layer includes both ties centered at X47 and 54, each at least 0.97 mm
+wide there. The largest remaining gap is below 6.89 mm. Both centers have
+0.85 mm depth coverage across all 38 tie layers. For the slit, measure
+the open interval containing Y126.4 at X88, 95, 100 and 105 on every
+bolt layer (224 samples per layout). Small unrelated gaps within the
+spine are excluded. All dimensions here are nominal deposited widths
+using the shared Orca path reader. They cannot establish sag or removal
+quality on a physical print.
 
 Local G-code sections from the shared Orca path reader show two 0.531 mm
 paths in the 1.02 mm body wall (X55 Z75), three in the 1.12 mm lid wall
@@ -211,14 +257,14 @@ would leave shocks, aging and cycle life open.
 ## Reproduce
 
 From the repository root, the [verification report](inset/verification.json)
-contains six scoped passes and keeps physical results UNKNOWN. The slicer
+contains seven scoped passes and keeps physical results UNKNOWN. The slicer
 review returns 2 when the automatic support probe generates paths.
 
 ```sh
 D=model/dental_travel_case
 ./execute.py "$D/verification.py" --variant inset-pla
 ./evaluate_model.py "$D/inset_assembled.py" --inspect all --output-dir renders/assembled
-./evaluate_model.py "$D/inset_case.py" --slice --slice-placement preserve --slice-keep-run \
+./evaluate_model.py "$D/inset_case.py" --inspect window --output-dir renders/print --slice --slice-placement preserve --slice-keep-run \
   --slice-printer .codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json \
   --slice-process "$D/notes/inset/process.json" --slice-filament "$D/notes/inset/pla.json"
 ```
