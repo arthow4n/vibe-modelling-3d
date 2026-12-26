@@ -1,19 +1,26 @@
-# Physical questions from CadQuery
+# How will the object work?
 
-A small engineering-question layer over a solver-independent case API with a working Gmsh → CalculiX backend.
-Source geometry stays in CadQuery. Callers describe named parts, material
-assumptions, supports, total surface forces, translations and explicit contact
-pairs. The backend owns meshing, solver input, execution and result extraction.
-It supports any number of named parts/pairs; it is **not** a general mechanism,
-joint/dynamics, plasticity or printed-material simulator.
+Start at the action that could change the design. Sketch the contents,
+the hand or other driver, the printed parts and what reacts the force.
+Follow them from approach through use to release. Try stopping halfway,
+pulling while still latched, taking the supporting hand away or allowing play
+to take up in the other direction. A change to the shape or the interaction
+can remove the need for the analysis below.
+
+| What could change the decision? | First useful evidence |
+| --- | --- |
+| A part cannot enter, turn, escape or be serviced | Section or [assembly path](../assembly_geometry/README.md), including the controlling contact transitions and tool access |
+| It could rock, twist, slide or slip out | Free-body calculation, then [balance at several contacts](#contact-balance) if the forces are coupled |
+| Users could stop halfway or struggle to release it | Trace clearance, stored energy and required effort along the travel in **both** directions. Include the load during release. [Worked questions](../.codex/skills/engineering-method-selection/SKILL.md) |
+| Local flexibility could consume the clearance or change the load path | Beam or spring estimate in [screening.py](screening.py), then a supported local structural study if needed |
+| The outcome changes with the actual grip, friction, print bias or feel | Find the crossover. Change the design for both sides, or [test the decisive interface](../.codex/skills/cadquery-3d-design/references/physical-experiments.md) |
 
 ## What this can establish
 
-Use this layer to ask a local question that could change a design: how far a
-loaded part bends, what reaction a flexure develops, or how supported parts share
-contact load. Geometry, material assumptions, restraints and acceptance limits
-must be explicit. Numerical completion, numerical quality, a provisional design
-screen and physical validation are separate conclusions.
+Use the structural layer for local deflection, force, stress and selected
+contact problems. CadQuery supplies solids and named regions. Gmsh and
+CalculiX handle meshing and solution. Numerical completion, numerical
+quality, a provisional design screen and physical validation are separate.
 
 | Need | Read |
 | --- | --- |
@@ -24,6 +31,57 @@ screen and physical validation are separate conclusions.
 | Understand a failed solve/quality check | [Failure diagnosis](#locate-a-contact-quality-failure) before another solve |
 | Preserve/reproduce evidence | [Retention](#retain-analysis-evidence) and [qualification/extension limits](#evidence-and-extension) |
 | Manage resources/reuse | [Shared execution](#shared-execution-and-performance) |
+
+## Contact balance
+
+Use [statics.py](statics.py) when the assumed contacts have to support more
+than a single resultant. No CAD or solver installation beyond the Python
+project is needed. Here two stacked parts are pushed at their interface.
+The example uses hypothetical loads and friction in a common mm and N frame.
+
+```python
+from physical_analysis.statics import PointContact, PointLoad, equilibrium
+
+p = (0, 0, 10)
+seat = PointContact('insert', p, (0, 0, 1), friction=.2, other='tray')
+loads = [PointLoad('tray', (0, 0, 5), (0, 0, -10)),
+         PointLoad('insert', p, (1, 0, -3))]
+feet = [PointContact('tray', (x, y, 0), (0, 0, 1), friction=.3)
+        for x in (-20, 20) for y in (-10, 10)]
+answer = equilibrium(loads, [*feet, seat])
+print(answer.status, answer.detail)
+```
+
+The floor could take the combined horizontal load. The insert can transmit
+only 0.6 N of the required 1 N. Increasing tray weight won't fix that. Change
+where the insert bears or the direction of the push. In a real assembly
+derive the contact points and forces from each pose. A wall beyond a gap
+doesn't support the insert until it moves. Check that displaced state too.
+
+- Use one world frame. Enter weight explicitly and choose the normal into
+  the named body. Each closed point can push, with static Coulomb friction.
+  An `other` body receives the opposite force. Omission means fixed ground.
+  There is no contact torque. A `PointLoad` can include a free `couple_Nmm`.
+- `possible` gives one set of `forces_N` on the named bodies in contact order,
+  minimising total compression within inscribed friction polygons. Check the
+  required squeeze. Rigid opposed jaws can admit arbitrary preload. Supply
+  `normal_limit_N` per contact if bounded. The force split is nonunique.
+  Possibility includes marginal balance and says nothing about reachability,
+  elastic load sharing, stiffness, slip distance, impact or recovery.
+- `impossible` requires a separating direction checked against the round
+  cones. A missing support can cause it. Corners of a rectangle enclosing a
+  flat contact patch give an optimistic screen for that patch at uniform
+  friction, since any interior point force can be shared among the corners.
+  Selected interior contacts alone cannot exclude all other distributions.
+- `unresolved` includes numerical failure or a gap between the friction
+  approximations. Try `sides=64` instead of 32 near a boundary. Check how
+  load direction, contact set and friction uncertainty compare with that
+  difference. No coefficient here is a printer or material calibration.
+
+See the [off-centre load example](../model/analysis_phone_stand/notes/v3_engineering.md#analysis-and-verification)
+and [analytic controls](../tests/test_statics.py). For the underlying mechanics
+see [Lynch and Park on friction](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-1-friction/)
+and [Caron on contact wrenches](https://scaron.info/robotics/wrench-friction-cones.html).
 
 ## Setup
 

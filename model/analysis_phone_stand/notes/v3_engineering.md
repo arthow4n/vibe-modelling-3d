@@ -38,6 +38,20 @@ stand**. It is not promoted into a passing service result. These loads are
 chosen screens, not measured user forces. Desk sliding depends on actual feet
 and friction, which this static calculation does not establish.
 
+**Reassessment of the archived off-centre press** · The original
+`required_friction` covers translation only. At 75° in landscape, the
+[stored load case](v3_checks.json) gives a desk normal of 7.124 N, pressure
+centre (15.57, 73.06) mm and a 154.27 N mm twisting moment about that point.
+Even letting the whole stand and phone act as one rigid body with contact
+anywhere in the full 105 × 140 mm rectangle, the [coupled force and moment
+calculation](../../../physical_analysis/README.md#contact-balance) rules
+out static balance at a hypothetical coefficient of 0.35. The old 0.280
+threshold alone would miss this. With four corner contacts, 64 cone sides
+and uniform friction, 0.383 is insufficient and 0.385 permits a balance.
+The real rounded footprint, phone slip, foot compliance and duration of
+the touch matter. This illustrates a limitation of the method, without
+establishing an actual slip or explaining the owner's rejection.
+
 [Engineering fixtures](../analyze_v3.py) use `FlexureQuestion`, `ContactQuestion`
 and `StructuralQuestion`; planned refinements use `QuestionStudy`. All numerical
 material screens assume uncalibrated isotropic E = 800 MPa, ν = 0.38 and a
