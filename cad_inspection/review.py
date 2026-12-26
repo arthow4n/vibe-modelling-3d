@@ -148,7 +148,8 @@ def build(source, subject, shown, inspections, retained):
                            evidence=evidence, section=view.section.mode if view.section else None,
                            drawing=b64encode(Path(row['path']).read_bytes()).decode()))
     if scenes:
-        views = [dict(title=s['title'], axes=s['axes'], parts=s['cut'] or s['parts']) for s in scenes]
+        views = [dict(title=s['title'], axes=s['axes'], parts=s['cut'] or s['parts'], plane=s['plane'])
+                 for s in scenes]
     else:
         scenes.append(dict(name='result', title='Model', purpose='', axes=axes(Camera.named('isometric')),
                            parts=components(_result_parts(subject, shown))))

@@ -168,7 +168,8 @@ footer code{display:block;margin-top:6px}
 const $ = id => document.getElementById(id);
 const model = JSON.parse($('data').textContent), rev = 'REVIEW_ID';
 const canvas = $('canvas'), overlay = $('overlay'), pen = overlay.getContext('2d');
-const gl = canvas.getContext('webgl2', {alpha:true, antialias:true});
+const gl = canvas.getContext('webgl2', {alpha:true, antialias:true, stencil:true});
+const stencil = gl && gl.getParameter(gl.STENCIL_BITS)>0;
 const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const add = (a,b,k=1) => a.map((v,i)=>v+k*b[i]);
 const sub = (a,b) => add(a,b,-1);
@@ -198,20 +199,31 @@ function pipeline(){
     uniform mat3 camera, rotation;
     uniform vec3 shift, center, scale;
     uniform vec2 pan;
+    uniform vec4 cap;
     out vec3 N, pos;
+    out float exposed;
     void main() {
       pos=rotation*point+shift;
       N=camera*rotation*normal;
+      exposed=abs(dot(cap.xyz,pos)-cap.w)<.0001 && abs(dot(cap.xyz,rotation*normal))>.9999 ? 1. : 0.;
       gl_Position=vec4((camera*(pos-center))*scale,1.);
       gl_Position.xy+=pan;
     }`);
   shader(gl.FRAGMENT_SHADER,`
     in vec3 N, pos;
+    in float exposed;
     uniform vec3 color;
-    uniform vec4 cut, cap;
+    uniform vec4 cut;
+    uniform bool intersection;
     out vec4 pixel;
     void main() {
       if(dot(cut.xyz,pos)>cut.w)discard;
+      if(intersection){
+        if(exposed<.9999 || !gl_FrontFacing)discard;
+        float band=step(.5,fract((gl_FragCoord.x-gl_FragCoord.y)/12.));
+        pixel=vec4(mix(vec3(.48,.08,.04),vec3(1.,.88,.18),band),1.);
+        return;
+      }
       vec3 n=normalize(gl_FrontFacing?N:-N);
       vec3 light=normalize(vec3(-.6,.93,.8));
       float key=max(0.,dot(n,light));
@@ -220,7 +232,7 @@ function pipeline(){
       vec3 halfDir=normalize(light+vec3(0,0,1));
       float spec=.18*pow(max(0.,dot(n,halfDir)),26.);
       vec3 shaded=color*(.47+.48*key+.26*fill+.08*n.y)+vec3(spec+.08*rim);
-      if(abs(dot(cap.xyz,pos)-cap.w)<.0001){
+      if(exposed>.9999){
         // A cut face and a recessed wall may have the same normal.
         // Differentiate the exposed solid from the space behind it.
         float band=smoothstep(.04,.08,fract((gl_FragCoord.x+gl_FragCoord.y)/12.));
@@ -231,7 +243,7 @@ function pipeline(){
   gl.linkProgram(program);
   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
-  for(const name of ['camera','rotation','shift','center','scale','pan','color','cut','cap'])
+  for(const name of ['camera','rotation','shift','center','scale','pan','color','cut','cap','intersection'])
     u[name]=gl.getUniformLocation(program,name);
   return program;
 }
@@ -349,14 +361,30 @@ function draw(){
   gl.uniform3f(u.scale,2*scale/w,2*scale/h,-1/size);
   gl.uniform4fv(u.cut,clip||[0,0,0,0]);
   gl.uniform4fv(u.cap,$('cap').checked?scene.plane:[0,0,0,1]);
-  for(const part of items){
-    if(hidden.has(part.name))continue;
+  function render(part){
     const c=$('finish').checked?mono:part.color;
     gl.uniform3fv(u.color,c.slice(1).match(/../g).map(x=>parseInt(x,16)/255));
     gl.uniformMatrix3fv(u.rotation,false,matrix(part.m||basis));
     gl.uniform3fv(u.shift,part.m?part.m.map(row=>row[3]):[0,0,0]);
     gl.bindVertexArray(part.mesh.vao);
     gl.drawElements(gl.TRIANGLES,part.mesh.ids.length,gl.UNSIGNED_INT,0);
+  }
+  for(const part of items)if(!hidden.has(part.name))render(part);
+  // Only for the checked pair and a positive CAD volume. Mark the common
+  // area of its two visible cut faces. This does no collision detection.
+  const ev=scene.evidence,r=ev?.pair||ev?.results?.[step];
+  if(stencil&&$('cap').checked&&r?.overlap_mm3>0){
+    const [a,b]=[r.first,r.second].map(n=>items.find(p=>p.name===n&&!hidden.has(n)));
+    if(a&&b){
+      gl.clear(gl.STENCIL_BUFFER_BIT);gl.enable(gl.STENCIL_TEST);gl.disable(gl.DEPTH_TEST);
+      gl.uniform1i(u.intersection,1);
+      gl.stencilFunc(gl.ALWAYS,1,1);gl.stencilOp(gl.KEEP,gl.KEEP,gl.REPLACE);
+      gl.colorMask(false,false,false,false);render(a);
+      gl.stencilFunc(gl.EQUAL,1,1);
+      gl.colorMask(true,true,true,true);render(b);
+      gl.uniform1i(u.intersection,0);
+      gl.disable(gl.STENCIL_TEST);gl.enable(gl.DEPTH_TEST);
+    }
   }
   pen.clearRect(0,0,w,h);
   function stroke(x,y,X,Y,color,width=1.5){
@@ -366,6 +394,10 @@ function draw(){
   const power=10**Math.floor(Math.log10(Math.min(100,w*.23)/scale));
   const mm=[5,2,1].find(n=>n*power*scale<=Math.min(100,w*.23)+.01)*power;
   const end=20+mm*scale;
+  pen.fillStyle='rgba(255,255,255,.88)';
+  pen.fillRect(12,h-73,end-4,36);
+  pen.beginPath();pen.arc(w-50,h-73,42,0,Math.PI*2);pen.fill();
+  pen.fillStyle='#253f45';
   stroke(20,h-49,end,h-49,'#345256');
   for(const x of [20,end])stroke(x,h-53,x,h-45,'#345256');
   pen.fillText(Number(mm.toPrecision(4))+' mm',(end+20)/2,h-58);
@@ -481,6 +513,8 @@ function evidence(){
   $('values').textContent=r.error||[value('gap_mm','Unsigned gap','mm'),
     value('overlap_mm3','Overlap','mm³')].filter(Boolean).join(' · ');
   $('intent').textContent=r.requirement.intent;
+  if(stencil&&scene.cut&&r.overlap_mm3>0&&!drawing)
+    $('intent').textContent+=' Yellow stripes show shared cut area where visible.';
   const failed=ev.results?.findIndex(r=>r.status==='failed'), first=overlap?'First interference':'First failed check';
   $('limit').textContent=ev.moving?(failed>=0?first+' sampled at '+ev.samples[failed]+' '+ev.units+'. ':
     'Sampled path '+ev.status+'. ')+(failed>=0&&ev.results.some(r=>r.status==='inconclusive')?

@@ -31,10 +31,29 @@ def mesh(record):
     normals = vtkPolyDataNormals()
     normals.SetInputData(grid)
     normals.Update()
+    return xyz, ids.reshape(-1, 3), normals.GetOutput()
+
+
+def surface(mesh, color, plane):
+    xyz, faces, grid = mesh
     mapper = vtkPolyDataMapper()
-    mapper.SetInputData(normals.GetOutput())
-    mapper.ScalarVisibilityOff()
-    return xyz, mapper
+    actor = vtkActor()
+    actor.SetMapper(mapper)
+    if plane is None:
+        mapper.SetInputData(grid)
+        actor.GetProperty().SetColor(*(v/255 for v in color))
+    else:
+        # A section through a hollow object can look solid when the cut
+        # face and the wall behind it have the same finish and normal.
+        part = vtkPolyData()
+        part.ShallowCopy(grid)
+        exposed = (np.abs(xyz @ plane[:3] - plane[3]) < .0001)[faces].all(axis=1)
+        colors = np.tile(np.frombuffer(color, np.uint8), (len(faces), 1))
+        colors[exposed] = colors[exposed]*.64 + 255*.36
+        part.GetCellData().SetScalars(numpy_to_vtk(colors, deep=True))
+        mapper.SetInputData(part)
+        mapper.SetScalarModeToUseCellData()
+    return actor
 
 
 def frame(scene, meshes):
@@ -92,10 +111,8 @@ def sheet(data):
     for i, (scene, (center, span)) in enumerate(zip(scenes, frames)):
         renderer.RemoveAllViewProps()
         for part in scene['parts']:
-            actor = vtkActor()
-            actor.SetMapper(meshes[part['mesh']][1])
+            actor = surface(meshes[part['mesh']], bytes.fromhex(part['color'][1:]), scene.get('plane'))
             style = actor.GetProperty()
-            style.SetColor(*(v/255 for v in bytes.fromhex(part['color'][1:])))
             style.SetInterpolationToPhong()
             style.SetAmbient(.32)
             style.SetDiffuse(.74)
