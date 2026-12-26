@@ -200,6 +200,42 @@ if __name__ == "__main__":
     unittest.main()
 
 
+def test_finds_local_install_without_login_shell(tmp_path, monkeypatch):
+    from evaluate_model import slicer_prefix
+    local = tmp_path / '.local/bin/orca-slicer'
+    local.parent.mkdir(parents=True)
+    local.touch(mode=0o700)
+    monkeypatch.delenv('ORCASLICER_COMMAND', raising=False)
+    monkeypatch.setenv('HOME', str(tmp_path))
+    monkeypatch.setenv('PATH', str(tmp_path))
+    assert slicer_prefix() == [str(local)]
+    host = tmp_path / 'orca-slicer'
+    host.touch(mode=0o700)
+    assert slicer_prefix() == [str(host)]
+    monkeypatch.setenv('ORCASLICER_COMMAND', f'{local} --explicit')
+    assert slicer_prefix() == [str(local), '--explicit']
+
+
+def test_only_flatpak_needs_home_for_the_snapshot(tmp_path, monkeypatch):
+    import evaluate_model
+    files = ReviewTests._inputs(tmp_path)
+    home = tmp_path / 'home'
+    monkeypatch.setenv('HOME', str(home))
+    monkeypatch.setenv('ENGINEERING_DATA', str(tmp_path / 'records'))
+    parents = []
+    def inspect(model, profiles, run_dir, placement, threads, prefix):
+        parents.append(model.parent.parent)
+        assert model.parent == run_dir and model.read_text() == 'test input'
+        return {}
+    monkeypatch.setattr(evaluate_model, '_review_in_directory', inspect)
+    for prefix in (['/bin/orca-slicer'], ['/usr/bin/flatpak', 'run', 'com.orcaslicer.OrcaSlicer']):
+        monkeypatch.setattr(evaluate_model, 'slicer_prefix', lambda: prefix)
+        if 'flatpak' in prefix[0]:
+            home.mkdir()
+        ReviewTests()._review(files, reuse=False)
+    assert parents == [Path(tempfile.gettempdir()), home]
+
+
 def test_version_discovery_is_content_bound(tmp_path,monkeypatch):
     from execution import tools
     monkeypatch.setenv('ENGINEERING_DATA',str(tmp_path))
@@ -213,6 +249,9 @@ def test_version_discovery_is_content_bound(tmp_path,monkeypatch):
 
 
 def test_independent_probe_overlaps_primary_and_failure_preserves_primary(tmp_path,monkeypatch):
+    # Fake commands synchronise on two events. Exercise partitioning under an
+    # inherited two-thread budget even on single-core CI workers.
+    monkeypatch.setenv('ENGINEERING_LEASE_THREADS', '2')
     import threading,time
     import evaluate_model
     files=ReviewTests._inputs(tmp_path)

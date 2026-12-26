@@ -297,8 +297,8 @@ def slicer_prefix():
     command = os.environ.get("ORCASLICER_COMMAND")
     if command:
         prefix = shlex.split(command)
-    elif shutil.which("orca-slicer"):
-        prefix = [shutil.which("orca-slicer")]
+    elif host := shutil.which("orca-slicer") or shutil.which(str(Path.home() / ".local/bin/orca-slicer")):
+        prefix = [host]
     else:
         prefix = ["flatpak", "run", "com.orcaslicer.OrcaSlicer"]
     if not prefix or not shutil.which(prefix[0]):
@@ -414,7 +414,7 @@ def _auto_support_probe(command, run_dir, effective, primary_result, prepared=Fa
     }
 
 
-def _review_in_directory(model, profiles, run_dir, placement, threads=None):
+def _review_in_directory(model, profiles, run_dir, placement, threads, prefix):
     placement_args = {
         "preserve": ["--arrange", "0", "--orient", "0"],
         "center": ["--arrange", "1", "--orient", "0", "--allow-rotations=0"],
@@ -422,8 +422,6 @@ def _review_in_directory(model, profiles, run_dir, placement, threads=None):
     }
     if placement not in placement_args:
         raise ValueError("placement must be preserve, center or assembly")
-    prefix = slicer_prefix()
-
     from execution.tools import version
     from execution.resources import inherited_budget, cores, cpu_capacity
     threads=threads or inherited_budget() or cores("50%",cpu_capacity())
@@ -527,7 +525,8 @@ def review(model, printer, process, filament, *, placement, keep_run=False, reus
     from execution.identity import digest, fingerprint
     from execution.artifacts import ArtifactCache, destinations
     cache=ArtifactCache("slices")
-    identity=tool_identity(slicer_prefix()) if reuse and not keep_run else None
+    prefix = slicer_prefix()
+    identity=tool_identity(prefix) if reuse and not keep_run else None
     key={"model":digest(model),"profiles":{k:digest(p) for k,p in profiles.items()},
          "placement":placement,"tool":identity,"threads":threads,"implementation":digest(__file__)}
     ownership=destinations([cache.folder/fingerprint(key)]) if identity else contextlib.nullcontext()
@@ -538,8 +537,10 @@ def review(model, printer, process, filament, *, placement, keep_run=False, reus
                 report=json.loads(saved);report.update(reused=True,identity=fingerprint(key),input_sha256=key['model'],model=str(model),
                     profiles={k:str(p) for k,p in profiles.items()})
                 return report
-        # Flatpak OrcaSlicer can access the user's home, but may not see host /tmp.
-        run_dir = Path(tempfile.mkdtemp(prefix="orca-slicer-review-", dir=Path.home()))
+        # Flatpak has a private /tmp. Native runs can use TMPDIR even on a
+        # cloud worker with no writable home directory.
+        parent = Path.home() if Path(prefix[0]).name == "flatpak" else None
+        run_dir = Path(tempfile.mkdtemp(prefix="orca-slicer-review-", dir=parent))
         try:
             snapshot=run_dir/('input'+model.suffix)
             snapshot.write_bytes(model.read_bytes())
@@ -548,7 +549,7 @@ def review(model, printer, process, filament, *, placement, keep_run=False, reus
             snapshot_key={**key,'model':digest(snapshot),'profiles':{k:digest(p) for k,p in snapshot_profiles.items()}}
             if snapshot_key!=key:raise RuntimeError('Slice inputs changed during snapshot; retry current inputs')
             with lease(threads) as budget:
-                report = _review_in_directory(snapshot, snapshot_profiles, run_dir, placement,budget)
+                report = _review_in_directory(snapshot, snapshot_profiles, run_dir, placement, budget, prefix)
             report.update(model=str(model),profiles={k:str(p) for k,p in profiles.items()})
             report.update(reused=False,identity=fingerprint(key),input_sha256=key['model'])
             if identity and report["support_probe"]["ok"] and tool_identity(slicer_prefix())==identity:
@@ -837,7 +838,7 @@ def main(argv=None):
     started = time.monotonic()
     from concurrent.futures import ThreadPoolExecutor
     slice_executor=ThreadPoolExecutor(1) if args.slice and views else None
-    slice_temporary=tempfile.TemporaryDirectory(prefix='engineering-slice-input-',dir=Path.home()) if slice_executor else None
+    slice_temporary=tempfile.TemporaryDirectory(prefix='engineering-slice-input-') if slice_executor else None
     slice_future=None
     import threading
     from execution.lifecycle import _cancellation

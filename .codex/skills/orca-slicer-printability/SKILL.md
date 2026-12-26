@@ -92,7 +92,9 @@ manufacturer's **270 × 270 × 256 mm** build volume
 ([Q2C specifications](https://us.qidi3d.com/products/q2c)). Use a printer
 profile with smaller dimensions when those are the appropriate usable limits.
 Orca is inferred in this order:
-`ORCASLICER_COMMAND`, host `orca-slicer`, then Flatpak OrcaSlicer. Slicing and
+`ORCASLICER_COMMAND`, host `orca-slicer`, `~/.local/bin/orca-slicer`, then
+Flatpak OrcaSlicer. Native runs use the system temporary directory or `TMPDIR`.
+Flatpak uses the home directory to keep the files visible to the app. Slicing and
 the support probe run without an automatic runtime deadline, following the
 [repository deadline rule](../../../AGENTS.md#shared-engineering-execution).
 
