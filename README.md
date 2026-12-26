@@ -6,7 +6,7 @@ Parametric 3D-printable objects and engineering experiments in CadQuery, mainly 
 
 ## Start here
 
-- **Browse & print models:** Use the [Models catalog](#models) below. Every model's `README.md` starts with **At a Glance** (what works, which exact file to print, slicer settings, and what old variants to ignore).
+- **Browse and print** using the [catalog](#models). Follow each object's linked record for matching parts, settings, older versions to avoid and feedback.
 - **Build or slice from source:** Use [Modelling tools](#modelling-tools) and the [execution guide](execution/README.md#running-scripts).
 - **Explore engineering lessons:** Each object's `README.md` links to its deeper `notes/` and solver reports; transferable lessons are indexed in [reusable model lessons](.codex/skills/cadquery-3d-design/references/reusable-model-lessons.md).
 - **Agent rules & documentation style:** See [AGENTS.md](AGENTS.md) and [Documentation writing](.codex/skills/documentation-writing/SKILL.md).
@@ -15,7 +15,7 @@ Parametric 3D-printable objects and engineering experiments in CadQuery, mainly 
 
 Models are grouped by their real-world physical print status. In the standard status lines:
 - **Yes / Partial / Printed** = physically printed by the user with reported results.
-- **Unknown** = CAD and smoke slice pass, awaiting physical print report (not a failure).
+- **Unknown** = no confirmed physical result for that item. Check CAD and slicing separately.
 - **N/A** = separate sample coupons do not apply (or object is a sample study only).
 
 Full status definitions live in [physical-experiments.md](.codex/skills/cadquery-3d-design/references/physical-experiments.md#standard-per-object-print-status-record).
@@ -35,7 +35,7 @@ Two-piece L-profile PETG book reading stand (`400 × 260 × 50 mm` assembled) jo
 Reduced-interior (`158 × 78 × 63 mm`) captive-hinged PETG travel case with the accepted `Variant E` loop-and-keeper snap latch.
 - **Action / Print:** Ready to print — [`sunglasses_case.step`](model/sunglasses_case/sunglasses_case.step) ([`.stl`](model/sunglasses_case/sunglasses_case.stl)). Optional TPU liner available below.
 - **Test pieces:** Yes — `D`/`E` joint samples accepted (`D_firm_side_printed_keeper.stl`, `E_extra_firm_side_printed_keeper.stl`).
-- **Final object:** Yes — user reports the case works really well.
+- **Final object** · Printed and works well. The owner finds the hinges [bulky](model/sunglasses_case/notes/printing_and_design.md#confirmed-dimensions-and-physical-feedback).
 - **Provenance:** [Record](model/sunglasses_case/notes/provenance.md) · **Agent effort:** [Selected token/timing record](model/sunglasses_case/notes/agent_effort.md)
 
 #### Sunglasses-case S16 TPU liner — [`model/sunglasses_case_liner/`](model/sunglasses_case_liner/README.md)
@@ -115,7 +115,7 @@ All-printed PLA/PETG hand locks. D has assembled/open/assembly CAD views and an 
 
 #### Dental travel case — [Model and instructions](model/dental_travel_case/README.md)
 Slim two-piece travel box for a toothbrush and toothpaste with uniform L20 TPU liners.
-- **Try the lock** · [55 mm mini box STEP](model/dental_travel_case/inset_mini.step) · [Illustrated instructions](model/dental_travel_case/notes/inset_mini.md). Unprinted three-piece test with the same bolt, no liners.
+- **Review the lock first** · The owner questions its complexity. [See how it works](model/dental_travel_case/notes/inset_mini.md). The optional [55 mm test STEP](model/dental_travel_case/inset_mini.step) uses the same bolt without liners. Unprinted.
 - **Full prototype, unprinted** · [Three-part PLA STEP](model/dental_travel_case/inset_case.step) · [STL](model/dental_travel_case/inset_case.stl) · [Assembly and checks](model/dental_travel_case/notes/inset.md). Recessed one-piece slider, 22% less rigid CAD material than the previous rotary shells. Reuse both L20 cups. Use 90° bridges and clip both window ties flush before assembly. Loaded retention remains unverified.
 - **Previous print** · The lined rotary box was usable but too heavy. Matte PLA lock teeth broke during a lid lift. [Physical report](model/dental_travel_case/notes/matte_rotary.md#user-feedback).
 
@@ -158,13 +158,6 @@ Standalone mechanical study comparing an upright catch (`A`) vs. a flat lower-tr
 
 ### 3. Unprinted Prototypes & Calibration Objects
 
-#### Physical-analysis phone stand (V3) — [`model/analysis_phone_stand/`](model/analysis_phone_stand/README.md)
-Compact `105 × 140 mm` fully printed pedestal phone stand with a concealed three-angle (`45°`/`60°`/`75°`) spring-latch lock.
-- **Action / Print:** Unprinted prototype — [`phone_stand_v3.step`](model/analysis_phone_stand/phone_stand_v3.step) ([`.stl`](model/analysis_phone_stand/phone_stand_v3.stl)) + optional TPU feet [`phone_stand_v3_feet.step`](model/analysis_phone_stand/phone_stand_v3_feet.step) ([`.stl`](model/analysis_phone_stand/phone_stand_v3_feet.stl)). Ignore rejected `V1`/`V2`.
-- **Test pieces:** N/A — complete prototype; miniatures are exploratory.
-- **Final object:** Unknown — unprinted 4-part core prototype. CAD, conditional mechanics, MyoArm reach screen, and reference slice checked; physical fit, tapping stability, desk grip, and PETG spring recovery require printing.
-- **Provenance:** [Record](model/analysis_phone_stand/README.md#attribution) · **Agent effort:** [Selected token/timing record](model/analysis_phone_stand/notes/agent_effort.md)
-
 #### Rounded storage tray — [`model/storage_tray/`](model/storage_tray/README.md)
 Simple `220 × 150 × 45 mm` rounded rectangular tray with `3 mm` walls.
 - **Action / Print:** Unprinted — [`storage_tray.step`](model/storage_tray/storage_tray.step) ([`.stl`](model/storage_tray/storage_tray.stl)).
@@ -174,7 +167,7 @@ Simple `220 × 150 × 45 mm` rounded rectangular tray with `3 mm` walls.
 
 #### CornerFlowTest — [`model/corner_flow_test/`](model/corner_flow_test/README.md)
 OrcaSlicer spiral vase-mode corner calibration shell.
-- **Action / Print:** Unprinted — [`corner_flow_test.step`](model/corner_flow_test/corner_flow_test.step) ([`.stl`](model/corner_flow_test/corner_flow_test.stl)).
+- **Unprinted** · [`CornerFlowTest.step`](model/corner_flow_test/CornerFlowTest.step) ([`.stl`](model/corner_flow_test/CornerFlowTest.stl)). Enable spiral vase mode in Orca.
 - **Test pieces:** N/A — full object is the trial.
 - **Final object:** Unknown — no user report.
 - **Provenance:** [Record](model/corner_flow_test/README.md#attribution) · **Agent effort:** [Selected token/timing record](model/corner_flow_test/notes/agent_effort.md)
@@ -196,6 +189,10 @@ Open-lattice five-finger insert for airing and drying gloves.
 ---
 
 ### 4. Discontinued Objects — History Only
+
+#### [Phone stand V1–V3](model/analysis_phone_stand/README.md)
+**Do not print.** The owner declined the stand on usefulness, including the compact V3. V1 and V2 were already rejected. No physical failure was reported.
+- Test pieces N/A. Final object unprinted. [Engineering record](model/analysis_phone_stand/README.md#attribution) · [Agent effort](model/analysis_phone_stand/notes/agent_effort.md)
 
 #### Circular vent enclosure V3 — [`model/circular_vent_enclosure/`](model/circular_vent_enclosure/README.md)
 PETG hood and adjustable clamp intended to reduce vent noise; retained as a failed physical prototype.

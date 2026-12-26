@@ -3,6 +3,12 @@
 Read this example when a captive hinge must print without supports. It is one
 option, not a default hinge specification or a guaranteed printable profile.
 
+First draw the closed silhouette with the pivot, webs and latch at actual
+size. The owner found the hinges on the working [sunglasses case](../../../../model/sunglasses_case/notes/printing_and_design.md#confirmed-dimensions-and-physical-feedback)
+bulky. They add 14.32 mm behind an 84 mm shell. Compare what
+keeping the lid attached buys against a simpler cover where the brief permits.
+Moving a pivot inboard trades projection for sweep space and wall openings.
+
 ## Start with the whole object's orientation
 
 The sunglasses case's earlier standing orientation helped its hinge but left

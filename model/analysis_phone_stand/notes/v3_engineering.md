@@ -1,6 +1,6 @@
 # Phone stand V3 — mechanics, access and execution investigations
 
-[Current product, assembly, printing and status](../README.md) ·
+[V3 rejection and archived assembly](../README.md) ·
 [V2 rejection/history](../HISTORY_V2.md) · [V1 history](../HISTORY.md)
 
 These investigations answer different questions. A local mechanics or kinematic

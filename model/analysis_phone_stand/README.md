@@ -1,4 +1,10 @@
-# Compact Fully Printed Phone Stand — Revision 3 (V3)
+# Phone stand · rejected before printing
+
+**Do not print V1, V2 or V3.** On 2026-12-26 the owner said the stand
+didn't look useful and they would not print it. The smaller base and hidden
+lock addressed earlier complaints, yet the overall design still gave them
+no reason to make it. No specific mechanical cause or print failure was
+reported. The engineering work below is historical. No revision is planned.
 
 A compact `105 × 140 mm` fully 3D-printed pedestal phone stand (`4` core PETG parts assembled with a single printed split-tail pin, plus optional TPU feet) featuring an open fork cradle and a concealed three-angle (`45°`, `60°`, `75°`) spring-returned dog lock.
 
@@ -6,16 +12,16 @@ A compact `105 × 140 mm` fully 3D-printed pedestal phone stand (`4` core PETG p
 
 ---
 
-## At a Glance: Current Status & What to Do Next
+<a id="at-a-glance-current-status--what-to-do-next"></a>
 
-- **Current Status:** **UNPRINTED PROTOTYPE (`Unknown` physical status)**
-  - `V3` replaces `V1` (rejected before printing for exposed gears) and `V2` (rejected before printing for an oversized `224 × 246 mm` footprint).
+## Archived V3 files and assumptions
+
+- V3 followed V1 (exposed gears) and V2 (oversized `224 × 246 mm` footprint).
   - CAD fit/motion checks, conditional solid-PETG FEA (fork deflection reduced to `0.904 mm`; deformable dog-lock contact checked), MyoArm rear-button reach screening, and reference OrcaSlicer smoke review are **complete**.
-- **What to Do Next (If You Want to Test It):**
-  - **Print the 4-part PETG core:** [`phone_stand_v3.step`](phone_stand_v3.step) · [`phone_stand_v3.stl`](phone_stand_v3.stl) · [Python source](phone_stand_v3.py)
+- **Historical layout**
+  - **4-part PETG core** · [`phone_stand_v3.step`](phone_stand_v3.step) · [`phone_stand_v3.stl`](phone_stand_v3.stl) · [Python source](phone_stand_v3.py)
   - **Optional TPU feet:** [`phone_stand_v3_feet.step`](phone_stand_v3_feet.step) · [`phone_stand_v3_feet.stl`](phone_stand_v3_feet.stl)
-  - **Required Slicer Settings:** PETG, `0.4 mm` nozzle, `0.2 mm` layers, **4 wall loops and 100% infill** (`~436 g` with supports, `~11 h` on Qidi Q2C; `373 g` solid part mass is required for tipping stability and fork stiffness—do not print at `7%` infill), **supports ON** (clear support material from the internal slider/root channels and under the cradle pads before assembly).
-  - **What NOT to do:** Do not print `V1` or `V2` (superseded), and do not run further FEA or MyoArm reach searches before a physical print trial.
+  - **Archived slice** · PETG, `0.4 mm` nozzle, `0.2 mm` layers, 4 walls, 100% infill and supports. About 436 g including support material and 11 h on the QIDI Q2C. The statics assumed a 373 g solid stand. Neither those calculations nor the fork analysis establish a minimum infill.
 
 ---
 
@@ -36,12 +42,19 @@ A compact `105 × 140 mm` fully 3D-printed pedestal phone stand (`4` core PETG p
 
 ---
 
-## Summary of Engineering Improvements in V3
+<a id="summary-of-engineering-improvements-in-v3"></a>
+
+## What changed in V3
 
 <a id="agreement-and-architecture-decisions"></a>
 <a id="print-setup-and-remaining-physical-checks"></a>
 
-1. **Compact `105 × 140 mm` Pedestal (`Proposal A`):** Cuts desk footprint by more than half compared to `V2` (`224 × 246 mm`) while hiding the 3-angle index pockets inside the base hood and keeping all 4 core parts printable in optimal orientations (base upright, cradle on its side for continuous fork fibers, slider flat in XY so springs bend in-plane, pin flat).
+The original [brief](HISTORY.md#confirmed-use-and-form-requirements)
+called for watching and reading, occasional taps, charging and hand
+adjustment. The owner authorized [proposal A](HISTORY_V2.md#compact-replacement-discussion--silhouettes-only).
+The following comparisons concern the implementation of that proposal.
+
+1. **105 × 140 mm pedestal** · Less than half the desk footprint of V2 (224 × 246 mm). The hood hides three index pockets. The layout used an upright base, side-printed cradle for continuous fork fibres, flat slider for in-plane spring bending and a flat pin.
 2. **Fork Stiffness & Deformable Lock Contact ([`notes/v3_engineering.md`](notes/v3_engineering.md#analysis-and-verification)):** Deepening the fork sections behind the phone reduced modeled tip deflection under full phone load to **`0.904 mm`**, and two-body deformable contact FEA guided local reinforcement of the locking nose.
 3. **Articulated Hand Reach Screen ([`notes/v3_engineering.md`](notes/v3_engineering.md#articulated-release-access)):** Replaced synthetic hand proxies with the MyoSim `MyoArm` biomechanical model to screen rear-button reach behind the tilted phone. A nearer shoulder setup achieves a collision-free button press witness, while nominal straight withdrawal and farther shoulder setups remain constrained/inconclusive—confirming that comfortable one- or two-hand operation is a physical test question (`UNKNOWN`).
 
@@ -52,11 +65,11 @@ A compact `105 × 140 mm` fully 3D-printed pedestal phone stand (`4` core PETG p
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
 | **Test pieces** | N/A | None | Complete compact prototype tests assembly, spring return, and stability together; scaled miniatures do not qualify full-size clearances or loads. |
-| **Final printable objects** | **Unknown** (Unprinted) | `phone_stand_v3.step/.stl`, `phone_stand_v3_feet.step/.stl` | No physical print report yet. Check support cleanup, pin fit, spring return, angle lock seating, cable/ring clearance, tap wobble, and desk grip. (`V1`/`V2` rejected before print.) |
+| **Final printable objects** | Unprinted, declined | `phone_stand_v3.step/.stl`, `phone_stand_v3_feet.step/.stl` | Usefulness rejected. Support cleanup, pin fit, spring return, lock seating, cable/ring clearance, tap wobble and desk grip were never physically qualified. |
 
 ### Reproduce Verification
 ```sh
-./execute.py model/analysis_phone_stand/verification.py --variant v3
+./execute.py model/analysis_phone_stand/verification.py --variant v3-60-nominal
 ```
 
 <a id="attribution"></a>

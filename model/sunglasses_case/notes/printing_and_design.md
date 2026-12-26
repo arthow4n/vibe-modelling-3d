@@ -1,6 +1,7 @@
 # Sunglasses case — reduced interior and accepted E closure
 
-Print `sunglasses_case.stl`. The matching `sunglasses_case.step` uses the same
+The printed case works well. The owner finds the hinges bulky.
+[STEP](../sunglasses_case.step) and [STL](../sunglasses_case.stl) use the same
 open, bed-ready arrangement: body, captive hinged lid, and one separate keeper.
 Both large exterior panels lie on the bed. All dimensions below are millimetres.
 
@@ -20,6 +21,14 @@ The shell is 164 × 84 × 69 mm, excluding hinge/latch projections. Closed overa
 bounds including mechanisms are approximately 164 × 105.82 × 69 mm. Walls and
 exterior panels remain 3 mm thick. Exterior corner radius 10 mm, broad 2 mm
 bottom chamfer and 0.6 mm rounded rims retain the previous comfortable edge treatment.
+
+On 2026-12-26 the owner called out the bulk of the hinges even on this
+successful print. The [source](../sunglasses_case.py) puts the pivot axis
+8.72 mm outside the back wall. Including the 5.6 mm radius, the hinge projects
+**14.32 mm**. The front closure adds another 7.5 mm. Together they increase
+closed depth by about **26%** over the shell alone. These are nominal CAD
+dimensions. Reuse the operating and print evidence without assuming the
+proportions are desirable for another product.
 
 ## E mechanism integration
 
@@ -49,7 +58,7 @@ works well and has no problems; see the accessory record for the report and limi
 
 ## Physical print status
 
-Status reviewed 2026-09-14.
+Print status reviewed 2026-09-14. See the later form feedback above.
 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
