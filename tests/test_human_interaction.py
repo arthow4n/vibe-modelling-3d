@@ -18,16 +18,22 @@ ROOT=Path(__file__).resolve().parents[1]
 def modules():
     sys.path.insert(0,str(ROOT/'model/analysis_phone_stand'))
     try:
-        yield importlib.import_module('human_interaction'),importlib.import_module('verification')
+        # Other products also have a verification.py on their script path.
+        yield (importlib.import_module('human_interaction'),
+               importlib.import_module('model.analysis_phone_stand.verification'))
     finally:
         sys.path.pop(0)
-        for name in ('human_interaction','verification'):
-            sys.modules.pop(name,None)
+        sys.modules.pop('human_interaction', None)
 
 
 @pytest.fixture(scope='module')
 def receipt(modules):
-    return json.loads(modules[1].RECEIPT.read_text())
+    # Exercise replay on *this* Python patch level using a test-only copy of
+    # the stored coordinates. Keep the real record and its identity guard intact.
+    h, v = modules
+    test_record = json.loads(v.RECEIPT.read_text())
+    test_record['tools']['python'] = h.tools()['python']
+    return test_record
 
 
 @pytest.fixture(scope='module')
@@ -134,7 +140,9 @@ def test_optimizer_flags_do_not_supply_evidence(modules,receipt,tmp_path):
     h,v=modules
     modified=copy.deepcopy(receipt)
     path=tmp_path/'report.json'
-    baseline=v.read_receipt('nominal')[2]
+    path.write_text(json.dumps(receipt))
+    baseline=v.read_receipt('nominal',path)[2]
+    assert baseline is not None
     for run in modified['runs']:
         for c in run['candidates']:
             c['endpoint']['solver_terminated']=False
@@ -176,10 +184,18 @@ def test_receipt_identity_missing_malformed_historical_assets_and_candidate(modu
     assert v.read_receipt('nominal',path)[0]==Status.UNKNOWN
 
 
-def test_plan_preserves_physical_unknown_and_finite_search_semantics(modules):
-    _,v=modules
+def test_plan_preserves_physical_unknown_and_finite_search_semantics(modules, receipt, tmp_path, monkeypatch):
+    h,v=modules
     with pytest.raises(TypeError):v.make_plan()
     with pytest.raises(ValueError):v.make_plan('v3-60-scale-0.9')
+    if h.tools() != json.loads(v.RECEIPT.read_text())['tools']:
+        assert v.read_receipt('nominal') == (Status.UNKNOWN, 'Native tool identity differs from receipt', None)
+        report=v.make_plan('v3-60-nominal').evaluate()
+        assert all(q['status']=='UNKNOWN' for r in report['requirements'] for q in r['questions'])
+    path=tmp_path/'current.json'
+    path.write_text(json.dumps(receipt))
+    read=v.read_receipt
+    monkeypatch.setattr(v, 'read_receipt', lambda name: read(name, path))
     for variant in v.VARIANTS:
         report=v.make_plan(variant).evaluate()
         questions={q['id']:q['status'] for r in report['requirements'] for q in r['questions']}

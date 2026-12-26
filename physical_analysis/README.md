@@ -480,10 +480,15 @@ For a demonstrated direct-factorization memory limit, `FebioBackend` also
 accepts a typed `FgmresILUT` configuration. All six numerical controls are
 required: maximum and restart iterations, relative and absolute linear tolerances,
 ILUT maximum fill and drop tolerance. They are retained in the request/native
-provenance; failed linear iteration remains a native failure. Explicit restart
-bounds the Krylov workspace and is separate from the total iteration limit.
+provenance. A failed linear solve can trigger a smaller step. Read the
+warnings and retry count alongside the final status, contact path and
+resolution. On the two-block qualification, 4.13.0.32f11dd16 recovered after
+262 retries under the old negative control. The unmodified native solver's
+failure test now deliberately requests sub-precision residuals. The positive
+comparisons and the archived plugin test keep their original settings.
+Explicit restart bounds the Krylov workspace independently of total iterations.
 
-The installed 4.13 build rejects MKL's corrected nondefault-restart parameters
+The historical 4.13.0.3ef378562 build rejects MKL's corrected nondefault-restart parameters
 before iterating. The narrowly pinned [native correction and build recipe](experiments/febio_fgmres/README.md)
 uses FEBio's official plugin API and leaves the original runtime unchanged. Its
 same-mesh contact/open-gap/failure controls qualify the correction, not full-case
@@ -513,6 +518,14 @@ record the downloaded archive hash and actual version. Native executable and
 core/mechanics/numerics library hashes are recorded in results. No Python
 dependency or new environment manager is needed. The `.inp` retained with a
 FEBio case is the shared mesh deck; `.feb` is its actual native solve input.
+
+Run `uv run --locked pytest -q -rs tests/test_febio*.py` to see which native
+tests ran. The ordinary cloud setup omits this external runtime and the
+[build-specific restart plugin](experiments/febio_fgmres/README.md).
+Absent optional tools cause explicit skips. Set `FEBIO_RUNTIME` and, for the
+corrected solver only, `FEBIO_RESTART_PLUGIN` to require them. An explicit
+broken configuration fails. The parallel comparison needs at least two
+admitted CPUs. A skipped test supplies no qualification.
 
 For long contact runs, `python -m physical_analysis.progress RUN` reads compact
 native accepted-increment records and converts recent progress to actual

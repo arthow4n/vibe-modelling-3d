@@ -218,6 +218,30 @@ def summarize(directory,case,meshes,selections):
     return metrics,history
 
 
+def solver_warnings(log):
+    """Keep the text inside FEBio's warning boxes and expose cutbacks."""
+    messages = []
+    lines = iter(log.splitlines())
+    for line in lines:
+        if 'WARNING' not in line.upper():
+            continue
+        message = line.strip()
+        if message.strip('* ').upper() == 'WARNING' and message.startswith('*'):
+            box = []
+            for row in lines:
+                body = row.strip().strip('*').strip()
+                if not body:
+                    break
+                box.append(body)
+            if box:
+                message = ' '.join(box)
+        messages.append(message)
+    retries = log.count('Retrying time step')
+    if retries:
+        messages.append(f'FEBio retried {retries} time step attempts. Review rejected increments in solver.log.')
+    return list(dict.fromkeys(messages))
+
+
 def main(directory, *, postprocess_only=False):
     case=json.loads((directory/'case.json').read_text())
     r=AnalysisResult(case['name'],'failed',assumptions=[
@@ -276,7 +300,7 @@ def main(directory, *, postprocess_only=False):
         log=(directory/'solver.log').read_text(errors='replace')
         if plugin is not None and hashlib.sha256(Path(plugin['path']).read_bytes()).hexdigest()!=plugin['sha256']:
             raise ValueError('FEBio restart plugin changed during the native solve')
-        r.warnings=list(dict.fromkeys(line.strip() for line in log.splitlines() if 'WARNING' in line.upper()))
+        r.warnings=solver_warnings(log)
         version=re.search(r'version (4\.\S+)',log);r.provenance['version']=version[1] if version else 'unknown'
         if code or 'N O R M A L   T E R M I N A T I O N' not in log:
             r.errors.append(f'FEBio failed or did not finish (exit {code}); see solver.log')

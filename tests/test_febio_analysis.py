@@ -1,6 +1,8 @@
 """Qualify the concrete alternate contact route, including native output semantics."""
 from dataclasses import replace
 import json
+import os
+from pathlib import Path
 import numpy as np
 import pytest
 import cadquery as cq
@@ -8,6 +10,24 @@ from physical_analysis import AnalysisCase,Material,Region
 from physical_analysis.backends.febio import FebioBackend
 from physical_analysis.backends.tet10_strain import Tet10GreenStrain
 from test_physical_analysis import beam,contact_case,MATERIAL
+
+
+# Only the external runtime is optional. An explicit but broken installation
+# must fail, as must any failed solve, just as when qualifying CalculiX.
+native_febio = pytest.mark.skipif(
+    not any(key in os.environ for key in ('FEBIO_RUNTIME', 'FEBIO_COMMAND', 'FEBIO_RESTART_PLUGIN'))
+    and not Path(FebioBackend().environment()['FEBIO_COMMAND']).exists(),
+    reason='Optional FEBio is absent. Set FEBIO_RUNTIME to qualify external contact solves.')
+
+
+def test_native_warnings_retain_the_message_and_distinguish_retries():
+    from physical_analysis.backends.febio_worker import solver_warnings
+    banner = '***\n *  WARNING  *\n * No force acting *\n * on the system. *\n ***\n'
+    log = 2*banner + 'WARNING unusual step\n' + 2*'Retrying time step. Retry attempt 1\n'
+    messages = solver_warnings(log)
+    assert messages[:2] == ['No force acting on the system.', 'WARNING unusual step']
+    assert len(messages) == 3 and '2 time step' in messages[2]
+    assert solver_warnings('N O R M A L   T E R M I N A T I O N') == []
 
 
 def test_tet10_green_strain_rigid_rotation_and_affine_extension():
@@ -22,6 +42,7 @@ def test_tet10_green_strain_rigid_rotation_and_affine_extension():
         recovery.principal(displacement(np.diag((-1,1,1))))
 
 
+@native_febio
 @pytest.mark.parametrize('two_pass',[False,True])
 def test_febio_contact_onset_open_gap_cycle_and_penalty_quality(tmp_path,two_pass):
     backend=FebioBackend(two_pass=two_pass)
@@ -80,6 +101,7 @@ def test_febio_contact_onset_open_gap_cycle_and_penalty_quality(tmp_path,two_pas
     assert r.metrics['max_penetration_mm']>.00001
 
 
+@native_febio
 def test_febio_bending_contact_recovery_and_strain_screen(tmp_path):
     c=beam(mesh=1.5,nonlinear=True)
     c.parts['beam'].material=Material('provisional',1200,.3,'Deliberately low screen',.00001)
@@ -106,7 +128,7 @@ def test_febio_bending_contact_recovery_and_strain_screen(tmp_path):
     assert archived['provenance']['native_input_sha256']==r.provenance['native_input_sha256']
 
 
-@pytest.mark.parametrize('backend',[None,FebioBackend()])
+@pytest.mark.parametrize('backend',[None,pytest.param(FebioBackend(), marks=native_febio)])
 def test_union_master_keeps_independent_obstacle_motion(tmp_path,backend):
     c=contact_case()
     c.parts['floor'].shape=cq.Workplane('XY').box(2,4,1,centered=False).translate((-1,-1,-1))
@@ -144,15 +166,19 @@ def test_febio_environment_respects_admitted_budget(monkeypatch):
     assert FebioBackend().environment()['OMP_NUM_THREADS']=='1'
 
 
+@native_febio
 def test_febio_parallel_contact_matches_serial(tmp_path):
-    from execution.resources import lease
+    from execution.resources import cpu_capacity, lease
+    available = min(4, cpu_capacity())
+    if available < 2:
+        pytest.skip('Parallel FEBio qualification needs at least two admitted CPUs')
     def solve(name,budget,source=None):
         with lease(budget):
             c=contact_case(.02)
             c.contacts[0]=replace(c.contacts[0],discretization='surface_to_surface')
             return c.run(tmp_path/name,backend=FebioBackend(two_pass=True),mesh_from=source).require_completed()
     serial=solve('serial',1)
-    parallel=solve('parallel',4,tmp_path/'serial')
+    parallel=solve('parallel',available,tmp_path/'serial')
     for field in ('max_penetration_mm','max_abs_principal_strain'):
         assert parallel.metrics[field]==pytest.approx(serial.metrics[field],rel=1e-5,abs=1e-8)
     assert parallel.metrics['peak_motion_force_N']['BC2']==pytest.approx(serial.metrics['peak_motion_force_N']['BC2'],rel=1e-5)

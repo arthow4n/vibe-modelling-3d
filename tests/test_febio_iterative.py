@@ -8,6 +8,7 @@ import xml.etree.ElementTree as ET
 import pytest
 from physical_analysis.backends.febio import FebioBackend, FgmresILUT
 from model.dental_travel_case.retention_febio_solver_qualification import options, run_comparison
+from test_febio_analysis import native_febio
 
 
 @pytest.mark.parametrize('field,value', [('max_iterations',True),('restart_iterations',0),
@@ -23,7 +24,12 @@ PLUGIN=Path(os.environ.get('FEBIO_RESTART_PLUGIN',
     '~/.local/opt/febio-fgmres-restart-3ef378562-headers-qualified/libfgmres_restart_checked.so')).expanduser()
 
 
-@pytest.mark.parametrize('plugin',[None,PLUGIN],ids=['native150','corrected30'])
+@native_febio
+@pytest.mark.parametrize('plugin', [
+    None, pytest.param(PLUGIN, marks=pytest.mark.skipif(
+        'FEBIO_RESTART_PLUGIN' not in os.environ and not PLUGIN.exists(),
+        reason='Optional ABI-specific correction absent. Set FEBIO_RESTART_PLUGIN to qualify it.'))
+], ids=['native150','corrected30'])
 def test_native_ilut_matches_direct_and_rejects_insufficient_iterations(tmp_path,plugin):
     results=run_comparison(tmp_path,plugin=plugin)
     direct=results['direct'].require_completed()

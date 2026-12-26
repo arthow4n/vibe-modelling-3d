@@ -286,9 +286,11 @@ def test_native_qualification_accepts_slow_success_without_deadline(monkeypatch)
 
 
 def test_native_and_watchdog_threads_use_allocated_cpu_set(tmp_path):
+    from execution.resources import cpu_capacity
     source=tmp_path/'affinity.py'
     source.write_text('import os,psutil,numpy as np\na=np.ones((256,256));a@a\nexpected={int(v) for v in os.environ["ENGINEERING_AFFINITY"].split(",")}\nassert all(os.sched_getaffinity(t.id)==expected for t in psutil.Process().threads())\n')
-    assert call(source,'--strategy','preinitialized','--threads','2').returncode==0
+    result = call(source, '--strategy', 'preinitialized', '--threads', str(min(2, cpu_capacity())))
+    assert result.returncode == 0, result.stderr
 
 
 def test_external_editable_imports_are_fresh_and_trace_disable_is_per_request(tmp_path,monkeypatch):

@@ -71,14 +71,17 @@ def test_double_precision_mesh_contract(tmp_path):
 
 def test_explicit_threads_override_inherited_single_thread_environment(monkeypatch):
     import physical_analysis.backends.polyfem as module
+    from execution import resources
     monkeypatch.setattr(module,'runtime_environment',lambda:dict(OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1'))
     for n in (1,2,4,8,16):
         backend=PolyfemBackend(IPCSettings(threads=n));env=backend.environment()
         assert env['OMP_NUM_THREADS']==env['OPENBLAS_NUM_THREADS']==str(n)
-    monkeypatch.setattr(module.os,'sched_getaffinity',lambda _:set(range(16)))
+    # The backend sees admitted capacity, also limited by cgroup quotas.
+    monkeypatch.setattr(resources, 'inherited_budget', lambda: None)
+    monkeypatch.setattr(resources, 'cpu_capacity', lambda: 16)
     assert PolyfemBackend().threads==8
-    monkeypatch.setattr(module.os,'sched_getaffinity',lambda _:set(range(2)))
-    assert PolyfemBackend().threads==1  # default shared CPU budget is 50%
+    monkeypatch.setattr(resources, 'cpu_capacity', lambda: 1)
+    assert PolyfemBackend().threads==1
     for invalid in (0,-1,True,2.5):
         with pytest.raises(ValueError,match='thread count'):IPCSettings(threads=invalid)
 
