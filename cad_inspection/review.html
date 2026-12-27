@@ -59,6 +59,8 @@ header .upper{display:flex;gap:9px;align-items:center;color:var(--green);margin-
 #travel{margin:9px 0;font-weight:650}
 #travel label{font-variant-numeric:tabular-nums;margin:5px 0}
 #travel small{font-weight:420}
+#play{min-width:56px}
+#flags button{margin-top:5px;background:#fff2df;color:#81390b;border-color:#e6c399}
 #sample{margin-bottom:5px}
 #ticks{display:flex;justify-content:space-between;margin:0 6px 6px}
 #ticks i{width:7px;height:7px;background:#156a5c;border-radius:4px}
@@ -132,9 +134,18 @@ footer code{display:block;margin-top:6px}
     <button id="next" class="small" aria-label="Next view">→</button></div></div>
   <div id="steps"></div>
   <div id="travel" hidden>
-    <label id="position" for="input"></label>
+    <div class="row between">
+      <label id="position" for="input"></label>
+      <div id="timing" class="row" hidden>
+        <button id="play" class="primary small">Play</button>
+        <select id="speed" class="small" aria-label="Playback speed">
+          <option value="0.25">¼×</option><option value="0.5">½×</option><option value="1">1×</option>
+        </select>
+      </div>
+    </div>
     <input id="input" type="range" min="0" step="1">
     <small>Recorded positions · drag or use the arrow keys</small>
+    <div class="row" id="flags"></div>
   </div>
   <p id="purpose"></p>
   <label id="capOption" hidden><input type="checkbox" id="cap">CAD cutaway</label>
@@ -379,7 +390,10 @@ function resize(){
   w=canvas.clientWidth;h=canvas.clientHeight;
   if(!w||!h)return;
   dpr=Math.min(devicePixelRatio||1,2.5);
-  for(const c of [canvas,overlay]){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+  const width=Math.round(w*dpr),height=Math.round(h*dpr);
+  for(const c of [canvas,overlay])if(c.width!==width||c.height!==height){
+    c.width=width;c.height=height
+  }
   pen.setTransform(dpr,0,0,dpr,0,0);
   gl.viewport(0,0,canvas.width,canvas.height);draw();
 }
@@ -625,7 +639,34 @@ function showCurrent(){
     list.scrollTop=b.offsetTop-list.offsetTop-(list.clientHeight-b.offsetHeight)/2;
   }
 }
-function selectScene(n,i,force3D=false){
+// Follow recorded time, including irregular steps. A slow display can
+// skip frames. The slider and check links always visit the exact samples.
+let playback=null;
+function pause(){
+  if(playback!==null)cancelAnimationFrame(playback);
+  playback=null;
+  $('play').textContent='Play';
+}
+$('play').onclick=()=>{
+  if(playback!==null)return pause();
+  const group=groups[index],last=group.length-1;
+  if(position===last)selectScene(index,0);
+  const units=scene.series.units==='ms'?1:1000;
+  const start=performance.now(),first=scene.series.value,speed=Number($('speed').value);
+  const tick=now=>{
+    const time=first+(now-start)*speed/units;
+    let i=position;
+    while(i<last&&group[i+1].series.value<=time)i++;
+    if(i!==position)selectScene(index,i,{playing:true});
+    if(i===last)pause();else playback=requestAnimationFrame(tick);
+  };
+  $('play').textContent='Pause';
+  playback=requestAnimationFrame(tick);
+};
+$('speed').onchange=pause;
+document.addEventListener('visibilitychange',pause);
+function selectScene(n,i,{force3D=false,playing=false}={}){
+  if(!playing)pause();
   $('linkWarning').hidden=true;
   const last=scene?.evidence,previous=last?.samples?.[step],original=scene;
   const group=groups[n],keep=!!original&&(index===n||group[0].peers?.includes(original));
@@ -643,9 +684,21 @@ function selectScene(n,i,force3D=false){
   $('travel').hidden=!scene.series;
   if(scene.series){
     const t=scene.series;
+    $('timing').hidden=drawing||!['ms','s'].includes(t.units);
     $('input').max=group.length-1;$('input').value=i;
     $('position').textContent=t.parameter+' · '+t.value+' '+t.units;
     $('input').setAttribute('aria-valuetext',$('position').textContent);
+    if(!group.includes(original)){
+      $('flags').replaceChildren();
+      for(const status of ['failed','inconclusive']){
+        const j=group.findIndex(s=>s.evidence?.pair?.status===status);
+        if(j<0)continue;
+        const text='First '+status+' check at '+group[j].series.value+' '+t.units;
+        const b=label('button',text);
+        b.className='small';b.onclick=()=>selectScene(n,j);
+        $('flags').append(b);
+      }
+    }
   }
   const ev=scene.evidence;
   step=!drawing&&ev?.moving&&last?.parameter===ev.parameter&&last?.units===ev.units&&
@@ -677,7 +730,7 @@ function selectScene(n,i,force3D=false){
   }
   refreshParts();partList();
   if(!keep)camera();
-  resize();feedback();draw();
+  resize();feedback();
 }
 $('view').onchange=()=>{camera();draw()};
 $('prev').onclick=()=>selectScene(index-1);
@@ -701,7 +754,7 @@ function resetView(){
   measuring=false;$('measure').setAttribute('aria-pressed','false');
   $('finish').checked=false;$('arrows').checked=true;scene=null
 }
-$('reset').onclick=()=>{resetView();selectScene(index,undefined,true)};
+$('reset').onclick=()=>{resetView();selectScene(index,undefined,{force3D:true})};
 function orbit(x,y){
   function rotate(axis,angle){
     const a=axes[axis],co=Math.cos(angle),si=Math.sin(angle);
@@ -722,6 +775,7 @@ function pos(e){
   const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];
 }
 canvas.onpointerdown=e=>{
+  pause();
   canvas.setPointerCapture(e.pointerId);fingers.set(e.pointerId,pos(e));
   click=fingers.size===1&&e.button===0&&!e.shiftKey?pos(e):null;
 };
@@ -759,7 +813,7 @@ function openView(){
   resetView();
   if(glProgram)drawing=false;
   if(n<0)selectScene(0);
-  else selectScene(n,groups[n].findIndex(s=>s.name===name),at!==null);
+  else selectScene(n,groups[n].findIndex(s=>s.name===name),{force3D:at!==null});
   let warning='';
   if(name!==null&&n<0)warning='Linked view unavailable. Showing the first view.';
   else if(at!==null){

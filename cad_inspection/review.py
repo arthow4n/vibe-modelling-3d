@@ -189,8 +189,10 @@ def build(source, subject, shown, inspections, retained):
         data['fallback'] = b64encode(image).decode()
     payload = json.dumps(data, ensure_ascii=True, allow_nan=False, separators=(',', ':'))
     # Never parse model names, part labels, or commentary as markup or code.
-    revision = hashlib.sha256(payload.encode()).hexdigest()[:12]
-    contents = TEMPLATE.read_text().replace('REVIEW_ID', revision).replace(
+    # A revision identifies both the recorded poses and how they are shown.
+    template = TEMPLATE.read_text()
+    revision = hashlib.sha256((template+'\0'+payload).encode()).hexdigest()[:12]
+    contents = template.replace('REVIEW_ID', revision).replace(
         'REVIEW_DATA', payload.replace('<', r'\u003c'))
     details = dict(revision=revision, scenes=[s['name'] for s in scenes], unique_meshes=len(meshes))
     if inspections and len(views) < len(scenes):

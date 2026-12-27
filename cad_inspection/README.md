@@ -300,6 +300,11 @@ the samples, including the failures. It does not infer a hand motion.
   just these input values on the board. The browser and full report
   keep every sample. `--compare drive --summary` keeps all
   checks, errors and chosen stills in the console. No interpolated poses.
+- A series timed in `ms` or `s` has **Play** in 3D. Use real sample times,
+  including pauses. The browser may skip frames to keep pace. Drag to
+  any recorded position or jump to the first failed or inconclusive pair
+  check. For a prescribed sequence without timing, keep the actual input
+  (angle, distance or step) on the slider.
 - Compare two ways the same action could go. For example, [let go of a lid](../physical_analysis/README.md#what-happens-when-you-let-go)
   with its joint free, then with the angle fixed. The [example](../examples/hinge_release.py)
   turns the dynamics result directly into poses. Use the same explicit
