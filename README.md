@@ -9,9 +9,9 @@ design, tests it and brings back the views, files and recommendation.
 
 ## On the bench
 
-**Comparing three filament samples.** A first pass left too little room
-for a thumb. [See how the card lifts its own edge](model/swatch_palette/README.md)
-and [compare the alternatives](model/swatch_palette/pickup.svg).
+**Comparing three filament samples.** [Press the middle card](https://arthow4n.github.io/vibe-modelling-3d/reviews/palette.html#view=lift-01)
+and watch the edge rise. [See the tradeoff](model/swatch_palette/README.md)
+against a simple shelf.
 **Packing for the sink.** Can the brush and tube come out separately?
 Start with the [contents](model/dental_travel_case/notes/README.md#measured-items-and-user-intent)
 and [what happened in use](model/dental_travel_case/notes/m1.md#full-box-print-feedback--2026-10-15).
@@ -23,6 +23,7 @@ Open a model in the browser. Where available, tap a surface and choose
 
 | Review | Subject | What to look for | Views |
 | --- | --- | --- | --- |
+| [Swatch palette](https://arthow4n.github.io/vibe-modelling-3d/reviews/palette.html) | Desk tool | Press the back of a loose card, get a thumb underneath and try lifting. Compare a misplaced press and a slippery grip. | [Three samples](docs/images/palette.png) |
 | [The failed recessed lock](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-lock.html#view=drive-06) | Failed print trial | A 13 mm gauge meets the rim. The pink circle tests clearance. The slider positions were imposed, so this replay cannot show a hand driving it. | [Exterior](docs/images/outside.png) · [Section](docs/images/seated.png) |
 | [Lift or tip?](https://arthow4n.github.io/vibe-modelling-3d/reviews/hinge-release.html#view=fixed-02) | Sunglasses case | Two hinge assumptions change which half moves first. Compare the front edge 60 ms after release. | [Stiff hinge](docs/images/fixed.png) · [Free hinge](docs/images/free.png) |
 | [Tap or press?](https://arthow4n.github.io/vibe-modelling-3d/reviews/press-581a3afee775.html) | Contact simulation | The same 3 mm target gives two outcomes. Inspect how speed changes the rocking motion after release. | [Tap](docs/images/tap.png) · [Slow press](docs/images/press.png) |
@@ -53,7 +54,7 @@ no separate trial applies. [Status definitions](.agents/skills/cadquery-3d-desig
 
 | Model and instructions | Sample | Finished object | Decision | Files |
 | --- | --- | --- | --- | --- |
-| [Swatch palette](model/swatch_palette/README.md) | No | No | Three cards side by side. Press one to reach under its edge. | [Pickup comparison](model/swatch_palette/pickup.svg) · [Sizing](model/swatch_palette/sizing.py) |
+| [Swatch palette](model/swatch_palette/README.md) | No | No | Three cards side by side. Try the pickup simulation first. | [STEP](https://arthow4n.github.io/vibe-modelling-3d/files/swatch_palette.step) [STL](https://arthow4n.github.io/vibe-modelling-3d/files/swatch_palette.stl) · [3D](https://arthow4n.github.io/vibe-modelling-3d/reviews/palette.html) · [Comparison](model/swatch_palette/pickup.svg) |
 | [Dental travel case](model/dental_travel_case/README.md) | Failed hand trial | On hold | Do not print the inset design. The slider was unusable. The older rotary teeth broke. | [Failure](model/dental_travel_case/notes/inset_mini.md#physical-feedback) · [Credits](model/dental_travel_case/notes/provenance.md) |
 | [Pixel 11 Pro XL case V10](model/pixel_11_pro_xl_case/README.md) | V9 PETG tested | V10 unknown | Check the TPU socket and PETG lock together first. | [Socket STEP](model/pixel_11_pro_xl_case/covered_trial.step) [STL](model/pixel_11_pro_xl_case/covered_trial.stl) · [Lock STEP](model/pixel_11_pro_xl_case/covered_pair.step) [STL](model/pixel_11_pro_xl_case/covered_pair.stl) · [Credits](model/pixel_11_pro_xl_case/README.md#attribution) |
 | [U-lock rings](model/biltema_lock_ring/README.md) | 8.5 mm worked | 8.3 mm unknown | Preserve full lock travel. Avoid the tight 8.8 mm grip. | [8.5 STEP](model/biltema_lock_ring/grip_85.step) [STL](model/biltema_lock_ring/grip_85.stl) · [8.3 STEP](model/biltema_lock_ring/grip_83.step) [STL](model/biltema_lock_ring/grip_83.stl) · [Credits](model/biltema_lock_ring/README.md#attribution) |

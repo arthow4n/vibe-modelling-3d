@@ -2,34 +2,77 @@ name: Publish 3D reviews
 on:
   push:
     branches: [master]
-    paths: ['docs/**', 'README.md', 'model/**', '.github/workflows/pages.yml']
+    paths:
+      - docs/**
+      - README.md
+      - model/**
+      - .github/workflows/pages.yml
+      - .agents/setup.sh
+      - .codex/skills/orca-slicer-printability/profiles/**
+      - '*.py'
+      - pyproject.toml
+      - uv.lock
+      - execution/**
+      - cad_inspection/**
+      - assembly_geometry/**
+      - physical_analysis/**
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  publish:
+  build:
     if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.agents/setup.sh
+            /.codex/skills/orca-slicer-printability/profiles/
+            /assembly_geometry/
+            /cad_inspection/
+            /docs/
+            /execution/
+            /physical_analysis/
+            /product_verification/
+            /model/filament_archive_swatch/filament_archive_swatch.scad
+            /model/filament_swatch_box_study/study.py
+            /model/filament_swatch_box_study/swatch_reference.py
+            /model/filament_swatch_box_study/card_base_test.py
+            /model/swatch_palette/
+      - name: Check both inventories before modelling
+        run: node docs/build-index.mjs --check
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.14.0'
+          enable-cache: true
+      - name: Install the repository CAD environment and verified slicer
+        run: bash .agents/setup.sh
+      - name: Check the designs and publish matching CAD, reviews and catalog
+        run: node docs/build-index.mjs --build
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: docs
+
+  publish:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          sparse-checkout: docs
-          persist-credentials: false
-      - name: Build the model and review index from the catalog
-        run: node docs/build-index.mjs
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
-        with:
-          path: docs
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: deploy
