@@ -16,8 +16,9 @@ validation.
 
 Open the **current** `review_image.path` to judge the silhouette, footprint,
 proportions and reach. For a plain model it shows four angles. Named views give
-one panel each, in order, at one physical scale. They frame the whole subject
-unless the view requests a detail region. The shaded panels use pixel padding.
+one panel each, in order. Whole objects share one physical scale. Explicit
+`Frame` regions fill their panels, with any enlargement marked relative to
+the smallest scale on the board. The shaded panels use pixel padding.
 [Series](#try-a-whole-action) keep a common centre across poses. Try an
 assembly with its contents and surroundings before spending time on details.
 For close fits, dimensions or annotations use the CAD drawings below.
@@ -64,6 +65,44 @@ or legacy `show_object` calls. Use distinct names. Six-digit hex colors carry
 through, surfaces are opaque. A selected `result` excludes other shown objects.
 Named inspections use the specified components, cameras and colors. They may
 show different assemblies entirely. Review files are never manufacturing inputs.
+
+## Compare before detailing
+
+Put rough alternatives on the **same datum**. Give each the same contents
+and camera. Use one explicit world region big enough for all of them to keep
+the background fixed. In the interactive review, switching between ordinary
+views with the same region, camera and section preserves the orbit, zoom,
+free cut and hidden parts. Hide the contents once to compare inside. Change
+views to clear measurements. **Reset** restores the starting view.
+
+For example, try the same stack under a shelf. This is a space claim only.
+Run `./evaluate_model.py /path/to/rough.py --inspect all --review --summary`.
+
+```python
+from functools import partial
+import cadquery as cq
+from cad_inspection import Camera, Frame, Inspection, Region, View
+
+view = View(Camera((1, -2, .11)), frame=Frame(Region((-55, -35, 0), (55, 35, 100))),
+            colors=(('stack', '#c2855c'), ('shelf', '#648787')))
+result = cq.Workplane().box(80, 50, 30, centered=(True, True, False))
+upright = result.rotate((0, 0, 0), (0, 1, 0), 90).translate((-15, 0, 40))
+shelf = cq.Workplane().box(110, 70, 10).translate((0, 0, 95))
+
+def look(name, shape):
+    scene = cq.Assembly(name='study').add(shape, name='stack').add(shelf, name='shelf')
+    return Inspection(scene, view, purpose='Can you lift a card out?', title=name)
+
+inspections = {name: partial(look, name, shape)
+               for name, shape in [('Flat', result), ('Upright', upright)]}
+```
+
+Standing the cards up saves 50 mm of width but leaves only 10 mm overhead.
+Try the actual withdrawal path before committing to a holder. To compare a
+detail, reuse a second, smaller frame across the alternatives.
+For a [card display](../model/postcard_display/README.md)
+the loaded front view hides nearly every difference. The empty and side views
+reveal the backing height, footprint and silhouette.
 
 ## Run a view
 

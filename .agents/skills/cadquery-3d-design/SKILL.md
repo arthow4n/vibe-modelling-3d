@@ -17,9 +17,11 @@ matching parts and actual print feedback. Recover the reason for an old
 dimension before inheriting it. [Earlier examples](references/reusable-model-lessons.md)
 are useful when the same physical relationship recurs.
 
-Imagine a short demonstration. What does the person do today, what changes
-with this object, what has to be in the scene to tell? Include the loaded,
-parked and handled states that matter. Identify which missing measurement or
+Imagine demonstrating the improvement to someone who has never seen the
+design. Show what they do today, then the new action. Include loading,
+putting away and the moments when hands are full. If the best argument
+for it is how the mechanism works, look again for the benefit to the person.
+Identify which missing measurement or
 choice could actually reverse the design. Ask only for those you cannot
 recover, reasonably bound or decide under authorization. Parameterize the rest.
 
@@ -39,10 +41,11 @@ obvious or hardest action** the most attention. A clean render of the final
 state can hide both impossible assembly and a baffling control.
 
 - [Shape and use](references/design-decisions.md#whole-object-form-and-handling).
-  Look at the whole object in one finish from the user's side, with the held
-  item, surroundings and room to act. Can you see why you would want it,
-  how to pick it up and how to tell its state? Inspect proportions and bulk
-  again after packaging the mechanism.
+  Start outside, in a single finish, from the user's side. Hide the labels,
+  instructions and cutaways. What would you actually try first? Does that
+  work? Judge the shape with the contents and when empty. Compare again
+  with the first sketch after packaging the mechanism. If its character
+  or convenience has gone, change the layout before polishing the surfaces.
 - [Operation](references/design-decisions.md#deterministic-motion-and-interface-checks).
   Start from what the person can actually touch. Move their input, account
   for the opposing support and follow what happens to the rest. Try a short
@@ -55,10 +58,10 @@ state can hide both impossible assembly and a baffling control.
   a large part. For [hinges](references/print-in-place-hinges.md) include
   protrusion, play, print orientation and the open sweep.
 
-Keep iterating while the representation exposes a consequential problem.
 When changing the design, retry the same action and check what the change
-displaced. If no version is worth making yet, say so and address the reason
-within scope. Do not send an avoidable failure to the printer.
+displaced. If success requires coaching, a trick grip or another part to undo
+an earlier compromise, try a different principle. You can reject a bad design
+without proving it impossible. Do not send an avoidable failure to the printer.
 
 ## Headless operation
 

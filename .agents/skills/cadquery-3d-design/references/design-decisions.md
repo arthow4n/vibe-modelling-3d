@@ -49,14 +49,15 @@ cannot tell you whether it should be tall.
 Use the [SVG discussion preference](user-preferences.md#proposal-workflow).
 Keep useful editable drawings under the object's `renders/concepts/`, link
 the current comparison, state what is schematic. When depth matters, try
-simple solids with real datums. One [review](../../../../cad_inspection/README.md#review-in-chat)
+simple solids with real datums. One [review](../../../../cad_inspection/README.md#compare-before-detailing)
 can compare several assemblies without building any manufacturing exports.
 Inspect the image. Compare the same view in a single finish and without
 arrows first. Then reveal interiors or distinguish parts by colour.
 
-Look for the strongest reason to **discard the preferred design**. Give a
-simpler alternative equal space and the same constraints. A good comparison
-can change your mind. The [charger holder](../../../../model/macbook_charger_holder/notes/README.md)
+Look for the strongest reason to **discard the preferred design**. Try
+omitting a part or an action. Try using something the person already does.
+Give the strongest rival the same constraints and level of finish.
+The [charger holder](../../../../model/macbook_charger_holder/notes/README.md)
 uses the ordinary cable wraps to retain both cable ends. Removing a part from
 the [slider study](../../../../model/dental_travel_case/notes/inset_mini.md#reaching-the-slider)
 also removed an accessible pad. Count the resulting user actions and awkward
@@ -74,19 +75,31 @@ where they reveal different problems.
 | Silhouette, plan and end section | Extra space caused by joints, feet, handles, ribs or swing. A seam cutting through a grip, misaligned surfaces, an accidental ledge or a sharp rim. |
 | Where it lives, with nearby objects | No room for cable bends, wiping, a tool or a natural wrist position. A part has to be removed or set down without anywhere to put it. |
 
-Decide what the eye should see first. Give the main volume, openings, edges
-and transitions a coherent relationship. Use a seam to explain how parts come
-apart, a shadow line to accommodate a plausible offset, or a change of finish
-to signal touch. Remove an unexplained cut or projection before decorating it.
+Decide what the eye should see first. In the [postcard displays](../../../../model/postcard_display/README.md)
+the picture can rightly dominate. The side view reveals how different the
+supports are. Try a silhouette at thumbnail size, then inspect the surfaces
+obliquely for lumps, abrupt changes of curvature, accidental tangencies or
+slivers. Align seams and transitions with the main form. Use a seam to explain
+how parts come apart or a change of finish to signal touch. Remove an
+unexplained projection before decorating it. Preserve deliberate expression.
 A large radius can cost bed support. Rework the transition or orientation.
 [Signifiers](https://jnd.org/signifiers-not-affordances/) ·
 [Principles of good design](https://www.vitsoe.com/us/about/good-design).
 
-Try the ordinary grasp before adding a scoop. Compare reaching in with one
+Start with the unmodified use gesture. Try the ordinary grasp before adding
+a scoop. Compare reaching in with one
 item and many. Check whether a grip permits **separation** or just pickup.
 Account for a hand hiding the control while using it. Can the user recognize
 a partial operation and recover without a tool or a third hand? Does operating
-a catch itself defeat the grasp?
+a catch itself defeat the grasp? A section explaining how a latch works
+cannot rescue a control that gives no purchase from the outside.
+
+Return to the first view after adding real walls, joints, supports and
+clearances. Keep the surroundings and camera fixed. Did the sleek case
+gain a second silhouette along its spine? Does the control now disappear
+under the gripping hand? If the useful or appealing part of the idea was
+lost, revisit the architecture. A preference for the sketch only applies to
+what it showed.
 
 ## Pre-CAD concept screen
 

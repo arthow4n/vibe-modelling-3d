@@ -194,9 +194,18 @@ let glProgram, u={}, scene, step, index=0, items=[], axes, center, size, scale, 
 let w,h,dpr, min,max, fit, drawing=false, measuring=false, marks=[], flip=1, clip=null;
 const hidden = new Set();
 const groups=[];
+// A shared world window deliberately aligns alternatives. Keep the camera,
+// clipping scale and visible context for a direct comparison.
+const comparisons=new Map();
 for(const s of model.scenes){
   if(s.series&&groups.at(-1)?.[0].series?.name===s.series.name)groups.at(-1).push(s);
   else groups.push([s]);
+  if(s.frame&&!s.series){
+    const key=JSON.stringify([s.frame,s.axes,s.section,s.plane]);
+    if(!comparisons.has(key))comparisons.set(key,[]);
+    s.peers=comparisons.get(key);
+    s.peers.push(s);
+  }
 }
 let position=0;
 
@@ -299,11 +308,11 @@ function motion(s,part){
   const e=s.evidence;
   return e?.moving===part.name?e.matrices:null;
 }
-function bounds(parts){
+function bounds(parts,owner){
   const points=[];
   for(const part of parts){
     const {low,high}=model.meshes[part.mesh];
-    for(const m of motion(scene,part)||[null])for(let n=0;n<8;n++){
+    for(const m of motion(owner,part)||[null])for(let n=0;n<8;n++){
       points.push(transform(m,low.map((a,i)=>n&(1<<i)?high[i]:a)));
     }
   }
@@ -319,7 +328,7 @@ function box(points){
 const parts=()=> $('cap').checked?scene.cut:scene.parts;
 function frame(useRegion=false){
   const points=groups[index].flatMap(s=>useRegion&&s.frame||
-    bounds(($('cap').checked?s.cut:s.parts).filter(p=>!hidden.has(p.name))));
+    bounds(($('cap').checked?s.cut:s.parts).filter(p=>!hidden.has(p.name)),s));
   const [a,b]=box(points);
   center=add(a,b).map(x=>x/2);
   fit=axes.slice(0,2).map(dir=>{
@@ -604,7 +613,7 @@ function showCurrent(){
 }
 function selectScene(n,i=0){
   const last=scene?.evidence,previous=last?.samples?.[step],original=scene;
-  const group=groups[n],scrub=group.length>1&&!!original&&index===n;
+  const group=groups[n],keep=!!original&&(index===n||group[i].peers?.includes(original));
   scene=group[i];index=n;position=i;
   $('travel').hidden=!scene.series;
   if(scene.series){
@@ -628,27 +637,24 @@ function selectScene(n,i=0){
   $('drawing').hidden=!drawing;
   if(scene.drawing)$('drawing').src='data:image/png;base64,'+scene.drawing;
   $('capOption').hidden=!scene.cut||drawing;
-  if(!scrub)$('cap').checked=!!scene.cut;
+  if(!keep)$('cap').checked=!!scene.cut;
   $('toggle').hidden=!scene.drawing||!glProgram;
   $('toggle').textContent=drawing?'3D model':'Drawing';
   for(const el of ['canvas','overlay','tools','cutbox'])$(el).hidden=drawing;
   evidence();marks=[];
-  if(!scrub||parts().every(p=>hidden.has(p.name)))hidden.clear();
+  if(!keep||parts().every(p=>hidden.has(p.name)))hidden.clear();
   if(!glProgram){$('objects').hidden=true;feedback();return}
-  [min,max]=box(group.flatMap(s=>bounds(s.parts)));
-  size=len(sub(max,min))||1;
-  if(!scrub){
+  if(!keep){
+    [min,max]=box((scene.peers||group).flatMap(s=>bounds(s.parts,s)));
+    size=len(sub(max,min))||1;
     $('cut').checked=false;flip=1;$('plane').value=500;$('axis').selectedIndex=2;
     clip=null;$('cutOptions').hidden=true;
   }
   refreshParts();partList();
-  if(!scrub&&(!manual||!original||JSON.stringify(scene.axes)!==JSON.stringify(original.axes))){
-    manual=false;camera();
-  }
+  if(!keep)camera();
   resize();feedback();draw();
 }
-let manual=false;
-$('view').onchange=()=>{manual=false;camera();draw()};
+$('view').onchange=()=>{camera();draw()};
 $('prev').onclick=()=>selectScene(index-1);
 $('next').onclick=()=>selectScene(index+1);
 $('input').oninput=()=>selectScene(index,Number($('input').value));
@@ -663,12 +669,11 @@ $('cut').onchange=$('plane').oninput=$('axis').onchange=cut;
 $('flip').onclick=()=>{flip=-flip;cut()};
 $('toggle').onclick=()=>{drawing=!drawing;selectScene(index,position)};
 $('reset').onclick=()=>{
-  manual=false;$('view').selectedIndex=0;
+  $('view').selectedIndex=0;
   measuring=false;$('measure').setAttribute('aria-pressed','false');
   $('finish').checked=false;$('arrows').checked=true;scene=null;selectScene(index)
 };
 function orbit(x,y){
-  manual=true;
   function rotate(axis,angle){
     const a=axes[axis],co=Math.cos(angle),si=Math.sin(angle);
     axes=axes.map(v=>add(add(v.map(t=>t*co),cross(a,v),si),a,dot(a,v)*(1-co)));
@@ -676,7 +681,6 @@ function orbit(x,y){
   rotate(1,-x*.009);rotate(0,-y*.009);draw();
 }
 function zoomAt(f,x,y){
-  manual=true;
   const next=Math.min(60,Math.max(.15,zoom*f));
   f=next/zoom;zoom=next;
   pan=pan.map((p,i)=>p*f+([x-w/2,y-h/2][i])*(1-f));draw();
@@ -702,7 +706,7 @@ canvas.onpointermove=e=>{
     pan=add(pan,d,.5);
     zoomAt(len(sub(after,other))/Math.max(len(sub(before,other)),1),...add(after,other).map(x=>x/2));
   }else if(!click){
-    if(e.shiftKey||e.buttons&6){manual=true;pan=add(pan,d);draw()}
+    if(e.shiftKey||e.buttons&6){pan=add(pan,d);draw()}
     else orbit(...d);
   }
 };

@@ -131,6 +131,18 @@ def test_pose_series_preserves_common_frame_and_input():
         assert span == pytest.approx((2, 2, 80))
 
 
+def test_review_enlarges_details_without_renormalizing_objects_or_actions():
+    from cad_inspection.shading import frames, panel_scales
+    wide, short = [dict(axes=np.eye(3), parts=[dict(mesh=i)]) for i in range(2)]
+    meshes = [(np.array([[0, 0, 0], [d, 5, 1]]),) for d in (100, 25)]
+    a = dict(short, series=dict(name='push'), frame=[(0, 0, 0), (10, 4, 1)])
+    b = dict(a, frame=[(10, 0, 0), (20, 4, 1)])
+    scenes = [wide, short, a, b]
+    assert panel_scales(scenes, list(frames(scenes, meshes)), 648, 328) == [6, 6, 30, 30]
+    b['frame'] = None
+    assert panel_scales(scenes, list(frames(scenes, meshes)), 648, 328) == [6]*4
+
+
 def test_pose_names_cannot_shadow_ordinary_inspections():
     from cad_inspection.evaluation import evaluate
     recipe = PoseSeries(lambda t: None, 'Travel', 'mm', (0, 1))

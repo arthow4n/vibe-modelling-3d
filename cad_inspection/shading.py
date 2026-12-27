@@ -78,6 +78,17 @@ def frames(scenes, meshes):
         yield (high+low) @ np.array(scene['axes'])/2, high-low
 
 
+def panel_scales(scenes, framing, width, height):
+    """Whole objects share a scale. A framed close-up can use the whole panel."""
+    fit = [min((width-48)/max(x, 1e-6), (height-28)/max(y, 1e-6))
+           for _, (x, y, _) in framing]
+    common = min(fit)
+    # A single uncropped pose makes the entire series a whole-object view.
+    full = {s['series']['name'] for s in scenes if s.get('series') and not s.get('frame')}
+    return [f if s.get('frame') and not (s.get('series') and s['series']['name'] in full)
+            else common for s, f in zip(scenes, fit)]
+
+
 def font(size):
     try:
         return ImageFont.truetype('DejaVuSans.ttf', size)
@@ -110,16 +121,15 @@ def sheet(data):
     framing = list(frames(scenes, meshes))
     columns = len(scenes) if len(scenes) <= 3 else 2 if len(scenes) == 4 else 3
     width, height = (900, 650) if columns == 1 else (650, 458)
-    x, y, _ = np.max([span for _, span in framing], axis=0)
-    scale = min((width-48)/max(x, 1e-6), (height-28)/max(y, 1e-6))
-    row_heights = [max(84, math.ceil(max(span[1] for _, span in framing[i:i+columns])*scale)+28)
+    scales = panel_scales(scenes, framing, width, height)
+    common = min(scales)
+    heights = [math.ceil(span[1]*s)+28 for (_, span), s in zip(framing, scales)]
+    row_heights = [max(84, *heights[i:i+columns])
                    for i in range(0, len(framing), columns)]
     bg = (247, 248, 246)
     image = Image.new('RGB', (width*columns, sum(h+62 for h in row_heights)), bg)
     draw = ImageDraw.Draw(image)
     heading, small = font(20), font(15)
-    power = 10**math.floor(math.log10(95/scale))
-    mm = max(n*power for n in (1, 2, 5) if n*power*scale <= 95.01)
 
     renderer = vtkRenderer()
     window = vtkEGLRenderWindow()
@@ -129,8 +139,6 @@ def sheet(data):
     window.SetMultiSamples(0)
     renderer.SetBackground(*(v/255 for v in bg))
     renderer.UseSSAOOn()
-    renderer.SetSSAORadius(16/scale)
-    renderer.SetSSAOBias(1.8/scale)
     renderer.SetSSAOKernelSize(48)
     renderer.SSAOBlurOn()
     lights = vtkLightKit()
@@ -141,8 +149,10 @@ def sheet(data):
     lights.AddLightsToRenderer(renderer)
     camera = renderer.GetActiveCamera()
     camera.ParallelProjectionOn()
-    camera.SetParallelScale(height/(scale*2))
-    for i, (scene, (center, span)) in enumerate(zip(scenes, framing)):
+    for i, (scene, (center, span), scale) in enumerate(zip(scenes, framing, scales)):
+        camera.SetParallelScale(height/(scale*2))
+        renderer.SetSSAORadius(16/scale)
+        renderer.SetSSAOBias(1.8/scale)
         renderer.RemoveAllViewProps()
         for part in scene['parts']:
             actor = surface(meshes[part['mesh']], bytes.fromhex(part['color'][1:]), scene.get('plane'))
@@ -169,7 +179,7 @@ def sheet(data):
         # A long assembly in one panel must not swamp the requested detail
         # just because its neighbour occupies a different fraction of the row.
         dx = min(width, math.ceil(span[0]*scale)+48)
-        dy = min(h, math.ceil(span[1]*scale)+28)
+        dy = min(h, heights[i])
         area = pixels[::-1][height-dy:height+dy, width-dx:width+dx]
         pic = Image.fromarray(area).resize((dx, dy), Image.Resampling.LANCZOS)
         arrows(pic, scene, center, scale, small)
@@ -180,14 +190,22 @@ def sheet(data):
         title = ' '.join(scene['title'].split())
         if seq := scene.get('series'):
             title = f"{seq['value']:g} {seq['units']}  ·  {title}"
+        if scale > common*1.001:
+            draw.text((x+width-22, y+43), f'Enlarged ×{scale/common:.3g}', font=small,
+                      anchor='rm', fill='#435b5b')
         if draw.textlength(title, font=heading) > width-250:
-            title = title[:24]+'…'
+            title = title[:48]
+            while draw.textlength(title+'…', font=heading) > width-250:
+                title = title[:-1]
+            title += '…'
         draw.text((x+22, y+17), title, font=heading, fill='#1d3638')
+        power = 10**math.floor(math.log10(95/scale))
+        mm = max(n*power for n in (1, 2, 5) if n*power*scale <= 95.01)
         left, right = x+width-22-mm*scale, x+width-22
-        draw.line((left, y+29, right, y+29), width=2, fill='#435b5b')
+        draw.line((left, y+21, right, y+21), width=2, fill='#435b5b')
         for u in (left, right):
-            draw.line((u, y+25, u, y+34), width=2, fill='#435b5b')
-        draw.text((left-12, y+29), f'{mm:g} mm', anchor='rm', font=small, fill='#435b5b')
+            draw.line((u, y+17, u, y+26), width=2, fill='#435b5b')
+        draw.text((left-12, y+21), f'{mm:g} mm', anchor='rm', font=small, fill='#435b5b')
     window.Finalize()
     return image
 
