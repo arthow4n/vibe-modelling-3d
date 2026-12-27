@@ -18,20 +18,21 @@ dimension before inheriting it. [Earlier examples](references/reusable-model-les
 are useful when the same physical relationship recurs.
 
 Imagine demonstrating the improvement to someone who has never seen the
-design. Show what they do today, then the new action. Include loading,
-putting away and the moments when hands are full. If the best argument
-for it is how the mechanism works, look again for the benefit to the person.
-Identify which missing measurement or
-choice could actually reverse the design. Ask only for those you cannot
-recover, reasonably bound or decide under authorization. Parameterize the rest.
+design. Show what they do today, then the new action. Include putting away
+and moments when hands are full. If the best argument is how the mechanism
+works, look again for the benefit to the person. Ask only for a missing
+measurement or choice that could reverse the design and that you cannot
+recover, reasonably bound or decide under authorization.
 
 **For a straightforward request**, build directly. **For an open choice**,
 look at [established products and instructions](references/design-research.md).
-Compare genuinely different ways of doing the task, including removing the
-mechanism when allowed. Judge them on the same job, size, appearance, handling,
-printing and failure consequences. Recommend a direction and explain the
-decisive tradeoff. Use [SVG first](references/user-preferences.md#proposal-workflow)
-for an unresolved discussion. When delegated, choose and continue.
+[Design the important action](references/design-decisions.md#inexpensive-visual-and-form-exploration)
+before choosing a mechanism. Work backwards from the hand, the item and
+where each has to end up. Try a genuinely different principle for the
+hard part. Compare the same job, size, appearance, handling, printing and
+failure consequences. Recommend a direction and explain the decisive tradeoff.
+Use [SVG first](references/user-preferences.md#proposal-workflow) for an
+unresolved discussion. When delegated, choose and continue.
 
 ## Test an idea before detailing it
 

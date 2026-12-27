@@ -9,24 +9,27 @@ and existing authorization. **No subagents unless explicitly requested.**
 ## What would make this worth printing?
 
 For modelling start with [design](.agents/skills/cadquery-3d-design/SKILL.md)
-and the object's current record. Keep a simple object simple. For a consequential
-choice, **try to disprove the idea while it is still cheap to change**.
+and the object's current record. **Imagine showing the owner the best few
+seconds of using it.** Work backwards from the improvement they would notice.
 
-- Picture the ordinary task in its setting. Compare the whole product with
-  the simplest familiar way of doing it. Include the space taken up, what the
-  user must do and what would make them want it on their desk or in their bag.
-- See the outside at a useful scale, with the contents. Can someone tell
-  where to hold it, what to move and when it's done? Try that action from
-  approach through release and reset. Include the other hand, support or
-  tool, room to move and somewhere to push against.
-- Test what could change the choice. A slider moved by a script can be
-  impossible to drive by hand. A successful hinge can spoil a case. If the
-  problem comes from the concept, change the concept. Repeated objections,
-  compensating features or a long analysis with no practical consequence
-  are reasons to revisit the goal before making another variant.
+- Design around that action. Where are the hands, contents and support?
+  Can the shape guide the motion? Could an existing step do the work?
+  If every alternative leaves the same awkward step, change what you are
+  comparing. A choice of lids is little help in returning a card to its slot.
+- Decide what should make the object look good where it lives. Show the
+  outside at a useful scale, with the contents. Do the proportions, surfaces
+  and controls belong together? Can someone tell where to hold it, what to
+  move and when it's done?
+- Try to beat the simplest familiar way of doing the job. Give a promising
+  idea a chance to fail while it's cheap to change. Try the whole action
+  from approach through release and reset, including what you push against.
+  A scripted slider can be impossible
+  to drive by hand. A successful hinge can spoil a case. If the problem comes
+  from the concept, change the concept yourself.
 
-Use this thinking to improve the object directly. No extra form, review
-round or approval is implied.
+Keep simple objects simple. Repeated objections, compensating features or
+analysis with no practical consequence call for a fresh look at the goal.
+No extra form, review round or approval is implied.
 
 ## Shared engineering execution
 

@@ -42,33 +42,47 @@ Keep doing independent work. Silence grants no approval.
 
 ## Inexpensive visual and form exploration
 
-[Research familiar solutions](design-research.md) for a genuinely open
-choice. Look at a good one in use. Sketch alternatives at one scale, from the
-same viewpoint with the same surroundings. Change the **principle** when
-the principle is open. Changing corner radii on the same tall mechanism
-cannot tell you whether it should be tall.
+For an open choice, start by sketching the action with the product missing.
+Place the thing being handled before and after the move. Leave space for
+what brings it there and what lets go. Now draw the few surfaces that
+would make that motion easy. Can the shape catch a casual approach, steer
+it, seat it accurately and show that it's home? A well-placed edge can
+provide a handhold and explain where to open a case.
+
+[Look at a good example in use](design-research.md). Borrow a principle
+from another task with the same movement. Try reversing which part moves,
+using gravity or letting the next action secure the previous one. The
+[charger holder](../../../../model/macbook_charger_holder/notes/README.md)
+uses the ordinary cable wraps to retain both ends. Try omitting a part
+or action. Removing a part from the [slider](../../../../model/dental_travel_case/notes/inset_mini.md#reaching-the-slider)
+also removed an accessible pad. Count what the person has to do.
+
+**Change the part of the task that matters.** A [hinged deck case](https://github.com/arthow4n/vibe-modelling-3d/blob/1c30dd337298285f9d6ae0deb97343048c95c64e/model/swatch_book_case/README.md)
+showed all twenty swatches, open and fanned. To get one card the person
+still had to handle ten. [Two later concepts](https://github.com/arthow4n/vibe-modelling-3d/blob/53f2e9607a47a391ccc91dd665e3e0ee0885c6e4/model/filament_swatch_box_study/README.md)
+gave each card a slot. Both covers left the same ±0.4 mm aiming allowance.
+Compare how the card finds its way in first. Then let go. A generous
+[lead-in](https://github.com/arthow4n/vibe-modelling-3d/blob/3ed415874a72720d7e5539fb3c82faae1d787f04/model/filament_swatch_box_study/README.md)
+can help entry and still leave a seated card free to lean.
 
 Use the [SVG discussion preference](user-preferences.md#proposal-workflow).
 Keep useful editable drawings under the object's `renders/concepts/`, link
 the current comparison, state what is schematic. When depth matters, try
 simple solids with real datums. One [review](../../../../cad_inspection/README.md#compare-before-detailing)
 can compare several assemblies without building any manufacturing exports.
-Inspect the image. Compare the same view in a single finish and without
-arrows first. Then reveal interiors or distinguish parts by colour.
-
-Look for the strongest reason to **discard the preferred design**. Try
-omitting a part or an action. Try using something the person already does.
-Give the strongest rival the same constraints and level of finish.
-The [charger holder](../../../../model/macbook_charger_holder/notes/README.md)
-uses the ordinary cable wraps to retain both cable ends. Removing a part from
-the [slider study](../../../../model/dental_travel_case/notes/inset_mini.md#reaching-the-slider)
-also removed an accessible pad. Count the resulting user actions and awkward
-dependencies, including the first assembly.
+Inspect the image. Compare the same view in one finish without arrows
+first. Give the strongest rival the same constraints, visual care, scale
+and surroundings. Look for the reason to **discard the preferred design**.
+Include first assembly. Reveal interiors or distinguish parts by colour
+where that helps decide.
 
 ## Whole-object form and handling
 
-A useful object should explain itself from the outside. Compare these views
-where they reveal different problems.
+Choose a visible idea that suits the setting. Should the contents appear
+to float, or should the support be a small sculpture in its own right?
+Sketch those outlines before adding details. Carry the chosen proportions
+into the supporting surfaces, openings and transitions. Compare these
+views where they reveal different problems.
 
 | View | What might make you change it? |
 | --- | --- |
@@ -79,7 +93,8 @@ where they reveal different problems.
 
 Decide what the eye should see first. In the [postcard displays](../../../../model/postcard_display/README.md)
 the picture can rightly dominate. The side view reveals how different the
-supports are. Try a silhouette at thumbnail size, then inspect the surfaces
+supports are. If the effect depends on a precise pose, check where the item
+rests when you let go. Try a silhouette at thumbnail size, then inspect the surfaces
 obliquely for lumps, abrupt changes of curvature, accidental tangencies or
 slivers. Align seams and transitions with the main form. Use a seam to explain
 how parts come apart or a change of finish to signal touch. Remove an
