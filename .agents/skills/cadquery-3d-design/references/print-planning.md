@@ -35,6 +35,11 @@ socket up helped its finish. The underside and seat then needed attention.
   Cutting nine short webs to free flexible inserts can dominate the job.
   [V4S](../../../../model/pixel_11_pro_xl_case/notes/v4s.md) checked withdrawal
   after ideal cuts. The owner found all three inserts too difficult to remove.
+  At the [marked cut](../../../../model/pixel_11_pro_xl_case/supported_views.py#L54)
+  on an outer audio tie, a pair of 30° flush wedges starting 0.1 mm clear
+  on each side could close at 2.25 mm width per jaw. At 2.5 mm the outer
+  jaw would cut into the case. The real tool and failure cause are unknown.
+  A design that relies on specific cutters needs a reason to do so.
   [V5](../../../../model/pixel_11_pro_xl_case/notes/slide.md) eliminated the roofs
   at the cost of losing some return lip. Compare that trade **before** adding ties.
 - For [print-in-place](print-in-place-hinges.md) check the connected layout,
