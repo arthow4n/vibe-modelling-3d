@@ -42,9 +42,16 @@ def subject_parts(subject):
     if isinstance(subject, cq.Assembly):
         subject = Configuration.explicit(subject, name='inspection')
     if isinstance(subject, Configuration):
-        return {name: subject.shape(name) for name in subject.names}, {
-            'name': subject.name, 'kind': subject.kind, 'parameters': dict(subject.parameters)}, {
-                name: subject.location(name).toTuple() for name in subject.names}
+        # Walk a private copy once. Copying after moving can bake a different
+        # transform into every BRep, even for instances of the very same part.
+        assembly = subject.assembly()
+        parts, locations = {}, {}
+        for shape, path, location, _ in assembly:
+            name = path.removeprefix(assembly.name+'/')
+            parts[name] = shape.moved(location)
+            locations[name] = location.toTuple()
+        config = dict(name=subject.name, kind=subject.kind, parameters=dict(subject.parameters))
+        return parts, config, locations
     return {'subject': geometry(subject).copy()}, None, {'subject': cq.Location().toTuple()}
 
 
@@ -158,14 +165,9 @@ def paths(parts, *, planar, show_hidden):
             for name, s in parts.items()}
 
 
-def render(inspection, *, width=1000, height=750, prepared=None):
-    """Return (SVG bytes, resolved settings). Pixel coordinates are also reported."""
-    if any(not isinstance(v, int) or isinstance(v, bool) or not 200 <= v <= 4096 for v in (width, height)):
-        raise ValueError('Inspection dimensions must be integers from 200 to 4096')
-    if prepared is None:
-        prepared = prepare(inspection)
+def projected_frame(view, prepared):
+    """Reject an out-of-bounds crop even for a comparison without line drawings."""
     parts, settings = prepared.displayed, prepared.settings
-    view = inspection.view
     boxes = [s.BoundingBox() for s in parts.values()]
     full = (min(b.xmin for b in boxes), min(b.ymin for b in boxes),
             max(b.xmax for b in boxes), max(b.ymax for b in boxes))
@@ -179,6 +181,18 @@ def render(inspection, *, width=1000, height=750, prepared=None):
     xmin, ymin, xmax, ymax = bounds[0]-margin, bounds[1]-margin, bounds[2]+margin, bounds[3]+margin
     if xmax-xmin < 1e-10 or ymax-ymin < 1e-10:
         raise ValueError('Degenerate projected frame: choose a different camera or positive margin')
+    return xmin, ymin, xmax, ymax
+
+
+def render(inspection, *, width=1000, height=750, prepared=None):
+    """Return (SVG bytes, resolved settings). Pixel coordinates are also reported."""
+    if any(not isinstance(v, int) or isinstance(v, bool) or not 200 <= v <= 4096 for v in (width, height)):
+        raise ValueError('Inspection dimensions must be integers from 200 to 4096')
+    if prepared is None:
+        prepared = prepare(inspection)
+    parts, settings = prepared.displayed, prepared.settings
+    view = inspection.view
+    xmin, ymin, xmax, ymax = projected_frame(view, prepared)
     purpose_lines = textwrap.wrap(inspection.purpose, max(15, (width-40)//7))
     legend = [f'{name}: {dict(view.colors).get(name, "#263c40")}' for name in parts]
     legend_lines = textwrap.wrap('Components — '+'; '.join(legend), max(15, (width-40)//7))

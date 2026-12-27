@@ -29,6 +29,9 @@ def points(data, part):
     xyz = np.frombuffer(raw, '<f4', count=record['vertices']*3).reshape(-1, 3)
     ids = np.frombuffer(raw, '<u4', offset=xyz.nbytes)
     assert ids.size % 3 == 0 and ids.max() < len(xyz)
+    if 'placement' in part:
+        p = np.asarray(part['placement'])
+        return xyz @ p[:, :3].T + p[:, 3]
     return xyz
 
 
@@ -118,6 +121,12 @@ def test_pose_series_input_is_unambiguous(bad):
         PoseSeries(lambda t: None, 'Opening', 'mm', bad)
 
 
+@pytest.mark.parametrize('bad', [(1.5,), (1, 1), (2, 1), (False,), '12'])
+def test_stills_must_be_an_ordered_subset(bad):
+    with pytest.raises(ValueError, match='subset'):
+        PoseSeries(lambda t: None, 'Time', 'ms', (0, 1, 2), stills=bad)
+
+
 def test_pose_series_preserves_common_frame_and_input():
     from cad_inspection.shading import frames
     seq = PoseSeries(lambda t: None, 'Travel', 'mm', np.arange(2))
@@ -196,6 +205,7 @@ inspections = {"arm": PoseSeries(at, "Shift", "mm", (-10,0,12))}
     run = call(source, '--inspect', 'all')
     assert run.returncode == 0, run.stderr+run.stdout
     data = payload(Path(json.loads(run.stdout)['review']['path']).read_bytes())
+    assert len(data['meshes']) == 1
     for x, scene in zip((-10, 0, 12), data['scenes'], strict=True):
         assert points(data, scene['parts'][0]).mean(0) == pytest.approx((x, 0, 0))
         assert scene['arrows'][0]['start'] == [x, 0, 0]
@@ -220,8 +230,8 @@ def broken(t):
     if t == 2:
         raise RuntimeError("intermediate pose failed")
     return squeeze(t)
-inspections = {"push": PoseSeries(squeeze, "Travel", "mm", (0,2,4)),
-               "bad": PoseSeries(broken, "Travel", "mm", (0,2,4))}
+inspections = {"push": PoseSeries(squeeze, "Travel", "mm", (0,2,4), stills=(0,4)),
+               "bad": PoseSeries(broken, "Travel", "mm", (0,2,4), stills=(0,4))}
 ''')
     run = call(source, '--inspect', 'push', '--reuse')
     assert run.returncode == 0, run.stderr+run.stdout
@@ -243,11 +253,63 @@ inspections = {"push": PoseSeries(squeeze, "Travel", "mm", (0,2,4)),
         assert s['evidence']['pair']['overlap_mm3'] == pytest.approx(1 if t==2 else 0)
     rerun = json.loads(call(source, '--inspect', 'push', '--reuse').stdout)
     assert all(row['reused'] for row in rerun['inspections'])
+    # A problem between two chosen pictures must reach both the agent
+    # and the owner, also when reusing an existing detailed inspection.
+    quick = json.loads(call(source, '--compare', 'push', '--reuse').stdout)
+    assert quick['review']['stills'] == ['push-01', 'push-03']
+    assert [row['check']['status'] for row in quick['inspections']] == ['passed', 'failed', 'passed']
+    assert all(row['recipe_reused'] and 'path' not in row for row in quick['inspections'])
     original = path.read_bytes()
-    failed = call(source, '--inspect', 'bad', '--reuse')
+    assert payload(original)['scenes'] == [dict(s, drawing=None) for s in scenes]
+    failed = call(source, '--compare', 'bad', '--reuse')
     r = json.loads(failed.stdout)
     assert failed.returncode == 1 and 'review' not in r and path.read_bytes() == original
     assert r['inspections'][1]['series']['value'] == 2 and not r['inspections'][1]['ok']
+
+
+def test_compare_handles_mixed_views_and_preserves_every_pose(tmp_path, monkeypatch):
+    monkeypatch.setenv('ENGINEERING_DATA', str(tmp_path/'execution'))
+    source = tmp_path/'swing.py'
+    source.write_text('''import cadquery as cq
+from cad_inspection import Camera, Frame, Inspection, Label, PoseSeries, Region, Section, View
+result = cq.Workplane().box(8,4,2)
+def at(t):
+    child = cq.Assembly(name="link").add(result, name="end", loc=cq.Location((5,0,0)))
+    root = cq.Assembly(name="root").add(child, loc=cq.Location((3,1,2), (0,0,1), t))
+    return Inspection(root, View(Camera.named('top')), purpose='Find the end')
+def detail(**kw):
+    return Inspection(result, View(Camera.named('top'), **kw), purpose='Look inside')
+inspections = {
+    'arm': PoseSeries(at, 'Swing', 'deg', (0,90,180), stills=(90,)),
+    'cut': lambda: detail(section=Section((0,0,0),(0,0,1),'planar')),
+    'label': lambda: detail(annotations=(Label((0,0,0),'Here'),)),
+    'empty': lambda: detail(frame=Frame(Region.around((70,0,0),(2,2,2))))}
+''')
+    full = tmp_path/'full.json'
+    run = subprocess.run([sys.executable, str(REPO_ROOT/'evaluate_model.py'), str(source),
+                          '--compare', 'arm', '--compare', 'cut', '--compare', 'label',
+                          '--reuse', '--summary', '--report', str(full)], text=True, capture_output=True)
+    assert run.returncode == 0, run.stderr+run.stdout
+    r = json.loads(run.stdout)
+    assert [row['name'] for row in r['inspections']] == ['arm-02', 'cut', 'label']
+    assert len(json.loads(full.read_text())['inspections']) == 5
+    assert 'inspection_sheet' not in r and 'path' not in r['inspections'][0]
+    data = payload(Path(r['review']['path']).read_bytes())
+    assert [bool(s['drawing']) for s in data['scenes']] == [False]*3 + [True, True]
+    for row in r['inspections'][1:]:
+        assert Path(row['path']).is_file() and Path(row['svg_path']).is_file()
+    if 'review_image' in r:
+        assert b64decode(data['fallback']) == Path(r['review_image']['path']).read_bytes()
+    entries = [s['parts'][0] for s in data['scenes'][:3]]
+    assert len({p['mesh'] for p in entries}) == 1
+    for p, position in zip(entries, [(8,1,2),(3,6,2),(-2,1,2)], strict=True):
+        assert p['name'] == 'link/end'
+        assert points(data, p).mean(0) == pytest.approx(position)
+    detailed = json.loads(call(source, '--inspect', 'arm', '--reuse').stdout)
+    assert detailed['inspection_sheet']['ok']
+    assert all(row['recipe_reused'] and Path(row['path']).is_file() for row in detailed['inspections'])
+    assert 'outside' in json.loads(call(source, '--compare', 'empty').stdout)['errors'][0]['message']
+    assert call(source, '--compare', 'arm', '--inspect', 'arm').returncode == 2
 
 
 def test_managed_review_publication_reuse_and_failed_inspection(tmp_path, monkeypatch):

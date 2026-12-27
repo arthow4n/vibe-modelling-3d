@@ -239,11 +239,12 @@ class Inspection:
 
 @dataclass(frozen=True)
 class PoseSeries:
-    """Rebuild the whole inspection at each input. No interpolation or inferred motion."""
+    """Rebuild each sample. Optional stills select board panels, never check coverage."""
     at: Callable
     parameter: str
     units: str
     samples: tuple
+    stills: tuple = ()
 
     def __post_init__(self):
         samples = tuple(self.samples)
@@ -259,6 +260,11 @@ class PoseSeries:
                 or any(a >= b for a, b in zip(samples, samples[1:]))):
             raise ValueError('Supply at least two strictly increasing finite samples')
         object.__setattr__(self, 'samples', samples)
+        stills = tuple(self.stills)
+        if (any(isinstance(t, bool) or not isinstance(t, Real) or t not in samples for t in stills)
+                or any(a >= b for a, b in zip(stills, stills[1:]))):
+            raise ValueError('Stills must be an increasing subset of the samples')
+        object.__setattr__(self, 'stills', stills)
 
 
 def view_to_dict(view):

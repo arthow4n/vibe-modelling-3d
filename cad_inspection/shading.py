@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 from vtkmodules.util.numpy_support import numpy_to_vtk, numpy_to_vtkIdTypeArray, vtk_to_numpy
 from vtkmodules.vtkCommonCore import vtkPoints
 from vtkmodules.vtkCommonDataModel import vtkCellArray, vtkPolyData
+from vtkmodules.vtkCommonMath import vtkMatrix4x4
 from vtkmodules.vtkFiltersCore import vtkPolyDataNormals
 from vtkmodules.vtkRenderingCore import (
     vtkActor, vtkLightKit, vtkPolyDataMapper, vtkRenderer, vtkWindowToImageFilter,
@@ -58,12 +59,19 @@ def surface(mesh, color, plane):
 
 def frames(scenes, meshes):
     """Keep the same origin and scale across an action, even if a part moves far away."""
+    def points(part):
+        xyz = meshes[part['mesh']][0]
+        if 'placement' in part:
+            p = np.asarray(part['placement'])
+            return xyz @ p[:, :3].T + p[:, 3]
+        return xyz
+
     bounds = {}
     keys = []
     for i, scene in enumerate(scenes):
         key = scene['series']['name'] if scene.get('series') else i
         axes = np.array(scene['axes'])
-        coords = np.vstack([meshes[p['mesh']][0] for p in scene['parts']]) @ axes.T
+        coords = np.vstack([points(p) for p in scene['parts']]) @ axes.T
         low, high = coords.min(0), coords.max(0)
         if scene.get('frame'):
             corners = np.asarray(scene['frame']) @ axes.T
@@ -182,6 +190,10 @@ def sheet(data):
         renderer.RemoveAllViewProps()
         for part in scene['parts']:
             actor = surface(meshes[part['mesh']], bytes.fromhex(part['color'][1:]), scene.get('plane'))
+            if 'placement' in part:
+                matrix = vtkMatrix4x4()
+                matrix.DeepCopy(np.vstack((part['placement'], (0, 0, 0, 1))).ravel())
+                actor.SetUserMatrix(matrix)
             style = actor.GetProperty()
             style.SetInterpolationToPhong()
             style.SetAmbient(.32)

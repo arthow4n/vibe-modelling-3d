@@ -318,7 +318,7 @@ function bounds(parts,owner){
   const points=[];
   for(const part of parts){
     const {low,high}=model.meshes[part.mesh];
-    for(const m of motion(owner,part)||[null])for(let n=0;n<8;n++){
+    for(const m of motion(owner,part)||[part.placement])for(let n=0;n<8;n++){
       points.push(transform(m,low.map((a,i)=>n&(1<<i)?high[i]:a)));
     }
   }
@@ -345,7 +345,7 @@ function frame(useRegion=false){
   pan=[0,0];zoom=1;
 }
 function refreshParts(){
-  const place=part=>({...part,mesh:model.meshes[part.mesh],m:motion(scene,part)?.[step]});
+  const place=part=>({...part,mesh:model.meshes[part.mesh],m:motion(scene,part)?.[step]||part.placement});
   items=parts().map(place);
   const low=[Infinity,Infinity,Infinity], high=low.map(x=>-x);
   // Full geometry of the chosen parts, in the current pose. Neither the
@@ -639,6 +639,7 @@ function selectScene(n,i,force3D=false){
   const drawingOnly=s=>!!(s?.section&&!s.cut);
   if(glProgram&&!keep&&(drawingOnly(scene)||drawingOnly(original)))
     drawing=drawingOnly(scene)&&!force3D;
+  if(glProgram&&!scene.drawing)drawing=false;
   $('travel').hidden=!scene.series;
   if(scene.series){
     const t=scene.series;
@@ -650,16 +651,16 @@ function selectScene(n,i,force3D=false){
   step=!drawing&&ev?.moving&&last?.parameter===ev.parameter&&last?.units===ev.units&&
        last?.moving===ev.moving&&ev.samples.includes(previous)?ev.samples.indexOf(previous):ev?.selected??0;
   const title=model.source.replace(/\.py$/,'').replace(/_views?$/,'').replaceAll('_',' ');
-  $('title').textContent=scene.drawing?scene.title:title.charAt(0).toUpperCase()+title.slice(1);
+  $('title').textContent=scene.purpose?scene.title:title.charAt(0).toUpperCase()+title.slice(1);
   $('identity').textContent=model.source+' · '+rev;
-  $('story').hidden=!scene.drawing;
+  $('story').hidden=!scene.purpose;
   $('purpose').textContent=scene.purpose;
   $('paging').hidden=groups.length===1;
   $('prev').disabled=n===0;$('next').disabled=n===groups.length-1;
   for(const [i,b] of [...$('steps').children].entries())b.setAttribute('aria-current',String(i===index));
   showCurrent();
   $('drawing').hidden=!drawing;
-  if(scene.drawing)$('drawing').src='data:image/png;base64,'+scene.drawing;
+  if(drawing&&scene.drawing)$('drawing').src='data:image/png;base64,'+scene.drawing;
   $('capOption').hidden=!scene.cut||drawing;
   if(!keep)$('cap').checked=!!scene.cut;
   $('toggle').hidden=!scene.drawing||!glProgram;
@@ -789,18 +790,23 @@ async function start(){
     $('notice').hidden=true;
   }catch(err){
     glProgram=null;
-    if(model.fallback||model.scenes[0].drawing){
+    if(model.fallback){
+      $('notice').hidden=true;
+      for(const id of ['canvas','overlay','tools','cutbox','objects','story'])$(id).hidden=true;
+      $('drawing').hidden=false;
+      $('drawing').src='data:image/png;base64,'+model.fallback;
+      $('drawing').alt='Shaded views of the model';
+      $('title').textContent=model.source;
+      $('identity').textContent=model.source+' · '+rev;
+      $('guide').textContent='Static review';
+      $('dimensions').textContent='3D unavailable · selected stills';
+    }else if(model.scenes.every(s=>s.drawing)){
       drawing=true;openView();$('notice').hidden=true;
-      if(model.fallback){
-        $('drawing').src='data:image/png;base64,'+model.fallback;
-        $('drawing').alt='Shaded views at the same scale';
-        $('guide').textContent='Shaded views at the same scale';
-      }
       $('dimensions').textContent='3D unavailable · static views';
     }else $('notice').textContent='Cannot display this model. '+err.message;
     console.error(err);
   }
-  if(glProgram||model.scenes[0].drawing)window.addEventListener('hashchange',openView);
+  if(glProgram||model.scenes.every(s=>s.drawing))window.addEventListener('hashchange',openView);
 }
 start();
 </script>

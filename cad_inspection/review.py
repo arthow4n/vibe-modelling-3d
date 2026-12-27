@@ -57,6 +57,11 @@ def _result_parts(subject, shown):
             yield 'Model', part, None
 
 
+def _matrix(location):
+    transform = location.wrapped.Transformation()
+    return [[transform.Value(i, j) for j in (1, 2, 3, 4)] for i in (1, 2, 3)]
+
+
 def _evidence(checked):
     if checked is None:
         return None
@@ -68,10 +73,7 @@ def _evidence(checked):
     # or move a subtree when only the named geometry was checked.
     selected = answer.samples.index(checked.selected_sample)
     inverse = cq.Location(*answer.poses[selected]).inverse
-    matrices = []
-    for pose in answer.poses:
-        delta = (cq.Location(*pose) * inverse).wrapped.Transformation()
-        matrices.append([[delta.Value(i, j) for j in (1, 2, 3, 4)] for i in (1, 2, 3)])
+    matrices = [_matrix(cq.Location(*pose) * inverse) for pose in answer.poses]
     return dict(moving=answer.moving, selected=selected, matrices=matrices,
                 parameter=answer.parameter, units=answer.units, samples=answer.samples,
                 status=answer.status, results=[r.to_dict() for r in answer.results])
@@ -107,16 +109,22 @@ def build(source, subject, shown, inspections, retained):
     """Make a self-contained HTML file. Drawings stay at the exact inspected pose."""
     meshes, indices, scenes = [], {}, []
 
-    def components(parts):
+    def components(parts, *, instances=False):
         items = []
         for name, shape, color in parts:
+            # Share the local mesh only when the actual BRep matches. A
+            # flexible part can have the same name and change between poses.
+            item = dict(name=str(name))
+            if instances and not shape.wrapped.Location().IsIdentity():
+                item['placement'] = _matrix(shape.location())
+                shape = shape.located(cq.Location())
             key = shape_digest(shape)
             if key not in indices:
                 indices[key] = len(meshes)
                 meshes.append(_mesh(shape))
             if not isinstance(color, str) or not re.fullmatch(r'#[0-9a-fA-F]{6}', color):
                 color = DEFAULT
-            items.append(dict(name=str(name), mesh=indices[key], color=color))
+            items.append(dict(item, mesh=indices[key], color=color))
         if not items or len(set(p['name'] for p in items)) != len(items):
             raise ValueError('Review needs distinct part names')
         return items
@@ -134,7 +142,8 @@ def build(source, subject, shown, inspections, retained):
         locations = prepared.settings['component_locations']
         view = inspection.view
         colors = dict(view.colors)
-        visible = components((key, part, colors.get(key)) for key, part in parts.items())
+        visible = components(((key, part, colors.get(key)) for key, part in parts.items()),
+                             instances='series' in row)
         evidence = _evidence(checked)
         cut = frame = plane = None
         if view.section and view.section.mode == 'cutaway':
@@ -159,7 +168,8 @@ def build(source, subject, shown, inspections, retained):
             curves = paths(displayed, planar=True, show_hidden=False)
             panel['contours'] = [(colors.get(key, '#263c40'), lines)
                                  for key, (_, lines) in curves.items()]
-        views.append(panel)
+        if row.get('series', {}).get('still', True):
+            views.append(panel)
         if cut and not _fixed_section(view.section, evidence):
             cut = plane = None
         scenes.append(dict(name=name, title=title,
@@ -167,7 +177,7 @@ def build(source, subject, shown, inspections, retained):
                            purpose=checked.caption if checked and checked.caption else inspection.purpose,
                            axes=axes(view.camera), parts=visible, frame=frame, cut=cut, plane=plane,
                            evidence=evidence, section=view.section.mode if view.section else None,
-                           drawing=b64encode(Path(row['path']).read_bytes()).decode()))
+                           drawing=b64encode(Path(row['path']).read_bytes()).decode() if 'path' in row else None))
     if not scenes:
         scenes.append(dict(name='result', title='Model', purpose='', axes=axes(Camera.named('isometric')),
                            parts=components(_result_parts(subject, shown))))
@@ -175,7 +185,7 @@ def build(source, subject, shown, inspections, retained):
                  for view in ('isometric', 'top', 'front', 'right')]
     image, warning = _shading(meshes, views)
     data = dict(source=source.name, scenes=scenes, meshes=meshes)
-    if image and not inspections:
+    if image and not all(s.get('drawing') for s in scenes):
         data['fallback'] = b64encode(image).decode()
     payload = json.dumps(data, ensure_ascii=True, allow_nan=False, separators=(',', ':'))
     # Never parse model names, part labels, or commentary as markup or code.
@@ -183,6 +193,8 @@ def build(source, subject, shown, inspections, retained):
     contents = TEMPLATE.read_text().replace('REVIEW_ID', revision).replace(
         'REVIEW_DATA', payload.replace('<', r'\u003c'))
     details = dict(revision=revision, scenes=[s['name'] for s in scenes], unique_meshes=len(meshes))
+    if inspections and len(views) < len(scenes):
+        details['stills'] = [row['name'] for row in inspections if row.get('series', {}).get('still', True)]
     if warning:
         details['warning'] = warning
     return contents.encode(), image, details

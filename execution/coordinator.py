@@ -138,7 +138,9 @@ def run_cad(request,pool,cancelled,deadline,isolated=False,progress=None):
                     except psutil.Error:pass
                 resources=dict(peak_worker_rss_bytes=peak)
             if cancelled():raise InterruptedError('CAD request cancelled before publication')
-            inspection_outputs = [*report.get('inspections', [])]
+            # A comparison may include scenes without separate drawing files.
+            inspection_outputs = [i for i in report.get('inspections', [])
+                                  if 'path' in i or 'svg_path' in i]
             if report.get('inspection_sheet'):
                 inspection_outputs.append(report['inspection_sheet'])
             staged_folder = Path(directory)/(Path(request['source']).stem+'_inspections')

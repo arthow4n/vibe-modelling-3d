@@ -73,8 +73,8 @@ show different assemblies entirely. Review files are never manufacturing inputs.
 
 For a useful public review, give the owner an ordinary link. The
 [Pages workflow](../.github/workflows/pages.yml) publishes only [`docs/`](../docs/)
-on `master`. Keep **GitHub Actions** as the Pages source. The index has
-two examples. New links can go directly to the file.
+on `master`. Keep **GitHub Actions** as the Pages source. New links can go
+directly to the file.
 
 1. Inspect the result. Check that sharing the **entire** review is appropriate.
    The HTML contains hidden parts, references, drawings and commentary too.
@@ -91,6 +91,12 @@ two examples. New links can go directly to the file.
 
 ## Compare before detailing
 
+Use `--compare all --summary` for the shaded board and interactive review.
+Or select only the useful scenes with `--compare flat --compare standing`.
+This runs the same factories and checks as `--inspect`. It skips individual
+drawings except for sections, hidden edges, labels and highlights. If you
+need every drawing, including on a host without EGL, use `--inspect all --review`.
+
 Put rough alternatives on the **same datum**. Give each the same contents
 and camera. Use one explicit world region big enough for all of them to keep
 the background fixed. In the interactive review, switching between ordinary
@@ -101,7 +107,7 @@ views to clear measurements. **Reset** restores the starting view.
 For example, try the same stack under a shelf. This is a space claim only.
 Use a [separate folder](../execution/README.md#cad-iterations-and-incremental-outputs)
 for a scratch study. Run
-`./evaluate_model.py /path/to/rough.py --inspect all --review --summary`.
+`./evaluate_model.py /path/to/rough.py --compare all --summary`.
 
 ```python
 from functools import partial
@@ -289,9 +295,11 @@ the samples, including the failures. It does not infer a hand motion.
   each input, purpose and any pair outcome. Check these values and the
   assumptions behind them. A completed drawing can show a failed criterion.
   If a frame cannot be built, no replacement review is published.
-- Choose informative positions such as first contact, maximum bend and
-  release. No interpolated poses. For many samples, do the calculation first
-  and show the few states that explain the choice.
+- Pick pictures such as first contact, maximum bend and release. On a
+  long series, add e.g. `stills=(0, 5.5, 15.5)` to `PoseSeries` to show
+  just these input values on the board. The browser and full report
+  keep every sample. `--compare drive --summary` keeps all
+  checks, errors and chosen stills in the console. No interpolated poses.
 - Compare two ways the same action could go. For example, [let go of a lid](../physical_analysis/README.md#what-happens-when-you-let-go)
   with its joint free, then with the angle fixed. The [example](../examples/hinge_release.py)
   turns the dynamics result directly into poses. Use the same explicit

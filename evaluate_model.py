@@ -696,7 +696,11 @@ def emit_report(report, args):
                    "inspections", "inspection_sheet", "available_inspections", "review", "review_image",
                    "timings_seconds", "versions", "diagnostics", "reuse") if key in report}
         if 'inspections' in report:
-            output['inspections'] = [_inspection_summary(row) for row in report['inspections']]
+            # Long comparisons can have dozens of ordinary motion samples.
+            # Keep every check and error, plus the chosen stills in chat.
+            output['inspections'] = [_inspection_summary(row) for row in report['inspections']
+                if not args.compare or not row.get('ok') or row.get('evidence') is not None
+                or row.get('series', {}).get('still', True)]
         if "slice" in report:
             output["slice"] = {key: report["slice"][key] for key in
                                ("ok", "message", "review_required", "support_probe", "log_notices",
@@ -752,6 +756,9 @@ def main(argv=None):
                         help="Include hidden edges in rendered views")
     parser.add_argument('--inspect', action='append', default=[], metavar='NAME',
                         help='Run a named lazy inspection; repeat for several, or use all')
+    parser.add_argument('--compare', action='append', default=[], metavar='NAME',
+                        help='Review named scenes and checks without separate drawings for plain views. '
+                             'Repeat for several or use all. Implies --review.')
     parser.add_argument('--review', action='store_true',
                         help='Offline interactive HTML of the result or ordered --inspect poses, plus a shaded PNG with EGL')
     parser.add_argument('--list-inspections', action='store_true',
@@ -787,8 +794,13 @@ def main(argv=None):
     parser.add_argument("--summary", action="store_true",
                         help="Print compact stage and check results. Add --report to retain the complete evidence")
     args = parser.parse_args(argv)
+    if args.compare:
+        if args.inspect:
+            parser.error('Choose --compare for the comparison or --inspect for full drawings')
+        args.inspect = args.compare
+        args.review = True
     if len(set(args.inspect)) != len(args.inspect) or ('all' in args.inspect and args.inspect != ['all']):
-        parser.error('--inspect requires distinct names, or all alone')
+        parser.error('Use distinct inspection names, or all alone')
     if args.list_inspections and (args.inspect or args.review):
         parser.error('--list-inspections cannot be combined with --inspect or --review')
     if (args.inspect or args.view_spec) and (args.width < 200 or args.height < 200):
@@ -905,7 +917,8 @@ def main(argv=None):
     request = {"file_path": str(source), "views": views, "output_dir": str(output_dir),
                "width": args.width, "height": args.height,
                "show_hidden": args.show_hidden, "exports": exports,"fresh":args.fresh}
-    request.update(inspect=args.inspect, list_inspections=args.list_inspections, review=args.review,
+    request.update(inspect=args.inspect, compare=bool(args.compare),
+                   list_inspections=args.list_inspections, review=args.review,
                    inspection_specs=inspection_specs)
     from execution.identity import cad_identity, digest, runtime_identity
     from execution.cad import execute as execute_cad

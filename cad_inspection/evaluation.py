@@ -3,9 +3,9 @@ from pathlib import Path
 from collections.abc import Mapping
 from functools import partial
 
-from .spec import Inspection, PoseSeries, safe_name, view_from_dict
+from .spec import Arrow, Inspection, PoseSeries, safe_name, view_from_dict
 from .checks import CheckedInspection
-from .render import prepare, render, png, sheet
+from .render import prepare, projected_frame, render, png, sheet
 
 
 def evaluate(registry, subject, args, report, artifacts, retained, write, error):
@@ -27,6 +27,8 @@ def evaluate(registry, subject, args, report, artifacts, retained, write, error)
     report['available_inspections'] = list(registry)
     requested = args.get('inspect', [])
     selected = list(registry) if requested == ['all'] else requested
+    if args.get('compare') and not selected:
+        raise ValueError('No inspections to compare. Use --review for the plain result.')
     if any(name not in registry for name in selected):
         raise ValueError(f'Unknown inspection; available: {list(registry)}')
     # Preserve ordinary drawing, evidence and publication semantics at every
@@ -42,6 +44,8 @@ def evaluate(registry, subject, args, report, artifacts, retained, write, error)
                     raise ValueError(f'Pose name conflicts with inspection {name}')
                 registry[name] = partial(recipe.at, t)
                 series[name] = dict(name=key, parameter=recipe.parameter, units=recipe.units, value=t)
+                if recipe.stills:
+                    series[name]['still'] = t in recipe.stills
                 names.append(name)
         else:
             names.append(key)
@@ -71,6 +75,19 @@ def evaluate(registry, subject, args, report, artifacts, retained, write, error)
             # Geometry is content-bound even for scripts without --reuse. Check
             # diagnostics, names, poses and annotations are consequential too.
             evidence = checked.answer.to_dict() if checked else None
+            row = dict(name=name, ok=True, recipe_reused=recipe_reused,
+                       evidence_reused=recipe_reused if checked else None,
+                       evidence=evidence, selected_sample=checked.selected_sample if checked else None)
+            if name in series:
+                row['series'] = series[name]
+            view = inspection.view
+            # Keep drawings with details the shaded views cannot show.
+            if (args.get('compare') and not view.section and not view.show_hidden
+                    and all(isinstance(a, Arrow) for a in view.annotations)):
+                if view.frame.region:
+                    projected_frame(view, prepared)
+                report['inspections'].append(dict(row, settings=prepared.settings))
+                continue
             key = dict(inspection=prepared.settings, evidence=evidence,
                        selected_sample=checked.selected_sample if checked else None,
                        width=args['width'], height=args['height'],
@@ -95,12 +112,8 @@ def evaluate(registry, subject, args, report, artifacts, retained, write, error)
                     artifacts.store(png_key, raster)
             svg_path, path = folder/(name+'.svg'), folder/(name+'.png')
             write(svg_path, svg); write(path, raster)
-            report['inspections'].append(dict(name=name, ok=True, path=str(path), svg_path=str(svg_path),
-                reused=reused, recipe_reused=recipe_reused,
-                evidence_reused=recipe_reused if checked else None, settings=settings, evidence=evidence,
-                selected_sample=checked.selected_sample if checked else None))
-            if name in series:
-                report['inspections'][-1]['series'] = series[name]
+            report['inspections'].append(dict(row, path=str(path), svg_path=str(svg_path),
+                                              reused=reused, settings=settings))
             svgs.append(svg)
         except Exception as exc:
             report['inspections'].append(dict(name=name, ok=False))
