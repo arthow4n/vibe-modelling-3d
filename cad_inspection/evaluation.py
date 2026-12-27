@@ -71,7 +71,7 @@ def evaluate(registry, subject, args, report, artifacts, retained, write, error)
             # Geometry is content-bound even for scripts without --reuse. Check
             # diagnostics, names, poses and annotations are consequential too.
             evidence = checked.answer.to_dict() if checked else None
-            key = dict(inspection=prepared[1], evidence=evidence,
+            key = dict(inspection=prepared.settings, evidence=evidence,
                        selected_sample=checked.selected_sample if checked else None,
                        width=args['width'], height=args['height'],
                        implementation=implementation, runtime=args.get('runtime'))

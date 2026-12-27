@@ -180,6 +180,27 @@ def test_pose_names_cannot_shadow_ordinary_inspections():
                  {}, {}, {}, None, None)
 
 
+def test_review_does_not_revisit_a_live_assembly_after_the_last_pose(tmp_path, monkeypatch):
+    monkeypatch.setenv('ENGINEERING_DATA', str(tmp_path/'execution'))
+    source = tmp_path/'travel.py'
+    source.write_text('''import cadquery as cq
+from cad_inspection import Anchor, Arrow, Camera, Inspection, PoseSeries, View
+result = cq.Workplane().box(6,4,2)
+fixture = cq.Assembly(name="fixture").add(result, name="arm")
+def at(x):
+    fixture.objects["arm"].loc = cq.Location((x,0,0))
+    view = View(Camera.named("front"), annotations=(Arrow(Anchor("arm", (0,0,0)), (0,0,4)),))
+    return Inspection(fixture, view, purpose="Follow the arm")
+inspections = {"arm": PoseSeries(at, "Shift", "mm", (-10,0,12))}
+''')
+    run = call(source, '--inspect', 'all')
+    assert run.returncode == 0, run.stderr+run.stdout
+    data = payload(Path(json.loads(run.stdout)['review']['path']).read_bytes())
+    for x, scene in zip((-10, 0, 12), data['scenes'], strict=True):
+        assert points(data, scene['parts'][0]).mean(0) == pytest.approx((x, 0, 0))
+        assert scene['arrows'][0]['start'] == [x, 0, 0]
+
+
 def test_pose_series_checks_actual_shapes_and_follows_drawing_anchors(tmp_path, monkeypatch):
     monkeypatch.setenv('ENGINEERING_DATA', str(tmp_path/'execution'))
     source = tmp_path/'squeeze.py'

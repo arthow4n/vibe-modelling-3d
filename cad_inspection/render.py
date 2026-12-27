@@ -7,6 +7,7 @@ import io
 import json
 import math
 import textwrap
+from typing import NamedTuple
 import xml.etree.ElementTree as ET
 
 import cadquery as cq
@@ -82,6 +83,13 @@ def section_shape(shape, section):
     return shape.intersect(tool.val())
 
 
+class Prepared(NamedTuple):
+    """Keep the original world parts and the drawing derived from the same pose."""
+    displayed: dict
+    settings: dict
+    parts: dict
+
+
 def prepare(inspection):
     if not isinstance(inspection, Inspection):
         raise TypeError('Expected Inspection')
@@ -118,7 +126,7 @@ def prepare(inspection):
     settings = dict(view=view_to_dict(view), purpose=inspection.purpose, title=inspection.title,
                     question_ids=inspection.question_ids, configuration=config,
                     subject_sha256=identity, component_locations=locations, removed_by_section=removed)
-    return displayed, settings
+    return Prepared(displayed, settings, selected)
 
 
 def paths(parts, *, planar, show_hidden):
@@ -154,7 +162,9 @@ def render(inspection, *, width=1000, height=750, prepared=None):
     """Return (SVG bytes, resolved settings). Pixel coordinates are also reported."""
     if any(not isinstance(v, int) or isinstance(v, bool) or not 200 <= v <= 4096 for v in (width, height)):
         raise ValueError('Inspection dimensions must be integers from 200 to 4096')
-    parts, settings = prepare(inspection) if prepared is None else prepared
+    if prepared is None:
+        prepared = prepare(inspection)
+    parts, settings = prepared.displayed, prepared.settings
     view = inspection.view
     boxes = [s.BoundingBox() for s in parts.values()]
     full = (min(b.xmin for b in boxes), min(b.ymin for b in boxes),

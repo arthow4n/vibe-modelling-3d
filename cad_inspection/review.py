@@ -127,11 +127,14 @@ def build(source, subject, shown, inspections, retained):
     views = []
     for row in inspections:
         name = row['name']
-        inspection, (displayed, _), checked = retained[name]
-        parts, _, locations = subject_parts(inspection.subject)
+        inspection, prepared, checked = retained[name]
+        # A series can move the same assembly again at the next sample.
+        # Use the uncut snapshot and anchors captured for this drawing.
+        displayed, parts = prepared.displayed, prepared.parts
+        locations = prepared.settings['component_locations']
         view = inspection.view
         colors = dict(view.colors)
-        visible = components((key, parts[key], colors.get(key)) for key in (view.components or parts))
+        visible = components((key, part, colors.get(key)) for key, part in parts.items())
         evidence = _evidence(checked)
         cut = frame = plane = None
         if view.section and view.section.mode == 'cutaway':
