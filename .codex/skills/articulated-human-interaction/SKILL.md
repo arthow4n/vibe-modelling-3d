@@ -5,8 +5,17 @@ description: Investigate articulated hand/arm contacts and sampled access paths 
 
 # Articulated human interaction
 
-Use established **MyoSim anatomy** for ordinary product-level analysis when a
-suitable model exists. The qualified example is product-local V3 rear release
+First check whether the control provides somewhere to push, in the right
+direction, throughout its travel. Test the opposing support and what happens
+if the hand slips or stops short. For a recess try a
+[round gauge along the contact path](../../../assembly_geometry/README.md#try-the-action)
+instead of a thin rod through the opening. Vary size and guide play.
+One [printed slider](../../../model/dental_travel_case/notes/inset_mini.md#reaching-the-slider)
+exposed the difference. A rigid envelope can identify a risk. It cannot
+prove hand operation or diagnose a failure.
+
+Use established **MyoSim anatomy** where joints, relative digit positions
+or arm motion matter and a suitable model exists. The qualified example is product-local V3 rear release
 access in [human_interaction.py](../../../model/analysis_phone_stand/human_interaction.py).
 Read its [current evidence and limitations](../../../model/analysis_phone_stand/README.md#articulated-release-access)
 before adapting it. There is no shared anatomical registry or grasp framework.
