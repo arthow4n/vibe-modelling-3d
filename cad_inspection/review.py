@@ -14,7 +14,7 @@ import numpy as np
 
 from assembly_geometry import MotionResult
 from .render import shape_digest, subject_parts, world_point
-from .spec import Camera
+from .spec import Arrow, Camera
 
 TEMPLATE = Path(__file__).with_name('review.html')
 DEFAULT = '#73958f'
@@ -142,13 +142,19 @@ def build(source, subject, shown, inspections, retained):
             plane = (*n.toTuple(), n.dot(cq.Vector(*view.section.origin)))
         if view.frame.region:
             frame = [world_point(p, locations) for p in view.frame.region.corners()]
+        # Reuse the drawing's anchors. During rigid playback these annotations
+        # belong only to the pose for which the drawing was prepared.
+        arrows = [dict(start=world_point(a.start, locations), end=world_point(a.end, locations),
+                       text=a.text, color=a.color) for a in view.annotations if isinstance(a, Arrow)]
         scenes.append(dict(name=name, title=inspection.title or name.replace('_', ' '),
+                           series=row.get('series'), arrows=arrows,
                            purpose=checked.caption if checked and checked.caption else inspection.purpose,
                            axes=axes(view.camera), parts=visible, frame=frame, cut=cut, plane=plane,
                            evidence=evidence, section=view.section.mode if view.section else None,
                            drawing=b64encode(Path(row['path']).read_bytes()).decode()))
     if scenes:
-        views = [dict(title=s['title'], axes=s['axes'], parts=s['cut'] or s['parts'], plane=s['plane'])
+        views = [dict(title=s['title'], axes=s['axes'], parts=s['cut'] or s['parts'], plane=s['plane'],
+                      frame=s['frame'], series=s['series'], arrows=s['arrows'])
                  for s in scenes]
     else:
         scenes.append(dict(name='result', title='Model', purpose='', axes=axes(Camera.named('isometric')),

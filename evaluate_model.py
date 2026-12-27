@@ -710,6 +710,10 @@ def _inspection_summary(row):
     """Image production can succeed even when a motion is obstructed."""
     keys = ('name', 'ok', 'path', 'svg_path', 'reused', 'recipe_reused', 'evidence_reused', 'selected_sample')
     item = {key: row[key] for key in keys if key in row}
+    if 'series' in row:
+        item['series'] = row['series']
+        if row.get('ok'):
+            item['purpose'] = row['settings']['purpose']
     if answer := row.get('evidence'):
         keys = ('status', 'calculation_completed', 'parameter', 'units', 'minimum_sampled_gap',
                 'maximum_sampled_overlap', 'first', 'second', 'gap_mm', 'overlap_mm3', 'error')

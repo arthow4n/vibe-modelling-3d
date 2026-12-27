@@ -1,8 +1,9 @@
 """Evaluator adapter: lazy object recipes, existing controlled-artifact cache."""
 from pathlib import Path
 from collections.abc import Mapping
+from functools import partial
 
-from .spec import Inspection, safe_name, view_from_dict
+from .spec import Inspection, PoseSeries, safe_name, view_from_dict
 from .checks import CheckedInspection
 from .render import prepare, render, png, sheet
 
@@ -13,8 +14,8 @@ def evaluate(registry, subject, args, report, artifacts, retained, write, error)
         raise TypeError('inspections must map safe names to lazy callable factories')
     for name, factory in registry.items():
         safe_name(name)
-        if not callable(factory):
-            raise TypeError(f'Inspection {name} must be a callable factory')
+        if not (callable(factory) or isinstance(factory, PoseSeries)):
+            raise TypeError(f'Inspection {name} must be a callable factory or PoseSeries')
     registry = dict(registry)
     for name, spec in args.get('inspection_specs', {}).items():
         if name in registry:
@@ -25,12 +26,29 @@ def evaluate(registry, subject, args, report, artifacts, retained, write, error)
             spec['purpose'], spec.get('title', ''), tuple(spec.get('question_ids', ())))
     report['available_inspections'] = list(registry)
     requested = args.get('inspect', [])
-    names = list(registry) if requested == ['all'] else requested
-    if any(name not in registry for name in names):
+    selected = list(registry) if requested == ['all'] else requested
+    if any(name not in registry for name in selected):
         raise ValueError(f'Unknown inspection; available: {list(registry)}')
+    # Preserve ordinary drawing, evidence and publication semantics at every
+    # position. Check generated names against even unselected recipes for reuse.
+    names = []
+    series = {}
+    for key in selected:
+        recipe = registry[key]
+        if isinstance(recipe, PoseSeries):
+            for i, t in enumerate(recipe.samples, 1):
+                name = f'{key}-{i:02d}'
+                if name in registry:
+                    raise ValueError(f'Pose name conflicts with inspection {name}')
+                registry[name] = partial(recipe.at, t)
+                series[name] = dict(name=key, parameter=recipe.parameter, units=recipe.units, value=t)
+                names.append(name)
+        else:
+            names.append(key)
     report['inspections'] = []
     folder = Path(args['output_dir'])/(Path(args['file_path']).stem+'_inspections')
     svgs = []
+    frames = {}
     from execution.identity import digest
     implementation = {p.name: digest(p) for p in Path(__file__).parent.glob('*.py')}
     for name in names:
@@ -44,6 +62,12 @@ def evaluate(registry, subject, args, report, artifacts, retained, write, error)
                     raise TypeError('Inspection factory must return Inspection or CheckedInspection')
                 retained[name] = (inspection, prepare(inspection), checked)
             inspection, prepared, checked = retained[name]
+            if name in series:
+                if checked and checked.selected_sample is not None:
+                    raise ValueError('Use one input per series. Return a pair inspection or ordinary inspection.')
+                frame = inspection.view.camera, inspection.view.section
+                if frames.setdefault(series[name]['name'], frame) != frame:
+                    raise ValueError('Keep the same camera and section across a pose series')
             # Geometry is content-bound even for scripts without --reuse. Check
             # diagnostics, names, poses and annotations are consequential too.
             evidence = checked.answer.to_dict() if checked else None
@@ -75,9 +99,13 @@ def evaluate(registry, subject, args, report, artifacts, retained, write, error)
                 reused=reused, recipe_reused=recipe_reused,
                 evidence_reused=recipe_reused if checked else None, settings=settings, evidence=evidence,
                 selected_sample=checked.selected_sample if checked else None))
+            if name in series:
+                report['inspections'][-1]['series'] = series[name]
             svgs.append(svg)
         except Exception as exc:
             report['inspections'].append(dict(name=name, ok=False))
+            if name in series:
+                report['inspections'][-1]['series'] = series[name]
             error('inspection', exc, inspection=name)
     if len(names) > 1 and len(svgs) == len(names):
         try:

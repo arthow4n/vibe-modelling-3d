@@ -22,7 +22,8 @@ The records own the detailed results. None of these cases requests more work.
   by hand. The bolt moved in CAD. Test **the person driving it**. A narrow
   strip reaches a ridge that a larger round contact cannot follow. Pressing
   can change the guide reactions. A partial stroke can also catch. These
-  are separate risks. The cause of the print failure is unknown.
+  are separate risks. The owner confirmed correct drawing and printing.
+  The control design failed in use.
 - A [recess](../../../../model/filament_swatch_box_study/notes/cap_comparison.md#underside-grip-direction-review)
   may help pick up the whole object without helping separate it. Check the
   direction of the bearing face. [Exposed contents](../../../../model/filament_swatch_box_study/notes/cap_comparison.md#r1-entrance-rejection-and-alternatives)

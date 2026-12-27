@@ -125,8 +125,9 @@ loads, material assumptions and provisional acceptance limits. The shared layer
 constructs the case, restraints, observations and contacts, then checks the
 answer. `AnalysisCase` remains the escape hatch for genuinely novel fixtures,
 such as isolated multi-driver contact-formulation investigations.
-For a product, first establish coherent [physical interaction architecture](../.agents/skills/cadquery-3d-design/references/design-decisions.md#product-architecture-gate);
-these questions answer remaining local physics, not whole-product usefulness.
+Try the [whole task](../.agents/skills/cadquery-3d-design/references/design-decisions.md#whole-object-form-and-handling)
+before investing in local analysis. Show the states that change the decision
+from the [same calculations and geometry](../cad_inspection/README.md#try-a-whole-action).
 On numerical/contact failure, read [saved-result failure diagnosis](#locate-a-contact-quality-failure)
 before changing inputs, switching backend or launching another solve. It separates
 invalid fixtures, native convergence, quality rejection and design screens.

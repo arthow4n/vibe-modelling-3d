@@ -1,6 +1,8 @@
 """Object-owned, resolved inspection recipes. Coordinates and lengths are mm."""
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 import math
+from numbers import Real
 import re
 
 import cadquery as cq
@@ -233,6 +235,30 @@ class Inspection:
             raise ValueError('Inspection needs a View and explicit purpose')
         if not isinstance(self.title, str) or any(not isinstance(q, str) or not q for q in self.question_ids):
             raise ValueError('Title and question IDs must be strings')
+
+
+@dataclass(frozen=True)
+class PoseSeries:
+    """Rebuild the whole inspection at each input. No interpolation or inferred motion."""
+    at: Callable
+    parameter: str
+    units: str
+    samples: tuple
+
+    def __post_init__(self):
+        samples = tuple(self.samples)
+        if not callable(self.at) or not isinstance(self.parameter, str) or not self.parameter.strip():
+            raise ValueError('Supply a pose factory and the name of its input')
+        if not isinstance(self.units, str):
+            raise ValueError('Supply units, or an empty string for a dimensionless input')
+        if any(isinstance(x, bool) or not isinstance(x, Real) for x in samples):
+            raise ValueError('Pose inputs must be real numbers')
+        # Normalize NumPy scalars for the receipt and browser, as well as the factory.
+        samples = tuple(x if type(x) is int else float(x) for x in samples)
+        if (len(samples) < 2 or not all(map(math.isfinite, samples))
+                or any(a >= b for a, b in zip(samples, samples[1:]))):
+            raise ValueError('Supply at least two strictly increasing finite samples')
+        object.__setattr__(self, 'samples', samples)
 
 
 def view_to_dict(view):

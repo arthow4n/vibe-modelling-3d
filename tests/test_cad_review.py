@@ -12,7 +12,7 @@ from PIL import Image
 import pytest
 
 from assembly_geometry import Configuration, PairRequirement
-from cad_inspection import Camera, Section, View, motion_inspection
+from cad_inspection import Camera, PoseSeries, Section, View, motion_inspection
 from cad_inspection import review
 from cad_inspection.render import prepare
 from evaluate_model import REPO_ROOT, _inspection_summary
@@ -110,6 +110,82 @@ def test_actual_poses_and_cut_plane(moves_across, tmp_path, monkeypatch):
 def call(source, *options):
     return subprocess.run([sys.executable, str(REPO_ROOT/'evaluate_model.py'), str(source),
                            '--review', '--summary', *options], text=True, capture_output=True)
+
+
+@pytest.mark.parametrize('bad', [(1,), (1, 1), (2, 1), (0, float('nan')), (False, 1), '12'])
+def test_pose_series_input_is_unambiguous(bad):
+    with pytest.raises(ValueError):
+        PoseSeries(lambda t: None, 'Opening', 'mm', bad)
+
+
+def test_pose_series_preserves_common_frame_and_input():
+    from cad_inspection.shading import frames
+    seq = PoseSeries(lambda t: None, 'Travel', 'mm', np.arange(2))
+    assert json.loads(json.dumps(seq.samples)) == [0, 1]
+    # Crop in the view plane, preserve the subject's depth for the camera.
+    scenes = [dict(series=dict(name='push'), axes=np.eye(3), parts=[dict(mesh=0)],
+                   frame=[(t, 0, 0), (t+1, 2, 3)]) for t in seq.samples]
+    meshes = [(np.array([[-10, -20, -40], [10, 20, 40]]),)]
+    for center, span in frames(scenes, meshes):
+        assert center == pytest.approx((1, 1, 0))
+        assert span == pytest.approx((2, 2, 80))
+
+
+def test_pose_names_cannot_shadow_ordinary_inspections():
+    from cad_inspection.evaluation import evaluate
+    recipe = PoseSeries(lambda t: None, 'Travel', 'mm', (0, 1))
+    with pytest.raises(ValueError, match='conflicts'):
+        evaluate({'push': recipe, 'push-01': lambda: None}, None, {'inspect': ['push']},
+                 {}, {}, {}, None, None)
+
+
+def test_pose_series_checks_actual_shapes_and_follows_drawing_anchors(tmp_path, monkeypatch):
+    monkeypatch.setenv('ENGINEERING_DATA', str(tmp_path/'execution'))
+    source = tmp_path/'squeeze.py'
+    source.write_text('''import cadquery as cq
+from assembly_geometry import Configuration, PairRequirement
+from cad_inspection import Anchor, Arrow, Camera, PoseSeries, View, pair_inspection
+result = cq.Workplane().box(1,1,1)
+def squeeze(t):
+    # Both bodies move and one changes shape. Endpoints clear, middle overlaps.
+    a = cq.Assembly(name="a").add(result, name="first", loc=cq.Location((t,0,0)))
+    a.add(cq.Workplane().box(1+t,1,1), name="second", loc=cq.Location((4-t,0,0)))
+    pose = Configuration.explicit(a, name="trial")
+    arrow = Arrow(Anchor("first", (0,0,0)), (0,0,2), "Look here")
+    return pair_inspection(pose, "first", "second", PairRequirement("No overlap", max_overlap_mm3=0),
+        view=View(Camera.named("front"), annotations=(arrow,)), purpose=f"Check {t}")
+def broken(t):
+    if t == 2:
+        raise RuntimeError("intermediate pose failed")
+    return squeeze(t)
+inspections = {"push": PoseSeries(squeeze, "Travel", "mm", (0,2,4)),
+               "bad": PoseSeries(broken, "Travel", "mm", (0,2,4))}
+''')
+    run = call(source, '--inspect', 'push', '--reuse')
+    assert run.returncode == 0, run.stderr+run.stdout
+    r = json.loads(run.stdout)
+    assert r['available_inspections'] == ['push', 'bad']
+    assert [row['series']['value'] for row in r['inspections']] == [0, 2, 4]
+    assert [row['check']['status'] for row in r['inspections']] == ['passed', 'failed', 'passed']
+    assert r['inspections'][1]['purpose'].startswith('Check 2')
+    path = Path(r['review']['path'])
+    data = payload(path.read_bytes())
+    scenes = data['scenes']
+    assert [s['series']['name'] for s in scenes] == ['push']*3
+    for t, s in zip((0, 2, 4), scenes):
+        first, second = [points(data, p) for p in s['parts']]
+        assert first.mean(0) == pytest.approx((t, 0, 0))
+        assert second.mean(0) == pytest.approx((4-t, 0, 0))
+        assert np.ptp(second, axis=0)[0] == pytest.approx(1+t)
+        assert s['arrows'][0]['start'] == [t, 0, 0]
+        assert s['evidence']['pair']['overlap_mm3'] == pytest.approx(1 if t==2 else 0)
+    rerun = json.loads(call(source, '--inspect', 'push', '--reuse').stdout)
+    assert all(row['reused'] for row in rerun['inspections'])
+    original = path.read_bytes()
+    failed = call(source, '--inspect', 'bad', '--reuse')
+    r = json.loads(failed.stdout)
+    assert failed.returncode == 1 and 'review' not in r and path.read_bytes() == original
+    assert r['inspections'][1]['series']['value'] == 2 and not r['inspections'][1]['ok']
 
 
 def test_managed_review_publication_reuse_and_failed_inspection(tmp_path, monkeypatch):

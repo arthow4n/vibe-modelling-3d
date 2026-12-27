@@ -2,9 +2,10 @@
 import cadquery as cq
 
 from assembly_geometry import Configuration, PairRequirement
-from cad_inspection import Camera, Frame, Inspection, Region, Section, View, motion_inspection, pair_inspection
+from cad_inspection import (Arrow, Camera, Frame, Inspection, PoseSeries, Region,
+                            Section, View, motion_inspection, pair_inspection)
 from inset_mini_design import pose, shells
-from inset_design import Z, TRAVEL, LAND, POCKET, PARK, TIP, RAMP, NOSE, EYE, SIDE, FRONT
+from inset_design import Z, TRAVEL, LAND, POCKET, PARK, TIP, RAMP, NOSE, EYE, SIDE, FRONT, SLOT, BEVEL, FACE
 
 result = pose(travel=0, lift=0)
 colors = (('body', '#17685e'), ('lid', '#345b9a'), ('slide', '#dd5815'))
@@ -51,32 +52,55 @@ def tug(travel, title, explanation):
         view=front_section(detail=False), title=title, purpose=explanation)
 
 
-def touch(travel):
-    """Follow the actual ridge used in the original 1 mm strip test."""
-    from inset_checks import RADIUS
-    assembly = pose(travel=travel, lift=0)
+def drive(travel):
+    """Keep the original strip's ridge under the round gauge through an attempted opening."""
+    from inset_checks import MIDDLE_BEAM, RADIUS, displaced, spring_stiffness
+    body, lid = shells()
+    bend = spring_travel(travel)
     centre = (1.5-travel, FRONT+RADIUS, Z)
-    assembly.add(cq.Workplane('XY', origin=centre).sphere(RADIUS), name='gauge')
-    state = Configuration.explicit(assembly, name='contact', parameters={'slide_mm': travel})
-    axis = (-5, 37, Z)
-    view = View(Camera((0, 0, 1), up=(0, 1, 0)), frame=Frame(Region.around(axis, (42, 24, 1))),
+    assembly = (cq.Assembly(name='demo')
+                .add(body, name='body').add(lid, name='lid')
+                .add(displaced(bend), loc=cq.Location((-travel, 0, 0)), name='slide')
+                .add(cq.Workplane('XY', origin=centre).sphere(RADIUS), name='gauge'))
+    state = Configuration.explicit(assembly, name='contact', parameters={'slide_mm': travel, 'bend_mm': bend})
+    # Look down with the control nearest the user. Minus X is right as in the guide.
+    axis = (0, 37, Z)
+    x, y, _ = centre
+    arrow = Arrow((x+4, y, Z), (x-4, y, Z), color='#712046')
+    if travel >= TRAVEL-PARK-RAMP:
+        arrow = Arrow((x-10, y, Z), (SLOT[0]-BEVEL, FACE, Z), 'Rim')
+    view = View(Camera((0, 0, 1), up=(0, -1, 0)), frame=Frame(Region.around(axis, (74, 26, 1))),
                 section=Section(axis, (0, 0, 1), mode='cutaway'),
-                colors=colors+(('gauge', '#ae407e'),))
+                colors=colors+(('gauge', '#ae407e'),), annotations=(arrow,))
+    modulus, _, length, _ = MIDDLE_BEAM
+    k = spring_stiffness(modulus, length)
+    energy = k*bend**2/2  # mJ
+    if travel == 0:
+        title = 'Starting grip'
+        note = 'The pink 13 mm ball reaches one ridge. Try sliding right. The ball cannot soften or change grip.'
+    elif travel < PARK+RAMP:
+        title = 'Climbing the ramp'
+        effort = k*bend*(LAND-POCKET)/RAMP
+        note = f'Ideal spring resistance {effort:.2f} N along the slide, before friction. This says nothing about hand purchase.'
+    elif travel < TRAVEL-PARK-RAMP:
+        title = 'Lid still caught' if NOSE-travel > EYE[0] else 'Nose clears the loop'
+        note = f'{energy:.2f} mJ stored in the bent spring in the middle beam estimate. The flat track gives no push along the slide.'
+    elif travel < TRAVEL:
+        title = 'Gauge hits the rim'
+        note = 'The rim already obstructs this grip as the spring reaches the return ramp. These positions are imposed.'
+    else:
+        title = 'End of stroke'
+        note = 'The bolt is open but this grip is impossible for a rigid ball. Real thumbs can deform or slip.'
     return pair_inspection(
-        state, 'gauge', 'body', PairRequirement('Can a round gauge touch this ridge without cutting into the rim?',
-                                               max_overlap_mm3=.001),
-        view=view, title='End of stroke' if travel else 'Starting grip',
-        purpose=('The same contact would run into the green rim. Skin may deform or slip. '
-                 'This is one possible difficulty.' if travel else
-                 'The pink ball just reaches an orange ridge. A rigid size check only. Follow it to End of stroke.'))
+        state, 'gauge', 'body', PairRequirement('Can the rigid ball follow this ridge?', max_overlap_mm3=.001),
+        view=view, title=title, purpose=f'{note} Prescribed spring bend {bend:.2f} mm.')
 
 
 inspections = {
     'outside': lambda: Inspection(result, View(camera, colors=colors), title='Failed hand trial',
-                                  purpose='The owner could not operate the printed lock by hand. '
-                                          'Examine access and a false sign of locking. Cause unknown.'),
-    'grip': lambda: touch(0),
-    'end': lambda: touch(TRAVEL),
+                                  purpose='The drawing and print were correct. The lock was unusable by hand. '
+                                          'Explore two risks here, poor access and a misleading catch.'),
+    'drive': PoseSeries(drive, 'Open by hand', 'mm', (0, 1.8, 5.5, 10, 14.2, 14.75, 15.5, TRAVEL)),
     'lift': lambda: Inspection(pose(travel=TRAVEL, lift=38), View(camera, colors=colors),
                                title='Lid lifted', purpose='The bolt stays in the lower half.'),
     'open': lambda: cut(TRAVEL),

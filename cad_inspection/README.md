@@ -11,13 +11,14 @@ validation.
 ```sh
 ./evaluate_model.py model/storage_tray/storage_tray.py --review --summary
 ./evaluate_model.py model/dental_travel_case/inset_mini_views.py --review --summary \
-  --inspect outside --inspect grip --inspect end --inspect seated --inspect short --inspect released
+  --inspect outside --inspect drive --inspect seated --inspect short --inspect released
 ```
 
 Open the **current** `review_image.path` to judge the silhouette, footprint,
 proportions and reach. For a plain model it shows four angles. Named views give
-one panel each, in order, at one physical scale. They center each whole subject
-independently. Use a common datum in the geometry to show movement. Try an
+one panel each, in order, at one physical scale. They frame the whole subject
+unless the view requests a detail region. The shaded panels use pixel padding.
+[Series](#try-a-whole-action) keep a common centre across poses. Try an
 assembly with its contents and surroundings before spending time on details.
 For close fits, dimensions or annotations use the CAD drawings below.
 
@@ -31,7 +32,9 @@ No browser, server or additional service is needed to generate the review.
   display meshes and any drawings, requires no network and saves no state.
   If 3D is unavailable it can still show embedded images. GitHub may show raw HTML.
 * Drag to orbit, pan with Shift-drag or two fingers, pinch or scroll to zoom.
-  **Only** isolates and frames a part. Try one finish to see if the form still
+  **Only** isolates and frames a part. **Show all** fits all parts.
+  Scene dimensions include context such as contents or hand gauges, even
+  when hidden. Try one finish to see if the form still
   explains the controls. The free cut slider leaves open edges. **CAD cutaway**
   uses the section solids with hatched faces at the cut. For a checked
   pair with positive CAD overlap, yellow stripes can locate shared area
@@ -42,13 +45,19 @@ No browser, server or additional service is needed to generate the review.
   this review, view, part, sampled position and approximate world coordinates.
   Recheck on native geometry before editing. A point on a section can be
   inside the original solid. Distances are straight chords on a display mesh.
+* Try **Open by hand**. Drag through the actual CAD sections to follow the
+  pink gauge and the spring. Each position has its own check against the
+  uncut body. The last positions deliberately show an impossible grip.
+  Arrows overlay the geometry and can point through surfaces. Turn them off
+  to inspect shape. Labels and highlights stay in the drawings.
 * With a [motion inspection](#compose-with-engineering-evidence), the slider
   visits only the supplied samples. The moving geometry follows the recorded
   world poses. Try the same lift across the three lock positions above. A
   failed lift means the bolt obstructs the loop. There is no contact response
   or force prediction. Read `check.status` separately from image `ok`.
-  **Drawing** returns to the fixed selected sample. If a motion crosses the
-  cut plane, or the section is planar, only the drawing shows the section.
+  For this rigid replay **Drawing** returns to the fixed selected sample.
+  If a motion crosses the cut plane, or the section is planar, only the
+  drawing shows the section.
 
 The plain review follows the evaluator's selection including named assemblies
 or legacy `show_object` calls. Use distinct names. Six-digit hex colors carry
@@ -112,7 +121,7 @@ inspections = {'catch-detail': catch_detail}
 result = make_configuration('closed').assembly()
 ```
 
-Names use letters/digits/underscores/hyphens; `sheet` and `all` are reserved. Factories return
+Names use letters/digits/underscores/hyphens. `sheet` and `all` are reserved. Factories return
 `Inspection` or `CheckedInspection` and run only when selected. Derive anchors
 from current parameters/builders, rather than saved pixels or unstable face
 indices. A missing selected component fails explicitly. Object-owned datum
@@ -128,7 +137,7 @@ fixtures must still protect against a shared mistaken assumption.
 | `Region(minimum, maximum)` / `.around(center, size)` | World-space box, or component-local box with `component=...`; projects all eight corners. |
 | `Section(origin, normal, mode, keep)` | `planar` contours or `cutaway` solid retaining the `positive`/`negative` normal side. `keep` is irrelevant to planar mode. |
 | `View.components` | Exact assembly paths; empty selects all. A plain shape is named `subject`. |
-| `View.colors` | Selected-component line colors. Shared-scene hidden-line removal preserves cross-component occlusion; no shaded material renderer. |
+| `View.colors` | Selected-component colours for the line drawing and shaded review. Hidden-line removal preserves cross-component occlusion in the drawing. |
 | `Label(point, text, offset_px)` | Model-space anchor, pixel-space text displacement. |
 | `Anchor(component, point)` | Point in a component's authored frame, transformed through its existing assembly placement. Labels/arrows accept anchors; `Region.around(anchor, size)` makes framing/highlights follow the part. |
 | `Arrow(start, end, text)` | Model-space endpoints, optional caption. |
@@ -182,6 +191,43 @@ input; the view uses the source's `result`, preserving native assembly names:
 fields and duplicate names are errors. Move repeated recipes into object Python
 so anchors follow parameter changes. `--show-hidden` controls legacy views;
 named recipes explicitly own `show_hidden`.
+
+## Try a whole action
+
+Use ordinary inspections for distinct concepts or a couple of states. For
+one moving rigid part, [motion_inspection](#compose-with-engineering-evidence)
+checks and replays its poses with one drawing. Use **PoseSeries** when one
+input changes several parts, the geometry itself, an applied load or the
+interpretation. Return an ordinary inspection or a pair inspection per value.
+
+```python
+from cad_inspection import PoseSeries
+
+inspections = {
+    'drive': PoseSeries(drive, 'Open by hand', 'mm', (0, 1.8, 5.5, 10, 14.2, 14.75, 15.5, TRAVEL)),
+}
+```
+
+In the [working example](../model/dental_travel_case/inset_mini_views.py),
+`drive(t)` builds the placed gauge and a prescribed bent spring, describes
+the current part of the stroke and checks the actual gauge against the rim.
+The [calculation](../model/dental_travel_case/notes/inset_mini.md#reaching-the-slider)
+uses a round gauge for a specific grip. The control in the browser **replays**
+the samples, including the failures. It does not infer a hand motion.
+
+- Use strictly increasing values. For a sequence like insert, turn, pull,
+  use step numbers with empty units and describe each action in `purpose`.
+  Keep the world frame, camera and section fixed. Use consistent part names.
+  Derive arrows and observations from each state. For instance, draw the
+  weight through the current centre of mass relative to the table contacts.
+- `--inspect drive` evaluates just this series. It produces `drive-01`,
+  `drive-02`, etc. with individual drawings and results. The summary includes
+  each input, purpose and any pair outcome. Check these values and the
+  assumptions behind them. A completed drawing can show a failed criterion.
+  If a frame cannot be built, no replacement review is published.
+- Choose informative positions such as first contact, maximum bend and
+  release. No interpolated poses. For many samples, do the calculation first
+  and show the few states that explain the choice.
 
 ## Compose with engineering evidence
 

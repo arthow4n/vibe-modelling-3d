@@ -214,8 +214,9 @@ state. The analytical friction threshold is 0.729. Shifting the thumb
 that start for the same rigid gauge. Grip placement matters.
 
 This tests one opening pose. Real hands deform, the bar can tip to another
-support, and printed friction, binding and the actual failure step are
-unknown. Neither the force nor the geometric screen identifies the cause.
+support and friction is uncertain. The owner confirmed a [usability failure
+on a correct print](inset_mini.md#physical-feedback). The relative contributions
+of reach, grip and effort remain unknown.
 
 ## Printing
 

@@ -4,12 +4,16 @@
 
 **Do not repeat this print or move on to the full case.** On 2026-12-26
 the owner reported printing the new dental travel box test piece and
-being unable to operate its lock by hand. This is a functional failure.
+being unable to operate its lock by hand. On 2026-12-27 the owner clarified
+that the drawing and printing were correct. **The control itself was
+unusable with real hands.** A reprint would repeat the design error.
+
 The description matches the 55 mm demonstrator introduced in
 [`3912bf2`](https://github.com/arthow4n/vibe-modelling-3d/commit/3912bf2)
-by context. Exact files, material, settings, finishing, where motion stopped
-and the cause are unknown. The full case shares the control. Its use has
-not been tested by this print.
+by context. Exact files, material and settings were not identified.
+The tests below explore possible contributors to poor hand operation.
+The owner did not isolate one. The full case shares the control.
+Its use has not been tested by this print.
 
 The files and intended sequence below identify the trial for comparison.
 
@@ -49,10 +53,25 @@ The old check passed. A **1 × 5 mm strip** reached one ridge at each
 sample. The guide then told the owner to finish insertion with a thumb
 and slide 16.65 mm using the grooves. Those actions ask much more.
 
-Try **Starting grip** and **End of stroke** in the [review](#reproduce).
+Try **Open by hand** in the [review](#reproduce).
 The pink ball starts on that ridge with just 0.015 mm between it and the
 body. At the other end the same contact would put 12.31 mm³ inside the rim.
 The positions are imposed, including the impossible one.
+
+The order matters. At 14.2 mm travel the tip ends at X 9.6, already
+past the loop at X 10 on this centred path. At the face the ball meets
+the left edge of the slot near **14.22 mm** of travel
+(`1.5 + 16.5 + 0.55 − 8.66/2` in assembly coordinates).
+The spring only starts to relax at **14.75 mm**. The user could clear the
+loop without reaching that point. A release click or the ability to keep
+the same grip until the end cannot be assumed. The drawing looks down
+from the window side, so decreasing X runs right on screen.
+
+The [poses](../inset_mini_views.py) impose the bend of a parallel tooth
+following the track. For illustration they use the [middle beam estimate](inset.md#can-the-hand-drive-the-bolt)
+for stored energy ½kδ² and the resistance kδ times ramp slope before
+friction. The checked pair is the rigid ball and trimmed body. This leaves
+grip traction, loads and spring recovery unresolved.
 
 Even ignoring the grooves and choosing the best centred straight path,
 the ball clips the rim. The outer opening is 25.1 × 8.7 mm. At 1.65 mm
@@ -109,13 +128,13 @@ stops short, the force needed to move the slide or how a print will behave.
 If the end position is hard to recognize or reach, reconsider this closure
 before spending more on local strength analysis or a full print.
 
-## Print and comparison
+## Archived print and comparison
 
-Keep the supplied plate placement. Stand both shells on their closed ends
-(lid upside down) and keep the bolt flat along bed X. OrcaSlicer 2.4.2,
+The reference plate has both shells on their closed ends
+(lid upside down) and the bolt flat along bed X. OrcaSlicer 2.4.2,
 [Qidi Q2C 0.4 mm](../../../.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json),
 [QIDI PLA Rapido Matte](inset/pla.json), [process](inset/process.json).
-Use Arachne, 0.2 mm layers, three walls, solid rectilinear fill, auto brim
+Arachne, 0.2 mm layers, three walls, solid rectilinear fill, auto brim
 5 mm, **90° bridge angle, supports off**.
 
 | Matching PLA plate | Normal time | Volume | Mass at profile density of 1.42 g/cm³ |
@@ -123,8 +142,9 @@ Use Arachne, 0.2 mm layers, three walls, solid rectilinear fill, auto brim
 | [Mini](inset_mini/slice.json) | 2 h 17 min 40 s | 59.01 cm³ | 83.80 g |
 | [Full](inset/slice.json) | 4 h 29 min 31 s | 122.47 cm³ | 173.91 g |
 
-G-code estimates for the supplied STLs, excluding liners. The short box saves
-49% of the time and 52% of the filament. The STEP reimport yielded three valid
+G-code estimates for the supplied STLs, excluding liners. The mini used
+48% as much estimated filament. The owner generally finds actual print times
+much shorter than the estimates. The STEP reimport yielded three valid
 solids with closed, nondegenerate triangulations. Orca GUI STEP import is untested.
 
 The main mini slice has no support paths. The separate auto-support probe
@@ -134,7 +154,7 @@ are 8.36 and 5.26 mm, matching the [full design](inset.md). At Z 17 mm the
 window roof crosses gaps up to 6.89 mm between underlying paths at Z 16.8
 (including both ties at bed X 47 and 54). Each tie has 0.85 mm of material
 at its center on all 38 sampled layers. Minimum spring slit across 224
-samples is 2.34 mm. Check bridge finish and tie removal before inserting.
+samples is 2.34 mm.
 
 ## What this tests
 
@@ -167,7 +187,7 @@ D=model/dental_travel_case
 ./execute.py "$D/inset_mini_guide.py"
 ./evaluate_model.py "$D/inset_mini_views.py" --inspect outside --inspect lift --inspect open --inspect locked --output-dir renders/assembled
 ./evaluate_model.py "$D/inset_mini_views.py" --review --summary \
-  --inspect outside --inspect grip --inspect end --inspect seated --inspect short --inspect released
+  --inspect outside --inspect drive --inspect seated --inspect short --inspect released
 ./evaluate_model.py "$D/inset_mini.py" --views none --slice --slice-placement preserve \
   --slice-keep-run --slice-printer .codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json \
   --slice-process "$D/notes/inset/process.json" --slice-filament "$D/notes/inset/pla.json" --summary

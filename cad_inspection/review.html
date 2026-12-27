@@ -56,6 +56,9 @@ header .upper{display:flex;gap:9px;align-items:center;color:var(--green);margin-
 #evidence[data-status=failed]{background:#fbece3}
 #evidence[data-status=inconclusive]{background:#faf1cd}
 #pose{margin:0 0 3px;font-weight:650}
+#travel{margin:9px 0;font-weight:650}
+#travel label{font-variant-numeric:tabular-nums;margin:5px 0}
+#travel small{font-weight:420}
 #sample{margin-bottom:5px}
 #ticks{display:flex;justify-content:space-between;margin:0 6px 6px}
 #ticks i{width:7px;height:7px;background:#156a5c;border-radius:4px}
@@ -127,8 +130,14 @@ footer code{display:block;margin-top:6px}
     <button id="prev" class="small" aria-label="Previous view">←</button>
     <button id="next" class="small" aria-label="Next view">→</button></div></div>
   <div id="steps"></div>
+  <div id="travel" hidden>
+    <label id="position" for="input"></label>
+    <input id="input" type="range" min="0" step="1">
+    <small>Recorded positions · drag or use the arrow keys</small>
+  </div>
   <p id="purpose"></p>
   <label id="capOption" hidden><input type="checkbox" id="cap">CAD cutaway</label>
+  <label id="arrowsOption" hidden><input type="checkbox" id="arrows" checked>Show arrows</label>
   <p id="scope"></p>
   <div id="evidence" hidden>
     <div id="pose" hidden>
@@ -184,6 +193,12 @@ const mono = '#97afab';
 let glProgram, u={}, scene, step, index=0, items=[], axes, center, size, scale, zoom=1, pan=[0,0];
 let w,h,dpr, min,max, fit, drawing=false, measuring=false, marks=[], flip=1, clip=null;
 const hidden = new Set();
+const groups=[];
+for(const s of model.scenes){
+  if(s.series&&groups.at(-1)?.[0].series?.name===s.series.name)groups.at(-1).push(s);
+  else groups.push([s]);
+}
+let position=0;
 
 function pipeline(){
   const program=gl.createProgram();
@@ -303,7 +318,8 @@ function box(points){
 }
 const parts=()=> $('cap').checked?scene.cut:scene.parts;
 function frame(useRegion=false){
-  const points=useRegion&&scene.frame||bounds(parts().filter(p=>!hidden.has(p.name)));
+  const points=groups[index].flatMap(s=>useRegion&&s.frame||
+    bounds(($('cap').checked?s.cut:s.parts).filter(p=>!hidden.has(p.name))));
   const [a,b]=box(points);
   center=add(a,b).map(x=>x/2);
   fit=axes.slice(0,2).map(dir=>{
@@ -328,7 +344,7 @@ function refreshParts(){
       }
     }
   }
-  $('dimensions').textContent='XYZ span ≈ '+sub(high,low).map(v=>v.toFixed(1)).join(' × ')+' mm';
+  $('dimensions').textContent='Scene XYZ ≈ '+sub(high,low).map(v=>v.toFixed(1)).join(' × ')+' mm';
 }
 function camera(){
   const direction=presets[$('view').selectedIndex];
@@ -391,6 +407,26 @@ function draw(){
     pen.beginPath();pen.moveTo(x,y);pen.lineTo(X,Y);pen.lineWidth=width;pen.strokeStyle=color;pen.stroke();
   }
   pen.font='600 11px system-ui';pen.textAlign='center';pen.fillStyle='#253f45';
+  $('arrowsOption').hidden=!scene.arrows?.length||hidden.size>0||!!clip||
+    (ev?.moving&&step!==ev.selected);
+  if(!$('arrowsOption').hidden&&$('arrows').checked){
+    for(const a of scene.arrows){
+      const [x,y]=project(a.start), [X,Y]=project(a.end);
+      const d=Math.hypot(X-x,Y-y);
+      if(d<9)continue;
+      const u=(X-x)/d,v=(Y-y)/d;
+      pen.lineJoin='round';pen.lineCap='round';
+      for(const [color,width] of [['white',5],[a.color,2.5]]){
+        stroke(x,y,X,Y,color,width);
+        for(const i of [-4,4])stroke(X,Y,X-u*8+v*i,Y-v*8-u*i,color,width);
+      }
+      if(a.text){
+        pen.lineWidth=4;pen.strokeStyle='white';pen.fillStyle=a.color;
+        pen.strokeText(a.text,x,y-9);pen.fillText(a.text,x,y-9);
+      }
+      pen.lineCap='butt';
+    }
+  }
   const power=10**Math.floor(Math.log10(Math.min(100,w*.23)/scale));
   const mm=[5,2,1].find(n=>n*power*scale<=Math.min(100,w*.23)+.01)*power;
   const end=20+mm*scale;
@@ -471,7 +507,8 @@ $('measure').onclick=()=>{
   measuring=!measuring;$('measure').setAttribute('aria-pressed',String(measuring));clearMarks()
 };
 $('copy').onclick=async()=>{
-  const text=[model.source+' · '+rev,scene.name,scene.evidence?.moving?$('sample').textContent:'',
+  const text=[model.source+' · '+rev,scene.name,scene.series?$('position').textContent:'',
+    scene.evidence?.moving?$('sample').textContent:'',
     $('cap').checked?'CAD cutaway':'',clip?$('depth').textContent:'',
     $('points').textContent, marks.length===2?$('readout').textContent:'',
     'World coordinates on display mesh. View from ('+xyz(axes[2])+').'].filter(Boolean).join('\n');
@@ -485,6 +522,7 @@ $('copy').onclick=async()=>{
 
 function evidence(){
   const ev=scene.evidence;
+  if(drawing)$('arrowsOption').hidden=true;
   $('evidence').hidden=!ev;
   if(!ev)return;
   const r=ev.pair||ev.results[step];
@@ -524,10 +562,11 @@ function evidence(){
 function partList(){
   $('parts').replaceChildren();
   $('objects').hidden=drawing||items.length===1;
+  const single=items.filter(i=>!hidden.has(i.name)).length===1;
   for(const item of items){
     const row=label('div',''),name=label('label',''),box=label('input','');
     row.className='row between';box.type='checkbox';box.checked=!hidden.has(item.name);
-    box.disabled=box.checked&&items.length-hidden.size===1;
+    box.disabled=box.checked&&single;
     const swatch=label('i','');swatch.style.background=$('finish').checked?mono:item.color;
     name.append(box,swatch,label('span',item.name));
     const only=label('button','Only');only.className='small';
@@ -543,7 +582,7 @@ function partList(){
     };
     row.append(name,only);$('parts').append(row);
   }
-  $('all').disabled=!hidden.size;
+  $('all').disabled=!hidden.size&&!scene.frame;
   const moving=scene.evidence?.moving;
   $('scope').textContent=drawing?'':moving&&(hidden.has(moving)||!items.some(i=>i.name===moving))?
     'The moving part is hidden in this view.':scene.section&&!scene.cut?
@@ -563,9 +602,17 @@ function showCurrent(){
     list.scrollTop=b.offsetTop-list.offsetTop-(list.clientHeight-b.offsetHeight)/2;
   }
 }
-function selectScene(n){
+function selectScene(n,i=0){
   const last=scene?.evidence,previous=last?.samples?.[step],original=scene;
-  scene=model.scenes[n];index=n;
+  const group=groups[n],scrub=group.length>1&&!!original&&index===n;
+  scene=group[i];index=n;position=i;
+  $('travel').hidden=!scene.series;
+  if(scene.series){
+    const t=scene.series;
+    $('input').max=group.length-1;$('input').value=i;
+    $('position').textContent=t.parameter+' · '+t.value+' '+t.units;
+    $('input').setAttribute('aria-valuetext',$('position').textContent);
+  }
   const ev=scene.evidence;
   step=!drawing&&ev?.moving&&last?.parameter===ev.parameter&&last?.units===ev.units&&
        last?.moving===ev.moving&&ev.samples.includes(previous)?ev.samples.indexOf(previous):ev?.selected??0;
@@ -574,25 +621,28 @@ function selectScene(n){
   $('identity').textContent=model.source+' · '+rev;
   $('story').hidden=!scene.drawing;
   $('purpose').textContent=scene.purpose;
-  $('paging').hidden=model.scenes.length===1;
-  $('prev').disabled=n===0;$('next').disabled=n===model.scenes.length-1;
+  $('paging').hidden=groups.length===1;
+  $('prev').disabled=n===0;$('next').disabled=n===groups.length-1;
   for(const [i,b] of [...$('steps').children].entries())b.setAttribute('aria-current',String(i===index));
   showCurrent();
   $('drawing').hidden=!drawing;
   if(scene.drawing)$('drawing').src='data:image/png;base64,'+scene.drawing;
   $('capOption').hidden=!scene.cut||drawing;
-  $('cap').checked=!!scene.cut;
+  if(!scrub)$('cap').checked=!!scene.cut;
   $('toggle').hidden=!scene.drawing||!glProgram;
   $('toggle').textContent=drawing?'3D model':'Drawing';
   for(const el of ['canvas','overlay','tools','cutbox'])$(el).hidden=drawing;
-  evidence();hidden.clear();marks=[];
+  evidence();marks=[];
+  if(!scrub||parts().every(p=>hidden.has(p.name)))hidden.clear();
   if(!glProgram){$('objects').hidden=true;feedback();return}
-  [min,max]=box(bounds(scene.parts));
+  [min,max]=box(group.flatMap(s=>bounds(s.parts)));
   size=len(sub(max,min))||1;
-  $('cut').checked=false;flip=1;$('plane').value=500;$('axis').selectedIndex=2;
-  clip=null;$('cutOptions').hidden=true;
+  if(!scrub){
+    $('cut').checked=false;flip=1;$('plane').value=500;$('axis').selectedIndex=2;
+    clip=null;$('cutOptions').hidden=true;
+  }
   refreshParts();partList();
-  if(!manual||!original||JSON.stringify(scene.axes)!==JSON.stringify(original.axes)){
+  if(!scrub&&(!manual||!original||JSON.stringify(scene.axes)!==JSON.stringify(original.axes))){
     manual=false;camera();
   }
   resize();feedback();draw();
@@ -601,19 +651,21 @@ let manual=false;
 $('view').onchange=()=>{manual=false;camera();draw()};
 $('prev').onclick=()=>selectScene(index-1);
 $('next').onclick=()=>selectScene(index+1);
+$('input').oninput=()=>selectScene(index,Number($('input').value));
 $('slider').oninput=()=>{step=Number($('slider').value);refreshParts();evidence();clearMarks()};
 $('finish').onchange=()=>{partList();draw()};
+$('arrows').onchange=draw;
 $('all').onclick=()=>{hidden.clear();frame();partList();clearMarks()};
 $('cap').onchange=()=>{
   hidden.clear();refreshParts();partList();frame($('cap').checked);clearMarks();
 };
 $('cut').onchange=$('plane').oninput=$('axis').onchange=cut;
 $('flip').onclick=()=>{flip=-flip;cut()};
-$('toggle').onclick=()=>{drawing=!drawing;selectScene(index)};
+$('toggle').onclick=()=>{drawing=!drawing;selectScene(index,position)};
 $('reset').onclick=()=>{
   manual=false;$('view').selectedIndex=0;
   measuring=false;$('measure').setAttribute('aria-pressed','false');
-  $('finish').checked=false;scene=null;selectScene(index)
+  $('finish').checked=false;$('arrows').checked=true;scene=null;selectScene(index)
 };
 function orbit(x,y){
   manual=true;
@@ -667,8 +719,8 @@ canvas.onkeydown=e=>{
 };
 async function start(){
   document.title=model.source+' · Model review';
-  for(const [i,s] of model.scenes.entries()){
-    const b=label('button','');b.append(label('span',String(i+1).padStart(2,'0')),s.title);
+  for(const [i,[s]] of groups.entries()){
+    const b=label('button','');b.append(label('span',String(i+1).padStart(2,'0')),s.series?.parameter||s.title);
     b.onclick=()=>selectScene(i);$('steps').append(b);
   }
   try{

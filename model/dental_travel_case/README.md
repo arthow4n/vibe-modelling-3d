@@ -2,8 +2,8 @@
 
 **Do not print the inset lock or either box that uses it.** On 2026-12-26
 the owner reported printing the new test box and being unable to operate
-the lock by hand. The earlier concern about complexity is now accompanied
-by a physical failure. The reason is unknown.
+the lock by hand. On 2026-12-27 the owner clarified that the drawing and
+print were correct. The design failed in actual hand use.
 
 <a id="try-the-lock-first"></a>
 <a id="closure-redesign"></a>

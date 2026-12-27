@@ -1,12 +1,8 @@
-# Reference-driven concept discovery
+# Learn from products in use
 
-Use before selecting a consequential unresolved mechanism, product layout or
-visual direction, including when a previously chosen concept is causing
-substantial rework or whole-product rejection. This reference supports
-[form exploration](design-decisions.md#inexpensive-visual-and-form-exploration)
-and the [architecture gate](design-decisions.md#product-architecture-gate); it
-establishes better inputs to those decisions. It is not a separate approval or
-documentation stage.
+Learn how people already solve the task while [form](design-decisions.md#inexpensive-visual-and-form-exploration)
+and [handling](design-decisions.md#whole-object-form-and-handling) can still
+change. Return to this if a promising concept starts to need repeated fixes.
 
 ## Find references for the actual problem
 
@@ -72,10 +68,9 @@ a manufacturer's specification and a demonstrated physical result.
 Turn the findings into plausible candidate architectures. For example, compare
 an overlapping lift-off cover, integrated compliant capture, sliding interlock
 or rotary engagement only where the actual retention and handling requirements
-allow them. Do not model infeasible families to fill a comparison. The
-[architecture gate](design-decisions.md#product-architecture-gate) and
-[concept screen](design-decisions.md#pre-cad-concept-screen) govern comparison,
-rejection and selection.
+allow them. Include the familiar product doing its ordinary job. Would the
+new design actually be easier to use, carry, put away or make?
+[Eliminate poor fits early](design-decisions.md#pre-cad-concept-screen).
 
 For appearance, extract the particular silhouette, proportion, surface, seam
 or control relationship that makes a reference suitable. Different products

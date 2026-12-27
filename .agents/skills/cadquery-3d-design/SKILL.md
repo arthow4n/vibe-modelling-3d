@@ -81,7 +81,8 @@ the actual images. `--review --summary` gives a shared-scale board and portable
 inspection. `--list-inspections` discovers named views, repeated `--inspect`
 selects them in order. Compare rough alternatives in one run. For a hidden
 mechanism, show the outside first, then a cut through the action. Explain the
-contact sequence in SVG. Include a way to try the motion when it helps.
+contact sequence in SVG. Let the owner [try the action](../../../cad_inspection/README.md#try-a-whole-action)
+when the changing positions or loads explain the decision.
 No desktop control without permission.
 
 ## Finish the agreed phase

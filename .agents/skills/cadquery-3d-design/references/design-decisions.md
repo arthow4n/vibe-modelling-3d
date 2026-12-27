@@ -62,8 +62,6 @@ the [slider study](../../../../model/dental_travel_case/notes/inset_mini.md#reac
 also removed an accessible pad. Count the resulting user actions and awkward
 dependencies, including the first assembly.
 
-<a id="product-architecture-gate"></a>
-
 ## Whole-object form and handling
 
 A useful object should explain itself from the outside. Compare these views

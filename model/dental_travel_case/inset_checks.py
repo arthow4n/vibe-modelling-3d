@@ -107,6 +107,14 @@ def weight():
     return rigid, reference
 
 
+# Middle scenario for the comparisons and inspection. No material calibration.
+MIDDLE_BEAM = (2300., d.LAND-d.TIP, 20., .2)
+
+
+def spring_stiffness(modulus, length):
+    return modulus*d.HEIGHT*d.LEAF**3/(4*length**3)
+
+
 def screen():
     """Conditional beam and ramp-contact comparisons, not a pull-off rating."""
     # At .3 per side worn guide play, allow rotation across the remaining
@@ -133,8 +141,8 @@ def screen():
     assert max(eye, guide) < 8 and bolt < 15
     results = []
     for modulus, delta, length, friction in (
-            (1600., .60, 21., 0.), (2300., 1.05, 20., .2), (3000., 1.30, 19., .35)):
-        k = modulus*d.HEIGHT*d.LEAF**3/(4*length**3)
+            (1600., .60, 21., 0.), MIDDLE_BEAM, (3000., 1.30, 19., .35)):
+        k = spring_stiffness(modulus, length)
         strain = 1.5*d.LEAF*delta/length**2
         drive = k*delta*((slope+friction)/(1-friction*slope)+friction)
         energy = k*delta**2/2
@@ -198,7 +206,7 @@ def handling(shells, scope):
     hand = ('closure.handling', 'hand')
     gauge = ('closure.handling', 'round-contact')
     trial = Evidence('mini.print', (hand,), Status.FAIL,
-                     'Owner could not operate the new test lock by hand. Mini identified by context. Cause unknown.',
+                     'Owner confirmed correct drawing and print. Lock unusable by hand. Mini identified by context.',
                      record, {'design': 'inset-mini'})
     hold = DesignDecision('inset.hold', 'Hand operation failed on the test piece. Hold both prints.', record)
 

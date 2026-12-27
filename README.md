@@ -128,7 +128,7 @@ All-printed PLA/PETG hand locks. D has assembled/open/assembly CAD views and an 
 
 #### Dental travel case — [Model and instructions](model/dental_travel_case/README.md)
 Slim two-piece travel box for a toothbrush and toothpaste with uniform L20 TPU liners.
-- **Do not print the inset lock.** The owner printed the [new test box](model/dental_travel_case/notes/inset_mini.md#physical-feedback) and could not operate the lock by hand.
+- **Do not print the inset lock.** The [test box printed correctly](model/dental_travel_case/notes/inset_mini.md#physical-feedback). The control was unusable by hand.
 - **Full prototype on hold.** The [full case](model/dental_travel_case/notes/inset.md) shares that control. No full-size print was reported.
 - **Previous print** · The lined rotary box was usable but too heavy. Matte PLA lock teeth broke during a lid lift. [Physical report](model/dental_travel_case/notes/matte_rotary.md#user-feedback).
 
@@ -218,7 +218,7 @@ PETG hood and adjustable clamp intended to reduce vent noise; retained as a fail
 
 - **Agent effort records:** Linked `agent_effort.md` files give historical token categories and timing samples with explicit scopes; they supplement creator provenance and do not measure product quality.
 - **Reusable lessons:** See [reusable model lessons](.agents/skills/cadquery-3d-design/references/reusable-model-lessons.md) for tested interfaces and transfer limits.
-- Three early swatch-storage concepts (sliding, lift-off, upright) were removed after user feedback exposed [problems with the underlying designs](.agents/skills/cadquery-3d-design/references/design-decisions.md#product-architecture-gate). They remain in Git through `d37763c`, with a minimal solver fixture in [`rounded_snap`](physical_analysis/experiments/ipc/fixtures/rounded_snap/README.md).
+- Three early swatch-storage concepts (sliding, lift-off, upright) were removed after user feedback exposed [problems with the underlying designs](.agents/skills/cadquery-3d-design/references/design-decisions.md#whole-object-form-and-handling). They remain in Git through `d37763c`, with a minimal solver fixture in [`rounded_snap`](physical_analysis/experiments/ipc/fixtures/rounded_snap/README.md).
 
 ## Modelling tools
 

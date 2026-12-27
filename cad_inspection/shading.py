@@ -56,11 +56,26 @@ def surface(mesh, color, plane):
     return actor
 
 
-def frame(scene, meshes):
-    axes = np.array(scene['axes'])
-    coords = np.vstack([meshes[p['mesh']][0] for p in scene['parts']]) @ axes.T
-    low, high = coords.min(0), coords.max(0)
-    return (high+low) @ axes/2, high-low
+def frames(scenes, meshes):
+    """Keep the same origin and scale across an action, even if a part moves far away."""
+    bounds = {}
+    keys = []
+    for i, scene in enumerate(scenes):
+        key = scene['series']['name'] if scene.get('series') else i
+        axes = np.array(scene['axes'])
+        coords = np.vstack([meshes[p['mesh']][0] for p in scene['parts']]) @ axes.T
+        low, high = coords.min(0), coords.max(0)
+        if scene.get('frame'):
+            corners = np.asarray(scene['frame']) @ axes.T
+            low[:2], high[:2] = corners.min(0)[:2], corners.max(0)[:2]
+        if key in bounds:
+            a, b = bounds[key]
+            low, high = np.minimum(a, low), np.maximum(b, high)
+        keys.append(key)
+        bounds[key] = low, high
+    for scene, key in zip(scenes, keys):
+        low, high = bounds[key]
+        yield (high+low) @ np.array(scene['axes'])/2, high-low
 
 
 def font(size):
@@ -70,16 +85,35 @@ def font(size):
         return ImageFont.load_default(size=size)
 
 
+def arrows(pic, scene, center, scale, face):
+    """Same world-space arrows as the CAD drawing. Clip within this panel."""
+    draw = ImageDraw.Draw(pic)
+    projection = np.array(scene['axes'][:2]).T * [scale, -scale]
+    for guide in scene.get('arrows', ()):
+        a, b = np.array(pic.size)/2 + (np.array([guide['start'], guide['end']])-center) @ projection
+        length = np.linalg.norm(b-a)
+        if length < 9:
+            continue
+        x, y = u = (b-a)/length
+        for color, width in [('white', 5), (guide['color'], 2)]:
+            draw.line([tuple(a), tuple(b)], fill=color, width=width)
+            for side in (-4, 4):
+                draw.line([tuple(b), tuple(b-8*u+[y*side, -x*side])], fill=color, width=width)
+        if guide['text']:
+            draw.text(tuple(a-[0, 5]), guide['text'], anchor='mb', font=face,
+                      fill=guide['color'], stroke_width=2, stroke_fill='white')
+
+
 def sheet(data):
     meshes = [mesh(m) for m in data['meshes']]
     scenes = data['scenes']
-    frames = [frame(s, meshes) for s in scenes]
+    framing = list(frames(scenes, meshes))
     columns = len(scenes) if len(scenes) <= 3 else 2 if len(scenes) == 4 else 3
     width, height = (900, 650) if columns == 1 else (650, 458)
-    x, y, _ = np.max([span for _, span in frames], axis=0)
+    x, y, _ = np.max([span for _, span in framing], axis=0)
     scale = min((width-48)/max(x, 1e-6), (height-28)/max(y, 1e-6))
-    row_heights = [max(84, math.ceil(max(span[1] for _, span in frames[i:i+columns])*scale)+28)
-                   for i in range(0, len(frames), columns)]
+    row_heights = [max(84, math.ceil(max(span[1] for _, span in framing[i:i+columns])*scale)+28)
+                   for i in range(0, len(framing), columns)]
     bg = (247, 248, 246)
     image = Image.new('RGB', (width*columns, sum(h+62 for h in row_heights)), bg)
     draw = ImageDraw.Draw(image)
@@ -108,7 +142,7 @@ def sheet(data):
     camera = renderer.GetActiveCamera()
     camera.ParallelProjectionOn()
     camera.SetParallelScale(height/(scale*2))
-    for i, (scene, (center, span)) in enumerate(zip(scenes, frames)):
+    for i, (scene, (center, span)) in enumerate(zip(scenes, framing)):
         renderer.RemoveAllViewProps()
         for part in scene['parts']:
             actor = surface(meshes[part['mesh']], bytes.fromhex(part['color'][1:]), scene.get('plane'))
@@ -132,12 +166,20 @@ def sheet(data):
         pixels = vtk_to_numpy(view.GetOutput().GetPointData().GetScalars()).reshape(height*2, width*2, 3)
         row, col = divmod(i, columns)
         h = row_heights[row]
-        pic = Image.fromarray(pixels[::-1][height-h:height+h]).resize((width, h), Image.Resampling.LANCZOS)
+        # A long assembly in one panel must not swamp the requested detail
+        # just because its neighbour occupies a different fraction of the row.
+        dx = min(width, math.ceil(span[0]*scale)+48)
+        dy = min(h, math.ceil(span[1]*scale)+28)
+        area = pixels[::-1][height-dy:height+dy, width-dx:width+dx]
+        pic = Image.fromarray(area).resize((dx, dy), Image.Resampling.LANCZOS)
+        arrows(pic, scene, center, scale, small)
         count = min(columns, len(scenes)-row*columns)
         x, y = col*width+(columns-count)*width//2, sum(r+62 for r in row_heights[:row])
-        image.paste(pic, (x, y+54))
+        image.paste(pic, (x+(width-dx)//2, y+54+(h-dy)//2))
         draw.rectangle((x, y, x+width-1, y+h+61), outline='#dce2e0')
         title = ' '.join(scene['title'].split())
+        if seq := scene.get('series'):
+            title = f"{seq['value']:g} {seq['units']}  ·  {title}"
         if draw.textlength(title, font=heading) > width-250:
             title = title[:24]+'…'
         draw.text((x+22, y+17), title, font=heading, fill='#1d3638')
