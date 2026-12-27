@@ -54,6 +54,43 @@ def test_fallback_and_profile(tmp_path):
     assert list((ROOT/'.execution/profiles').glob('*.pstats'))
 
 
+def test_native_cleanup_leaves_concurrent_work_in_the_same_run_alive(monkeypatch):
+    """Orca's primary slice and support probe share a trace and finish independently."""
+    from uuid import uuid4
+    from execution.lifecycle import run
+
+    monkeypatch.setenv('ENGINEERING_RUN_ID', uuid4().hex)
+    # Keep one child alive until the other command has returned. Reaping
+    # someone else's child can even turn a nonzero exit into apparent success.
+    code = 'import sys; sys.stdin.read(); sys.exit(23)'
+    with subprocess.Popen([sys.executable, '-c', code], stdin=subprocess.PIPE,
+                          start_new_session=True) as other:
+        assert run([sys.executable, '-c', 'pass'])[0] == 0
+        other.stdin.close()
+        assert other.wait() == 23
+
+
+@pytest.mark.skipif(sys.platform != 'linux', reason='Linux child subreaper')
+def test_native_cleanup_still_owns_its_detached_descendants(tmp_path):
+    import psutil
+    from execution.lifecycle import run
+
+    # A new session escapes the process group. Hold its input open until
+    # after the check so a missing cleanup cannot pass by ordinary EOF.
+    code = ('import subprocess, sys\n'
+            'p = subprocess.Popen([sys.executable, "-c", "import sys; sys.stdin.read()"], '
+            'start_new_session=True)\n'
+            'print(p.pid)\n')
+    reader, writer = os.pipe()
+    with os.fdopen(reader) as source, os.fdopen(writer, 'w'), (tmp_path/'pid').open('w+') as pid:
+        assert run([sys.executable, '-c', code], stdin=source, stdout=pid)[0] == 0
+        pid.seek(0)
+        try:
+            assert psutil.Process(int(pid.read())).status() == psutil.STATUS_ZOMBIE
+        except psutil.NoSuchProcess:
+            pass
+
+
 def test_timeout_retains_sampled_resources_and_stops_process_tree():
     import psutil
     from execution.lifecycle import wait,terminate
@@ -371,7 +408,8 @@ def test_execution_comparison_identity_covers_options_without_ephemeral_ids():
     request=dict(kind='cad',source_sha256='source',runtime='runtime',strategy='persistent',threads=2,
         environment={'ENGINEERING_RUN_ID':'a','OMP_NUM_THREADS':'2'},cad=dict(run_id='a',views=['front'],exports=[],fresh=False))
     original=execution_inputs_identity(request)
-    changed={**request,'cad':{**request['cad'],'run_id':'b'},'environment':{**request['environment'],'ENGINEERING_RUN_ID':'b'}}
+    changed={**request,'cad':{**request['cad'],'run_id':'b'},
+             'environment':{**request['environment'],'ENGINEERING_RUN_ID':'b','ENGINEERING_EXEC_TREE':'one two'}}
     assert original==execution_inputs_identity(changed)
     assert original!=execution_inputs_identity({**request,'threads':1})
     assert original!=execution_inputs_identity({**request,'cad':{**request['cad'],'views':['top']}})

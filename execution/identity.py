@@ -23,6 +23,7 @@ def environment_identity(env=None):
         'ENGINEERING_LEASE_THREADS','ENGINEERING_AFFINITY','ENGINEERING_THREADS','ENGINEERING_INSTANCE',
         'ENGINEERING_DATA','ENGINEERING_TRACE','ENGINEERING_CPUS','ENGINEERING_JOBS',
         'ENGINEERING_REUSE_MESH','ENGINEERING_EXEC_OWNER_PID','ENGINEERING_EXEC_OWNER_ID','ENGINEERING_REPOSITORY',
+        'ENGINEERING_EXEC_TREE',
         'CODEX_TOOL_CALL_ID'}
     return fingerprint({k: v for k, v in (env or os.environ).items()
         if k not in reserved and not k.startswith('OTEL_') and k not in ('_', 'SHLVL')})

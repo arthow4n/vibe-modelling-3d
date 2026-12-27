@@ -336,7 +336,7 @@ class Coordinator:
                     env=env,stdin=fds[0],stdout=fds[1],stderr=fds[2],start_new_session=True)
                 startup=time.monotonic()-before
             try:
-                code,resources=wait(process,remaining,cancelled,sample=sample,run_id=request['run_id'])
+                code,resources=wait(process,remaining,cancelled,sample=sample)
             except BaseException:
                 terminate(process);raise
             finally:

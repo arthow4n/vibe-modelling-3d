@@ -4,6 +4,7 @@ import signal
 import subprocess
 import time
 import contextvars
+from uuid import uuid4
 from .telemetry import child_environment, span
 
 _cancellation=contextvars.ContextVar('engineering_cancellation',default=lambda:False)
@@ -43,15 +44,23 @@ def _own_children(*, recursive=False):
     return psutil.Process().children(recursive=recursive)
 
 
-def cleanup_orphans(run_id):
-    if not run_id:return
+def cleanup_orphans(run_id=None, *, command_id=None):
+    """Reap adopted children of one native command, or of a finished job."""
+    if not run_id and not command_id:
+        return
     import psutil
     try:children=_own_children()
     except psutil.Error:return
     for child in children:
         try:
-            if child.environ().get('ENGINEERING_RUN_ID')==run_id:
-                child.kill();child.wait(timeout=2)
+            env = child.environ()
+            if command_id:
+                if command_id not in env.get('ENGINEERING_EXEC_TREE', '').split():
+                    continue
+            elif env.get('ENGINEERING_RUN_ID') != run_id:
+                continue
+            child.kill()
+            child.wait(timeout=2)
         except psutil.Error:pass
 
 
@@ -118,7 +127,7 @@ def terminate(process, descendants=()):
         pass
 
 
-def wait(process, timeout=None, cancelled=lambda: False, sample=None,run_id=None):
+def wait(process, timeout=None, cancelled=lambda: False, sample=None):
     """Observe process tree use; TimeoutExpired retains execution_resources.
 
     Unavailable samples stay null. Timeout diagnostics do not qualify completion.
@@ -138,7 +147,6 @@ def wait(process, timeout=None, cancelled=lambda: False, sample=None,run_id=None
                 except psutil.Error: pass
             try:os.killpg(process.pid,signal.SIGKILL)
             except (ProcessLookupError,PermissionError):pass
-            cleanup_orphans(run_id)
             return process.returncode if hasattr(process, 'poll') else process.exitcode, measurements()
         # Process-tree enumeration scans the entire host on some systems.
         # Keep the cancellation poll responsive even if a diagnostic sample
@@ -180,16 +188,21 @@ def run(command, *, timeout=None, cwd=None, env=None, stdin=None, stdout=None, s
         environment['PYTHONPATH']=str(ROOT)+os.pathsep+environment.get('PYTHONPATH','')
         environment['ENGINEERING_EXEC_OWNER_PID']=str(os.getpid())
         environment['ENGINEERING_EXEC_OWNER_ID']=process_identity()
+        # A trace can cover concurrent commands. Only the job supervisor
+        # owns the entire run. Keep ancestry through nested native launches.
+        command_id = uuid4().hex
+        ancestry = environment.get('ENGINEERING_EXEC_TREE', '')
+        environment['ENGINEERING_EXEC_TREE'] = f'{ancestry} {command_id}'.strip()
         command=[sys.executable,'-m','execution.native',*map(str,command)]
         process=subprocess.Popen(command,cwd=cwd,env=environment,stdin=stdin,
             stdout=stdout,stderr=stderr,start_new_session=(os.name=='posix'))
         try:
-            code, measurements=wait(process,timeout,cancelled or _cancellation.get(),run_id=environment.get('ENGINEERING_RUN_ID'))
+            return wait(process, timeout, cancelled or _cancellation.get())
         except BaseException:
             terminate(process)
             raise
-        finally:cleanup_orphans(environment.get('ENGINEERING_RUN_ID'))
-        return code,measurements
+        finally:
+            cleanup_orphans(command_id=command_id)
 
 
 def watch_owner(environment=None):
