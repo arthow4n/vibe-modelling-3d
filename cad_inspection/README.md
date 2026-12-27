@@ -77,7 +77,9 @@ free cut and hidden parts. Hide the contents once to compare inside. Change
 views to clear measurements. **Reset** restores the starting view.
 
 For example, try the same stack under a shelf. This is a space claim only.
-Run `./evaluate_model.py /path/to/rough.py --inspect all --review --summary`.
+Use a [separate folder](../execution/README.md#cad-iterations-and-incremental-outputs)
+for a scratch study. Run
+`./evaluate_model.py /path/to/rough.py --inspect all --review --summary`.
 
 ```python
 from functools import partial

@@ -129,6 +129,14 @@ count from five to eight. Does it still win on simplicity?
 
 ## Pre-CAD concept screen
 
+**Work out what would have to be true.** Before tuning a dimension, find
+what makes it too small and what makes it too large. A guide must admit
+the thickest card. With the thinnest card, can it stop a lean before the
+weight passes the bottom corner? A wider mouth helps aim, a deeper guide
+can steady the card but hide the picture. If the ranges don't overlap,
+check the assumptions. Could the card rest deliberately against one face?
+Change how the object works before trying to hold an implausible tolerance.
+
 For storage, compare permitted orientations and staggering. Opposing
 bulges can nest. Check the narrowest connected loading path, clear space
 after closure, and what can rattle or tip with few items. A small displaced

@@ -374,16 +374,13 @@ contents, not only printable outputs. Declare their complete inputs too when
 they have no required side effects; choosing a different render destination
 does not require constructing the same inspection geometry again.
 
-Finish repository Python edits before launching any CAD batch, including
-inspection or benchmark qualification. Even a benchmark docstring changes the
-current conservative identity. The current
-input identity conservatively includes all repository Python, so even editing an
-unrelated check while CAD is queued or running can invalidate publication. Work
-on non-Python documentation or review completed evidence during that batch instead. If the
-guard rejects a job, freeze Python edits and rerun that affected request; retained
-content-verified exports/renders can still be reused. The J4/K4 grip revision hit
-this guard when its check script was edited during final evaluation; freezing
-edits recovered the affected outputs without changing the geometry.
+Keep Python files in the repository and under the entry script's directory
+stable during CAD work. Even editing an unrelated script while CAD is queued
+or running can invalidate publication. For experiments outside the repository,
+use a dedicated folder per study. A script directly in a shared temporary
+directory brings the Python files in its scanned subdirectories into that
+study. If inputs changed, rerun the affected request once they are stable.
+Content-verified exports and images can still be reused.
 
 Resource leases cover external tasks and script budgets; nested operations inherit
 and divide their parent's budget rather than creating uncontrolled parallelism.
