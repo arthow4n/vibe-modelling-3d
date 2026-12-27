@@ -111,18 +111,35 @@ angle. Leave enough length for the ball to land on the flat. At the outer
 test position this gives 11.9° per wing and 67 mm overall. Change `STROKE`
 to 4 mm in a scratch copy. The shallower fold needs 83 mm to keep the cue.
 
-The drawing calculation assumes pure rolling. In MuJoCo the part is free
+The design calculation assumes pure rolling. In MuJoCo the part is free
 in 3D. A force-limited guide drives only the orange tip. First contact comes
-from the CAD. [Tests](../tests/test_press.py) compare the simplified desk
-and tip contacts against the solid in motion and halve the time step.
-A single convex hull fills the dip between the wings and would push too
-early. Check these surfaces again if moving the tip towards the bend or edge.
+from the CAD. [Tests](../tests/test_press.py) compare desk and tip gaps
+against the moving solid and halve the time step. A single convex hull
+fills the dip and would push too early. Recheck the surfaces if moving
+towards the bend or edge.
 
-This example assumes a uniform 6 g part, a 5 g guided ball, friction 0.4 at
-the desk and 0.55 at the tip, with no rolling resistance. The weight acts
-only 0.70 mm inside the near support at rest. Warp, a soft desk or a shift
-in mass from infill could matter. These are illustrative limits. A real
-hand, required effort, impact loads and print performance remain untested.
+**Can you predict which way it will fall?** Once the tip separates,
+compare kinetic energy to the rise needed to reach level. For free rolling
+without slip or loss, at tilt q the speed needed towards level in rad/s is
+`sqrt(2 g h (1 − cos q) / (J + R² + h² + 2 R h cos q))`.
+Here g = 9810 mm/s². The uniform strip's centre of mass sits h ≈ 3.38 mm
+above the centre of the R = 4 mm bottom arc when level. J ≈ 358 mm² is
+the pitch inertia about the centre of mass divided by mass.
+
+- At [120 ms in the tap](https://arthow4n.github.io/vibe-modelling-3d/reviews/press-581a3afee775.html#view=tap-13),
+  q ≈ 6.21°. From 110 to 130 ms the strip turns
+  towards level at about 1.64 rad/s. It needs only 0.97.
+- At [330 ms in the slow press](https://arthow4n.github.io/vibe-modelling-3d/reviews/press-581a3afee775.html#view=slow-34),
+  q ≈ 5.17°. The same estimate using the
+  adjacent samples gives 0.22 rad/s. It needs 0.81. It turns back near 5°.
+
+This checks the free motion using the simulated release. The example
+assumes a 6 g strip, 5 g guide, friction 0.4 at the desk and 0.55 at the
+tip, with no rolling resistance. At rest the centre of mass is only
+0.70 mm inside the near support and 7.31 mm high. With enough friction
+a desk tilt of just `atan(0.70 / 7.31)` ≈ 5.5° downhill towards the
+raised end could upset it. Consider warp, infill and the surface. Hand
+effort, impacts and print performance remain untested.
 
 ### What happens when you let go?
 
