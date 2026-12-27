@@ -1,0 +1,236 @@
+import {unit,cross,dot,normal,subtract} from './solids.mjs'
+
+// A small orthographic viewer for the editable concepts. No WebGL, CDN or
+// network fetch is needed after the modules load. Depth is in millimetres.
+const prepared = new WeakMap()
+
+function prepare(mesh) {
+  if (prepared.has(mesh)) return prepared.get(mesh)
+  const xyz = new Float32Array(mesh.points.flat())
+  const indices = new Uint32Array(mesh.faces.flat())
+  const normals = new Float32Array(indices.length)
+  mesh.faces.forEach(([a,b,c],i) =>
+    normals.set(unit(normal(mesh.points[a],mesh.points[b],mesh.points[c])),3*i))
+  const result = {xyz,indices,normals,screen:new Float32Array(xyz.length)}
+  prepared.set(mesh,result)
+  return result
+}
+
+function projection(eye) {
+  const view = unit(eye), right = unit(cross([0,0,1],view))
+  return {view,right,up:cross(view,right)}
+}
+
+function frame(parts,width,height,eye) {
+  const {right,up} = projection(eye)
+  let u0=Infinity, u1=-Infinity, v0=Infinity, v1=-Infinity
+  for (const {mesh,shift=[0,0,0]} of parts) {
+    const du = dot(shift,right), dv = dot(shift,up)
+    for (const p of mesh.points) {
+      const u = dot(p,right)+du, v = dot(p,up)+dv
+      u0 = Math.min(u0,u)
+      u1 = Math.max(u1,u)
+      v0 = Math.min(v0,v)
+      v1 = Math.max(v1,v)
+    }
+  }
+  return {target:right.map((r,j) => (r*(u0+u1)+up[j]*(v0+v1))/2),
+    span:Math.max(u1-u0,(v1-v0)*width/height)*1.13}
+}
+
+function raster(parts,width,height,eye,{target,span}) {
+  const {view,right,up} = projection(eye)
+  const {min,max,ceil,floor} = Math, k = width/span
+  const pixels = new Uint8ClampedArray(width*height*4)
+  const depth = new Float32Array(width*height).fill(-Infinity)
+  const light = unit(view.map((v,i) => .48*v+.82*up[i]-.42*right[i]))
+  const half = unit(light.map((v,i) => v+view[i]))
+  for (const {mesh,color,shift=[0,0,0]} of parts) {
+    const {xyz,indices,normals,screen:p} = prepare(mesh)
+    const col = [1,3,5].map(i => parseInt(color.slice(i,i+2),16))
+    const q = subtract(target,shift)
+    const left = width/2-.5-k*dot(q,right), top = height/2-.5+k*dot(q,up)
+    const far = dot(q,view)
+    for (let i=0; i<xyz.length; i+=3) {
+      const x=xyz[i], y=xyz[i+1], z=xyz[i+2]
+      p[i] = left+k*(right[0]*x+right[1]*y)
+      p[i+1] = top-k*(up[0]*x+up[1]*y+up[2]*z)
+      p[i+2] = view[0]*x+view[1]*y+view[2]*z-far
+    }
+    for (let f=0; f<indices.length; f+=3) {
+      const a=3*indices[f], b=3*indices[f+1], c=3*indices[f+2]
+      const x=p[a], y=p[a+1], z=p[a+2], bx=p[b]-x, by=p[b+1]-y
+      const cx=p[c]-x, cy=p[c+1]-y, area=cx*by-bx*cy
+      if (area<1e-8) continue
+      const x0=max(0,ceil(min(x,p[b],p[c]))), x1=min(width-1,floor(max(x,p[b],p[c])))
+      const y0=max(0,ceil(min(y,p[b+1],p[c+1]))), y1=min(height-1,floor(max(y,p[b+1],p[c+1])))
+      if (x1<x0 || y1<y0) continue
+      const nx=normals[f], ny=normals[f+1], nz=normals[f+2]
+      const nl=max(0,nx*light[0]+ny*light[1]+nz*light[2])
+      const nh=max(0,nx*half[0]+ny*half[1]+nz*half[2])
+      const diffuse=Math.sqrt(.52+.56*nl+.065*nz), spec=20*nh**22
+      const red=col[0]*diffuse+spec, green=col[1]*diffuse+spec, blue=col[2]*diffuse+spec
+      const dz=(p[b+2]-z)/area, dw=(p[c+2]-z)/area
+      for (let j=y0; j<=y1; ++j) {
+        let u=(j-y)*cx-(x0-x)*cy, v=(x0-x)*by-(j-y)*bx
+        for (let i=x0; i<=x1; ++i,u-=cy,v+=by) {
+          if (u < -1e-5 || v < -1e-5 || u+v > area+1e-5) continue
+          const d=z+u*dz+v*dw, id=j*width+i
+          if (d<=depth[id]) continue
+          depth[id]=d
+          const o=4*id
+          pixels[o]=red
+          pixels[o+1]=green
+          pixels[o+2]=blue
+          pixels[o+3]=255
+        }
+      }
+    }
+  }
+  return pixels
+}
+
+// Named viewpoints may use a still from the same model. Dragging, zooming
+// or moving a part immediately switches to the live geometry.
+function viewer(canvas,poster) {
+  let parts=[], zoom=1, azimuth=0, tilt=0, current, pointer, request
+  const context = canvas.getContext('2d')
+  function render(moving=false) {
+    if (!parts.length) return
+    const scale = moving ? .72 : Math.min(1.7,window.devicePixelRatio || 1)
+    const width = Math.min(1550,Math.round((canvas.clientWidth||660)*scale))
+    const height = Math.round(width*(canvas.clientHeight||410)/(canvas.clientWidth||660))
+    const eye = [Math.sin(azimuth)*Math.cos(tilt),-Math.cos(azimuth)*Math.cos(tilt),Math.sin(tilt)]
+    const camera = frame(parts,width,height,eye)
+    camera.span /= zoom
+    if (canvas.width!==width) canvas.width=width
+    if (canvas.height!==height) canvas.height=height
+    const data = raster(parts,width,height,eye,camera)
+    context.putImageData(new ImageData(data,width,height),0,0)
+    poster.hidden=true
+  }
+  function draw() {
+    cancelAnimationFrame(request)
+    request=requestAnimationFrame(() => render(Boolean(pointer)))
+  }
+  function reset() {
+    const [x,y,z] = current.eye
+    azimuth=Math.atan2(x,-y)
+    tilt=Math.atan2(z,Math.hypot(x,y))
+    zoom=1
+    cancelAnimationFrame(request)
+    if (current.still) {
+      poster.src=current.still
+      poster.alt=current.alt
+      poster.hidden=false
+    } else draw()
+  }
+  function show(view) {
+    current=view
+    parts=view.parts
+    reset()
+  }
+  function turn(dx,dy) {
+    azimuth+=dx
+    tilt=Math.max(-1.55,Math.min(1.55,tilt+dy))
+    draw()
+  }
+  function magnify(ratio) {
+    zoom=Math.max(.6,Math.min(3,zoom*ratio))
+    draw()
+  }
+  canvas.addEventListener('pointerdown',e => {
+    canvas.setPointerCapture(e.pointerId)
+    pointer=[e.clientX,e.clientY,e.pointerId]
+  })
+  canvas.addEventListener('pointermove',e => {
+    if (!pointer || e.pointerId!==pointer[2]) return
+    turn((pointer[0]-e.clientX)*.009,(e.clientY-pointer[1])*.009)
+    pointer=[e.clientX,e.clientY,e.pointerId]
+  })
+  canvas.addEventListener('lostpointercapture',() => {
+    pointer=null
+    draw()
+  })
+  canvas.addEventListener('keydown',e => {
+    const v = {ArrowLeft:[-.19,0],ArrowRight:[.19,0],ArrowUp:[0,.19],ArrowDown:[0,-.19]}[e.key]
+    if (v) {
+      e.preventDefault()
+      turn(...v)
+    }
+    if (e.key==='Home') reset()
+  })
+  window.addEventListener('resize',() => { if (poster.hidden) draw() })
+  poster.addEventListener('error',draw)
+  return {show,reset,magnify,turn}
+}
+
+// A named, indexed GLB mesh per visible part. Right-handed Z-up mm to Y-up m.
+function glb(parts) {
+  const doc = {asset:{version:'2.0'},scene:0,scenes:[{nodes:[]}],
+    nodes:[],meshes:[],materials:[],buffers:[{byteLength:0}],bufferViews:[],accessors:[]}
+  const chunks = []
+  function add(data,meta,target) {
+    const view = {buffer:0,byteOffset:doc.buffers[0].byteLength,byteLength:data.byteLength,target}
+    const bufferView = doc.bufferViews.push(view)-1
+    doc.buffers[0].byteLength += data.byteLength
+    chunks.push(new Uint8Array(data.buffer))
+    return doc.accessors.push({bufferView,...meta})-1
+  }
+  for (const {mesh,name,color,shift=[0,0,0]} of parts) {
+    const length = mesh.points.length
+    const points = new Float32Array(length*3)
+    const min = [Infinity,Infinity,Infinity], max = [-Infinity,-Infinity,-Infinity]
+    mesh.points.forEach(([x,y,z],i) => {
+      const v = [(x+shift[0])*.001,(z+shift[2])*.001,-(y+shift[1])*.001]
+      points.set(v,3*i)
+      for (let j=0; j<3; ++j) {
+        min[j] = Math.min(min[j],points[3*i+j])
+        max[j] = Math.max(max[j],points[3*i+j])
+      }
+    })
+    const position = add(points,{type:'VEC3',componentType:5126,count:length,min,max},34962)
+    const indices = add(new Uint32Array(mesh.faces.flat()),
+      {type:'SCALAR',componentType:5125,count:mesh.faces.length*3},34963)
+    const rgb = [1,3,5].map(i => {
+      const x = parseInt(color.slice(i,i+2),16)/255
+      return x<.04045 ? x/12.92 : ((x+.055)/1.055)**2.4
+    })
+    const material = doc.materials.push({pbrMetallicRoughness:{
+      baseColorFactor:[...rgb,1],metallicFactor:0,roughnessFactor:.72}})-1
+    const shape = doc.meshes.push({name,primitives:[{attributes:{POSITION:position},indices,material}]})-1
+    doc.scenes[0].nodes.push(doc.nodes.push({mesh:shape,name})-1)
+  }
+  const header = new TextEncoder().encode(JSON.stringify(doc))
+  const padded = Math.ceil(header.length/4)*4
+  const out = new Uint8Array(28+padded+doc.buffers[0].byteLength)
+  const view = new DataView(out.buffer)
+  function word(i,x) { view.setUint32(i,x,true) }
+  word(0,0x46546c67)
+  word(4,2)
+  word(8,out.length)
+  word(12,padded)
+  word(16,0x4e4f534a)
+  out.fill(32,20,20+padded)
+  out.set(header,20)
+  word(20+padded,doc.buffers[0].byteLength)
+  word(24+padded,0x004e4942)
+  let pos = 28+padded
+  for (const block of chunks) {
+    out.set(block,pos)
+    pos += block.length
+  }
+  return out
+}
+
+function saveView(parts,filename) {
+  const file = new Blob([glb(parts)],{type:'model/gltf-binary'})
+  const url = URL.createObjectURL(file)
+  const link = document.createElement('a')
+  link.download = filename+'.glb'
+  link.href = url
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url),30000)
+}
+
+export {viewer,glb,saveView}

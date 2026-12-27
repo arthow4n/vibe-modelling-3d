@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Side-opening dental kit · Vibe modelling</title>
+<meta name="description" content="Open a travel tray by squeezing a catch and pushing from behind. Rotate the model, vary the force and see where a loaded drawer traps a hand.">
+<link rel="stylesheet" href="../objects/review.css">
+<style>
+.diagrams{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cuts{display:none}
+.diagrams h3{margin:2px 0 10px;font-size:1.04rem;letter-spacing:-.02em}
+.diagrams .diagram{padding:12px}
+.diagram svg{background:#f6f5ee;border-radius:8px;touch-action:pan-y}
+.diagram svg text{font-size:4.15px}
+.diagram:nth-child(2) svg text{font-size:5.25px}
+.trial{grid-template-columns:minmax(0,2.1fr) minmax(265px,1fr)}
+.controls small{font-weight:550;letter-spacing:0;text-transform:none;font-size:.81rem}
+@media(max-width:1080px){.trial{grid-template-columns:1fr}.trial .controls{max-width:760px}}
+@media(max-width:620px){.diagrams{grid-template-columns:1fr}.diagrams .diagram{max-width:378px;width:100%}.diagram svg{max-height:302px}.cuts{display:flex;margin-bottom:8px}.diagram:not([data-current]){display:none}.diagram h3{display:none}.diagram svg{height:clamp(162px,26vh,225px)}.diagram figcaption{font-size:.85rem;padding-top:6px}.trial .controls>*{margin-top:8px}.trial .controls>:first-child{margin-top:0}.trial{gap:9px}.trial .controls label{font-size:.94rem}}
+</style>
+<script type="module" src="../objects/sink-kit-ui.mjs"></script>
+</head>
+<body>
+<header>
+  <a href="../">← Workshop</a>
+  <nav><a href="#operate">Try it</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/sink_kit">Design record ↗</a></nav>
+</header>
+<main>
+<div class="preface">
+  <div>
+    <span class="eyebrow">01 / Travel objects · Working concept</span>
+    <h1>The sink tray</h1>
+  </div>
+  <p class="lede">A full-length brush and a tube of toothpaste come out together. Leave the tray beside the sink and pick up either one first.</p>
+</div>
+<section class="hero" aria-label="Assembly">
+  <figure>
+    <div class="viewer">
+      <canvas id="model" tabindex="0" aria-label="Rotate with arrow keys or drag. Home resets the view."></canvas>
+      <img id="still" src="../images/sink-open.png" alt="Sand-coloured tray with a brush and tube sliding out of a dark teal cover">
+    </div>
+    <figcaption>
+      <span class="hint">Drag to orbit · Arrow keys rotate</span>
+      <span class="tools">
+        <button id="less" aria-label="Zoom out">−</button>
+        <button id="more" aria-label="Zoom in">+</button>
+        <button id="reset">Reset</button>
+      </span>
+    </figcaption>
+    <noscript>Enable JavaScript for the moving model and tests.</noscript>
+  </figure>
+  <div class="details">
+    <span class="eyebrow">Explore the model</span>
+    <nav class="choices" id="views" aria-label="View">
+      <button data-view="open" aria-pressed="true">Open</button>
+      <button data-view="packed">Packed</button>
+      <button data-view="back">Rear grip</button>
+      <button data-view="empty">Empty</button>
+      <button data-view="brush">Lift brush</button>
+      <button data-view="tube">Lift tube</button>
+    </nav>
+    <h2 id="view-title">A tray at the sink</h2>
+    <p id="caption">The short tube leaves room for a squeeze grip. Its flat end sits on a ledge so a finger can get underneath. Two shallow seats hold the brush above the floor.</p>
+    <dl class="stat">
+      <div><dt>Packed size</dt><dd>264.5 × 97.1 × 48.5 mm</dd></div>
+      <div><dt>Pieces</dt><dd>2</dd></div>
+    </dl>
+    <div class="inline">
+      <a class="button main" href="#operate">Try opening it ↓</a>
+      <button id="save">Save view as GLB</button>
+    </div>
+    <p class="note">The 3D file includes the visible contents for scale. This is a geometry and handling trial.</p>
+  </div>
+</section>
+<section id="operate">
+  <span class="eyebrow">Test the catch</span>
+  <h2>One hand releases. The other pushes.</h2>
+  <p>Start with the case on a counter. Pinch the left end. Brace the top hollow with your other thumb and press the sand-coloured panel from behind. Try pushing before you squeeze.</p>
+  <div class="study trial">
+    <div>
+      <div class="choices cuts"><button id="cut-left" aria-pressed="true">1 · Pinch</button><button id="cut-back" aria-pressed="false">2 · Push</button></div>
+      <div class="diagrams">
+        <figure id="left-figure" class="diagram" data-current>
+          <h3>1 · Pinch the left end</h3>
+          <svg id="latch" viewBox="-35 -5 94 99" role="img" aria-label="Plan section showing the flexible catch, thumb and opposing index"></svg>
+          <figcaption>Looking down. The index bears against a rigid post while the thumb bends the strip. The tooth has to pass the teal wall.</figcaption>
+        </figure>
+        <figure id="back-figure" class="diagram">
+          <h3>2 · Push from the back</h3>
+          <svg id="push" viewBox="-32 -16 164 173" role="img" aria-label="Side section through the top depression, rear opening and pushing fingers"></svg>
+          <figcaption>Side section. The slope takes the thumb load. The rear finger pushes directly against the tray. Both contacts work with zero skin friction.</figcaption>
+        </figure>
+      </div>
+      <p class="note" style="margin-top:12px">Orange shows the applied forces. Finger pads are 20 mm across. The left section shows the squeeze before release. The right section shows where the push stops. Contents are omitted from both cuts.</p>
+    </div>
+    <div class="controls">
+      <div class="choices">
+        <button id="locked">Skip squeeze</button>
+        <button id="weak">Push lightly</button>
+        <button id="full">Open</button>
+      </div>
+      <div>
+        <label for="stroke">Side squeeze <output id="squeeze-out"></output></label>
+        <input id="stroke" type="range" min="0" max="6" step=".05" value="2">
+        <label for="force">Rear push <output id="force-out"></output></label>
+        <input id="force" type="range" min="0" max="8" step=".1" value="3.5">
+        <label for="mu">Guide friction <output id="mu-out"></output></label>
+        <input id="mu" type="range" min=".15" max=".55" step=".01" value=".38">
+      </div>
+      <div class="result" id="outcome" role="status">
+        <h3 id="answer">A partial squeeze</h3>
+        <p id="reason">The catch still blocks the tray.</p>
+      </div>
+      <dl class="stat">
+        <div><dt>Side load</dt><dd id="side-load"></dd></div>
+        <div><dt>Tooth clearance</dt><dd id="margin"></dd></div>
+      </dl>
+      <button id="see">See this position in 3D ↑</button>
+    </div>
+  </div>
+  <div class="article">
+    <div>
+      <h3>Finish opening it</h3>
+      <p>Let go of the catch after the first 14 mm. At 28 mm there’s room to hook a finger behind the middle of the front lip. Support the tray from below and draw it onto the counter. To pack up, squeeze through the last 14 mm and let the tooth return into the window.</p>
+      <p><a href="#model" id="lip">See the change of grip ↑</a></p>
+    </div>
+    <div>
+      <h3>Why move the push?</h3>
+      <p>The first version had a hook at one corner. A pull there twists the long tray into the sides. Moving the drive point during the design comparison changed the result.</p>
+      <table>
+        <thead><tr><th>Push from left</th><th>Binding cases</th><th>Over 7 N or bound</th></tr></thead>
+        <tbody>
+          <tr><td>34.5 mm</td><td>162 / 324</td><td>222 / 324</td></tr>
+          <tr><td><strong>125 mm</strong></td><td>0 / 324</td><td>0 / 324</td></tr>
+          <tr><td>153 mm</td><td>0 / 324</td><td>67 / 324</td></tr>
+        </tbody>
+      </table>
+      <p class="note">These are combinations of load, friction, brace location and aim. The counts show how the design responds to those assumptions.</p>
+    </div>
+  </div>
+  <details style="margin-top:24px">
+    <summary>What drives the figures?</summary>
+    <p>Each change starts a fresh attempt. A planar beam calculation solves the squeeze force and tooth position with a 2.1 GPa modulus. A 0.6 mm allowance reduces the indicated sideways clearance. A negative value means the catch still obstructs travel.</p>
+    <p>The push is compared with sliding resistance and the forces at diagonal guide contacts every 0.25 mm. The assumed weight is 3.7 N at 142 mm from the left. The model releases the pinch at 14 mm. Hand transfer and unloading are shown as separate poses. The model treats the cover and post as rigid and assumes the tray is supported level.</p>
+    <p><a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/sink_kit">Geometry, tests and references ↗</a></p>
+  </details>
+</section>
+</main>
+<footer>
+  <a href="../">← All models</a>
+  <a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/sink_kit">Source and test results ↗</a>
+</footer>
+</body>
+</html>
