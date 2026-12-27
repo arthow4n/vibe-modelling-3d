@@ -200,9 +200,14 @@ const comparisons=new Map();
 for(const s of model.scenes){
   if(s.series&&groups.at(-1)?.[0].series?.name===s.series.name)groups.at(-1).push(s);
   else groups.push([s]);
-  if(s.frame&&!s.series){
-    const key=JSON.stringify([s.frame,s.axes,s.section,s.plane]);
-    if(!comparisons.has(key))comparisons.set(key,[]);
+}
+// Link whole series only when every sample uses that same window and units.
+const windowKey=s=>JSON.stringify([s.frame,s.axes,s.section,s.plane,s.series?.units]);
+for(const group of groups){
+  const first=group[0],key=windowKey(first);
+  if(!first.frame||group.some(s=>windowKey(s)!==key))continue;
+  if(!comparisons.has(key))comparisons.set(key,[]);
+  for(const s of group){
     s.peers=comparisons.get(key);
     s.peers.push(s);
   }
@@ -342,7 +347,11 @@ function refreshParts(){
   const place=part=>({...part,mesh:model.meshes[part.mesh],m:motion(scene,part)?.[step]});
   items=parts().map(place);
   const low=[Infinity,Infinity,Infinity], high=low.map(x=>-x);
-  for(const {mesh,m} of scene.parts.map(place)){
+  // Full geometry of the chosen parts, in the current pose. Neither the
+  // cut plane nor a contextual prop that has been hidden should size a part.
+  const active=new Set(items.filter(p=>!hidden.has(p.name)).map(p=>p.name));
+  const extent=drawing?scene.parts:scene.parts.filter(p=>active.has(p.name));
+  for(const {mesh,m} of extent.map(place)){
     if(!m){
       for(let j=0;j<3;j++){low[j]=Math.min(low[j],mesh.low[j]);high[j]=Math.max(high[j],mesh.high[j])}
     }else{
@@ -353,7 +362,8 @@ function refreshParts(){
       }
     }
   }
-  $('dimensions').textContent='Scene XYZ ≈ '+sub(high,low).map(v=>v.toFixed(1)).join(' × ')+' mm';
+  const sizeOf=extent.length===scene.parts.length?'Scene':extent.length===1?'Part':'Selected parts';
+  $('dimensions').textContent=sizeOf+' XYZ ≈ '+sub(high,low).map(v=>v.toFixed(1)).join(' × ')+' mm';
 }
 function camera(){
   const direction=presets[$('view').selectedIndex];
@@ -568,6 +578,10 @@ function evidence(){
     'Some samples inconclusive. ':'')+'Rigid poses only. Checks use complete parts.':
     'Pair geometry only. Zero gap may include overlap.';
 }
+function changeVisibility(fitAll){
+  if(fitAll)frame();
+  refreshParts();partList();clearMarks()
+}
 function partList(){
   $('parts').replaceChildren();
   $('objects').hidden=drawing||items.length===1;
@@ -582,12 +596,11 @@ function partList(){
     only.setAttribute('aria-label','Isolate '+item.name);
     box.onchange=()=>{
       if(box.checked)hidden.delete(item.name);else hidden.add(item.name);
-      if(box.checked)frame();
-      partList();clearMarks()
+      changeVisibility(box.checked)
     };
     only.onclick=()=>{
       hidden.clear();for(const p of items)if(p!==item)hidden.add(p.name);
-      frame();partList();clearMarks()
+      changeVisibility(true)
     };
     row.append(name,only);$('parts').append(row);
   }
@@ -611,9 +624,13 @@ function showCurrent(){
     list.scrollTop=b.offsetTop-list.offsetTop-(list.clientHeight-b.offsetHeight)/2;
   }
 }
-function selectScene(n,i=0){
+function selectScene(n,i){
   const last=scene?.evidence,previous=last?.samples?.[step],original=scene;
-  const group=groups[n],keep=!!original&&(index===n||group[i].peers?.includes(original));
+  const group=groups[n],keep=!!original&&(index===n||group[0].peers?.includes(original));
+  if(i===undefined){
+    const same=keep&&original.series&&group[0].series&&group[0].series.units;
+    i=same?Math.max(0,group.findIndex(s=>s.series.value===original.series.value)):0;
+  }
   scene=group[i];index=n;position=i;
   $('travel').hidden=!scene.series;
   if(scene.series){
@@ -661,7 +678,7 @@ $('input').oninput=()=>selectScene(index,Number($('input').value));
 $('slider').oninput=()=>{step=Number($('slider').value);refreshParts();evidence();clearMarks()};
 $('finish').onchange=()=>{partList();draw()};
 $('arrows').onchange=draw;
-$('all').onclick=()=>{hidden.clear();frame();partList();clearMarks()};
+$('all').onclick=()=>{hidden.clear();changeVisibility(true)};
 $('cap').onchange=()=>{
   hidden.clear();refreshParts();partList();frame($('cap').checked);clearMarks();
 };

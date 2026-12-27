@@ -76,7 +76,9 @@ Show the limiting pose, contact, deflection or load next to the design change.
   can fill the slot or hole. Reproduce a known gap, stop and free pose before
   driving the scene. Vary time step, contact regularization and uncertain
   inputs. [Soft contacts can creep or vibrate](https://mujoco.readthedocs.io/en/3.15.0/modeling.html#preventing-slip).
-  Check reaction forces and lost contact. Moving a dry brake a little under
+  Check reaction forces and lost contact. A [lid falling freely](../../../physical_analysis/README.md#what-happens-when-you-let-go)
+  can leave the base flat where a locked hinge would rock it. Compare
+  plausible limits before fitting joint friction. Moving a dry brake a little under
   force control can reflect regularization. For a traction question try
   driving against a known spring and comparing the settled force to μN.
   A prescribed animation demonstrates a sequence only.

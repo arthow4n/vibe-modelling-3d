@@ -84,6 +84,32 @@ and [analytic controls](../tests/test_statics.py). For the underlying mechanics
 see [Lynch and Park on friction](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-1-friction/)
 and [Caron on contact wrenches](https://scaron.info/robotics/wrench-friction-cones.html).
 
+### What happens when you let go?
+
+Change the joint or remove the fixture before drawing conclusions about
+motion from a static result. For example, take the
+[empty case](../model/sunglasses_case/assembly_checks.py) **155° open**
+(`configuration(m, angle=25)`). With uniform effective density the centre
+of mass is 53.44 mm behind the base centre. The rear support ends at 40 mm.
+Holding the hinge angle rigidly requires another support to keep the base flat.
+
+Release a frictionless hinge instead. At rest the lid centre is 54.65 mm
+behind the axis. The lid's moment of inertia per unit mass about that axis
+is 4104 mm² from the CAD solid and the parallel axis theorem. With the base
+flat, gravity initially accelerates the lid at 9810 × 54.65 / 4104 ≈ 131
+rad/s². Its centre falls at about 73% of g. The pin now carries only about
+27% of the lid weight vertically. The required desk reaction acts well
+inside the base, about 12 mm behind centre at release.
+
+For the rest of the fall, check ground friction and changing reactions.
+In a planar MuJoCo comparison from rest with desk friction 0.65, the base
+stayed down with the free pin. With the joint fixed its front lifted about
+17 mm. Stop both at first lid contact. A separate pendulum calculation
+about the pin or the rear edge agreed within 0.1 ms on contact times of
+82 and 120 ms. These are two limiting models. Hinge resistance, contents,
+play, hand support and impact could all matter in use. Neither trial
+describes a fault reported on the print.
+
 ## Setup
 
 An [optional external PolyFEM/IPC investigation](backends/polyfem.md) targets

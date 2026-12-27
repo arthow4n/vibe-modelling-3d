@@ -34,8 +34,9 @@ No browser, server or additional service is needed to generate the review.
   If 3D is unavailable it can still show embedded images. GitHub may show raw HTML.
 * Drag to orbit, pan with Shift-drag or two fingers, pinch or scroll to zoom.
   **Only** isolates and frames a part. **Show all** fits all parts.
-  Scene dimensions include context such as contents or hand gauges, even
-  when hidden. Try one finish to see if the form still
+  Hide the desk, contents or hand gauges to see the object's size. The
+  approximate XYZ bounds use the **whole selected parts** at the current
+  pose in world coordinates, even in a section. Try one finish to see if the form still
   explains the controls. The free cut slider leaves open edges. **CAD cutaway**
   uses the section solids with hatched faces at the cut. For a checked
   pair with positive CAD overlap, yellow stripes can locate shared area
@@ -267,6 +268,11 @@ the samples, including the failures. It does not infer a hand motion.
 - Choose informative positions such as first contact, maximum bend and
   release. No interpolated poses. For many samples, do the calculation first
   and show the few states that explain the choice.
+- Compare two ways the same action could go. For example, [let go of a lid](../physical_analysis/README.md#what-happens-when-you-let-go)
+  with its joint free, then with the angle fixed. Use the same explicit
+  world frame, camera, section and units throughout both series. Changing
+  views keeps the camera and cut. With nonempty units it also keeps the
+  same input value if present, otherwise the new series starts at the beginning.
 
 ## Compose with engineering evidence
 
