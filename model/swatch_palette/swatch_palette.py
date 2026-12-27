@@ -54,6 +54,7 @@ def rounded_footprint(path):
 def build():
     body = rounded_footprint(outline()).extrude(RIM)
     body = body.faces('<Z').edges().chamfer(.55)
+    body = body.faces('>Z').edges().fillet(.9)
     for x in STARTS:
         # Use the same bore for the two cuts. The step at the rear edge
         # of the central land is the working contact, keep its corner sharp.
@@ -63,8 +64,14 @@ def build():
         high = pocket.translate((0, 0, FRAME.seat-FRAME.stop))
         well = cq.Workplane('XY', origin=(x+40, 50-FRAME.pivot, 0)).box(
             90, 30, RIM+2, centered=(True, False, False))
-        body = body.cut(high).cut(pocket.intersect(well))
-    return body.faces('>Z').edges().fillet(.55).val()
+        # Form a 45 degree entry on the cutter. Trying to round every
+        # edge after the openings meet leaves very short edges at the toes.
+        mouth = (cq.Workplane('XY', origin=(x+40, 25, RIM-.4))
+                 .rect(80.8+2*FRAME.play, 50.8+2*FRAME.play)
+                 .extrude(2).edges('|Z').fillet(3.6)
+                 .faces('<Z').edges().chamfer(.4))
+        body = body.cut(high).cut(pocket.intersect(well)).cut(mouth)
+    return body.val()
 
 
 result = build()
