@@ -42,12 +42,21 @@ Keep doing independent work. Silence grants no approval.
 
 ## Inexpensive visual and form exploration
 
-For an open choice, start by sketching the action with the product missing.
-Place the thing being handled before and after the move. Leave space for
-what brings it there and what lets go. Now draw the few surfaces that
-would make that motion easy. Can the shape catch a casual approach, steer
-it, seat it accurately and show that it's home? A well-placed edge can
-provide a handhold and explain where to open a case.
+For an open choice, sketch the action with the product missing. Place the
+thing being handled before and after the move. Leave space for what
+brings it there and what lets go. Where do you want the weight or a pull
+to land? Draw the supports around it. Shape the approach to catch a casual
+movement, guide the item to its seat and show that it's home. A well-placed
+edge can provide a handhold and explain where to open a case.
+
+Try leaving out the new mechanism while keeping the main product in use.
+Where must the surface stay clear? Where do you still need support?
+For the [removable grip](../../../../model/pixel_11_pro_xl_case/notes/quarter.md)
+the slide needed a 60.8 mm exit slot. With the grip off, support under
+a centred 56 mm disc ended just 11.6 mm below centre (22.5 mm travel
+minus 10.9 mm half-slot). A [turn and lift](../../../../model/pixel_11_pro_xl_case/notes/bayonet.md)
+leaves support out to the rim. You could see the tradeoff in plan before
+designing any moving parts.
 
 [Look at a good example in use](design-research.md). Borrow a principle
 from another task with the same movement. Try reversing which part moves,
@@ -80,9 +89,11 @@ where that helps decide.
 
 Choose a visible idea that suits the setting. Should the contents appear
 to float, or should the support be a small sculpture in its own right?
-Sketch those outlines before adding details. Carry the chosen proportions
-into the supporting surfaces, openings and transitions. Compare these
-views where they reveal different problems.
+Sketch those outlines before adding details. With a photo, match the
+viewpoint. What would be lost if you smoothed or simplified the form?
+On the [storage tray](../../../../model/storage_tray/README.md) the contrast
+between a soft interior and angular outer corners survives in the highlights
+and barely shows from above. Carry the idea into openings and transitions.
 
 | View | What might make you change it? |
 | --- | --- |

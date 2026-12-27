@@ -12,10 +12,11 @@ For modelling start with [design](.agents/skills/cadquery-3d-design/SKILL.md)
 and the object's current record. **Imagine showing the owner the best few
 seconds of using it.** Work backwards from the improvement they would notice.
 
-- Design around that action. Where are the hands, contents and support?
-  Can the shape guide the motion? Could an existing step do the work?
-  If every alternative leaves the same awkward step, change what you are
-  comparing. A choice of lids is little help in returning a card to its slot.
+- Draw the ordinary use first. Where are the hands, contents and support?
+  What needs to keep working with the object fitted, folded or removed?
+  Shape the surfaces around that. Can an existing action do the work?
+  If every alternative leaves the same awkward step, change the comparison.
+  A choice of lids is little help in returning a card to its slot.
 - Decide what should make the object look good where it lives. Show the
   outside at a useful scale, with the contents. Do the proportions, surfaces
   and controls belong together? Can someone tell where to hold it, what to
@@ -23,9 +24,8 @@ seconds of using it.** Work backwards from the improvement they would notice.
 - Try to beat the simplest familiar way of doing the job. Give a promising
   idea a chance to fail while it's cheap to change. Try the whole action
   from approach through release and reset, including what you push against.
-  A scripted slider can be impossible
-  to drive by hand. A successful hinge can spoil a case. If the problem comes
-  from the concept, change the concept yourself.
+  A scripted slider can be impossible to drive by hand. A successful hinge
+  can spoil a case. If the problem comes from the concept, change it yourself.
 
 Keep simple objects simple. Repeated objections, compensating features or
 analysis with no practical consequence call for a fresh look at the goal.

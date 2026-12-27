@@ -36,10 +36,11 @@ unresolved discussion. When delegated, choose and continue.
 
 ## Test an idea before detailing it
 
-Make a cheap representation that can lose the comparison. It can be a
-section, a scale drawing, a few solids or a calculation. Give the **least
-obvious or hardest action** the most attention. A clean render of the final
-state can hide both impossible assembly and a baffling control.
+Make a cheap representation that can lose the comparison. A section, a
+scale drawing, a few solids or a calculation may do. **What do you trade
+away every day to make the occasional operation possible?** Try ordinary
+use and the hardest moment. A catch you release twice a year can dig into
+your palm every time you hold the object.
 
 - [Shape and use](references/design-decisions.md#whole-object-form-and-handling).
   Start outside, in a single finish, from the user's side. Hide the labels,
