@@ -81,7 +81,7 @@ To review an existing export without rebuilding, use:
 
 Use `--slice-printer`, `--slice-process` and `--slice-filament` with all three
 compatible Orca JSON profiles for a different agreed setup, for either command.
-The maintained defaults live in this skill's `profiles/qidi-q2c-petg/` directory;
+The maintained defaults live in [the stable profile directory](../../../.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/).
 CLI `--help` lists exact paths and options. `--slice-keep-run` retains raw diagnostics.
 This review never sends a printer job.
 

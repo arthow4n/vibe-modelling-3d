@@ -47,10 +47,10 @@ plots without making the test setup and meaning visible. Existing guidance
 already required SVG mechanism explanations and decision-led methods; this
 feedback strengthens that early routing rather than creating another report or
 approval gate. The owning updates are
-[practical stopping criteria](../../../.codex/skills/cadquery-3d-design/references/design-decisions.md#adaptive-development-and-the-next-deliverable),
-[method choice](../../../.codex/skills/engineering-method-selection/SKILL.md#choose-from-the-decision),
-[engineering explanation preferences](../../../.codex/skills/cadquery-3d-design/references/user-preferences.md#engineering-computation)
-and [documentation explanations](../../../.codex/skills/documentation-writing/SKILL.md#explain-the-change-in-terms-of-its-consequence).
+[practical stopping criteria](../../../.agents/skills/cadquery-3d-design/references/design-decisions.md#adaptive-development-and-the-next-deliverable),
+[method choice](../../../.agents/skills/engineering-method-selection/SKILL.md#choose-from-the-decision),
+[engineering explanation preferences](../../../.agents/skills/cadquery-3d-design/references/user-preferences.md#engineering-computation)
+and [documentation explanations](../../../.agents/skills/documentation-writing/SKILL.md#explain-the-change-in-terms-of-its-consequence).
 
 ## Authorized direction — 2026-10-19
 

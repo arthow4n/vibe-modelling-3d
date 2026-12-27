@@ -242,7 +242,7 @@ The shared CLI still exits 0 for trustworthy reports regardless of these outcome
 uv run --locked pytest -q tests/test_human_interaction.py tests/test_synthetic_human_interaction.py tests/test_product_verification.py tests/test_product_verification_cli.py tests/test_product_verification_entrypoints.py
 ```
 
-The [living skill](../../../.codex/skills/articulated-human-interaction/SKILL.md) now
+The [living skill](../../../.agents/skills/articulated-human-interaction/SKILL.md) now
 requires looking for applicable established MyoSim anatomy, auditing imported
 constraints and collision coverage, and keeping synthetic fixtures out of default
 product evidence. It can improve through demonstrated product lessons. The whole
@@ -489,7 +489,7 @@ cache or evidence database was added. [Historical synthetic regressions](../../.
 static/path differences, held contact, signed distances with disabled contacts,
 the former coupling/limits, constant maximum stroke and authoritative target changes. Product-local code retains geometry,
 setup, criteria, solver and replay choices; one consumer has not justified a shared
-package. The [living skill](../../../.codex/skills/articulated-human-interaction/SKILL.md)
+package. The [living skill](../../../.agents/skills/articulated-human-interaction/SKILL.md)
 teaches this qualified workflow and permits improvements supported by real work.
 
 Qualification also ran the product-verification core/CLI/entrypoint, assembly-geometry

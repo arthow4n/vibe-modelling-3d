@@ -11,9 +11,9 @@ can remove the need for the analysis below.
 | --- | --- |
 | A part cannot enter, turn, escape or be serviced | Section or [assembly path](../assembly_geometry/README.md), including the controlling contact transitions and tool access |
 | It could rock, twist, slide or slip out | Free-body calculation, then [balance at several contacts](#contact-balance) if the forces are coupled |
-| Users could stop halfway or struggle to release it | Trace clearance, stored energy and required effort along the travel in **both** directions. Include the load during release. [Worked questions](../.codex/skills/engineering-method-selection/SKILL.md) |
+| Users could stop halfway or struggle to release it | Trace clearance, stored energy and required effort along the travel in **both** directions. Include the load during release. [Worked questions](../.agents/skills/engineering-method-selection/SKILL.md) |
 | Local flexibility could consume the clearance or change the load path | Beam or spring estimate in [screening.py](screening.py), then a supported local structural study if needed |
-| The outcome changes with the actual grip, friction, print bias or feel | Find the crossover. Change the design for both sides, or [test the decisive interface](../.codex/skills/cadquery-3d-design/references/physical-experiments.md) |
+| The outcome changes with the actual grip, friction, print bias or feel | Find the crossover. Change the design for both sides, or [test the decisive interface](../.agents/skills/cadquery-3d-design/references/physical-experiments.md) |
 
 ## What this can establish
 
@@ -26,7 +26,7 @@ quality, a provisional design screen and physical validation are separate.
 | --- | --- |
 | Install/check native tools | [Setup](#setup) |
 | Formulate a known local question | [Use](#use), including force-loaded contact and retained question studies |
-| Choose study resolution and tolerances | [Study sequence](#study-sequence); [method selection](../.codex/skills/engineering-method-selection/SKILL.md) when representation is consequential |
+| Choose study resolution and tolerances | [Study sequence](#study-sequence); [method selection](../.agents/skills/engineering-method-selection/SKILL.md) when representation is consequential |
 | Interpret a native result | [Result contract](#result-contract) |
 | Understand a failed solve/quality check | [Failure diagnosis](#locate-a-contact-quality-failure) before another solve |
 | Preserve/reproduce evidence | [Retention](#retain-analysis-evidence) and [qualification/extension limits](#evidence-and-extension) |
@@ -114,7 +114,7 @@ Missing tools are failures, not silently skipped benchmarks.
 
 For consequential or uncertain representation/solver choices, or a meaningful
 limitation of this structural route, consult
-[engineering method selection](../.codex/skills/engineering-method-selection/SKILL.md).
+[engineering method selection](../.agents/skills/engineering-method-selection/SKILL.md).
 Clear, suitable analyses can use this guidance directly. This document owns the
 integrated APIs and numerical qualification, not the full capabilities of the
 underlying solvers or an obligatory route for all contact/dynamics/material physics.
@@ -125,7 +125,7 @@ loads, material assumptions and provisional acceptance limits. The shared layer
 constructs the case, restraints, observations and contacts, then checks the
 answer. `AnalysisCase` remains the escape hatch for genuinely novel fixtures,
 such as isolated multi-driver contact-formulation investigations.
-For a product, first establish coherent [physical interaction architecture](../.codex/skills/cadquery-3d-design/references/design-decisions.md#product-architecture-gate);
+For a product, first establish coherent [physical interaction architecture](../.agents/skills/cadquery-3d-design/references/design-decisions.md#product-architecture-gate);
 these questions answer remaining local physics, not whole-product usefulness.
 On numerical/contact failure, read [saved-result failure diagnosis](#locate-a-contact-quality-failure)
 before changing inputs, switching backend or launching another solve. It separates
@@ -925,7 +925,7 @@ Add a backend by implementing `run(case, directory) -> AnalysisResult`. Reject
 unsupported case features explicitly. Add a numerical benchmark before exposing
 a new analysis type through this API; keep its solver keywords inside the backend.
 Suitable capabilities outside the case contract may use a justified local native
-integration under the [method-selection guidance](../.codex/skills/engineering-method-selection/SKILL.md#distinguish-capability-from-evidence).
+integration under the [method-selection guidance](../.agents/skills/engineering-method-selection/SKILL.md#distinguish-capability-from-evidence).
 When reusable joint networks or material laws warrant shared support, extend the
 case contract for a concrete model need. The [local numerical fixture](experiments/ipc/fixtures/rounded_snap/README.md)
 exercises rounded contact-driven pass-over and reopening with mesh/contact/increment sensitivity;

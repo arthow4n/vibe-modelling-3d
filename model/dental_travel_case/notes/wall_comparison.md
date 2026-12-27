@@ -217,7 +217,7 @@ The editable SVGs are the proposal sources; PNGs are previews. This phase is
 complete with the visual comparison; concept selection precedes implementation.
 The lesson is local and practical: establish where each hand grips and how its
 contact opposes the pull before refining the edges of a recess. Existing
-[whole-object handling guidance](../../../.codex/skills/cadquery-3d-design/references/design-decisions.md#whole-object-form-and-handling)
+[whole-object handling guidance](../../../.agents/skills/cadquery-3d-design/references/design-decisions.md#whole-object-form-and-handling)
 already requires this, so no additional shared workflow rule was added.
 Attribution is the same Codex/OpenAI agent context recorded below; no subagents
 or third-party geometry contributed. These are unprinted rough proposals with

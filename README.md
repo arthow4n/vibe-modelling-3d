@@ -1,16 +1,27 @@
 # vibe-modelling-3d
 
-Parametric 3D-printable objects and engineering experiments in CadQuery, mainly for single-material FDM printing. Each object directory in `model/` owns its Python source, printable `.step`/`.stl` exports, current decisions, and supporting evidence.
-
-> **Note:** A model file being in the repository does **not** mean it has been physically printed or validated. Check the status in each model entry below or at the top of its `README.md`.
+Design in chat with Codex Cloud or Antigravity, then print on a QIDI Q2C.
+Each [object](#models) keeps the editable design, print files, decisions and
+reported results together. **Check the current status before printing.**
+The repository includes failed trials and declined concepts.
 
 ## Start here
 
-- **Browse and print** using the [catalog](#models). Follow each object's linked record for matching parts, settings, older versions to avoid and feedback.
-- **Review a design in chat.** Ask the agent to show it in use or compare alternatives at the same scale. The [interactive review](cad_inspection/README.md#review-in-chat) opens as a single HTML file. Tap a surface and copy the point back into chat. A picture or ordinary description also works.
-- **Build or slice from source:** Use [Modelling tools](#modelling-tools) and the [execution guide](execution/README.md#running-scripts).
-- **Explore engineering lessons:** Each object's `README.md` links to its deeper `notes/` and solver reports; transferable lessons are indexed in [reusable model lessons](.codex/skills/cadquery-3d-design/references/reusable-model-lessons.md).
-- **Agent rules & documentation style:** See [AGENTS.md](AGENTS.md) and [Documentation writing](.codex/skills/documentation-writing/SKILL.md).
+- **Request** an outcome in everyday language. A photo, the item to fit, a
+  measurement or an example of a nuisance can help. “I want to wind the cable
+  around the charger and have both ends stay put in my bag” is a useful brief.
+  Leave the choice of mechanism open. The agent can take it through to print files.
+- **Review** the object in use. Give ordinary feedback, mark a picture, or
+  open the optional [single-file 3D review](cad_inspection/README.md#review-in-chat)
+  and tap a surface to copy a precise point into chat. No CAD installation needed.
+- **Print** the matching parts and settings in the [catalog](#models).
+  If something fails, describe the action and what actually happened.
+  An observation like “I can't move the catch with my thumb” is enough to
+  change the recommendation. You don't need to diagnose it.
+
+Agents start with [AGENTS.md](AGENTS.md) and the shared
+[skills](.agents/skills/). [Modelling tools](#modelling-tools) covers
+building, inspection, checking and slicing.
 
 ## Models
 
@@ -19,7 +30,7 @@ Models are grouped by their real-world physical print status. In the standard st
 - **Unknown** = no confirmed physical result for that item. Check CAD and slicing separately.
 - **N/A** = separate sample coupons do not apply (or object is a sample study only).
 
-Full status definitions live in [physical-experiments.md](.codex/skills/cadquery-3d-design/references/physical-experiments.md#standard-per-object-print-status-record).
+Full status definitions live in [physical-experiments.md](.agents/skills/cadquery-3d-design/references/physical-experiments.md#standard-per-object-print-status-record).
 
 ---
 
@@ -205,18 +216,22 @@ PETG hood and adjustable clamp intended to reduce vent noise; retained as a fail
 ### How to interpret the records
 
 - **Agent effort records:** Linked `agent_effort.md` files give historical token categories and timing samples with explicit scopes; they supplement creator provenance and do not measure product quality.
-- **Reusable lessons:** See [reusable model lessons](.codex/skills/cadquery-3d-design/references/reusable-model-lessons.md) for tested interfaces and transfer limits.
-- **Removed early swatch concepts:** Three early swatch-storage concepts (sliding, lift-off, upright) were removed after user feedback showed product-architecture flaws (preserved in Git history through `d37763c`, with a minimal solver regression fixture in [`rounded_snap`](physical_analysis/experiments/ipc/fixtures/rounded_snap/README.md)). The [product architecture gate](.codex/skills/cadquery-3d-design/references/design-decisions.md#product-architecture-gate) now precedes mechanism refinement.
+- **Reusable lessons:** See [reusable model lessons](.agents/skills/cadquery-3d-design/references/reusable-model-lessons.md) for tested interfaces and transfer limits.
+- Three early swatch-storage concepts (sliding, lift-off, upright) were removed after user feedback exposed [problems with the underlying designs](.agents/skills/cadquery-3d-design/references/design-decisions.md#product-architecture-gate). They remain in Git through `d37763c`, with a minimal solver fixture in [`rounded_snap`](physical_analysis/experiments/ipc/fixtures/rounded_snap/README.md).
 
 ## Modelling tools
 
-This repository is a locked `uv` Python project ([`pyproject.toml`](pyproject.toml), [`uv.lock`](uv.lock)). Run `uv sync --locked` once, then use:
+The cloud [setup script](.agents/setup.sh) provisions missing system tools on
+supported Ubuntu images and syncs [locked dependencies](uv.lock).
+On a provisioned worker use `uv sync --locked` or `uv run --locked`.
+For the first look, try `./evaluate_model.py model/storage_tray/storage_tray.py --review --summary`.
+
 - **CAD build, views & exports:** `./evaluate_model.py model/<object>/<object>.py --export` (add `--slice` for a reference OrcaSlicer STL smoke check; see [CAD operation details](execution/README.md#cad-evaluation-and-exports) and [execution contracts](execution/README.md)).
-- **Physical analysis (Gmsh / CalculiX):** [physical_analysis/README.md](physical_analysis/README.md) for deflection, flexure force, and contact studies.
+- [Physical analysis](physical_analysis/README.md) covers force and moment balance, deflection, flexure force and contact studies.
 - **Assembly geometry:** [assembly_geometry/README.md](assembly_geometry/README.md) for named multi-part placement, clearance, and rigid-path checks.
 - **Reusable inspection views:** [cad_inspection/README.md](cad_inspection/README.md) for named cameras, close-ups, sections and annotations composed with assembly/check results through the evaluator.
 - **Product verification:** [product_verification/README.md](product_verification/README.md) links user intent, variant checks, and scoped physical evidence via `model/<object>/verification.py`.
-- **Articulated human interaction:** [.codex/skills/articulated-human-interaction/SKILL.md](.codex/skills/articulated-human-interaction/SKILL.md) for MuJoCo/SciPy kinematic reach and collision screening.
+- [Articulated human interaction](.agents/skills/articulated-human-interaction/SKILL.md) covers MuJoCo/SciPy kinematic reach and collision screening.
 - **Optional latency telemetry:** [performance/WORKFLOW.md](performance/WORKFLOW.md#optional-machine-setup-and-future-clones) documents optional local Codex telemetry setup.
 
 ## Licensing

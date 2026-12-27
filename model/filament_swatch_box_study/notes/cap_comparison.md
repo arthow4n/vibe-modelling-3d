@@ -1534,7 +1534,7 @@ keeping the same evidence:
 
 These are workflow observations, not new physical validation. The guidance lives
 in [AGENTS.md](../../../AGENTS.md#avoid-repeated-work) and the design skill's
-[component guidance](../../../.codex/skills/cadquery-3d-design/references/parametric-and-edges.md#components-and-shared-parameters).
+[component guidance](../../../.agents/skills/cadquery-3d-design/references/parametric-and-edges.md#components-and-shared-parameters).
 No model source, printable artifact or existing verification report was changed.
 
 ## I — preloaded replacement-key experiment

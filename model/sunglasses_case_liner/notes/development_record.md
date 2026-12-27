@@ -327,8 +327,8 @@ not establish zero damping in solid TPU or quantify acoustic improvement. Future
 S16 transfers must check all distinct contact regions, particularly curved
 corners, in both CAD and sliced paths. Sample approval alone cannot qualify a
 larger liner's complete coverage. This lesson is recorded in
-[print planning](../../../.codex/skills/cadquery-3d-design/references/print-planning.md#functional-process-co-design)
-and the [reusable evidence index](../../../.codex/skills/cadquery-3d-design/references/reusable-model-lessons.md).
+[print planning](../../../.agents/skills/cadquery-3d-design/references/print-planning.md#functional-process-co-design)
+and the [reusable evidence index](../../../.agents/skills/cadquery-3d-design/references/reusable-model-lessons.md).
 
 ## Full-liner print feedback — 2026-10-17
 

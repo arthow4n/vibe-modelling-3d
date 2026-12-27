@@ -32,7 +32,7 @@ the retired `--expect-no-supports` flag; its saved evidence remains historical.
 The profile files are [printer](../../../../.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json),
 [Generic PETG](../../../../.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json), and
 [process](../../../../.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.20-standard-adaptive-cubic-7.json).
-The [shared OrcaSlicer skill](../../../../.codex/skills/orca-slicer-printability/SKILL.md)
+The [shared OrcaSlicer skill](../../../../.agents/skills/orca-slicer-printability/SKILL.md)
 describes the evaluator's slice review and its temporary output lifecycle.
 
 The JSON report is printed to stdout. G-code, logs, effective settings and

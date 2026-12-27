@@ -8,7 +8,7 @@ and existing authorization. **No subagents unless explicitly requested.**
 
 ## What would make this worth printing?
 
-For modelling start with [design](.codex/skills/cadquery-3d-design/SKILL.md)
+For modelling start with [design](.agents/skills/cadquery-3d-design/SKILL.md)
 and the object's current record. Keep a simple object simple. For a consequential
 choice, **try to disprove the idea while it is still cheap to change**.
 
@@ -52,13 +52,13 @@ Consult just the relevant specialist material.
 
 | Need | Reference |
 | --- | --- |
-| Decide how to model behaviour or resolve uncertainty | [Engineering choices](.codex/skills/engineering-method-selection/SKILL.md) |
+| Decide how to model behaviour or resolve uncertainty | [Engineering choices](.agents/skills/engineering-method-selection/SKILL.md) |
 | Place parts, check contact and motion | [Assembly geometry](assembly_geometry/README.md) |
 | Check forces or deformation | [Contact balance](physical_analysis/README.md#contact-balance) · [Continuum analysis](physical_analysis/README.md#use) |
-| Articulated human interaction | [Hands and arms](.codex/skills/articulated-human-interaction/SKILL.md) |
-| Python interfaces or implementation | [Coding](.codex/skills/coding-conventions/SKILL.md) |
-| Recovery or performance investigation | [Execution](.codex/skills/engineering-execution/SKILL.md) · [Requested workflow studies](.codex/skills/workflow-performance-analysis/SKILL.md) |
-| Substantial writing, feedback or workflow changes | [Documentation](.codex/skills/documentation-writing/SKILL.md) · [Reflection](.codex/skills/engineering-reflection/SKILL.md) |
+| Articulated human interaction | [Hands and arms](.agents/skills/articulated-human-interaction/SKILL.md) |
+| Python interfaces or implementation | [Coding](.agents/skills/coding-conventions/SKILL.md) |
+| Recovery or performance investigation | [Execution](.agents/skills/engineering-execution/SKILL.md) · [Requested workflow studies](.agents/skills/workflow-performance-analysis/SKILL.md) |
+| Substantial writing, feedback or workflow changes | [Documentation](.agents/skills/documentation-writing/SKILL.md) · [Reflection](.agents/skills/engineering-reflection/SKILL.md) |
 
 ## Avoid repeated work
 
@@ -93,11 +93,11 @@ Preserve physical reports, corrections, useful negative results and attribution.
 For agreed printable items including samples, supply raw Python, STEP
 (primary) and matching STL from the same geometry, units, orientation and
 placement. Keep references out of exports. No archives. Use
-[print planning](.codex/skills/cadquery-3d-design/references/print-planning.md)
-and [Orca](.codex/skills/orca-slicer-printability/SKILL.md) on the delivered
+[print planning](.agents/skills/cadquery-3d-design/references/print-planning.md)
+and [Orca](.agents/skills/orca-slicer-printability/SKILL.md) on the delivered
 files. Rough studies need only the evidence that helps choose.
 
-Update [print status](.codex/skills/cadquery-3d-design/references/physical-experiments.md#standard-per-object-print-status-record)
+Update [print status](.agents/skills/cadquery-3d-design/references/physical-experiments.md#standard-per-object-print-status-record)
 in the object and [catalog](README.md#models) together. Distinguish sample and
 whole object. Record model, reasoning effort, harness, provider and known
 material contributors. Mark unavailable facts unknown. Preserve

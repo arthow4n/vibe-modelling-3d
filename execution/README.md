@@ -127,7 +127,7 @@ With none supplied, the JSON `slice.setup_selection` labels the reference profil
 as diagnostic and identifies the default centering policy. Neither establishes
 an agreed production setup or printed performance. Direct Python `review()` calls
 require all three profiles and an explicit `placement`; follow the
-[Orca review guidance](../.codex/skills/orca-slicer-printability/SKILL.md).
+[Orca review guidance](../.agents/skills/orca-slicer-printability/SKILL.md).
 
 `--output-dir` resolves relative to the model directory (use `renders/assembled`,
 not `model/<object>/renders/assembled`, or supply an absolute path). Camera Z is
@@ -181,11 +181,11 @@ inspect full diagnostics for a failure or unresolved question. No required outer
 tool wrapper or second manually assembled report is needed.
 
 For profile options, placement and support-probe interpretation, read the
-[Orca skill](../.codex/skills/orca-slicer-printability/SKILL.md#run-the-review).
+[Orca skill](../.agents/skills/orca-slicer-printability/SKILL.md#run-the-review).
 Use compatible agreed profiles; `--slice-placement preserve` retains an intentional
 layout. Record different GUI arrangement/compound splitting: only actual CLI
 placement is covered. Manufacturing review is owned by
-[print planning](../.codex/skills/cadquery-3d-design/references/print-planning.md),
+[print planning](../.agents/skills/cadquery-3d-design/references/print-planning.md),
 not inferred from evaluator validity.
 
 ## CAD iterations and incremental outputs

@@ -7,14 +7,14 @@ solver, scheduler, persistent result cache or export pipeline.
 
 This is the recommended representation for applicable new or substantially
 revised multipart engineering, with an explicit opt-out. The design skill owns
-[when to use it and when to opt out](../.codex/skills/cadquery-3d-design/references/parametric-and-edges.md#assembly-representation).
+[when to use it and when to opt out](../.agents/skills/cadquery-3d-design/references/parametric-and-edges.md#assembly-representation).
 Ordinary shapes/direct functions remain appropriate for simple one-off geometry;
 `check_pair()` also accepts Shapes/Workplanes without an assembly. Recommendation
 does not imply complete engineering coverage or physical qualification.
 
 When the question moves beyond placement/clearance to forces, dynamics or
 compliance and the appropriate representation is uncertain, use
-[engineering method selection](../.codex/skills/engineering-method-selection/SKILL.md).
+[engineering method selection](../.agents/skills/engineering-method-selection/SKILL.md).
 Geometric constraints remain geometric evidence, not physical joints or supports.
 
 ## Public interface
