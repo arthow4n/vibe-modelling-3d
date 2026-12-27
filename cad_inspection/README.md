@@ -269,7 +269,8 @@ the samples, including the failures. It does not infer a hand motion.
   release. No interpolated poses. For many samples, do the calculation first
   and show the few states that explain the choice.
 - Compare two ways the same action could go. For example, [let go of a lid](../physical_analysis/README.md#what-happens-when-you-let-go)
-  with its joint free, then with the angle fixed. Use the same explicit
+  with its joint free, then with the angle fixed. The [example](../examples/hinge_release.py)
+  turns the dynamics result directly into poses. Use the same explicit
   world frame, camera, section and units throughout both series. Changing
   views keeps the camera and cut. With nonempty units it also keeps the
   same input value if present, otherwise the new series starts at the beginning.

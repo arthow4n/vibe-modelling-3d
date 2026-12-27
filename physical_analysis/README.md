@@ -10,7 +10,7 @@ can remove the need for the analysis below.
 | What could change the decision? | First useful evidence |
 | --- | --- |
 | A part cannot enter, turn, escape or be serviced | Section or [assembly path](../assembly_geometry/README.md), including the controlling contact transitions and tool access |
-| It could rock, twist, slide or slip out | Free-body calculation, then [balance at several contacts](#contact-balance) if the forces are coupled |
+| It could rock, twist, slide or slip out | Free-body calculation, [balance at several contacts](#contact-balance) if forces couple, [dynamics](#what-happens-when-you-let-go) if the motion itself matters |
 | Users could stop halfway or struggle to release it | Trace clearance, stored energy and required effort along the travel in **both** directions. Include the load during release. [Worked questions](../.agents/skills/engineering-method-selection/SKILL.md) |
 | Local flexibility could consume the clearance or change the load path | Beam or spring estimate in [screening.py](screening.py), then a supported local structural study if needed |
 | The outcome changes with the actual grip, friction, print bias or feel | Find the crossover. Change the design for both sides, or [test the decisive interface](../.agents/skills/cadquery-3d-design/references/physical-experiments.md) |
@@ -86,6 +86,18 @@ and [Caron on contact wrenches](https://scaron.info/robotics/wrench-friction-con
 
 ### What happens when you let go?
 
+Run the [worked example](../examples/hinge_release.py) from the repository root.
+
+```sh
+./evaluate_model.py examples/hinge_release.py --inspect all --review --summary
+```
+
+In the review, move to **60 ms**, then switch between **Free hinge** and
+**Fixed angle**. Watch the front of the base. Try changing the assumed
+`DESK_FRICTION` from 0.65 to 0.08 in a scratch copy. Even with the free pin
+the rear edge now slides about 1.5 mm by the time the lid lands. Track the
+point that actually touches the table. The centre also moves during rocking.
+
 Change the joint or remove the fixture before drawing conclusions about
 motion from a static result. For example, take the
 [empty case](../model/sunglasses_case/assembly_checks.py) **155° open**
@@ -109,6 +121,16 @@ about the pin or the rear edge agreed within 0.1 ms on contact times of
 82 and 120 ms. These are two limiting models. Hinge resistance, contents,
 play, hand support and impact could all matter in use. Neither trial
 describes a fault reported on the print.
+
+To adapt the method, keep only the relevant freedoms, including motion of
+the support. Take mass distribution and contact locations from the same
+configuration that you display. The example uses solid inertia, small round
+desk contacts and a planar joint. The unused inertia entries are placeholders
+for this plane only. For free 3D motion supply the full inertia. For a
+specific torque or spring use plausible printed masses. Check the collision
+approximation against the CAD where it governs. Here each displayed pose
+checks the lowest points of both solids and the last pose is the last
+simulation step before contact. The viewer replays these states.
 
 ## Setup
 
