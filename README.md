@@ -24,6 +24,19 @@ Agents start with [AGENTS.md](AGENTS.md) and the shared
 [skills](.agents/skills/). [Modelling tools](#modelling-tools) covers
 building, inspection, checking and slicing.
 
+### Open 3D reviews from a link
+
+Once GitHub Pages is enabled, the agent can send a link straight to the
+relevant view on a phone or computer. Try the
+[two interactive examples](https://arthow4n.github.io/vibe-modelling-3d/).
+They illustrate a simulation and a failed hand trial. Keep using chat as usual.
+
+One-time setup in [Settings → Pages](https://github.com/arthow4n/vibe-modelling-3d/settings/pages)
+under **Build and deployment**. Select **Deploy from a branch**, choose
+**master** and **/docs**, then **Save**. GitHub publishes only
+[the selected public reviews](docs/) and their index. The agent handles
+[preparing future links](cad_inspection/README.md#share-a-review-on-github-pages).
+
 ## Models
 
 Models are grouped by their real-world physical print status. In the standard status lines:

@@ -118,6 +118,7 @@ footer code{display:block;margin-top:6px}
   <div class="upper"><svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 1 19 6v10l-9 5-9-5V6zM1 6l9 5 9-5m-9 5v10"/></svg>Model review</div>
   <h1 id="title"></h1>
   <p id="dimensions"></p>
+  <p id="linkWarning" role="status" hidden></p>
 </header>
 <section id="feedback" hidden>
   <div class="row between"><strong id="readout"></strong><button class="small" id="clear">Clear</button></div>
@@ -625,6 +626,7 @@ function showCurrent(){
   }
 }
 function selectScene(n,i){
+  $('linkWarning').hidden=true;
   const last=scene?.evidence,previous=last?.samples?.[step],original=scene;
   const group=groups[n],keep=!!original&&(index===n||group[0].peers?.includes(original));
   if(i===undefined){
@@ -675,7 +677,10 @@ $('view').onchange=()=>{camera();draw()};
 $('prev').onclick=()=>selectScene(index-1);
 $('next').onclick=()=>selectScene(index+1);
 $('input').oninput=()=>selectScene(index,Number($('input').value));
-$('slider').oninput=()=>{step=Number($('slider').value);refreshParts();evidence();clearMarks()};
+$('slider').oninput=()=>{
+  $('linkWarning').hidden=true;
+  step=Number($('slider').value);refreshParts();evidence();clearMarks()
+};
 $('finish').onchange=()=>{partList();draw()};
 $('arrows').onchange=draw;
 $('all').onclick=()=>{hidden.clear();changeVisibility(true)};
@@ -685,11 +690,12 @@ $('cap').onchange=()=>{
 $('cut').onchange=$('plane').oninput=$('axis').onchange=cut;
 $('flip').onclick=()=>{flip=-flip;cut()};
 $('toggle').onclick=()=>{drawing=!drawing;selectScene(index,position)};
-$('reset').onclick=()=>{
+function resetView(){
   $('view').selectedIndex=0;
   measuring=false;$('measure').setAttribute('aria-pressed','false');
-  $('finish').checked=false;$('arrows').checked=true;scene=null;selectScene(index)
-};
+  $('finish').checked=false;$('arrows').checked=true;scene=null
+}
+$('reset').onclick=()=>{resetView();selectScene(index)};
 function orbit(x,y){
   function rotate(axis,angle){
     const a=axes[axis],co=Math.cos(angle),si=Math.sin(angle);
@@ -738,6 +744,31 @@ canvas.onkeydown=e=>{
   if(e.key==='Home')$('reset').click();
   if(e.key==='Escape')clearMarks();
 };
+// An agent can send a link to a named view, including a recorded pose.
+// Resolve only stored samples. Never infer a nearby pose or interpolate.
+function openView(){
+  const link=new URLSearchParams(location.hash.slice(1));
+  const name=link.get('view'),at=link.get('at');
+  const n=groups.findIndex(group=>group.some(s=>s.name===name));
+  resetView();
+  if(glProgram)drawing=false;
+  if(n<0)selectScene(0);
+  else selectScene(n,groups[n].findIndex(s=>s.name===name));
+  let warning='';
+  if(name!==null&&n<0)warning='Linked view unavailable. Showing the first view.';
+  else if(at!==null){
+    const ev=scene.evidence;
+    const i=at.trim()&&ev?.moving?ev.samples.indexOf(Number(at)):-1;
+    if(n<0||i<0)warning='Linked position unavailable. Showing the original pose.';
+    else if(drawing&&step!==i)warning='Linked position needs 3D. Showing the fixed drawing.';
+    else if(step!==i){
+      $('slider').value=i;
+      $('slider').oninput();
+    }
+  }
+  $('linkWarning').textContent=warning;
+  $('linkWarning').hidden=!warning;
+}
 async function start(){
   document.title=model.source+' · Model review';
   for(const [i,[s]] of groups.entries()){
@@ -748,13 +779,13 @@ async function start(){
     if(!gl||!window.DecompressionStream)throw Error('3D requires WebGL 2 and gzip support.');
     glProgram=pipeline();
     for(const mesh of model.meshes)await unpack(mesh);
-    selectScene(0);
+    openView();
     new ResizeObserver(()=>{resize();feedback();showCurrent()}).observe($('stage'));
     $('notice').hidden=true;
   }catch(err){
     glProgram=null;
     if(model.fallback||model.scenes[0].drawing){
-      drawing=true;selectScene(0);$('notice').hidden=true;
+      drawing=true;openView();$('notice').hidden=true;
       if(model.fallback){
         $('drawing').src='data:image/png;base64,'+model.fallback;
         $('drawing').alt='Shaded views at the same scale';
@@ -764,6 +795,7 @@ async function start(){
     }else $('notice').textContent='Cannot display this model. '+err.message;
     console.error(err);
   }
+  if(glProgram||model.scenes[0].drawing)window.addEventListener('hashchange',openView);
 }
 start();
 </script>

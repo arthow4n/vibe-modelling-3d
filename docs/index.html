@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'">
+<title>Model reviews · vibe-modelling-3d</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e32;--teal:#075e53;--sub:#4c6163;--line:#cdd8d3}
+body{margin:auto;padding:0 clamp(16px,5vw,88px);max-width:1280px;background:#fbfcf9;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+header,footer,.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{font-size:.875rem;padding:22px 0}
+header{border-bottom:1px solid var(--line)}
+header strong{display:flex;align-items:center;gap:9px;letter-spacing:-.02em}
+a{color:var(--teal);text-underline-offset:.2em}
+a:focus-visible,input:focus-visible+label{outline:3px solid #bc541a;outline-offset:3px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2rem,4vw,3rem);line-height:1.13;letter-spacing:-.045em;margin:36px 0 10px}
+h2{font-size:clamp(1.38rem,2.4vw,1.8rem);line-height:1.2;letter-spacing:-.03em}
+p,footer{color:var(--sub)}
+main>p{max-width:65ch}
+main>p strong{white-space:nowrap}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,44px);margin:28px 0 40px}
+article{display:flex;flex-direction:column;gap:12px}
+article p{margin-bottom:auto;max-width:55ch}
+figure{margin:0 0 6px;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px 12px 16px;
+  background:linear-gradient(140deg,#f3f5f1,#e4ebe6);border-radius:16px}
+figure input{position:absolute;width:1px;height:1px;opacity:0}
+label{cursor:pointer;min-height:44px;display:grid;align-items:center;text-align:center;padding:5px;border:1px solid transparent;
+  border-radius:9px;font-size:.94rem;font-weight:600;color:var(--sub)}
+label:hover{border-color:#9bb4a8}
+input:checked+label{color:var(--teal);background:white;box-shadow:0 1px 5px #25403d18}
+figure a{display:none;grid-column:1/-1;color:var(--ink);text-decoration:none;text-align:center;font-size:.9rem}
+figure img{display:block;width:100%;aspect-ratio:1.84;object-fit:contain;filter:drop-shadow(0 10px 6px #344c461f)}
+.lock img{padding:3%}
+figure a span{display:block;font-variant-numeric:tabular-nums}
+input:first-child:checked~.first,input:nth-of-type(2):checked~.second{display:block}
+small{font-size:.75rem;font-weight:700;color:var(--teal);letter-spacing:.1em;text-transform:uppercase}
+.lock+small{color:#99421f}
+.links{justify-content:flex-start;gap:12px 20px;margin-top:6px;font-size:.93rem;font-weight:600}
+.open{display:inline-flex;gap:14px;align-items:center;padding:12px 16px;border-radius:9px;background:var(--teal);color:white;text-decoration:none}
+.open:hover{background:#123d3a}
+footer{border-top:1px solid var(--line)}
+@media(max-width:750px){
+  header{padding:16px 0}
+  h1{margin-top:24px}
+  section{grid-template-columns:1fr;gap:36px;margin-top:22px}
+  figure a span{font-size:.82rem}
+  label{font-size:.86rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <strong><svg width="25" height="27" viewBox="0 0 26 28" fill="none" stroke="#075e53" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+    <path d="M13 1 25 7.5 13 14 1 7.5Z M1 12.5 13 19 25 12.5V20L13 27 1 20Z M13 19V27"/></svg>vibe-modelling-3d</strong>
+  <a href="https://github.com/arthow4n/vibe-modelling-3d">GitHub</a>
+</header>
+<main>
+<h1>Model reviews</h1>
+<p>Try a motion or look inside. In the 3D view, tap a surface and choose <strong>Copy for chat</strong> to point out a change. Both examples are for inspection only.</p>
+<section aria-label="Examples">
+  <article>
+    <figure role="group" aria-label="Hinge behaviour just before the lid touches the desk">
+      <input type="radio" name="hinge" id="fixed" checked><label for="fixed">Fixed angle</label>
+      <input type="radio" name="hinge" id="free"><label for="free">Free hinge</label>
+      <a class="first" href="reviews/hinge-release.html#view=fixed-03">
+        <img src="images/fixed.png" alt="The empty case tips back, raising the front edge">
+        <span>17.3 mm of lift · about 120 ms after release</span>
+      </a>
+      <a class="second" href="reviews/hinge-release.html#view=free-03">
+        <img src="images/free.png" alt="The lid swings down while the base stays flat">
+        <span>0.0 mm of lift · about 82 ms after release</span>
+      </a>
+    </figure>
+    <small>Sunglasses case · Simulation</small>
+    <h2>What happens when you let go?</h2>
+    <p>Watch the front edge just before the lid hits the desk. The same empty case behaves differently under two ideal hinge assumptions. Real hinge friction is unknown.</p>
+    <div class="links">
+      <a class="open" href="reviews/hinge-release.html">Open in 3D <span aria-hidden="true">→</span></a>
+      <a href="reviews/hinge-release.html#view=fixed-02">Compare at 60 ms</a>
+    </div>
+  </article>
+  <article>
+    <figure class="lock" role="group" aria-label="Outside and inside of the locked test piece">
+      <input type="radio" name="lock" id="outside" checked><label for="outside">Outside</label>
+      <input type="radio" name="lock" id="inside"><label for="inside">Cutaway</label>
+      <a class="first" href="reviews/dental-lock.html#view=outside">
+        <img src="images/outside.png" alt="Test piece with a narrow opening to a ridged slider">
+        <span>Where would you put your thumb?</span>
+      </a>
+      <a class="second" href="reviews/dental-lock.html#view=seated">
+        <img src="images/seated.png" alt="Section through the orange bolt and blue loop">
+        <span>The bolt crosses the loop in the lid.</span>
+      </a>
+    </figure>
+    <small>Travel case lock · Failed hand trial</small>
+    <h2>Can you actually open it?</h2>
+    <p>The test piece printed correctly. The lock was unusable by hand. Try the stroke with a rigid 13 mm gauge, then see how a <a href="reviews/dental-lock.html#view=short&amp;at=0.5">partly engaged bolt can still catch</a>.</p>
+    <div class="links">
+      <a class="open" href="reviews/dental-lock.html">Open in 3D <span aria-hidden="true">→</span></a>
+      <a href="reviews/dental-lock.html#view=drive-06">See the gauge hit the rim</a>
+    </div>
+  </article>
+</section>
+</main>
+<footer>
+  <span>Recorded positions · Approximate mesh measurements</span>
+  <a href="https://github.com/arthow4n/vibe-modelling-3d#models">Print files and current status</a>
+</footer>
+</body>
+</html>

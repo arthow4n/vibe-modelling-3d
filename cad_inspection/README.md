@@ -67,6 +67,25 @@ through, surfaces are opaque. A selected `result` excludes other shown objects.
 Named inspections use the specified components, cameras and colors. They may
 show different assemblies entirely. Review files are never manufacturing inputs.
 
+## Share a review on GitHub Pages
+
+For a useful public review, give the owner an ordinary link. GitHub Pages
+serves [`docs/`](../docs/) on `master` after [one-time setup](../README.md#open-3d-reviews-from-a-link).
+The index has two examples. New links can go directly to the file.
+
+1. Inspect the result. Check that sharing the **entire** review is appropriate.
+   The HTML contains hidden parts, references, drawings and commentary too.
+   Respect licences and do not publish private or unapproved material.
+2. Copy the current `review.path` alone to `docs/reviews/<object>-<revision>.html`
+   using `review.revision`. Keep experiments in scratch. Commit the selected
+   file with the work. There is no separate build, app or server to run.
+3. Use `https://arthow4n.github.io/vibe-modelling-3d/reviews/<filename>`.
+   Link straight to a view in `review.scenes` with `#view=drive-06` or to an
+   exact rigid motion sample with `#view=short&at=0.5` (parameter value).
+   Verify the deployed revision before calling it live. If Pages is off or
+   the review is private, send the file in chat. Include the useful picture
+   and decision either way.
+
 ## Compare before detailing
 
 Put rough alternatives on the **same datum**. Give each the same contents
