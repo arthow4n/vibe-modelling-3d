@@ -1,15 +1,126 @@
-"""Locate an early contact worth checking in CAD during a straight approach."""
+"""Locate the first touch on a straight approach from outside."""
+from dataclasses import dataclass
+from itertools import product
 import math
 
+import cadquery as cq
 import numpy as np
 from OCP.BRep import BRep_Tool
+from OCP.BRepExtrema import BRepExtrema_DistShapeShape
 from OCP.BRepMesh import BRepMesh_IncrementalMesh
+from OCP.Precision import Precision
 from OCP.TopLoc import TopLoc_Location
 
 from .configuration import geometry, members
+from .queries import _checked_gap
 
 # Projection roundoff in mm at desktop scale. This is not a fit allowance.
 _ROUNDING = 1e-10
+_CONFUSION = Precision.Confusion_s()
+
+
+def _direction(from_side):
+    z = np.asarray(tuple(from_side), dtype=float)
+    length = math.hypot(*z) if z.shape == (3,) else 0
+    if not math.isfinite(length) or not length:
+        raise ValueError('Expected a finite nonzero direction')
+    return z/length
+
+
+@dataclass(frozen=True)
+class BallContact:
+    """A first-touch witness. Normal points from the ball INTO the object."""
+    offset_mm: float
+    center_mm: tuple[float, float, float]
+    point_mm: tuple[float, float, float]
+    normal: tuple[float, float, float]
+
+
+class ContactSurface:
+    """Snapshot native geometry once to try different ball sizes and approaches."""
+
+    def __init__(self, obstacle):
+        source = geometry(obstacle)
+        if source.isNull() or not source.isValid() or next(members(source), None) is None:
+            raise ValueError('Expected nonempty valid geometry')
+        self._shape = source.copy(mesh=False)
+        b = self._shape.BoundingBox()
+        self._corners = tuple(cq.Vector(*p) for p in product(
+            (b.xmin, b.xmax), (b.ymin, b.ymax), (b.zmin, b.zmax)))
+
+    def touch(self, center_mm, *, radius_mm, from_side) -> tuple[BallContact, ...]:
+        """Approach the target centre from far outside, as in first_touch_offset.
+
+        Returns representative tied witnesses, or () for a miss. Positive
+        offset means early contact. A graze need not block travel. Assumes
+        desktop-scale CAD. Tangencies and near ties are kernel-sensitive.
+        """
+        coords = np.asarray(tuple(center_mm))
+        if coords.shape != (3,) or coords.dtype.kind not in 'iuf' or not np.isfinite(coords).all():
+            raise ValueError('Expected three finite coordinates for the ball centre')
+        if (np.ndim(radius_mm) or np.asarray(radius_mm).dtype.kind not in 'iuf'
+                or not math.isfinite(radius_mm) or radius_mm <= _CONFUSION):
+            raise ValueError('Use a positive finite radius above kernel resolution')
+        r = float(radius_mm)
+        origin = cq.Vector(*coords)
+        direction = cq.Vector(*_direction(from_side))
+        projections = [(p-origin).dot(direction) for p in self._corners]
+        start, end = max(projections)+r+1., min(projections)-r-1.
+        if not all(math.ulp(x) < _CONFUSION for x in (*coords, start, end)):
+            raise ValueError('Cannot resolve approach at this coordinate scale')
+
+        def at(offset):
+            return origin + direction.multiply(offset)
+
+        distance = BRepExtrema_DistShapeShape()
+        distance.LoadS2(self._shape.wrapped)
+
+        def gap(shape):
+            distance.LoadS1(shape.wrapped)
+            if not distance.Perform():
+                raise ValueError('Kernel distance calculation did not complete')
+            return _checked_gap(distance)
+
+        # Distance cannot decrease by more than the distance travelled.
+        # Usually only a few point queries are needed, even for a thin stop.
+        offset = start
+        for _ in range(12):
+            step = gap(cq.Vertex.makeVertex(*at(offset))) - r
+            if abs(step) < _CONFUSION/10:
+                break
+            if step < 0:
+                raise ValueError('Distance advance crossed the surface')
+            offset -= step
+            if offset < end:
+                return ()
+        else:
+            # Near grazing, point advances can stall. The minimum over the
+            # entire centre path so far is monotone, even across many gaps.
+            top = at(start)
+
+            def clear(h):
+                return gap(cq.Edge.makeLine(top, at(h))) > r + _ROUNDING
+
+            if clear(end):
+                return ()
+            while start-end > 2*_CONFUSION:
+                middle = (start+end)/2
+                if clear(middle):
+                    start = middle
+                else:
+                    end = middle
+            offset = start
+            gap(cq.Vertex.makeVertex(*at(offset)))
+
+        center = at(offset)
+        hits = []
+        for i in range(1, distance.NbSolution()+1):
+            point = cq.Vector(distance.PointOnShape2(i).Coord())
+            delta = point-center
+            if not (delta.Length > 0 and abs(delta.Length-r) <= 10*_CONFUSION):
+                raise ValueError('Kernel witness is off the approaching ball')
+            hits.append(BallContact(offset, center.toTuple(), point.toTuple(), delta.normalized().toTuple()))
+        return tuple(hits)
 
 
 def _triangles(obj, deflection, basis):
@@ -115,13 +226,9 @@ def first_touch_offset(moving, obstacle, *, from_side, deflection_mm=.01) -> flo
     A graze need not block travel. Thin contacts may disappear. Confirm on
     native geometry. The mesher setting does not bound the error in travel.
     """
-    z = np.asarray(tuple(from_side), dtype=float)
-    length = math.hypot(*z) if z.shape == (3,) else 0
-    if not math.isfinite(length) or not length:
-        raise ValueError('Expected a finite nonzero direction')
+    z = _direction(from_side)
     if isinstance(deflection_mm, bool) or not math.isfinite(deflection_mm) or deflection_mm <= 0:
         raise ValueError('Use positive finite mesh deflection')
-    z = z/length
     x = np.cross(z, np.eye(3)[np.argmin(abs(z))])
     x /= np.linalg.norm(x)
     basis = np.column_stack((x, np.cross(z, x), z))

@@ -56,7 +56,10 @@ The floor could take the combined horizontal load. The insert can transmit
 only 0.6 N of the required 1 N. Increasing tray weight won't fix that. Change
 where the insert bears or the direction of the push. In a real assembly
 derive the contact points and forces from each pose. A wall beyond a gap
-doesn't support the insert until it moves. Check that displaced state too.
+doesn't support the insert until it moves. For a round contact, use the
+[first point and normal from the CAD](../assembly_geometry/README.md#shape-a-grip-from-the-load).
+The worked example chooses a taper from the load and finds where the
+edge treatment takes the lift away.
 
 - Use one world frame. Enter weight explicitly and choose the normal into
   the named body. Each closed point can push, with static Coulomb friction.

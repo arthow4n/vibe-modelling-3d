@@ -185,6 +185,53 @@ It gives **no error bound** on travel. Grazing can amplify small errors.
 Tiny contacts can vanish. Use this to locate interesting poses and keep
 acceptance on native geometry.
 
+### Shape a grip from the load
+
+Suppose two round jaws must lift 1 N. Each can supply 1.5 N normal force.
+At assumed friction 0.1, straight sides give only 0.3 N of lift. **Give
+the push an upward component.** If the sides flare by angle a from vertical,
+the ideal limit is `2 × 1.5 × (sin a + 0.1 cos a)`. That suggests at least
+13.7°. Try 15°, then ask where the jaws actually land after rounding.
+
+```python
+from math import radians, tan
+from assembly_geometry import ContactSurface
+from physical_analysis.statics import PointContact, PointLoad, equilibrium
+
+cone = cq.Solid.makeCone(13 - 18*tan(radians(15)), 13, 18)
+piece = cq.Workplane(obj=cone).edges().fillet(2).val()
+surface = ContactSurface(piece)
+load = PointLoad('piece', piece.Center().toTuple(), (0, 0, -1))
+for z in (8, 15, 16):
+    jaws = []
+    for side in (-1, 1):
+        hit, = surface.touch((0, 0, z), radius_mm=6, from_side=(side, 0, 0))
+        jaws.append(PointContact('piece', hit.point_mm, hit.normal,
+                                 friction=.1, normal_limit_N=1.5))
+    print(z, equilibrium([load], jaws).status)
+```
+
+At 8 mm the load can balance. At 15 and 16 mm it cannot. At 16 the jaws
+push straight in again. Move the contact lower or change where the rounding
+begins. Check which approaches the surroundings permit. These are hypothetical
+point contacts. Real pads can spread pressure and resist twisting about
+the line between the jaws. [Contact balance](../physical_analysis/README.md#contact-balance)
+only tests the supplied supports.
+
+`ContactSurface(shape_or_workplane)` snapshots the obstacle. Aim the **centre**
+from outside as above. `touch` returns a tuple of `BallContact` witnesses or
+`()` for a miss. Each gives `offset_mm`, `center_mm`, `point_mm` on the
+object and a unit `normal` **into** it. The example expects a unique hit.
+A ball can bridge a recess. Inspect all returned points before assuming
+which side bears. The kernel can repeat a witness or return only a few
+points on a continuous ring. Ties give neither independent loads nor a
+pressure distribution.
+
+The ball advances on native CAD by the remaining gap. Near a graze the
+search uses the minimum distance along the entire approach so far. Failed
+or inconsistent measurements raise. Small changes near tangency can switch
+the first obstacle or the direction of the moment. Vary position and radius.
+
 ### Try the action
 
 For a round gauge that must reach and **follow** a control, draw its centre
@@ -349,7 +396,7 @@ A resolved box-seat fixture also passed managed STEP/STL export and front render
 the image was inspected. Product export fingerprints remained unchanged. No new
 print or physical solver run was needed.
 
-The installed version is CadQuery **2.7.0**. Native API/source references:
+The initial qualification used CadQuery **2.7.0**. Native API/source references:
 [assembly documentation](https://cadquery.readthedocs.io/en/stable/assy.html),
 [2.7 assembly implementation](https://github.com/CadQuery/cadquery/blob/2.7.0/cadquery/assembly.py),
 [2.7 solver implementation](https://github.com/CadQuery/cadquery/blob/2.7.0/cadquery/occ_impl/solver.py).

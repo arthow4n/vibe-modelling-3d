@@ -54,17 +54,22 @@ class PairResult:
         return self
 
 
+def _checked_gap(distance):
+    if not distance.IsDone() or distance.NbSolution() < 1:
+        raise ValueError('Kernel distance calculation did not complete')
+    gap = distance.Value()
+    if not math.isfinite(gap) or gap < 0:
+        raise ValueError('Invalid unsigned distance')
+    return gap
+
+
 def _closest(left, right):
     # DistShapeShape detects containment for a Solid. Even a one-solid
     # Compound can return the distance to the *inside* of its boundary.
     best = None
     for a, b in product(left, right):
         distance = BRepExtrema_DistShapeShape(a.wrapped, b.wrapped)
-        if not distance.IsDone() or distance.NbSolution() < 1:
-            raise ValueError('Kernel distance calculation did not complete')
-        gap = distance.Value()
-        if not math.isfinite(gap) or gap < 0:
-            raise ValueError('Invalid unsigned distance')
+        gap = _checked_gap(distance)
         if best is None or gap < best.Value():
             best = distance
         if gap == 0:
