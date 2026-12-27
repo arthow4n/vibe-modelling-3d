@@ -1,0 +1,62 @@
+# Try the grip on the object
+
+Start with the contents and the intended action. Pose both hands. Check
+that the palms, grips and arms really fit together. Turn the whole thing
+over. Look for an edge that could drag across skin as the load comes off.
+Show a cut through the tightest place as well as an outside view.
+
+[Rejected two-hand grip](https://arthow4n.github.io/vibe-modelling-3d/reviews/sink-kit.html)
+· [Reproduce the two checks](../../model/sink_kit/hand-check.mjs)
+· [Slide the section](https://arthow4n.github.io/vibe-modelling-3d/reviews/sink-kit.html#palm)
+
+## Use the same hand for the picture and the check
+
+- [Place the joints](../../docs/objects/myohand.mjs) with
+  `hand(side,q,R,wrist)`. Side is `'l'` or `'r'`. The first three
+  variables are pronation, wrist deviation and flexion. The other 20
+  are independent digit coordinates. Angles are in radians, dimensions
+  in mm and R holds the three columns of a proper rotation. The arm is
+  freely placed at the wrist. Use the complete shoulder model when reach matters.
+- [Fit the surface](../../docs/objects/palm.mjs) with `flesh(h)`. Keep it
+  visible. It includes the thumb mound, the heel under the little finger,
+  the webs and the bulk of muscle and other tissue inside the skin.
+  [Check](hand-clearance.mjs) for self-crossings, exposed muscle and
+  tendon sites, crossings with other hands and parts, and enclosed
+  volumes. Test the separate contact shapes too. Each approximation
+  can miss an obstruction caught by the other.
+- `crossings(A,B)` locates triangle crossings. It skips coplanar touch.
+  It cannot detect complete containment on its own. `encloses` uses ray
+  parity on closed surfaces. `meshIndex` checks segments with thickness.
+  Treat an ellipsoid's bounding sphere as a warning if it hits.
+  [Sections](../../docs/objects/sections.mjs) link actual triangle cuts
+  by shared edges. A distance along a section line is directional.
+- Check **where** contact occurs, the available surface normals, the
+  actual force and moment path, motion of neighbours, approach, release
+  and a misplaced grip. A posed hand by itself supplies no load.
+  Keep pressure and tissue compliance separate from rigid overlap.
+
+## What is in this hand
+
+[MyoArm 0.2.3 chain](https://github.com/MyoHub/myo_sim/blob/0a3e0814f68d01be9bd0700054d759236e1ea951/myo_sim/models/arm/assets/myoarm_r_chain.xml)
+under [Apache 2.0](../../docs/objects/myosim-license.txt). The wrist model
+keeps the radius subtree, local translations, hinge axes, ranges and
+27 collision shapes. The left side reflects the chain. The landmark
+check uses hand sites of OP, RI2–5, LU_RB2–5, UI_UB2–5, FPL and FDP2–5.
+The sections show the tissue enclosing those points. They do not resolve
+individual muscle boundaries or simulate muscle activation.
+
+[WebXR reference hand](https://github.com/immersive-web/webxr-input-profiles/blob/f4992299601614adbfefd398dc8e281556bb7444/packages/assets/profiles/generic-hand/right.glb)
+under [MIT](../../docs/objects/webxr-license.txt). The [neutral data](../../docs/objects/webxr-hand.mjs)
+weld matching seams into a closed surface of 1,159 vertices and 2,314
+triangles. Each vertex retains its source joints and blend weights, rounded
+to ten-thousandths and normalised. The neutral mesh was registered to the
+wrist, thumb and knuckles, then the finger axes. Relaxing against original
+edge vectors preserves the webs. A final correction expands the surface
+around exposed muscle sites and distal contact points before posing. The
+registration uses no object geometry. Both sides share one rest mesh.
+
+The skin is a generic rigged model. Linear blending can narrow or crease
+bent joints. Recheck the surface for every pose. The static check on the
+tray compares opposing pad positions and directions against a recorded
+MuJoCo run, checks both fitted skins and tests the displayed section against
+two clear slices. Run it from the root with `node model/sink_kit/hand-check.mjs`.

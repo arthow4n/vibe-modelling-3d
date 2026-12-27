@@ -21,6 +21,15 @@ Try [leaving an edge open for pickup](.agents/skills/cadquery-3d-design/referenc
 Decide what result would change your choice. Test that first and use it
 to build or drop the idea. Keep the useful comparison with the model.
 
+For a handheld object, **put the [articulated hands](.agents/skills/articulated-human-interaction/SKILL.md)
+on the loaded object before choosing its form**. Render and inspect the
+grip from both sides using [filled hands](examples/fit/README.md) with palm
+and thumb muscle bulk. Keep the outer skin in the collision check and
+show it in the interactive review. Check the palm,
+wrists, neighbouring fingers, the supporting hand and every edge they
+load or brush past. Redesign a grip that needs a trick or risks a scrape.
+A clear fingertip gauge alone missed the [tray failure](model/sink_kit/README.md).
+
 Work out what someone can see, hold and actually drive from the outside.
 Try the whole action through release and putting it away. Let the input
 move the mechanism when that matters. [The same press at different speeds

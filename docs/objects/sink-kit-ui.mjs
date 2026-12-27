@@ -1,14 +1,28 @@
 import {viewer,saveView} from './orbit.mjs'
 import {kit,packed,attempt,roofGrip} from './sink-kit.mjs'
+import {landmarks} from './palm.mjs'
+import {palmSection} from './sections.mjs'
+import {hold,filled,skins,pair} from './sink-grip.mjs'
 
 const $ = id => document.getElementById(id)
 const display = viewer($('model'),$('still')), scene = packed(kit)
 const buttons = [...$('views').querySelectorAll('button')]
 const angles = [-.25,-1,1.22]
+const proxies=hold(), surface=filled()
+let tissue=true
+const focus={
+  grip:null,
+  pinch:{target:[29,11,17],span:148},
+  rim:{target:[157,90,25],span:195},
+  edge:{target:[22,9,20],span:139}
+}
 const views = {
-  open:['A tray at the sink',$('caption').textContent,{travel:106},angles,'sink-open'],
-  packed:['Ready to carry','The cover slides over both lanes. The exposed left strip locks through the small side window. The hollow on top is for your thumb.',{},[-.47,-1,.91],'sink-packed'],
-  back:['Press the sand-coloured panel','Hold the top hollow with a thumb. Push through the rear opening with an index finger while the other hand pinches the left end.',{},[.25,1,.6]],
+  grip:['Blocked before the first push',$('caption').textContent,{},[-.34,-1,2.1],'sink-grip'],
+  pinch:['No space beside the post','Cover and contents hidden. The left index cuts through the post. Its neighbour crosses the cut end of the front wall by 5.8 mm. Curling that finger away leaves the thumb and index to hold and release the tray alone.',{shell:false,empty:true},[-.12,.28,1.8]],
+  rim:['A finger across the slot','The index reaches to within 0.9 mm of its target, but the next segment overlaps the square lip of the slot by 1.0 mm. The little finger catches the corner farther along.',{},[-.67,1,.05]],
+  edge:['A sharp neighbour','The thumb comes up against the corner of the cover beside the release strip. A squeeze or slip here loads an edge. Neither the strip nor the window has a comfortable rolled rim.',{},[-1,-.38,.14]],
+  open:['The old layout','Separate seats let the two items lift independently once the tray is on a counter.',{travel:106},angles,'sink-open'],
+  packed:['The original cover','The cover slides over both lanes. The exposed left strip locks through the small side window. The hollow on top is for your thumb.',{},[-.47,-1,.91],'sink-packed'],
   empty:['Two parts, no loose fastener','The left strip, the stop behind it and the opposing post all belong to the tray. Look for the two seats beneath the handle and the taller rib under the tube.',{shell:false,empty:true},[-.55,-1,1.56]],
   brush:['Lift across the handle','The gap in the rear wall lines up with the empty space in front of the handle. Close two fingertips below the widest part of the handle, away from the button.',{shell:false,brush:42},[-.38,-1,.93]],
   tube:['Lift the flat end first','The cap is close to the brush head. Slip a finger under the raised seam on the left instead. The support at 116 mm leaves a 20 mm overhang.',{shell:false,tube:42},[-.38,-1,.93]],
@@ -21,9 +35,23 @@ function select(key) {
   for (const button of buttons) button.setAttribute('aria-pressed',String(button.dataset.view===key))
   $('view-title').textContent=title
   $('caption').textContent=caption
+  const showHands=Object.hasOwn(focus,key)
+  $('layers').hidden=!showHands
+  $('surface').setAttribute('aria-pressed',String(tissue))
+  $('bars').setAttribute('aria-pressed',String(!tissue))
+  if (showHands && !tissue) $('caption').textContent='Red shows whole MyoSim contact shapes that intersect a part. Check the continuous surface for the palm and webs between fingers.'
   parts=scene(settings)
-  display.show({parts,eye,still:photo && '../images/'+photo+'.png',alt:title})
+  const visible=showHands ? parts.concat(tissue?surface:proxies) : parts
+  display.show({parts:visible,eye,focus:focus[key],still:photo && (!showHands||tissue) && '../images/'+photo+'.png',alt:title})
 }
+$('surface').addEventListener('click',()=>{
+  tissue=true
+  select(selected)
+})
+$('bars').addEventListener('click',()=>{
+  tissue=false
+  select(selected)
+})
 for (const button of buttons) button.addEventListener('click',() => select(button.dataset.view))
 $('reset').addEventListener('click',display.reset)
 $('more').addEventListener('click',() => display.magnify(1.25))
@@ -48,12 +76,12 @@ function test() {
   $('push').innerHTML=pushCut(kit,slide,force)
   $('side-load').textContent=active.force.toFixed(2)+' N'
   $('margin').textContent=active.margin.toFixed(2)+' mm'
-  $('outcome').dataset.kind=stop==='ready'?'good':'bad'
+  $('outcome').dataset.kind=stop==='ready'?'partial':'bad'
   const position=slide.toFixed(1)+' mm'
   const results = {
     caught:['Caught after '+position,'The tooth takes up the play and hits the edge of the window. Take the push off, squeeze further and try again.'],
     stall:['Stopped at '+position,'The push needs to reach '+needed.toFixed(2)+' N here. A squeeze by itself cannot pull the tray out.'],
-    ready:['Open by '+position,'The tooth passed the wall. The peak required push was '+needed.toFixed(2)+' N. Take the middle of the exposed lip to finish.'],
+    ready:['Pads alone move '+position,'The tooth passed the wall. The peak required push was '+needed.toFixed(2)+' N. The full hand is missing here.'],
     bind:['Tray wedged','The push makes the diagonal contact forces grow too quickly.'],
     blocked:['No room','The thumb or the strip meets a stop before this squeeze.']
   }
@@ -83,10 +111,10 @@ for (const [id,stroke,force] of [['locked',0,3.5],['weak',5.75,1],['full',5.75,3
   })
 }
 const view = location.hash.slice(1)
-select(Object.hasOwn(views,view)?view:'open')
+select(Object.hasOwn(views,view)?view:'grip')
 test()
 
-// The SVG is a pair of dimensioned sections, not a contact animation.
+// These dimensioned sections omit all neighbouring fingers.
 // Positive Y goes up in the first section and right in the second.
 function line(points) {
   return points.map(p => p.map(n => n.toFixed(3)).join(',')).join(' ')
@@ -148,3 +176,38 @@ function pushCut(k,slide,force) {
     '<path d="M0 117 H'+(-slide)+'" stroke="#a43f16" stroke-width="1.8"/>'+
     '<text x="5" y="119">'+slide.toFixed(1)+' mm travel</text>'
 }
+
+// Screen and print the very same fitted volume. In this YZ section
+// Y increases to the right and Z upwards. Values are in millimetres.
+const cover=scene({})[0].mesh
+const sites=landmarks(pair[1])
+function readSection() {
+  const x=+$('station').value,y=96.25
+  const {skin,wall,contact,span}=palmSection(skins[1],cover,x,y)
+  const outline=loops=>loops.map(p=>'M'+line(p.map(([a,b])=>[a,-b]))+'Z').join(' ')
+  const s=outline(skin),w=outline(wall)
+  let svg='<defs><clipPath id="cut-skin"><path d="'+s+'" clip-rule="evenodd"/></clipPath></defs>'+
+    '<path d="'+s+'" fill="#e7ae83" stroke="#98583c" stroke-width=".34" fill-rule="evenodd"/>'+
+    '<path d="'+w+'" fill="#21625e" fill-rule="evenodd"/>'+
+    '<path d="'+w+'" fill="#db3510" fill-rule="evenodd" clip-path="url(#cut-skin)"/>'+
+    '<path d="M96.25 -99 V-10" stroke="#294442" stroke-width=".35" stroke-dasharray="1 1.15"/>'
+  for(const {point:[a,b,c]} of sites)if(Math.abs(a-x)<=2) {
+    svg+='<circle cx="'+b+'" cy="'+(-c)+'" r="1" fill="#61341d" stroke="#ffe0bd" stroke-width=".4"/>'
+  }
+  for(const [a,b] of contact)svg+='<path d="M'+y+' '+(-a)+' V'+(-b)+'" stroke="#fae349" stroke-width=".6"/>'
+  svg+='<path d="M67 -25 L95.3 -28" stroke="#173c3e" stroke-width=".35"/>'+
+    '<text x="44" y="-23">Rear wall</text><path d="M131 -15 h10 m0 -1 v2 m-10 -2 v2" stroke="#173c3e" stroke-width=".5"/>'+
+    '<text x="129" y="-18">10 mm</text>'
+  $('slice').innerHTML=svg
+  $('station-out').textContent=x.toFixed(1)+' mm'
+  $('distance').textContent=span.toFixed(1)+' mm overlap on line'
+  $('reading').dataset.kind=span>.001?'bad':'partial'
+}
+$('station').addEventListener('input',readSection)
+for(const [id,x] of [['before',195],['inside',214.3],['after',232]]) {
+  $(id).addEventListener('click',()=>{
+    $('station').value=x
+    readSection()
+  })
+}
+readSection()

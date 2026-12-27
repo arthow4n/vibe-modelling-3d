@@ -5,7 +5,20 @@ description: Investigate articulated hand/arm contacts and sampled access paths 
 
 # Articulated human interaction
 
-## Try the action before solving for joints
+## Put the hands on the object before choosing a shape
+
+Render and inspect the whole grip, including the other hand, on the
+loaded object. Include the fleshy thenar and little-finger pads, finger
+webs and full palm in the rendered and checked volume. Start with a
+relaxed reach. Look from the palm side and
+behind the knuckles. Follow the fingers through take-up, peak load,
+release and any change of grip. Include the wrist, forearm and support.
+Which edge will catch skin if a wet hand slips? Remove exposed pressure
+edges and forced stretches. Make the decisive poses easy to find in the
+interactive review. [A tray that failed this check](../../../model/sink_kit/README.md)
+includes a [continuous hand](../../../examples/fit/README.md) and
+[surface checks](../../../examples/fit/hand-clearance.mjs) for reuse.
+Use the full arm setup below if shoulder or elbow reach decides the fit.
 
 Start outside with the contents and surroundings. Where do both hands go?
 What can each finger push **against**, in which direction, through the whole
@@ -39,11 +52,10 @@ surrounding material in **both** examples. Neither a blocked barrel nor a clear
 probe decides hand use. The gauges test particular actions. They cannot
 identify the owner's grip, skin deformation, effort or comfort.
 
-For a broad grip use contact zones and an opening walkthrough. An invented
+For a broad grip let the hands settle across contact zones. An invented
 finger pair, wrist posture or tight point tolerance can derail the decision.
 The [band placement correction](../../../model/dental_travel_case/notes/grip_human.md#working-approach-correction)
-retired such a search. Use **MyoSim** when joint limits, relative digits,
-neighbours or arm placement could decide an obstructed path. State the task,
+retired such a search. Use **MyoSim** for the hands. State the task,
 setup and what a witness could change. The [local kinematic example](../../../model/analysis_phone_stand/human_interaction.py)
 has [specific limitations](../../../model/analysis_phone_stand/README.md#articulated-release-access).
 Use [other methods](../engineering-method-selection/SKILL.md) for force,

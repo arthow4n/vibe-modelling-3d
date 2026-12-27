@@ -1,15 +1,62 @@
-# Sink tray · Side-opening dental kit
+# Rejected · Sink tray
 
-[Open the loaded tray in 3D](https://arthow4n.github.io/vibe-modelling-3d/reviews/sink-kit.html) · [Try the release](https://arthow4n.github.io/vibe-modelling-3d/reviews/sink-kit.html#operate) · [Editable geometry and mechanics](../../docs/objects/sink-kit.mjs) · [Run the checks](check.mjs)
+**Do not print.** The pinch puts fingers against cut edges on both sides.
+It also requires a level surface. The [opening brief](../dental_travel_case/notes/grip_human/native_search.md#user-direction)
+calls for holding the case upright or tilted so the brush stays put.
 
-**Keep the rear push and the raised tube seam. Drop the corner pull.**
-This is a two-part engineering concept. The review can save each view as a
-GLB with individually named parts, including the articles shown. Sample and
-whole object are unprinted. No slice or print release is attached.
+[![Rejected opening pose with intersecting hand segments in red](../../docs/images/sink-grip.png)](https://arthow4n.github.io/vibe-modelling-3d/reviews/sink-kit.html)
 
-[![Teal cover behind an open sand-coloured tray with a brush and toothpaste](../../docs/images/sink-open.png)](https://arthow4n.github.io/vibe-modelling-3d/reviews/sink-kit.html)
+[Turn both hands in 3D](https://arthow4n.github.io/vibe-modelling-3d/reviews/sink-kit.html) · [Look inside the pinch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sink-kit.html#pinch) · [See the back rim](https://arthow4n.github.io/vibe-modelling-3d/reviews/sink-kit.html#rim) · [Reproduce the contacts](hand-check.mjs)
 
-## What changes at the sink
+## Where the hands run out of room
+
+I aimed the two thumb and index pads at the same four spots used by the
+mechanism calculation before any travel. The [stored poses](../../docs/objects/sink-grip.mjs)
+keep the wrists neutral and the other fingers free. I checked the native
+finger pairs, both hands against one another and the collision skin against
+the triangles of the cover and tray. The default view marks skin triangles that cross plastic. Switch to
+**Contact shapes** for the separate MyoSim check.
+
+| At zero travel | In the illustrated attempt |
+| --- | --- |
+| Left pinch | The index pad misses its intended point by 9.1 mm. Its distal segment crosses the post by 2.7 mm. The thumb meets a corner of the cover. |
+| Other left fingers | The middle finger crosses the end wall by 5.8 mm. Moving the little finger aside still leaves the middle finger blocked. |
+| Right push | The index pad comes within 0.9 mm of its target. The next segment overlaps the cut rim by 1.0 mm. The little finger crosses the top corner by 2.1 mm. |
+
+The slots and strip have square edges in the grip path. They put a thin
+edge under load if the finger slips. Even a different pose that clears the
+walls would leave that problem and the need to change grips. Eliminate
+these contacts in the next layout.
+
+Run `node model/sink_kit/hand-check.mjs` from the repository root.
+The [hand model](../../docs/objects/myohand.mjs) uses MyoSim 0.2.3 collision
+geometry and joint ranges in a freely placed wrist frame. This is a replay
+of a failed fit. The numbers are rigid surface overlaps for this pose,
+with full forearms in the checks. The view crops them for legibility.
+The code compares the thumb and index points with an earlier MuJoCo run.
+It excludes conservative nail bounds from the red highlights.
+
+## Palm against the back rim
+
+[Slide the cut through the hand](https://arthow4n.github.io/vibe-modelling-3d/reviews/sink-kit.html#palm).
+At X 214.3 mm the outside of the palm lies at Z 37.85 mm over the
+middle of the back wall. The wall reaches Z 46.45 mm. That gives **8.60 mm**
+of shared vertical length. The same line at X 195 and 232 mm is clear.
+The separate little-finger metacarpal capsule clears the cover by 0.096 mm.
+Relying on that capsule alone would miss the extent of the interference.
+
+Each [continuous hand](../../docs/objects/palm.mjs) uses a closed, jointed
+surface. The check rejects a skin that crosses itself or leaves any of
+94 imported muscle and tendon landmarks outside. Both hands pass those
+checks here. Both intersect the case. The hand shape is a fitted reference.
+No pressure or pain is inferred from the overlap.
+
+## What the smaller test missed
+
+[Reproduce the misleading result](https://arthow4n.github.io/vibe-modelling-3d/reviews/sink-kit.html#operate) · [Geometry and mechanics](../../docs/objects/sink-kit.mjs) · [Local checks](check.mjs)
+
+These were the proposed steps. They omit the obstructions above.
+Sample and finished object are unprinted.
 
 1. Set it on a counter. Pinch the strip on the left against the post inside
    the opening. The strip bends into empty space.
@@ -112,6 +159,8 @@ makes its pressure point visible. Here the rear oval frames the contrasting
 tray. The thumb rest sinks into unused space above the seam, taking 4.2 mm
 off the earlier raised design.
 
-Original model and drawings. No third-party geometry or photos included.
+Original tray and drawings. The hands use [MyoSim 0.2.3](../../docs/objects/myosim-license.txt)
+and [WebXR Input Profiles](../../docs/objects/webxr-license.txt).
+See [sources and registration](../../examples/fit/README.md).
 Project measurements and earlier physical feedback informed the brief.
 OpenAI GPT-6 in Codex Cloud. Reasoning setting unknown. Repository MIT licence.

@@ -1,0 +1,72 @@
+import {hand,add,apply} from './myohand.mjs'
+import {subtract} from './solids.mjs'
+import {vertices,triangles} from './webxr-hand.mjs'
+
+// Attach the continuous palm and finger surfaces to the same articulated
+// skeleton as the MyoSim contact shapes. Keep both checks, since neither
+// surface is a superset of the other.
+const bodyIds=[1,7,8,9,9,12,13,14,15,15,16,17,18,19,19,20,21,22,23,23,24,25,26,27,27]
+const neutralHand=hand('r',Array(23).fill(0))
+const bind=vertices.map(([x,y,z,...pairs])=>{
+  const weights=[]
+  let total=0
+  for (let k=0;k<pairs.length;k+=2) {
+    const j=bodyIds[pairs[k]], p=subtract([x,y,z],neutralHand.P[j])
+    weights.push({j,p,w:pairs[k+1]})
+    total+=pairs[k+1]
+  }
+  for(const entry of weights) entry.w/=total
+  return weights
+})
+const mirrorFaces=triangles.map(([a,b,c])=>[a,c,b])
+
+function flesh(h) {
+  const points=bind.map(weights=>{
+    const v=[0,0,0]
+    for(const {j,w,p} of weights) {
+      const t=apply(h.M[j],p)
+      for(let k=0;k<3;k++) v[k]+=w*(h.P[j][k]+t[k])
+    }
+    return v
+  })
+  return {points,faces:h.side==='r'?triangles:mirrorFaces}
+}
+
+function patch(mesh,marked,color,name,accent='#dc3c13') {
+  const hot=new Set(marked), rest=[], hits=[]
+  mesh.faces.forEach((face,i)=>(hot.has(i)?hits:rest).push(face))
+  const parts=[{name,mesh:{points:mesh.points,faces:rest},color}]
+  if(hits.length) parts.push({name:name+' crossings',mesh:{points:mesh.points,faces:hits},color:accent})
+  return parts
+}
+
+// MyoArm 0.2.3 muscle and tendon attachment and via sites in mm.
+// See myohand.mjs and myosim-license.txt. Only sites in the hand are
+// included. These are landmarks, without tendon routing around wraps.
+const paths = {
+  FDP5:[[5,-0.9,-10.3,-11.9],[20,-6.9,8.9,-6.2],[24,1,-13,-8.7],[25,-1,-13.7,-5.1],[25,-0.5,-29.1,-8],[26,-1,-9,-4],[26,-1,-16,-4],[27,-0.3,-13.9,-4.8]],
+  FDP4:[[5,1.1,-11.8,-11.8],[16,-10.4,4.7,-8],[20,-0.6,-13.6,-6.3],[21,-1.2,-12,-8.8],[21,-3.4,-33.2,-1.9],[22,2.3,-7.1,-6],[22,-0.7,-19.7,-1.3],[23,0.2,-14,-2.2]],
+  FDP3:[[5,3.4,-12.8,-11.4],[16,-1.3,6.1,-8.4],[16,1.9,-15.1,-6.8],[17,0.7,-15.8,-8.1],[17,2.4,-36.4,-0.5],[18,1.6,-11.5,-5.1],[18,2.1,-21.4,-2.1],[19,0.8,-4,-2]],
+  FDP2:[[5,9,-11.7,-12.1],[12,-4.3,6.6,-2.5],[12,4.1,-16,-4.2],[13,3.3,-20.2,-5],[13,6.3,-34.3,-0.6],[14,0.6,-8.8,-5.8],[14,4.3,-19.6,-3.5],[15,0.7,-5.6,-4]],
+  FPL:[[5,18.7,8.8,-15.5],[7,-6.1,-16.2,-9.4],[7,2.1,-23,-9.6],[8,-4.5,-18.4,-5.1],[8,5.9,-26,-11.1],[9,2.4,-11.3,-4.1]],
+  OP:[[6,-11,-5,-4],[7,11,-30,-16]],
+  RI2:[[12,-4.1,-0.2,-4.8],[12,9.1,-20,-4.9],[13,7,-6.7,-0.1]],
+  LU_RB2:[[12,-4.1,-0.2,-4.8],[12,10.2,-26.5,0],[13,8.4,-8.3,0],[13,11.3,-33.9,9.4],[14,6,-8,1],[14,6,-21,2]],
+  UI_UB2:[[12,-4.1,-0.2,-4.8],[12,-3.3,-29.4,-0.1],[13,-4.3,-15.9,2.4],[13,1,-39.4,11.1],[14,-4.1,-6.6,3.8],[14,1,-23,3]],
+  RI3:[[16,1.3,6.4,-9.5],[16,9.6,-2.7,-4.8],[17,7.6,-11.7,0.5]],
+  LU_RB3:[[16,1.3,6.4,-9.5],[16,10.2,-23.2,-0.8],[17,6.8,-22,7.3],[17,5.8,-44.7,7.6],[18,4.9,-11.6,3.5]],
+  UI_UB3:[[16,1.3,6.4,-9.5],[16,-3.1,-24.8,-3.4],[17,-1.2,-18.3,-9.3],[17,-4.3,-42.8,6.9],[18,-5.4,-7.7,6]],
+  RI4:[[16,-9.1,5.4,-10.8],[20,7.9,-14.4,-0.3],[21,3.1,-24.3,0.1]],
+  LU_RB4:[[16,-9.1,5.4,-10.8],[20,3.2,-22.4,-0.8],[21,0.2,-14.6,0.6],[21,1.3,-40.3,4.1],[22,4.3,-4.5,4.3]],
+  UI_UB4:[[16,-9.1,5.4,-10.8],[20,-4.8,-24.1,-4.4],[21,-4.2,-21.2,-5.5],[21,-8.9,-38.8,1.8],[22,-5.8,-4,3.4]],
+  RI5:[[16,-9.1,5.4,-10.8],[24,6.1,-14.9,-6.6],[25,4.7,-14.3,2.3]],
+  LU_RB5:[[16,-9.1,25.4,-10.8],[24,6.1,-19.9,-0.2],[25,3.5,-13.1,2],[25,-3.2,-37.2,3.1],[26,-0.7,-16.7,1.7]],
+  UI_UB5:[[16,-20.1,25.4,-15.8],[24,-5.1,-19.7,-7.6],[25,-3.1,-17.7,-7.9],[25,-10.7,-35.9,-3.2],[26,-5,-16,-2]]
+}
+
+function landmarks(h) {
+  return Object.entries(paths).flatMap(([name,row])=>row.map(([j,...p])=>
+    ({name,point:add(h.P[j],apply(h.M[j],p))})))
+}
+
+export {flesh,patch,landmarks}

@@ -101,7 +101,9 @@ function viewer(canvas,poster) {
     const width = Math.min(1550,Math.round((canvas.clientWidth||660)*scale))
     const height = Math.round(width*(canvas.clientHeight||410)/(canvas.clientWidth||660))
     const eye = [Math.sin(azimuth)*Math.cos(tilt),-Math.cos(azimuth)*Math.cos(tilt),Math.sin(tilt)]
-    const camera = frame(parts,width,height,eye)
+    const camera = current.focus ?
+      {target:current.focus.target,span:current.focus.span*Math.max(1,width/height/1.53)} :
+      frame(parts,width,height,eye)
     camera.span /= zoom
     if (canvas.width!==width) canvas.width=width
     if (canvas.height!==height) canvas.height=height

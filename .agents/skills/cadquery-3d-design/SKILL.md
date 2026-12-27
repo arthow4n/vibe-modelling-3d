@@ -14,6 +14,11 @@ you cannot recover it, bound it or decide under authorization.
 
 ## Decide what to build next
 
+For a handheld design, try the [whole grip](../articulated-human-interaction/SKILL.md)
+with the supplied hands on the loaded object before selecting a form.
+Inspect the renders through use. Show both sides in the interactive review.
+Keep cut edges, thin rims and pinch points away from loaded skin and slips.
+
 For a known solution, go straight to the affected surfaces and checks.
 For an open design, start with the action you'd like to show the owner.
 Try it with the simplest familiar solution. **What still gets in the way?**
