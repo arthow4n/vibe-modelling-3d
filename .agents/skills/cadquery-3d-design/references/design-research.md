@@ -1,93 +1,48 @@
 # Learn from products in use
 
-Learn how people already solve the task while [form](design-decisions.md#inexpensive-visual-and-form-exploration)
-and [handling](design-decisions.md#whole-object-form-and-handling) can still
-change. Return to this if a promising concept starts to need repeated fixes.
+Look outside the repository while the [layout](design-decisions.md#inexpensive-visual-and-form-exploration)
+can still change. A routine spacer, known solution or local revision needs
+no survey. For a consequential open choice, find out how someone already
+does the job, including the version without an accessory.
 
 ## Find references for the actual problem
 
-Start with the user outcome, normal interaction, occupied envelope, print process,
-materials and assembly constraints. Inspect applicable
-[user preferences](user-preferences.md#form-and-handling), user-supplied references
-and [reusable evidence](reusable-model-lessons.md). If an established arrangement
-already answers the choice, reuse it and its applicable evidence. Otherwise
-actively search outside the repository before inventing a mechanism or settling
-a consequential unspecified form.
+Search by **what people do** and where. Then look for the movement,
+load path or visual effect elsewhere. For example, to show a state across
+a desk, [a clock](https://lexon-design.com/en/flip-classic) or [a time
+tracker](https://timeflip.io/) can use the side facing up. Borrow the
+legible change of pose. Could the desk do the job of the pivot? A [press
+on a folded strip](../../../../physical_analysis/README.md#design-backwards-from-a-press)
+can change the pose without picking anything up.
 
-Search for the task in its ordinary product vocabulary (e.g. compact removable
-cover, one-handed cable clip, quick-release accessory), then for the underlying
-constraint or motion (e.g. captive keeper, quarter-turn coupling, elastic
-detent). Search adjacent product categories with similar motion or load paths;
-do not limit discovery to the mechanism first imagined or to the same CAD engine.
-
-Select the source types that answer the open questions:
-
-| Source type | What to inspect |
-| --- | --- |
-| Real products in the same or analogous use | Product photos at useful angles and scale, manual or operating demonstrations, exploded views/teardowns for hidden mechanisms; overall form, controls, seam placement, assembly and operation. |
-| Mechanism and engineering references | Sections, drawings, motion sequences, operating principles, material assumptions and known limitations; the geometry that actually guides, seats, supports, retains or releases. |
-| Printable designs | Actual photos, build/assembly instructions, independent makes and comments, including failed prints; necessary supports, orientation, materials, hardware, tolerances and observed failures. |
-
-Use available web/image search, manuals, catalogues, or permitted local
-references. Open relevant source material and inspect useful images when the
-choice depends on shape or motion; a search snippet or an AI-generated image
-cannot establish how an existing product works. Prefer first-hand descriptions,
-clear sections, actual print/use reports and independent corroboration where
-consequential. Search until the meaningful choice is informed, not until a
-fixed number of references is collected. Routine spacers, established geometry
-and isolated revisions do not need an external survey.
-
-Useful starting points, rather than a required catalogue or approved designs:
-
-- [507 Mechanical Movements](https://507movements.com/about.html): illustrated
-  motion principles; look for the applicable mechanism, not a print-ready model.
-- [Southco quarter-turn latch example](https://media.southco.com/media/static/Literature/e9.en.pdf):
-  an example of a manufacturer catalogue with installation, operating states
-  and section dimensions. Search other hardware manuals for the relevant family.
-- [BOSL2 hinges](https://github.com/BelfrySCAD/BOSL2/wiki/hinges.scad) and
-  [joiners](https://github.com/BelfrySCAD/BOSL2/wiki/joiners.scad): documented
-  parametric geometry patterns; the source engine is not a requirement for using
-  the principle.
-- [Larry L. Howell's compliant-mechanism research](https://www.larryhowell.org/):
-  research starting point for mobility based on material deformation.
-- [Printables](https://www.printables.com/): printable model examples and
-  community print reports; inspect the specific model and license.
+- For appearance, inspect actual photos at useful scale and angles. Look
+  for the proportion, silhouette, finish, opening or seam that makes the
+  object belong there. Read the operating instructions. What does the hand
+  hide? How much space does it occupy open? What happens after use?
+- For mechanisms, follow a section, assembly drawing or demonstration.
+  [507 Mechanical Movements](https://507movements.com/about.html),
+  [Southco quarter-turn catalogue](https://media.southco.com/media/static/Literature/e9.en.pdf)
+  and [Howell on compliance](https://www.larryhowell.org/) offer different
+  kinds of evidence. A steel spring or moulded undercut can change the
+  whole comparison in printed PETG.
+- For printed precedents try [Printables](https://www.printables.com/),
+  [BOSL2 hinges](https://github.com/BelfrySCAD/BOSL2/wiki/hinges.scad)
+  or [joiners](https://github.com/BelfrySCAD/BOSL2/wiki/joiners.scad).
+  Seek independent makes and failures. Check material, orientation,
+  supports, hardware and cleanup against the [owner's setup](user-preferences.md#printer-manufacturing-and-available-hardware).
 
 ## Convert precedents into original, printable concepts
 
-For each useful reference, identify the specific idea being borrowed and its
-limits: observed operating sequence, physical principle or visual relationship;
-why it helps this task; and what would change for the available FDM process and
-materials. A commercial enclosure may hide a steel spring or use molded
-undercuts, tight tolerance and isotropic material; its successful operation
-does not qualify an all-PETG adaptation. A mechanism principle independently
-illustrated in several sources can inform new geometry without importing a mesh.
-Separate observations from inferred hidden mechanics, and distinguish a render,
-a manufacturer's specification and a demonstrated physical result.
+Inspect the source. Separate observed operation from inferred internals and
+a render from a physical print. An AI-generated picture can suggest a form
+but cannot show how an existing product works. Seek corroboration when
+consequential. If access fails, use supplied material or [local evidence](reusable-model-lessons.md)
+and identify important gaps. Stop searching when the choice is informed.
 
-Turn the findings into plausible candidate architectures. For example, compare
-an overlapping lift-off cover, integrated compliant capture, sliding interlock
-or rotary engagement only where the actual retention and handling requirements
-allow them. Include the familiar product doing its ordinary job. Would the
-new design actually be easier to use, carry, put away or make?
-[Eliminate poor fits early](design-decisions.md#pre-cad-concept-screen).
-
-For appearance, extract the particular silhouette, proportion, surface, seam
-or control relationship that makes a reference suitable. Different products
-may inform appearance and mechanics. Translate those relationships into
-original rough SVGs or dimensionally meaningful geometry; do not reproduce
-ornamentation, branding or incompatible construction. Follow the existing
-[form exploration workflow](design-decisions.md#inexpensive-visual-and-form-exploration).
-
-Retain only decision-relevant links, the observed/borrowed idea, transfer limits,
-selected alternative and decisive tradeoff in the existing object notes. Preserve
-licensing/attribution for reused assets or code according to
-[repository provenance rules](../../../../AGENTS.md#delivery-and-provenance).
-Link third-party images rather than committing copies without permission.
-
-If external sources or visual access are unavailable, use applicable supplied and
-local references, state the gap when it matters, and distinguish unverified
-concept hypotheses from observed precedents. Continue with a meaningful rough
-comparison within the authorized scope; ask only when the unresolved decision
-requires user input. Do not fabricate a reference, claim the research succeeded,
-or install a new search framework for an ordinary design task.
+Try the borrowed principle with the **actual constraints**. Draw it in
+[original sketches](design-decisions.md#inexpensive-visual-and-form-exploration)
+and [try to rule it out](design-decisions.md#pre-cad-concept-screen). Is
+it still easier to carry, operate, put away and make? Preserve only
+decision-relevant links, observations, transfer limits and rationale with
+the object. Link third-party images instead of copying them without permission.
+Respect [licensing and attribution](../../../../AGENTS.md#delivery-and-provenance).

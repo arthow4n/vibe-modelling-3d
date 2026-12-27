@@ -8,28 +8,20 @@ and existing authorization. **No subagents unless explicitly requested.**
 
 ## What would make this worth printing?
 
-For modelling start with [design](.agents/skills/cadquery-3d-design/SKILL.md)
-and the object's current record. **Imagine showing the owner the best few
-seconds of using it.** Work backwards from the improvement they would notice.
+Start with [design](.agents/skills/cadquery-3d-design/SKILL.md) and the
+object's current record. For a clear, simple request, build directly.
+For an open design, **make the part of life that gets easier tangible**.
+If it's picking something up, place the contents and the grip first.
+[Rearranging them](.agents/skills/cadquery-3d-design/references/design-decisions.md#inexpensive-visual-and-form-exploration)
+may do more than adding a mechanism. Try to beat the familiar alternative.
 
-- Draw the ordinary use first. Where are the hands, contents and support?
-  What needs to keep working with the object fitted, folded or removed?
-  Shape the surfaces around that. Can an existing action do the work?
-  If every alternative leaves the same awkward step, change the comparison.
-  A choice of lids is little help in returning a card to its slot.
-- Decide what should make the object look good where it lives. Show the
-  outside at a useful scale, with the contents. Do the proportions, surfaces
-  and controls belong together? Can someone tell where to hold it, what to
-  move and when it's done?
-- Try to beat the simplest familiar way of doing the job. Give a promising
-  idea a chance to fail while it's cheap to change. Try the whole action
-  from approach through release and reset, including what you push against.
-  A scripted slider can be impossible to drive by hand. A successful hinge
-  can spoil a case. If the problem comes from the concept, change it yourself.
-
-Keep simple objects simple. Repeated objections, compensating features or
-analysis with no practical consequence call for a fresh look at the goal.
-No extra form, review round or approval is implied.
+Work out what someone can see, hold and actually drive from the outside.
+Try the whole action through release and putting it away. Let the input
+move the mechanism when that matters. [The same press at different speeds
+can give opposite results](physical_analysis/README.md#design-backwards-from-a-press).
+Judge the finished silhouette, handling and fabrication cost together.
+A successful hinge can still spoil the case. Change a poor concept yourself
+before asking the owner to spend time or filament on it.
 
 ## Shared engineering execution
 
@@ -37,6 +29,7 @@ From the repository root, use the locked environment and managed commands.
 
 ```sh
 ./evaluate_model.py model/storage_tray/storage_tray.py --review --summary
+./evaluate_model.py examples/press.py --compare all --summary
 ./execute.py model/book_reading_plate/assembly_checks.py
 ```
 

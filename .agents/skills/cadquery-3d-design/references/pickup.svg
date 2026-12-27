@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1188 530" width="1188" height="530" role="img" aria-labelledby="title description">
+  <title id="title">Give each piece a clear approach</title>
+  <desc id="description">Three plans at the same scale. In a grid on 44 mm centres, two 24 mm round gauges gripping the middle piece cross its neighbours. Spread the columns, or bend the row into a ring so every position has two free sides.</desc>
+  <!-- All plan geometry is in mm, including the round access gauges. -->
+  <defs>
+    <circle id="piece" r="19" fill="#eadfcb" stroke="#998260" stroke-width=".6"/>
+    <g id="grip">
+      <circle r="19" fill="#166e68"/>
+      <g fill="#e05624" fill-opacity=".72" stroke="#9c3511" stroke-width=".8">
+        <circle cx="-31" r="12"/><circle cx="31" r="12"/>
+      </g>
+      <path d="M-50 0h18m-5 -4 5 4-5 4M50 0H32m5 -4-5 4 5 4" fill="none" stroke="#612107" stroke-width="1.5"/>
+    </g>
+    <g id="column">
+      <use xlink:href="#piece" y="-44"/><use xlink:href="#piece"/><use xlink:href="#piece" y="44"/>
+    </g>
+    <g id="centre">
+      <use xlink:href="#piece" y="-44"/><use xlink:href="#piece" y="44"/>
+      <use xlink:href="#grip"/>
+    </g>
+    <g id="station"><use xlink:href="#piece" x="69"/></g>
+  </defs>
+  <rect width="1188" height="530" rx="14" fill="#faf8f3"/>
+  <g font-family="DejaVu Sans,sans-serif" fill="#203a3b">
+    <text x="32" y="45" font-size="26" font-weight="bold">Lift any one of nine thin pieces</text>
+    <g font-size="17">
+      <circle cx="627" cy="38" r="9" fill="#166e68"/><text x="645" y="44">Ø38 piece</text>
+      <circle cx="781" cy="38" r="9" fill="#e05624"/><text x="798" y="44">Ø24 gauge</text>
+      <path d="M990 33v10m0-5h90m0-5v10" stroke="#203a3b" stroke-width="2"/><text x="1092" y="44">50 mm</text>
+    </g>
+    <path d="M32 71h1124M396 92V498M792 92V498" stroke="#d6d1c5" fill="none"/>
+    <g transform="translate(198 246) scale(1.8)">
+      <use xlink:href="#column" x="-44"/><use xlink:href="#column" x="44"/><use xlink:href="#centre"/>
+    </g>
+    <g transform="translate(594 246) scale(1.8)">
+      <use xlink:href="#column" x="-74"/><use xlink:href="#column" x="74"/><use xlink:href="#centre"/>
+    </g>
+    <g transform="translate(951 246) scale(1.8)">
+      <use xlink:href="#station" transform="rotate(40)"/><use xlink:href="#station" transform="rotate(80)"/>
+      <use xlink:href="#station" transform="rotate(120)"/><use xlink:href="#station" transform="rotate(160)"/>
+      <use xlink:href="#station" transform="rotate(200)"/><use xlink:href="#station" transform="rotate(240)"/>
+      <use xlink:href="#station" transform="rotate(280)"/><use xlink:href="#station" transform="rotate(320)"/>
+      <use xlink:href="#grip" x="69"/>
+    </g>
+    <g font-size="22" font-weight="bold">
+      <text x="32" y="437">Keep a close grid</text>
+      <text x="425" y="437">Open lanes for the grip</text>
+      <text x="821" y="437">Remove the middle</text>
+    </g>
+    <g font-size="17">
+      <text x="32" y="470">At 44 mm pitch the neighbouring</text><text x="32" y="494">pieces occupy the grip space.</text>
+      <text x="425" y="470">74 mm between columns leaves</text><text x="425" y="494">room for the same grip each time.</text>
+      <text x="821" y="470">A 69 mm radius frees both sides.</text><text x="821" y="494">The grip turns with each piece.</text>
+    </g>
+  </g>
+</svg>
