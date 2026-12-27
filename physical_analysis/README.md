@@ -87,6 +87,43 @@ and [analytic controls](../tests/test_statics.py). For the underlying mechanics
 see [Lynch and Park on friction](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-1-friction/)
 and [Caron on contact wrenches](https://scaron.info/robotics/wrench-friction-cones.html).
 
+### Design backwards from a press
+
+[One piece on a table](../examples/press.py) can remember which side you
+pressed. Fold a strip so that only one wing rests flat. As it rolls through
+level, the centre of mass passes over the contact. Gravity then finishes
+the move. No pin, spring or latch.
+
+```sh
+./evaluate_model.py examples/press.py --compare all --summary
+```
+
+In the [review](https://arthow4n.github.io/vibe-modelling-3d/reviews/press-581a3afee775.html),
+try **Play** with **Tap 3 mm**, then **Press 3 mm**. The tap carries the
+piece over centre. The slower press lets it fall back. **Press 8 mm**
+works at that slower speed. Leave room for a deliberate press if a flick
+would be a nuisance.
+
+The design starts with two targets. Allow 5.5 mm to reach level under a
+slow press and make one end at least 12 mm higher than the other. Offset
+the raised face by the radius of the contact ball and solve for the fold
+angle. Leave enough length for the ball to land on the flat. At the outer
+test position this gives 11.9° per wing and 67 mm overall. Change `STROKE`
+to 4 mm in a scratch copy. The shallower fold needs 83 mm to keep the cue.
+
+The drawing calculation assumes pure rolling. In MuJoCo the part is free
+in 3D. A force-limited guide drives only the orange tip. First contact comes
+from the CAD. [Tests](../tests/test_press.py) compare the simplified desk
+and tip contacts against the solid in motion and halve the time step.
+A single convex hull fills the dip between the wings and would push too
+early. Check these surfaces again if moving the tip towards the bend or edge.
+
+This example assumes a uniform 6 g part, a 5 g guided ball, friction 0.4 at
+the desk and 0.55 at the tip, with no rolling resistance. The weight acts
+only 0.70 mm inside the near support at rest. Warp, a soft desk or a shift
+in mass from infill could matter. These are illustrative limits. A real
+hand, required effort, impact loads and print performance remain untested.
+
 ### What happens when you let go?
 
 Run the [worked example](../examples/hinge_release.py) from the repository root.

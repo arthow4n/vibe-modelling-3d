@@ -22,7 +22,7 @@ h2{font-size:clamp(1.38rem,2.4vw,1.8rem);line-height:1.2;letter-spacing:-.03em}
 p,footer{color:var(--sub)}
 main>p{max-width:65ch}
 main>p strong{white-space:nowrap}
-section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,44px);margin:28px 0 40px}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(308px,1fr));gap:clamp(22px,3vw,44px);margin:28px 0 40px}
 article{display:flex;flex-direction:column;gap:12px}
 article p{margin-bottom:auto;max-width:55ch}
 figure{margin:0 0 6px;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px 12px 16px;
@@ -60,8 +60,29 @@ footer{border-top:1px solid var(--line)}
 </header>
 <main>
 <h1>Model reviews</h1>
-<p>Try a motion or look inside. In the 3D view, tap a surface and choose <strong>Copy for chat</strong> to point out a change. Both examples are for inspection only.</p>
+<p>Try a motion or look inside. In the 3D view, tap a surface and choose <strong>Copy for chat</strong> to point out a change. These examples are for inspection only.</p>
 <section aria-label="Examples">
+  <article>
+    <figure role="group" aria-label="Same 3 mm target after 340 milliseconds">
+      <input type="radio" name="strip" id="tap" checked><label for="tap">Quick tap</label>
+      <input type="radio" name="strip" id="press"><label for="press">Slow press</label>
+      <a class="first" href="reviews/press-581a3afee775.html#view=tap-35">
+        <img src="images/tap.png" alt="The left end has come down and the tip has lifted away">
+        <span>340 ms · tipped to the other side</span>
+      </a>
+      <a class="second" href="reviews/press-581a3afee775.html#view=slow-35">
+        <img src="images/press.png" alt="The tip holds the left end down partway">
+        <span>340 ms · still short of the centre</span>
+      </a>
+    </figure>
+    <small>One-piece rocker · Simulation</small>
+    <h2>Will a tap change sides?</h2>
+    <p>Press <strong>Play</strong> and watch where the strip lands. Try the same 3 mm target more slowly, then go deeper. Only the orange tip is driven.</p>
+    <div class="links">
+      <a class="open" href="reviews/press-581a3afee775.html">Open in 3D <span aria-hidden="true">→</span></a>
+      <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/physical_analysis/README.md#design-backwards-from-a-press">How it works</a>
+    </div>
+  </article>
   <article>
     <figure role="group" aria-label="Hinge behaviour just before the lid touches the desk">
       <input type="radio" name="hinge" id="fixed" checked><label for="fixed">Fixed angle</label>

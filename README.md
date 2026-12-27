@@ -27,7 +27,8 @@ building, inspection, checking and slicing.
 ### Open 3D reviews from a link
 
 Try the [interactive examples](https://arthow4n.github.io/vibe-modelling-3d/)
-on a phone or computer. Compare the [hinges at 60 ms](https://arthow4n.github.io/vibe-modelling-3d/reviews/hinge-release.html#view=fixed-02)
+on a phone or computer. [Tap or press the same part](https://arthow4n.github.io/vibe-modelling-3d/reviews/press-581a3afee775.html),
+compare the [hinges at 60 ms](https://arthow4n.github.io/vibe-modelling-3d/reviews/hinge-release.html#view=fixed-02)
 or [look inside a lock that failed a hand trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-lock.html#view=drive-06).
 Keep using chat as usual. The agent handles
 [preparing future links](cad_inspection/README.md#share-a-review-on-github-pages).
@@ -236,7 +237,7 @@ On a provisioned worker use `uv sync --locked` or `uv run --locked`.
 For the first look, try `./evaluate_model.py model/storage_tray/storage_tray.py --review --summary`.
 
 - **CAD build, views & exports:** `./evaluate_model.py model/<object>/<object>.py --export` (add `--slice` for a reference OrcaSlicer STL smoke check; see [CAD operation details](execution/README.md#cad-evaluation-and-exports) and [execution contracts](execution/README.md)).
-- [Physical analysis](physical_analysis/README.md) covers force and moment balance, deflection and contact. [Release a lid](physical_analysis/README.md#what-happens-when-you-let-go) to see how a MuJoCo experiment drives the CAD review.
+- [Physical analysis](physical_analysis/README.md) covers force and moment balance, deflection and contact. [Design backwards from a press](physical_analysis/README.md#design-backwards-from-a-press) or [release a lid](physical_analysis/README.md#what-happens-when-you-let-go) to see how a MuJoCo experiment drives the CAD review.
 - **Assembly geometry:** [assembly_geometry/README.md](assembly_geometry/README.md) for named multi-part placement, clearance, and rigid-path checks.
 - **Reusable inspection views:** [cad_inspection/README.md](cad_inspection/README.md) for named cameras, close-ups, sections and annotations composed with assembly/check results through the evaluator.
 - **Product verification:** [product_verification/README.md](product_verification/README.md) links user intent, variant checks, and scoped physical evidence via `model/<object>/verification.py`.
