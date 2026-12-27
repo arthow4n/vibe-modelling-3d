@@ -32,17 +32,23 @@ where you need support, a stop or a reaction. Keep the free space open.
 
 ![Changing where the pieces sit makes room for a grip](pickup.svg)
 
-Suppose you want to pick up any Ø38 × 3 mm playing piece without a nail,
-a lever or moving another piece. The close grid fails the horizontal pinch
-shown. Rotating the grip 45° at the centre brings the gauge right up against
-a neighbour (44 / √2 − 19 − 12 ≈ 0.11 mm to the grip line). Cutting finger
-holes in the tray won't move the pieces. **Change the arrangement.**
+Pick up any Ø38 × 3 mm playing piece without a nail, a lever or moving
+another piece. The close grid fails the horizontal pinch shown. Try 45°
+at the centre. Two round gauges fit by `44 / √2 − 19 − 12 ≈ 0.11 mm`.
+But give each side 2.5 mm to close. As you reach down, each gauge now
+crosses a **diagonal** neighbour by `31 + 2.5 + 31 − 44 × √2 ≈ 2.27 mm`.
+Cutting holes in the tray won't move the pieces.
 
-- From one side of the table try straight rails, with the pieces overhanging
-  both edges. Each pickup uses the same grip. Pay for that in width.
-- For play around a table, bend one row into a ring. Size it **from the room
-  to approach**, even with two pieces out of place. Now every piece is on
-  the edge. The grip changes direction, and the centre takes space.
+- For the same grip each time, let the pieces overhang straight rails.
+  At 74 mm between columns there's `74 − 2 × 31 − 2.5 = 9.5 mm` left
+  for variation on the straight approach. Pay for that in width.
+- For play around a table, bend one row into a ring. Now every piece is
+  on the edge. The grip turns, and the centre takes space.
+- For reading from one side, stand the pieces up in rising rows. Pinch
+  the two faces. Raising the next row reveals more of its face but can
+  put its upper rim in the path of a finger. Draw that section and the
+  line of sight together. Try a deeper grip to reduce the turning moment
+  when lifting a tilted piece.
 
 For the ring, the chord to a neighbour is `2 D sin(π / n)`. Project it
 perpendicular to the most oblique radial grip. Solve for the radius D in mm.
