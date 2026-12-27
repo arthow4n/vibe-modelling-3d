@@ -10,8 +10,10 @@ after extension. The broad-face cord section and inner octagonal roof are retain
 Print [R9 STEP](coil_r9_corner_recess.step) or [STL](coil_r9_corner_recess.stl),
 horizontal/flat-down as supplied. [Python source](coil_r9_corner_recess.py) owns
 the corner cuts, starting from unchanged R8 geometry.
-Retained controls: [R8 STEP](coil_r8_soft_octagon.step) / [STL](coil_r8_soft_octagon.stl),
-and the explicitly printed working [R5 STEP](coil_r5_octagonal.step).
+For the retained R8 control in Orca 2.4.2, use [R8 STL](coil_r8_soft_octagon.stl).
+The [R8 STEP](coil_r8_soft_octagon.step) gave a
+[mesh warning](notes/r8_retained.md#orca-import-comparison).
+[R5 STEP](coil_r5_octagonal.step) remains the printed working baseline.
 Do not repeat R7's defective circular print or R6's rejected form. This is one
 short sample; the ~70 mm version remains deferred.
 

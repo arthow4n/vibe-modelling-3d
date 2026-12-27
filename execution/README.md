@@ -145,11 +145,21 @@ the evaluator's conversion safeguards.
 
 STL meshing uses **0.003 mm absolute linear deflection and 0.5 rad angular
 deflection**, with `relative=False`, matching Orca GUI's default STEP-import
-settings. GUI reimport, Open Cascade versions or changed GUI settings can yield
-different triangles: the STL smoke slice does not qualify GUI STEP import.
+settings. The STL slice checks one mesh. A STEP importer can make a different
+one, even with those settings.
 Object-owned exporters must use these absolute settings. Historical exporters
 and their pairs remain historical; when that object is next revised, update its
 exporter, paired artifacts and affected slice evidence together.
+
+For an import warning, identify the exact file, version, settings and stage.
+If possible, inspect the saved model project before repair. Count edges by
+vertex index in each mesh. Merging coincident points hid the
+[split seam](../model/pixel_11_pro_xl_case/notes/import.md). The same
+[`meshes()`](../model/pixel_11_pro_xl_case/check_import.py) check caught
+[354 unpaired edges on R8](../model/tpu_coil_cord/notes/r8_retained.md#orca-import-comparison).
+Keep the STEP. Point to a verified matching STL for that importer if it avoids
+the fault. Check scale, grouping and placement. A later printer rejection is
+a separate question.
 
 For valid evaluation requests, stdout is one JSON report. Inspect geometry validity,
 errors and each requested export/view/slice status: a failed render can coexist

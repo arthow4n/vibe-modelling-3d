@@ -76,7 +76,8 @@ rationale for placement, fit, supports or cleanup and material direction.
 final model or sample mesh with the agreed profiles when available. For a
 normal entry, `--slice --views none --summary` exports the pair and checks the
 STL. Reuse matching evidence. Keep STEP primary. The headless STL check leaves
-GUI STEP import unverified.
+GUI STEP import unverified. If an [import warning](../../../../execution/README.md#cad-evaluation-and-exports)
+changes which file to use, say so at the download link.
 
 Read notices and the automatic support result. If it suggests support, find
 the affected feature and decide. It can miss bad roofs or suggest unnecessary

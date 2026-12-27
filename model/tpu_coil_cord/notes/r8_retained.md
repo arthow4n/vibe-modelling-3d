@@ -10,8 +10,9 @@ rounded blends on its exterior ridges, so the corners are gently recessed and
 the transition between faces is less abrupt. The broad facets and inner
 printing geometry remain octagonal.
 
-Print [R8 STEP](../coil_r8_soft_octagon.step) or [STL](../coil_r8_soft_octagon.stl),
-horizontal and flat-down as supplied. [Python source](../coil_r8_soft_octagon.py)
+For an R8 comparison in Orca 2.4.2, use the [R8 STL](../coil_r8_soft_octagon.stl),
+horizontal and flat-down as supplied. The retained [R8 STEP](../coil_r8_soft_octagon.step)
+gave a [mesh warning](#orca-import-comparison). [Python source](../coil_r8_soft_octagon.py)
 applies the edge treatment to the unchanged [R5 source](../coil_r5_octagonal.py).
 [R5 STEP](../coil_r5_octagonal.step) remains the accepted printed control.
 **Do not repeat R7:** it was printed with many defects and the user discontinues
@@ -83,6 +84,25 @@ remain physical questions. The actual Cura/spool setup and the cause of R7's
 print defects are unknown. Reference Orca slicing does not qualify Cura or GUI
 STEP import. Detailed measurements and probe interpretation are in
 [R8 decisions](r8_decisions.md).
+
+### Orca import comparison
+
+I opened the unchanged files in fresh OrcaSlicer 2.4.2 projects on Linux.
+STEP settings were 0.003 mm linear, 0.50 rad angular and splitting off.
+Orca reported **354 non-manifold edges** on R8 STEP despite valid CAD.
+I saved the model projects without repair and counted the directed triangle
+edges by vertex index using [`meshes()`](../../pixel_11_pro_xl_case/check_import.py).
+
+| Imported file | SHA-256 prefix | Saved triangles | Unpaired edges |
+| --- | --- | ---: | ---: |
+| R8 STEP | `3a21b8a1e7607865` | 34,522 | 354 |
+| R8 STL | `b7697ea7c35a6584` | 28,246 | 0 |
+| R9 STEP | `cb544f6924028c4d` | 65,056 | 0 |
+
+The R8 STL matches the input hash of the recorded TPU slice. This comparison
+checks the imported meshes only. The owner's R8 print status remains unknown.
+Import review by OpenAI Codex Cloud, GPT-6, reasoning effort unavailable,
+2026-12-27. No design or artifact changes.
 
 | Item | Print status | Artifact(s) | Result or remaining checks |
 | --- | --- | --- | --- |

@@ -129,7 +129,7 @@ All-printed PLA/PETG hand locks. D has assembled/open/assembly CAD views and an 
 
 #### TPU coil cord — [R9 negative octagon-corner relief](model/tpu_coil_cord/README.md)
 25.2 mm octagonal TPU spring with eight shallow negative vertex scallops, preserving the broad-face cord section and inner roof.
-- **Action / Print:** [R9 STEP](model/tpu_coil_cord/coil_r9_corner_recess.step) ([STL](model/tpu_coil_cord/coil_r9_corner_recess.stl)); horizontal/flat-down as supplied, TPU, 0.4 mm nozzle, 0.2 mm layers, solid fill, supports/brim off. R8 remains a separate retained control, and R5 remains the explicitly printed working baseline. Do not repeat R7's defective circular print or R6's rejected form.
+- **Action / Print** — [R9 STEP](model/tpu_coil_cord/coil_r9_corner_recess.step) ([STL](model/tpu_coil_cord/coil_r9_corner_recess.stl)), horizontal/flat-down as supplied, TPU, 0.4 mm nozzle, 0.2 mm layers, solid fill, supports/brim off. For the retained R8 control in Orca 2.4.2, [use its STL](model/tpu_coil_cord/notes/r8_retained.md#orca-import-comparison). R5 remains the printed working baseline. Do not repeat R7's defective circular print or R6's rejected form.
 - **Test pieces:** R1 Yes — earlier control. R2 Yes — rejected form. R3 Partial / failed — fusion/lifting. R4 Yes — sticking. R5 Yes — working. R6 No — visually rejected. R7 Yes — printed/rejected. R8 Unknown — retained as okay; explicit print confirmation absent. R9 Yes — works okay; extended edges feel less obvious.
 - **Final object:** N/A — short sample only; 70 mm version remains deferred.
 - **Provenance:** [Attribution](model/tpu_coil_cord/README.md#attribution-and-reproduction)
