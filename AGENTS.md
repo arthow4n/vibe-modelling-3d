@@ -17,7 +17,7 @@ Respect stopped work and preserve accepted objects.
 Make the improvement visible beside the simplest way to do it today.
 See [how people do it](.agents/skills/cadquery-3d-design/references/design-research.md)
 in actual use. Arrange the contents and the hands before adding parts.
-For example, [let a card lift its own edge](model/swatch_palette/README.md).
+Try [leaving an edge open for pickup](.agents/skills/cadquery-3d-design/references/design-decisions.md#inexpensive-visual-and-form-exploration).
 Decide what result would change your choice. Test that first and use it
 to build or drop the idea. Keep the useful comparison with the model.
 
@@ -103,7 +103,9 @@ Keep [current work](README.md#on-the-bench) true at each public milestone.
 Name the object, the issue, what changed and the best view or evidence.
 For every public interactive page, add or revise its [review row](README.md#open-3d-reviews-from-a-link)
 with the model. Follow [publication](cad_inspection/README.md#share-a-review-on-github-pages).
-Check `node docs/build-index.mjs --check` after staging catalog changes.
+Run `node docs/build-index.mjs --check` on the staged catalog. Check the
+model and publishable files before pushing. Keep unfinished CAD out of the
+Pages workflow. Follow a public deployment through its result.
 Archive superseded material in named commits and keep valuable failures
 reachable from the object record.
 
