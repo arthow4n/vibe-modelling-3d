@@ -75,7 +75,11 @@ Show the limiting pose, contact, deflection or load next to the design change.
   inertia, initial contacts, friction and collision shapes. One convex collider
   can fill the slot or hole. Reproduce a known gap, stop and free pose before
   driving the scene. Vary time step, contact regularization and uncertain
-  inputs. A prescribed animation demonstrates a sequence only.
+  inputs. [Soft contacts can creep or vibrate](https://mujoco.readthedocs.io/en/3.15.0/modeling.html#preventing-slip).
+  Check reaction forces and lost contact. Moving a dry brake a little under
+  force control can reflect regularization. For a traction question try
+  driving against a known spring and comparing the settled force to μN.
+  A prescribed animation demonstrates a sequence only.
 - **Deformation.** Use Gmsh/CalculiX and the existing [questions and studies](../../../physical_analysis/README.md#study-sequence)
   where suitable. Resolve broad comparisons with simple models, then check
   a controlling case against real sections. Watch changing normals, fixture

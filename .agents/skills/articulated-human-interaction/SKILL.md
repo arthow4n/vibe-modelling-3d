@@ -5,43 +5,41 @@ description: Investigate articulated hand/arm contacts and sampled access paths 
 
 # Articulated human interaction
 
-First check whether the control provides somewhere to push, in the right
-direction, throughout its travel. Test the opposing support and what happens
-if the hand slips or stops short. For a recess try a
-[round gauge along the contact path](../../../assembly_geometry/README.md#try-the-action)
-instead of a thin rod through the opening. Vary size and guide play.
-One [printed slider](../../../model/dental_travel_case/notes/inset_mini.md#reaching-the-slider)
-exposed the difference. A rigid envelope can identify a risk. It cannot
-prove hand operation or diagnose a failure.
+## Try the action before solving for joints
 
-Use established **MyoSim anatomy** where joints, relative digit positions
-or arm motion matter and a suitable model exists. The qualified example is product-local V3 rear release
-access in [human_interaction.py](../../../model/analysis_phone_stand/human_interaction.py).
-Read its [current evidence and limitations](../../../model/analysis_phone_stand/README.md#articulated-release-access)
-before adapting it. There is no shared anatomical registry or grasp framework.
+Start outside with the contents and surroundings. Where do both hands go?
+What can each finger push **against**, in which direction, through the whole
+stroke? What supports the other half while it moves? Try stopping early,
+changing grip, letting go and restoring the starting state. Reject a layout
+that relies on a trick even if a digital hand might manage it once.
 
-State a consequential question: contact through an opening, approach/withdrawal,
-or held contact during mechanism motion. Declare the candidate, requested surface,
-setup, obstructions and decision the result could change. Ordinary dimensional
-clearance may need only CAD; effort, friction, comfort and fatigue need other
-qualified analysis or physical evidence.
+Choose the contact from the action. Two actual prints illustrate why.
 
-For a broad exterior grip with freely chosen contacts, start with support/pull
-roles, usable surface zones and an opening walkthrough. Do not turn one chosen
-digit pair, fixed wrist posture, rigid-skin point/normal tolerance or hand-to-hand
-clearance into a user requirement. Use articulated search when precise reach or
-an obstructed path can change the decision. If a search fails, revisit whether
-its grasp task is necessary before tuning it; layout judgment may complete the
-design choice without a claimed anatomical witness. Follow
-[method selection](../engineering-method-selection/SKILL.md#choose-from-the-decision)
-when replacing a mismatched question. The [dental correction](../../../model/dental_travel_case/notes/grip_human.md#working-approach-correction)
-preserves the unsuccessful native search while retiring it as a placement gate.
+- [Hold a base down](../../../model/filament_swatch_box_study/notes/cap_comparison.md#j4k4--recessed-upward-facing-base-grips).
+  An upward-facing floor takes a downward push directly. A 2.6 mm edge gauge
+  enters the 3 mm recess with the rest of the finger outside. The imported
+  rigid distal thumb barrel cannot sit flat there. The owner liked the grips.
+- [Drive a recessed slider](../../../model/dental_travel_case/notes/inset_mini.md#reaching-the-slider).
+  A thin probe reached it, yet the correctly printed control was unusable by
+  hand. Test a [round contact through travel](../../../assembly_geometry/README.md#try-the-action),
+  including guide play. Then ask how it transmits sideways force.
+  [Pressing harder](../../../model/dental_travel_case/notes/inset.md#can-the-hand-drive-the-bolt)
+  can increase the resistance. Test a face that takes the load directly.
 
-When anatomy coverage, collision proxies, deformable contact, detailed material
-behavior or physiological forces limit the question, consult
-[engineering method selection](../engineering-method-selection/SKILL.md) for a
-different representation or combination. Retain established anatomy when suitable;
-neither imported muscles nor kinematic success qualifies force or tissue analysis.
+With MyoSim 0.2.3, placing the rigid thumb barrel at the task surface hit
+surrounding material in **both** examples. Neither a blocked barrel nor a clear
+probe decides hand use. The gauges test particular actions. They cannot
+identify the owner's grip, skin deformation, effort or comfort.
+
+For a broad grip use contact zones and an opening walkthrough. An invented
+finger pair, wrist posture or tight point tolerance can derail the decision.
+The [band placement correction](../../../model/dental_travel_case/notes/grip_human.md#working-approach-correction)
+retired such a search. Use **MyoSim** when joint limits, relative digits,
+neighbours or arm placement could decide an obstructed path. State the task,
+setup and what a witness could change. The [local kinematic example](../../../model/analysis_phone_stand/human_interaction.py)
+has [specific limitations](../../../model/analysis_phone_stand/README.md#articulated-release-access).
+Use [other methods](../engineering-method-selection/SKILL.md) for force,
+tissue compliance or missing anatomy.
 
 ## Import and inspect anatomy
 
