@@ -38,7 +38,8 @@ function read(name) {
     if (header[start - 5] !== 'Corrected ' + direction + 'stroke X (mm)' ||
         header[start - 4] !== 'Corrected ' + direction + 'stroke force (gf)' ||
         header[start - 3] !== 'Corrected ' + direction + 'stroke actuated?') throw Error(name + ' columns')
-    const samples = rows.filter(r => r[start] !== undefined).map(r => r.slice(start, start + 3))
+    // Some workbooks stop recording release force below 0.02 mm.
+    const samples = rows.filter(r => r[start] !== undefined && r[start] >= 0.1).map(r => r.slice(start, start + 3))
     const points = samples.map(([x, gf, state]) => {
       if (!Number.isFinite(x) || !Number.isFinite(gf) || ![0, 1].includes(state)) throw Error(name + ' sample')
       return {um: Math.round(x * 1000), load: gf * mN, state}
@@ -47,7 +48,7 @@ function read(name) {
     if (last < 0 || last + 1 >= points.length) throw Error(name + ' transition')
     const edge = points[last + 1].um
     if (!finalState) points.reverse()
-    if (points[0].um !== 0 || points.at(-1).um < 3000 ||
+    if (points[0].um !== 100 || points.at(-1).um < 3000 ||
         points.some((r, i) => i && (r.um <= points[i-1].um || r.um - points[i-1].um > 10))) {
       throw Error(name + ' spacing')
     }
