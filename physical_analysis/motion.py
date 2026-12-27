@@ -25,7 +25,7 @@ def rigid_driver_clearance(case, *, max_relative_step_mm=.25, volume_tolerance_m
                 if axes[axis] is not None and axes[axis]!=definition: ambiguous=True
                 axes[axis]=definition
         if not ambiguous and all(axis is not None for axis in axes):
-            shape=part.shape.val() if hasattr(part.shape,'val') else part.shape
+            shape, = part.cad_shape().Solids()
             drivers[name]=(shape,axes)
     def position(axes,t):
         result=[]

@@ -1,8 +1,9 @@
 """Explicit pair intent and sampled rigid movement; CadQuery/OpenCascade kernels."""
 from dataclasses import asdict, dataclass
+from itertools import product
 import math
 from OCP.BRepExtrema import BRepExtrema_DistShapeShape
-from .configuration import geometry
+from .configuration import geometry, members
 import cadquery as cq
 
 
@@ -53,40 +54,68 @@ class PairResult:
         return self
 
 
+def _closest(left, right):
+    # DistShapeShape detects containment for a Solid. Even a one-solid
+    # Compound can return the distance to the *inside* of its boundary.
+    best = None
+    for a, b in product(left, right):
+        distance = BRepExtrema_DistShapeShape(a.wrapped, b.wrapped)
+        if not distance.IsDone() or distance.NbSolution() < 1:
+            raise ValueError('Kernel distance calculation did not complete')
+        gap = distance.Value()
+        if not math.isfinite(gap) or gap < 0:
+            raise ValueError('Invalid unsigned distance')
+        if best is None or gap < best.Value():
+            best = distance
+        if gap == 0:
+            break
+    if best is None:
+        raise ValueError('No geometry to measure')
+    return best.Value(), (best.PointOnShape1(1).Coord(), best.PointOnShape2(1).Coord())
+
+
+def _material(solids):
+    # An intersection with overlapping members on one side can double count
+    # shared material, even changing volume when the operands are swapped.
+    if len(solids) == 1:
+        return solids[0]
+    united = solids[0].fuse(*solids[1:])
+    if not united.isValid() or not united.Solids():
+        raise ValueError('Invalid solid union')
+    return united
+
+
 def check_pair(first_shape, second_shape, requirement, *, first='first', second='second', configuration=None):
     """Measure only quantities needed by intent, with no invented default tolerance.
 
     Declaration errors raise. Kernel/numerical failures return inconclusive.
-    Overlap criteria require solid-bearing geometry; gap-only checks allow faces.
+    Overlap criteria require only solids on each side. Gap checks also allow faces.
     """
     if not isinstance(requirement, PairRequirement):
         raise TypeError('Expected PairRequirement')
     a, b = geometry(first_shape), geometry(second_shape)
     need_volume = requirement.max_overlap_mm3 is not None or requirement.min_overlap_mm3 is not None
     need_gap = requirement.min_gap_mm is not None or requirement.max_gap_mm is not None
-    if need_volume and (not a.Solids() or not b.Solids()):
-        raise ValueError('Overlap-volume criteria require solids on both sides')
     context = dict(first=first, second=second, configuration=configuration, requirement=requirement)
+    if a.isNull() or b.isNull():
+        return PairResult(**context, calculation_completed=False, status='inconclusive',
+                          error='Null input geometry')
+    left, right = tuple(members(a)), tuple(members(b))
+    if need_volume and (not left or not right or any(s.ShapeType() != 'Solid' for s in left+right)):
+        raise ValueError('Overlap-volume criteria require solids on both sides, without loose geometry')
     try:
-        if a.isNull() or b.isNull() or not a.isValid() or not b.isValid():
+        if not a.isValid() or not b.isValid():
             raise ValueError('Invalid input geometry')
         volume, gap, witness = None, None, None
         if need_volume:
-            common = a.intersect(b)
+            common = _material(left).intersect(_material(right))
             if not common.isValid():
                 raise ValueError('Invalid intersection geometry')
-            volume = common.Volume()
+            volume = math.fsum(s.Volume() for s in common.Solids())
             if not math.isfinite(volume) or volume < 0:
                 raise ValueError('Invalid intersection volume')
         if need_gap:
-            distance = BRepExtrema_DistShapeShape(a.wrapped, b.wrapped)
-            if not distance.IsDone() or distance.NbSolution() < 1:
-                raise ValueError('Kernel distance calculation did not complete')
-            gap = distance.Value()
-            if not math.isfinite(gap) or gap < 0:
-                raise ValueError('Invalid unsigned distance')
-            witness = tuple(tuple(getattr(p, axis)() for axis in ('X', 'Y', 'Z')) for p in
-                            (distance.PointOnShape1(1), distance.PointOnShape2(1)))
+            gap, witness = _closest(left, right)
         passed = all(value is None or measured <= value for measured, value in (
             (volume, requirement.max_overlap_mm3), (gap, requirement.max_gap_mm))) and all(
             value is None or measured >= value for measured, value in (

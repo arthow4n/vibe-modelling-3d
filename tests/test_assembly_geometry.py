@@ -29,6 +29,50 @@ def test_known_signed_clearance_cases(dx, volume, gap):
     json.dumps(r.to_dict())
 
 
+@pytest.mark.parametrize('wrapped', [False, True])
+def test_positive_clearance_cannot_pass_inside_a_compound(wrapped):
+    # A member fully buried in material has a positive distance to the
+    # nearest *surface*. An edge is also a possible swept gauge centre.
+    block = cube(10).val()
+    offset = cq.Location((23, -8, 4))
+    if wrapped:
+        block = cq.Compound.makeCompound([cq.Compound.makeCompound([block]),
+                                         cube().translate((20, 0, 0)).val()])
+    obstacle = block.moved(offset)
+    for inside in (cube(1).val(), cq.Edge.makeLine((-1, 0, 0), (1, 0, 0))):
+        probe = cq.Compound.makeCompound([cube().translate((-10, 0, 0)).val(), inside]).moved(offset)
+        for a, b in ((probe, obstacle), (obstacle, probe)):
+            r = check_pair(a, b, PairRequirement('Needs space', min_gap_mm=.1))
+            assert r.status == 'failed' and r.gap_mm == 0
+            assert math.dist(*r.closest_points_mm) == pytest.approx(0)
+
+
+def test_compound_gap_keeps_openings_and_loose_geometry():
+    ring = cube(10).cut(cq.Workplane().cylinder(15, 2)).val()
+    path = cq.Edge.makeLine((0, 0, -6), (0, 0, 6))
+    wall = cq.Compound.makeCompound([ring])
+    req = PairRequirement('Through the bore', min_gap_mm=1)
+    assert check_pair(path, wall, req).gap_mm == pytest.approx(2)
+    point = cq.Vertex.makeVertex(.5, 0, 0)
+    r = check_pair(path, cq.Compound.makeCompound([wall, point]), req)
+    assert r.status == 'failed' and r.gap_mm == pytest.approx(.5)
+    assert math.dist(*r.closest_points_mm) == pytest.approx(.5)
+
+
+def test_volume_cannot_count_a_loose_face_or_count_the_same_material_twice():
+    part = cube(1).val()
+    enclosing = cube(10)
+    mixed = cq.Compound.makeCompound([part.translate((10, 0, 0)), part.Faces()[0]])
+    req = PairRequirement('Too much material', min_overlap_mm3=1.6)
+    with pytest.raises(ValueError, match='loose geometry'):
+        check_pair(enclosing, mixed, req)
+    # Two 1 mm cubes sharing half their volume occupy 1.5 mm³ in total.
+    overlap = cq.Compound.makeCompound([part, part.translate((.5, 0, 0))])
+    for a, b in ((overlap, enclosing), (enclosing, overlap)):
+        r = check_pair(a, b, req)
+        assert r.status == 'failed' and r.overlap_mm3 == pytest.approx(1.5)
+
+
 def test_contact_and_obstruction_intent_are_independent_of_execution():
     a, b = cube(), cube().translate((1, 0, 0))
     obstruction = check_pair(a, b, PairRequirement('Required obstruction', min_overlap_mm3=3))
@@ -168,6 +212,11 @@ def test_kernel_failure_is_inconclusive_not_zero(monkeypatch):
     r = check_pair(cube(), cube(), PairRequirement('Clear', max_overlap_mm3=1e-8))
     assert not r.calculation_completed and r.status == 'inconclusive'
     assert r.overlap_mm3 is None and 'boolean failure' in r.error
+
+    empty = cube().val()
+    empty.wrapped.Nullify()
+    r = check_pair(empty, cube(), PairRequirement('Needs space', min_gap_mm=.1))
+    assert r.status == 'inconclusive' and r.gap_mm is None
 
 
 def test_translation_coarse_sampling_can_miss_intermediate_collision():

@@ -63,6 +63,19 @@ class Part:
     mesh_min_size_mm: float | None = None
     mesh_curvature_points: int | None = None
 
+    def cad_shape(self):
+        """Check the entire selection. Keep the original BREP wrapper for snapshots."""
+        from assembly_geometry.configuration import geometry, members
+        message = f'{self.name}: provide one valid connected solid per part'
+        try:
+            shape = geometry(self.shape)
+            solid, = members(shape)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(message) from exc
+        if solid.ShapeType() != 'Solid' or not shape.isValid():
+            raise ValueError(message)
+        return shape
+
 @dataclass(frozen=True)
 class Constraint:
     selection: Selection

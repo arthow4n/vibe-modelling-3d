@@ -137,7 +137,6 @@ class CalculixBackend:
     @operation("analysis.prepare")
     def prepare_request(self, case, directory):
         """Canonical physical intent and geometry snapshots, shared with evidence checks."""
-        import cadquery as cq
         request = {key: getattr(case, key) for key in ('name', 'nonlinear', 'max_increment')}
         request.update(parts=[], constraints=[asdict(x) for x in case.constraints],
                        loads=[asdict(x) for x in case.loads], contacts=[asdict(x) for x in case.contacts],
@@ -151,10 +150,8 @@ class CalculixBackend:
                             reg = selection['region']
                             for side in ('lower', 'upper'):
                                 reg[side] = [v if abs(v) != float('inf') else None for v in reg[side]]
-        for i, part in enumerate(case.parts.values()):
-            shape = part.shape.val() if isinstance(part.shape, cq.Workplane) else part.shape
-            if not isinstance(shape, cq.Shape) or not shape.isValid() or len(shape.Solids()) != 1:
-                raise ValueError(f'{part.name}: provide one valid connected solid per part')
+        shapes = [part.cad_shape() for part in case.parts.values()]
+        for i, (part, shape) in enumerate(zip(case.parts.values(), shapes)):
             path = directory/f'part_{i}.brep'
             shape.exportBrep(str(path))
             request['parts'].append(dict(name=part.name, geometry=path.name,

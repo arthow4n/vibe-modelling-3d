@@ -133,10 +133,16 @@ min_gap_mm=..., max_gap_mm=...)` supplies only the relevant criteria:
 
 Limits are inclusive and finite/nonnegative, with no default CAD tolerance. State
 why the product uses its threshold. Contradictory limits are rejected. Volume
-criteria require solid-bearing geometry. Gap-only checks also support faces and edges.
-This package reuses CadQuery's intersection and OpenCascade's distance algorithm;
-it does not implement geometric collision algorithms or infer product intent.
-Only requested measurements run: a volume-only sweep does not calculate distance.
+criteria require solids only. Keep loose faces and edges for gap checks.
+The query takes the union on each side so shared material counts once.
+For clearances it measures between members, including loose geometry. The
+nearest surface of a compound can be millimetres away from a tool buried
+entirely in one of its solids. That tool has **zero** gap. Include only
+relevant members to keep the number of distance queries small.
+
+This package reuses CadQuery booleans and OpenCascade's distance algorithm.
+The product supplies the intent. Only the requested measurements run.
+A volume-only sweep skips distances.
 
 Results preserve identities, intent/criteria, numerical measurements, execution
 completion, `passed`/`failed`/`inconclusive`, kernel error text and scope limits.

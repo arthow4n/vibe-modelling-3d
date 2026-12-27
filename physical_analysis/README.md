@@ -280,7 +280,10 @@ unknown. Neither mode turns walls/infill/orientation into material properties.
 `mating_parts`, `penalty_N_mm3`, `penetration_limit_mm` and `discretization`.
 It accepts ordinary surface `forces` and/or `motion` on the deformable part,
 as well as prescribed translations of rigid mates. Each mate must be one
-connected solid. Rigid mates specify all three translations; stationary mates use
+connected solid. The solver and rigid motion check use the whole selection.
+A compound around one solid works. A stack of parts or extra faces needs
+an explicit selection. Give interacting parts their own bodies and contacts.
+Rigid mates specify all three translations. Stationary mates use
 `Motion((0,0,0), name='unique_support_name')`.
 For a deformable mate, omit `motion` and supply explicit `supports`, optional
 `forces` and an explicit `material`, even when it matches the question's material.

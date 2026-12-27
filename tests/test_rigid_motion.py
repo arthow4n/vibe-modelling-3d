@@ -1,5 +1,6 @@
 import json
 import cadquery as cq
+import pytest
 from physical_analysis import AnalysisCase, Material, Region
 from physical_analysis.motion import rigid_driver_clearance
 
@@ -32,3 +33,23 @@ def test_staged_clear_path_and_minimum_sampled_gap():
 def test_partial_face_motion_is_not_mistaken_for_a_rigid_part():
     c=drivers().prescribe_motion('moving',Region.plane('x',6),displacement_mm=(-5,0,0))
     assert rigid_driver_clearance(c)['pairs']==[]
+
+
+def test_solve_and_motion_cannot_discard_extra_geometry(tmp_path):
+    from physical_analysis.backends.structural import CalculixBackend
+    c=drivers().prescribe_motion('moving',displacement_mm=(-5,0,0))
+    # Crossing the second solid. Selecting just the first looks safe.
+    fixed=c.parts['fixed'].shape.val()
+    far=fixed.translate((40,0,0))
+    for shape in (cq.Workplane().newObject([far,fixed]),
+                  cq.Compound.makeCompound([far,fixed.Faces()[0]])):
+        c.parts['fixed'].shape=shape
+        with pytest.raises(ValueError,match='fixed.*one valid connected solid'):
+            CalculixBackend().prepare_request(c,tmp_path)
+        with pytest.raises(ValueError,match='fixed.*one valid connected solid'):
+            rigid_driver_clearance(c)
+        assert not list(tmp_path.iterdir())
+    # A wrapper around a single solid is a legitimate CAD result.
+    c.parts['fixed'].shape=cq.Compound.makeCompound([fixed])
+    CalculixBackend().prepare_request(c,tmp_path)
+    assert not rigid_driver_clearance(c)['ok']

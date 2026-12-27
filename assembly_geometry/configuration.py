@@ -18,6 +18,15 @@ def geometry(value):
     raise TypeError('Expected CadQuery Shape or Workplane')
 
 
+def members(shape):
+    """Unpack groups, keeping world placements, solids and any loose faces or edges."""
+    if shape.ShapeType() in ('Compound', 'CompSolid'):
+        for child in shape:
+            yield from members(child)
+    else:
+        yield shape
+
+
 def rigid_location(transform):
     """Adapt an existing rigid Workplane placement function without copying its rule.
 
