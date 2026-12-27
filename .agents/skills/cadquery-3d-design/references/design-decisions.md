@@ -160,7 +160,9 @@ intentional release → reset**. Split first assembly from everyday operation.
 fit through the jar mouth. On straight insertion its stop needed 42.5 mm,
 yet the nose hit the floor at 20.75 mm. The 22.75 mm lip height includes
 the 2 mm floor. The [later tool](../../../../model/vaseline_transfer_spatula/README.md#design-and-use)
-lost the stop to reach freely into the other container.
+lost the stop to reach freely into the other container. For a less obvious
+approach, [estimate where it touches](../../../../assembly_geometry/README.md#where-will-it-touch-first)
+then check the original solids on either side.
 
 Which faces guide, support, limit motion, retain and finally disengage?
 Does the load go through a proper seat, a thin corner, a spring or empty air?

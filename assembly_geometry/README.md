@@ -152,6 +152,39 @@ when available. These points are not a contact patch, penetration depth, force o
 invented collision location. Invalid booleans, failed distances and nonfinite
 measurements cannot become a zero measurement or a passing result.
 
+### Where will it touch first?
+
+Try a section or a simple length comparison first. For an awkward shape
+entering in a straight line, put the parts at their intended destination.
+
+```python
+from assembly_geometry import first_touch_offset
+
+# The card is drawn seated. From above it must pass the dividers first.
+dz = first_touch_offset(card, tray, from_side=(0, 0, 1))
+if dz is not None:
+    first = card.translate((0, 0, dz))
+```
+
+The answer estimates how many mm **short** of the target the first touch
+occurs. Positive is early, negative is beyond, `None` means the mesh
+projections miss. For a different direction, translate by the answer times
+the unit vector **toward the starting side**. Fixed orientation from far
+outside. A new approach between already assembled parts can start past that
+first contact.
+
+Try a likely offset or tilt. In the [card example](../tests/test_approach.py)
+one degree of twist lets the clipped corners enter 1.93 mm before they
+touch. Will the edge steer the card, jam it or let it slide? Check just
+before and after on the original solids with `check_pair`. A touch alone
+cannot tell. Use these positions in a [review](../cad_inspection/README.md#try-a-whole-action).
+
+This uses [moving triangle projections](https://www.geometrictools.com/Documentation/MethodOfSeparatingAxes.pdf)
+on fresh meshes. The default `deflection_mm=.01` is a meshing parameter.
+It gives **no error bound** on travel. Grazing can amplify small errors.
+Tiny contacts can vanish. Use this to locate interesting poses and keep
+acceptance on native geometry.
+
 ### Try the action
 
 For a round gauge that must reach and **follow** a control, draw its centre

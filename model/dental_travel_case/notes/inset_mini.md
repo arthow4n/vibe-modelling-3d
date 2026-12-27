@@ -94,6 +94,20 @@ path. The gauge omits the rest of the hand. Skin can deform, roll or slip
 and the user might regrip. This is a preprint warning, **not a diagnosis**.
 The earlier pad was an exterior study with no demonstrated lock.
 
+**What would the ball touch first?** Approach straight from +Y, centred
+in height, with the bolt locked and centred in the guide. On the ridge at
+X 1.5 the ball meets the bolt at Y 41.350 and the window rim at 41.330.
+Only 0.020 mm of inward movement separates those events. Over the groove
+at X 0, **the rim wins**. The groove shoulders would need Y 41.263.
+The [round cut](../inset_design.py) leaves its two edges at
+X ±√(1.1² − 0.3²). Hence the ball centre at first shoulder contact is
+34.85 + √(6.5² − 1.12). The rim requires 36.5 + √(6.5² − 4.35²).
+Native solids touched at each predicted position to numerical precision.
+Moving the ball 0.01 mm outward gave clearance and 0.01 mm inward gave overlap. The
+[mesh estimate](../../../assembly_geometry/README.md#where-will-it-touch-first)
+also distinguished the two approaches. Guide play alone can reverse the
+order. A finger can deform into the groove.
+
 Pressing in also loads the guide. The old ramp calculation drove the
 bolt directly. [Balancing the hand and guide forces](inset.md#can-the-hand-drive-the-bolt)
 reveals a conflict even if the contact can be reached.

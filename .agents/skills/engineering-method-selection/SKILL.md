@@ -68,8 +68,9 @@ Show the limiting pose, contact, deflection or load next to the design change.
 
 - **Geometry.** Prefer explicit transforms for determined motion. Use
   [assembly constraints](../../../assembly_geometry/README.md) to solve unknown poses.
-  Test mid-path and the wrong configuration. Fast tessellated screening
-  can miss enclosed solids or tiny contact. Recheck decisive cases in CAD.
+  Test mid-path and the wrong configuration. [Estimate first touch](../../../assembly_geometry/README.md#where-will-it-touch-first)
+  along a straight approach. Mesh checks can miss enclosed solids or tiny
+  contacts. Recheck decisive cases in CAD.
 - **Rigid dynamics.** Use [MuJoCo](https://mujoco.readthedocs.io/en/stable/computation/index.html)
   where speed, duration, inertia or sliding changes the decision. Verify units,
   inertia, initial contacts, friction and collision shapes. One convex collider
