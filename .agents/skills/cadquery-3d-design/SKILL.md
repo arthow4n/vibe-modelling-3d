@@ -48,8 +48,8 @@ state can hide both impossible assembly and a baffling control.
   or convenience has gone, change the layout before polishing the surfaces.
 - [Operation](references/design-decisions.md#deterministic-motion-and-interface-checks).
   Start from what the person can actually touch. Move their input, account
-  for the opposing support and follow what happens to the rest. Try a short
-  stroke, plausible misalignment or the load during release. Look for an
+  for the opposing support and see what touches first. Try a short stroke,
+  plausible misalignment or the load during release. Look for an
   easier way to get the same result before tuning a difficult interaction.
 - [Fabrication](references/print-planning.md). Choose print directions,
   stable first layers, finish faces, wall paths and accessible cleanup while

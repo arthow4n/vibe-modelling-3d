@@ -140,6 +140,13 @@ independent reference. The same wrong reference can fool both CAD and view.
 
 Trace the decisive contacts through **approach → engage → loaded use →
 intentional release → reset**. Split first assembly from everyday operation.
+
+**What touches first?** The [first spatula](https://github.com/arthow4n/vibe-modelling-3d/blob/a6d02edde1d8a903338dc9c9d429ec88a3fc8068/model/vaseline_transfer_spatula/README.md)
+fit through the jar mouth. On straight insertion its stop needed 42.5 mm,
+yet the nose hit the floor at 20.75 mm. The 22.75 mm lip height includes
+the 2 mm floor. The [later tool](../../../../model/vaseline_transfer_spatula/README.md#design-and-use)
+lost the stop to reach freely into the other container.
+
 Which faces guide, support, limit motion, retain and finally disengage?
 Does the load go through a proper seat, a thin corner, a spring or empty air?
 Check that required contact exists alongside checking forbidden interference.
