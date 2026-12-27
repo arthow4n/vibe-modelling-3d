@@ -26,15 +26,10 @@ building, inspection, checking and slicing.
 
 ### Open 3D reviews from a link
 
-Once GitHub Pages is enabled, the agent can send a link straight to the
-relevant view on a phone or computer. Try the
-[two interactive examples](https://arthow4n.github.io/vibe-modelling-3d/).
-They illustrate a simulation and a failed hand trial. Keep using chat as usual.
-
-One-time setup in [Settings → Pages](https://github.com/arthow4n/vibe-modelling-3d/settings/pages)
-under **Build and deployment**. Select **Deploy from a branch**, choose
-**master** and **/docs**, then **Save**. GitHub publishes only
-[the selected public reviews](docs/) and their index. The agent handles
+Try the [interactive examples](https://arthow4n.github.io/vibe-modelling-3d/)
+on a phone or computer. Compare the [hinges at 60 ms](https://arthow4n.github.io/vibe-modelling-3d/reviews/hinge-release.html#view=fixed-02)
+or [look inside a lock that failed a hand trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-lock.html#view=drive-06).
+Keep using chat as usual. The agent handles
 [preparing future links](cad_inspection/README.md#share-a-review-on-github-pages).
 
 ## Models

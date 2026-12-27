@@ -69,9 +69,10 @@ show different assemblies entirely. Review files are never manufacturing inputs.
 
 ## Share a review on GitHub Pages
 
-For a useful public review, give the owner an ordinary link. GitHub Pages
-serves [`docs/`](../docs/) on `master` after [one-time setup](../README.md#open-3d-reviews-from-a-link).
-The index has two examples. New links can go directly to the file.
+For a useful public review, give the owner an ordinary link. The
+[Pages workflow](../.github/workflows/pages.yml) publishes only [`docs/`](../docs/)
+on `master`. Keep **GitHub Actions** as the Pages source. The index has
+two examples. New links can go directly to the file.
 
 1. Inspect the result. Check that sharing the **entire** review is appropriate.
    The HTML contains hidden parts, references, drawings and commentary too.
