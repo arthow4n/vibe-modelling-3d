@@ -27,8 +27,9 @@ recover, reasonably bound or decide under authorization.
 **For a straightforward request**, build directly. **For an open choice**,
 look at [established products and instructions](references/design-research.md).
 [Design the important action](references/design-decisions.md#inexpensive-visual-and-form-exploration)
-before choosing a mechanism. Work backwards from the hand, the item and
-where each has to end up. Try a genuinely different principle for the
+before choosing a mechanism. Sketch the space the hand and item sweep
+through. Shape the remaining space around the contacts you need.
+Try a genuinely different principle for the
 hard part. Compare the same job, size, appearance, handling, printing and
 failure consequences. Recommend a direction and explain the decisive tradeoff.
 Use [SVG first](references/user-preferences.md#proposal-workflow) for an
@@ -45,7 +46,8 @@ your palm every time you hold the object.
 - [Shape and use](references/design-decisions.md#whole-object-form-and-handling).
   Start outside, in a single finish, from the user's side. Hide the labels,
   instructions and cutaways. What would you actually try first? Does that
-  work? Judge the shape with the contents and when empty. Compare again
+  work? Turn it around. Can it work either way, or does the shape tell
+  you which way? Judge it with the contents and when empty. Compare again
   with the first sketch after packaging the mechanism. If its character
   or convenience has gone, change the layout before polishing the surfaces.
 - [Operation](references/design-decisions.md#deterministic-motion-and-interface-checks).

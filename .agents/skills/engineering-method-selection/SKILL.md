@@ -63,7 +63,9 @@ that affects that story, but include play, force arms and **other ways to fail**
 ## Distinguish capability from evidence
 
 When two ideas lead to different predictions, try the condition where they
-disagree. Use an easy positive control and a known failure where available.
+disagree. Look just beyond a chosen range. Does a fraction more misalignment
+reverse the choice? If so, establish what sets the range or change the idea.
+Use an easy positive control and a known failure where available.
 A method that approves a known failed predecessor needs a narrower claim.
 Show the limiting pose, contact, deflection or load next to the design change.
 

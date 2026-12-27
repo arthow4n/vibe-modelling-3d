@@ -42,12 +42,19 @@ Keep doing independent work. Silence grants no approval.
 
 ## Inexpensive visual and form exploration
 
-For an open choice, sketch the action with the product missing. Place the
-thing being handled before and after the move. Leave space for what
-brings it there and what lets go. Where do you want the weight or a pull
-to land? Draw the supports around it. Shape the approach to catch a casual
-movement, guide the item to its seat and show that it's home. A well-placed
-edge can provide a handhold and explain where to open a case.
+For an open choice, sketch the action with the product missing. Put the
+thing being handled where someone would casually leave it. Try either
+side of that position. Draw what must stay clear through approach and
+pickup. Now mark where you need to carry the weight, stop a roll or take
+a pull. Use those marks to shape the object.
+
+For example, set down a wet brush. The desk already supports the tail.
+There's room behind the fingers for a rest, but a front-heavy brush
+could tip onto its wet end. Try supporting the metal band. Stay narrow
+between brush hairs and fingers, then flare out below the hand for a foot.
+Should the brush find the centre or stay where you left it? A V can set
+the handle rolling. Try a level seat with raised ends. Show the difference
+end-on. Turn the rest round and try the same grip before choosing the curve.
 
 Try leaving out the new mechanism while keeping the main product in use.
 Where must the surface stay clear? Where do you still need support?
@@ -121,9 +128,8 @@ change the peak into a ridge. Compare across the room, then near the rim
 where highlights move. A line in a shaded view can be a lighting artifact.
 Check the section or turn the object before changing a surface.
 
-Start with the unmodified use gesture. Try the ordinary grasp before adding
-a scoop. Compare reaching in with one
-item and many. Check whether a grip permits **separation** or just pickup.
+Try the ordinary grasp before adding a scoop. Compare reaching in with
+one item and many. Can you **separate** them or only pick them up?
 Account for a hand hiding the control while using it. Can the user recognize
 a partial operation and recover without a tool or a third hand? Does operating
 a catch itself defeat the grasp? A section explaining how a latch works
