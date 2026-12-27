@@ -354,6 +354,39 @@ def _log_notices(text):
         line, re.I)]
 
 
+def _plate_estimate(run_dir, plate_id):
+    """Orca's primary plate totals, when present. No motion parsing or summing tools."""
+    estimate = {"plate": plate_id, "filament_g": None, "normal_time": None}
+    if not re.fullmatch(r"[0-9]+", str(plate_id)):
+        return estimate
+    try:
+        with (run_dir / f"plate_{plate_id}.gcode").open("rb") as stream:
+            size = stream.seek(0, os.SEEK_END)
+            stream.seek(max(0, size - 128 * 1024))
+            lines = stream.read().decode("ascii", "replace").splitlines()
+    except OSError:
+        return estimate
+    # Exclude custom G-code and embedded settings. Unsupported formats or
+    # missing estimates leave the slice outcome and support evidence intact.
+    start, end = "; EXECUTABLE_BLOCK_END", "; CONFIG_BLOCK_START"
+    if lines.count(start) != 1 or lines.count(end) != 1:
+        return estimate
+    footer = lines[lines.index(start) + 1:lines.index(end)]
+
+    def field(name):
+        prefix = f"; {name} = "
+        values = [line[len(prefix):].strip() for line in footer if line.startswith(prefix)]
+        return values[0] if len(values) == 1 else ""
+
+    grams = field("total filament used [g]")
+    if re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", grams) and math.isfinite(float(grams)):
+        estimate["filament_g"] = float(grams)
+    duration = field("estimated printing time (normal mode)")
+    if duration and re.fullmatch(r"(?:[0-9]+d )?(?:[0-9]+h )?(?:[0-9]+m )?(?:[0-9]+s )?", duration + " "):
+        estimate["normal_time"] = duration
+    return estimate
+
+
 def _support_roles(run_dir, sliced_plates):
     """Read only Orca's emitted line-type labels, not G-code motion."""
     expected_ids = {int(plate["id"]) for plate in sliced_plates}
@@ -530,6 +563,7 @@ def _review_in_directory(model, profiles, run_dir, placement, threads, prefix):
         "placement": placement,
         "effective_settings": _settings_summary(effective),
         "sliced_plates": [plate.get("id") for plate in result["sliced_plates"]],
+        "plate_estimates": [_plate_estimate(run_dir, plate.get("id")) for plate in result["sliced_plates"]],
         "support_probe": support_probe,
         "log_notices": notices,
         "review_required": bool(notices) or not support_probe["ok"] or support_probe.get("generated", False),
@@ -664,7 +698,8 @@ def emit_report(report, args):
             output['inspections'] = [_inspection_summary(row) for row in report['inspections']]
         if "slice" in report:
             output["slice"] = {key: report["slice"][key] for key in
-                               ("ok", "message", "review_required", "support_probe", "log_notices", "reused", "identity", "setup_selection")
+                               ("ok", "message", "review_required", "support_probe", "log_notices",
+                                "plate_estimates", "reused", "identity", "setup_selection")
                                if key in report["slice"]}
         if args.report and not any(error.get("stage") == "report" for error in report.get("errors", [])):
             output["report_path"] = str(args.report)

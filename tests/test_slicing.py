@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from evaluate_model import _support_roles, review
+from evaluate_model import _plate_estimate, _support_roles, emit_report, review
 
 
 EFFECTIVE_SETTINGS = {
@@ -27,6 +27,46 @@ EFFECTIVE_SETTINGS = {
     "sparse_infill_density": "7%",
     "sparse_infill_pattern": "adaptivecubic",
 }
+
+
+def orca_footer(grams, duration):
+    return ("; EXECUTABLE_BLOCK_END\n\n"
+            "; filament used [g] = 2.71\n"
+            f"; total filament used [g] = {grams}\n"
+            f"; estimated printing time (normal mode) = {duration}\n"
+            "; estimated first layer printing time (normal mode) = 10s\n\n"
+            "; CONFIG_BLOCK_START\n")
+
+
+def test_plate_estimates_are_scoped_and_survive_summary(tmp_path, capsys):
+    # A primary multi-plate job. Ignore machine commands, tool-specific amounts
+    # and lookalike metadata in custom G-code and the configuration.
+    noise = "; total filament used [g] = 9\n; estimated printing time (normal mode) = 5s\n"
+    (tmp_path / "plate_1.gcode").write_text(
+        "G1 X1 E.1\n" * 20000 + noise + orca_footer("83.80", "2h 17m 40s") + noise)
+    (tmp_path / "plate_2.gcode").write_bytes(
+        orca_footer("2.72", "1d 3h").replace("\n", "\r\n").encode())
+    estimates = [_plate_estimate(tmp_path, i) for i in [1, 2]]
+    emit_report({"slice": {"plate_estimates": estimates}}, SimpleNamespace(summary=True, report=None))
+    assert json.loads(capsys.readouterr().out)["slice"]["plate_estimates"] == [
+        {"plate": 1, "filament_g": 83.8, "normal_time": "2h 17m 40s"},
+        {"plate": 2, "filament_g": 2.72, "normal_time": "1d 3h"}]
+
+
+def test_incomplete_or_ambiguous_plate_totals_stay_unknown(tmp_path):
+    gcode = tmp_path / "plate_1.gcode"
+    unknown = {"plate": 1, "filament_g": None, "normal_time": None}
+    assert _plate_estimate(tmp_path, 1) == unknown
+    valid = orca_footer("7", "30s")
+    for data in [valid[:-10], valid + valid, orca_footer("-7", "garbage"),
+                 orca_footer("1.2, 3.4", "30s 30s"), orca_footer("inf", ""),
+                 valid + "X" * (128 * 1024)]:
+        gcode.write_text(data)
+        assert _plate_estimate(tmp_path, 1) == unknown
+    gcode.write_text(orca_footer("0.00\n; total filament used [g] = 42", "30s"))
+    assert _plate_estimate(tmp_path, 1) == {**unknown, "normal_time": "30s"}
+    gcode.write_text(orca_footer("0.00", "n/a"))
+    assert _plate_estimate(tmp_path, 1) == {**unknown, "filament_g": 0.0}
 
 
 class ReviewTests(unittest.TestCase):
@@ -77,8 +117,8 @@ class ReviewTests(unittest.TestCase):
                 if is_probe:
                     probe_commands.append(command)
                 (output / "plate_1.gcode").write_text(
-                    ";TYPE:Support\nG1 X1 E.1\n" if is_probe else
-                    ";TYPE:Inner wall\nG1 X1 E.1\n")
+                    ";TYPE:Support\nG1 X1 E.1\n" + orca_footer("11.25", "2h 1s") if is_probe else
+                    ";TYPE:Inner wall\nG1 X1 E.1\n" + orca_footer("10.12", "52m 2s"))
                 (output / "result.json").write_text(json.dumps({
                     "error_string": "Success.", "return_code": 0,
                     "sliced_plates": [{"id": 1, "warning_message": "Long bridging extrusions"}],
@@ -95,6 +135,8 @@ class ReviewTests(unittest.TestCase):
             self.assertTrue(result["review_required"])
             self.assertEqual(result["effective_settings"]["filament_type"], ["PETG"])
             self.assertEqual(result["sliced_plates"], [1])
+            self.assertEqual(result["plate_estimates"],
+                             [{"plate": 1, "filament_g": 10.12, "normal_time": "52m 2s"}])
             self.assertTrue(result["support_probe"]["generated"])
             self.assertEqual(result["support_probe"]["supported_plates"],
                              [{"plate": 1, "roles": ["Support"]}])

@@ -112,6 +112,13 @@ filament and keyword-only `placement` explicitly.
 
 ## Read the result
 
+Use `slice.plate_estimates` (also in `--summary`) to compare material and
+time **before** recommending a trial. These are Orca's primary plate totals
+in grams and estimated normal printing time, including supports only as
+configured on that plate. The automatic-support probe is separate.
+Missing or unrecognized values are `null`. Compare matched profiles and
+placements. Account separately for setup, cleanup and repeated trials.
+
 The evaluator checks Orca's exit status and `result.json` for a completed plate,
 then reports the selected profiles, key effective settings, slicer version,
 placement, sliced plate IDs and notices. It also probes the same model and

@@ -170,8 +170,11 @@ Retain native evidence when useful, without rebuilding it into a second schema:
 `--report` resolves from the command's working directory, creates parents and
 atomically replaces an existing report under output ownership/input guards.
 `--summary` alone prints compact stage status, inspection checks, errors,
-notices and the support probe without saving a report. Combine the two for a
-short response with a path to the full settings, inputs and diagnostics.
+notices, the support probe and [primary plate estimates](../.agents/skills/orca-slicer-printability/SKILL.md#read-the-result)
+without saving a report. `slice.plate_estimates` uses Orca footer comments
+for `filament_g` and `normal_time`. Unknown fields stay null. The duration
+in `timings_seconds.slice` measures running the tool. Combine both flags for
+a short response with a path to the full settings, inputs and diagnostics.
 Report-write failure is a separate error with exit 1 and preserves completed
 stage statuses. Saving is optional and is not a new dependency declaration.
 Retain valid historical reports and record revision/input identity when needed.

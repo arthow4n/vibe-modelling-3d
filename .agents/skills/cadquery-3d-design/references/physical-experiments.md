@@ -13,6 +13,9 @@ Print evidence matters for fused or loose fits, friction, flex, sound,
 appearance of real surfaces, spring return, wear, finish and comfort.
 Choose the least costly trial that retains the relevant conditions, including
 the owner's time to prepare, assemble, report and perhaps repeat it.
+Compare [plate estimates](../../orca-slicer-printability/SKILL.md#read-the-result)
+on matching settings. Orca estimated about half a full case's time and
+material for the [dental mini](../../../../model/dental_travel_case/notes/inset_mini.md).
 
 | Question left open | What to keep | What may still differ |
 | --- | --- | --- |
