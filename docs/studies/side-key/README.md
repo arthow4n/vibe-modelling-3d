@@ -3,7 +3,8 @@
 A workbench control should respond to a short sideways nudge. A straight
 downward rest on its approach should leave it open. The switch sits on
 its side in a fixed base. Can a sliding cap do that without depending on
-a sticky finger? This is a dimensioning study, with no print files.
+a sticky finger? [Compare the loaded shapes](contact.md) and see why a short guide binds.
+This is a dimensioning study, with no print files.
 
 ## The trap in the measured stroke
 
