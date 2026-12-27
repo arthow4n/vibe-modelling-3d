@@ -224,9 +224,15 @@ class Coordinator:
                     self.ctx=mp.get_context('spawn');self.cad_pool.ctx=self.ctx
                 self.qualified=True
 
+    def busy(self):
+        """Include connections awaiting a request or admission. A status query excludes itself."""
+        caller=threading.current_thread()
+        return bool(self.admission.active or
+                    any(t is not caller and t.is_alive() for t in tuple(self.jobs)))
+
     def idle_expired(self, now=None):
         """Queued handlers are work too; expire only after actual idle time."""
-        return (not self.admission.active and not any(job.is_alive() for job in self.jobs)
+        return (not self.busy()
                 and (time.monotonic() if now is None else now)-self.last_request>120)
 
     def handle(self, connection):
@@ -235,7 +241,7 @@ class Coordinator:
             request,fds=protocol.receive(connection,descriptors=True)
             if request.get('kind')=='status':
                 protocol.send(connection,dict(cpus=self.admission.cpus,
-                    active=self.admission.active,pid=os.getpid(),runtime=self.runtime));return
+                    active=self.admission.active,busy=self.busy(),pid=os.getpid(),runtime=self.runtime));return
             if request.get('kind')=='stop':
                 self.stopping.set();protocol.send(connection,dict(stopping=True));return
             if request.get('kind')=='lease':
@@ -372,7 +378,10 @@ class Coordinator:
                     self.jobs.add(thread)
                     self.jobs={t for t in self.jobs if t.is_alive()}
             finally:
-                self.stopping.set();server.close();path.unlink(missing_ok=True)
-                for job in self.jobs:job.join(10)
-                self.cad_pool.close()
+                self.stopping.set();server.close()
+                try:
+                    for job in self.jobs:job.join(10)
+                    self.cad_pool.close()
+                finally:
+                    path.unlink(missing_ok=True)
 if __name__=='__main__':Coordinator().serve()

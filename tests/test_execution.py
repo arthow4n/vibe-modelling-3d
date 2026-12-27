@@ -54,20 +54,18 @@ def test_fallback_and_profile(tmp_path):
     assert list((ROOT/'.execution/profiles').glob('*.pstats'))
 
 
-def test_descendant_cleanup(tmp_path):
+def test_timeout_retains_sampled_resources_and_stops_process_tree():
     import psutil
-    source=tmp_path/'work.py';pid_file=tmp_path/'child.pid'
-    source.write_text(f'import subprocess,sys,time\np=subprocess.Popen([sys.executable,"-c","import time;time.sleep(60)"],start_new_session=True)\nopen({str(pid_file)!r},"w").write(str(p.pid))\ntime.sleep(60)\n')
-    run=call(source,'--timeout','.5')
-    assert run.returncode==124
-    pid=int(pid_file.read_text())
-    assert not psutil.pid_exists(pid) or psutil.Process(pid).status()==psutil.STATUS_ZOMBIE
-
-
-def test_timeout_retains_sampled_resources_and_stops_process():
     from execution.lifecycle import wait,terminate
-    process=subprocess.Popen([sys.executable,'-c','import time;time.sleep(30)'],start_new_session=True)
+    # The CLI exercises deadline propagation above. Start this clock only
+    # once the detached descendant actually exists, even on a busy worker.
+    spawn = ("import subprocess,sys,time\n"
+             "p=subprocess.Popen([sys.executable,'-c','import time;time.sleep(30)'],"
+             " start_new_session=True, stdout=subprocess.DEVNULL)\n"
+             "print(p.pid, flush=True)\ntime.sleep(30)\n")
+    process=subprocess.Popen([sys.executable,'-c',spawn],start_new_session=True,stdout=subprocess.PIPE)
     try:
+        child=psutil.Process(int(process.stdout.readline()))
         with pytest.raises(subprocess.TimeoutExpired) as caught:
             wait(process,timeout=.15)
         resources=caught.value.execution_resources
@@ -76,8 +74,11 @@ def test_timeout_retains_sampled_resources_and_stops_process():
         assert resources['sampled_tree_cpu_seconds']>=0
         assert resources['measurement']=='sampled process tree'
         assert process.poll() is not None
+        try:assert child.status()==psutil.STATUS_ZOMBIE
+        except psutil.NoSuchProcess:pass
     finally:
-        terminate(process)
+        if process.poll() is None:terminate(process)
+        process.stdout.close()
 
 
 def test_admission_and_release():
@@ -236,9 +237,11 @@ def test_coordinator_allows_slow_startup_and_replacement(tmp_path,monkeypatch,re
         def close(self):pass
     def receive(connection):
         if connection.command=='stop':
+            assert state['time']>=4, 'automatic replacement interrupted a running or queued request'
             state['remove_at']=state['time']+15
             return {'stopping':True}
-        return {'runtime':'old' if path.exists() else 'current'}
+        return {'runtime':'old' if path.exists() else 'current',
+                'active':int(state['time']<2), 'busy':state['time']<4}
     def sleep(_):
         state['time']+=1
         if state['remove_at'] is not None and state['time']>=state['remove_at']:
@@ -258,7 +261,7 @@ def test_coordinator_allows_slow_startup_and_replacement(tmp_path,monkeypatch,re
     monkeypatch.setattr(client.time,'sleep',sleep)
     connection=client.connect()
     assert connection.timeout==60
-    assert state['time']>=(35 if replacement else 20)
+    assert state['time']>=(39 if replacement else 20)
 
 
 def test_native_qualification_accepts_slow_success_without_deadline(monkeypatch):
@@ -345,6 +348,26 @@ def test_coordinator_does_not_expire_while_handlers_are_queued():
     assert service.idle_expired(now=1000)
     service.last_request=950
     assert not service.idle_expired(now=1000)
+
+
+def test_status_counts_accepted_work_but_excludes_the_current_probe(monkeypatch):
+    from execution import coordinator
+    from threading import current_thread
+    from types import SimpleNamespace
+    service=coordinator.Coordinator()
+    reports=[]
+    monkeypatch.setattr(coordinator.protocol,'receive',lambda *a,**k:({'kind':'status'},[]))
+    monkeypatch.setattr(coordinator.protocol,'send',lambda conn,reply:reports.append(reply))
+    connection=SimpleNamespace(close=lambda:None)
+    service.jobs.add(current_thread())
+    service.handle(connection)
+    with service.admission.acquire(1):
+        service.handle(connection)
+    class Waiting:
+        def is_alive(self):return True
+    service.jobs.add(Waiting())
+    service.handle(connection)
+    assert [(r['active'],r['busy']) for r in reports]==[(0,False),(1,True),(0,True)]
 
 
 def test_completed_lease_starts_idle_timeout_at_completion(monkeypatch):

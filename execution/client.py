@@ -23,6 +23,7 @@ STARTUP_WAIT_SECONDS=120
 
 def connect():
     path=protocol.socket_path()
+    busy=object()
     def attempt():
         connection=socket.socket(socket.AF_UNIX);connection.settimeout(CONNECTION_TIMEOUT_SECONDS)
         try:
@@ -31,6 +32,7 @@ def connect():
             status=protocol.receive(connection)
             if status.get('runtime')!=runtime_identity():
                 connection.close()
+                if status.get('busy',status.get('active')):return busy
                 stopping=socket.socket(socket.AF_UNIX);stopping.settimeout(CONNECTION_TIMEOUT_SECONDS);stopping.connect(str(path))
                 protocol.send(stopping,{'kind':'stop'});protocol.receive(stopping);stopping.close()
                 deadline=time.monotonic()+REPLACEMENT_WAIT_SECONDS
@@ -40,11 +42,16 @@ def connect():
             connection=socket.socket(socket.AF_UNIX);connection.settimeout(CONNECTION_TIMEOUT_SECONDS);connection.connect(str(path))
             return connection
         except (OSError,EOFError):connection.close();return None
-    connection=attempt()
-    if connection:return connection
+    # Serialize the short status + dispatch handshake with replacement.
+    # Otherwise a second client can stop a worker between those two sockets.
+    # Leave the lock available to compatible clients while waiting for work.
     with (path.parent/'startup.lock').open('a') as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX)
-        connection=attempt()
+        while True:
+            fcntl.flock(lock,fcntl.LOCK_EX)
+            connection=attempt()
+            if connection is not busy:break
+            fcntl.flock(lock,fcntl.LOCK_UN)
+            time.sleep(.15)
         if connection:return connection
         log=ROOT/'.execution/coordinator.log';log.parent.mkdir(parents=True,exist_ok=True)
         if log.exists() and log.stat().st_size>2*1024**2:log.replace(log.with_suffix('.previous.log'))
@@ -55,7 +62,7 @@ def connect():
         deadline=time.monotonic()+STARTUP_WAIT_SECONDS
         while time.monotonic()<deadline:
             connection=attempt()
-            if connection:return connection
+            if connection is not busy and connection:return connection
             time.sleep(.03)
     raise CoordinatorUnavailable('Local execution coordinator unavailable')
 

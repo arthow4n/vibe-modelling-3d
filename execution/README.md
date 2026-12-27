@@ -242,13 +242,16 @@ valid artifacts, never claimed as verified in place. Cache size/count is bounded
 
 ## Concurrent agents, scheduling and recovery
 
-Tests or investigations that change coordinator configuration, including
-`ENGINEERING_DATA`, must use a unique `ENGINEERING_INSTANCE` before connecting.
-Otherwise compatibility checking can replace the default coordinator and
-interrupt unrelated active jobs. The physical-analysis mesh-cache test uses this
-existing namespace mechanism; its cache assertions still run through real native
-solves. A separate instance has its own admission accounting, so keep such
-qualification workloads small rather than treating it as extra shared capacity.
+Use the shared defaults for ordinary work. A configuration change such as
+a different `ENGINEERING_DATA` directory needs a new worker. Automatic
+replacement waits for accepted work, including queued jobs and leases, to
+finish before stopping the old worker. Compatible requests can still join.
+The socket replacement allowance starts after the stop request. An explicit
+stop or a disconnected client still cancels work.
+
+For intentional isolation, such as a test that kills its worker, set a unique
+`ENGINEERING_INSTANCE` before connecting. Each instance has its own admission
+accounting. Keep the aggregate within the same machine's resources.
 
 The default shared CPU capacity is **50%** of affinity/cgroup available cores.
 `ENGINEERING_CPUS=75%` or `ENGINEERING_CPUS=8` changes it; `--threads 50%` (the
