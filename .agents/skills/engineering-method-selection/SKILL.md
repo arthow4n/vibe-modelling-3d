@@ -7,24 +7,17 @@ description: Choose a physical representation, run a decision-changing compariso
 
 ## Choose from the decision
 
-What are we trying to change? A location, a working principle, a safe load
-claim and a solver bug need different evidence. Set the practical stopping
-point before spending heavily. For a design choice the goal is often to
-find a configuration that works over a plausible range. No need to identify
-the optimum or estimate a force to three decimals.
+Work backwards to get dimensions, then **let the input act on them**.
+For a control, the travel needed to clear a hook sets a lower limit.
+Now start at the reachable surface, with a hand supporting the case.
+Which way does the force point? What moves first? Try an incomplete stroke,
+the unintended pull and letting go. Driving the hidden hook skips the
+question of whether someone can operate it.
 
-**Start with the input the world supplies.** For a button this might be
-pressure at a reachable patch with a hand supporting the case. Prescribing
-the hidden hook's displacement skips the very mechanism in question. Use
-prescribed motion to find the required travel, contacts or reaction. Then
-ask what could cause that motion, oppose it and return the part. Remove
-the input. Try a plausible unintended load too.
-
-Keep the simplest complete physical story. Sketch the interacting bodies,
-what holds each, which gaps close first and how the load can change direction.
-For each important state, identify where forces and moments balance or what
-can still move. Include the environment and contents. Keep only the geometry
-that affects that story, but include play, force arms and **other ways to fail**.
+Decide what result could change the choice and how precisely you need
+it. Include the environment, contents, play and opposing supports. For
+each important state ask what balances each body or what can still move.
+The simplest complete answer might be a section with two lever arms.
 
 ## Preferred starting routes
 
@@ -34,7 +27,7 @@ that affects that story, but include play, force arms and **other ways to fail**
 | Can someone reach and drive it? | [Shape the contact from the force you need](../../../assembly_geometry/README.md#shape-a-grip-from-the-load). Try the loaded approach, stroke and opposing support. | Joint limits, neighbouring fingers, held contact or a repositioning path govern. Use [established anatomy](../articulated-human-interaction/SKILL.md) then. |
 | Will it tip, twist, slide or bind? | Free-body moments, bearing spans, [coupled contact balance](../../../physical_analysis/README.md#contact-balance) | Gaps open, supports migrate, preload depends on deformation, or impulse duration matters. Change contact sets or integrate motion. |
 | Can it hold **and** come off deliberately? | Actual escape paths, lever and wedge forces, available travel, compliance and work along each path | Receiver flexibility, corner rotation, unloading or friction changes the outcome. Include the moving receiver or use a representative trial. |
-| Will it bend, split or recover? | [Section and beam estimates](../cadquery-3d-design/references/design-decisions.md#structural-load-paths-and-joint-screens), layer direction and printed load path | Real sections, nonlinear deflection or interacting contacts matter. Use local or coupled [structural analysis](../../../physical_analysis/README.md#use). |
+| Will it bend, split or recover? | [Load paths](../cadquery-3d-design/references/design-decisions.md#structural-load-paths-and-joint-screens) and [sizing from the working motion](../../../physical_analysis/README.md#size-a-flexure-from-the-action) | Real sections, nonlinear deflection or interacting contacts matter. Use local or coupled [structural analysis](../../../physical_analysis/README.md#use). |
 | Will it print and come off the bed ready to assemble? | Orientation, extrusion paths and access to cut or extract supports | Sag, layer bond, texture, removal effort or material variation dominates. Use [printing evidence](../cadquery-3d-design/references/physical-experiments.md). |
 
 ### Keep a counterexample nearby
@@ -62,58 +55,51 @@ that affects that story, but include play, force arms and **other ways to fail**
 
 ## Distinguish capability from evidence
 
-When two ideas lead to different predictions, try the condition where they
-disagree. Look just beyond a chosen range. Does a fraction more misalignment
-reverse the choice? If so, establish what sets the range or change the idea.
-Use an easy positive control and a known failure where available.
-A method that approves a known failed predecessor needs a narrower claim.
-Show the limiting pose, contact, deflection or load next to the design change.
+Test where competing explanations disagree. Try a known failure and
+a working print where available. If the check approves the failure or
+rejects the working print, narrow its claim.
+Show the limiting pose, contact or load next to the design change.
 
-- **Geometry.** Prefer explicit transforms for determined motion. Use
-  [assembly constraints](../../../assembly_geometry/README.md) to solve unknown poses.
-  Test mid-path and the wrong configuration. [Estimate first touch](../../../assembly_geometry/README.md#where-will-it-touch-first)
-  along a straight approach. Mesh checks can miss enclosed solids or tiny
-  contacts. Recheck decisive cases in CAD.
+- **Geometry.** Use explicit transforms for determined motion and
+  [constraints](../../../assembly_geometry/README.md) for unknown placements.
+  [Estimate first touch](../../../assembly_geometry/README.md#where-will-it-touch-first).
+  Test mid-path and the wrong configuration. Meshes can miss enclosure
+  or tiny contacts. Check decisive positions in CAD.
 - **Rigid dynamics.** Use [MuJoCo](https://mujoco.readthedocs.io/en/stable/computation/index.html)
-  where speed, duration, inertia or sliding changes the decision. Verify units,
-  inertia, initial contacts, friction and collision shapes. One convex collider
-  can fill the slot or hole. Reproduce a known gap, stop and free pose before
-  driving the scene. Vary time step, contact regularization and uncertain
-  inputs. [Soft contacts can creep or vibrate](https://mujoco.readthedocs.io/en/3.15.0/modeling.html#preventing-slip).
-  Check reaction forces and lost contact. A [lid falling freely](../../../physical_analysis/README.md#what-happens-when-you-let-go)
-  can leave the base flat where a locked hinge would rock it. Compare
-  plausible limits before fitting joint friction. Moving a dry brake a little under
-  force control can reflect regularization. For a traction question try
-  driving against a known spring and comparing the settled force to μN.
-  A prescribed animation demonstrates a sequence only.
-- **Deformation.** Use Gmsh/CalculiX and the existing [questions and studies](../../../physical_analysis/README.md#study-sequence)
-  where suitable. Resolve broad comparisons with simple models, then check
-  a controlling case against real sections. Watch changing normals, fixture
-  freedom, force balance, mesh or step dependence, recovery and local
-  singularities. For difficult sliding contact or large-strain materials
-  consider [IPC](../../../physical_analysis/backends/polyfem.md) or FEBio
-  only when their treatment addresses the specific missing physics.
-  Confirm the actual runtime and benchmark the required behaviour.
+  when inertia, speed, duration or slip decides. Compare [a free hinge
+  with a fixed one](../../../physical_analysis/README.md#what-happens-when-you-let-go)
+  or [a tap with a slow press](../../../physical_analysis/README.md#design-backwards-from-a-press).
+  Check units, inertia, initial contacts and collision surfaces. A convex
+  hull can fill the dip a finger presses into. Compare its actual contact
+  distances with CAD in several poses before trusting the motion. Check
+  reactions and lost contact. Vary time step, [contact regularization](https://mujoco.readthedocs.io/en/3.15.0/modeling.html#preventing-slip)
+  and friction. For traction try driving against a known spring and
+  comparing settled force with μN. A scripted motion shows a sequence only.
+- **Deformation.** Use [Gmsh and CalculiX](../../../physical_analysis/README.md#study-sequence)
+  on the controlling geometry. Check changing normals, fixture freedom,
+  balance, recovery and local singularities. For difficult sliding or
+  finite edges try [IPC](../../../physical_analysis/backends/polyfem.md)
+  or FEBio only if their specific treatment matters. Qualify that
+  behaviour on the installed runtime.
 - **Printed properties.** State orientation, walls, infill, support, load
-  history and where you obtained the property. Solid isotropic stiffness
-  may be a useful comparison. It cannot certify layer adhesion, creep or
-  TPU hysteresis. Separate model sensitivity from numerical error and both
-  from observed print behaviour.
+  history and property source. A change in the bending thickness from
+  1.50 to 1.68 mm as in [these ABS specimens](https://par.nsf.gov/servlets/purl/10233565)
+  changes ideal stiffness by 40%. A finer mesh cannot recover a missing
+  section. Isotropic elasticity alone cannot establish adhesion, creep or
+  TPU hysteresis.
 
 ## Refine, switch, combine or remain inconclusive
 
-Vary consequential inputs together where coupled, including one plausible
-bad combination. Change a dimension, force arm or contact direction and
-try the same task again. An optimistic failure is reason to change the idea.
-A result that flips with unmeasured friction is reason to reduce reliance on
-friction, obtain a measurement or limit the claim.
+Try a credible adverse combination and move just outside a chosen range.
+If a little misalignment or a change in friction flips the decision,
+change the shape to tolerate both sides, get a measurement or limit the
+claim. An optimistic failure can justify dropping the idea.
 
-After a failed solve [diagnose the record](../../../physical_analysis/README.md#locate-a-contact-quality-failure).
-Fix units, unintended constraints, contact or resolution if the result could
-still decide the design. Switch or simplify when the formulation is the
-obstacle. Stop adapting when an adequate decision is already possible, or
-when the limiting uncertainty requires another kind of evidence. No arbitrary
-timeouts. Preserve failed attempts and unresolved quantities.
+[Diagnose failed solves](../../../physical_analysis/README.md#locate-a-contact-quality-failure).
+Fix the cause when the result could still change the design. Switch methods
+when the formulation is the obstacle. Stop when you can choose or the
+remaining uncertainty needs different evidence. Preserve failed attempts
+and unresolved quantities. No arbitrary timeouts.
 
 Do not let an agent-invented criterion become the customer's problem. The
 [dental placement correction](../../../model/dental_travel_case/notes/grip_human.md#working-approach-correction)

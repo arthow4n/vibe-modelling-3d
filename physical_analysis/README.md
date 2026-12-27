@@ -12,7 +12,7 @@ can remove the need for the analysis below.
 | A part cannot enter, turn, escape or be serviced | Section or [assembly path](../assembly_geometry/README.md), including the controlling contact transitions and tool access |
 | It could rock, twist, slide or slip out | Free-body calculation, [balance at several contacts](#contact-balance) if forces couple, [dynamics](#what-happens-when-you-let-go) if the motion itself matters |
 | Users could stop halfway or struggle to release it | Trace clearance, stored energy and required effort along the travel in **both** directions. Include the load during release. [Worked questions](../.agents/skills/engineering-method-selection/SKILL.md) |
-| Local flexibility could consume the clearance or change the load path | Beam or spring estimate in [screening.py](screening.py), then a supported local structural study if needed |
+| Local flexibility could consume the clearance or change the load path | [Size the arm from the desired motion](#size-a-flexure-from-the-action) or use [spring estimates](screening.py). Test the controlling section. |
 | The outcome changes with the actual grip, friction, print bias or feel | Find the crossover. Change the design for both sides, or [test the decisive interface](../.agents/skills/cadquery-3d-design/references/physical-experiments.md) |
 
 ## What this can establish
@@ -26,7 +26,7 @@ quality, a provisional design screen and physical validation are separate.
 | --- | --- |
 | Install/check native tools | [Setup](#setup) |
 | Formulate a known local question | [Use](#use), including force-loaded contact and retained question studies |
-| Choose study resolution and tolerances | [Study sequence](#study-sequence); [method selection](../.agents/skills/engineering-method-selection/SKILL.md) when representation is consequential |
+| Choose study resolution and tolerances | [Study sequence](#study-sequence) and [method selection](../.agents/skills/engineering-method-selection/SKILL.md) when representation is consequential |
 | Interpret a native result | [Result contract](#result-contract) |
 | Understand a failed solve/quality check | [Failure diagnosis](#locate-a-contact-quality-failure) before another solve |
 | Preserve/reproduce evidence | [Retention](#retain-analysis-evidence) and [qualification/extension limits](#evidence-and-extension) |
@@ -172,13 +172,71 @@ approximation against the CAD where it governs. Here each displayed pose
 checks the lowest points of both solids and the last pose is the last
 simulation step before contact. The viewer replays these states.
 
-## Setup
+### Size a flexure from the action
 
-An [optional external PolyFEM/IPC investigation](backends/polyfem.md) targets
-finite-edge contact where geometric nonintersection affects the answer. It has
-qualified simple contact/coupling cases but has not completed crest passage in
-the local rounded-contact fixture. It remains isolated from ordinary engineering-question
-selection; see the [checkpoint decision](experiments/ipc/README.md).
+**Design for the movement at two places.** A finger closes a flexible arm
+near a stop at P. Its end at L must cross a gap g and press an object with
+force N. Where should the stop meet the arm? A stop that just lets the
+end arrive gives zero grip in this model.
+
+Try one half of a symmetric pinch. Start with a uniform, slender, clamped
+strip. Measure distances from the clamp. `c(x,y)` is how far x moves for
+a unit transverse force at y, in mm/N. It comes from integrating the two
+unit bending moments over their shared length, divided by EI.
+
+```python
+E, b, t = 1500, 10, 1.6  # illustrative N/mm² and mm
+L, P, g, N = 80, 40, 2, .4
+
+def c(x, y):
+    a, d = sorted((x, y))
+    return 2 * a**2 * (3*d - a) / (E * b * t**3)
+
+A, B, C = c(P, P), c(P, L), c(L, L)
+push = (g + C*N) / B
+travel = A*push - B*N
+```
+
+This gives 1.47 N at the finger and **1.97 mm of stop clearance** for
+0.4 N at the end. Touch alone takes just 0.8 mm at the finger. Use the
+travel to draw the stop. Draw the deflected centreline at engagement
+with `c(x, P)*push - c(x, L)*N`. Does it hit anything else first?
+
+Round the clearance to 2 mm. Try a 6 N press at H, either side of the
+stop. Solve for the two reactions assuming both contacts stay closed.
+
+```python
+w, F = 2, 6
+for H in (36, 40, 44):
+    grip = (B*w - A*g + F*(A*c(L, H) - B*c(P, H))) / (A*C - B**2)
+    stop = (F*c(P, H) - B*grip - w) / A
+    print(H, grip, stop)
+```
+
+The end force goes from **0.20 to 0.41 to 0.72 N**. What if a raised
+rib across the arm could keep the push within 1 mm of P? At H = 39 and
+41 the same calculation gives **0.35 and 0.48 N**. Try the rib with a
+soft finger. It might still spread the load or feel sharp.
+
+**A harder squeeze can let go.** Try E = 1000, t = 1.52, g = 2.35,
+w = 1.9 and H = 36. Recompute A, B and C. At F = 1 the end carries
+0.15 N. At F = 6 the formula gives a negative grip. The object cannot
+pull the arm. Set grip to zero and recalculate the stop reaction.
+The tip now moves only `F*c(L, H) - stop*B` = 2.09 mm, short of the
+gap. Check for open contacts, and check the angle of the working face
+under load.
+
+This is small-deflection bending with fixed contact locations, rigid
+supports, positive gaps and concentrated forces. To vary the thickness,
+integrate `(x-s)*(y-s)/(E*I(s))` from the clamp to the nearer station
+in sections. For large rotations or moving contact use [the real sections
+and supports](#use). Keep [lifting and slip](#contact-balance) separate.
+See [Virgin's printed beams](https://par.nsf.gov/servlets/purl/10233565)
+for how a return bend can even move opposite to the force. For more
+complex motion see how to [design flexible links](https://crl.ethz.ch/papers/Flexible_link_mechanisms.pdf)
+from several desired force and travel pairs.
+
+## Setup
 
 `uv sync --locked` installs the editable Python package and pinned Gmsh binding.
 Install CalculiX and Gmsh's native library dependencies on the host, for example
@@ -198,27 +256,22 @@ Run `uv run --locked python -m physical_analysis doctor` to check both tools;
 run `uv run --locked pytest -q tests/test_physical_analysis.py` to qualify them.
 Missing tools are failures, not silently skipped benchmarks.
 
+An [optional external PolyFEM/IPC investigation](backends/polyfem.md) targets
+finite-edge contact where geometric nonintersection affects the answer. It has
+qualified simple contact/coupling cases but has not completed crest passage in
+the local rounded-contact fixture. It remains isolated from ordinary engineering-question
+selection; see the [checkpoint decision](experiments/ipc/README.md).
+
 ## Use
 
-For consequential or uncertain representation/solver choices, or a meaningful
-limitation of this structural route, consult
-[engineering method selection](../.agents/skills/engineering-method-selection/SKILL.md).
-Clear, suitable analyses can use this guidance directly. This document owns the
-integrated APIs and numerical qualification, not the full capabilities of the
-underlying solvers or an obligatory route for all contact/dynamics/material physics.
-
-Prefer `SnapFitQuestion`, `ContactQuestion`, `FlexureQuestion` or `StructuralQuestion` for a known
-physical situation. Identify the geometry and named regions explicitly; supply
-loads, material assumptions and provisional acceptance limits. The shared layer
-constructs the case, restraints, observations and contacts, then checks the
-answer. `AnalysisCase` remains the escape hatch for genuinely novel fixtures,
-such as isolated multi-driver contact-formulation investigations.
-Try the [whole task](../.agents/skills/cadquery-3d-design/references/design-decisions.md#whole-object-form-and-handling)
-before investing in local analysis. Show the states that change the decision
-from the [same calculations and geometry](../cad_inspection/README.md#try-a-whole-action).
-On numerical/contact failure, read [saved-result failure diagnosis](#locate-a-contact-quality-failure)
-before changing inputs, switching backend or launching another solve. It separates
-invalid fixtures, native convergence, quality rejection and design screens.
+For a known fixture, choose `FlexureQuestion`, `StructuralQuestion`,
+`ContactQuestion` or `SnapFitQuestion`. Supply geometry, named regions,
+loads, material assumptions and any provisional limits. Use `AnalysisCase`
+for unusual fixtures such as multiple drivers. [Choose a method](../.agents/skills/engineering-method-selection/SKILL.md)
+from what matters to the [whole object](../.agents/skills/cadquery-3d-design/references/design-decisions.md#whole-object-form-and-handling).
+[Show the decisive states](../cad_inspection/README.md#try-a-whole-action)
+from the same geometry and calculations. If a solve or quality check fails,
+[diagnose the record](#locate-a-contact-quality-failure) before trying again.
 
 ```python
 import cadquery as cq
@@ -630,6 +683,57 @@ identical nodes/elements; solver choice is retained in the new request and input
 
 ## Plan a contact study
 
+### Study sequence
+
+Before an investigation, state the practical decision in plain language.
+What result would distinguish the explanations, what would it change, and
+when can you stop? Use the existing object record. A controlled comparison
+can reuse the same question. Automated checks need no repeated write-up.
+
+- **Choose evidence.** Try a [simple calculation](#size-a-flexure-from-the-action)
+  including guide and fit extremes. Set tolerances from the decision.
+  Passage, recovery, strain and force can need different resolutions.
+  Tool qualification, failure diagnosis and product acceptance answer
+  different questions. An opening-only fixture assumes an assembled state
+  and says little about getting there.
+- **Qualify a new formulation.** Try an open gap, contact onset,
+  compression and release first. Check signs, balance, output availability
+  and strain measure. Mortar and FEBio exposed differences in field
+  location, force convention and averaging. Missing penetration data must
+  stay unknown.
+- **Inspect the path.** For a new operation try a representative motion
+  through return. Follow reactions, strain locations and penetration.
+  Look at decisive accepted frames as soon as available. In a finite-edge
+  study a vertex crossed a planar native master triangle between integration
+  points despite a small reported gap. The diagnostic can retain such a
+  witness. It can't bound all intersections or identify the solver's
+  matched projection.
+- **Resolve the limiting event.** A narrow force peak can disappear at
+  coarse increments on every mesh. Check travel resolution before refining
+  mesh or penalty. Vary one factor at a time where practical. Revisit
+  coupled effects when the contact sequence changes.
+- **Stop on the decision.** A single obstructed frame can rule out a route.
+  Save the witness and reason. Distinguish deliberate stopping from solver
+  failure. Continue only if a remaining result could change the decision
+  or resolve a named diagnostic question. A small absolute change may be
+  tolerable even when a percentage criterion fails. Report the failure
+  and range. Justify and recheck any change of criterion. Keep numerical
+  quality, provisional design targets, material uncertainty and measured
+  physical limits separate.
+
+For a fixed mesh use `case.run(new_directory, mesh_from=existing_run)`.
+This solves again on the saved nodes and elements. Source deck and case
+hashes must match their provenance. Ordered part names, fixture BREP
+hashes and mesh settings must match the new case. The evidence helper
+keeps the original mesh input and case. Material, constraints, contact
+and increments are compiled afresh. Remeshing in the finite-edge study
+changed node positions even with unchanged geometry, settings, mesher
+version and adapter. Compare mesh refinements separately.
+
+`studies.compare_results` compares completed results without another solve.
+Run applicable established benchmarks automatically. A fixture result
+alone cannot establish whole-assembly compliance or clearance.
+
 ### Experimental alternative for finite-edge contact
 
 A historical finite-edge release investigation exposed a need for updating
@@ -719,88 +823,6 @@ It is not promoted as a solution, and this does not prove all Mortar setups
 incapable. The [native manual](https://www.dhondt.de/ccx_2.21.pdf) also prohibits
 repeated surfaces across Mortar pairs; a union of selected obstacles expresses
 the cap/actuator interface without that duplicate definition.
-
-### Study sequence
-
-Before solving, name the design decision, relevant quantities and acceptable
-uncertainty. Separate passage, strain, recovery and operating-force targets;
-they need not require the same precision. Use the cheapest analytical force
-screen first when applicable, including consequential guide/fit extremes.
-Choose residual, travel-resolution and sensitivity tolerances around the accuracy
-that could change the next action. Benchmark identities can need much tighter
-accuracy than a first-print force estimate. Treat tool qualification, failure
-diagnosis and product acceptance as distinct purposes; state which one a study
-serves. Extra decimal places do not remove uncertainty in material, friction or
-fixture assumptions.
-
-Before an investigation run or batch, state the question in ordinary language, what
-result would distinguish the explanations, what action each outcome would
-change, and when to stop. Keep this in the existing object record; no separate
-form is required. Reuse that question and stopping rules for controlled
-comparisons; do not create repeated manual entries for automatic checks.
-Inspect consequential accepted frames early, including during
-a running solve when available, rather than waiting for completion merely to
-discover a rejecting overlap. Optional solver routes belong to investigations
-with a concrete need, not the default checklist for every model.
-
-Qualify a new formulation/backend on a known open gap, contact onset,
-compression and separation/return before interpreting the object's operation.
-Check signed forces, force balance, output availability and the strain measure.
-CalculiX Mortar and FEBio exposed different output locations, force conventions
-and strain-output averaging; successful native termination did not establish a
-compatible result contract. Missing fields fail explicitly rather than becoming
-zero penetration. An opening-only fixture may isolate a failure, but its
-assembled initial state is a dependency, not evidence that closing succeeds.
-
-Inspect finite-edge geometry when it drives the decision. A native maximum gap
-can miss a penetrating vertex between surface integration points. A historical
-finite-edge fixture study found a vertex behind a selected **planar native master triangle**, not
-just inside a curved CAD approximation, despite a much smaller reported gap.
-The diagnostic helper can retain that planar-facet witness; it does not provide
-a global intersection bound or identify the solver's matched projection.
-
-For a new operation, first obtain and inspect one complete representative path:
-actual motion, contact passage, reaction history, strain location, penetration
-and return. Check travel-increment resolution before spending on mesh/penalty
-studies when narrow contact events or force peaks could be under-resolved.
-Then compare mesh and contact settings at adequate travel resolution, varying
-one factor where practical. Revisit coupled sensitivities if a change alters the
-contact sequence; no study order guarantees convergence. Do not treat all runs
-sharing a coarse increment as independent evidence of a resolved force peak.
-
-For fixed-mesh controls, use `case.run(new_directory, mesh_from=existing_run)`.
-This performs a new solve on the saved nodes/elements; it does not reuse old
-predictions. Source input/case hashes must match their result provenance, and
-ordered part names, fixture BREP hashes and mesh-size settings must match the
-new case. Geometry or mesh changes are rejected; material, constraints, contact
-and increments are compiled afresh. The original mesh input/case are copied
-into the new run and retained by the evidence helper. This avoids assuming
-that remeshing with the same requested size creates an identical mesh: the
-historical finite-edge study exposed different node positions with unchanged
-geometry, settings, mesher version and adapter. Compare mesh-refinement runs separately.
-
-Choose relative or absolute change criteria against the decision before repeated
-refinement. A small absolute force change may leave the same first-print decision
-while failing a percentage criterion; record the failure and conditional force
-range, rather than renaming it convergence. Stop when additional precision cannot
-change the next action, keeping unresolved numerical limits separate from
-material/friction uncertainty. Identify numerical quality screens, provisional
-design targets and evidence-backed physical limits separately: a penetration
-screen is not automatically a measured physical failure boundary. Do not relax
-a screen to make a run pass; document why a revised threshold is sufficient for
-the decision and recheck affected evidence.
-
-A saved frame that rejects the current route can justify stopping before the
-whole path finishes. Continue only when the remaining solve or refinement could
-answer a named diagnostic question. Retain the witness and stop reason; deliberate
-backoff is not a native convergence-limit failure. Report useful tool/debugging
-findings separately from confidence in the object's operation. Established
-benchmarks should run automatically when applicable, without repeating manual
-review of already qualified behavior.
-
-Existing `studies.compare_results` reads completed
-results without rerunning a solver. Local-fixture completion does not establish
-whole-assembly compliance or collision clearance.
 
 ## Result contract
 
