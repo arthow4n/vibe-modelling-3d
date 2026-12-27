@@ -8,12 +8,18 @@ and existing authorization. **No subagents unless explicitly requested.**
 
 ## What would make this worth printing?
 
-Start with [design](.agents/skills/cadquery-3d-design/SKILL.md) and the
-object's current record. For a clear, simple request, build directly.
-For an open design, **make the part of life that gets easier tangible**.
-If it's picking something up, place the contents and the grip first.
-[Rearranging them](.agents/skills/cadquery-3d-design/references/design-decisions.md#inexpensive-visual-and-form-exploration)
-may do more than adding a mechanism. Try to beat the familiar alternative.
+For a known solution, use [design](.agents/skills/cadquery-3d-design/SKILL.md)
+and the object's record. For a new design, recover the need, measurements,
+constraints and observations first. **What would you make if you had never
+seen the old shape?** Keep earlier solutions available for comparison.
+Respect stopped work and preserve accepted objects.
+
+Make the improvement visible beside the simplest way to do it today.
+See [how people do it](.agents/skills/cadquery-3d-design/references/design-research.md)
+in actual use. Arrange the contents and the hands before adding parts.
+For example, [let a card lift its own edge](model/swatch_palette/README.md).
+Decide what result would change your choice. Test that first and use it
+to build or drop the idea. Keep the useful comparison with the model.
 
 Work out what someone can see, hold and actually drive from the outside.
 Try the whole action through release and putting it away. Let the input

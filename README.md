@@ -9,10 +9,12 @@ design, tests it and brings back the views, files and recommendation.
 
 ## On the bench
 
-**Travel case.** The recessed lock printed correctly and failed in the
-hand. A new design is exploring a single swing-over bail so a broad face
-takes the push. [Print report](model/dental_travel_case/notes/inset_mini.md#physical-feedback)
-· [Why the previous teeth broke](model/dental_travel_case/notes/matte_rotary.md#user-feedback)
+**Comparing three filament samples.** A first pass left too little room
+for a thumb. [See how the card lifts its own edge](model/swatch_palette/README.md)
+and [compare the alternatives](model/swatch_palette/pickup.svg).
+**Packing for the sink.** Can the brush and tube come out separately?
+Start with the [contents](model/dental_travel_case/notes/README.md#measured-items-and-user-intent)
+and [what happened in use](model/dental_travel_case/notes/m1.md#full-box-print-feedback--2026-10-15).
 
 ### Open 3D reviews from a link
 
@@ -51,6 +53,7 @@ no separate trial applies. [Status definitions](.agents/skills/cadquery-3d-desig
 
 | Model and instructions | Sample | Finished object | Decision | Files |
 | --- | --- | --- | --- | --- |
+| [Swatch palette](model/swatch_palette/README.md) | No | No | Three cards side by side. Press one to reach under its edge. | [Pickup comparison](model/swatch_palette/pickup.svg) · [Sizing](model/swatch_palette/sizing.py) |
 | [Dental travel case](model/dental_travel_case/README.md) | Failed hand trial | On hold | Do not print the inset design. The slider was unusable. The older rotary teeth broke. | [Failure](model/dental_travel_case/notes/inset_mini.md#physical-feedback) · [Credits](model/dental_travel_case/notes/provenance.md) |
 | [Pixel 11 Pro XL case V10](model/pixel_11_pro_xl_case/README.md) | V9 PETG tested | V10 unknown | Check the TPU socket and PETG lock together first. | [Socket STEP](model/pixel_11_pro_xl_case/covered_trial.step) [STL](model/pixel_11_pro_xl_case/covered_trial.stl) · [Lock STEP](model/pixel_11_pro_xl_case/covered_pair.step) [STL](model/pixel_11_pro_xl_case/covered_pair.stl) · [Credits](model/pixel_11_pro_xl_case/README.md#attribution) |
 | [U-lock rings](model/biltema_lock_ring/README.md) | 8.5 mm worked | 8.3 mm unknown | Preserve full lock travel. Avoid the tight 8.8 mm grip. | [8.5 STEP](model/biltema_lock_ring/grip_85.step) [STL](model/biltema_lock_ring/grip_85.stl) · [8.3 STEP](model/biltema_lock_ring/grip_83.step) [STL](model/biltema_lock_ring/grip_83.stl) · [Credits](model/biltema_lock_ring/README.md#attribution) |

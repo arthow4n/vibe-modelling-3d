@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1214" height="556" viewBox="0 0 1214 556" role="img" aria-labelledby="title description">
+<title id="title">Picking up a two millimetre swatch</title>
+<desc id="description">Three side views at one scale. A round thumb gauge cannot slide underneath a card on a desk. An open shelf gives room. Pressing the back of the card tips its front up, giving access on a lower shelf.</desc>
+<rect width="1214" height="556" rx="16" fill="#f2f3ed"/>
+<g fill="#183737" font-family="system-ui, sans-serif">
+<text x="34" y="61" font-size="33" font-weight="680" letter-spacing="-.8">How do you lift one card out of a row?</text>
+<text x="1180" y="60" font-size="17" text-anchor="end">Side view &#183; same scale</text>
+<g transform="translate(32 100)">
+<rect width="374" height="366" rx="14" fill="#ffffff"/>
+<text x="22" y="38" font-size="21" font-weight="650">A &#160; On the desk</text>
+<g transform="translate(44 248) scale(4.5 -4.5)" stroke-linejoin="round">
+<path fill="#d0d9d4" d="M-5 0h76v-2h-76z"/>
+
+
+<g transform="rotate(0 17.5 0)"><path fill="#cf5c34" d="M0 0h50a2 2 0 0 1-2 2H2Z"/></g>
+<circle cx="60.8" cy="10.5" r="10.5" fill="#f3c088" stroke="#a1572d" stroke-width=".3"/>
+<path fill="none" stroke="#844520" stroke-width=".55" d="M65.8 10.5h-10m3 2.5-3-2.5 3-2.5"/>
+
+</g>
+<text x="22" y="302" font-size="22" font-weight="650">No room below</text>
+<text x="22" y="331" font-size="17">Slide the card to an edge first.</text>
+</g>
+<g transform="translate(420 100)">
+<rect width="374" height="366" rx="14" fill="#ffffff"/>
+<text x="22" y="38" font-size="21" font-weight="650">B &#160; Straight shelf</text>
+<g transform="translate(44 248) scale(4.5 -4.5)" stroke-linejoin="round">
+<path fill="#d0d9d4" d="M-5 0h76v-2h-76z"/>
+<path fill="#155c5b" d="M-3 0V22.2H17.5V22.2H31V0Z"/>
+<path fill="#20726c" d="M-3 0V22.2H17.5V0Z"/>
+
+<g transform="rotate(0 17.5 22.2)"><path fill="#cf5c34" d="M0 22.2h50a2 2 0 0 1-2 2H2Z"/></g>
+<circle cx="44" cy="11.7" r="10.5" fill="#f3c088" stroke="#a1572d" stroke-width=".3"/>
+<path fill="none" stroke="#844520" stroke-width=".55" d="M49 11.7h-10m3 2.5-3-2.5 3-2.5"/>
+
+</g>
+<text x="22" y="302" font-size="22" font-weight="650">22.2 mm seat</text>
+<text x="22" y="331" font-size="17">Enough for a straight pickup.</text>
+</g>
+<g transform="translate(808 100)">
+<rect width="374" height="366" rx="14" fill="#e4f2ef"/>
+<text x="22" y="38" font-size="21" font-weight="650">C &#160; Press to pick up</text>
+<g transform="translate(44 248) scale(4.5 -4.5)" stroke-linejoin="round">
+<path fill="#d0d9d4" d="M-5 0h76v-2h-76z"/>
+<path fill="#155c5b" d="M-3 0V9.8H17.5V15.4H31V0Z"/>
+<path fill="#20726c" d="M-3 0V9.8H17.5V0Z"/>
+<rect width="50" y="15.4" height="2" fill="none" stroke="#719a94" stroke-dasharray="1" stroke-width=".28"/>
+<g transform="rotate(18.66 17.5 15.4)"><path fill="#cf5c34" d="M0 15.4h50a2 2 0 0 1-2 2H2Z"/></g>
+<circle cx="45.97" cy="13.93" r="10.5" fill="#f3c088" stroke="#a1572d" stroke-width=".3"/>
+<path fill="none" stroke="#844520" stroke-width=".55" d="M50.97 13.93h-10m3 2.5-3-2.5 3-2.5"/>
+<circle cx="7" cy="22.41" r="8" fill="#f3c088" stroke="#a1572d" stroke-width=".3"/>
+<path transform="translate(7 22.41)" fill="none" stroke="#844520" stroke-width=".55" d="M0 4v-8m-2.5 3 2.5-3 2.5 3"/>
+<circle cx="17.5" cy="15.4" r="1.15" stroke="#125250" stroke-width=".4" fill="white"/>
+</g>
+<text x="22" y="302" font-size="22" font-weight="650">15.4 mm seat</text>
+<text x="22" y="331" font-size="17">3 mm down gives 10.4 mm of lift.</text>
+</g>
+<text x="34" y="505" font-size="17">A 21 mm round gauge reaches 6 mm under the edge in B and C. The white dot marks where C rocks.</text>
+<text x="34" y="532" font-size="17">At 11.6 mm, the first tipping seat left the gauge 1.30 mm into the desk in the sliding trial. C leaves 1.17 mm clear.</text>
+</g>
+</svg>
