@@ -152,6 +152,9 @@ includes the retained directory (with any second slice under `support_probe/`),
 and on error the message gives its location.
 Otherwise G-code, logs, `result.json`, effective settings and intermediate files
 are deleted automatically.
+For a consequential local feature on a centred STL you can
+[overlay the primary paths on the mesh](../../../cad_inspection/README.md#compare-a-slice-with-the-exported-wall)
+from the retained run.
 
 Exit 0 means no automated review condition was found. Exit 2 means Orca reported
 a notice or the support probe needs review. Exit 1 means the primary review

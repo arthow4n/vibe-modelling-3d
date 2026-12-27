@@ -612,6 +612,7 @@ def review(model, printer, process, filament, *, placement, keep_run=False, reus
                 cache.store(key,json.dumps(report).encode())
             if keep_run:
                 report["kept_run_directory"] = str(run_dir)
+                report["primary_gcode_sha256"] = {p.name: digest(p) for p in run_dir.glob("plate_*.gcode")}
                 (run_dir / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
             return report
         except Exception as exc:
@@ -699,7 +700,7 @@ def emit_report(report, args):
         if "slice" in report:
             output["slice"] = {key: report["slice"][key] for key in
                                ("ok", "message", "review_required", "support_probe", "log_notices",
-                                "plate_estimates", "reused", "identity", "setup_selection")
+                                "plate_estimates", "reused", "identity", "setup_selection", "kept_run_directory")
                                if key in report["slice"]}
         if args.report and not any(error.get("stage") == "report" for error in report.get("errors", [])):
             output["report_path"] = str(args.report)

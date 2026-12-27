@@ -305,6 +305,39 @@ units/frames and anatomy/proxy provenance in the object adapter. This renderer
 does not import MuJoCo/MyoSim, validate a grasp or replace native collision checks.
 Existing simulator outline/deformation plots remain appropriate.
 
+## Compare a slice with the exported wall
+
+When a spring root, skin or small gap drives the decision, compare it in the
+same coordinates as the exported STL. Keep the primary slice once with
+[`--slice-keep-run --summary`](../.agents/skills/orca-slicer-printability/SKILL.md#run-the-review).
+Pass `slice.kept_run_directory` to a scratch script via `./execute.py script.py RUN`.
+Place the vertical cut across the feature using two XY points and a height
+range in **STL millimetres**, before bed placement. For example, on the
+[A16 cup](../model/tpu_damping_box/README.md#ordinary-classic-repair--r2)
+the following window shows whether both skins exist.
+
+```python
+from pathlib import Path
+import sys
+from cad_inspection import slice_section
+from cad_inspection.render import png
+
+svg, data = slice_section(sys.argv[1], start_mm=(2.3, 22.2), end_mm=(5.3, 22.2),
+                          z_mm=(8.2, 11.8))
+Path(sys.argv[1], "section.png").write_bytes(png(svg))
+```
+
+The outline comes from the kept mesh. `data["bands"]` contains the clipped
+nominal path spans measured from the first point, grouped by height and role.
+For raw paths in bed coordinates use [manufacturing](../physical_analysis/README.md#sliced-manufacturing-paths).
+Check nearby cuts if one crosses a seam or touches an edge. A single section
+cannot establish continuity, sag or bonding.
+
+Use one centred, unscaled STL, Q2C linear planar moves, one material and
+no raft or Z offset. The overlay checks both file hashes and the translated
+footprint against the primary plate. It excludes the separate support probe.
+Rerun an old slice if the retained hashes are missing.
+
 ## Identity and qualification
 
 `--reuse` retains lazy results only under the evaluator's existing deterministic,

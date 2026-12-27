@@ -5,7 +5,6 @@ metadata, not measured polymer or material-property evidence. The reviewed
 profiles use linear moves, absolute XYZ and relative E; other modes fail.
 """
 from pathlib import Path
-import re
 import math
 
 
@@ -66,33 +65,92 @@ def orca_linear_paths(path, *, spatial=False):
     each stroke. Spatial records are for rising paths, not section_coverage.
     """
     with Path(path).open() as stream:
-        yield from _linear_paths(stream,spatial=spatial)
+        for x,y,z,nx,ny,nz,width,role,_ in _deposits(stream):
+            yield (x,y,z,nx,ny,nz,width,role) if spatial else (x,y,nx,ny,nz,width,role)
 
 
-def _linear_paths(stream, *, spatial=False):
-    x=y=z=0.
-    width=.42
+def _deposits(stream):
+    x=y=z=width=height=None
     role=''
     started=False
-    absolute=True
-    relative_e=True
+    absolute=relative_e=None
     for line in stream:
-        line=line.rstrip('\r\n')
+        line=line.strip()
         if line.startswith(';LAYER_CHANGE'):
             started=True
-        if line.startswith(';TYPE:'): role=line[6:]
+            height=None
+        if line.startswith(';TYPE:'): role=line[6:].strip()
         if line.startswith(';WIDTH:'): width=float(line[7:])
-        command=line.split(';',1)[0].strip()
-        opcode=command.split(' ',1)[0]
+        if line.startswith(';HEIGHT:'): height=float(line[8:])
+        words=line.split(';',1)[0].split()
+        if not words: continue
+        opcode=words[0].upper()
         if opcode=='G90': absolute=True
         if opcode=='G91': absolute=False
         if opcode=='M83': relative_e=True
         if opcode=='M82': relative_e=False
-        if started and (not absolute or not relative_e or opcode in ('G2','G3')):
-            raise ValueError('Local path review requires linear moves, absolute XYZ and relative E')
+        if opcode=='G20' or (started and (not absolute or not relative_e or
+                (opcode.startswith('G') and opcode not in ('G0','G1','G4','G21','G90','G92')))):
+            raise ValueError('Local path review requires mm, linear moves, absolute XYZ and relative E')
+        if opcode=='G92' and any(t[0].upper() in 'XYZ' for t in words[1:]):
+            raise ValueError('Local path review cannot follow XYZ resets')
         if opcode not in ('G0','G1'): continue
-        args={k:float(v) for k,v in re.findall(r'([XYZE])(-?(?:\d+(?:\.\d*)?|\.\d+))',command)}
+        args={}
+        for word in words[1:]:
+            axis=word[0]
+            if axis not in 'XYZEF' or axis in args:
+                raise ValueError('Expected distinct uppercase XYZE arguments and optional feed rate')
+            args[axis]=float(word[1:])
+            if not math.isfinite(args[axis]):
+                raise ValueError('Non-finite move')
+        if not absolute:
+            # Startup can jog in relative mode. Wait for the next absolute placement.
+            if 'X' in args: x=None
+            if 'Y' in args: y=None
+            if 'Z' in args: z=None
+            continue
         nx,ny,nz=args.get('X',x),args.get('Y',y),args.get('Z',z)
         if started and args.get('E',0)>0 and (nx!=x or ny!=y) and role!='Custom':
-            yield (x,y,z,nx,ny,nz,width,role) if spatial else (x,y,nx,ny,nz,width,role)
+            if None in (x,y,z,nx,ny,nz,width) or width<=0 or not math.isfinite(width) or not role:
+                raise ValueError('Missing absolute position, role or positive Orca path width')
+            yield x,y,z,nx,ny,nz,width,role,height
         x,y,z=nx,ny,nz
+
+
+def path_section(path, *, start_mm, end_mm, z_mm):
+    """Cut through nominal Orca paths along a line in bed XY, clipped to a Z range.
+
+    Horizontal intervals are distances from start_mm. The heights are the
+    extrusion comments at the moves, not the spacing of nonempty layers.
+    The returned bands approximate extrusion envelopes, not deposited shapes.
+    """
+    x0,y0=start_mm
+    x1,y1=end_mm
+    lo,hi=z_mm
+    length=math.hypot(x1-x0,y1-y0)
+    if not all(map(math.isfinite,(x0,y0,x1,y1,lo,hi,length))) or not length or hi<=lo:
+        raise ValueError('Use a finite nonzero XY cut and increasing Z limits')
+    u,v=(x1-x0)/length,(y1-y0)/length
+    layers={}
+    seen=False
+    with Path(path).open() as stream:
+        for x,y,z,a,b,w,width,role,height in _deposits(stream):
+            seen=True
+            if z!=w or height is None or height<=0 or not math.isfinite(height):
+                raise ValueError('Section needs planar strokes with positive reported heights')
+            if w<=lo or w-height>=hi: continue
+            # Rotate into the same local section as section_coverage.
+            i,j=v*(x-x0)-u*(y-y0),v*(a-x0)-u*(b-y0)
+            if min(i,j)>width/2+1e-10 or max(i,j)<-width/2-1e-10: continue
+            s,t=u*(x-x0)+v*(y-y0),u*(a-x0)+v*(b-y0)
+            kind=('auxiliary' if role.startswith(('Support','Brim','Skirt','Wipe','Ironing'))
+                  else 'bridge' if 'bridge' in role.lower() else 'part')
+            layers.setdefault((w,height,kind),[]).append((i,s,j,t,w,width,kind))
+    if not seen:
+        raise ValueError('No Orca layer strokes found')
+    bands=[]
+    for (z,h,kind),paths in sorted(layers.items()):
+        spans=section_coverage(paths,x_mm=0,z_mm=z,span_mm=(0,length))['intervals_mm']
+        if spans:
+            bands.append(dict(kind=kind,z_mm=(max(z-h,lo),min(z,hi)),intervals_mm=spans))
+    return bands

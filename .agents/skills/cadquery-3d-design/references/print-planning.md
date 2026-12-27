@@ -49,8 +49,8 @@ socket up helped its finish. The underside and seat then needed attention.
 
 Use CAD for dimensions. Slice early if wall generation, bridges, support,
 seams or fill could invalidate the concept. Use the actual settings and
-[shared Orca path reader](../../../../physical_analysis/manufacturing.py)
-where applicable. Tie a local check to the correct plate transform, layer,
+[compare the sliced paths to the mesh](../../../../cad_inspection/README.md#compare-a-slice-with-the-exported-wall)
+where useful. Tie a local check to the correct plate transform, layer,
 role and part. Include a known bad condition if practical. Keep geometry,
 path existence and actual deposited strength separate.
 

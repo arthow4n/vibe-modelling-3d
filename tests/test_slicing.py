@@ -171,6 +171,8 @@ class ReviewTests(unittest.TestCase):
                 self.assertTrue((kept / "support_probe" / "plate_1.gcode").is_file())
                 self.assertTrue((kept / "summary.json").is_file())
                 self.assertEqual(json.loads((kept / "summary.json").read_text())["kept_run_directory"], str(kept))
+                from execution.identity import digest
+                self.assertEqual(result["primary_gcode_sha256"], {"plate_1.gcode": digest(kept / "plate_1.gcode")})
                 self.assertFalse(result["support_probe"]["generated"])
                 self.assertFalse(result["review_required"])
             finally:

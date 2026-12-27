@@ -1,4 +1,4 @@
-from physical_analysis.manufacturing import orca_linear_paths,section_coverage
+from physical_analysis.manufacturing import orca_linear_paths, path_section, section_coverage
 import math
 import pytest
 
@@ -37,6 +37,35 @@ def test_spatial_paths_keep_spiral_start_z_after_non_deposited_height_change(tmp
 def test_incompatible_path_modes_fail_instead_of_inventing_paths(tmp_path,unsupported):
     p=tmp_path/'slice.gcode';p.write_text(';LAYER_CHANGE\n'+unsupported+'\n')
     with pytest.raises(ValueError): list(orca_linear_paths(p))
+
+
+@pytest.mark.parametrize('bad', [
+    'G92 X10\n;WIDTH:.45', ';WIDTH:nan', ';WIDTH:-.2', '', 'G03 X1 Y2\n;WIDTH:.4',
+    'G20\n;WIDTH:.4', 'G1X1Y2E0.18\n;WIDTH:.4', 'G1 x2 Y1\n;WIDTH:.4'
+])
+def test_paths_do_not_guess_missing_width_or_origin(tmp_path,bad):
+    p=tmp_path/'slice.gcode'
+    p.write_text(f'G90\nM83\nG0 X1 Y2 Z.2\n;LAYER_CHANGE\n;TYPE:Inner wall\n{bad}\nG1 X12 E.1\n')
+    with pytest.raises(ValueError): list(orca_linear_paths(p))
+
+
+def test_vertical_section_follows_the_cut_and_reported_extrusion_heights(tmp_path):
+    p=tmp_path/'slice.gcode'
+    # Two strokes normal to an oblique cut. A skipped Z does not thicken either.
+    p.write_text('G90\nM83\n;LAYER_CHANGE\n;TYPE:Outer wall\n;WIDTH:.5\n;HEIGHT:.2\n'
+                 'G0 X-1 Y7 Z.2\nG1 X7 Y1 E.15\n;LAYER_CHANGE\n;HEIGHT:.4\n'
+                 'G0 X2 Y11 Z.6\n;TYPE:Bridge\n;HEIGHT:.25\nG1 X10 Y5 E.15\n'
+                 'G0 X2 Y11\n;TYPE:Support interface\nG1 X10 Y5 E.15\n')
+    rows=path_section(p,start_mm=(0,0),end_mm=(9,12),z_mm=(.1,.55))
+    assert [r['kind'] for r in rows]==['part','auxiliary','bridge']
+    for row,at,z in zip(rows,[5,10,10],[(.1,.2),(.35,.55),(.35,.55)]):
+        assert row['z_mm']==pytest.approx(z)
+        assert row['intervals_mm'][0]==pytest.approx((at-.25,at+.25))
+    opts=dict(start_mm=(0,0),end_mm=(9,12),z_mm=(0,1))
+    before=p.read_text()
+    for bad in [before.replace(';HEIGHT:.2\n',''),before.replace('X10 Y5 E','X10 Y5 Z.7 E'),'']:
+        p.write_text(bad)
+        with pytest.raises(ValueError): path_section(p,**opts)
 
 
 def test_section_unions_duplicate_strokes_and_keeps_real_gap():

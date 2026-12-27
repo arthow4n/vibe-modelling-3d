@@ -964,6 +964,15 @@ load path, not replace CAD contacts, a needed nonlinear solve or tactile testing
 
 ### Sliced manufacturing paths
 
+For a vertical cut through the part, use the
+[registered section](../cad_inspection/README.md#compare-a-slice-with-the-exported-wall)
+in STL coordinates or `physical_analysis.manufacturing.path_section(path,
+start_mm=(x0,y0), end_mm=(x1,y1), z_mm=(z0,z1))` in bed coordinates.
+The latter groups planar Orca paths by extrusion height and layer Z, keeping
+bridge and auxiliary paths separate. It clips nominal widths to the requested
+line and heights to the requested Z window. Empty space between layers stays
+empty. Use spatial records for changing Z during extrusion.
+
 For a mechanical assumption that depends on actual sliced solidity or support
 placement, `physical_analysis.manufacturing.orca_linear_paths(path)` yields
 linear deposited segments with Orca's width/role metadata for consequential
