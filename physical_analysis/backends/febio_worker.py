@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 import numpy as np
 from importlib.metadata import version as package_version
 from ..results import AnalysisResult
-from .worker import compile_case
+from .worker import compile_case, motion_complete, motion_force
 
 
 def add(parent, tag, value=None, **attributes):
@@ -85,6 +85,16 @@ def compile_xml(case, directory, meshes, nodes, selections):
         curve=add(curves,'load_controller',id=curve_id,type='loadcurve')
         add(curve,'interpolate','LINEAR');points=add(curve,'points')
         for t,v in c.get('progress') or ((0,0),(1,1)):add(points,'pt',f'{t},{v}')
+    if knots := case.get('motion_knots'):
+        # A load controller on dtmax supplies FEBio's must points.
+        dtmax = stepper.find('dtmax')
+        dtmax.text='0'
+        dtmax.set('lc',str(len(curves)+1))
+        curve=add(curves,'load_controller',id=len(curves)+1,type='loadcurve')
+        add(curve,'interpolate','LINEAR')
+        points=add(curve,'points')
+        for t in (0, *knots, 1):
+            add(points,'pt',f"{t},{case['max_increment']}")
     contacts=ET.Element('Contact')
     for i,c in enumerate(case['contacts']):
         for side in ('slave','master'):
@@ -177,13 +187,9 @@ def summarize(directory,case,meshes,selections):
             values=sel['displacement_mm'];total=np.sum([rf[n] for n in sel['nodes']],axis=0)
             reactions[name]=[float(v) if values[d] is not None else 0 for d,v in enumerate(total)]
             prescribed.update((n,d) for n in sel['nodes'] for d,v in enumerate(values) if v is not None)
-            motion=np.array([v or 0 for v in values])
-            if np.linalg.norm(motion)>0:
-                sign=1
-                if sel.get('progress'):
-                    a,b=next(((a,b) for a,b in zip(sel['progress'],sel['progress'][1:]) if time<=b[0]+1e-9))
-                    sign=np.sign(b[1]-a[1])
-                motion_forces[name]=float(sign*np.dot(total,motion)/np.linalg.norm(motion))
+            force = motion_force(name, sel, time, us, total)
+            if force is not None:
+                motion_forces[name] = force
         gaps=[];areas=[]
         for frames,primary in contact_frames:
             t,crs=next(frames)
@@ -306,12 +312,12 @@ def main(directory, *, postprocess_only=False):
             r.errors.append(f'FEBio failed or did not finish (exit {code}); see solver.log')
         else:
             r.metrics,r.history=summarize(directory,case,meshes,selections)
-            r.metrics['path_completed']=True
+            r.metrics['path_completed'] = motion_complete(r, case)
             if r.metrics['max_penetration_mm']>min((c['penetration_limit_mm'] for c in case['contacts']),default=math.inf):
                 r.status='quality_failed';r.errors.append('FEBio contact penetration exceeds the recorded limit')
             elif r.metrics['max_force_balance_relative']>.01:
                 r.status='quality_failed';r.errors.append('FEBio force balance exceeds 1%')
-            else:
+            elif r.metrics['path_completed']:
                 r.status='completed_with_warnings' if r.warnings else 'completed';r.completed=True
     except Exception as exc:r.errors.append(f'{type(exc).__name__}: {exc}')
     r.artifacts=dict(input='analysis.feb',solver_log='solver.log',raw_results='nodes.txt')

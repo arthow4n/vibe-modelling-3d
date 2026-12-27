@@ -14,6 +14,7 @@ import tempfile
 
 from .case import AnalysisCase, Region, positive
 from .materials import Material
+from .motion import TIME_ROUNDING, missed_motion_knots, progress_at
 from .results import AnalysisResult
 from .screening import rectangular_cantilever
 
@@ -236,7 +237,10 @@ class StructuralQuestion:
             balance_source = 'computed_from_retained_reactions'
         balance_ok = balance is not None and math.isfinite(balance) and balance <= .01
         solver_completed = bool(r.history and abs(r.history[-1]['load_fraction']-1) <= 1e-6)
-        adequate = r.completed and solver_completed and balance_ok
+        # A retained result can reach the last pose while skipping the turn.
+        motions = [self.motion, *(p.motion for p in getattr(self, 'mating_parts', ()))]
+        missing = missed_motion_knots((m.progress for m in motions if m), r.history)
+        adequate = r.completed and solver_completed and balance_ok and not missing
         strain = m.get('max_strain_by_part', {}).get(self.part_name)
         adequate = adequate and strain is not None and math.isfinite(strain)
         if self.motion:
@@ -254,7 +258,7 @@ class StructuralQuestion:
             screens['local_solid_paths'] = False
         all_screens = [strain_pass, *screens.values()]
         r.metrics['question'] = dict(operation_completed=r.completed,
-            solver_completed=solver_completed, evidence_method='numerical',
+            solver_completed=solver_completed, evidence_method='numerical', missing_motion_knots=missing,
             numerical_evidence_adequate=bool(adequate),
             peak_actuation_force_N=m.get('peak_motion_force_N', {}).get(self.motion.name) if self.motion else None,
             peak_strain=strain, peak_strain_location_mm=(m.get('max_strain_element_centroid_mm')
@@ -462,14 +466,12 @@ class SnapFitQuestion(ContactQuestion):
         directional_forces = {}
         for part in self.mating_parts:
             motion = part.motion
-            points = motion.progress or ((0,0),(1,1))
             groups = {'forward': [], 'reverse': []}
             for frame in h:
-                a,b = next(((a,b) for a,b in zip(points,points[1:])
-                            if frame['load_fraction'] <= b[0]+1e-9), (points[-2],points[-1]))
+                _, rate = progress_at(motion.progress, frame['load_fraction'], rounding=TIME_ROUNDING)
                 value = frame.get('motion_force_N',{}).get(motion.name)
-                if value is not None and b[1] != a[1]:
-                    groups['forward' if b[1] > a[1] else 'reverse'].append(abs(value))
+                if value is not None and rate:
+                    groups['forward' if rate > 0 else 'reverse'].append(abs(value))
             directional_forces[motion.name] = {name:max(values) if values else None for name,values in groups.items()}
         q.update(numerical_evidence_adequate=passage, contact_quality_ok=bool(quality), contact_engaged=engaged,
             contact_passage_established=passage,

@@ -314,17 +314,19 @@ def test_motion_cycle_preserves_contact_then_unloads(tmp_path):
     from dataclasses import replace
     c=contact_case()
     c.contacts[0]=replace(c.contacts[0],discretization='surface_to_surface')
-    c.constraints[-1]=replace(c.constraints[-1],displacement_mm=(0,0,-.02),progress=((0,0),(.5,1),(1,0)))
+    # Between ordinary increments. Sampling only .4 and .5 misses the peak.
+    c.constraints[-1]=replace(c.constraints[-1],displacement_mm=(0,0,-.02),progress=((0,0),(.45,1),(1,0)))
     # Zero-valued DOFs remain compatible with existing constant supports even
     # when the moving constraint has a reversing progress curve.
     c.observe('block',Region.plane('z',4.01),name='top')
     r=c.run(tmp_path/'cycle').require_completed()
+    assert .45 in [h['load_fraction'] for h in r.history]
     assert r.metrics['peak_motion_force_N']['BC2']==pytest.approx(12,rel=.03)
     assert abs(r.metrics['observations']['top']['mean_mm'][2])<1e-8
     assert r.metrics['max_force_balance_relative']<.001
     assert r.history[-1]['max_contact_pressure_MPa']<1e-8
-    assert any(h['motion_force_N']['BC2']>1 for h in r.history if h['load_fraction']<.5)
-    assert any(h['motion_force_N']['BC2']<-1 for h in r.history if .5<h['load_fraction']<.75)
+    assert any(h['motion_force_N']['BC2']>1 for h in r.history if h['load_fraction']<.45)
+    assert any(h['motion_force_N']['BC2']<-1 for h in r.history if .45<h['load_fraction']<.75)
     # Result extraction can be repaired without rerunning this expensive solve.
     # The private recovery path requires byte-identical regenerated input.
     import subprocess
@@ -353,6 +355,45 @@ def test_motion_cycle_preserves_contact_then_unloads(tmp_path):
     for progress in (((0,0),(.5,1)), ((0,1),(1,0)), ((0,0),(.8,1),(.7,0),(1,0))):
         with pytest.raises(ValueError,match='progress'):
             beam().prescribe_motion('beam',displacement_mm=(0,0,1),progress=progress)
+
+
+def test_staggered_strokes_preserve_other_motions_and_ramp_loads(tmp_path):
+    """A full press between .4 and .5 should not disappear or reset the load."""
+    c = AnalysisCase('staggered', nonlinear=True)
+    curves = [((0,0), (.42,0), (.45,1), (.48,0), (1,0)),
+              ((0,0), (1/3,-1), (.55,0), (1,1)), None]
+    for i in range(4):
+        part = f'bar{i}'
+        bar = cq.Workplane().box(5,1,1,centered=False).translate((0,3*i,0))
+        c.add_part(part, bar, material=MATERIAL, mesh_size_mm=1)
+        c.fix(part, Region.plane('x',0), name=f'root{i}')
+        tip = Region.plane('x',5)
+        if i < 3:
+            c.prescribe_motion(part, tip, displacement_mm=(.02,None,None), progress=curves[i])
+            c.observe(part, tip, name=part)
+        else:
+            c.apply_force(part, tip, force_N=(2,0,0))
+    r = c.run(tmp_path/'staggered').require_completed()
+    def at(t, part):
+        frame = next(h for h in r.history if abs(h['load_fraction']-t) < 5e-8)
+        return frame['observations'][part]['mean_mm'][0]
+    assert [at(t,'bar0') for t in (.42,.45,.48)] == pytest.approx([0,.02,0])
+    assert [at(t,'bar1') for t in (1/3,.55,1)] == pytest.approx([-.02,0,.02])
+    for frame in r.history:
+        t = frame['load_fraction']
+        assert frame['observations']['bar2']['mean_mm'][0] == pytest.approx(.02*t, abs=1e-8)
+        assert frame['reactions_N']['root3'][0] == pytest.approx(-2*t, abs=1e-5)
+
+
+def test_a_saved_time_alone_cannot_prove_driver_travel():
+    from physical_analysis.backends.worker import motion_force
+    c = dict(nodes=[1,2], displacement_mm=(1,None,0), progress=((0,0),(2/3,1),(1,0)))
+    nodes = {1:[1,3,0], 2:[1,0,0]}
+    # Rounded up in the .dat file. The projection still uses the incoming leg.
+    assert motion_force('tip',c,.6666667,nodes,[2,4,0]) == 2
+    nodes[2][0] = .99
+    with pytest.raises(ValueError,match='motion tip differs'):
+        motion_force('tip',c,.6666667,nodes,[2,4,0])
 
 
 def test_fortran_three_digit_exponents_preserve_fields(tmp_path):

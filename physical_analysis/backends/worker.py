@@ -12,6 +12,7 @@ from importlib.metadata import version as package_version
 from execution.telemetry import operation
 from execution.process import run as run_command
 from ..results import AnalysisResult
+from ..motion import TIME_ROUNDING, missed_motion_knots, progress_at
 
 
 def chunks(values, count=12):
@@ -82,14 +83,21 @@ def compile_case(case, directory, *, expected_input_sha256=None):
                  f'*SOLID SECTION,ELSET=P{i},MATERIAL=M{i}']
     deck+=['*NSET,NSET=ALLN']+chunks(list(nodes))
     deck+=['*ELSET,ELSET=ALLE']+chunks(list(elements))
+    # End a step at every input change. *TIME POINTS instead of step
+    # boundaries would hide intermediate adaptive increments from the log.
+    # Total time keeps all simultaneous drivers and ordinary loads in phase.
+    knots = case.get('motion_knots', ())
+    default_amplitude = ',AMPLITUDE=RAMP' if knots else ''
+    if knots:
+        deck += ['*AMPLITUDE,NAME=RAMP,TIME=TOTAL TIME', '0.,0.,1.,1.']
     constraints={}; boundary=[]
     for i,c in enumerate(case['constraints']):
         ns=select_nodes(c['selection'],meshes)
         name=c['name']
         selections[name]=dict(part=c['selection']['part'],nodes=ns,displacement_mm=c['displacement_mm'],progress=c.get('progress'))
         if c.get('progress'):
-            deck += [f'*AMPLITUDE,NAME=A{i}']+[f'{t:.12g},{v:.12g}' for t,v in c['progress']]
-        boundary.append('*BOUNDARY'+(f',AMPLITUDE=A{i}' if c.get('progress') else ''))
+            deck += [f'*AMPLITUDE,NAME=A{i}'+(',TIME=TOTAL TIME' if knots else '')]+[f'{t:.12g},{v:.12g}' for t,v in c['progress']]
+        boundary.append('*BOUNDARY'+(f',AMPLITUDE=A{i}' if c.get('progress') else default_amplitude))
         deck += [f'*NSET,NSET=BC{i}']+chunks(ns)
         for n in ns:
             for dof,value in enumerate(c['displacement_mm'],1):
@@ -147,16 +155,20 @@ def compile_case(case, directory, *, expected_input_sha256=None):
     solver_parameter = {'default': '', 'iterative_scaling': ',SOLVER=ITERATIVE SCALING',
                         'iterative_cholesky': ',SOLVER=ITERATIVE CHOLESKY'}
     static = '*STATIC' + solver_parameter[linear_solver]
-    deck += ['*STEP'+(',NLGEOM' if case['nonlinear'] else '')+',INC=1000',static,
-             f"{case['max_increment']},1,1e-6,{case['max_increment']}"]+boundary
-    if loads:
-        deck+=['*CLOAD']+[f'{n},{d},{v:.12g}' for (n,d),v in loads.items() if abs(v)>1e-14]
-    deck += ['*NODE PRINT,NSET=ALLN,FREQUENCY=1','U,RF','*EL PRINT,ELSET=ALLE,FREQUENCY=1','S,E']
-    if case['contacts']:
-        deck += ['*CONTACT PRINT,FREQUENCY=1','CDIS,CSTR']
-        if 'mortar' in methods:
-            deck += ['*CONTACT FILE,FREQUENCY=1','CDIS,CSTR']
-    deck += ['*END STEP']
+    for start, end in zip((0, *knots), (*knots, 1)):
+        span = end - start
+        deck += ['*STEP'+(',NLGEOM' if case['nonlinear'] else '')+',INC=1000',static,
+                 f"{min(case['max_increment'], span)},{span},1e-6,{case['max_increment']}"]
+        if start == 0:  # amplitudes, loads, contact and output requests persist
+            deck += boundary
+            if loads:
+                deck+=['*CLOAD'+default_amplitude]+[f'{n},{d},{v:.12g}' for (n,d),v in loads.items() if abs(v)>1e-14]
+            deck += ['*NODE PRINT,NSET=ALLN,FREQUENCY=1','U,RF','*EL PRINT,ELSET=ALLE,FREQUENCY=1','S,E']
+            if case['contacts']:
+                deck += ['*CONTACT PRINT,FREQUENCY=1','CDIS,CSTR']
+                if 'mortar' in methods:
+                    deck += ['*CONTACT FILE,FREQUENCY=1','CDIS,CSTR']
+        deck += ['*END STEP']
     for obs in case['observations']:
         selections['@observe:'+obs['name']]=dict(part=obs['selection']['part'],nodes=select_nodes(obs['selection'],meshes),displacement_mm=(None,None,None))
     input_text='\n'.join(deck)+'\n'
@@ -223,6 +235,33 @@ def tensor(values):
     return np.array([[xx,xy,xz],[xy,yy,yz],[xz,yz,zz]])
 
 
+def motion_force(name, selection, time, displacements, reaction):
+    """Check all prescribed components, then project reaction along the moving axis."""
+    motion = np.array([v or 0 for v in selection['displacement_mm']])
+    curve = selection.get('progress') or ((0, 0), (1, 1))
+    factor, rate = progress_at(curve, time, rounding=TIME_ROUNDING)
+    target = motion*factor
+    # Rounded times affect intermediate targets. At a required turn we
+    # know the exact command, even when the approach was very steep.
+    at_knot = any(abs(time-t) <= TIME_ROUNDING for t, _ in curve)
+    rounding = 1e-8 + abs(motion*rate)*(0 if at_knot else TIME_ROUNDING)
+    fixed = [i for i, v in enumerate(selection['displacement_mm']) if v is not None]
+    actual = np.array([displacements[n] for n in selection['nodes']])
+    if not np.allclose(actual[:, fixed], target[fixed], rtol=1e-6, atol=rounding[fixed]):
+        raise ValueError(f'Prescribed motion {name} differs from nodal output at load fraction {time}')
+    length = np.linalg.norm(motion)
+    if length:
+        return float(np.sign(rate)*np.dot(reaction, motion)/length)
+
+
+def motion_complete(result, case):
+    missed = missed_motion_knots((c.get('progress') for c in case['constraints']), result.history)
+    if missed:
+        result.status = 'quality_failed'
+        result.errors.append(f'No saved position at motion knots {missed}. Repeat the full motion.')
+    return not missed
+
+
 @operation("analysis.extraction")
 def summarize(case, frames, meshes, nodes, elements, selections):
     history=[]; part_for_element={e:name for name,m in meshes.items() for e in m['elements']}
@@ -257,14 +296,9 @@ def summarize(case, frames, meshes, nodes, elements, selections):
                 continue
             total=np.sum([forces[n] for n in sel['nodes']],axis=0)
             reactions[name]=[float(v) if sel['displacement_mm'][d] is not None else 0.0 for d,v in enumerate(total)]
-            motion=np.array([v or 0 for v in sel['displacement_mm']])
-            if np.linalg.norm(motion)>0:
-                direction=1
-                if sel.get('progress'):
-                    points=sel['progress']
-                    a,b=next(((a,b) for a,b in zip(points,points[1:]) if time<=b[0]+1e-9),(points[-2],points[-1]))
-                    direction=float(np.sign(b[1]-a[1]))
-                motion_forces[name]=direction*float(np.dot(total,motion)/np.linalg.norm(motion))
+            force = motion_force(name, sel, time, us, total)
+            if force is not None:
+                motion_forces[name] = force
         max_displacement=max(float(np.linalg.norm(u)) for u in us.values())
         strain_rows=np.asarray(frame['strains'])
         values=strain_rows[:,2:]
@@ -407,7 +441,7 @@ def main(directory, *, postprocess_only=False):
                 result.errors.append(f'Contact penetration exceeds {limit:g} mm; refine increments/mesh/contact penalty')
             elif result.metrics['max_force_balance_relative']>.01:
                 result.errors.append('Force balance residual exceeds 1% at a saved increment')
-            else:
+            elif motion_complete(result, case):
                 result.completed=True
                 result.status='completed_with_warnings' if result.warnings else 'completed'
     result.write(directory/'answer.json')

@@ -1,14 +1,35 @@
-"""Sampled CAD preflight for prescribed whole-part rigid translations.
-
-These parts cannot deform to resolve mutual overlap. Partial-region constraints
-and flexible parts are outside scope; this is not continuous collision proof.
-"""
+"""Piecewise translations shared by CAD preflight, solvers and saved evidence."""
 from itertools import combinations
 import math
 from .case import positive
 
 
+# CalculiX .dat prints seven significant figures on the unit interval.
+TIME_ROUNDING = 5.1e-8
+
+
+def motion_knots(curves):
+    """Interior times at which an input can stop, reverse or change its rate."""
+    return sorted({float(t) for curve in curves if curve for t, _ in curve[1:-1]})
+
+
+def missed_motion_knots(curves, history):
+    return [t for t in motion_knots(curves)
+            if not any(abs(frame['load_fraction']-t) <= TIME_ROUNDING for frame in history)]
+
+
+def progress_at(curve, time, *, rounding=0.):
+    """Translation multiplier and signed rate. A turn belongs to the incoming leg."""
+    points = curve or ((0, 0), (1, 1))
+    for (a, x), (b, y) in zip(points, points[1:]):
+        if a-rounding <= time <= b+rounding:
+            rate = (y-x)/(b-a)
+            return (y if abs(time-b) <= rounding else x+rate*(time-a)), rate
+    raise ValueError(f'Load fraction {time} is outside the motion curve')
+
+
 def rigid_driver_clearance(case, *, max_relative_step_mm=.25, volume_tolerance_mm3=1e-7):
+    """Sampled mutual overlap of whole-part drivers only. Excludes flexible parts."""
     positive(max_relative_step_mm,'Rigid motion sample step')
     positive(volume_tolerance_mm3,'Rigid overlap tolerance')
     drivers={}
@@ -28,14 +49,7 @@ def rigid_driver_clearance(case, *, max_relative_step_mm=.25, volume_tolerance_m
             shape, = part.cad_shape().Solids()
             drivers[name]=(shape,axes)
     def position(axes,t):
-        result=[]
-        for value,progress in axes:
-            multiplier=progress[-1][1]
-            for (t0,v0),(t1,v1) in zip(progress,progress[1:]):
-                if t<=t1:
-                    multiplier=v0+(v1-v0)*(t-t0)/(t1-t0);break
-            result.append(value*multiplier)
-        return result
+        return [value*progress_at(progress,t)[0] for value,progress in axes]
     pairs=[]
     for first,second in combinations(drivers,2):
         a,aa=drivers[first];b,ba=drivers[second]
@@ -47,7 +61,8 @@ def rigid_driver_clearance(case, *, max_relative_step_mm=.25, volume_tolerance_m
             rel1=[x-y for x,y in zip(position(aa,t1),position(ba,t1))]
             travel=math.dist(rel0,rel1);moving|=travel>1e-12
             n=max(1,math.ceil(travel/max_relative_step_mm))
-            times.update(t0+(t1-t0)*i/n for i in range(n+1))
+            times.add(t1)
+            times.update(t0+(t1-t0)*i/n for i in range(1,n))
         if not moving: continue
         hit=None;minimum_gap=math.inf
         for t in sorted(times):

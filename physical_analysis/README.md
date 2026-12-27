@@ -520,24 +520,34 @@ capability. Keep those historical results and reassess consequential motion
 resolution instead of silently relabelling their predictions.
 Check engagement, penetration, force balance, mesh sensitivity and penalty
 sensitivity before using its numbers. No geometry is silently adjusted to close
-gaps. Loads retain one proportional static ramp. A translation can instead follow a
-piecewise-linear progress curve in the same nonlinear step:
+gaps. Loads retain one proportional static ramp. A translation can follow a
+piecewise-linear progress curve in the same solve.
 
 ```python
 case.prescribe_motion('obstacle', displacement_mm=(-8, 0, 0), name='drive',
                       progress=((0, 0), (.5, 1), (1, 0)))
 ```
 
-Each pair is normalized time and multiplier of the reference translation.
-Times must increase from `(0, 0)` through time 1; the curve can reverse or pause.
-This example drives 8 mm and returns, retaining contact/deformation in one solve.
-It is a quasi-static path, not elapsed seconds, dynamics or a fatigue cycle model.
-The solver samples converged increments; a progress knot is not guaranteed to be
-an output frame. Check actual motion, contact passage and increment sensitivity.
-During a pause the projected motion force is zero; reaction vectors still report
-holding forces. At a knot the signed projection uses the incoming segment.
-Multiple steps, rotations, friction, rigid-body joints, contact activation changes
-and self-contact remain unsupported.
+Each pair gives normalized progress and a multiplier of the translation.
+Times increase from `(0, 0)` through time 1. This drives 8 mm and returns
+while retaining deformation and contact history. These are quasi-static
+positions. They say nothing about elapsed seconds, impact or fatigue.
+
+**Make the important positions explicit.** An entire press and release
+between 0.4 and 0.5 can disappear even in a converged solve. Include a point
+at a required travel or contact transition, even on a straight ramp. New
+adaptive solves land on the combined times of all motion curves. CalculiX
+ends a step at each turn, with all loads and motions on the same total
+time scale. FEBio uses mandatory time points. Leave at least `1e-6` between
+distinct times. Both check recorded times and prescribed node displacements.
+For older runs check `question.missing_motion_knots`. Re-extracting saved
+fields can expose a missed stroke. It cannot supply the missing evidence.
+
+Still check contact passage and increment sensitivity **between** those
+positions. The signed force uses the incoming direction at a turn. During
+a pause look at the reaction vectors for holding force. Arbitrary load steps,
+rotations, friction, rigid-body joints, contact activation changes and
+self-contact remain outside these structural adapters.
 
 ### Optional lower-memory CalculiX linear solve
 

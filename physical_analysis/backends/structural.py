@@ -9,6 +9,7 @@ import signal
 import subprocess
 import sys
 from ..results import AnalysisResult
+from ..motion import motion_knots
 from execution.telemetry import operation, child_environment
 from execution.resources import lease as resource_lease
 from execution.lifecycle import wait as wait_owned, terminate, process_identity
@@ -160,6 +161,13 @@ class CalculixBackend:
                 mesh_min_size_mm=part.mesh_min_size_mm,
                 mesh_curvature_points=part.mesh_curvature_points))
         self.configure_request(request)
+        # IPC already aligns its uniform grid. An explicit field lets recovery
+        # regenerate older adaptive decks byte for byte before checking coverage.
+        knots = motion_knots(c.progress for c in case.constraints)
+        if knots and 'ipc' not in request:
+            if min(b-a for a, b in zip([0]+knots, knots+[1])) < 1e-6-1e-14:
+                raise ValueError('Motion knots closer than the native minimum step. Rescale the progress curve.')
+            request['motion_knots'] = knots
         return request
 
     def run(self, case, directory, *, mesh_from=None):

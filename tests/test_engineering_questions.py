@@ -187,6 +187,18 @@ def recovery_contract(*, one_way=False):
     return q,r
 
 
+def test_old_complete_history_can_have_missed_the_reversal():
+    q,r = recovery_contract()
+    r.history[0]['load_fraction'] = .48
+    q._answer(r)
+    answer = r.metrics['question']
+    assert r.completed and answer['solver_completed'] and answer['contact_engaged']
+    assert answer['missing_motion_knots'] == [.5]
+    assert not answer['contact_passage_established']
+    assert not answer['numerical_evidence_adequate']
+    assert answer['design_screen_passes'] is None
+
+
 def test_snap_return_accepts_stationary_mate_but_rejects_nonreturning_motion():
     q,r = recovery_contract()
     fixed = MatingPart('stationary',cq.Workplane('XY').box(1,1,1),

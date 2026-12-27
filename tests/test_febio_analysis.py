@@ -49,7 +49,7 @@ def test_febio_contact_onset_open_gap_cycle_and_penalty_quality(tmp_path,two_pas
     for label,motion,cycle in (('open',.005,False),('close',.02,False),('cycle',.02,True)):
         c=contact_case(motion)
         c.contacts[0]=replace(c.contacts[0],discretization='surface_to_surface')
-        if cycle:c.constraints[-1]=replace(c.constraints[-1],progress=((0,0),(.5,1),(1,0)))
+        if cycle:c.constraints[-1]=replace(c.constraints[-1],progress=((0,0),(.45,1),(1,0)))
         c.observe('block',Region.plane('z',4.01),name='top')
         r=c.run(tmp_path/label,backend=backend).require_completed()
         assert r.metrics['contact_detected'] is (motion>.01)
@@ -57,7 +57,7 @@ def test_febio_contact_onset_open_gap_cycle_and_penalty_quality(tmp_path,two_pas
         assert r.metrics['max_strain_recovery_mean_discrepancy']<1e-8
         # No reaction while the real gap remains open. Mortar exploratory
         # runs failed this condition despite a plausible final force.
-        assert all(abs(h['motion_force_N']['BC2'])<1e-6 for h in r.history if 0<h['load_fraction']<(.25 if cycle else .5))
+        assert all(abs(h['motion_force_N']['BC2'])<1e-6 for h in r.history if 0<h['load_fraction']<(.225 if cycle else .5))
         assert r.metrics['peak_motion_force_N']['BC2']==pytest.approx(12 if motion>.01 else 0,abs=.06)
         if label=='close':
             from physical_analysis.diagnostics import contact_frames
@@ -85,10 +85,11 @@ def test_febio_contact_onset_open_gap_cycle_and_penalty_quality(tmp_path,two_pas
                 contact_frames(tmp_path/label,[1],rigid_parts=['floor'])
             input_path.write_bytes(before)
         if cycle:
+            assert .45 in [h['load_fraction'] for h in r.history]
             assert abs(r.metrics['observations']['top']['mean_mm'][2])<1e-8
             assert r.history[-1]['contact_area_mm2']==0
-            assert any(h['motion_force_N']['BC2']>1 for h in r.history if 0<h['load_fraction']<.5)
-            assert any(h['motion_force_N']['BC2']<-1 for h in r.history if .5<h['load_fraction']<.75)
+            assert any(h['motion_force_N']['BC2']>1 for h in r.history if 0<h['load_fraction']<.45)
+            assert any(h['motion_force_N']['BC2']<-1 for h in r.history if .45<h['load_fraction']<.75)
             from physical_analysis.progress import run_progress
             progress=run_progress(tmp_path/label)
             assert progress['last_converged_fraction']==pytest.approx(1)
@@ -111,6 +112,7 @@ def test_febio_bending_contact_recovery_and_strain_screen(tmp_path):
               penalty_N_mm3=60000,discretization='surface_to_surface', penetration_limit_mm=.05)
     c.observe('beam',Region.plane('x',40),name='tip')
     r=c.run(tmp_path/'flexure',backend=FebioBackend()).require_completed()
+    assert .5 in [h['load_fraction'] for h in r.history]
     assert r.metrics['peak_motion_force_N']['push']==pytest.approx(.34,rel=.2)
     assert r.metrics['max_abs_principal_strain']==pytest.approx(.001875,rel=.3)
     # The explicit residual floor permits sub-micron elastic-return error.
