@@ -112,6 +112,42 @@ Pressing in also loads the guide. The old ramp calculation drove the
 bolt directly. [Balancing the hand and guide forces](inset.md#can-the-hand-drive-the-bolt)
 reveals a conflict even if the contact can be reached.
 
+### Would one successful swipe be enough?
+
+Try a smaller 5 mm radius ball at mid-height. Keep it on the **same**
+spot all the way across the slider with the guide pressed back 0.25 mm.
+Compare two requirements at each start. The ball must miss the rim
+throughout, and it must transmit the sideways force at the first ramp
+crest in the [same ideal sliding state](inset.md#can-the-hand-drive-the-bolt).
+
+| Ball centre X at start | Least clearance to rim | Minimum friction coefficient at ball | Both tests at 0.50 |
+| --- | ---: | ---: | --- |
+| 3.80 mm | +0.157 mm | 0.551 | Too little traction |
+| 4.03 mm | +0.035 mm | 0.492 | Possible in this model |
+| 4.09 mm | −0.008 mm | 0.482 | Rim in the way |
+
+These are CAD and calculation results. The signed clearance is the
+distance from the centre path to the trimmed body minus 5 mm. Near
+the groove at X 3, the right shoulder is at `e = 3 + √(1.1² − 0.3²)`.
+For starts X just to its left the ball touches the shoulder. Use
+`dx = e − X`, `dy = √(5² − dx²)`. For starts on the flat to its right
+use e = X. The ball centre starts at (X, 34.6 + dy) in plan. For the
+force balance replace the thumb point by (e − 1.90, 34.6) and its
+normal by (dx, −dy), normalized. The tilt towards +X opposes opening.
+
+The rim alone leaves about 0.49 mm of starting positions. Of those only
+about **0.08 mm** pass both tests at 0.50. At 0.35 none do. At 0.65
+almost the whole 0.49 mm does. This sensitivity is a reason to want a
+more forgiving action. These widths describe the rigid ball and assumed
+contacts. They are neither finger-placement limits nor an explanation
+of exactly how the owner tried to open the box.
+
+For comparison, take the earlier [exterior study](../recessed_closure_study.py)
+with a 12 mm stroke. Move the contact 0.8 mm above the pad centre to
+avoid its horizontal grooves. At least 10 mm of starts (±5 mm) stay
+on the face and miss the rim throughout, even for the 6.5 mm ball.
+The pad was a mockup. It had no working lock to test for force.
+
 ## Can a tug confirm locking?
 
 **No.** In the model the lid can catch even when the bolt has missed the

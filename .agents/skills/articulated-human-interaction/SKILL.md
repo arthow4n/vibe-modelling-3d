@@ -26,6 +26,14 @@ Choose the contact from the action. Two actual prints illustrate why.
   [Pressing harder](../../../model/dental_travel_case/notes/inset.md#can-the-hand-drive-the-bolt)
   can increase the resistance. Test a face that takes the load directly.
 
+Try moving the contact off the ideal spot. How wide a target does the
+person have, including the need to hold on and push in the right direction?
+If the choice hinges on skin friction, find where the result flips.
+An [index finger study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11929835/)
+found 28–33% relative standard deviation on each of six textured plastics.
+That was light stroking, with participants guided towards 0.8–1.2 N.
+Avoid importing its mean into a loaded thumb press on printed ridges.
+
 With MyoSim 0.2.3, placing the rigid thumb barrel at the task surface hit
 surrounding material in **both** examples. Neither a blocked barrel nor a clear
 probe decides hand use. The gauges test particular actions. They cannot

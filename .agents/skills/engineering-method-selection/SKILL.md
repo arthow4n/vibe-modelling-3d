@@ -42,10 +42,11 @@ that affects that story, but include play, force arms and **other ways to fail**
 - A [diagonal pack](../../../model/dental_travel_case/notes/m1.md#printed-joint-feedback--2026-10-15)
   worked where bounding boxes suggested excess bulk. Try rotation, staggering
   and measured profiles, then test loading. Never invent a taper to gain space.
-- A [recessed control](../../../model/dental_travel_case/notes/inset.md#can-the-hand-drive-the-bolt)
-  can clear a path yet fail to transmit the drive. Pressing for traction
-  can increase friction and move the support needed for moment balance.
-  Test a worse hand position or a second pressing direction.
+- For a [recessed control](../../../model/dental_travel_case/notes/inset_mini.md#would-one-successful-swipe-be-enough)
+  put clearance and force on the **same** contact path. The easiest
+  place to push can be inaccessible. How far either side of the best
+  start will the action still work? Include any change of grip. A single
+  successful trajectory may demand an implausibly precise start.
 - A [wall snap](../../../model/dental_travel_case/notes/closure_pull.md) can store
   elastic energy without frictionless withdrawal resistance. For imposed
   displacement x, the external force against a conservative spring system
