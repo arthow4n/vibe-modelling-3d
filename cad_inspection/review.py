@@ -13,7 +13,7 @@ import cadquery as cq
 import numpy as np
 
 from assembly_geometry import MotionResult
-from .render import shape_digest, subject_parts, world_point
+from .render import paths, shape_digest, subject_parts, world_point
 from .spec import Arrow, Camera
 
 TEMPLATE = Path(__file__).with_name('review.html')
@@ -124,6 +124,7 @@ def build(source, subject, shown, inspections, retained):
     def axes(camera):
         return [v.toTuple() for v in camera.axes]
 
+    views = []
     for row in inspections:
         name = row['name']
         inspection, (displayed, _), checked = retained[name]
@@ -133,7 +134,7 @@ def build(source, subject, shown, inspections, retained):
         visible = components((key, parts[key], colors.get(key)) for key in (view.components or parts))
         evidence = _evidence(checked)
         cut = frame = plane = None
-        if _fixed_section(view.section, evidence):
+        if view.section and view.section.mode == 'cutaway':
             # Reuse the actual CAD cut from the drawing, back in world coordinates.
             inverse = view.camera.matrix().inverse()
             cut = components((key, shape.transformShape(inverse), colors.get(key))
@@ -146,17 +147,25 @@ def build(source, subject, shown, inspections, retained):
         # belong only to the pose for which the drawing was prepared.
         arrows = [dict(start=world_point(a.start, locations), end=world_point(a.end, locations),
                        text=a.text, color=a.color) for a in view.annotations if isinstance(a, Arrow)]
-        scenes.append(dict(name=name, title=inspection.title or name.replace('_', ' '),
+        title = inspection.title or name.replace('_', ' ')
+        # The board always shows the inspected pose. Only send a moving
+        # cut to the browser if it stays correct at every linked position.
+        panel = dict(title=title, axes=axes(view.camera), parts=cut or visible, plane=plane,
+                     frame=frame, series=row.get('series'), arrows=arrows)
+        if view.section and view.section.mode == 'planar':
+            curves = paths(displayed, planar=True, show_hidden=False)
+            panel['contours'] = [(colors.get(key, '#263c40'), lines)
+                                 for key, (_, lines) in curves.items()]
+        views.append(panel)
+        if cut and not _fixed_section(view.section, evidence):
+            cut = plane = None
+        scenes.append(dict(name=name, title=title,
                            series=row.get('series'), arrows=arrows,
                            purpose=checked.caption if checked and checked.caption else inspection.purpose,
                            axes=axes(view.camera), parts=visible, frame=frame, cut=cut, plane=plane,
                            evidence=evidence, section=view.section.mode if view.section else None,
                            drawing=b64encode(Path(row['path']).read_bytes()).decode()))
-    if scenes:
-        views = [dict(title=s['title'], axes=s['axes'], parts=s['cut'] or s['parts'], plane=s['plane'],
-                      frame=s['frame'], series=s['series'], arrows=s['arrows'])
-                 for s in scenes]
-    else:
+    if not scenes:
         scenes.append(dict(name='result', title='Model', purpose='', axes=axes(Camera.named('isometric')),
                            parts=components(_result_parts(subject, shown))))
         views = [dict(title=view.title(), axes=axes(Camera.named(view)), parts=scenes[0]['parts'])

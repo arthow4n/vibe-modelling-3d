@@ -143,6 +143,35 @@ def test_review_enlarges_details_without_renormalizing_objects_or_actions():
     assert panel_scales(scenes, list(frames(scenes, meshes)), 648, 328) == [6]*4
 
 
+def test_board_preserves_a_tall_view_and_its_internal_section(tmp_path):
+    from io import BytesIO
+    from cad_inspection import Frame, Inspection, Region
+    # 5.03 * (430 / 5.03) slightly exceeds 430 px. Rounding the crop up
+    # by one would sample just the last scanline of the shaded image.
+    body = cq.Workplane().box(2, 3, 1).cut(cq.Workplane().box(1, 1, .5))
+    frame = Frame(Region.around((0, 0, 0), (4, 5.03, 1)))
+    rows, retained = [], {}
+    for name, section in [('outside', None), ('pocket', Section((0, 0, 0), (0, 0, 1), 'planar'))]:
+        view = View(Camera.named('top'), frame=frame, section=section, colors=(('subject', '#173a31'),))
+        item = Inspection(body, view, purpose='Find the enclosed pocket')
+        retained[name] = (item, prepare(item), None)
+        drawing = tmp_path/(name+'.png')
+        drawing.write_bytes(b'original')
+        rows.append(dict(name=name, path=drawing))
+    _, image, details = review.build(Path('pocket.py'), body, [], rows, retained)
+    if not image:
+        assert 'Traceback' not in details['warning'], details['warning']
+        pytest.skip(details['warning'])  # no EGL
+    with Image.open(BytesIO(image)) as picture:
+        # At mid-height the exterior is solid. Its section has four
+        # edges on this line, including both edges of the hidden pocket.
+        center = np.asarray(picture)[picture.height//2, :, 0] < 150
+        face, section = np.split(center, 2)
+        assert face[len(face)//2]
+        assert not section[len(section)//2]
+        assert np.count_nonzero(np.diff(section)) == 8
+
+
 def test_pose_names_cannot_shadow_ordinary_inspections():
     from cad_inspection.evaluation import evaluate
     recipe = PoseSeries(lambda t: None, 'Travel', 'mm', (0, 1))

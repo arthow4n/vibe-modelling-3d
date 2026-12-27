@@ -625,7 +625,7 @@ function showCurrent(){
     list.scrollTop=b.offsetTop-list.offsetTop-(list.clientHeight-b.offsetHeight)/2;
   }
 }
-function selectScene(n,i){
+function selectScene(n,i,force3D=false){
   $('linkWarning').hidden=true;
   const last=scene?.evidence,previous=last?.samples?.[step],original=scene;
   const group=groups[n],keep=!!original&&(index===n||group[0].peers?.includes(original));
@@ -634,6 +634,11 @@ function selectScene(n,i){
     i=same?Math.max(0,group.findIndex(s=>s.series.value===original.series.value)):0;
   }
   scene=group[i];index=n;position=i;
+  // An uncut exterior can hide everything the section was meant to show.
+  // Still allow a direct link to a different rigid motion sample.
+  const drawingOnly=s=>!!(s?.section&&!s.cut);
+  if(glProgram&&!keep&&(drawingOnly(scene)||drawingOnly(original)))
+    drawing=drawingOnly(scene)&&!force3D;
   $('travel').hidden=!scene.series;
   if(scene.series){
     const t=scene.series;
@@ -695,7 +700,7 @@ function resetView(){
   measuring=false;$('measure').setAttribute('aria-pressed','false');
   $('finish').checked=false;$('arrows').checked=true;scene=null
 }
-$('reset').onclick=()=>{resetView();selectScene(index)};
+$('reset').onclick=()=>{resetView();selectScene(index,undefined,true)};
 function orbit(x,y){
   function rotate(axis,angle){
     const a=axes[axis],co=Math.cos(angle),si=Math.sin(angle);
@@ -753,7 +758,7 @@ function openView(){
   resetView();
   if(glProgram)drawing=false;
   if(n<0)selectScene(0);
-  else selectScene(n,groups[n].findIndex(s=>s.name===name));
+  else selectScene(n,groups[n].findIndex(s=>s.name===name),at!==null);
   let warning='';
   if(name!==null&&n<0)warning='Linked view unavailable. Showing the first view.';
   else if(at!==null){

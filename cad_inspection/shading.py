@@ -115,6 +115,23 @@ def arrows(pic, scene, center, scale, face):
                       fill=guide['color'], stroke_width=2, stroke_fill='white')
 
 
+def outline(scene, center, scale, dx, dy, bg):
+    """Draw the actual CAD section curves in the same frame as the solids."""
+    from io import BytesIO
+    import xml.etree.ElementTree as ET
+    import cairosvg
+
+    x, y = np.array(scene['axes'][:2]) @ center
+    svg = ET.Element('svg', xmlns='http://www.w3.org/2000/svg', width=str(dx), height=str(dy))
+    lines = ET.SubElement(svg, 'g', fill='none', transform=(
+        f'translate({dx/2} {dy/2}) scale({scale} {-scale}) translate({-x} {-y})'))
+    for color, paths in scene['contours']:
+        ET.SubElement(lines, 'path', d=' '.join(paths), stroke=color,
+                      attrib={'stroke-width': str(2/scale)})
+    png = cairosvg.svg2png(bytestring=ET.tostring(svg), background_color=f'rgb{bg}')
+    return Image.open(BytesIO(png)).convert('RGB')
+
+
 def sheet(data):
     meshes = [mesh(m) for m in data['meshes']]
     scenes = data['scenes']
@@ -123,7 +140,9 @@ def sheet(data):
     width, height = (900, 650) if columns == 1 else (650, 458)
     scales = panel_scales(scenes, framing, width, height)
     common = min(scales)
-    heights = [math.ceil(span[1]*s)+28 for (_, span), s in zip(framing, scales)]
+    # Floating-point roundoff can turn 430 px into 430.00000000000006.
+    # An oversized crop starts at -1 and stretches only the last scanline.
+    heights = [min(height, math.ceil(span[1]*s)+28) for (_, span), s in zip(framing, scales)]
     row_heights = [max(84, *heights[i:i+columns])
                    for i in range(0, len(framing), columns)]
     bg = (247, 248, 246)
@@ -149,7 +168,9 @@ def sheet(data):
     lights.AddLightsToRenderer(renderer)
     camera = renderer.GetActiveCamera()
     camera.ParallelProjectionOn()
-    for i, (scene, (center, span), scale) in enumerate(zip(scenes, framing, scales)):
+    def panel(scene, center, span, scale, dx, dy):
+        if 'contours' in scene:
+            return outline(scene, center, scale, dx, dy, bg)
         distance = 2*sum(span)
         camera.SetParallelScale(height/(scale*2))
         renderer.SetSSAORadius(16/scale)
@@ -179,14 +200,17 @@ def sheet(data):
         view.ShouldRerenderOff()
         view.Update()
         pixels = vtk_to_numpy(view.GetOutput().GetPointData().GetScalars()).reshape(height*2, width*2, 3)
+        area = pixels[::-1][height-dy:height+dy, width-dx:width+dx]
+        return Image.fromarray(area).resize((dx, dy), Image.Resampling.LANCZOS)
+
+    for i, (scene, (center, span), scale) in enumerate(zip(scenes, framing, scales)):
         row, col = divmod(i, columns)
         h = row_heights[row]
         # A long assembly in one panel must not swamp the requested detail
         # just because its neighbour occupies a different fraction of the row.
         dx = min(width, math.ceil(span[0]*scale)+48)
         dy = min(h, heights[i])
-        area = pixels[::-1][height-dy:height+dy, width-dx:width+dx]
-        pic = Image.fromarray(area).resize((dx, dy), Image.Resampling.LANCZOS)
+        pic = panel(scene, center, span, scale, dx, dy)
         arrows(pic, scene, center, scale, small)
         count = min(columns, len(scenes)-row*columns)
         x, y = col*width+(columns-count)*width//2, sum(r+62 for r in row_heights[:row])

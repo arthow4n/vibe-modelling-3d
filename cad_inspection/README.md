@@ -18,7 +18,8 @@ Open the **current** `review_image.path` to judge the silhouette, footprint,
 proportions and reach. For a plain model it shows four angles. Named views give
 one panel each, in order. Whole objects share one physical scale. Explicit
 `Frame` regions fill their panels, with any enlargement marked relative to
-the smallest scale on the board. The shaded panels use pixel padding.
+the smallest scale on the board. The board uses pixel padding. It shows
+planar sections as CAD contours and cutaways as solids at the inspected pose.
 [Series](#try-a-whole-action) keep a common centre across poses. Try an
 assembly with its contents and surroundings before spending time on details.
 For close fits, dimensions or annotations use the CAD drawings below.
@@ -58,8 +59,9 @@ No browser, server or additional service is needed to generate the review.
   failed lift means the bolt obstructs the loop. There is no contact response
   or force prediction. Read `check.status` separately from image `ok`.
   For this rigid replay **Drawing** returns to the fixed selected sample.
-  If a motion crosses the cut plane, or the section is planar, only the
-  drawing shows the section.
+  For a planar section or motion across a cut plane the browser opens
+  the drawing. Choose **3D model** to explore the uncut parts. A link
+  to a specific motion sample opens the 3D view when available.
 
 The plain review follows the evaluator's selection including named assemblies
 or legacy `show_object` calls. Use distinct names. Six-digit hex colors carry
