@@ -132,18 +132,22 @@ def test_admission_and_release():
         with gate.acquire(3):pass
 
 
-def test_percent_budgets_and_disjoint_affinity():
+def test_percent_budgets_and_disjoint_affinity(monkeypatch):
     from execution.resources import cores,Admission,current_affinity
     from concurrent.futures import ThreadPoolExecutor
     import threading
     assert cores('50%',16)==8 and cores('50%',3)==1 and cores('3',8)==3
+    # Test the allocator on four nonconsecutive IDs, even on a single-core host.
+    ids = {1, 3, 5, 7}
+    monkeypatch.setattr(os, 'sched_getaffinity', lambda pid: ids, raising=False)
     barrier=threading.Barrier(2);gate=Admission(cpus=4,jobs=2)
     def work():
         with gate.acquire(2):
             assigned=set(current_affinity().split(','));barrier.wait(2);return assigned
     with ThreadPoolExecutor(2) as pool:
         first=pool.submit(work);second=pool.submit(work)
-        assert not first.result()&second.result()
+        a, b = first.result(), second.result()
+        assert len(a) == len(b) == 2 and a | b == set(map(str, ids))
 
 
 def test_batch_dependencies_and_failed_dependency(tmp_path):

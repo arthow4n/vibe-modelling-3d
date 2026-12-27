@@ -130,10 +130,12 @@ native=pytest.mark.skipif(not os.environ.get('POLYFEM_COMMAND'),reason='Optional
 @native
 def test_native_thread_command_environment_and_timing(tmp_path):
     from physical_analysis.backends.ipc_benchmarks import compression
-    r=compression().run(tmp_path/'threads',backend=PolyfemBackend(IPCSettings(threads=4))).require_completed()
-    assert r.provenance['command'][-2:]==['--max_threads','4']
-    assert set(r.provenance['thread_environment'].values())=={'4'}
-    assert json.loads((tmp_path/'threads/native.json').read_text())['num_threads']==4
+    from execution.resources import cpu_capacity, inherited_budget
+    n = min(4, inherited_budget() or cpu_capacity())
+    r=compression().run(tmp_path/'threads',backend=PolyfemBackend(IPCSettings(threads=n))).require_completed()
+    assert r.provenance['command'][-2:]==['--max_threads',str(n)]
+    assert set(r.provenance['thread_environment'].values())=={str(n)}
+    assert json.loads((tmp_path/'threads/native.json').read_text())['num_threads']==n
     assert r.provenance['native_timing']['wall_seconds']>0
     assert r.provenance['native_timing']['cpu_seconds']>0
     assert not r.metrics['independent_mesh_intersection']
