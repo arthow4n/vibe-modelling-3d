@@ -15,9 +15,11 @@ what to represent accurately and what to omit on purpose.
 Start with the intended change to everyday life. If the task is reducing
 noise, locate the source and likely transmission path before designing a
 shell. A [fitted vent enclosure](../../../../model/circular_vent_enclosure/notes/development_record.md#fit-and-sound-trial--discontinued-2026-10-24)
-made the perceived noise worse. If the job is storage, try packing, finding,
-loading and removing the contents. If it's support, try setting down, using
-and picking up the actual item.
+made the perceived noise worse. For a [glove dryer](../../../../model/glove_drying_insert/README.md)
+trace the air path all the way to the damp lining. A spreader can hold the
+cuff open while the fingertips stay collapsed. Even open fingers leave the
+drying rate unproven. For storage try packing, finding, loading and removing
+the contents. For support try setting down, using and picking up the item.
 
 Clarify material constraints from the request and existing evidence. Cable
 diameter, stack thickness, available depth or load may decide the idea. Use
@@ -85,6 +87,13 @@ unexplained projection before decorating it. Preserve deliberate expression.
 A large radius can cost bed support. Rework the transition or orientation.
 [Signifiers](https://jnd.org/signifiers-not-affordances/) ·
 [Principles of good design](https://www.vitsoe.com/us/about/good-design).
+
+When expression matters, isolate the visual choice. In the
+[tray study](../../../../model/faceted_storage_tray/README.md#options-and-files)
+H and C keep the same spacing and change relief. C and F keep the relief and
+change the peak into a ridge. Compare across the room, then near the rim
+where highlights move. A line in a shaded view can be a lighting artifact.
+Check the section or turn the object before changing a surface.
 
 Start with the unmodified use gesture. Try the ordinary grasp before adding
 a scoop. Compare reaching in with one

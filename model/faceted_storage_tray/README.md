@@ -8,9 +8,9 @@ The previous six-panel pattern was nearly square (27.3 × 27 mm). This explorati
 
 ## Options and files
 
-**C Slender is the current default**: approximately twice as tall as wide, with a clear triangular pattern. D gives a finer rhythm; F gives more elongated, crystal-like ridges. These are visual judgments offered for comparison, not an assumed user selection.
+**To repeat the successful print**, use H Soft ([STEP](variants/h_soft/h_soft.step) · [STL](variants/h_soft/h_soft.stl)). The user reported it works well. The root files remain **C Slender**, the original visual default, with twice the relief. The report does not rank the other patterns.
 
-For choosing a texture, print the eight [full-scale exterior samples](#full-scale-exterior-test-pieces). The full-tray A–H exports were produced during the earlier exploration and are retained as existing files; the samples are sufficient for the intended pattern comparison. The user later reported that a print of H works well. That report does not, by itself, change the root C export.
+To compare finishes start with the sheet above. H and C isolate relief depth. C and F compare a pointed peak with a long ridge at the same spacing and relief. A–E vary spacing. For unresolved questions about reflected light or feel, use the relevant [full-scale exterior samples](#full-scale-exterior-test-pieces). All eight patterns remain available as samples and complete trays.
 
 | Version | Panels per side | Panel width × height, mm | Relief, mm | Visual intention | Files |
 | --- | --- | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ Broad bed contact supports ordinary tabletop storage. Smooth interior walls and 
 
 Each option now has a small coupon cut from the centre of a straight side. Every coupon uses the same **50 mm-wide × 40 mm-deep × 38 mm-high crop window** and retains the production wall, relief, lower shoulder, rim, floor thickness and print direction at 1:1 scale. The printable solid is 50 × 38 mm across the comparison face. A–E/H occupy 36 mm front-to-back; F/G occupy 37.025 mm because their ridges intentionally project 1.025 mm farther. This is the surface difference being tested, not a change in sampling scale.
 
-Print flat underside down, exactly as supplied, with the same material, layer height and perimeter settings for all eight. No supports are required. Compare facet scale, ridge shape, reflected light, layer texture and hand feel. These pieces do not test the complete tray's large-floor warping, overall stiffness, capacity or corner appearance.
+Print flat underside down, exactly as supplied, with the same material, layer height and perimeter settings across the comparison. No supports are required. Compare facet scale, ridge shape, reflected light, layer texture and hand feel. These pieces do not test the complete tray's large-floor warping, overall stiffness, capacity or corner appearance.
 
 | Version | Print files | Views | Reference PLA / time |
 | --- | --- | --- | --- |

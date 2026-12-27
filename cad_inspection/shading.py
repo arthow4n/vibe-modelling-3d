@@ -150,9 +150,14 @@ def sheet(data):
     camera = renderer.GetActiveCamera()
     camera.ParallelProjectionOn()
     for i, (scene, (center, span), scale) in enumerate(zip(scenes, framing, scales)):
+        distance = 2*sum(span)
         camera.SetParallelScale(height/(scale*2))
         renderer.SetSSAORadius(16/scale)
-        renderer.SetSSAOBias(1.8/scale)
+        # vtkSSAOPass stores view positions in RGBA16F. At high zoom on a
+        # deep part, two nearby pixels on a flat face can appear to shadow
+        # each other. Allow for one half-precision step at the far surface.
+        depth_error = (distance + span[2]/2)*np.finfo(np.float16).eps
+        renderer.SetSSAOBias(max(1.8/scale, depth_error))
         renderer.RemoveAllViewProps()
         for part in scene['parts']:
             actor = surface(meshes[part['mesh']], bytes.fromhex(part['color'][1:]), scene.get('plane'))
@@ -164,7 +169,7 @@ def sheet(data):
             style.SetSpecularPower(25.)
             renderer.AddActor(actor)
         _, up, direction = np.array(scene['axes'])
-        camera.SetPosition(*(center+2*sum(span)*direction))
+        camera.SetPosition(*(center+distance*direction))
         camera.SetFocalPoint(*center)
         camera.SetViewUp(*up)
         renderer.ResetCameraClippingRange()
