@@ -236,15 +236,32 @@ answer = question.run('notes/tip_push')
 print(answer.metrics['question'])
 ```
 
-This explicitly adequate, slender, small-deflection approximation uses the cheap
-beam screen without meshing. Set `numerical=True` for a cross-check; otherwise
-numerical analysis is selected when no adequate applicable approximation was
-supplied. Screens remain in the numerical answer, with their rationale and
-response ratio. A variable section, notch, tooth or different load distribution
-needs its own applicability decision; supplying dimensions alone does not make
-the approximation adequate. Analytical-only results have `status='analytical_screen'`
-and `completed=False`: no solver was run. Numerical results retain native status,
-history, assumptions, warnings and provenance. No new result framework is used.
+The beam can answer on its own when marked adequate, slender, within the
+small-deflection range and driven directly by the same force or peak travel.
+Otherwise the question selects a numerical run. Use `numerical=True` for a
+cross-check or `numerical=False` to refuse a solve. Analytical-only results
+have `status='analytical_screen'` and `completed=False`. Geometry, load
+distribution and supports still need engineering judgment. Use
+`beam.screen(material)` alone for a separate idealization.
+
+**Separate the drive from the output.** A soft arm might operate a long
+pointer. How far does the **loaded shoulder** give under a push? How far
+does the **pointer** move? Name the pointer in `observations`. For the
+shoulder, use `answer.metrics['load_travel_mm']['0']` for the first
+`SurfaceForce`. The keys follow load order, starting at zero. CalculiX
+results include this signed travel at each saved step and the final one.
+It projects the loaded surface's motion along the force, using the same
+weights as the distributed load. In a [test](../tests/test_engineering_questions.py)
+the pointer travels about three times as far. Substituting
+`max_displacement_mm` would triple the apparent compliance.
+
+The beam comparison uses that loaded travel for a single matching force,
+or peak drive effort for a single imposed motion. Multiple inputs, contact
+and older records missing the corresponding measurement give no automatic
+ratio. Keep output location and direction explicit even in a section sketch.
+In [Virgin's printed beams, Fig. 7 and Table VI](https://par.nsf.gov/servlets/purl/10233565),
+moving the load back along a folded arm can make the bend go **up** as
+the weight goes down.
 
 `StructuralQuestion` accepts `supports`, total `SurfaceForce(region, force_N)`
 loads, optional prescribed `motion` and named `observations`. Supports may leave

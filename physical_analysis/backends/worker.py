@@ -2,6 +2,7 @@
 from collections import defaultdict
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -116,7 +117,8 @@ def compile_case(case, directory, *, expected_input_sha256=None):
         for n,w in weights.items():
             for dof,force in enumerate(load['force_N'],1):
                 loads[n,dof]+=w*force
-        load_records.append(dict(part=load['selection']['part'],area_mm2=area,force_N=load['force_N']))
+        record=dict(part=load['selection']['part'],area_mm2=area,force_N=load['force_N'])
+        load_records.append((record,weights))
     contact_records=[]
     methods={c.get('discretization','node_to_surface') for c in case['contacts']}
     if len(methods)>1:
@@ -262,8 +264,18 @@ def motion_complete(result, case):
     return not missed
 
 
+def load_travel(loaded_faces, displacements):
+    """Signed mm along each force. Preserve the virtual work of the actual deck."""
+    travel = {}
+    for i, (load, weights) in enumerate(loaded_faces):
+        direction = np.asarray(load['force_N']) / math.hypot(*load['force_N'])
+        motion = np.fromiter(weights.values(), float) @ np.asarray([displacements[n] for n in weights])
+        travel[str(i)] = float(direction @ motion)
+    return travel
+
+
 @operation("analysis.extraction")
-def summarize(case, frames, meshes, nodes, elements, selections):
+def summarize(case, frames, meshes, nodes, elements, selections, loaded_faces=()):
     history=[]; part_for_element={e:name for name,m in meshes.items() for e in m['elements']}
     peak_strain=(-1,None,None,None); peak_stress=(-1,None,None,None)
     part_strains={p['name']:0.0 for p in case['parts']}
@@ -331,6 +343,7 @@ def summarize(case, frames, meshes, nodes, elements, selections):
         residual=float(np.linalg.norm(net+applied))
         reference=max(float(np.linalg.norm(applied)),sum(float(np.linalg.norm(v)) for v in reactions.values()),1)
         history.append(dict(load_fraction=time,max_displacement_mm=max_displacement,
+                            load_travel_mm=load_travel(loaded_faces, us),
                             force_balance_residual_N=residual,force_balance_relative=residual/reference,
                             max_abs_principal_strain=frame_strain,reactions_N=reactions,observations=observations,motion_force_N=motion_forces,
                             contact_points=len(frame.get('contact stress',[])),
@@ -348,6 +361,7 @@ def summarize(case, frames, meshes, nodes, elements, selections):
     residual=float(np.linalg.norm(reaction+applied))
     ref=max(float(np.linalg.norm(applied)),sum(float(np.linalg.norm(v)) for v in last['reactions_N'].values()),1)
     metrics=dict(max_displacement_mm=last['max_displacement_mm'],
+        load_travel_mm=last['load_travel_mm'],
         max_abs_principal_strain=peak_strain[0],max_strain_part=peak_strain[1],
         max_strain_element=peak_strain[2],max_strain_integration_point=peak_strain[3],
         max_strain_element_centroid_mm=np.mean([nodes[n] for n in elements[peak_strain[2]][:4]],axis=0).tolist(),
@@ -383,7 +397,7 @@ def main(directory, *, postprocess_only=False):
     # Use the saved mesh and regenerate a byte-identical deck before
     # attaching old node/element fields to the current extractor.
     expected=hashlib.sha256((directory/'analysis.inp').read_bytes()).hexdigest() if postprocess_only else None
-    meshes,nodes,elements,selections,loads,contacts=compile_case(case,directory,expected_input_sha256=expected)
+    meshes,nodes,elements,selections,loaded_faces,contacts=compile_case(case,directory,expected_input_sha256=expected)
     env=os.environ.copy(); command=[env['CALCULIX_COMMAND'],'-i','analysis']
     (directory/'regions.json').write_text(json.dumps(selections,indent=2)+'\n')
     result.provenance=dict(backend='CalculiX',version='unknown',
@@ -394,7 +408,8 @@ def main(directory, *, postprocess_only=False):
         backend_sha256=backend_hashes,
         command=command,postprocess_only=postprocess_only,mesh={name:dict(nodes=len(m['nodes']),elements=len(m['elements']),
                    min_jacobian=m['min_jacobian']) for name,m in meshes.items()},
-        regions={k:dict(part=v['part'],node_count=len(v['nodes']),displacement_mm=v['displacement_mm']) for k,v in selections.items()},loads=loads,contacts=contacts)
+        regions={k:dict(part=v['part'],node_count=len(v['nodes']),displacement_mm=v['displacement_mm']) for k,v in selections.items()},
+        loads=[record for record, _ in loaded_faces],contacts=contacts)
     if case.get('mesh_reuse'): result.provenance['mesh_reuse']=case['mesh_reuse']
     if not postprocess_only: (directory/'run_metadata.json').write_text(json.dumps(result.provenance,indent=2)+'\n')
     if not postprocess_only:
@@ -423,7 +438,7 @@ def main(directory, *, postprocess_only=False):
         result.errors.append(f'Solver failed or did not finish (exit {solver_exit}); see solver.log')
     else:
         try:
-            metrics,history=summarize(case,iter_dat(directory/'analysis.dat'),meshes,nodes,elements,selections)
+            metrics,history=summarize(case,iter_dat(directory/'analysis.dat'),meshes,nodes,elements,selections,loaded_faces)
         except (ValueError, KeyError, StopIteration) as exc:
             if 'mortar' in {c.get('discretization') for c in case['contacts']} and 'Missing contact output' in str(exc):
                 result.status='unsupported_output'

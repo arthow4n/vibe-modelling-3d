@@ -155,13 +155,33 @@ class StructuralQuestion:
     def analytical_screen(self):
         return self.beam.screen(self.material) if self.beam else None
 
+    def _beam_input_matches(self):
+        """A single direct drive at the stated magnitude. Geometry remains an assumption."""
+        if not self.supports or any(any(s.displacement_mm) for s in self.supports):
+            return False
+        if self.motion is not None and not self.forces:
+            given = self.beam.tip_displacement_mm
+            magnitude = math.hypot(*(v or 0 for v in self.motion.displacement_mm))
+            if self.motion.progress:
+                magnitude *= max(abs(scale) for _, scale in self.motion.progress)
+        elif self.motion is None and len(self.forces) == 1:
+            given = self.beam.tip_force_N
+            magnitude = math.hypot(*self.forces[0].force_N)
+        else:
+            return False
+        return given is not None and magnitude > 0 and math.isclose(abs(given), magnitude)
+
     def run(self, directory, *, numerical=None, mesh_from=None):
         screen = self.analytical_screen()  # always before meshing when supplied
+        applicable = (self.beam and self.beam.adequate_for_decision
+                      and screen['small_deflection_applicable'] and self._beam_input_matches())
         if numerical is None:
-            numerical = not (self.beam and self.beam.adequate_for_decision and screen['small_deflection_applicable'])
+            numerical = not applicable
         if not numerical:
-            if not self.beam or not self.beam.adequate_for_decision or not screen['small_deflection_applicable']:
-                raise ValueError('Analytical-only requires an explicitly adequate applicable beam approximation')
+            if not applicable:
+                raise ValueError('Analytical-only needs an applicable beam approximation marked adequate '
+                                 'and matching the single applied force or peak imposed displacement')
+            self.build_case()  # validate the stated drive and constraints without meshing
             r = AnalysisResult(self.name, 'analytical_screen', assumptions=[screen['assumptions'], self.material.source])
             manufacturing = self.manufacturing.review() if self.manufacturing else None
             material_pass = screen['root_strain'] <= self.material.strain_limit if self.material.strain_limit is not None else None
@@ -267,6 +287,7 @@ class StructuralQuestion:
             peak_von_mises_MPa=m.get('max_von_mises_MPa'),
             peak_stress_location_mm=m.get('max_stress_element_centroid_mm'),
             deformation_mm=m.get('observations'), max_displacement_mm=m.get('max_displacement_mm'),
+            load_travel_mm=m.get('load_travel_mm'),
             force_balance_ok=balance_ok, max_force_balance_relative=balance,
             force_balance_source=balance_source, strain_screen_passes=strain_pass, acceptance=screens,
             design_screen_passes=(False if any(x is False for x in all_screens) else
@@ -276,12 +297,18 @@ class StructuralQuestion:
             analytical_numerical_comparison=None,
             manufacturing=manufacturing, physical_limits=_physical_limits(),
             numerical_confidence={key: 'not_run' for key in ('increment_sensitivity', 'mesh_sensitivity', 'contact_parameter_sensitivity')})
-        if screen and adequate:
-            prediction, measured = (abs(screen['force_N']), r.metrics['question']['peak_actuation_force_N']) if self.motion else (abs(screen['tip_displacement_mm']), m.get('max_displacement_mm'))
-            r.metrics['question']['analytical_numerical_comparison'] = dict(
-                prediction=prediction, numerical=measured,
-                ratio=measured/prediction if measured is not None and prediction else None,
-                scope='Ideal end response versus stated CAD fixture; not a calibration or equality requirement')
+        if screen and adequate and self._beam_input_matches():
+            if self.motion:
+                prediction, measured = abs(screen['force_N']), force
+                quantity = 'peak force along imposed travel (N)'
+            else:
+                prediction = abs(screen['tip_displacement_mm'])
+                measured = _metric(m, 'load_travel_mm.0')
+                quantity = 'final displacement along the applied force at its loaded surface (mm)'
+            if measured is not None and math.isfinite(measured):
+                r.metrics['question']['analytical_numerical_comparison'] = dict(
+                    prediction=prediction, numerical=measured, ratio=measured/prediction if prediction else None,
+                    scope=f'Ideal end response versus {quantity} on this fixture')
         return r
 
 

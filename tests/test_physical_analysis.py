@@ -29,6 +29,18 @@ def beam(mesh=2, nonlinear=False):
     return c
 
 
+def test_surface_travel_keeps_direction_and_traction_weights():
+    from physical_analysis.backends.worker import load_travel
+
+    # Opposite loads share a node. Their work uses the displacement along
+    # each applied direction, with the same weights that gave nodal loads.
+    loads = [({'force_N': (3,0,-4)}, {7:.25, 2:.75}), ({'force_N': (-1,0,0)}, {2:1.})]
+    u = {2:(2,1,1), 7:(-1,3,-2)}
+    answer = load_travel(loads,u)
+    assert answer == pytest.approx({'0': .55, '1': -2.})
+    assert 5*answer['0'] + answer['1'] == pytest.approx(.25*5 + .75*2 - 2)
+
+
 def test_interrupt_stops_isolated_worker_and_retains_failure(tmp_path, monkeypatch):
     from physical_analysis.backends import structural
     from contextlib import nullcontext

@@ -126,6 +126,48 @@ def test_native_questions_match_analytical_response_and_locate_peak(tmp_path,for
     assert loaded.metrics['question']['peak_strain'] == answer['peak_strain']
 
 
+def test_compare_stiffness_where_the_force_acts(tmp_path):
+    # A pointer continues past the loaded shoulder. Its travel is amplified
+    # by the slope there, even though no force bends the extension.
+    bar = cq.Workplane().box(30,8,2,centered=(False,True,True))
+    pointer = cq.Workplane().box(42,4,2,centered=(False,True,True)).translate((30,0,0))
+    q = StructuralQuestion(name='pointer', part=bar.union(pointer), material=MAT,
+        supports=(Support(Region.plane('x',0)),), mesh_size_mm=2, nonlinear=False,
+        forces=(SurfaceForce(Region.plane('x',30), (0,0,-.1)),),
+        observations={'pointer': Region.plane('x',72)},
+        beam=BeamApproximation(30,8,2,'End load at shoulder, overhang free', tip_force_N=-.1))
+    result = q.run(tmp_path/'pointer').require_completed()
+    answer = result.metrics['question']
+    comparison = answer['analytical_numerical_comparison']
+    assert comparison['ratio'] == pytest.approx(1,rel=.07)
+    assert comparison['numerical'] == pytest.approx(.14,rel=.07)
+    assert comparison['numerical'] == result.history[-1]['load_travel_mm']['0']
+    assert answer['max_displacement_mm'] > 2.8 * comparison['numerical']
+    assert answer['deformation_mm']['pointer']['mean_mm'][2] < -.40
+    assert q.read_evidence(tmp_path/'pointer').metrics['question']['analytical_numerical_comparison'] == comparison
+
+    # Historical records have no work-conjugate displacement. No substitute.
+    result.metrics.pop('load_travel_mm')
+    for frame in result.history:
+        frame.pop('load_travel_mm')
+    q._answer(result)
+    assert result.metrics['question']['numerical_evidence_adequate']
+    assert result.metrics['question']['analytical_numerical_comparison'] is None
+
+
+@pytest.mark.parametrize('force', [False, True])
+def test_changed_input_cannot_keep_old_beam_as_answer(tmp_path,force):
+    q = beam_question(force)
+    q.beam = replace(q.beam,adequate_for_decision=True)
+    if force:
+        q.forces = (replace(q.forces[0],force_N=(0,0,.2)),)
+    else:
+        q.motion = replace(q.motion,progress=((0,0),(.5,2),(1,1)))
+    with pytest.raises(ValueError,match='applicable'):
+        q.run(tmp_path/'unused',numerical=False)
+    assert not (tmp_path/'unused').exists()
+
+
 def test_adequate_beam_screen_avoids_solver_and_bad_screen_escalates(tmp_path):
     q = beam_question()
     q.beam = replace(q.beam,adequate_for_decision=True)
