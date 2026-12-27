@@ -426,3 +426,25 @@ def test_completed_lease_starts_idle_timeout_at_completion(monkeypatch):
     assert service.last_request==1000.
     assert not service.idle_expired(now=1119.)
     assert service.idle_expired(now=1121.)
+
+
+@pytest.mark.skipif(not hasattr(os, 'waitid') or not hasattr(os, 'WNOWAIT'),
+                    reason='This platform uses the regular child scan')
+def test_owner_thread_can_see_a_child_without_consuming_its_status():
+    from concurrent.futures import ThreadPoolExecutor
+    from execution.lifecycle import _own_children
+
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        def watched():
+            return {p.pid for p in pool.submit(_own_children, recursive=True).result()}
+
+        script = 'import sys; sys.stdin.read(); sys.exit(34)'
+        with subprocess.Popen([sys.executable, '-c', script], stdin=subprocess.PIPE) as child:
+            try:
+                assert child.pid in watched()
+            finally:
+                child.stdin.close()
+            os.waitid(os.P_PID, child.pid, os.WEXITED | os.WNOWAIT)
+            assert child.pid in watched()
+            assert child.wait() == 34
+        assert child.pid not in watched()

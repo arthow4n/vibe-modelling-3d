@@ -28,10 +28,25 @@ def enable_reaper():
         ctypes.CDLL(None).prctl(36,1,0,0,0)  # PR_SET_CHILD_SUBREAPER
 
 
+def _own_children(*, recursive=False):
+    """Skip a host-wide scan when the kernel confirms there are no children."""
+    import psutil
+    if hasattr(os, 'waitid') and hasattr(os, 'WNOWAIT'):
+        try:
+            # None means a child is still running. WNOWAIT leaves exit
+            # status for the actual caller, even on a different thread.
+            os.waitid(os.P_ALL, 0, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+        except ChildProcessError:
+            return []
+        except OSError:
+            pass
+    return psutil.Process().children(recursive=recursive)
+
+
 def cleanup_orphans(run_id):
     if not run_id:return
     import psutil
-    try:children=psutil.Process().children()
+    try:children=_own_children()
     except psutil.Error:return
     for child in children:
         try:
@@ -198,8 +213,7 @@ def watch_owner(environment=None):
                 if expected:alive &= process_identity(int(owner))==expected
             except (psutil.Error,ProcessLookupError):alive=False
             try:
-                own=psutil.Process()
-                children.update({p.pid:p for p in own.children(recursive=True)})
+                children.update({p.pid:p for p in _own_children(recursive=True)})
             except psutil.Error:pass
             if not alive:
                 for p in children.values():
