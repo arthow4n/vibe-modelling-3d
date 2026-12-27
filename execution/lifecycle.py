@@ -110,6 +110,7 @@ def wait(process, timeout=None, cancelled=lambda: False, sample=None,run_id=None
     """
     import psutil
     started=time.monotonic();seen={};peak=None;cpu=None
+    next_sample=started
     def measurements():
         return dict(peak_tree_rss_bytes=peak, sampled_tree_cpu_seconds=cpu,
                     measurement='sampled process tree', elapsed_seconds=time.monotonic()-started)
@@ -124,16 +125,22 @@ def wait(process, timeout=None, cancelled=lambda: False, sample=None,run_id=None
             except (ProcessLookupError,PermissionError):pass
             cleanup_orphans(run_id)
             return process.returncode if hasattr(process, 'poll') else process.exitcode, measurements()
-        try:
-            root=psutil.Process(process.pid);children=root.children(recursive=True)
-            seen.update({p.pid:p for p in children})
-            processes=[root,*children];rss=sum(p.memory_info().rss for p in processes)
-            # Includes live processes only: sampling can miss short-lived subprocesses.
-            times=[p.cpu_times() for p in processes];now_cpu=sum(t.user+t.system for t in times)
-            peak=max(peak or 0,rss);cpu=max(cpu or 0,now_cpu)
-            if sample: sample(time.time_ns(),rss,now_cpu)
-        except psutil.Error:
-            pass
+        # Process-tree enumeration scans the entire host on some systems.
+        # Keep the cancellation poll responsive even if a diagnostic sample
+        # costs a large fraction of a core. Leave cheap sampling unchanged.
+        if time.monotonic() >= next_sample:
+            before=time.thread_time()
+            try:
+                root=psutil.Process(process.pid);children=root.children(recursive=True)
+                seen.update({p.pid:p for p in children})
+                processes=[root,*children];rss=sum(p.memory_info().rss for p in processes)
+                # Includes live processes only: sampling can miss short-lived subprocesses.
+                times=[p.cpu_times() for p in processes];now_cpu=sum(t.user+t.system for t in times)
+                peak=max(peak or 0,rss);cpu=max(cpu or 0,now_cpu)
+                if sample: sample(time.time_ns(),rss,now_cpu)
+            except psutil.Error:
+                pass
+            next_sample=time.monotonic()+min(.1,15*(time.thread_time()-before))
         if cancelled():
             terminate(process,seen.values());raise InterruptedError('Execution client disconnected or cancelled')
         if timeout is not None and time.monotonic()-started>timeout:

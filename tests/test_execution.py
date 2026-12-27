@@ -81,6 +81,42 @@ def test_timeout_retains_sampled_resources_and_stops_process_tree():
         process.stdout.close()
 
 
+@pytest.mark.parametrize('scan_seconds, expected', [(0.0001, 3), (0.008, 1)])
+def test_slow_resource_scans_do_not_delay_cancellation(monkeypatch, scan_seconds, expected):
+    from types import SimpleNamespace
+    import psutil
+    from execution import lifecycle
+
+    elapsed = 0.
+    polls, scans, stopped = [], [], []
+
+    def advance(seconds):
+        nonlocal elapsed
+        elapsed += seconds
+
+    def children(recursive):
+        scans.append(elapsed)
+        advance(scan_seconds)
+        return []
+
+    def cancelled():
+        polls.append(elapsed)
+        return len(polls) >= 3
+
+    root = SimpleNamespace(children=children, memory_info=lambda: SimpleNamespace(rss=1),
+                           cpu_times=lambda: SimpleNamespace(user=0., system=0.))
+    clock = SimpleNamespace(monotonic=lambda: elapsed, thread_time=lambda: elapsed, sleep=advance)
+    monkeypatch.setattr(lifecycle, 'time', clock)
+    monkeypatch.setattr(psutil, 'Process', lambda pid: root)
+    monkeypatch.setattr(lifecycle, 'terminate', lambda proc, seen: stopped.append(proc))
+    worker = SimpleNamespace(pid=123, poll=lambda: None)
+    with pytest.raises(InterruptedError):
+        lifecycle.wait(worker, cancelled=cancelled)
+    assert len(scans) == expected
+    assert len(polls) == 3 and stopped == [worker]
+    assert polls[-1] < .05
+
+
 def test_admission_and_release():
     from execution.resources import Admission
     from concurrent.futures import ThreadPoolExecutor

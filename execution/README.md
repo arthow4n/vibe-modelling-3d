@@ -447,6 +447,12 @@ commit only bounded summaries, small representative trace snapshots and benchmar
 history; tools never commit evidence automatically. No arguments, environment
 values, script output or exception messages are stored in normal trace evidence.
 
+On busy hosts a process-tree scan can cost a large fraction of a CPU core.
+The worker wait loop checks cancellation and deadlines at every poll. When a
+scan is expensive it spaces diagnostic samples by up to 100 ms of requested
+delay, rounded to the next poll. Short peaks and brief children can go
+unobserved. Termination still checks the current tree separately.
+
 Run summaries can also retain `artifact_reuse`: existing evaluator decisions for
 geometry, export/view counts and slice status, with no paths or new cache semantics.
 Absence in older records means unreported. Effective request budgets and bounded
