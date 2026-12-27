@@ -3,7 +3,10 @@
 <a id="quiet-tpu-revision--svg-proposals-2026-10-05"></a>
 <a id="filament-swatch-box--display-and-compact-archive"></a>
 
-Modular PETG storage for standard filament swatch cards (`52.9 × 35.6 × 2.8 mm`, stored vertically notch-up), sharing a common `64 × 44.8 mm` footprint, a clear lift-off hood (**`G`**), and a snap-in base joiner key (**`I key 3`**).
+The [source swatches](../filament_archive_swatch/filament_archive_swatch.scad)
+stand notch-up, **50 mm wide, 80 mm tall and 2 mm thick**. The PETG bases
+share a `64 × 44.8 mm` footprint and the lift-off G hood. To join modules,
+seat key **3** from above. The closed hood keeps it captive.
 
 ![CAD view of Archive R2 A, C and D with three cards](renders/archive_corner_proposals/inspect_archive_corner_proposals_isometric.png)
 
@@ -29,7 +32,7 @@ The 15-card archive module replaces individual card slots with a shared `50.4 ×
 
 | Variant | Retaining Geometry | Status | Files (`.py` / `.step` / `.stl`) |
 | --- | --- | --- | --- |
-| **`A` — Walled (Recommended)** | **Continuous `40 mm` high walls** (`18 mm` low front/back window centers) | **Printed & Accepted** | [`archive_r2_walled_15.py`](archive_r2_walled_15.py) · [`archive_r2_walled_15.step`](archive_r2_walled_15.step) · [`archive_r2_walled_15.stl`](archive_r2_walled_15.stl) |
+| **`A` — Walled (Recommended)** | **Continuous `40 mm` high walls**, `40 mm` of card exposed | **Printed & Accepted** | [`archive_r2_walled_15.py`](archive_r2_walled_15.py) · [`archive_r2_walled_15.step`](archive_r2_walled_15.step) · [`archive_r2_walled_15.stl`](archive_r2_walled_15.stl) |
 | `B` — Slim | Four L-corners (`4 × 3 mm` returns) | Unprinted alternative | [`archive_r2_slim_15.py`](archive_r2_slim_15.py) · [`archive_r2_slim_15.step`](archive_r2_slim_15.step) · [`archive_r2_slim_15.stl`](archive_r2_slim_15.stl) |
 | `C` — Corner | Four L-corners (`8 × 6 mm` returns) | Unprinted alternative | [`archive_r2_corner_15.py`](archive_r2_corner_15.py) · [`archive_r2_corner_15.step`](archive_r2_corner_15.step) · [`archive_r2_corner_15.stl`](archive_r2_corner_15.stl) |
 | `D` — Side guides | Two side cheeks (`8 mm` returns) | Unprinted alternative | [`archive_r2_side_guides_15.py`](archive_r2_side_guides_15.py) · [`archive_r2_side_guides_15.step`](archive_r2_side_guides_15.step) · [`archive_r2_side_guides_15.stl`](archive_r2_side_guides_15.stl) |
@@ -56,7 +59,7 @@ The 15-card archive module replaces individual card slots with a shared `50.4 ×
 <a id="requirements-to-preserve"></a>
 
 ### Core Requirements to Preserve (If Display Work Resumes Later)
-- Store cards vertically (`52.9 mm` tall) with the notch at the top, fully enclosed by the `G` hood.
+- Store the [cards vertically](swatch_reference.py) with the notch at the top, fully enclosed by the `G` hood.
 - Keep seated display cards upright and aligned even when only 1–3 slots are occupied; funnel card insertion from both X and Y so thin cards do not catch on narrow slot edges.
 - Maintain `64 × 44.8 mm` base compatibility with the accepted `G` hood and `I3` joiner key.
 

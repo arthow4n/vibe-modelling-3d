@@ -38,7 +38,7 @@ Full status definitions live in [physical-experiments.md](.agents/skills/cadquer
 ### 1. Printed & Working Objects (Ready to Print)
 
 #### Book reading plate — [`model/book_reading_plate/`](model/book_reading_plate/README.md)
-Two-piece L-profile PETG book reading stand (`400 × 260 × 50 mm` assembled) joined by four printed head-up hex-socket screws (`8 mm` Allen key).
+Two-piece PETG plate for a book on a lap or table (`400 × 260 × 50 mm` assembled), joined by four printed screws. Use an `8 mm` Allen key.
 - **Action / Print:** Ready to print — [`plate_left.step`](model/book_reading_plate/plate_left.step) ([`.stl`](model/book_reading_plate/plate_left.stl)), [`plate_right.step`](model/book_reading_plate/plate_right.step) ([`.stl`](model/book_reading_plate/plate_right.stl)), and [`screws.step`](model/book_reading_plate/screws.step) ([`.stl`](model/book_reading_plate/screws.stl)).
 - **Test pieces:** Yes — prior `L` thread sample worked; head/socket revised; no new coupon.
 - **Final object:** Yes — user reports the complete plate printed with a really nice result.
@@ -80,8 +80,8 @@ Flat `30 × 141 mm` scrape-and-fill hand tool matched to the `38 mm` Vaseline ja
 - **Provenance:** [Record](model/vaseline_transfer_spatula/README.md#attribution) · **Agent effort:** [Selected token/timing record](model/vaseline_transfer_spatula/notes/agent_effort.md)
 
 #### Filament archive swatch — [`model/filament_archive_swatch/`](model/filament_archive_swatch/README.md)
-OpenSCAD parametric filament sample card (`52.9 × 35.6 × 2.8 mm`) with thickness steps.
-- **Action / Print:** Ready to print — see [SCAD instructions](model/filament_archive_swatch/README.md).
+OpenSCAD filament sample card with thickness steps. The [source](model/filament_archive_swatch/filament_archive_swatch.scad) defaults to `80 × 50 × 2 mm`.
+- Edit the label and export in the [SCAD live editor workflow](model/filament_archive_swatch/README.md).
 - **Test pieces:** N/A — full swatch is the trial.
 - **Final object:** Yes — user reports previous print works as intended.
 - **Provenance:** [Record](model/filament_archive_swatch/README.md#attribution) · **Agent effort:** [Selected token/timing record](model/filament_archive_swatch/notes/agent_effort.md)
@@ -91,7 +91,7 @@ Modular 5-card display bases and 15-card compact archival box sharing a clear PE
 - **Action / Print:**
   - **15-card Archive Box (Accepted):** Print **Archive R2 A** ([`archive_r2_walled_15.step`](model/filament_swatch_box_study/archive_r2_walled_15.step) / [`.stl`](model/filament_swatch_box_study/archive_r2_walled_15.stl)) + **G Hood** ([`cap_g_hood_5.step`](model/filament_swatch_box_study/cap_g_hood_5.step) / [`.stl`](model/filament_swatch_box_study/cap_g_hood_5.stl)) + **I3 Key** ([`cap_i_grip_keys.step`](model/filament_swatch_box_study/cap_i_grip_keys.step) / [`.stl`](model/filament_swatch_box_study/cap_i_grip_keys.stl)). Ignore `R1` and unprinted `B`/`C`/`D`.
   - **5-card Display Base (Partial / Deferred):** `J4` ([`cap_j4_base_5.step`](model/filament_swatch_box_study/cap_j4_base_5.step) / [`.stl`](model/filament_swatch_box_study/cap_j4_base_5.stl)) is preferred over `K4` ([`cap_k4_base_5.step`](model/filament_swatch_box_study/cap_k4_base_5.step)), though cards still tilt slightly; user deferred further display-base and `K4` stop fixes.
-  - **Do NOT print:** TPU quiet variants (`Q1`, `Q1F`, `V1`) — **TPU damping for this box was discontinued (2026-10-06)** due to sliding noise and fit issues.
+  - **Do not print** the [rejected PETG vase hood V1](model/filament_swatch_box_study/notes/cap_comparison.md#v1-print-and-recessed-grip-feedback) or the [discontinued TPU experiments](model/filament_swatch_box_study/README.md#tpu-damping-discontinued-2026-10-06).
 - **Test pieces:** N/A — complete boxes/modules are the trials.
 - **Final object:** Archive R2 A: Yes (printed and accepted — holds all 15 cards on hood lift). Display J4/K4: Partial (printed; fixes deferred). TPU Q1F/G-TPU: Discontinued.
 - **Provenance:** [Record](model/filament_swatch_box_study/README.md#attribution) · [Named assembly investigation](model/filament_swatch_box_study/notes/development_record.md#named-assembly-engineering-2026-10-06) · **Agent effort:** [Selected token/timing record](model/filament_swatch_box_study/notes/agent_effort.md)
@@ -172,7 +172,7 @@ Standalone mechanical study comparing an upright catch (`A`) vs. a flat lower-tr
 ### 3. Unprinted Prototypes & Calibration Objects
 
 #### Rounded storage tray — [`model/storage_tray/`](model/storage_tray/README.md)
-Simple `220 × 150 × 45 mm` rounded rectangular tray with `3 mm` walls.
+Rounded square tray, `220 × 220 mm` inside and `238 × 238 × 38 mm` overall. Interior depth `34 mm`.
 - **Action / Print:** Unprinted — [`storage_tray.step`](model/storage_tray/storage_tray.step) ([`.stl`](model/storage_tray/storage_tray.stl)).
 - **Test pieces:** N/A — full tray is the trial.
 - **Final object:** Unknown — no user report.

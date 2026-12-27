@@ -40,7 +40,9 @@ conditions and historical attribution. Distinguish observed behaviour from
 hypotheses and unprinted proposals. A [print status](../cadquery-3d-design/references/physical-experiments.md#standard-per-object-print-status-record)
 is separate from a CAD or slicer result.
 
-Before delivery read the opening as a user. Follow file and anchor links in
+Before delivery read the opening as a user. Take dimensions, orientation
+and print settings from the matching source or receipt. A summary copied
+from memory can change the design brief. Follow file and anchor links in
 both directions. Check references from Python, inventories and retained
 receipts too. Preserve referenced heading IDs or supply explicit anchors.
 Keep tested revisions identifiable. Review the diff for lost evidence.
