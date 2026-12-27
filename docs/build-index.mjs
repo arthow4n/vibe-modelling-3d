@@ -1,6 +1,6 @@
 // The root catalog is also the Pages catalog. Render only the small Markdown
 // subset used in the tables. Keep arbitrary HTML and scripts out of the input.
-import { readFileSync, writeFileSync, copyFileSync, mkdirSync, statSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 
 const site = 'https://arthow4n.github.io/vibe-modelling-3d/'
@@ -9,50 +9,6 @@ const source = readFileSync('README.md', 'utf8')
 const template = readFileSync('docs/index.html', 'utf8')
 const paths = new Set(execFileSync('git', ['ls-files', '-z', 'docs', 'model'],
   {encoding: 'utf8', maxBuffer: 8 * 1024 * 1024}).split('\0').filter(Boolean))
-// Only complete, explicitly named designs are built. Never run a command from
-// Markdown. A local --check resolves the same targets without running CAD.
-const designs = [
-  {folder:'swatch_palette', prints:['swatch_palette'], review:'pickup', cover:'palette', slug:'palette'},
-]
-const outputs = new Map()
-const run = (binary, ...args) => execFileSync(binary, args, {stdio:'inherit'})
-for (const {folder, prints, review, cover, slug} of designs) {
-  const base = 'model/'+folder+'/'
-  const source = base+review+'.py'
-  const output = base+'renders/scratch/'+review+'_review'
-  const checks = base+'checks.py'
-  for (const file of [source, checks, ...prints.map(s => base+s+'.py')]) {
-    if (!paths.has(file)) throw Error('Missing design source '+file)
-  }
-  const register = (to, from) => {
-    if (paths.has(to) || outputs.has(to)) throw Error('Duplicate output '+to)
-    outputs.set(to,from)
-    paths.add(to)
-  }
-  const image = 'docs/images/'+slug+'.png'
-  register(image,output+'.png')
-  register('docs/reviews/'+slug+'.html',output+'.html')
-  for (const stem of prints) {
-    for (const ext of ['.step','.stl']) register('docs/files/'+stem+ext,base+stem+ext)
-  }
-  if (process.argv.includes('--build')) {
-    if (process.argv.includes('--check')) throw Error('Choose --build or --check')
-    run('./execute.py',checks)
-    for (const stem of prints) run('./evaluate_model.py',base+stem+'.py','--slice','--summary')
-    run('./evaluate_model.py',source,'--compare',cover,'--summary')
-    copyFileSync(output+'.png',image)
-    run('./evaluate_model.py',source,'--compare','all','--summary')
-  }
-}
-if (process.argv.includes('--build')) {
-  mkdirSync('docs/files',{recursive:true})
-  for (const [to,from] of outputs) {
-    if (!to.startsWith('docs/images/')) copyFileSync(from,to)
-    const file = statSync(to)
-    if (!file.isFile() || !file.size) throw Error('Empty output '+to)
-  }
-}
-
 const html = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const links = s => [...s.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)].map(([,label,url]) => ({label,url}))
 const sections = (a,b) => source.split('\n'+a+'\n')[1].split('\n'+b+'\n')[0].trim()
@@ -64,17 +20,9 @@ function local(path) {
 
 function format(s) {
   let out = '', at = 0
-  for (const match of s.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)) {
-    const target = match[2]
-    let href
-    if (target.startsWith('model/')) {
-      local(target.split('#')[0])
-      href = repo + target
-    } else if (target.startsWith(site+'files/') || target.startsWith(site+'reviews/')) {
-      href = target.slice(site.length)
-      local('docs/'+href.split('#')[0])
-    } else throw Error('Unexpected catalog link '+target)
-    out += html(s.slice(at,match.index)) + '<a href="' + html(href) + '">' + html(match[1]) + '</a>'
+  for (const match of s.matchAll(/\[([^\]]+)\]\((model\/[^)]+)\)/g)) {
+    local(match[2].split('#')[0])
+    out += html(s.slice(at,match.index)) + '<a href="' + repo + html(match[2]) + '">' + html(match[1]) + '</a>'
     at = match.index + match[0].length
   }
   return (out + html(s.slice(at))).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')

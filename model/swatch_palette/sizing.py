@@ -91,6 +91,10 @@ def options():
         for seat in range(40, 81):
             for stop in range(8, seat-15):
                 f = Design(pivot/2, seat/5, stop/5)
+                # In the shifted trial, the rear must reach the stop before
+                # the card stands on end. Compare in hundredths of a mm.
+                if (seat-stop)*20+40 >= pivot*50-25-95:
+                    continue
                 pickup, release, drive = trials(f)
                 if (pickup.room >= 1 and release.restoring_arm >= .8 and
                         drive.pad_arm > 0 and 0 < drive.force <= .45 and drive.angle < 28):
