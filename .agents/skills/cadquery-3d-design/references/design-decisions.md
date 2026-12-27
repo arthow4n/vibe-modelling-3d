@@ -99,7 +99,9 @@ clearances. Keep the surroundings and camera fixed. Did the sleek case
 gain a second silhouette along its spine? Does the control now disappear
 under the gripping hand? If the useful or appealing part of the idea was
 lost, revisit the architecture. A preference for the sketch only applies to
-what it showed.
+what it showed. The [barrel connector](../../../../model/double_ended_connector/README.md#concept-comparison-retained-for-e-and-f)
+grew from 44 to 62 mm. Making it possible to assemble increased the part
+count from five to eight. Does it still win on simplicity?
 
 ## Pre-CAD concept screen
 

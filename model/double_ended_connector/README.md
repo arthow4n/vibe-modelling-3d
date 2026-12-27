@@ -2,8 +2,8 @@
 
 **First CAD increment: D, the threaded barrel connector.** It has a complete
 assembled model, an open pose, an assembly-order view and a print layout containing
-eight separated parts. Each end operates independently by hand. Every component
-is printed; the normal opening action removes no parts.
+eight separated parts. Each end is designed to open with four turns of a
+captive barrel. All parts are printable. **Hand operation is untested.**
 
 [**D assembled**](renders/d/d_barrel_gate_inspections/closed.png) ·
 [**D one end open**](renders/d/d_barrel_gate_inspections/open.png) ·
@@ -54,8 +54,9 @@ section, the release sequence and proposed assembly.
 These are different ways to resist an accidental single pull or bump. **None has
 proved resistance to shaking.** Thread back-out, rubbing against other keys,
 wear and deliberate opening effort remain physical questions. No springless lock
-here is claimed to be automatically vibration-proof. D has the fewest parts;
-E conceals gate travel but needs more housing; F adds a distinct second motion.
+here is claimed to be automatically vibration-proof. D had the fewest parts
+in the sketches. Its CAD now has as many as E and F propose. E conceals gate
+travel but needs more housing. F adds a distinct second motion.
 
 ## Sizing and manufacture assumptions
 
