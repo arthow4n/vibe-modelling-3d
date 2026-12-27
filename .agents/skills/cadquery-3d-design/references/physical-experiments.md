@@ -14,8 +14,9 @@ appearance of real surfaces, spring return, wear, finish and comfort.
 Choose the least costly trial that retains the relevant conditions, including
 the owner's time to prepare, assemble, report and perhaps repeat it.
 Compare [plate estimates](../../orca-slicer-printability/SKILL.md#read-the-result)
-on matching settings. Orca estimated about half a full case's time and
-material for the [dental mini](../../../../model/dental_travel_case/notes/inset_mini.md).
+on matching settings. Orca estimated 84 g for the [dental mini](../../../../model/dental_travel_case/notes/inset_mini.md)
+against 174 g for the full case. The [owner's experience](user-preferences.md#printer-manufacturing-and-available-hardware)
+makes slicer times a poor basis for the decision.
 
 | Question left open | What to keep | What may still differ |
 | --- | --- | --- |

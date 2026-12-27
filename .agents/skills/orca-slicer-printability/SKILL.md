@@ -112,12 +112,14 @@ filament and keyword-only `placement` explicitly.
 
 ## Read the result
 
-Use `slice.plate_estimates` (also in `--summary`) to compare material and
-time **before** recommending a trial. These are Orca's primary plate totals
-in grams and estimated normal printing time, including supports only as
-configured on that plate. The automatic-support probe is separate.
-Missing or unrecognized values are `null`. Compare matched profiles and
-placements. Account separately for setup, cleanup and repeated trials.
+Use `slice.plate_estimates` (also in `--summary`) to compare filament use
+on matched profiles and placements. The total in grams covers the primary
+plate including any configured supports. The automatic-support probe is
+separate. Missing or unrecognized values are `null`. **Orca's normal-mode
+time usually runs far above the owner's actual print time.** Avoid predicting
+a finish time or applying a made-up correction. Weigh
+[hands-on work](../cadquery-3d-design/references/user-preferences.md#printer-manufacturing-and-available-hardware)
+and repeated trials.
 
 The evaluator checks Orca's exit status and `result.json` for a completed plate,
 then reports the selected profiles, key effective settings, slicer version,

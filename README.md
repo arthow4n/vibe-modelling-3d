@@ -15,6 +15,7 @@ The repository includes failed trials and declined concepts.
   open the optional [single-file 3D review](cad_inspection/README.md#review-in-chat)
   and tap a surface to copy a precise point into chat. No CAD installation needed.
 - **Print** the matching parts and settings in the [catalog](#models).
+  Slicer times here usually far exceed actual Q2C print times in the owner's experience.
   If something fails, describe the action and what actually happened.
   An observation like “I can't move the catch with my thumb” is enough to
   change the recommendation. You don't need to diagnose it.

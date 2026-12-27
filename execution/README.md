@@ -172,7 +172,8 @@ atomically replaces an existing report under output ownership/input guards.
 `--summary` alone prints compact stage status, inspection checks, errors,
 notices, the support probe and [primary plate estimates](../.agents/skills/orca-slicer-printability/SKILL.md#read-the-result)
 without saving a report. `slice.plate_estimates` uses Orca footer comments
-for `filament_g` and `normal_time`. Unknown fields stay null. The duration
+for `filament_g` and `normal_time`. The latter usually overestimates this
+owner's Q2C run times substantially. Unknown fields stay null. The duration
 in `timings_seconds.slice` measures running the tool. Combine both flags for
 a short response with a path to the full settings, inputs and diagnostics.
 Report-write failure is a separate error with exit 1 and preserves completed

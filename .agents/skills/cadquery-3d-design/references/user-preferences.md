@@ -29,6 +29,10 @@ of offering another menu of fixes. Do not treat silence as acceptance.
   caused complaints about [loose hinges](reusable-model-lessons.md#print-in-place-hinge-play)
   and [guide play](../../../../model/dental_travel_case/notes/rotary_case.md#user-feedback-and-authorized-adoption).
   There is no single measured tolerance.
+- **Print time** is a weak guide. The owner reports that time estimates
+  in this repository almost always exceed actual printing time by a lot
+  (December 2026). No calibrated factor is known. Prioritize material,
+  preparation, cleanup, assembly and the likelihood of another print.
 - For TPU use the requested [9 mm³/s preset limit](../../../../model/tpu_damping_box/profiles/tpu95a.json).
   For liners use **0.2 mm**. The owner confirmed even the earlier liner trials
   with [0.1 mm diagnostics](../../../../model/tpu_damping_box/notes/development_record.md#actual-liner-layer-height-correction--2026-10-16)
