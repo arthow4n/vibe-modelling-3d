@@ -4,132 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'">
-<title>Model reviews · vibe-modelling-3d</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'">
+<title>Vibe modelling · Designs, trials and 3D reviews</title>
+<meta name="description" content="Explore physical designs, interactive tests and actual print results. Find the current files and see which ideas were retired.">
 <style>
 *{box-sizing:border-box}
-:root{--ink:#172e32;--teal:#075e53;--sub:#4c6163;--line:#cdd8d3}
-body{margin:auto;padding:0 clamp(16px,5vw,88px);max-width:1280px;background:#fbfcf9;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
-header,footer,.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header,footer{font-size:.875rem;padding:22px 0}
+:root{--ink:#172e32;--teal:#075e53;--sub:#4c6163;--line:#cdd8d3;--paper:#fbfcf9}
+body{margin:auto;padding:0 clamp(16px,5vw,88px);max-width:1390px;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+header,footer,nav,.title{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{font-size:.9rem;padding:22px 0}
 header{border-bottom:1px solid var(--line)}
-header strong{display:flex;align-items:center;gap:9px;letter-spacing:-.02em}
+header strong{display:flex;align-items:center;gap:9px;letter-spacing:-.02em;font-size:1.04rem}
+nav{gap:20px;justify-content:start}
 a{color:var(--teal);text-underline-offset:.2em}
-a:focus-visible,input:focus-visible+label{outline:3px solid #bc541a;outline-offset:3px}
-h1,h2,p{margin:0}
-h1{font-size:clamp(2rem,4vw,3rem);line-height:1.13;letter-spacing:-.045em;margin:36px 0 10px}
-h2{font-size:clamp(1.38rem,2.4vw,1.8rem);line-height:1.2;letter-spacing:-.03em}
+nav a,.open,h3 a,h4 a{text-decoration:none;font-weight:650}
+a:hover{text-decoration:underline;color:#9e3b18}
+:focus-visible,figure input:focus-visible+label{outline:3px solid #bc541a;outline-offset:3px}
+h1,h2,h3,h4,p,dl,dd,ul{margin:0}
+h1,h2,h3,h4{line-height:1.15;letter-spacing:-.03em}
+h1{font-size:clamp(2rem,4vw,3.8rem);letter-spacing:-.055em}
+h2{font-size:clamp(1.7rem,3.5vw,2.4rem)}
+h3{font-size:clamp(1.35rem,2.4vw,1.65rem)}
 p,footer{color:var(--sub)}
-main>p{max-width:65ch}
-main>p strong{white-space:nowrap}
-section{display:grid;grid-template-columns:repeat(auto-fit,minmax(308px,1fr));gap:clamp(22px,3vw,44px);margin:28px 0 40px}
-article{display:flex;flex-direction:column;gap:12px}
-article p{margin-bottom:auto;max-width:55ch}
-figure{margin:0 0 6px;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px 12px 16px;
-  background:linear-gradient(140deg,#f3f5f1,#e4ebe6);border-radius:16px}
+small{font-size:.76rem;font-weight:700;letter-spacing:.085em;text-transform:uppercase;color:var(--teal)}
+main>div:first-child{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:32px;margin:42px 0}
+aside{padding:17px 22px 19px;background:#e8f2ed;border-radius:4px 16px 16px 4px;border-left:4px solid var(--teal)}
+aside p{margin-top:5px;color:var(--ink)}
+section{scroll-margin-block:22px}
+#reviews{margin:40px 0 56px}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:36px 26px;margin-top:24px}
+article{display:flex;flex-direction:column;gap:10px}
+article p{max-width:56ch;margin-bottom:auto}
+figure{margin:0 0 5px;display:grid;grid-template-columns:repeat(2,1fr);gap:7px;padding:12px;border-radius:15px;background:#eaf0ed}
 figure input{position:absolute;width:1px;height:1px;opacity:0}
-label{cursor:pointer;min-height:44px;display:grid;align-items:center;text-align:center;padding:5px;border:1px solid transparent;
-  border-radius:9px;font-size:.94rem;font-weight:600;color:var(--sub)}
-label:hover{border-color:#9bb4a8}
-input:checked+label{color:var(--teal);background:white;box-shadow:0 1px 5px #25403d18}
-figure a{display:none;grid-column:1/-1;color:var(--ink);text-decoration:none;text-align:center;font-size:.9rem}
-figure img{display:block;width:100%;aspect-ratio:1.84;object-fit:contain;filter:drop-shadow(0 10px 6px #344c461f)}
-.lock img{padding:3%}
-figure a span{display:block;font-variant-numeric:tabular-nums}
-input:first-child:checked~.first,input:nth-of-type(2):checked~.second{display:block}
-small{font-size:.75rem;font-weight:700;color:var(--teal);letter-spacing:.1em;text-transform:uppercase}
-.lock+small{color:#99421f}
-.links{justify-content:flex-start;gap:12px 20px;margin-top:6px;font-size:.93rem;font-weight:600}
-.open{display:inline-flex;gap:14px;align-items:center;padding:12px 16px;border-radius:9px;background:var(--teal);color:white;text-decoration:none}
-.open:hover{background:#123d3a}
-footer{border-top:1px solid var(--line)}
-@media(max-width:750px){
-  header{padding:16px 0}
-  h1{margin-top:24px}
-  section{grid-template-columns:1fr;gap:36px;margin-top:22px}
-  figure a span{font-size:.82rem}
-  label{font-size:.86rem}
-}
+label{cursor:pointer;min-height:42px;display:grid;place-items:center;border-radius:9px;color:var(--teal);font-size:.92rem;font-weight:600}
+figure input:checked+label{background:var(--paper);box-shadow:0 1px 5px #132f2814}
+figure label:only-of-type{grid-column:1/-1}
+.still{display:none;grid-row:1;grid-column:1/-1;aspect-ratio:1.62;overflow:hidden;border-radius:9px}
+figure input:checked+label+.still{display:block}
+img{display:block;width:100%;height:100%;object-fit:contain}
+.title{padding-bottom:10px}
+#filter{width:min(100%,21rem);padding:12px 15px;border-radius:12px;border:1px solid #9aada9;background:white;color:var(--ink);font:inherit}
+#total{font-weight:500;letter-spacing:-.025em;color:var(--sub)}
+.family h3{margin:36px 0 10px;font-size:1.2rem}
+ul{list-style:none;padding:0}
+li{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:22px;padding:18px 0;border-top:1px solid var(--line);align-items:center}
+li:target{background:#fff1d9;outline:6px solid #fff1d9}
+h4{font-size:1.1rem;letter-spacing:-.02em;margin-bottom:4px}
+li p,dl,.files{font-size:.92rem}
+dl div{display:grid;grid-template-columns:5em 1fr}
+dt{color:var(--sub)}
+dd{font-weight:540}
+.files a{white-space:nowrap;line-height:1.9}
+.files a:last-child{color:var(--sub);font-size:.85rem}
+footer{border-top:1px solid var(--line);margin:40px 0}
+[hidden]{display:none}
+@media(min-width:1050px){article:first-child:nth-last-child(4){grid-column:span 3;display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr auto auto 1fr;gap:15px 44px}article:first-child:nth-last-child(4) figure{grid-row:span 4}article:first-child:nth-last-child(4) small{align-self:end}article:first-child:nth-last-child(4) h3{font-size:2rem}}
+@media(max-width:850px){li{grid-template-columns:1.2fr 1fr;gap:10px 24px}.files{grid-column:1/-1}main>div:first-child{grid-template-columns:1fr;gap:20px;margin:28px 0}}
+@media(max-width:580px){li{grid-template-columns:1fr}#filter{width:100%}header{padding:16px 0}nav{gap:15px}}
 </style>
+<script defer src="filter.js"></script>
 </head>
 <body>
 <header>
   <strong><svg width="25" height="27" viewBox="0 0 26 28" fill="none" stroke="#075e53" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
-    <path d="M13 1 25 7.5 13 14 1 7.5Z M1 12.5 13 19 25 12.5V20L13 27 1 20Z M13 19V27"/></svg>vibe-modelling-3d</strong>
-  <a href="https://github.com/arthow4n/vibe-modelling-3d">GitHub</a>
+    <path d="M13 1 25 7.5 13 14 1 7.5Z M1 12.5 13 19 25 12.5V20L13 27 1 20Z M13 19V27"/></svg>Vibe modelling</strong>
+  <nav><a href="#reviews">Interactive reviews</a><a href="#models">Models &amp; files</a><a href="https://github.com/arthow4n/vibe-modelling-3d">GitHub ↗</a></nav>
 </header>
 <main>
-<h1>Model reviews</h1>
-<p>Try a motion or look inside. In the 3D view, tap a surface and choose <strong>Copy for chat</strong> to point out a change. These examples are for inspection only.</p>
-<section aria-label="Examples">
-  <article>
-    <figure role="group" aria-label="Same 3 mm target after 340 milliseconds">
-      <input type="radio" name="strip" id="tap" checked><label for="tap">Quick tap</label>
-      <input type="radio" name="strip" id="press"><label for="press">Slow press</label>
-      <a class="first" href="reviews/press-581a3afee775.html#view=tap-35">
-        <img src="images/tap.png" alt="The left end has come down and the tip has lifted away">
-        <span>340 ms · tipped to the other side</span>
-      </a>
-      <a class="second" href="reviews/press-581a3afee775.html#view=slow-35">
-        <img src="images/press.png" alt="The tip holds the left end down partway">
-        <span>340 ms · still short of the centre</span>
-      </a>
-    </figure>
-    <small>One-piece rocker · Simulation</small>
-    <h2>Will a tap change sides?</h2>
-    <p>Press <strong>Play</strong> and watch where the strip lands. Try the same 3 mm target more slowly, then go deeper. Only the orange tip is driven.</p>
-    <div class="links">
-      <a class="open" href="reviews/press-581a3afee775.html">Open in 3D <span aria-hidden="true">→</span></a>
-      <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/physical_analysis/README.md#design-backwards-from-a-press">How it works</a>
-    </div>
-  </article>
-  <article>
-    <figure role="group" aria-label="Hinge behaviour just before the lid touches the desk">
-      <input type="radio" name="hinge" id="fixed" checked><label for="fixed">Fixed angle</label>
-      <input type="radio" name="hinge" id="free"><label for="free">Free hinge</label>
-      <a class="first" href="reviews/hinge-release.html#view=fixed-03">
-        <img src="images/fixed.png" alt="The empty case tips back, raising the front edge">
-        <span>17.3 mm of lift · about 120 ms after release</span>
-      </a>
-      <a class="second" href="reviews/hinge-release.html#view=free-03">
-        <img src="images/free.png" alt="The lid swings down while the base stays flat">
-        <span>0.0 mm of lift · about 82 ms after release</span>
-      </a>
-    </figure>
-    <small>Sunglasses case · Simulation</small>
-    <h2>What happens when you let go?</h2>
-    <p>Watch the front edge just before the lid hits the desk. The same empty case behaves differently under two ideal hinge assumptions. Real hinge friction is unknown.</p>
-    <div class="links">
-      <a class="open" href="reviews/hinge-release.html">Open in 3D <span aria-hidden="true">→</span></a>
-      <a href="reviews/hinge-release.html#view=fixed-02">Compare at 60 ms</a>
-    </div>
-  </article>
-  <article>
-    <figure class="lock" role="group" aria-label="Outside and inside of the locked test piece">
-      <input type="radio" name="lock" id="outside" checked><label for="outside">Outside</label>
-      <input type="radio" name="lock" id="inside"><label for="inside">Cutaway</label>
-      <a class="first" href="reviews/dental-lock.html#view=outside">
-        <img src="images/outside.png" alt="Test piece with a narrow opening to a ridged slider">
-        <span>Where would you put your thumb?</span>
-      </a>
-      <a class="second" href="reviews/dental-lock.html#view=seated">
-        <img src="images/seated.png" alt="Section through the orange bolt and blue loop">
-        <span>The bolt crosses the loop in the lid.</span>
-      </a>
-    </figure>
-    <small>Travel case lock · Failed hand trial</small>
-    <h2>Can you actually open it?</h2>
-    <p>The test piece printed correctly. The lock was unusable by hand. Try the stroke with a rigid 13 mm gauge, then see how a <a href="reviews/dental-lock.html#view=short&amp;at=0.5">partly engaged bolt can still catch</a>.</p>
-    <div class="links">
-      <a class="open" href="reviews/dental-lock.html">Open in 3D <span aria-hidden="true">→</span></a>
-      <a href="reviews/dental-lock.html#view=drive-06">See the gauge hit the rim</a>
-    </div>
-  </article>
+<div>
+  <h1>From a problem<br>to a printed part</h1>
+  <aside><small>On the bench</small><p><!-- bench -->See <a href="https://github.com/arthow4n/vibe-modelling-3d#on-the-bench">current work</a>.<!-- /bench --></p></aside>
+</div>
+<section id="reviews">
+  <h2>Interactive reviews</h2>
+  <div class="board"><!-- reviews --><a href="https://github.com/arthow4n/vibe-modelling-3d#open-3d-reviews-from-a-link">Open the review list</a><!-- /reviews --></div>
+</section>
+<section id="models">
+  <div class="title"><h2>Models <span id="total" aria-live="polite"><!-- count --><!-- /count --></span></h2>
+    <input id="filter" type="search" aria-label="Find a model or print result" placeholder="Find a model or print result" hidden>
+  </div>
+  <p>Open a model for settings and assembly. Sample and finished print results are listed separately.</p>
+  <p id="empty" hidden>No matches. Try a shorter search.</p>
+  <!-- models --><a href="https://github.com/arthow4n/vibe-modelling-3d#models">Find models and files</a><!-- /models -->
 </section>
 </main>
-<footer>
-  <span>Recorded positions · Approximate mesh measurements</span>
-  <a href="https://github.com/arthow4n/vibe-modelling-3d#models">Print files and current status</a>
-</footer>
+<footer><span>QIDI Q2C · <a href="https://github.com/arthow4n/vibe-modelling-3d#licensing">Licences</a></span><a href="#">Back to the top ↑</a></footer>
 </body>
 </html>

@@ -80,9 +80,19 @@ directly to the file.
    The HTML contains hidden parts, references, drawings and commentary too.
    Respect licences and do not publish private or unapproved material.
 2. Copy the current `review.path` alone to `docs/reviews/<object>-<revision>.html`
-   using `review.revision`. Keep experiments in scratch. Commit the selected
-   file with the work. There is no separate build, app or server to run.
-3. Use `https://arthow4n.github.io/vibe-modelling-3d/reviews/<filename>`.
+   using `review.revision`. A custom, public model demo can use a descriptive
+   filename and local assets. Keep private drafts in scratch.
+3. In the same commit, add one [review row](../README.md#open-3d-reviews-from-a-link)
+   per published HTML file. Link to the useful pose, name the subject, explain
+   the decision and add up to two representative views in `docs/images/`.
+   Link the page from the object's current record. Update its [model
+   row](../README.md#models) and [current work](../README.md#on-the-bench).
+   For a replacement, retire stale entries and images together. Preserve
+   valuable comparisons and give archived links an immutable commit.
+4. Stage the files, then run `node docs/build-index.mjs --check`. The Pages
+   job builds the index from the root catalog. It checks the tracked paths
+   even with a sparse checkout. Do not edit the generated lists in HTML.
+5. Use `https://arthow4n.github.io/vibe-modelling-3d/reviews/<filename>`.
    Link straight to a view in `review.scenes` with `#view=drive-06` or to an
    exact rigid motion sample with `#view=short&at=0.5` (parameter value).
    Verify the deployed revision before calling it live. If Pages is off or

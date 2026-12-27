@@ -2,7 +2,7 @@ name: Publish 3D reviews
 on:
   push:
     branches: [master]
-    paths: ['docs/**', '.github/workflows/pages.yml']
+    paths: ['docs/**', 'README.md', 'model/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -26,6 +26,8 @@ jobs:
         with:
           sparse-checkout: docs
           persist-credentials: false
+      - name: Build the model and review index from the catalog
+        run: node docs/build-index.mjs
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: docs

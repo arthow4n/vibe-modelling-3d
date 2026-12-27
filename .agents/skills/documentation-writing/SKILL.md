@@ -13,7 +13,10 @@ Replace obsolete advice in place. Never stack conflicting “latest” updates.
 
 Keep the root [catalog](../../../README.md#models) scannable. Summarize the
 decision, sample and full print status and link the current record, files
-and existing credits. The object's README is the entry point. Link directly
+and existing credits. Keep one table row per model folder. Keep the [review list](../../../README.md#open-3d-reviews-from-a-link)
+and [current work](../../../README.md#on-the-bench) in step with the object.
+The [Pages build](../../../cad_inspection/README.md#share-a-review-on-github-pages)
+uses these same rows. The object's README is the entry point. Link directly
 to the relevant history or instructions. Avoid chains of redirects.
 
 ## Explain the change in terms of its consequence

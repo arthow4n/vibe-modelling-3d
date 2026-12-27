@@ -93,6 +93,14 @@ placement. Keep references out of exports. No archives. Use
 and [Orca](.agents/skills/orca-slicer-printability/SKILL.md) on the delivered
 files. Rough studies need only the evidence that helps choose.
 
+Keep [current work](README.md#on-the-bench) true at each public milestone.
+Name the object, the issue, what changed and the best view or evidence.
+For every public interactive page, add or revise its [review row](README.md#open-3d-reviews-from-a-link)
+with the model. Follow [publication](cad_inspection/README.md#share-a-review-on-github-pages).
+Check `node docs/build-index.mjs --check` after staging catalog changes.
+Archive superseded material in named commits and keep valuable failures
+reachable from the object record.
+
 Update [print status](.agents/skills/cadquery-3d-design/references/physical-experiments.md#standard-per-object-print-status-record)
 in the object and [catalog](README.md#models) together. Distinguish sample and
 whole object. Record model, reasoning effort, harness, provider and known
