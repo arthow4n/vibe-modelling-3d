@@ -24,7 +24,7 @@ and each set of fingers.
 
 | Friction assumed | Gap allowed | Around end | Over lid |
 | --- | ---: | ---: | ---: |
-| 0.40 | 0.55 mm | 72 N | 15 N |
+| 0.40 | 0.55 mm | 73 N | 16 N |
 | 0.25 | 0.90 mm | 48 N | 14 N |
 | 0.40 | 0.90 mm | 23 N | 12 N |
 | 0.60 | 0.90 mm | 15 N | 11 N |
@@ -33,7 +33,7 @@ and each set of fingers.
 These figures compare reliance on grip and contact area. The solver
 minimises total normal load. It can concentrate force on one spot or
 use capacities a hand cannot produce. It cannot certify comfort.
-The 9 N is a scenario. The actual catch and tissue compliance are unknown.
+The 9 N is close to the middle [catch estimate](catch.md). The actual catch and tissue compliance are unknown.
 The pictures show [posed hands](form.md#hands). The tan box is an earlier
 free-swinging shell. The end grip stays unsuitable even where the force
 estimates tie.

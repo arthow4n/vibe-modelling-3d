@@ -1,0 +1,192 @@
+"""A two-thumb sunglasses case. Millimetres, shut, long axis X, front at −Y.
+
+The same rounded blank and lip serve both halves. Pivots, stops and a
+self-centring clasp sit outside the interior of the printed E case.
+"""
+
+from functools import cache
+from math import sqrt
+
+import cadquery as cq
+
+WIDTH, DEPTH, HEIGHT = 164, 84, 69
+WALL, CORNER = 3, 10
+SEAM = HEIGHT / 2
+PIVOT = 45.8
+BARREL, CONE = 3.45, 2.25
+AXIAL, RADIAL = 0.20, 0.25
+HINGES = (-49, 49)
+STOP_DISTANCE = 16.9  # inboard of the hinge, including on the test piece
+TIP_HEIGHT = 4
+ROOT, STEM, TINE, THICKNESS = 12, 4.65, 2.96, 3.62
+BLADE_RADIUS, NOSE_RADIUS = 0.56, 0.49
+FINGER_POINTS = [
+    (STEM, ROOT - 1),
+    (STEM + TINE, ROOT - 1),
+    (STEM + TINE, 33.65),
+    (5.07, 33.65),
+    (3, 30.65),
+    (STEM, 28.731),
+]
+KEY_EDGE = [(2.51, 37), (2.51, 31), (4.21, 29.03), (2.65, 25.43)]
+POCKET_FRONT, BLADE_FRONT = -45.14, -44.04
+
+
+def box(x0, x1, y0, y1, z0, z1):
+    return cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
+
+
+def side(points, x, width):
+    return cq.Workplane("YZ", origin=(x, 0, 0)).polyline(points).close().extrude(width)
+
+
+def lip():
+    """Taper into the wall at one end. Roll the other end under the thumb."""
+    z = SEAM - 0.22
+    bottom = 4.92
+    plate = (
+        cq.Workplane("XZ", origin=(0, -40.12, 0))
+        .moveTo(-69, z)
+        .lineTo(23.62, z)
+        .bezier([(23.62, bottom + 4), (19, bottom), (7, bottom)], includeCurrent=True)
+        .lineTo(-7, bottom)
+        .bezier([(-34, bottom), (-53, 16.9), (-69, z)], includeCurrent=True)
+        .close()
+        .extrude(6.6)
+    )
+    plate = plate.faces("<Y").edges().filter(lambda e: e.Center().z < 34).chamfer(5.09)
+    plate = plate.faces("<Y").edges().filter(lambda e: e.Center().z < 34).fillet(3.2)
+    cuts = []
+    front = -46.72
+    for x, r in [(-81, 3.83), (-19, 3.83), (-11.5, 0.87), (29, 0.87)]:
+        section = (
+            cq.Workplane("YZ", origin=(x, 0, 0))
+            .moveTo(front - 3, z + 2)
+            .lineTo(front + 11, z + 2)
+            .lineTo(front + 11, z)
+            .lineTo(front + r, z)
+            .threePointArc((front + r - r / sqrt(2), z - r + r / sqrt(2)), (front, z - r))
+            .lineTo(front, z - 7)
+            .lineTo(front - 3, z - 7)
+            .close()
+            .wire()
+            .val()
+        )
+        cuts.append(section)
+    return plate.intersect(box(-76, 30, -48, -40, 2, z)).cut(cq.Solid.makeLoft(cuts, ruled=True))
+
+
+@cache
+def blank():
+    x, y = WIDTH / 2, DEPTH / 2
+    part = box(-x, x, -y, y, 0, SEAM).edges("|Z").fillet(CORNER).edges("<Z").chamfer(3.43)
+    part = (
+        part.edges(cq.selectors.BoxSelector((-83, -43, 3.41), (83, 43, 3.45)))
+        .fillet(7.08)
+        .edges("<Z")
+        .fillet(0.6)
+    )
+    inner = (
+        box(-x + WALL, x - WALL, -y + WALL, y - WALL, WALL, SEAM + 2.5)
+        .edges("|Z")
+        .fillet(CORNER - WALL)
+    )
+    return part.cut(inner).edges(">Z").fillet(0.56).union(lip())
+
+
+def barrel(x, length):
+    v = BARREL / sqrt(2)
+    root = 40
+    return (
+        cq.Workplane("YZ", origin=(x, 0, 0))
+        .moveTo(root, SEAM - sqrt(2) * BARREL - (PIVOT - root))
+        .lineTo(PIVOT + v, SEAM - v)
+        .threePointArc((PIVOT + BARREL, SEAM), (PIVOT, SEAM + BARREL))
+        .threePointArc((PIVOT - v, SEAM + v), (PIVOT - BARREL, SEAM))
+        .lineTo(root, SEAM)
+        .close()
+        .extrude(length)
+    )
+
+
+def cone(x, radius, direction):
+    # Blunt ends, as on E. Equal radial gap at fixed X along both tapers.
+    return cq.Workplane(
+        obj=cq.Solid.makeCone(radius, 0.18, radius - 0.18, (x, PIVOT, SEAM), (direction, 0, 0))
+    )
+
+
+def hinge(x):
+    """Body gets the socket, lid gets both ears."""
+    spacing = 3.82
+    foot = 9.85
+    ends = barrel(x - foot, foot - spacing).union(barrel(x + spacing, foot - spacing))
+    middle = barrel(x - spacing + AXIAL, 2 * (spacing - AXIAL))
+    for sign in (-1, 1):
+        start = x + sign * spacing
+        ends = ends.union(cone(start, CONE, -sign))
+        middle = middle.cut(cone(start, CONE + RADIAL, -sign))
+    return middle, ends.mirror("XY", (0, 0, SEAM))
+
+
+def stop(x):
+    """Flex to pass the lid rim on the first fold from the bed."""
+    y = PIVOT + 3.32
+    z = SEAM + TIP_HEIGHT
+    t = 2.4
+    p = side(
+        [(41.11, 7.36), (y, 16.10), (y, z), (y - t, z), (y - t, 16.16), (41.11, 16.16)], x - 6, 12
+    )
+    p = (
+        p.edges("|X")
+        .filter(lambda e: abs(e.Center().z - 16.16) < 0.001 and e.Center().y > 43)
+        .fillet(1.37)
+    )
+    p = p.edges("|X").filter(lambda e: abs(e.Center().z - 16.10) < 0.005).fillet(3.72)
+    p = p.edges("|Z").filter(lambda e: e.Center().y > 44).fillet(0.67)
+    return p.edges(">Z").fillet(0.65)
+
+
+def finger():
+    p = cq.Workplane("XZ", origin=(0, -40.94, 0)).polyline(FINGER_POINTS).close().extrude(THICKNESS)
+    return p.edges("|Y").filter(lambda e: e.Center().z > 26).fillet(NOSE_RADIUS)
+
+
+def clasp(body):
+    pocket = box(-10.2, 10.2, POCKET_FRONT, -40.36, ROOT, 39).edges("|Z").fillet(0.8)
+    spring = finger()
+    joined = body.cut(pocket).union(spring).union(spring.mirror("YZ"))
+    return (
+        joined.edges("|Y")
+        .filter(lambda e: abs(e.Center().z - ROOT) < 0.001 and abs(e.Center().x) < 9)
+        .fillet(1.17)
+    )
+
+
+def key():
+    pts = [(-x, z) for x, z in reversed(KEY_EDGE)] + KEY_EDGE
+    blade = (
+        cq.Workplane("XZ", origin=(0, -41.2, 0)).polyline(pts).close().extrude(-41.2 - BLADE_FRONT)
+    )
+    blade = blade.edges("|Y").filter(lambda e: e.Center().z < 35).fillet(BLADE_RADIUS)
+    return blade.edges("<Z and |X").fillet(0.38)
+
+
+def turn(lid, degrees):
+    return lid.rotate((0, PIVOT, SEAM), (1, PIVOT, SEAM), -degrees)
+
+
+@cache
+def pair():
+    body = blank()
+    lid = body.rotate((0, 0, SEAM), (0, 1, SEAM), 180)
+    for x in HINGES:
+        socket, ears = hinge(x)
+        body = body.union(socket).union(stop(x - STOP_DISTANCE if x > 0 else x + STOP_DISTANCE))
+        lid = lid.union(ears)
+    return clasp(body), lid.union(key())
+
+
+def layout(parts):
+    base, lid = parts
+    return cq.Compound.makeCompound([base.val(), turn(lid, 180).val()])
