@@ -34,6 +34,11 @@ flat end diagonal. No need to fish for the cap at the bottom of a long shell.
 | --- | --- | --- |
 | ![Six short fingers around the cap seat and a higher handle sleeve](../../docs/images/dental/insert.webp) | ![The cap in its seat with the handle next to the tube](../../docs/images/dental/inside.webp) | ![Tube seal and handle just above the cup](../../docs/images/dental/reach.webp) |
 
+[Compare three ways to hold the tube](packing.md). Turning the brush
+exposed a collision with one of the proposed roof stops. The study also
+looks at how a flip lid would leave the seat. The files above still use
+the first cap grip.
+
 The old [packed print](../dental_travel_case/notes/m1.md#full-box-print-feedback--2026-10-15)
 was loaded with the flat seal down. A [caddy in use](https://www.hsw.com.au/joseph-joseph-easystore-toothbrush-caddy-ecru/)
 shows a hand picking up the tube by the broad end. The important change for
