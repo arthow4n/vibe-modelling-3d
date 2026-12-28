@@ -65,7 +65,7 @@ function check(task,frames) {
       if(!opening&&i===0&&at===0){
         const target=index(parts.find(([name])=>name===(tube?'paste':'handle'))[1])
         // Fixed WebXR vertex IDs at the two pads. A near miss is not a contact.
-        result.padDistances=(tube?[560,334]:[33,334]).map(k=>{
+        result.padDistances=(tube?[559,334]:[33,334]).map(k=>{
           const a=m.points[k],d=target({a,b:a,r:0},10)
           return {id:k,point:a.map(fmt),gap:fmt(d.gap)}
         })

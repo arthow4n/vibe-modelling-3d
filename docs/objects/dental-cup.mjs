@@ -7,8 +7,8 @@ import {forearm} from './palm.mjs'
 const lower={"side":"r","q":[0,0,0,0.0464206,0.6220233,-0.3644652,0.0959348,0.4419071,0.0641498,0.5394484,0.3301952,0.516873,-0.0579408,0.6602103,0.0329628,0.3532596,-0.1211564,0.8222992,0.0302524,0.03,-0.1769772,0.8574556,0.2084501],"R":[[0.0913734,-0.3249065,0.9413218],[0.3954084,-0.855726,-0.3337443],[0.9139492,0.4027019,0.0502801]],"wrist":[94.1131433,-58.2797469,0.1719718]}
 const upper={"side":"l","q":[0,0,0,0.0463983,0.6849826,-0.3699911,0.1324559,0.4422642,-0.0156462,0.7448805,0.1982061,0.5583507,-0.1141734,0.6453492,0.0772578,0.4721436,-0.2394574,0.6529678,0.0360364,0.0250541,-0.251799,0.8306089,0.2547804],"R":[[0.0364,-0.2920024,0.9557247],[-0.4208016,-0.8719179,-0.2503702],[0.9064221,-0.393057,-0.1546129]],"wrist":[-93.9107553,-58.7798392,127]}
 
-const brushHand={"side":"r","R":[[-0.6601572,-0.137578,0.7384205],[0.3231607,-0.9394679,0.1138738],[0.6780558,0.3138031,0.6646562]],"wrist":[116.6482122,-60.1174977,171.0507705],"q":[0,0,0,-0.413978,0.5523012,-0.0852597,0.418332,0.9796297,0.2418364,0.4319103,0.018,0.7802166,-0.0405193,0.6014221,0.5214328,0.5318488,-0.0861386,1.127933,0.6284484,0.5745613,-0.1345764,1.0938468,0.5227467]}
-const tubeHand={"side":"l","R":[[0.490758,-0.0737445,0.8681695],[-0.536264,-0.8108905,0.2342597],[0.686715,-0.5805329,-0.4374975]],"wrist":[-123.8479572,-35.0572701,168.3305252],"q":[0,0,0,-0.3467956,0.6846816,-0.034922,0.3683985,0.9547142,0.2031389,0.6658681,0.0418909,0.516873,-0.0579408,0.6602103,0.0329628,0.3532596,-0.1411564,0.8222992,0.0302524,0.03,-0.1969772,0.8574556,0.2084501]}
+const brushHand={"side":"r","R":[[-0.7253901,-0.2639201,0.6357322],[0.4176349,-0.9029055,0.1016989],[0.5471657,0.3392754,0.7651809]],"wrist":[121.3783781,-52.8709639,177.057475],"q":[0,0,0,-0.3586196,0.4671336,-0.0157374,0.418332,1.0527407,0.0819825,0.2242743,0.018,0.7109635,-0.0558623,0.608296,0.5234861,0.5318488,-0.0861386,1.127933,0.6284484,0.5745613,-0.1345764,1.0938468,0.5227467]}
+const tubeHand={"side":"l","R":[[0.0358355,-0.211795,0.9766569],[-0.9199829,-0.3886873,-0.0505336],[0.3903168,-0.8966968,-0.2087766]],"wrist":[-126.4619741,22.5068961,149.2425065],"q":[0,0,0,-0.3855055,0.4351444,0.0329137,0.3459684,1.2,0.19,0.2675429,0.018,0.5165331,-0.0578353,0.6602103,0.0329628,0.3532596,-0.1411564,0.8222992,0.0302524,0.03,-0.1969772,0.8574556,0.2084501]}
 
 function rr(rows,n=12){
  let points=[],faces=[]
@@ -28,7 +28,7 @@ function rr(rows,n=12){
 }
 export const tones={base:'#146067',lid:'#abdaca',boot:'#edaa65',pad:'#edaa65'}
 export function contents(angle=127,diameter=30,height=160,brushX=22,brushY=7.3){
- const brush=(z,x,y)=>[brushX+x-1.5*(z+2)/94,brushY+y-1.7*(z+2)/94,z+3.6]
+ const brush=(z,x,y)=>[brushX+x-1.5*(z+2)/94,brushY+y-1.7*(z+2)/94,z+3.98]
  const tube=(z,x,y)=>{
    const a=angle*Math.PI/180
    return [-18+x*Math.cos(a)-y*Math.sin(a),-1.6+x*Math.sin(a)+y*Math.cos(a),z+37.6]
@@ -53,7 +53,7 @@ export function contents(angle=127,diameter=30,height=160,brushX=22,brushY=7.3){
  return out
 }
 
-// Both hands are independently posed on the finished section. The 4.7 N
+// Both hands are independently posed on the finished section. The ~5 N
 // reference case uses a 1.43 mm press. The hood lift is prescribed.
 export function grasp(press=0, lift=0,approach=0) {
   function pose({q,R,side,wrist},dz,delta) {
@@ -125,15 +125,43 @@ export function pickup(isTube,travel=0) {
   const approach=Math.max(0,(p-.16)/.84)
   const lift=Math.max(0,travel)
   const shift=isTube?[0,0,lift]:[-1.5*lift/94,-1.7*lift/94,lift]
-  const lead=isTube?[-45,4,49]:[52,-16,19]
-  const wrist=grip.wrist.map((v,j)=>v+shift[j]+approach*lead[j])
+  const lead=isTube?[-14,3,65]:[52,-16,19]
+  const spread=isTube?[-3,1,4]:[0,0,0]
+  const wrist=grip.wrist.map((v,j)=>v+shift[j]+approach*lead[j]+open*spread[j]+(!isTube&&j===2?.38:0))
   const q=grip.q.slice()
   q[4]+=(isTube?.068:.102)*open
-  q[7]-=.111*open
-  q[9]-=.064*open
+  q[7]-=.111*open*(isTube?.4:1)
+  q[9]-=.064*open*(isTube?.4:1)
   q[5]+=.057*open
   return {moving:hand(grip.side,q,grip.R,wrist),shift,
     held:isTube?grasp()[0]:null}
+}
+
+// Nominal installed liner. The piecewise bend follows the pressed sections
+// in seat.py. Show recovery as each item leaves. This is a geometric
+// illustration. It does not solve contact during the lift.
+function seated(mesh,brushUp=0,pasteUp=0) {
+  function spring(h,l,t,travel,end) {
+    const s=h/l
+    const amplitude=t*Math.max(0,Math.min(1,(end-travel)/.88))
+    return amplitude*(s<1?s*s*(3-s)*.5:1+1.5*(s-1))
+  }
+  const points=mesh.points.map(p=>{
+    const [x,y,z]=p
+    let u,v,dy
+    if(z>67.6){
+      u=x-22+1.5*(z-1.6)/94
+      v=y-7.3+1.7*(z-1.6)/94
+      dy=spring(z-67.6,22,1.15,brushUp,87.6)
+    }else if(z>37.6&&z<54.3&&Math.hypot(x+18,y+1.6)<21){
+      u=x+18
+      v=y+1.6
+      dy=spring(z-37.6,10.8,.59,pasteUp,12.25)
+    }else return p
+    const k=dy/Math.hypot(u,v)
+    return [x+u*k,y+v*k,z]
+  })
+  return {points,faces:mesh.faces}
 }
 
 export function scenes(meshes) {
@@ -142,13 +170,14 @@ export function scenes(meshes) {
   }
   const cover=[cad('lid'),cad('pad')]
   const load=contents()
-  const main=[cad('base'),cad('boot')]
+  const installed=cad('boot',seated(meshes.boot))
+  const main=[cad('base'),installed]
   return (key,value,travel=0)=>{
     let parts,eye,target,span,aspect,still
     if(key==='open') {
       const {press,lift,approach}=stroke(value)
       const [a,b]=grasp(press,lift,approach)
-      parts=[cad('fixed'),cad('leaf',bent(meshes.leaf,press)),cad('boot'),...load,
+      parts=[cad('fixed'),cad('leaf',bent(meshes.leaf,press)),installed,...load,
         ...at(cover,[0,0,lift]),{name:'cup hand',mesh:forearm(a,225),color:'#cb9169'},
         {name:'lifting hand',mesh:forearm(b,225),color:'#cb9169'}]
       eye=[.12,-1,.27]
@@ -162,7 +191,8 @@ export function scenes(meshes) {
         const isTube=value===2
         const {moving,held,shift}=pickup(isTube,travel)
         const lifted=load.map(p=>tube(p)===isTube?{...p,shift}:p)
-        parts=[...main,...lifted,{name:'taking hand',mesh:forearm(moving,225),color:'#cb9169'}]
+        const lining=cad('boot',seated(meshes.boot,isTube?0:travel,isTube?travel:0))
+        parts=[cad('base'),lining,...lifted,{name:'taking hand',mesh:forearm(moving,225),color:'#cb9169'}]
         if(held)parts.push({name:'cup hand',mesh:forearm(held,225),color:'#cb9169'})
         eye=isTube?[.25,-1,.3]:[-.17,-1,.32]
         target=[0,0,125+.53*Math.max(0,travel)]
@@ -170,7 +200,7 @@ export function scenes(meshes) {
         aspect=.97
         if(travel===0)still=isTube?'tube':'brush'
       } else {
-        parts=[...main,...(value===3?[]:load)]
+        parts=value===3?[cad('base'),cad('boot')]:[...main,...load]
         eye=value===3?[.25,-1,1.67]:[-.55,-1,.66]
         target=value===3?[0,0,68]:[-1,0,125]
         span=value===3?164:232
@@ -179,7 +209,7 @@ export function scenes(meshes) {
       }
     } else if(key==='inside') {
       const items=value===0 ? load:[]
-      parts=[cad('boot'),...items]
+      parts=[value===0?installed:cad('boot'),...items]
       eye=value===0?[.36,-1,.41]:[-.24,-1,.79]
       target=[0,0,value===0?90:42]
       span=value===0?180:145

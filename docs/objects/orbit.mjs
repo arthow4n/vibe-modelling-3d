@@ -99,6 +99,7 @@ function raster(parts,width,height,eye,{target,span},hit) {
 // or moving a part immediately switches to the live geometry.
 function viewer(canvas,poster,{onDraw}={}) {
   let parts=[], zoom=1, azimuth=0, tilt=0, current, pointer, request
+  let awaitingStill=false
   const hit = onDraw ? {} : null
   const context = canvas.getContext('2d')
   function render(moving=false) {
@@ -119,6 +120,7 @@ function viewer(canvas,poster,{onDraw}={}) {
     onDraw?.()
   }
   function draw() {
+    awaitingStill=false
     cancelAnimationFrame(request)
     request=requestAnimationFrame(() => render(Boolean(pointer)))
   }
@@ -129,9 +131,13 @@ function viewer(canvas,poster,{onDraw}={}) {
     zoom=1
     cancelAnimationFrame(request)
     if (current.still) {
+      // From a cold cache the new photo may arrive after the next turn.
+      // Show the actual geometry immediately and never undo a camera move.
       poster.src=current.still
       poster.alt=current.alt
-      poster.hidden=false
+      awaitingStill=!poster.complete || !poster.naturalWidth
+      if (awaitingStill) render()
+      else poster.hidden=false
     } else draw()
   }
   function show(view, {keepAngle=false, camera=null}={}) {
@@ -174,6 +180,12 @@ function viewer(canvas,poster,{onDraw}={}) {
     if (e.key==='Home') reset()
   })
   window.addEventListener('resize',() => { if (poster.hidden) draw() })
+  poster.addEventListener('load',()=>{
+    if (awaitingStill && !canvas.hidden && poster.complete && poster.naturalWidth) {
+      awaitingStill=false
+      poster.hidden=false
+    }
+  })
   poster.addEventListener('error',draw)
   // Keep the inspection angle across a mechanism stroke. A shared
   // link can now bring a reader back to this exact side of the object.
@@ -184,6 +196,7 @@ function viewer(canvas,poster,{onDraw}={}) {
   // follow the same orthographic transform as raster(), in assembly mm.
   function pick(clientX,clientY) {
     if (!hit) return
+    awaitingStill=false
     if (!poster.hidden) render()
     const {width:w,height:h,target,view,right,up,k,depth,owner}=hit
     if (!w) return

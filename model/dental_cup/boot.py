@@ -1,6 +1,6 @@
 """One lift-out handle guide with soft cap seat, plus one crown pad."""
 
-from math import pi
+from math import cos, radians, sin
 from functools import cache
 import cadquery as cq
 from model.tpu_damping_box.l20_standard import SKIN, CORE, TOTAL, TIE, PITCH, floor_void
@@ -15,6 +15,10 @@ OUT = BORE + TOTAL
 EDGE = 5.52
 FLARE = 0.91
 LIFT = 34.0
+SPLIT = 66.0
+# z above root, bore radius, outer radius. Same sections as seat.py.
+HANDLE = [(0, BORE, OUT), (22, 13.9, 15.8), (23.8, 13.9, 15.8), (28, 16.0, 17.55)]
+CAP = [(0, 16.85, 18.55), (10.8, 14.45, 16.15), (11.8, 14.45, 16.15), (16.6, 18.4, 20.1)]
 
 
 def centre(z):
@@ -67,22 +71,67 @@ def wall_air():
     r = BORE + SKIN
     voids = []
     lo = 5.8
-    while lo + PITCH < TOP - 1.6:
+    while lo + PITCH < SPLIT - 1.6:
         hi = lo + PITCH - TIE
         voids.append(barrel(r + CORE, lo, hi).cut(barrel(r, lo - 0.1, hi + 0.1)).val())
         lo += PITCH
     return cq.Workplane(obj=cq.Compound.makeCompound(voids))
 
 
+def shoulder(z, inner, outer):
+    x, y = centre(z)
+
+    def p(a, r):
+        return cq.Vector(x + r * cos(radians(a)), y + r * sin(radians(a)), z)
+
+    def arc(r):
+        return cq.Edge.makeThreePointArc(p(-25, r), p(0, r), p(25, r))
+
+    return cq.Wire.assembleEdges(
+        [
+            arc(outer),
+            cq.Edge.makeLine(p(25, outer), p(25, inner)),
+            arc(inner),
+            cq.Edge.makeLine(p(-25, inner), p(-25, outer)),
+        ]
+    )
+
+
+def guides():
+    # Build six separate flutes. Rotate around the inclined centre by
+    # constructing each wire in its own horizontal plane.
+    flutes = []
+    for i in range(6):
+
+        def wire(z, a, b):
+            h = SPLIT + z
+            c = (*centre(h), h)
+            return shoulder(h, a, b).rotate(c, (c[0], c[1], h + 1), 42 + i * 60)
+
+        finger = cq.Workplane(obj=cq.Solid.makeLoft([wire(*row) for row in HANDLE], True))
+        finger = finger.edges(">Z").fillet(0.48)
+        flutes.append(finger.val())
+    return cq.Workplane(obj=cq.Compound.makeCompound(flutes))
+
+
 def sleeve():
-    part = barrel(OUT, TOTAL - 0.2, TOP)
+    part = barrel(OUT, TOTAL - 0.2, SPLIT)
     # Keep the initial outgrowth within a layer width of the flared floor.
     limit = cq.Workplane(obj=cq.Solid.makeLoft([boundary(0), boundary(5, 5)], True))
     limit = limit.union(cq.Workplane(obj=cq.Solid.extrudeLinear(boundary(5, 5), [], (0, 0, TOP))))
     part = part.intersect(limit)
-    part = part.cut(barrel(BORE, 1, TOP + 1))
-    rim = part.edges(">Z").filter(lambda e: e.Length() < 2 * pi * (BORE + 0.3))
-    return rim.chamfer(1.0).cut(wall_air())
+    # Shallow centring ramp. A flat 30 mm end adds at most 1.4 mm
+    # of height. A smaller or rounded butt sits further down.
+    socket = barrel(BORE, TOTAL + 1.4, SPLIT + 1)
+    bell = cq.Solid.makeLoft(
+        [
+            cq.Wire.makeCircle(r, (*centre(z), z), (0, 0, 1))
+            for z, r in [(TOTAL - 0.16, 11.8), (TOTAL + 1.4, BORE)]
+        ],
+        True,
+    )
+    socket = socket.union(cq.Workplane(obj=bell))
+    return part.cut(socket).cut(wall_air()).union(guides())
 
 
 def stand():
@@ -92,9 +141,9 @@ def stand():
     profile = [
         (14.2, TOTAL - 0.2),
         (16.0, TOTAL - 0.2),
-        (16.0, z - 4.8),
-        (18.0, z - 2.0),
-        (18.0, z),
+        (16.0, z - 5.8),
+        (18.65, z - 2.0),
+        (18.65, z),
         (11.2, z),
         (11.2, z - 1.6),
         (14.2, z - 5.8),
@@ -111,16 +160,13 @@ def stand():
 
 def seat():
     x, y = TOOTH
-    profile = [
-        (15.8, TOTAL - 0.2),
-        (17.9, TOTAL - 0.2),
-        (16.65, 8.5),
-        (16.65, 10.0),
-        (21.0, 15.0),
-        (19.0, 15.0),
-        (14.55, 10.0),
-        (14.55, 8.5),
-    ]
+    profile = (
+        [(a, TOTAL + z) for z, a, b in CAP[:1]]
+        + [(a, TOTAL + z - 0.15) for z, a, b in CAP[:1]]
+        + [(b, TOTAL + z - 0.15) for z, a, b in CAP[:1]]
+        + [(b, TOTAL + z) for z, a, b in CAP]
+        + [(a, TOTAL + z) for z, a, b in CAP[:0:-1]]
+    )
     tooth = cq.Workplane("XZ", origin=(x, y, 0)).polyline(profile).close().revolve(45)
     tooth = tooth.edges(">Z").fillet(0.48).translate((0, 0, LIFT))
     return cq.Workplane(

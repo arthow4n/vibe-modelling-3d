@@ -95,7 +95,7 @@ function draw({keep=false,angle=null}={}) {
     $('heading').textContent=[descriptions.reach[0],'Above the switch','Steady the cup','Two separate seats'][value]
     $('description').textContent=[descriptions.reach[1],
       'Rest the cup on the counter. Take the exposed handle and lift along the sleeve.',
-      'Keep the cup raised in one hand. Take the broad part of the tube and pull up to free the cap.',
+      'Keep the cup raised in one hand. Grip the tube just below the flat seal and pull up to free the cap.',
       'The sleeve guides the brush. The six soft fingers guide the cap. Pull up on the sleeve to remove the insert for cleaning.'][value]
     $('note').textContent=take?'Posed reach and lift. The tube, switch and brush are approximate. Real grip and extraction forces are unknown.':descriptions.reach[2]
     $('pickup').value=travel
@@ -233,6 +233,32 @@ function start(data) {
   $('share').hidden=false
   route()
 }
+// One section at x = 21.75. Rounded coordinates from spring.py, in mm.
+// This comparison works independently of the 3D download.
+const sections=[
+  ['1.95 98.97L5.15 99.32V105.6L5.85 108H3.02L1.95 105.4',3.55,0,
+    '2.21 mm of overlap','The line marks the edge to clear. Press the three ridges to move the spring to the right.'],
+  ['5.096 98.883L8.311 99.062L8.648 105.331L9.42 108H6.72L5.442 105.304',6.9,0,
+    '0.94 mm clear here','With a 6 N press before lifting, the spring moves clear of the catch. Now lift the hood.'],
+  ['3.109 98.955L6.313 99.268L6.389 105.546L7.01 108H4.3L3.187 105.385',4.76,.60,
+    'Still caught by 1.05 mm','With 2 N of pull already on the catch, the same 6 N press can leave it hooked. Ease the pull and press again.']
+]
+$('effort').hidden=false
+const controls=document.querySelectorAll('[data-force]')
+for(const ctl of controls)ctl.onclick=()=>{
+  const i=+ctl.dataset.force
+  for(const n of controls)highlight(n,n===ctl)
+  const [outline,x,lift,gap,text]=sections[i]
+  $('shoulder').setAttribute('d','M'+outline+'Z')
+  $('keeper').setAttribute('transform','translate(0 '+lift+')')
+  $('leader').setAttribute('d','M'+x+' -102.5H11.7')
+  $('tip').setAttribute('cx',x)
+  $('bearing').setAttribute('d',['M1.95 98.97L4.16 99.21','M4.16 98.88H5.096','M3.109 98.955L4.16 99.06'][i])
+  $('bearing').setAttribute('stroke',i===1?'#00865f':'#ae4e17')
+  $('distance').textContent=gap
+  $('outcome').textContent=text
+}
+
 fetch(new URL('dental-cup.json',import.meta.url)).then(r=>{
   if(!r.ok)throw Error('Missing viewing mesh')
   return r.json()

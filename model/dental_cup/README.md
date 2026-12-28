@@ -39,7 +39,7 @@ hinge or a tapered edge, remains open.
 [Extending the guide](lap.md) by 5 mm and reducing the play cut predicted
 rocking from 2.8° to 1.6° in one lift calculation. That left just 45 mm
 of soft tube sticking out. The first hand reached the narrow seal. A
-34 mm rise under the cap puts the broad part in the same hand. Keep the
+34 mm rise under the cap lets the fingers grip just below the seal. Keep the
 cup raised for that pull. The lower wrist extends below the base. For the
 brush alone, set the cup down.
 
@@ -49,8 +49,14 @@ stationary wall by 1.76 mm. Changing the thumb angle clears both surfaces.
 Across 34 opening and 36 pickup positions the posed skin clears the parts,
 surrounding fingers and other hand. A 0.1 mm outward probe finds skin on
 the pad through the press. In the pickup poses, two points on opposite
-sides come within 0.35 mm of each item. These checks cover one hand size
+sides come within 0.41 mm of each item. These checks cover one hand size
 and sampled motion. They leave pressure, wet grip and variation open.
+
+[Try the shoulder close-up](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#release).
+A 6 N press can clear the lock or leave it hooked, depending on when
+you pull. [The force comparison](pickup.md) changed the brush grip and
+the flexible fingers on both seats. Wet, slippery toothpaste remains the
+harder pickup.
 
 ## What the model shows so far
 
@@ -59,7 +65,8 @@ and sampled motion. They leave pressure, wet grip and variation open.
   30 mm overlap guides the halves. The spring has two wide shoulders. With
   it at rest, a straight 2 mm lift drives the catches into solid material.
   The [printed M1](../dental_travel_case/notes/m1.md) also passed a rigid
-  check and pulled apart by hand. Check bending and the actual grip too.
+  check and pulled apart by hand. The new [release and retention study](release.md)
+  includes bending, early pull and the backstop.
 - The [four solids](review.py) total about 157 cm³. The prior [covered
   case](../dental_travel_case/rotary_covered_case.stl) and [uniform liner](../dental_travel_case_liner/rotary_l20_uniform_liner.stl)
   alone total about 265 cm³ by mesh volume. This saves material by
@@ -70,7 +77,8 @@ and sampled motion. They leave pressure, wet grip and variation open.
   In the first flat insert, on the same Q2C TPU 95A profile, changing vertical ties to rings reduced
   separate deposition paths on the 50 mm layer from 26 to four and the
   slicer estimate from 6 h 10 min to 5 h 42 min. The skins are still 0.8 mm
-  each around 0.4 mm air. The flexible cap fingers are solid.
+  each around 0.4 mm air. The flexible fingers are solid. The final split sleeve and raised seat
+  bring the pair to an estimated 45.82 g and 6 h 50 min.
 
 No manufacturing recommendation yet. The images use the CAD exterior,
 approximate contents and [posed hands](form.md). They illustrate the action.
