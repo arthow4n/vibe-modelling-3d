@@ -7,13 +7,13 @@ fit. Here is what would make a second case worth printing.
 ![Same scale. Printed design E on the left, slimmer study on the right, from front, behind and above](envelope.webp)
 
 The two shells hold the same space. The tan one on the left packs like a
-**106 mm** deep box. The green one on the right aims for **95 mm**. The
-rear pivots sit just outside shallow recesses, with 6 mm projecting behind
-the shell instead of 14. There is nothing to fit after printing the hinges
-and no separate keeper at the front. The trade is a much smaller bearing
+**106 mm** deep box. The green one on the right aims for **96 mm**. The
+rear pivots project 7.25 mm instead of 14.32. Two short springs beside
+them aim to stop the lid before it lands on the fingers. Both halves print
+flat together, with no rods or separate keeper. The trade is a much smaller bearing
 and a catch that must spring open under the thumbs yet stay shut in a bag.
 
-[How to open it and why these shapes](form.md) · [What failed on earlier prints](../sunglasses_case/notes/mechanism_history.md)
+[**See the hands and the stop**](handling.md) · [Earlier shapes](form.md) · [What failed on earlier prints](../sunglasses_case/notes/mechanism_history.md)
 
 Both retain the specified 158 × 78 × 63 mm straight-wall interior with
 7 mm plan corner radii. The liners leave 154.4 × 74.4 × 59.4 mm.
@@ -21,6 +21,20 @@ The folded frame is an original illustration of a demanding fit. The
 recorded measurements describe the **box**. No scan of the glasses exists here.
 
 <img src="loaded.webp" width="528" alt="The liner follows the walls around the corners. The catch and pivot stay outside the space for the folded arms and lenses.">
+
+## Room to close
+
+Let the frame settle into the base. Keep the high curve away from the
+moving front edge if it is propped up. Never force the lid over a frame.
+
+The [illustrated glasses](../../docs/objects/shades.mjs) rest on both rims
+and one arm, tipping back about 7°. In the centre they clear the liner by
+1.77 mm at the ends. Reverse the frame and the clearance holds.
+Now prop the arms high so the frame tips **12° forward**. It still fits
+inside with 0.94 mm to spare, but the passing lid would cut in by
+**1.14 mm**. Turn it round and it clears. [Run the sweep](sweep.mjs)
+with `node model/sunglasses_shell/sweep.mjs`. These are sample points
+on one illustrative frame against the nominal liner extended to the seam.
 
 ## Print status and credits
 

@@ -1,5 +1,7 @@
 # Opening a case on the way out
 
+Early concepts · [See the revised grip](handling.md)
+
 Left hand under the case, right over the lid. Set the thumbs on the exposed
 halves of the seam. Spread them apart like opening a book. Let the fingers
 round the back guide the lid up. Once open, the right hand should be free to
