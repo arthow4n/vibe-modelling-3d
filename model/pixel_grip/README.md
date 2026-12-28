@@ -1,13 +1,13 @@
 # A detachable grip for the Pixel 11 Pro XL
 
-**Form study · no print files yet.** Keep the working hinge and covered keys.
-The first change is to move the release out from under the ring. Even with
-more room for the pads, pinching the release can put the other three fingers
-right through the hand holding the phone.
+**Geometry study · no print files yet.** Slide a finger under the end of the
+folded loop to raise it. Turn the loop to suit either hand. To remove the
+grip, keep the phone in the other palm, press into the notch, sweep right
+and lift the grip off by the loop.
 
-[Compare six shapes and see the obstruction](form.md) · [Earlier builds and physical observations](../pixel_11_pro_xl_case/README.md#verification-and-print-status) · [Phone measurements](../pixel_11_pro_xl/README.md)
+![Proposed ring folded and raised on a case, then lifted from a rigid insert. Orange marks the part you turn.](swivel.webp)
 
-![Six sketches on the same handset, from a simple strap to a bare hinge](choices.webp)
+[How the grip stays on](mount.md) · [Compare six shapes and see the two hands](form.md) · [Earlier builds and physical observations](../pixel_11_pro_xl_case/README.md#verification-and-print-status) · [Phone measurements](../pixel_11_pro_xl/README.md)
 
 The grip needs to stay put under a pull, swivel completely around with
 one finger inside, and fold to go into a pocket. The whole grip should
