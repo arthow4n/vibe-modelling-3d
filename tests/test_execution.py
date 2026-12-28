@@ -294,6 +294,20 @@ def test_incompatible_preload_selects_clean_spawn(monkeypatch):
     assert service.qualified and service.ctx.get_start_method()=='spawn'
 
 
+def test_coordinator_exited_before_dispatch(tmp_path,monkeypatch):
+    """A denied bind must not cost a full startup allowance on every job."""
+    from execution import client
+    from types import SimpleNamespace
+
+    path=tmp_path/'coordinator.sock'
+    monkeypatch.setattr(client.protocol,'socket_path',lambda:path)
+    monkeypatch.setattr(client,'ROOT',tmp_path)
+    monkeypatch.setattr(client.subprocess,'Popen',lambda *a,**kw:SimpleNamespace(poll=lambda:1))
+    monkeypatch.setattr(client.time,'sleep',lambda _:pytest.fail('waiting for a dead worker'))
+    with pytest.raises(client.CoordinatorUnavailable,match='exited during startup'):
+        client.connect()
+
+
 @pytest.mark.parametrize('replacement',[False,True])
 def test_coordinator_allows_slow_startup_and_replacement(tmp_path,monkeypatch,replacement):
     from execution import client
@@ -326,7 +340,7 @@ def test_coordinator_allows_slow_startup_and_replacement(tmp_path,monkeypatch,re
     def start(*args,**kwargs):
         assert not path.exists(),'replacement abandoned the old service too early'
         state.update(spawned=True,ready_at=state['time']+20)
-        return SimpleNamespace()
+        return SimpleNamespace(poll=lambda:None)
     monkeypatch.setattr(client.protocol,'socket_path',lambda:path)
     monkeypatch.setattr(client.protocol,'send',lambda connection,message,*args:setattr(connection,'command',message['kind']))
     monkeypatch.setattr(client.protocol,'receive',receive)

@@ -56,13 +56,17 @@ def connect():
         log=ROOT/'.execution/coordinator.log';log.parent.mkdir(parents=True,exist_ok=True)
         if log.exists() and log.stat().st_size>2*1024**2:log.replace(log.with_suffix('.previous.log'))
         with log.open('ab') as output:
-            subprocess.Popen([sys.executable,'-m','execution.coordinator'],cwd=ROOT,
+            worker=subprocess.Popen([sys.executable,'-m','execution.coordinator'],cwd=ROOT,
                 stdin=subprocess.DEVNULL,stdout=output,stderr=output,start_new_session=True,
                 env=thread_environment(os.environ,1))
         deadline=time.monotonic()+STARTUP_WAIT_SECONDS
         while time.monotonic()<deadline:
             connection=attempt()
             if connection is not busy and connection:return connection
+            # A cloud worker can forbid bind(AF_UNIX). Once this process has
+            # exited there is no listener coming, and nothing was dispatched.
+            if (code:=worker.poll()) is not None:
+                raise CoordinatorUnavailable(f'Coordinator exited during startup ({code}). See {log}')
             time.sleep(.03)
     raise CoordinatorUnavailable('Local execution coordinator unavailable')
 

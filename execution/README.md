@@ -53,7 +53,10 @@ no agent-selected runtime ceilings.
 
 At the user's request, coordinator connections allow **60 seconds per handshake**,
 replacement allows **30 seconds** for the old socket to disappear, and new
-coordinator startup allows **120 seconds** of retries. These are generous service
+coordinator startup allows **120 seconds** of retries while the process lives.
+If it exits before dispatch (for example a cloud sandbox denies socket binding),
+use the existing isolated fallback immediately. Check `.execution/coordinator.log`
+for the startup error. These are generous service
 connection allowances, not measured computation limits. After dispatch, the
 connection waits without a timeout. Idle retirement and post-termination cleanup
 waits retain their separate lifecycle roles.
