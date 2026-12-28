@@ -55,7 +55,9 @@ GUARD = (PADDLE[1] + TURN + 3.0, PADDLE[0] + 360.0 - 3.0)
 LUGS = (20, 120, 200, 300)
 INNER = 8.55
 DECK = 4.4
-MOUNT = 70
+# Put the weight saved by the keyway near the finger and the square
+# shoulder near the loaded edge. Keep the two 100° intervals.
+MOUNT = 230
 TOE = 4.2
 RAIL = 1.30
 LIMIT = 0.45
@@ -192,19 +194,21 @@ def _arc(r, R, limits, z, t, radius=0.90):
 
 
 def _skirt(*, fixed):
-    # Both sectors have their own rounded skirt and axial landing.
-    # The upper sector is joined to the key, over the moving collar.
+    # At full press the fixed sector seats on top of the socket.
+    # The control runs one step lower, on the flange around it.
     limits = GUARD if fixed else PADDLE
-    plate = _arc(16.55 if fixed else 13.45, WIDE, limits, 3.80, DIAL)
+    plate = _arc(
+        16.55 if fixed else 13.45, 23.84 if fixed else WIDE, limits, 3.40 if fixed else 4.0, DIAL
+    )
     if fixed:
         # Break up the long tangential bridges over the rotating collar.
         # Short radial ribs print a layer before the continuous roof.
         plate = plate.union(_arc(12.45, 22.0, limits, 4.4, DIAL))
         ribs = [sector(12.68, 17.0, a - 4, a + 4, 4.20, 4.5).val() for a in range(20, 201, 15)]
         plate = plate.union(cq.Compound.makeCompound(ribs))
-    else:
-        plate = plate.union(_arc(13.45, RIM, limits, 3.5, 4.0, 0.6))
-    rim = _arc(24.55, WIDE, limits, 1.60, 4.6, 0.72).edges("<Z").chamfer(0.13)
+        return plate
+    plate = plate.union(_arc(13.45, RIM, limits, 3.5, 4.3, 0.6))
+    rim = _arc(25.12, WIDE, limits, 1.60, 4.6, 0.49).edges("<Z").chamfer(0.13)
     slope = revolved([(23.40, DIAL), (27, DIAL - 0.95), (27, 6), (23.40, 6)])
     return plate.union(rim).cut(slope)
 
@@ -214,7 +218,7 @@ def stator():
     post = sector(11, 20, 84, 96, 0, 2.05)
     core = race(HUB).union(post).cut(race(INNER + 0.46)).edges("<Z").chamfer(0.10)
     plate = rotate(core, MOUNT).union(_skirt(fixed=True))
-    mark = cq.Workplane("XY", origin=(0, 22.4, 4.52)).slot2D(5.2, 1.1, 90).extrude(0.98)
+    mark = cq.Workplane("XY", origin=(0, 21.34, 4.52)).slot2D(3.35, 1.1, 90).extrude(0.98)
     return plate.edges(">Z").fillet(0.38).cut(mark)
 
 
@@ -230,7 +234,7 @@ def dial(*, arc=ARC):
             .edges("<Z")
             .chamfer(0.20)
         )
-        if a != LUGS[2]:
+        if a != LUGS[0]:
             # Ease the three guides. Keep the lug below the finger square.
             toe = toe.edges(">Z").chamfer(0.35)
         core = core.union(toe)
@@ -241,7 +245,13 @@ def dial(*, arc=ARC):
         .filter(lambda e: hypot(e.Center().x, e.Center().y) > 26 and e.Center().y < -18)
         .fillet(1.0)
     )
-    return rotate(core, MOUNT).union(wing).edges(">Z").fillet(0.42)
+    # Recess this arc under the finger. Continuing the runner around
+    # the top of the hub brings the dial mass closer to the axis.
+    upper = sector(24.47, 26.65, PADDLE[1] - 5, PADDLE[0] + 365, 1.60, RUN)
+    upper = upper.edges("|Z").fillet(0.44)
+    upper = upper.edges("<Z").chamfer(0.13)
+    upper = upper.edges(">Z").fillet(0.32)
+    return rotate(core, MOUNT).union(wing).edges(">Z").fillet(0.42).union(upper)
 
 
 def flange(r, x, z, t):
@@ -270,7 +280,7 @@ def receiver(*, ramps=True):
             (a + TURN - half, a + TURN + half, -1),
         ]:
             mouth = mouth.union(sector(14, TAB + GAP, b, c, z, 5))
-        if ramps and a != LUGS[2]:
+        if ramps and a != LUGS[0]:
             # Plane running down 0.6mm in 2.7 at three of the leading edges.
             start = a + half
             ramp = (

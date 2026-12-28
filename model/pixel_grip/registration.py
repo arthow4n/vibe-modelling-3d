@@ -4,6 +4,8 @@ Distances are in mm. Positive Z toward the hand. These are individual
 positions in the available play, not a model of where the hand drives it.
 """
 
+from math import cos, radians, sin
+
 from model.pixel_grip import jacket as j
 from model.pixel_grip import joint as g
 
@@ -25,7 +27,10 @@ def bearing(wheel, socket):
 
 
 def shift(body, deg, x, y):
-    return g.rotate(body, deg).translate((x, y, 0))
+    # Reuse the same lateral errors relative to the pilot key. The first
+    # version clocked the receiving windows at 70 degrees.
+    t = radians(g.MOUNT - 70)
+    return g.rotate(body, deg).translate((x * cos(t) - y * sin(t), x * sin(t) + y * cos(t), 0))
 
 
 def release(socket, key, wheel, x, y, yaw, dx=0, dy=0, delta=0, *, wide=False):

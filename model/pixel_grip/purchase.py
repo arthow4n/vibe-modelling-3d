@@ -34,7 +34,8 @@ def drive(
         y = (t * dz - a * r) / (1 + a * a)
         reaction = hypot(-mu * y / track, mu * x / track - t) / hypot(1, mu)
         if details:
-            # Only the moving sector can provide the sliding reaction.
+            # Keep the more demanding sector bound even though the
+            # present runner continues around the other side.
             # Exclude 2.5° at either end for fillets. A point inside
             # the circle but behind the chord requires negative pressure.
             lo, hi = sector
@@ -103,8 +104,8 @@ def run():
     for mu in (0.18, 0.28, 0.35, 0.40, 0.50, 0.60):
         tests = [
             drive(mu, guide=r, zg=h, track=b)
-            for r, h in ((12, -0.5), (16, -1.05), (22.4, -2.8), (24.55, -0.9))
-            for b in (24.68, 26.17)
+            for r, h in ((12, -0.5), (16, -1.05), (22.4, -2.8), (24.47, -0.9))
+            for b in (24.60, 26.52)
         ]
         low, high = min(t[0] for t in tests), max(t[0] for t in tests)
         print(
@@ -117,7 +118,7 @@ def run():
             max(t[1] for t in tests),
             min(t[3] for t in tests),
         )
-        assert max(t[1] for t in tests) < 24.68
+        assert max(t[1] for t in tests) < 24.60
         assert min(t[3] for t in tests) > 0
     # The first fixed cover displaced part of the track needed by
     # a finger pressing towards the inside of the notch.
@@ -126,8 +127,8 @@ def run():
             drive(mu, r=r, guide=guide, zg=h, track=b, extra=drag, sector=sector)[3]
             for r in (18.75, 20.0, 22.3)
             for mu in (0.25, 0.35, 0.40, 0.50)
-            for guide, h in ((12, -0.5), (16, -1.05), (22.4, -2.8), (24.55, -0.9))
-            for b in (24.68, 26.17)
+            for guide, h in ((12, -0.5), (16, -1.05), (22.4, -2.8), (24.47, -0.9))
+            for b in (24.60, 26.52)
             for drag in (0, 1.5)
         ]
         print(sector, len(margins), "min chord margin", min(margins))

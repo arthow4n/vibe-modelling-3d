@@ -5,13 +5,14 @@
 Start with **one PETG plate**. It has the whole grip, the socket and
 the back disc. If the hinge frees and the control works, print the small
 square of TPU to test the joint through the soft case wall. Keep the
-PETG parts for the full case. This grip has no drop or load rating.
+PETG parts for the full case. This grip has no drop or load rating. Use the grip and socket **from the same
+file**. The [new balance](guard.md#try-turning-the-phone) changes the key position.
 
 <img src="trial.webp" width="510" alt="The grip aligned over the small TPU test surround. Orange marks the moving control.">
 
 | One plate per row | Primary | Matching mesh | Source | Orca 2.4.2 estimate |
 | --- | --- | --- | --- | --- |
-| 1 · Grip and socket · PETG | [STEP](grip_trial.step) | [STL](grip_trial.stl) | [Bed](grip_trial.py) · [Joint](joint.py) | 22.03 g · 1 h 09 |
+| 1 · Grip and socket · PETG | [STEP](grip_trial.step) | [STL](grip_trial.stl) | [Bed](grip_trial.py) · [Joint](joint.py) | 21.80 g · 1 h 09 |
 | 2 · Seat trial · TPU 95A | [STEP](seat_trial.step) | [STL](seat_trial.stl) | [Surround](seat_trial.py) | 8.35 g · 1 h 01 |
 | 3 · Shell and camera trim · TPU 95A | [STEP](pixel_case.step) | [STL](pixel_case.stl) | [Bed](pixel_case.py) · [Shell](jacket.py) | 33.93 g · 4 h 06 |
 
@@ -48,7 +49,8 @@ parts of a single-material print.
    **lugs** on the grip. Remove the four loose curved pads under the socket.
    Turn the grip over. Rock the four outer handles under its rim to break
    their small ties. Pull each orange sector out towards the bed side.
-   Smooth the four tie marks flush. Do not cut the lugs or the narrow key.
+   Smooth two tie marks on the rim and two higher up inside the guard.
+   Do not cut the lugs or the narrow key.
 2. **Leave the loop upright.** Wear eye protection. Hold the base and
    reach the two orange webs under the heels with fine flush cutters.
    Work from both faces, tips angled slightly out towards each heel.
@@ -85,8 +87,10 @@ end towards the line on the case. Its front should sit flush. Set the disc
 in the shallow recess and hold it in with a flat backing while turning
 the sample over. The disc is loose until backed. Match the two lines.
 Repeat the sweep between the padlocks. Pull straight and then obliquely
-over padding. Fold, swivel, brush the dial, press and release without
-turning, carry it loose, then try a pull again.
+over padding. Fold, swivel and brush the dial. Press and release without turning.
+With a hand underneath, turn the square briskly sideways in both
+directions. Hold the camera mark pointing right. Carry it loose, then
+look for a change at the closed padlock before trying a pull again.
 
 - **Dial drifts or lifts out near closed** · Reject the lock even if
   the first pull felt strong. Check the square stop and its seating.

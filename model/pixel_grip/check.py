@@ -5,6 +5,7 @@ parts. This cannot free a drooping bridge or bend a real TPU lip.
 """
 
 from itertools import combinations
+from math import hypot
 from pathlib import Path
 
 import cadquery as cq
@@ -55,10 +56,11 @@ def separate():
     cut = g.slab(-9, 9, 3.35, 6.65, 4.4, 6.4).cut(g.slab(-6.72, 6.72, 3, 7, 4, 7)).val()
     rotor, loop = sorted(hinge.cut(cut).Solids(), key=lambda x: x.Center().z)
     assert abs(hinge.Volume() - rotor.Volume() - loop.Volume() - 2 * 0.52 * 2.9 * 2) < 1e-4
-    ties = g.disk(35, 1.4, 1.6).cut(g.disk(25, 1.3, 1.7)).val()
+    low = g.disk(35, 1.4, 1.6).cut(g.disk(25, 1.3, 1.7)).val()
+    high = g.disk(18.7, 3.2, 3.4).cut(g.disk(17.25, 3.1, 3.5)).val()
     moving = []
     pads = []
-    for group in (fixed, dial):
+    for group, ties in ((fixed, high), (dial, low)):
         body, a, b = sorted(
             group.translate((0, -36, 0)).cut(ties).Solids(), key=lambda s: -s.Volume()
         )
@@ -75,6 +77,10 @@ def separate():
     stator, control = moving
     grip = [rotor, loop, stator, g.rotate(control, -g.TURN / 2)]
     assert all(p.isValid() for p in grip)
+    centre = grip[-1].Center()
+    offset = hypot(centre.x, centre.y)
+    assert offset < 2.1
+    print("Release centre of mass offset", offset, flush=True)
     print(
         "Two webs, four ties, eight clear shoes", [round(p.Volume(), 2) for p in grip], flush=True
     )

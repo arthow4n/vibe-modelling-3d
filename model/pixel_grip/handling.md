@@ -88,7 +88,7 @@ the ratio falls to 0.54. Both reach the wall in the sampled turns.
 
 [Balance](purchase.py) a sliding circular rim at radius 25.42 mm and
 a single guide at 16 mm. Added drag is 1.5 N mm per newton pressed.
-At 0.35, varying the guide and bearing radius gives 0.40–0.48 before
+At 0.35, varying the guide and bearing radius gives 0.40–0.49 before
 extra drag. **The broad pad runs out of drive at high drag.** Skin
 friction may help. Pressing harder increases resistance too. Inspect
 the actual printed contact, especially for rocking, residue and snags.
@@ -98,7 +98,7 @@ lift, retention strength or print result is available.
 
 At [f4badcb](https://github.com/arthow4n/vibe-modelling-3d/tree/f4badcb1a2501f9e3c43266c4108e6558f7766a3/model/pixel_grip)
 these checks use the original disc illustrated above. On the current
-branch they use the fixed cover and include the mirrored reading pose.
+branch they use the [fixed cover and recessed rim](guard.md) and include the mirrored reading pose.
 Run from the root, regenerating the installed surfaces only after a change.
 
 ```sh

@@ -4,11 +4,11 @@
 
 Start off the phone with the [22 g PETG mechanism](grip_trial.step)
 and then the [8 g TPU seat](seat_trial.step). The [complete case](pixel_case.step)
-uses the same PETG parts. The grip still needs checks for ease of opening,
-play, strength and drift when unloaded. Keep the working case.
+uses the same PETG parts. Check the [revised control](guard.md#try-turning-the-phone)
+for ease of opening, play, strength and drift when unloaded. Keep the
+working case.
 
-Scoop up the end of the
-folded loop near the charging port. Turn the loop to suit either hand. To remove the
+Scoop up the end of the folded loop near the charging port. Turn the loop to suit either hand. To remove the
 grip, keep the phone in the other palm, press into the notch, sweep right
 and lift the grip off by the loop.
 
@@ -21,6 +21,8 @@ one finger inside, and fold to go into a pocket. The whole grip should
 come off from the back with the phone still in the case. Leave a flat
 contact face. Charging is a secondary goal. A flat face alone tells us
 little about magnet strength or heat through several millimetres of plastic.
+
+![Support the screen in the other palm. Press the side of the notch and sweep right to the open padlock.](use.webp)
 
 ## What to preserve
 

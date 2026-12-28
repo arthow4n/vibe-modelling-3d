@@ -73,6 +73,30 @@ def axle(layers):
     assert min(radial) > 0.31 and min(ends) > 0.30
 
 
+def skirts(layers):
+    """Where the first line above each break point starts.
+
+    Use a lower bound for the distance inside the preceding material,
+    counting only the single best covering line at the previous height.
+    """
+    for n, inner, outer in [(9, 24.4, 26.8), (18, 16.54, 23.84)]:
+        x, y, *_, role = next(
+            row
+            for row in layers[n]
+            if row[1] > (2 if n == 9 else 27) and inner < hypot(row[0], row[1] - 36) < outer
+        )
+
+        def margin(a, b, c, d, z, width, material, x=x, y=y):
+            u, v = c - a, d - b
+            t = ((x - a) * u + (y - b) * v) / max(u * u + v * v, 1e-12)
+            t = max(0, min(1, t))
+            return width / 2 - hypot(x - a - t * u, y - b - t * v)
+
+        back = max(margin(*p) for p in layers[n - 1])
+        print("First rim or cover line Z, XY, role, margin", n / 5, x, y - 36, role, back)
+        assert back > 0.15 and role == "Inner wall"
+
+
 def clear_span(stroke, lower):
     # Project all nearby paths under this one bridge onto its centreline.
     a, b, c, d, *_ = stroke
@@ -98,7 +122,7 @@ def clear_span(stroke, lower):
 
 
 def bridges(layers):
-    for n in (10, 15, 20, 22, 23):
+    for n in (8, 10, 15, 18, 20, 21, 22, 23):
         paths = [p for p in layers[n] if (p[1] > 2) == (n != 10) and p[-1] == "Bridge"]
         if not paths:
             print("No Bridge role at", n / 5)
@@ -135,6 +159,7 @@ def check(report):
     )
     layers, x, y = collect(root)
     axle(layers)
+    skirts(layers)
     bridges(layers)
     probe = [
         (a - x, b - y, z)

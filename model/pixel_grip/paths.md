@@ -11,8 +11,8 @@ small ties under the rim.
 
 The [STEP rehearsal](check.py) cuts the two 0.52 × 2.90 webs and four
 0.59 × 0.74 ties, each tie spanning a 0.20 gap. All eight curved pads
-have a straight path back off the underside. The four ties lie on the
-rim that carries the finger load. A high spot here can tilt the dial.
+have a straight path back off the underside. Two ties sit over windows in the socket when assembled. The other two
+lie on the rim that carries the finger load. A high spot there can tilt the dial.
 
 ![Look past the edges of the two outer heels for the two webs](web.webp)
 
@@ -60,18 +60,27 @@ additional span and new stops still need a real test.
 A 17.57 mm strand under the guard originally crossed over the moving
 part. Thirteen ribs now span the short radial distance first. On the
 next layer at Z 4.60 the longest unbacked part of one Bridge command
-there measures **2.65 mm**. The ribs start at Z 4.40 on wall paths.
-The underside outside the rotating journal also sits 0.40 mm above
-the socket at full press, twice the previous allowance.
+there measures **2.75 mm**. The ribs start at Z 4.40 on wall paths.
+At full press the guard now rests directly on the socket face. The
+paddle has 0.60 mm above the face. Both sit over removable pads on
+the bed.
+
+The first line along the thin balance rim started **0.045 mm outside**
+a tie and the guard started over air. Moving the four break points
+puts those starts **0.258 and 0.185 mm inside** the respective tie
+paths. Slicing the desktop STEP triangles separately gives the same
+two starts to 0.001 mm in the plate frame. They still have to bridge
+the gap to the pads along much of the arc.
 
 | Bridge location | Longest centreline with nothing directly below | Also count a pad or material two layers down |
 | --- | ---: | ---: |
-| Socket flange at Z 2.00 | 36.63 mm | 3.32 mm |
-| Above the key at Z 3.00 | 6.61 mm | 6.61 mm |
-| Under the skirts at Z 4.00 | 30.32 mm | 11.21 mm |
+| Socket flange at Z 2.00 | 37.00 mm | 4.79 mm |
+| Above the key at Z 3.00 | 7.41 mm | 7.41 mm |
+| Under the guard at Z 3.60 | 24.81 mm | 9.25 mm |
+| Under the paddle at Z 4.20 | 13.87 mm | 7.19 mm |
 
 The last column measures where a strand might land after drooping one
-layer. It gave 13.66 mm on the earlier skirt. The pads can also stick.
+layer. The first guard had 11.21 mm. The pads can also stick.
 The numbers use commanded widths and individual linear moves marked
 Bridge. They omit curved runs made of multiple commands, hot strand
 shape and adhesion. The automatic 30° probe placed interface starts

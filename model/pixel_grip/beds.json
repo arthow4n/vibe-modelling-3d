@@ -5,27 +5,27 @@
     "volume_fraction": 0.0006
   },
   "geometry_files": {
-    "model/pixel_grip/joint.py": "34c67f0224ef4db77079d3c53fdfd8059a24e01b170f46f18326940c35676ba4",
+    "model/pixel_grip/joint.py": "58a8a8c4c613c62ee98463f5e4c5ff49f883c906fea0fa5d3d0fb07dee67ffe9",
     "model/pixel_grip/jacket.py": "5e3ead48390b64353d05f13e65e3cc00a6626288075370c966203c0ff9b969fb",
-    "model/pixel_grip/grip_trial.py": "2427280fdd916603750734aba34ed175907e1086d620614213b5bbec4a869a9d",
+    "model/pixel_grip/grip_trial.py": "d83607a7f97c09a6c14a77f5e20216eb3d21d03674fe46cbdf5af69359e90c42",
     "model/pixel_grip/pixel_case.py": "70200e49f4c393307629c8976df35d8c611055fbe2998eaa4a5906b7e8a38f2c",
     "model/pixel_grip/seat_trial.py": "8d19df889637f14fc6a96cf761809cb47ef0049bcbeded79db60dbd1a3d4e89d"
   },
   "plates": [
     {
       "name": "grip_trial",
-      "step_sha256": "178229e9a5b85994ce4b6058a839caaf541c5ac8616098167a6cae2f81f80ade",
-      "stl_sha256": "4bb77365e68663cad03de5038224c2ce8ac71cabde0a93210ee9736dff7bf545",
+      "step_sha256": "ca80fdf662f82a5ea6895338e2c7d12b28340ff85ee0e8f509b198712eb5870a",
+      "stl_sha256": "0b51aafc6d03a5c7e3aa4f88651f118ac81f76d49ebd1013152d71c4df27b7aa",
       "solids": 9,
       "enclosed_voids": 0,
-      "triangles": 81820,
-      "step_mm3": 18268.4388,
-      "stl_mm3": 18266.755,
+      "triangles": 96864,
+      "step_mm3": 18068.6621,
+      "stl_mm3": 18066.7789,
       "max_coordinate_error_mm": 0.001202,
       "max_relative_volume_error": 0.00029998,
       "orca_import": {
-        "triangles": 85604,
-        "max_coordinate_error_mm": 0.001118,
+        "triangles": 100614,
+        "max_coordinate_error_mm": 0.001122,
         "max_relative_volume_error": 0.00030692
       },
       "profiles": {
@@ -39,8 +39,8 @@
         "plate_estimates": [
           {
             "plate": 1,
-            "filament_g": 22.03,
-            "normal_time": "1h 8m 55s"
+            "filament_g": 21.8,
+            "normal_time": "1h 8m 56s"
           }
         ],
         "support_probe": {
@@ -63,7 +63,7 @@
           "plate 1: It seems object input.stl has floating cantilever. Please re-orient the object or enable support generation."
         ],
         "primary_gcode_sha256": {
-          "plate_1.gcode": "03b7bd612bd7a6ef4f859851121caf7172fd993519393e09bbf026b767aad42a"
+          "plate_1.gcode": "c224d2abcf6613d18f4276e92002db68f074b57e2a07469a2731accf6167aa75"
         },
         "review_required": true,
         "plate_type": "High Temp Plate",

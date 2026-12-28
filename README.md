@@ -22,7 +22,7 @@ design, tests it and brings back the views, files and recommendation.
 
 **Pixel case.** Rest a finger on the fixed cover. Sweep the lower notch to remove the grip.
 [Try the grip without the phone](model/pixel_grip/print.md) ·
-[See how the guard works](model/pixel_grip/guard.md) ·
+[Turn the phone sideways](model/pixel_grip/guard.md#try-turning-the-phone) ·
 [See both hands and the risk](model/pixel_grip/handling.md) ·
 [See the case and the corners](model/pixel_grip/case.md) ·
 [Why the pinch failed](model/pixel_grip/form.md).

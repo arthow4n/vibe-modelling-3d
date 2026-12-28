@@ -26,20 +26,26 @@ def layout(*, full=True):
         axis = g.MOUNT + 90 + 90 * j
         shoe = pad(axis, 24.15, 26.7, 1.4, 4.0)
         width = 25.5 if j % 2 else 35.5
-        step = g.sector(g.RIM + 0.52, 24.05, axis - width, axis + width, 0, 3.6)
+        step = g.sector(g.RIM + 0.52, 24.05, axis - width, axis + width, 0, 3.2)
         # Support the outside of each span without fouling the lug tips.
-        step = step.union(g.sector(22.94, 24.05, axis - 44, axis + 44, 0, 3.6))
+        step = step.union(g.sector(22.94, 24.05, axis - 44, axis + 44, 0, 3.2))
         shoe = shoe.union(step.union(g.sector(23.05, 24.7, axis - 44, axis + 44, 0, 1.4)))
-        shoe = shoe.cut(g.sector(16.5, 28, -87.7, -52.3, 2.6, 7))
+        # Bridge the two heights with a single shoe. The higher step
+        # sits under the paddle in its mid-travel printing position.
+        if j in (0, 3):
+            high = step.intersect(g.sector(16.51, 24.15, 227, 353, -0.5, 6))
+            shoe = shoe.union(g.move(high, 0.60))
+            shoe = shoe.cut(g.sector(16.5, 28, -87.7, -52.3, 2.6, 7))
         if j == 0:
             shoe = shoe.cut(g.sector(15.7, 20.7, axis - 9.5, axis + 9.5, -1, 6))
-        tie = g.slab(25.12, 25.71, -0.37, 0.37, 1.25, 1.77)
-        # On the plate the tab is at mid-travel. Put the break points
-        # on its two wings and on opposite sides of the fixed skirt.
-        if j in (0, 3):
-            fixed = fixed.union(shoe.union(g.rotate(tie, axis)))
+        if j in (1, 2):
+            # Leave each break point over an opening in the socket,
+            # clear of the bearing faces.
+            tie = g.slab(17.66, 18.25, -0.37, 0.37, 3.05, 3.57)
+            fixed = fixed.union(shoe.union(g.rotate(tie, 30 if j == 1 else 120)))
         else:
-            control = control.union(shoe.union(g.rotate(tie, axis + (10 if j == 1 else 0))))
+            tie = g.slab(25.72, 26.31, -0.37, 0.37, 1.25, 1.77)
+            control = control.union(shoe.union(g.rotate(tie, 358 if j == 0 else 192)))
     put(fixed, "core", 0, 36)
     put(control, "release", 0, 36)
     if full:

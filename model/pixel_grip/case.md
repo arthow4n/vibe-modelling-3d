@@ -55,8 +55,8 @@ socket. That shields the open side gap and puts support under a press
 at any angle. The rim lands at 1 mm of travel. The lugs need 0.60 mm
 to get past the stops. The [case](jacket.py) has a 4 mm back, 0.60 mm
 thicker than V10. A thin disc sits in a recess between the joint and
-the phone. The 52.6 mm dial saves 8.6 mm across compared with V10's
-cover. It still costs pocket space.
+the phone. This version measured 52.6 mm across. The [balanced rim](guard.md)
+now measures 53.3 mm, 7.9 mm smaller than the V10 cover. It still costs pocket space.
 
 A light fold can leave the ring standing proud. With the pin centred,
 the stop now meets at 81° from upright and the grip projects 13.1 mm.
