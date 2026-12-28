@@ -21,12 +21,10 @@ reviews let you turn the parts and follow a mechanism through its motion.
 [Alternative case with a two-thumb latch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open) ·
 [30 g hinge trial and case files](model/sunglasses_shell/README.md#making-the-smaller-hinges)
 
-**Pixel 11 Pro XL case with a detachable finger ring.** Skip the guarded grip. The ring felt comfortable but the owner found the base too bulky. One of four supports on a ring print tangled. The exact revision is unknown.
-[Hold the phone](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#hold) ·
-[Remove the ring](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#remove) ·
-[Check the ultrawide camera view](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#camera) ·
-[Find the release without colour cues](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#remove&detail=1&plain=1) ·
-[Pocket pickup and print feedback](model/pixel_grip/feedback.md)
+**Pixel 11 Pro XL case with a spring-lifted ring.** The previous base felt bulky. The new ring turns in the back of the case and can fold into it under pressure. Test the spring and the soft retaining lip off the phone first.
+[Raised and pressed flat](model/pixel_pocket/README.md#what-changes-in-the-pocket) ·
+[23 g trial and case files](model/pixel_pocket/README.md#print-these-plates) ·
+[How the joint fits together](model/pixel_pocket/README.md#assemble-from-inside)
 
 ### Open 3D reviews from a link
 
@@ -74,7 +72,7 @@ whole object separately. “No report” means the print outcome is unknown.
 | --- | --- | --- | --- | --- |
 | [Travel case and stand for an electric toothbrush and toothpaste](model/dental_cup/README.md) | Unprinted | Unprinted | Check how the flexible grips hold your brush handle and toothpaste tube before making the whole case. | [Trial STEP](model/dental_cup/seat_trial.step) · [Trial STL](model/dental_cup/seat_trial.stl) · [Both plates and settings](model/dental_cup/print.md) |
 | [Sunglasses case with slimmer hinges](model/sunglasses_shell/README.md) | Unprinted | Unprinted | Test both hinges on one strip for sticking or wobble. The full case retains the original pull-loop latch. The two-thumb design uses separate files. | [Hinge trial STEP](model/sunglasses_shell/hinge_trial.step) [STL](model/sunglasses_shell/hinge_trial.stl) · [Case STEP](model/sunglasses_shell/compact_e.step) [STL](model/sunglasses_shell/compact_e.stl) · [Two-thumb alternative](model/sunglasses_shell/print.md) |
-| [Pixel 11 Pro XL case with a detachable rotating finger ring](model/pixel_grip/README.md) | Ring printed, revision unknown | Exact pairing unknown | Skip this design. The base felt bulky and one support tangled. The owner used PETG for the shroud. | [Print feedback](model/pixel_grip/feedback.md) · [Archived files](model/pixel_grip/print.md) |
+| [Pixel 11 Pro XL case with a spring-lifted ring](model/pixel_pocket/README.md) | No print reported | No print reported | Test the PETG ring and TPU spring in the trial frame before printing the case. | [PETG STEP](model/pixel_pocket/swivel.step) · [TPU trial STEP](model/pixel_pocket/trial.step) · [Case STEP](model/pixel_pocket/case.step) · [Meshes and assembly](model/pixel_pocket/README.md#print-these-plates) |
 
 ### Trials and decisions
 
@@ -92,7 +90,8 @@ whole object separately. “No report” means the print outcome is unknown.
 | [Slide-out travel tray for a toothbrush and toothpaste](model/sink_kit/README.md) | Unprinted | Rejected before printing | The modelled fingers intersect the rim and grip post. The drawer also needs a counter. Use the upright case design for further trials. | [Current case](model/dental_cup/README.md) · [Failed grip](model/sink_kit/README.md#where-the-hands-run-out-of-room) · [Hand checks](model/sink_kit/hand-check.mjs) |
 | [Earlier toothbrush cases with rotary and sliding locks](model/dental_travel_case/README.md) | Printed slider unusable | Rotary teeth broke | Do not print the recessed lock or either case that uses it. The current upright case uses a push release. | [Current case](model/dental_cup/README.md) · [Failure report](model/dental_travel_case/notes/inset_mini.md#physical-feedback) · [Credits](model/dental_travel_case/notes/provenance.md) |
 | [Flexible liners for the earlier rotary dental case (L20)](model/dental_travel_case_liner/README.md) | Earlier thin floor cracked | Printed with an uneven floor | The owner could insert these cups with difficulty. The upright kit uses a different insert. | [Current insert](model/dental_cup/print.md) · [Earlier files and feedback](model/dental_travel_case_liner/README.md#print-status-and-evidence) · [Credits](model/dental_travel_case_liner/notes/uniform_l20.md#engineering-notes-and-attribution) |
-| [Earlier Pixel 11 Pro XL case and covered socket (V10)](model/pixel_11_pro_xl_case/README.md) | Earlier PETG pair felt strong (V9) | No V10 print report | The trial used rigid plastic for both parts. It does not establish a secure fit in a flexible case. See the newer guarded release. | [Current grip](model/pixel_grip/README.md) · [Earlier trials](model/pixel_11_pro_xl_case/README.md#verification-and-print-status) · [Credits](model/pixel_11_pro_xl_case/README.md#attribution) |
+| [Pixel 11 Pro XL case with a detachable rotating finger ring](model/pixel_grip/README.md) | Ring printed, revision unknown | Exact pairing unknown | Skip this design. The base felt bulky and one support tangled. The owner used PETG for the shroud. | [Print feedback](model/pixel_grip/feedback.md) · [Archived files](model/pixel_grip/print.md) |
+| [Earlier Pixel 11 Pro XL case and covered socket (V10)](model/pixel_11_pro_xl_case/README.md) | Earlier PETG pair felt strong (V9) | No V10 print report | The trial used rigid plastic for both parts. It does not establish a secure fit in a flexible case. | [Current grip](model/pixel_pocket/README.md) · [Earlier trials](model/pixel_11_pro_xl_case/README.md#verification-and-print-status) · [Credits](model/pixel_11_pro_xl_case/README.md#attribution) |
 | [Early toothbrush case latch samples](model/dental_latch_study/README.md) | No print report | Samples only | These compare an upright catch with a flat spring. Neither belongs in the current travel case. | [Credits](model/dental_latch_study/README.md#attribution) |
 
 ### Tools and references

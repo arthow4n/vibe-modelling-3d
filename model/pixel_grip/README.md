@@ -4,6 +4,8 @@
 
 **Retired for bulk. Skip this print.** · [Compare the design](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html) · [Owner feedback](feedback.md) · [Slicer checks](paths.md)
 
+Try the [case with an inset rotating ring](../pixel_pocket/README.md) instead.
+
 Slip a finger through the ring to hold the phone in either hand. The ring
 swivels independently of the dial that locks the grip to the case. On an
 earlier design the index finger came close enough to the exposed dial
