@@ -1,5 +1,5 @@
 // Fitted folded shape for judging reach and lid sweep. No frame scan.
-import {oval} from './solids.mjs'
+import {oval,cross,dot} from './solids.mjs'
 
 const {cos,sin,abs,sign,PI,sqrt}=Math
 function curved(signX,rows,n=68) {
@@ -24,7 +24,15 @@ function curved(signX,rows,n=68) {
 export function eyewear(){
   const parts=[]
   const ink='#562d20',gold='#e19861',lens='#253f42'
-  const part=(name,mesh,color=ink,kind='gloss')=>parts.push({name,kind,color,mesh})
+  function part(name,mesh,color=ink,kind='gloss'){
+    // Mirroring and tracing a temple backwards both reverse winding.
+    // Keep normals outward for the fingertip contact calculation.
+    const {faces,points:p}=mesh
+    if(faces.reduce((s,[i,j,k])=>s+dot(p[i],cross(p[j],p[k])),0)<0){
+      mesh.faces=faces.map(([i,j,k])=>[i,k,j])
+    }
+    parts.push({name,kind,color,mesh})
+  }
   const bridge=(x,n)=>[x,-30.33+x*x*.004,46.55-x*x*.013,2.52,n]
   part('bridge',oval(0,[-10,-7,-4,-1,1,4,7,10].map(x=>bridge(x,2.15+.03*abs(x))),24,.69))
   for(let s of [-1,1]){

@@ -4,7 +4,7 @@
 import fs from 'node:fs'
 import {grasp,pickup,scenes,stroke,unpack} from '../../docs/objects/dental-cup.mjs'
 import {flesh,forearm,landmarks} from '../../docs/objects/palm.mjs'
-import {between,crossings,encloses,meshIndex,selfClear} from '../../examples/fit/hand-clearance.mjs'
+import {between,crossings,encloses,inspectSurface,selfClear} from '../../examples/fit/hand-clearance.mjs'
 
 const file=new URL('../../docs/objects/dental-cup.json',import.meta.url)
 const build=scenes(unpack(JSON.parse(fs.readFileSync(file))))
@@ -12,7 +12,7 @@ const min=Math.min
 const fmt=x=>+x.toFixed(3)
 const indexes=new WeakMap()
 function index(mesh) {
-  if(!indexes.has(mesh))indexes.set(mesh,meshIndex(mesh))
+  if(!indexes.has(mesh))indexes.set(mesh,inspectSurface(mesh))
   return indexes.get(mesh)
 }
 function world({mesh,shift}) {
@@ -44,12 +44,12 @@ function check(task,frames) {
       result.outsideLandmarks+=landmarks(h).filter(l=>!encloses(m,l.point)).length
       result.selfGap=min(result.selfGap,...selfClear(h))
       for(const [part,mesh] of parts) {
-        const c=crossings(surface,mesh)
+        const c=index(mesh).against(surface)
         if(c.length){
           result.skinCrossings+=c.length
           bad.push([at,i,part,c.length,c[0].point.map(fmt)])
         }
-        const shape=index(mesh)
+        const shape=index(mesh).near
         const gap=min(...h.shapes.map(s=>shape(s,1).gap))
         if(gap<0)result.negativeBounds.push([at,i,part,fmt(gap)])
       }
@@ -63,7 +63,7 @@ function check(task,frames) {
         result.padProbes=(result.padProbes??0)+1
       }
       if(!opening&&i===0&&at===0){
-        const target=index(parts.find(([name])=>name===(tube?'paste':'handle'))[1])
+        const target=index(parts.find(([name])=>name===(tube?'paste':'handle'))[1]).near
         // Fixed WebXR vertex IDs at the two pads. A near miss is not a contact.
         result.padDistances=(tube?[559,334]:[33,334]).map(k=>{
           const a=m.points[k],d=target({a,b:a,r:0},10)

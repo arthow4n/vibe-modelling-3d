@@ -11,6 +11,7 @@ import sys
 
 import cadquery as cq
 import numpy as np
+from OCP.BRepClass3d import BRepClass3d
 
 from assembly_geometry import MotionResult
 from .render import paths, shape_digest, subject_parts, world_point
@@ -18,6 +19,28 @@ from .spec import Arrow, Camera
 
 TEMPLATE = Path(__file__).with_name('review.html')
 DEFAULT = '#73958f'
+
+
+def compact_surface(part, *, tolerance=.044, angular=.155):
+    """Exterior of one solid in hundredths of a mm for Pages' orbit views.
+
+    Weld duplicate vertices. Drop enclosed air pockets, including those
+    with more area than the outside. This is a display mesh only.
+    """
+    solid, = part.Solids()
+    shell = cq.Shell(BRepClass3d.OuterShell_s(solid.wrapped)).copy(mesh=False)
+    points, faces = shell.tessellate(tolerance, angular)
+    ids, order, indices = {}, [], []
+    for p in points:
+        key = tuple(round(v * 100) for v in p.toTuple())
+        order.append(ids.setdefault(key, len(ids)))
+    for face in faces:
+        tri = tuple(order[i] for i in face)
+        if len(set(tri)) == 3:
+            indices.extend(tri)
+    if not indices:
+        raise ValueError('No surface at this display resolution')
+    return [[v for xyz in ids for v in xyz], indices]
 
 
 def _mesh(shape):

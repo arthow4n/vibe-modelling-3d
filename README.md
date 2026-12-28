@@ -15,7 +15,7 @@ design, tests it and brings back the views, files and recommendation.
 [10 g grip trial and unprinted kit](model/dental_cup/print.md).
 
 **Sunglasses box.** [Compare with the printed case](model/sunglasses_shell/README.md) ·
-[See both hands and the lid stop](model/sunglasses_shell/handling.md) ·
+[Open it and take the glasses](model/sunglasses_shell/handling.md) ·
 [Inside the new catch](model/sunglasses_shell/catch.md) ·
 [85 g fold trial and unprinted prototype](model/sunglasses_shell/print.md).
 The new shell saves nearly 10 mm of packed depth and keeps the same liner space.

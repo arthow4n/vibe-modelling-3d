@@ -98,15 +98,7 @@ function bent(leaf,fraction) {
   return {points,faces:leaf.faces}
 }
 
-export function unpack(data) {
-  function triples(a,divisor) {
-    const out=[]
-    for(let i=0;i<a.length;i+=3)out.push([a[i]/divisor,a[i+1]/divisor,a[i+2]/divisor])
-    return out
-  }
-  return Object.fromEntries(Object.entries(data).map(([id,[p,t]])=>
-    [id,{points:triples(p,100),faces:triples(t,1)}]))
-}
+export {unpack} from './solids.mjs'
 
 const locations={base:'cup',fixed:'cup',leaf:'thumb release',lid:'hood',boot:'soft insert',pad:'end pad'}
 const at=(items,shift)=>items.map(p=>({...p,shift}))

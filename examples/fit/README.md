@@ -35,6 +35,23 @@ Show a cut through the tightest place as well as an outside view.
   and a misplaced grip. A posed hand by itself supplies no load.
   Keep pressure and tissue compliance separate from rigid overlap.
 
+## From grasp to release
+
+For repeated checks, index the fixed triangles once with
+`const surface = inspectSurface(mesh)`. Use `surface.against(handMesh)`
+for crossings in moving / fixed order and `surface.near(shape, distance)`
+for the closest point within the search distance. Keep the mesh fixed
+while using the index. The [sunglasses check](../../model/sunglasses_shell/hands.mjs)
+puts both hands into lid coordinates to follow the real opening. A
+diagonal forearm can span the whole case in projection. Clipping its
+centre line against expanded bounds saves many distance tests.
+
+Use [sampled contacts](contact.mjs) to compare support after release.
+It returns object points, inward directions and gaps. Rule out overlap
+before assuming a small gap can close. The [loaded and empty grip](../../model/sunglasses_shell/handling.md#can-the-right-hand-let-go)
+isolates the hand left holding the box. One finger short of the middle
+changed the load by more than an order of magnitude.
+
 ## What is in this hand
 
 [MyoArm 0.2.3 chain](https://github.com/MyoHub/myo_sim/blob/0a3e0814f68d01be9bd0700054d759236e1ea951/myo_sim/models/arm/assets/myoarm_r_chain.xml)

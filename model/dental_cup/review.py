@@ -7,36 +7,22 @@ from pathlib import Path
 import boot
 import cup
 
+from cad_inspection.review import compact_surface
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
 def placed():
     """Seated, upright coordinates in millimetres. No compression assumed."""
-    return dict(
-        base=cup.body().val(),
-        lid=cup.hood().val(),
-        boot=boot.insert().val().translate((0, 0, cup.FLOOR)),
-        pad=boot.foot(True)
+    return {
+        "base": cup.body().val(),
+        "lid": cup.hood().val(),
+        "boot": boot.insert().val().translate((0, 0, cup.FLOOR)),
+        "pad": boot.foot(True)
         .val()
         .rotate((0, 0, 0), (1, 0, 0), 180)
         .translate((0, 0, cup.H - cup.FLOOR)),
-    )
-
-
-def surface(part):
-    # Don't send hundreds of enclosed air cavities to an exterior viewer.
-    # Weld duplicate face vertices and round to 10 microns for display.
-    shell = max(part.Shells(), key=lambda s: s.Area())
-    points, faces = shell.tessellate(0.044, 0.155)
-    ids, order, indices = {}, [], []
-    for p in points:
-        key = tuple(round(v * 100) for v in p.toTuple())
-        order.append(ids.setdefault(key, len(ids)))
-    for face in faces:
-        tri = tuple(order[i] for i in face)
-        if len(set(tri)) == 3:
-            indices.extend(tri)
-    return [[v for xyz in ids for v in xyz], indices]
+    }
 
 
 def verify(items):
@@ -68,7 +54,7 @@ def main():
         # Split the spring only for the illustrated press. The root blend
         # on the joined production part is absent from the moving pair.
         items.update(fixed=cup.body(False).val(), leaf=cup.latch().val())
-        data = {name: surface(p) for name, p in items.items()}
+        data = {name: compact_surface(p) for name, p in items.items()}
         dest = ROOT / "docs" / "objects" / "dental-cup.json"
         dest.write_text(json.dumps(data, separators=(",", ":")) + "\n")
         print("Updated", dest.name)

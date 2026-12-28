@@ -367,3 +367,17 @@ inspections = {'rim': good, 'bad': bad}
     for args in [('--list-inspections',), ('--dependency', str(path)), ('--slice-existing', str(source.with_suffix('.stl')))]:
         assert call(source, *args).returncode == 2
     assert saved == path.read_bytes()
+
+
+def test_compact_surface_shows_outside_even_when_inner_area_is_larger():
+    # A thin, closed rectangular cavity around a narrow internal pillar.
+    block = cq.Workplane().box(40, 40, 40)
+    core = cq.Workplane().box(39, 39, 39).cut(cq.Workplane().box(20, 2, 45))
+    shape = block.cut(core).val()
+    shells = shape.Shells()
+    assert len(shells) == 2 and max(s.Area() for s in shells) > 40 * 40 * 6
+    xyz, faces = review.compact_surface(shape)
+    assert len(xyz) == 24 and set(xyz) == {-2000, 2000}
+    assert len(faces) == 36 and max(faces) == 7
+    with pytest.raises(ValueError):
+        review.compact_surface(cq.Compound.makeCompound([shape, shape.translate((60, 0, 0))]))

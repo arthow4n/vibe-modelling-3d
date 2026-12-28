@@ -28,7 +28,8 @@ recorded measurements describe the **box**. No scan of the glasses exists here.
 ## Room to close
 
 Cup the base. Spread the two offset lips with the thumbs. Guide the lid
-upright. Take the frame by a corner. To put it back, fold the arms and
+upright. [Grip the upper rim](handling.md#pick-up-the-glasses) near the bridge.
+To put it back, fold the arms and
 let the frame settle into the base. Keep the high curve away from the
 moving front edge if it is propped up. Never force the lid over a frame.
 

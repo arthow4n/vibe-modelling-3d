@@ -147,3 +147,14 @@ function oval(axis, rows, n=36, power=1) {
 }
 
 export {stock,roundCorner,roundRect,oval,subtract,cross,dot,normal,unit,checkSolid}
+
+// cad_inspection.review.compact_surface stores coordinates in 0.01 mm.
+export function unpack(data) {
+  function triples(a,divisor) {
+    const out=[]
+    for(let i=0;i<a.length;i+=3)out.push([a[i]/divisor,a[i+1]/divisor,a[i+2]/divisor])
+    return out
+  }
+  return Object.fromEntries(Object.entries(data).map(([id,[p,t]])=>
+    [id,{points:triples(p,100),faces:triples(t,1)}]))
+}

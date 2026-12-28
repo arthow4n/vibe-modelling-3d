@@ -43,11 +43,20 @@ function segmentFace(a,b,c,d,e) {
   return best
 }
 
-function meshIndex(mesh) {
-  const boxes = mesh.faces.map(face => {
-    const [a,b,c]=face.map(i => mesh.points[i])
-    return {a,b,c,lo:a.map((x,j)=>Math.min(x,b[j],c[j])),hi:a.map((x,j)=>Math.max(x,b[j],c[j]))}
-  })
+function triangle(mesh,ids,id) {
+  const corners=ids.map(i=>mesh.points[i])
+  const [a,b,c]=corners
+  const lo=a.map((x,j)=>Math.min(x,b[j],c[j]))
+  const hi=a.map((x,j)=>Math.max(x,b[j],c[j]))
+  return {id,ids,corners,n:normal(a,b,c),lo,hi}
+}
+
+function meshIndex(mesh) { return inspectSurface(mesh).near }
+
+// Index the stationary surface once when checking a series of hand poses.
+// Keep its points fixed. To sweep a lid, put the moving hand in lid space.
+function inspectSurface(mesh) {
+  const boxes=mesh.faces.map((f,i)=>triangle(mesh,f,i))
   function tree(list) {
     const lo=[Infinity,Infinity,Infinity], hi=[-Infinity,-Infinity,-Infinity]
     for (const b of list) for (let j=0;j<3;j++) {
@@ -63,22 +72,33 @@ function meshIndex(mesh) {
   const root=tree(boxes)
   // Ellipsoids use a conservative bounding ball for clearance screening.
   // Never claim a collision from that bound alone.
-  return (s,limit=1) => {
+  function near(s,limit=1) {
     const a=s.a||s.c, b=s.b||s.c, radius=s.r??Math.max(...s.size)
     const low=a.map((x,j)=>Math.min(x,b[j])), high=a.map((x,j)=>Math.max(x,b[j]))
     let result={gap:limit},cut=limit+radius
     function outside(box) {
       for (let j=0;j<3;j++) if (box.lo[j]>high[j]+cut || box.hi[j]<low[j]-cut) return true
+      // A long diagonal forearm covers most of the shell in projection.
+      // Clip its centre segment against bounds expanded by the search radius.
+      let lo=0, hi=1
+      for (let j=0;j<3;j++) {
+        const d=b[j]-a[j]
+        if (Math.abs(d)<1e-10) continue
+        const enter=(box.lo[j]-cut-a[j])/d, exit=(box.hi[j]+cut-a[j])/d
+        lo=Math.max(lo,Math.min(enter,exit))
+        hi=Math.min(hi,Math.max(enter,exit))
+        if (lo>hi+1e-10) return true
+      }
       return false
     }
     function visit(node) {
       if (outside(node)) return
       if (node.list) {
         for (const face of node.list) if (!outside(face)) {
-          const pair=segmentFace(a,b,face.a,face.b,face.c)
+          const pair=segmentFace(a,b,...face.corners)
           if (pair.gap<cut) {
             cut=pair.gap
-            result={...pair,gap:cut-radius,conservative:!s.a}
+            result={...pair,n:unit(face.n),gap:cut-radius,conservative:!s.a}
           }
         }
       } else {
@@ -89,6 +109,31 @@ function meshIndex(mesh) {
     visit(root)
     return result
   }
+
+  // This is the two-surface check, in crossings(moving,mesh) order.
+  function against(moving) {
+    if(moving===mesh)return crossings(mesh)
+    const hits=[]
+    function disjoint(a,b) {
+      return a.lo[0]>b.hi[0] || a.hi[0]<b.lo[0] || a.lo[1]>b.hi[1] ||
+        a.hi[1]<b.lo[1] || a.lo[2]>b.hi[2] || a.hi[2]<b.lo[2]
+    }
+    function visit(node,u) {
+      if(disjoint(node,u))return
+      if(node.list){
+        for(const v of node.list)if(!disjoint(v,u)){
+          const point=cuts(u,v)||cuts(v,u)
+          if(point) hits.push({i:u.id,j:v.id,point})
+        }
+      } else {
+        visit(node.left,u)
+        visit(node.right,u)
+      }
+    }
+    moving.faces.forEach((f,i)=>visit(root,triangle(moving,f,i)))
+    return hits
+  }
+  return {near,against}
 }
 
 // Same within-hand pair selection as the repository's native hand audit.
@@ -137,31 +182,26 @@ function encloses(mesh,p) {
   return count%2===1
 }
 
+function cuts(s,t) {
+  const [a,b,c]=t.corners
+  const d=s.corners.map(p=>dot(t.n,subtract(p,a)))
+  if (Math.min(...d)>=-1e-10 || Math.max(...d)<=1e-10) return null
+  for (let k=0;k<3;k++) {
+    const j=(k+1)%3
+    if ((d[k]<0)===(d[j]<0)) continue
+    const p=add(s.corners[k],mul(subtract(s.corners[j],s.corners[k]),d[k]/(d[k]-d[j])))
+    if (dot(t.n,cross(subtract(b,a),subtract(p,a)))>=0 &&
+        dot(t.n,cross(subtract(c,b),subtract(p,b)))>=0 &&
+        dot(t.n,cross(subtract(a,c),subtract(p,c)))>=0) return p
+  }
+  return null
+}
+
 // Crossings of two triangle surfaces. Also check a skin against itself,
 // skipping faces sharing a vertex. Counts exclude coplanar touch.
 function crossings(A,B=A) {
   function faces(mesh) {
-    return mesh.faces.map((ids,i) => {
-      const corners=ids.map(j=>mesh.points[j])
-      const [a,b,c]=corners
-      const lo=a.map((x,j)=>Math.min(x,b[j],c[j]))
-      const hi=a.map((x,j)=>Math.max(x,b[j],c[j]))
-      return {id:i,ids,corners,n:normal(a,b,c),lo,hi}
-    }).sort((a,b)=>a.lo[0]-b.lo[0])
-  }
-  function cuts(s,t) {
-    const [a,b,c]=t.corners
-    const d=s.corners.map(p=>dot(t.n,subtract(p,a)))
-    if (Math.min(...d)>=-1e-10 || Math.max(...d)<=1e-10) return null
-    for (let k=0;k<3;k++) {
-      const j=(k+1)%3
-      if ((d[k]<0)===(d[j]<0)) continue
-      const p=add(s.corners[k],mul(subtract(s.corners[j],s.corners[k]),d[k]/(d[k]-d[j])))
-      if (dot(t.n,cross(subtract(b,a),subtract(p,a)))>=0 &&
-          dot(t.n,cross(subtract(c,b),subtract(p,b)))>=0 &&
-          dot(t.n,cross(subtract(a,c),subtract(p,c)))>=0) return p
-    }
-    return null
+    return mesh.faces.map((f,i)=>triangle(mesh,f,i)).sort((a,b)=>a.lo[0]-b.lo[0])
   }
   const X=faces(A), Y=A===B?X:faces(B), hit=[]
   let start=0
@@ -180,4 +220,4 @@ function crossings(A,B=A) {
   return hit
 }
 
-export {segmentPair,segmentFace,meshIndex,selfClear,between,encloses,crossings}
+export {segmentPair,segmentFace,meshIndex,inspectSurface,selfClear,between,encloses,crossings}
