@@ -22,7 +22,7 @@ The last opening is about 0.67 mm. At Z 3.40, the longest uncovered
 part of a bridge or overhang command is 0.27 mm. In the two carrier
 bores at Z 3.60 it is 0.96 mm. The three and six continuous extrusions
 containing these moves start over previous lines by at least 0.05 and
-0.13 mm respectively. A real suspended strand can span several commands.
+0.10 mm respectively. A real suspended strand can span several commands.
 
 Seven sections of the nominal paths leave at least 0.14 mm radially
 around a straight 1.75 mm pin. The check subtracts the pin radius from
@@ -39,6 +39,10 @@ print tangled. Which file, feature and layer failed remain
 supports. The automatic probes requested none either.
 
 ## Flexible case
+
+These paths come from the original slices of the unchanged trial and
+case. The covered face only changes the PETG swivel plate. For a rigid
+mock-up, see the [PETG trial guidance](../README.md#print-these-plates).
 
 The exterior, round shield and separate camera trim foot start on the
 bed. The socket widens above the ledge, leaving an open recess.

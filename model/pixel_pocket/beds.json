@@ -9,7 +9,7 @@
     "model/pixel_pocket/case.py": "b561efd4b5f2622dd0ac889318b3fe88d7d4aba7d994df5f30f83b0f388c85db",
     "model/pixel_pocket/trial.py": "6753c4dd909e0feea9a82359520f848804319e56e101a36ee3ad169ba63815b0",
     "model/pixel_pocket/cover.py": "f1061e259824545fd9b801e8e880f16e3a23cd9262e78dd7a66e7e1584bdfe2c",
-    "model/pixel_pocket/pivot.py": "f9c5f9b10dff9e54d1271ac8bc9c134bf8ba625d89072230bdea0f0a5b686365",
+    "model/pixel_pocket/pivot.py": "1695e980698234f6a5589d2961bd09c9caf80c89004ee9465ad2ba8e5673bc15",
     "model/pixel_grip/jacket.py": "5e3ead48390b64353d05f13e65e3cc00a6626288075370c966203c0ff9b969fb",
     "model/pixel_grip/joint.py": "e11076a2e5b87925de5bbb42c3c251202e39dc4a5ab593bc55eaad43fb489f03",
     "model/pixel_11_pro_xl_case/bayonet.py": "5933aad610f9c86d5c721a12cec773d35bb66777306bb00f606fc68556bcee01",
@@ -26,13 +26,13 @@
   "plates": [
     {
       "name": "swivel",
-      "step_sha256": "116a74c072b90c1d36e7909302a8395227d41ad5b04860937455c99b6afd3915",
-      "stl_sha256": "f2fc56f9a2ac6188e99bed7f61fd5d1f102373c8af6bc08330e44aa7c403b1fc",
+      "step_sha256": "96a6fa682d5e3bc67a9ef49e5b1148541a9bd0754ae3f24b5d623e17dcec98d9",
+      "stl_sha256": "31aff9ffc808f7a600cbaeac53471701865bd424246b41bd800bda1131cd141b",
       "solids": 2,
       "enclosed_voids": 0,
-      "triangles": 61990,
-      "step_mm3": 7047.299,
-      "stl_mm3": 7046.2663,
+      "triangles": 54562,
+      "step_mm3": 11093.2308,
+      "stl_mm3": 11091.994,
       "max_coordinate_error_mm": 0.00462,
       "max_relative_volume_error": 0.00025778,
       "orca": {
@@ -67,13 +67,13 @@
         "plate_estimates": [
           {
             "plate": 1,
-            "filament_g": 8.55,
-            "normal_time": "18m 25s"
+            "filament_g": 13.48,
+            "normal_time": "23m 0s"
           }
         ],
         "review_required": false,
         "primary_gcode_sha256": {
-          "plate_1.gcode": "894d869c396cbe7268f5c02d1e03ed54c6bd9d8e96d04265585cbbe448d58d86"
+          "plate_1.gcode": "17e07dd7f3a1af06ca27010c89bfa82c799da6b54ae8bc9fc41c7b6c650dade5"
         },
         "notice_count": 0,
         "support_probe": {

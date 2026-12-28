@@ -4,8 +4,9 @@
 
 The hinge pin runs through the centre of the swivel. Its midpoint stays
 **62.4 mm from the bottom** as the ring turns through 360°. Fold the
-loop flat and it sits level with the carrier. The opening is 24.7 mm
-across, with room underneath for the pad of a curled middle finger.
+loop flat and it sits level with the smooth carrier. The only recess
+is the 24.7 mm finger opening and the space the loop needs to move.
+Raise the loop to wipe the floor clean. The seams can still admit lint.
 
 ![The folded grip, a diagonal reach from the USB end with the camera deep in the pocket and a one-handed turn](backs.webp)
 
@@ -17,7 +18,7 @@ pull? Plates 1 and 2 test both questions before a full case print.
 
 | QIDI Q2C · one copy | STEP | STL | Source | Orca estimate |
 | --- | --- | --- | --- | --- |
-| 1 · PETG carrier and ring | [swivel](swivel.step) | [Mesh](swivel.stl) | [Bed](swivel.py) · [Joint](pivot.py) | 8.55 g · 18 min |
+| 1 · PETG carrier and ring | [swivel](swivel.step) | [Mesh](swivel.stl) | [Bed](swivel.py) · [Joint](pivot.py) | 13.48 g · 23 min |
 | 2 · TPU 95A trial frame and shield | [trial](trial.step) | [Mesh](trial.stl) | [Bed](trial.py) · [Seat](cover.py) | 10.73 g · 1 h 20 |
 | 3 · TPU 95A case, camera trim and shield | [case](case.step) | [Mesh](case.stl) | [Bed](case.py) · [Shell](cover.py) | 34.31 g · 4 h 12 |
 
@@ -27,6 +28,15 @@ from the print beds. Use plates **1 and 3** for the full phone. Reuse
 the trial mechanism and fit just one shield. There is no loose release
 key, spring, shroud, glue or purchased hardware. Keep all files from
 this revision together.
+
+**For a rigid PETG mock-up**, use your PETG profile for both plates.
+The trial on a board is enough to feel the first curl and check the
+pin. If you print the full case in PETG, keep the real phone out.
+Its 1.44 mm corner returns and buttons need to flex. Three small
+pads inside the socket deliberately overlap the flange by 0.10 mm.
+If the rigid mock-up binds, ease just those high spots a little.
+Leave the retaining lip intact. Judge drag, retention and button feel
+on the TPU version. The frame and case estimates in the table use TPU.
 
 Centre a complete layout in mm at 100%. Keep it together and in the
 supplied orientation. Print by layer with **supports off**. The estimates
@@ -64,7 +74,10 @@ assume High Temp Plate. Time and mass are estimates from the STLs.
 3. Put the trial frame exterior down. Lower the swivel into the hole
    from the inside, ring towards the table. Lay the thin round shield
    flat over the flange. Back the frame and shield firmly with a smooth
-   rigid board in place of the phone. Keep the board in place during use.
+   rigid board in place of the phone. For reach, use a roughly 80 × 167 mm
+   board. Centre the frame across it with the lower edge 20 mm up from
+   the USB end. Tape both short ends clear of the swivel for a pocket
+   rehearsal. Clamp or hold the frame against the board for pull tests.
 4. Try turning and folding separately. Check for pin migration, a dragging
    heel or a wrinkling shield. Pull gradually straight and sideways,
    watching for separation of the flange, lip roll or whitening at the
@@ -90,13 +103,13 @@ There is no drop or suspension rating.
 At the grip, overall thickness drops from **24.1 mm** in the lowest
 [guarded dial pose](../pixel_grip/case.md) to **14.56 mm** folded.
 The camera guard sets the new maximum of **14.9 mm**. Grip material
-above the back drops from 5.11 to 1.69 cm³ in the folded models.
-The PETG and full case plates together fall from 57.31 to 42.86 g
+above the back drops from 5.11 to 2.73 cm³ in the folded models.
+The PETG and full case plates together fall from 57.31 to 47.79 g
 including waste, before the cut pin.
 
 The [flat mount study](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#face) places a 56 mm face at the
 phone centre. It seats across the folded assembly, 4.56 mm from the
-rear glass. At some angles it needs the loop itself for support.
+rear glass. Smaller faces can need the loop itself for support.
 A ring standing past upright can block seating. Magnetic hold and
 charging at this distance are unknown. Try real accessories over a
 soft surface.

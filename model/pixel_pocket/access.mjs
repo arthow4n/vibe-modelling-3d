@@ -2,9 +2,10 @@
 // A support polygon describes seating. It says nothing about attraction.
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-import {unpack} from '../../docs/objects/solids.mjs'
+import {inspectSurface} from '../../examples/fit/hand-clearance.mjs'
+import {unpack,unit,subtract} from '../../docs/objects/solids.mjs'
 import {frame,lenses} from '../../docs/objects/pixel-lens.mjs'
-import {map,locate,axis} from '../../docs/objects/pocket-use.mjs'
+import {map,locate,axis,hinge} from '../../docs/objects/pocket-use.mjs'
 const file=new URL('../../docs/objects/pixel-pocket.json',import.meta.url)
 const meshes=unpack(JSON.parse(fs.readFileSync(file)))
 const round=x=>Number(x.toFixed(2))
@@ -37,10 +38,31 @@ const gauges=[
   ['65 × 100',[0,-15],([x,y])=>Math.abs(x)<=32.5&&y>=-65&&y<=35]
 ]
 const stats=gauges.map(()=>[Infinity,Infinity])
-const onTop=([,,z])=>Math.abs(z-1.16)<.0001
+// A broad uninterrupted face can cover a small gauge without any
+// boundary vertices inside it. Add interior points on that same plane.
+function surface(mesh){
+  const onTop=([,,z])=>Math.abs(z-4.20)<.0001
+  const samples=mesh.points.filter(onTop)
+  for(const face of mesh.faces){
+    const tri=face.map(i=>mesh.points[i])
+    if(!tri.every(onTop))continue
+    const [a,b,c]=tri
+    if(cross(a,b,c)<=0)continue
+    const [x,y]=[0,1].map(k=>tri.map(p=>p[k]))
+    const right=Math.max(...x),top=Math.max(...y)
+    for(let i=Math.ceil(Math.min(...x));i<right;i++){
+      for(let j=Math.ceil(Math.min(...y));j<top;j++){
+        const p=[i,j,4.2]
+        if(cross(a,b,p)>=0&&cross(b,c,p)>=0&&cross(c,a,p)>=0)samples.push(p)
+      }
+    }
+  }
+  return samples
+}
+const faces=['disk','band'].map(n=>surface(meshes[n]))
 const rear=['shell','guard'].flatMap(n=>meshes[n].points.filter(p=>p[2]>1.16))
 for(let angle=0;angle<360;angle+=5){
-  const [disk,band]=['disk','band'].map(n=>meshes[n].points.map(locate({angle},n)).filter(onTop))
+  const [disk,band]=faces.map(points=>points.map(locate({angle},'disk')))
   for(let i=0;i<gauges.length;i++){
     const [,centre,inside]=gauges[i]
     assert(!rear.some(inside))
@@ -62,6 +84,7 @@ for(const name of ['disk','band']){
   let r=Infinity
   const mesh=meshes[name]
   for(const f of mesh.faces)for(let k=0;k<3;k++){
+    if(name==='disk'&&f.every(i=>mesh.points[i][2]<=.401))continue
     const [x,y]=mesh.points[f[k]],[a,b]=mesh.points[f[(k+1)%3]]
     const dx=a-x,dy=b-y
     const t=Math.max(0,Math.min(1,(-x*dx+(14.24-y)*dy)/(dx*dx+dy*dy||1)))
@@ -70,6 +93,53 @@ for(const name of ['disk','band']){
   console.log(name,'open radius at',centre,round(r))
 }
 
+// Compare the largest finger recess with the smooth fixed face.
+// The floor of the recess is two PETG layers over the shield.
+const moving=inspectSurface(meshes.band)
+const fixed=inspectSurface(meshes.disk)
+function pad(r,y,z){
+  const a=[0,y,z]
+  const probe={a,b:a,r}
+  const hit=moving.near(probe,5)
+  return {hit,clearance:Math.min(hit.gap,fixed.near(probe,5).gap)}
+}
+function reach(r,y){
+  let z=4.2+r
+  for(let i=0;i<30&&z>r;i++){
+    const gap=pad(r,y,z).clearance
+    if(gap<.0001)break
+    z-=gap
+  }
+  return 4.2+r-Math.max(r,z)
+}
+for(const r of [7,9]){
+  const rear=reach(r,-17.5)
+  const well=reach(r,centre[1])
+  console.log(2*r+' mm pad · closed face, moving opening',round(rear),round(well))
+  assert(rear<.01&&well>3.79)
+
+  // Advance inside the well above the floor. At first contact the
+  // friction cone has to reach a direction that opens the ring.
+  let y=centre[1]
+  for(let i=0;i<40;i++){
+    const {hit,clearance}=pad(r,y,r+.58)
+    if(clearance>.0001){y+=clearance;continue}
+    assert(hit.gap===clearance)
+    const [,u,v]=subtract(hit.v,hinge),normal=unit(subtract(hit.v,hit.u))
+    const m=u*normal[2]-v*normal[1]
+    const t=Math.sqrt(Math.max(0,u*u+v*v-m*m))
+    console.log('Initial contact · advance, normal arm, minimum tangential ratio',
+      round(y-centre[1]),round(m),round(Math.max(0,-m/t)))
+    break
+  }
+}
+
+// The buried flange can reach the three drag pads. Above the flange
+// only the circular neck clearance is available, at every rotation.
+const shoulder=meshes.disk.points.filter(p=>p[2]>1.401)
+const outer=Math.max(...shoulder.map(([x,y])=>Math.hypot(x,y)))
+console.log("Radius above flange",round(outer))
+assert(outer<31.01)
 let swept=0
 const worst={wide:1,ultra:1}
 for(const fold of [0,5,10,20,30,40,50,60,70,75,80,85,90,95,100,105]){

@@ -36,7 +36,7 @@ function describe({key,variant,at,side},shot){
     'The hand and ring follow prescribed poses. Fabric pressure and skin contact will decide whether the first curl works.']
   case 'pad':return ['Where the finger can reach',
     'The darker outline is the posed hand. The lighter one is a second estimate of the fingertip on the same bones. These poses show how closely the fingertip can approach the band.',
-    'The curved band is 2.2 mm thick with 2 mm open underneath. The movement is posed. The real question is whether a single curl starts the lift under fabric pressure.']
+    'The recess is 3.8 mm deep with 1.6 mm under the curved band. The movement is posed. Try a single curl after fabric presses the ring flat.']
   case 'hold':return [side?'Reach across the screen':'From reading to a photo',
     side?'The thumb reaches the lower part of the screen in this example. It lifts as the phone turns.':
       'The carrier turns 40° around one spot. The middle finger stays through the ring. Try the same movement with the other hand.',

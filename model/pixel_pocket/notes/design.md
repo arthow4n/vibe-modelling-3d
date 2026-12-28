@@ -26,6 +26,14 @@ measures 24.7 mm across and 23.84 mm along the centreline. The two
 short shelves were pulled back so they clear a roughly 23.8 mm round
 gauge in the opening. The outside has no release or exposed key.
 
+The [first shared pivot](https://github.com/arthow4n/vibe-modelling-3d/tree/f7fd05368dd3c0809c0c6bfdefe1ab669b480c2f/model/pixel_pocket)
+left a second, unused opening. Closing it and fitting the recess to the
+D adds 4.93 g to the solid PETG plate without raising the face. The two
+rounded stops hide under the band. A 0.40 mm floor closes the well
+except under the moving barrel, where the shield is just below it.
+There are no exposed ribs. The hinge and circular running seam still
+need occasional cleaning. Lift the band to sweep lint out of the well.
+
 ## What the alternatives cost
 
 | Approach | Pickup under pressure | What goes on the phone |
@@ -48,13 +56,17 @@ as a scale only. No spring force or pocket pressure has been measured.
 <img src="../entry.svg" width="424" alt="The finger comes from the USB end at left, enters the well and curls towards the curved end. The pale area is a round pad estimate.">
 
 The dark outline and the pale 14 mm pad represent the same finger on
-the same bones. At the flat start the pad comes within about 0.11 mm of
-the band in one posed approach. The skin leaves a larger gap. A hard
-round pad pressing straight ahead there tends to close the loop.
-A real fingertip can flatten against the backed shield, drag or curl
-under the edge. There is 2 mm of open height under the unsupported
-band and 4.2 mm from the face to the shield. The first few degrees
-remain the most uncertain part of pickup.
+the same bones. There is 1.6 mm under the unsupported band and 3.8 mm
+from the face to the floor. Round 14 and 18 mm [test pads](../access.mjs)
+can use that full depth inside the D. Both stay on top of the closed
+face behind the hinge.
+
+A straight shove can still press the loop shut. Advancing those round
+pads towards the curve, 0.18 mm above the floor, gives a closing moment
+at first contact. In this rigid model even the best direction of friction
+needs a tangential force of at least 69% or 89% of the normal force
+respectively just to balance it. A real pad can flatten, catch the
+rounded underside and curl. The first few degrees of lift need a print.
 
 The [hand study](../hands.mjs) samples 20 poses per path. Two start
 flat with the hinge nearer the USB end. Two start at 20° with the
@@ -79,7 +91,7 @@ about 11.7 mm remains inside the far bearing. A soft case can give,
 especially under peel. Recheck pin position and rubbing after use.
 
 With the pin centred, the [CAD checks](../fit.py) find contact at the
-shelves at 0°, clearance through 105° and contact with the rear rib by
+shelves at 0°, clearance through 105° and contact with the wall by
 110°. The heel comes within 0.23 mm of the shield early in the stroke.
 Play can bring them together. Check the replaceable shield for scuffing.
 An upright or over-centre ring can need a nudge before a flat face seats.
@@ -87,7 +99,7 @@ An upright or over-centre ring can need a nudge before a flat face seats.
 The 3.40 mm back contains a 0.36 mm shield, 1.40 mm flange, 0.16 mm
 axial play and 1.48 mm continuous TPU ledge. The hidden flange is
 72.8 mm across. Radial overlap is 5.16 mm before edge rounds, about
-4.4 mm at the small opening by the curve. A phone or a rigid trial
+4.73 mm at the small relief by the curve. A phone or a rigid trial
 backer limits inward motion. Pull outwards loads the flexible lip.
 Three pads rub on the buried rim with 0.10 mm nominal radial overlap.
 The 1.15 mm relief slots behind them start above the continuous ledge.
@@ -95,7 +107,7 @@ The other surfaces have clearance. Texture, printing error or creep
 could consume the entire pad preload. Test turning drag separately
 from folding friction, including after a night at rest.
 
-A 226 g phone plus the full plate estimates weighs about 2.64 N.
+A 226 g phone plus the full plate estimates weighs about 2.69 N.
 Nominal double shear on the pin at 2.7 N is 0.56 MPa. At an illustrative
 8 N tug it is 1.66 MPa. Applied sideways 30 mm above the pin, that tug
 can also impose a 240 N mm bending moment on the assembly. These are
@@ -125,7 +137,7 @@ can balance forces and moments when the initial gaps can close locally.
 | Gap allowed to close | Skin, μ 0.25 | Skin, μ 0.50 | Contact shapes, μ 0.25 | Contact shapes, μ 0.50 |
 | --- | ---: | ---: | ---: | ---: |
 | 1 mm | 0 of 6 | 0 of 6 | 0 of 6 | 0 of 6 |
-| 2.1 mm | 1 of 6 | 3 of 6, one unresolved | 2 of 6, one unresolved | 6 of 6 |
+| 2.1 mm | 1 of 6 | 3 of 6, one unresolved | 3 of 6 | 6 of 6 |
 | 2.6 mm | 6 of 6 | 6 of 6 | 3 of 6 | 6 of 6 |
 
 These are counts of possible static balances. Both friction coefficients
@@ -149,12 +161,12 @@ infill corrections.
 | --- | ---: | ---: | ---: | ---: |
 | [Guarded dial](../../pixel_grip/case.md), lowest pose | 5.11 cm³ | 1.98 | 1.39 | 24.1 mm |
 | [Tilted version](https://github.com/arthow4n/vibe-modelling-3d/tree/59e79b1a7a6909e0ed53e76e6ecb2277b7b20b29/model/pixel_pocket) | 2.78 cm³ | 1.94 | 1.21 | 23.9 mm |
-| Shared pivot, folded flat | 1.69 cm³ | 0 | 0 | 14.56 mm |
+| Covered shared pivot, folded flat | 2.73 cm³ | 0 | 0 | 14.56 mm |
 
 The carrier is broader than the [old dial](../../pixel_grip/case.md),
 but the moving parts now sit almost entirely inside the case back.
 The [old Q2C layouts](../../pixel_grip/print.md) needed 57.31 g with
-temporary pieces. The new full pair needs an estimated 42.86 g with
+temporary pieces. The new full pair needs an estimated 47.79 g with
 brim, plus the cut pin. Neither is a measured assembly mass. There are
 no corresponding thickness or weight measurements of the commercial set.
 
@@ -175,16 +187,18 @@ cables, both ends, button release and corner retention.
 A [56 mm flat charger face](https://store.google.com/gb/product/pixelsnap_charger?hl=en-GB)
 is a useful scale. The exact coil centre is unknown. The [contact study](../access.mjs)
 places flat gauges on the upper plane of the folded assembly, 1.16 mm above
-the case back. Only points inside each footprint count. Across 72 swivel
-angles the minimum distance of the load line from the boundary of the
-support polygon is about 8.4 mm for the centred 56 mm disc, 3.4 mm in
-the worst of four 5 mm offsets, 1.3 mm for a centred 40 mm disc and
-23.4 mm for a 65 × 100 mm rectangle centred 15 mm towards USB. These
+the case back. Sample the flat triangles at their vertices and on a
+1 mm grid. Only points inside each footprint count. Across 72 swivel
+angles the least distance of the load line from the boundary of the
+support polygon is about 8.55 mm for the centred 56 mm disc, 3.55 mm in
+the worst of four 5 mm offsets, 8.55 mm for a centred 40 mm disc and
+23.54 mm for a 65 × 100 mm rectangle centred 15 mm towards USB. These
 are sampled, coplanar points on both parts, with each face loaded at
 its own centre. A narrow margin means an accessory can rock easily.
 
-The flat ring itself matters. Considering only the fixed PETG around it
-leaves the centre of the 56 mm disc outside the support polygon at some
-turns. Warping, hinge slack, texture or a raised band can change seating.
+On the carrier alone the centred 56 mm disc still has at least 4.69 mm
+of support margin in these samples. Shift it 5 mm towards the camera
+and that falls to 0.14 mm. A centred 40 mm face needs the folded band
+at some turns. Warping, hinge slack or a raised band can change seating.
 The wider plate can also hit the camera if placed higher. None of these
 checks establish magnetic hold, charging, heat or performance in a car.

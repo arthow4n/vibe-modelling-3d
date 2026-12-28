@@ -62,8 +62,8 @@ def bridge(layers, top):
 
 
 def petg(layers):
-    # Take sections through the two cheeks and three parts of the
-    # hinge tube. A circular filament gauge has to pass all five.
+    # Take sections through both bearings and the hinge tube.
+    # A straight piece of filament has to pass all seven sections.
     for x in (-48, -40, 0, 8, 23, 38, 53):
         axis = p.HEIGHT if x < 20 else p.DECK-p.HEIGHT
         clear = []

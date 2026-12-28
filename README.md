@@ -21,14 +21,14 @@ reviews let you turn the parts and follow a mechanism through its motion.
 [Alternative case with a two-thumb latch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open) ·
 [30 g hinge trial and case files](model/sunglasses_shell/README.md#making-the-smaller-hinges)
 
-**Pixel 11 Pro XL case with a flat folding ring.** The pin now passes through the swivel centre, 62.4 mm from the bottom. The loop stays level with the carrier when folded. Try the first curl under pocket pressure and check the soft retaining lip before using the phone.
+**Pixel 11 Pro XL case with a flat folding ring.** A smooth face surrounds one shallow finger recess. The ring folds level and turns around a fixed pivot 62.4 mm from the bottom. Try the first curl under pocket pressure and check the soft retaining lip before using the phone.
 [Fold and turn](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html) ·
 [Reach from the USB end](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pickup&variant=1&at=12) ·
 [Look through the pin](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#joint) ·
 [Turn in one hand](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#hold&at=10) ·
 [Thread the hinge](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#inside&at=2) ·
 [Try a flat accessory](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#face) ·
-[19 g trial and case files](model/pixel_pocket/README.md#print-these-plates) ·
+[24 g joint trial and case files](model/pixel_pocket/README.md#print-these-plates) ·
 [Compare the folded profiles](model/pixel_pocket/README.md#what-changes-in-the-pocket)
 
 ### Open 3D reviews from a link
@@ -40,7 +40,7 @@ The views show digital models, including reconstructions of printed designs.
 
 | Review | Evidence | What to look for | Views |
 | --- | --- | --- | --- |
-| [Pixel 11 Pro XL pocket grip](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html) | Unprinted · 24.7 mm opening | Turn around one pivot, fold level and reach from the USB end. | [Folded flat](docs/images/pocket/ready.webp) · [Diagonal pickup](docs/images/pocket/oblique.webp#pickup&variant=1&at=12) · [Turning the phone](docs/images/pocket/photo.webp#hold&at=10) · [Thread the pin](docs/images/pocket/pin.webp#inside&at=2) |
+| [Pixel 11 Pro XL pocket grip](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html) | Unprinted · 24.7 mm opening | Fold level with the smooth carrier, then reach into the recess from the USB end. | [Folded flat](docs/images/pocket/ready.webp) · [Diagonal pickup](docs/images/pocket/oblique.webp#pickup&variant=1&at=12) · [Turning the phone](docs/images/pocket/photo.webp#hold&at=10) · [Thread the pin](docs/images/pocket/pin.webp#inside&at=2) |
 | [Toothbrush travel case](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html) | Unprinted · 265 mm tall | Compare lifting the cover before and after pressing the button. Pulling early can trap the latch in the calculation. | [Case and stand](docs/images/dental/pair.webp) · [Thumb on release](docs/images/dental/press.webp#open) · [Gripping the tube](docs/images/dental/tube.webp#reach&at=2) |
 | [Slimmer sunglasses case hinges](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html) | Unprinted revision · 98.75 mm deep | Switch between the printed and proposed hinges at the same scale. The lid still opens flat in CAD. | [Proposed hinges](docs/images/sunglasses/e-new.webp) · [Original hinges](docs/images/sunglasses/e-old.webp#printed) · [Lined interior](docs/images/sunglasses/e-inside.webp#open) |
 | [Sunglasses case with a two-thumb latch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html) | Alternative prototype · Unprinted | Pushing two tabs apart releases the lid. A tilted pair of glasses can fit inside the closed case yet catch on the lid as it swings shut. | [Interior](docs/images/sunglasses/inside.webp) · [Opening](docs/images/sunglasses/two.webp#open&at=39) · [Pickup](docs/images/sunglasses/four.webp#take) |

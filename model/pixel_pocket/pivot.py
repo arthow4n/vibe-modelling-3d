@@ -23,7 +23,7 @@ OUTER = 16.65
 ARC = 13.81
 WALL = 2.20
 GAP = .46
-APERTURE = 27.0
+FLOOR = .40
 
 
 def shift(part, z):
@@ -79,7 +79,7 @@ def ring():
         lambda e: e.Center().y > HINGE).fillet(1.32)
     shape = path.union(barrel)
     shape = shape.faces(">Z").edges().fillet(.40)
-    # Taper the LAST 0.6 mm of the horizontal bore on the bed.
+    # Taper the last 0.6 mm of the horizontal bore on the bed.
     # With a circular roof the slicer ran a 32 mm line in midair.
     roof = (cq.Workplane("YZ", origin=(-40, HINGE, HEIGHT))
             .polyline([(-.84, -.72), (-.19, -1.34), (.19, -1.34), (.84, -.72)])
@@ -89,28 +89,29 @@ def ring():
 
 
 def rotor():
-    # Open centre all the way through to the thin TPU shield.
+    # Close the entire fixed face. Only the D-shaped working well and
+    # the clearance directly under the turning barrel are recessed.
     flange = disc(RIM, 0, FLANGE).edges("<Z").chamfer(.23).edges(">Z").fillet(.24)
     crown = disc(LAND, FLANGE-.2, DECK)
     blank = flange.union(crown)
-    # Keep a transverse rib behind the barrel. Open the opposite
-    # bay down to the shield. The outer rim takes the axial load.
-    cheeks = block(-34, 34, -8.1, 6.6, -2, DECK+3)
-    rebate = block(-OUTER-GAP, OUTER+GAP, -2.45, 8, -2, DECK+2)
-    opening = disc(APERTURE, -1, DECK+1).cut(cheeks).union(rebate)
-    # Let the far curve fill a short sector of the circular face.
-    nose = arch(OUTER+1.50, 9.0, -1, DECK+1)
-    opening = opening.union(nose).edges("|Z").fillet(.62)
-    shape = blank.cut(opening)
+    # A little extra space at the far curve avoids a knife edge where
+    # the top of the carrier ends. Keep the two sides close to the loop.
+    well = arch(OUTER+GAP, -3.2, FLOOR, DECK+1).translate((0, .75, 0))
+    well = well.edges("|Z").fillet(.62)
+    heel = block(-OUTER-GAP, OUTER+GAP, -2.45, 2.90, -1, FLOOR+.5)
+    heel = heel.edges("|Z").fillet(.62)
+    shape = blank.cut(well.union(heel))
+
     def outer(e):
         return e.Center().y > 24 and e.Length() < DECK-1
+
     shape = shape.edges("|Z").filter(outer).fillet(1.6)
     shape = shape.faces(">Z").edges().fillet(.40)
-    # The bearing is centred on the pin. The curved end sits on two
-    # short shelves when folded. Leave the middle open for a curled pad.
-    shelf = turn(block(21.65, 28.5, -3.1, 3.1, 0, DECK-WALL)
-                 .edges("|Z").fillet(2.4).edges(">Z").fillet(.45), 51)
-    shape = shape.union(shelf).union(shelf.mirror("YZ"))
+    # Two short seats are hidden under the flat band. Round the exposed
+    # ends so a finger can sweep the well clean with the loop up.
+    seat = (cq.Workplane("XY").center(16.83, 16.95).circle(3.55)
+            .extrude(DECK-WALL).edges(">Z").fillet(.45))
+    shape = shape.union(seat).union(seat.mirror("YZ"))
     return shape.cut(rod(BORE, 84))
 
 
