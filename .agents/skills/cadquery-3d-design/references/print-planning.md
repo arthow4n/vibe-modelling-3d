@@ -75,10 +75,12 @@ rationale for placement, fit, supports or cleanup and material direction.
 [Smoke-slice](../../orca-slicer-printability/SKILL.md#run-the-review) each
 final model or sample mesh with the agreed profiles when available. For a
 normal entry, `--slice --views none --summary` exports the pair and checks the
-STL. Reuse matching evidence. Keep STEP primary. The headless STL check leaves
-GUI STEP import unverified. For a known seam risk, [check the actual import
-by index](../../../../cad_inspection/README.md#check-a-step-import-in-orca) when
-available. If an [import warning](../../../../execution/README.md#cad-evaluation-and-exports)
+STL. Reuse matching evidence. Keep STEP primary. Take dimensions, orientation
+and relative placement from the model. Skip desktop imports for routine
+exports. Reserve an [import check by index](../../../../cad_inspection/README.md#check-a-step-import-in-orca)
+for a specific importer problem that could change the file or fix you
+recommend, such as a reported split seam. Check the affected part only.
+If an [import warning](../../../../execution/README.md#cad-evaluation-and-exports)
 changes which file to use, say so at the download link.
 
 Read notices and the automatic support result. If it suggests support, find

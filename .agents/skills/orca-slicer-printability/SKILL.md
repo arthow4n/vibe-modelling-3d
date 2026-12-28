@@ -125,6 +125,13 @@ placement is intentional, or `assembly` when grouping the objects on one plate
 is acceptable. Record any different placement or compound splitting intended
 when importing STEP in Orca's GUI. Do not silently rotate, scale, repair, split
 or union the input.
+
+Use the model for size and relative position. Skip graphical slicer checks
+of those facts and routine STEP round trips. Spend inspection time on
+deposition questions that can change the design or print instructions.
+Use the desktop importer only for a specific import issue such as a
+[reported seam failure](../../../cad_inspection/README.md#check-a-step-import-in-orca).
+
 Direct Python `evaluate_model.review()` calls must supply printer, process,
 filament and keyword-only `placement` explicitly.
 

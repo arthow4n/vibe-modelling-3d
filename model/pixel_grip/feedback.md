@@ -6,6 +6,9 @@ The owner found the base and seat bulky enough to rule out everyday use,
 even with a clean print. The opening felt comfortable. The swivel felt
 slightly loose. **Free folding is welcome.** In a pocket the middle finger
 usually points down and curls through or under the ring, often diagonally.
+The camera end usually goes into the pocket first. Show the wrist at
+the **USB end**, with the fingers reaching from the bottom of the phone
+towards the camera.
 The phone can move. There is no spare hand to brace it or first lift an
 edge. A flat recess proved hard to use on other rings. The commercial
 ring works in arbitrary positions. Compare access before the first lift
