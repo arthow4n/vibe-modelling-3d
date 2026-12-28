@@ -7,8 +7,13 @@ description: Investigate articulated hand/arm contacts and sampled access paths 
 
 ## Put the hands on the object before choosing a shape
 
-Render and inspect the whole grip, including the other hand, on the
-loaded object. Include the fleshy thenar and little-finger pads, finger
+Start outside with the contents and surroundings. What does each hand do
+next? Try stopping early, changing grip and putting everything away. Drop
+a layout that needs a trick or leaves an item unsupported. If the grip
+hasn't changed, reuse the existing evidence within its limits.
+
+For a new interaction render and inspect the whole grip, including the
+other hand, on the loaded object. Include the fleshy thenar and little-finger pads, finger
 webs and full palm in the rendered and checked volume. Start with a
 relaxed reach. Look from the palm side and
 behind the knuckles. Follow the fingers through take-up, peak load,
@@ -20,11 +25,20 @@ includes a [continuous hand](../../../examples/fit/README.md) and
 [surface checks](../../../examples/fit/hand-clearance.mjs) for reuse.
 Use the full arm setup below if shoulder or elbow reach decides the fit.
 
-Start outside with the contents and surroundings. Where do both hands go?
-What can each finger push **against**, in which direction, through the whole
-stroke? What supports the other half while it moves? Try stopping early,
-changing grip, letting go and restoring the starting state. Reject a layout
-that relies on a trick even if a digital hand might manage it once.
+Ask what the finger pushes **against**. Use the cheapest check that
+distinguishes the grips. These are digital examples, each with a different
+reason to change an apparently clear pose.
+
+- [Guide the lid](../../../model/sunglasses_shell/handling.md). The little
+  finger met the base in the first degree of travel. Start over the lid.
+- [Pick up the brush](../../../model/dental_cup/pickup.md). Vertically offset
+  pads left a turning moment. Oppose the pads and compare effort again.
+- [Release the phone grip](../../../model/pixel_grip/handling.md). The hand
+  cradling one corner couldn't balance the press. Support both edges.
+  Check nearby fingers during ordinary use too. One nearly touched the dial.
+
+A prescribed pose tests space. A balance calculation assumes contact and
+friction. Neither tells you whether a person would choose that grip.
 
 Choose the contact from the action. Two actual prints illustrate why.
 
@@ -55,7 +69,7 @@ identify the owner's grip, skin deformation, effort or comfort.
 For a broad grip let the hands settle across contact zones. An invented
 finger pair, wrist posture or tight point tolerance can derail the decision.
 The [band placement correction](../../../model/dental_travel_case/notes/grip_human.md#working-approach-correction)
-retired such a search. Use **MyoSim** for the hands. State the task,
+retired such a search. Use **MyoSim** when joint reach matters. State the task,
 setup and what a witness could change. The [local kinematic example](../../../model/analysis_phone_stand/human_interaction.py)
 has [specific limitations](../../../model/analysis_phone_stand/README.md#articulated-release-access).
 Use [other methods](../engineering-method-selection/SKILL.md) for force,

@@ -46,3 +46,28 @@ it still easier to carry, operate, put away and make? Preserve only
 decision-relevant links, observations, transfer limits and rationale with
 the object. Link third-party images instead of copying them without permission.
 Respect [licensing and attribution](../../../../AGENTS.md#delivery-and-provenance).
+
+## What to borrow from other modelling workflows
+
+The [Claude 3D Builds example](https://claude.com/resources/articles/claude-3d-builds)
+shows one display assembled, pulled apart and with the centre singled out.
+Its [help page](https://support.claude.com/en/articles/19151300-get-started-with-claude-3d-builds)
+describes pointing to a change, restoring versions and viewing the print
+bed. It also warns that edits can leave instructions stale and that a part
+stress test omits joints, tipping and impacts. The display example shows
+a calculated deformation. A load test would need separate evidence.
+
+- Borrow the short path from seeing to asking. [Save a pose and surface
+  point](../../../../docs/objects/view-link.mjs) in a link. Show the real
+  finish as well as a highlight. [The Pixel notch](../../../../model/pixel_grip/finish.md)
+  needed a physical cue after the colours were removed.
+- Keep the print steps beside the versioned source. A [snap-fit
+  designer](https://www.reddit.com/r/MechanicalEngineering/comments/1ys37jq/example_design_output_from_claude_opus_56/)
+  reported getting a friction study, assembly sequence and offline scripts,
+  with printing still ahead. A [different user](https://www.reddit.com/r/ClaudeAI/comments/1ytm8u2/not_even_close/)
+  reported many extra parts after questioning robustness. Both are individual
+  accounts. Compare against the simpler product before adding parts.
+- [Prusa's modelling guide](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135)
+  connects fit to orientation, process and material. Keep those conditions
+  in a trial. [Both E hinges on one strip](../../../../model/sunglasses_shell/README.md#making-the-smaller-hinges)
+  also keep the spacing. They can test joint freedom but miss long-panel warp.

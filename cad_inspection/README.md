@@ -24,13 +24,14 @@ planar sections as CAD contours and cutaways as solids at the inspected pose.
 assembly with its contents and surroundings before spending time on details.
 For close fits, dimensions or annotations use the CAD drawings below.
 
-Send the useful image with the recommendation. Offer `review.path` when turning
-the object around, pointing or trying motion would help. Both files default to
-`renders/scratch/<stem>_review.{png,html}`. The shaded board uses CadQuery's VTK
+Use `review.path` locally to turn the object, point or try motion. For the
+owner, link straight to the [published view](#share-a-review-on-github-pages)
+with your recommendation and the GitHub record. The two local files default
+to `renders/scratch/<stem>_review.{png,html}`. The shaded board uses CadQuery's VTK
 in a separate process. If EGL fails, check `review.warning` and use the drawings.
 No browser, server or additional service is needed to generate the review.
 
-* Open the downloaded HTML in a current browser with WebGL 2. It contains the
+* Open the local HTML in a current browser with WebGL 2. It contains the
   display meshes and any drawings, requires no network and saves no state.
   If 3D is unavailable it can still show embedded images. GitHub may show raw HTML.
 * Drag to orbit, pan with Shift-drag or two fingers, pinch or scroll to zoom.
@@ -76,6 +77,13 @@ For a useful public review, give the owner an ordinary link. The
 on `master`. Keep **GitHub Actions** as the Pages source. New links can go
 directly to the file.
 
+Start with what the owner needs to see. Put the object, size, status and
+ordinary action first. Separate prescribed movement, calculations and print
+reports. For custom pages reuse [camera and surface links](../docs/objects/view-link.mjs)
+where useful. A fixed camera makes a [small change](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html#back&side=1)
+easy to compare. Try the [actual finish](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#remove&detail=1&plain=1)
+before using colour to explain the joint.
+
 1. Inspect the result. Check that sharing the **entire** review is appropriate.
    The HTML contains hidden parts, references, drawings and commentary too.
    Respect licences and do not publish private or unapproved material.
@@ -95,13 +103,17 @@ directly to the file.
    For a replacement, retire stale entries and images together. Preserve
    valuable comparisons and give archived links an immutable commit.
 4. Stage the files, then run `node docs/build-index.mjs --check`. The Pages
-   job builds the index from the root catalog. It checks the tracked paths
-   even with a sparse checkout. Do not edit the generated lists in HTML.
+   job runs `node docs/build-index.mjs` with a sparse checkout of `docs`
+   and root files. It checks tracked paths via Git. Try this in a disposable
+   copy before publishing. Do not edit the generated lists in HTML.
+   Verify the current plate, cleanup steps and linked print files still
+   match each other after edits.
 5. Use `https://arthow4n.github.io/vibe-modelling-3d/reviews/<filename>`.
    Link straight to a view in `review.scenes` with `#view=drive-06` or to an
    exact rigid motion sample with `#view=short&at=0.5` (parameter value).
    Verify the deployed revision in a browser before calling it live.
-   Check the index, a phone-sized screen and direct links. Send the
+   Check desktop and mobile. Follow the index link, try the action, reopen
+   a shared view and try the fallback without 3D. Send the
    GitHub and Pages links with the decision. Keep private work private.
    If a deployment fails, fix the publishing path or report the blocker.
 

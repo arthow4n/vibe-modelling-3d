@@ -8,35 +8,33 @@ and existing authorization. **No subagents unless explicitly requested.**
 
 ## What would make this worth printing?
 
-For a known solution, use [design](.agents/skills/cadquery-3d-design/SKILL.md)
-and the object's record. For a new design, recover the need, measurements,
-constraints and observations first. **What would you make if you had never
-seen the old shape?** Keep earlier solutions available for comparison.
-Respect stopped work and preserve accepted objects.
+Start with the object's record and the [design skill](.agents/skills/cadquery-3d-design/SKILL.md).
+Recover the need, measurements, constraints and physical observations.
+Respect stopped work. Preserve accepted objects.
 
-Make the improvement visible beside the simplest way to do it today.
-See [how people do it](.agents/skills/cadquery-3d-design/references/design-research.md)
-in actual use. Arrange the contents and the hands before adding parts.
-Try [leaving an edge open for pickup](.agents/skills/cadquery-3d-design/references/design-decisions.md#inexpensive-visual-and-form-exploration).
-Decide what result would change your choice. Test that first and use it
-to build or drop the idea. Keep the useful comparison with the model.
+- **A product already works.** Try the smallest useful change first. Show
+  the two at the same scale. Check the affected interfaces and what should
+  stay identical. [Smaller hinges on E](model/sunglasses_shell/README.md)
+  kept the printed lock, liner seats and opening. A new mechanism has to
+  earn the extra work and risk.
+- **The need is open.** What would you make if you had never seen the old
+  shape? [See how people do it](.agents/skills/cadquery-3d-design/references/design-research.md).
+  Try the simplest familiar solution and a different approach. Use a quick
+  representation of the loaded product to find a reason to drop your
+  favourite. Check the silhouette, effort and print burden together.
 
-For a handheld object, **put the [articulated hands](.agents/skills/articulated-human-interaction/SKILL.md)
-on the loaded object before choosing its form**. Render and inspect the
-grip from both sides using [filled hands](examples/fit/README.md) with palm
-and thumb muscle bulk. Keep the outer skin in the collision check and
-show it in the interactive review. Check the palm,
-wrists, neighbouring fingers, the supporting hand and every edge they
-load or brush past. Redesign a grip that needs a trick or risks a scrape.
-A clear fingertip gauge alone missed the [tray failure](model/sink_kit/README.md).
+For a new or changed grip, **try the whole action before detailing the joint**.
+Render and inspect [full hands](.agents/skills/articulated-human-interaction/SKILL.md)
+from both sides. Include the palm, neighbouring fingers, wrists, other hand
+and surroundings. Follow the contents from pickup through release and
+putting away. Who supports each piece when the hands move? A trick grip
+or an unwanted need for a countertop can [rule out a concept](model/sink_kit/README.md)
+immediately. A clear path alone says little about purchase or effort.
 
-Work out what someone can see, hold and actually drive from the outside.
-Try the whole action through release and putting it away. Let the input
-move the mechanism when that matters. [The same press at different speeds
-can give opposite results](physical_analysis/README.md#design-backwards-from-a-press).
-Judge the finished silhouette, handling and fabrication cost together.
-A successful hinge can still spoil the case. Change a poor concept yourself
-before asking the owner to spend time or filament on it.
+Before a long investigation, decide what result would change the product.
+Try the cheaper check first. Use [mechanics](physical_analysis/README.md#design-backwards-from-a-press)
+when the input and reaction matter. Act on the result. If the remaining
+decision needs a real print, make the smallest informative trial easy to try.
 
 ## Shared engineering execution
 
@@ -48,9 +46,8 @@ From the repository root, use the locked environment and managed commands.
 ./execute.py model/book_reading_plate/assembly_checks.py
 ```
 
-Open the images yourself. [Review](cad_inspection/README.md#review-in-chat)
-can give the user a portable 3D view and a precise way to point at a change.
-Offer the useful picture and recommendation in chat even if they never open it.
+Open the [images](cad_inspection/README.md#review-in-chat) yourself. Look at
+the finished object in one colour. Can someone find the control unaided?
 
 Use `uv sync --locked` or `uv run --locked` for direct package work. Commit
 `pyproject.toml` and `uv.lock` together for dependency changes. Keep OrcaSlicer
@@ -95,6 +92,11 @@ the object. Keep exploratory infrastructure out of routine work.
 
 ## Delivery and provenance
 
+GitHub is the permanent record. Publish interactive reviews on GitHub Pages.
+Give a concise recommendation and direct links to the view, record and
+matching files in chat. Skip duplicate Cloud uploads, attachments and archives.
+Keep private sources, conversations and personal data out of Git history.
+
 Keep each object in `model/<object>/` with authoritative parametric Python,
 related components, references, exports, drawings and notes. Lead its README
 with the current decision, matching files, how to print and use them, and
@@ -103,7 +105,7 @@ Preserve physical reports, corrections, useful negative results and attribution.
 
 For agreed printable items including samples, supply raw Python, STEP
 (primary) and matching STL from the same geometry, units, orientation and
-placement. Keep references out of exports. No archives. Use
+placement. Keep references out of exports. Use
 [print planning](.agents/skills/cadquery-3d-design/references/print-planning.md)
 and [Orca](.agents/skills/orca-slicer-printability/SKILL.md) on the delivered
 files. Rough studies need only the evidence that helps choose.
@@ -112,9 +114,9 @@ Keep [current work](README.md#on-the-bench) true at each public milestone.
 Name the object, the issue, what changed and the best view or evidence.
 For every public interactive page, add or revise its [review row](README.md#open-3d-reviews-from-a-link)
 with the model. Follow [publication](cad_inspection/README.md#share-a-review-on-github-pages).
-Run `node docs/build-index.mjs --check` on the staged catalog. Check the
-model and publishable files before pushing. Keep unfinished CAD out of the
-Pages workflow. Follow a public deployment through its result.
+Run `node docs/build-index.mjs --check` on the staged catalog and exercise
+the Pages build locally. Keep unfinished CAD out of the Pages workflow.
+Follow Actions through deployment and check the published views in a browser.
 Archive superseded material in named commits and keep valuable failures
 reachable from the object record.
 
@@ -126,8 +128,9 @@ material contributors. Mark unavailable facts unknown. Preserve
 
 ## Git workflow and handoff
 
-Inspect status and relevant diff, protect concurrent work, stage only intended
-changes, run `git diff --cached --check`, **commit and push completed work** to
-the current upstream without switching branches. Leave exporter whitespace
-to `.gitattributes`. Report actual Git outcome, verification, key assumptions,
-remaining limitations and direct links. Never pre-record success.
+Inspect status and relevant diffs. Protect concurrent work. Stage only
+intended changes. Run relevant tests and `git diff --cached --check`. Leave
+exporter whitespace to `.gitattributes`. **Commit and push coherent milestones
+as work proceeds** to the agreed upstream without switching branches. Never
+force push. Report actual Git outcome, verification, assumptions, remaining
+limitations and direct links. Never pre-record success.

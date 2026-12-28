@@ -5,11 +5,17 @@ choices with their scope. A catalogue part or a preference is no proof of fit.
 
 ## Proposal workflow
 
+When given responsibility for the outcome, challenge the idea, choose and
+finish it. For a useful existing product, first try fixing just the complaint.
+[E with smaller hinges](../../../../model/sunglasses_shell/README.md) keeps
+the familiar opening. Keep comparisons available without making the owner
+sort through the development history. Use [GitHub and Pages links](../../../../AGENTS.md#delivery-and-provenance).
+
 For unresolved form choices the owner likes **SVG first, then discussion**
 before building multiple detailed variants. Put the proposals side by side
 in the same setting and recommend the one you would actually make. Use
-rough CAD where a sketch cannot resolve the geometry. If asked to decide or
-finish autonomously, carry on. [Origin](../../../../model/filament_swatch_box_study/notes/cap_comparison.md#archive-r2--four-retaining-forms).
+rough CAD where a sketch cannot resolve the geometry.
+[Origin](../../../../model/filament_swatch_box_study/notes/cap_comparison.md#archive-r2--four-retaining-forms).
 
 The owner reports giving up on a case after tiring of repeated poor proposals
 (December 2026, project identity uncertain). Reconsider the premise instead

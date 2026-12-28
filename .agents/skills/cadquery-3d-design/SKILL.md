@@ -14,12 +14,10 @@ you cannot recover it, bound it or decide under authorization.
 
 ## Decide what to build next
 
-For a handheld design, try the [whole grip](../articulated-human-interaction/SKILL.md)
-with the supplied hands on the loaded object before selecting a form.
-Inspect the renders through use. Show both sides in the interactive review.
-Keep cut edges, thin rims and pinch points away from loaded skin and slips.
+For a working product, start at the affected surfaces. Preserve the parts
+and habits people like. [Compare the changed area](../../../model/sunglasses_shell/README.md)
+and verify the rest still fits. Move on when the complaint is addressed.
 
-For a known solution, go straight to the affected surfaces and checks.
 For an open design, start with the action you'd like to show the owner.
 Try it with the simplest familiar solution. **What still gets in the way?**
 
@@ -36,24 +34,26 @@ Try it with the simplest familiar solution. **What still gets in the way?**
   Then start at the fingers and see what actually moves.
 
 Give the strongest rival the same care, surroundings and scale. Look for
-a reason to drop your favourite while it is cheap to do so. Use
-[SVG first](references/user-preferences.md#proposal-workflow) for unresolved
-discussion. Recommend one direction. Where delegated, choose and continue.
+a reason to drop your favourite while it is cheap to do so. Use a
+[sketch](references/user-preferences.md#proposal-workflow) or a rough solid.
+Recommend one direction. Where delegated, choose and continue.
 
 ## Test an idea before detailing it
 
 See the [whole object](references/design-decisions.md#whole-object-form-and-handling)
 where it lives. Shape the outside, openings and transitions together in
-one finish. What do you reach for first? Try that [actual action](references/design-decisions.md#deterministic-motion-and-interface-checks)
-including the opposing support, a short stroke, release and reset. Try the
-empty and loaded object. Use [mechanics](../engineering-method-selection/SKILL.md)
-where the answer could change the choice, [articulated anatomy](../articulated-human-interaction/SKILL.md)
-when it depends on joints.
+one finish. What do you reach for first? For handling changes, inspect
+[both hands](../articulated-human-interaction/SKILL.md) through the
+[actual action](references/design-decisions.md#deterministic-motion-and-interface-checks).
+Try a short stroke, release and reset, empty and loaded. Keep sharp edges
+away from loaded skin and slips. Use [mechanics](../engineering-method-selection/SKILL.md)
+where the answer could change the choice.
 
 Choose [how it will print](references/print-planning.md) and how it goes
 together while the layout can change. Include tools, cleanup, supports,
 [hinge bulk](references/print-in-place-hinges.md) and operating space.
-Look again from the same angle after packaging the mechanism.
+Look again from the same angle after packaging the mechanism. Try the
+[first five minutes](../../../model/pixel_grip/finish.md) from plate to use.
 **What are you trading away every day for an occasional operation?**
 If its character or convenience is gone, change the concept. A poor
 proposal needn't be proven impossible.

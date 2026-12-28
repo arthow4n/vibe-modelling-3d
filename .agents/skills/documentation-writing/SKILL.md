@@ -31,8 +31,8 @@ exterior and an SVG section of the action. Identify the holding hand,
 the moving part, what flexes into which space, and what signals completion.
 Show before and loaded states at comparable scale. Use labels as well as
 colour. Explain when colours separate parts of one material. Keep editable
-drawings and their source. A [portable review](../../../cad_inspection/README.md#review-in-chat)
-can make feedback easier. Include enough in the message to decide without it.
+drawings and their source. Link to the [published view](../../../cad_inspection/README.md#share-a-review-on-github-pages)
+and matching files on GitHub. Give the recommendation in the message.
 
 ## Preserve evidence, links, and verification contracts
 
