@@ -1,7 +1,6 @@
 """Geometry for the pocket review. The case back is at Z=0, camera at +Y.
 
-The pivot uses its bearing face as the origin so it can also be shown
-exploded and in the test surround.
+The pivot uses its bearing face as the origin to show it inside the trial frame.
 """
 
 import json
@@ -25,7 +24,7 @@ def parts():
         "sheet": c.sheet(),
         "disk": p.rotor(),
         "band": p.ring(),
-        "shoe": p.shoe(),
+        "pin": p.pin(),
     }
 
 

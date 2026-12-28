@@ -2,52 +2,55 @@
 
 [Case and print order](../README.md) · [Q2C records](../beds.json) · [Path checks](../paths.py)
 
-## Two short roofs in the carrier
+## Keep the pin bore open
 
-All three PETG parts start on broad faces. The ring prints on its flat
-outer face. The sliced axle has a continuous 1.47 mm wide first layer
-at its centre, widening to 2.88 mm at Z 1.20. A section across one leg
-gives 4.42 mm at Z 0.20 and 5.06 mm at Z 1.20. Neither the ring nor
-the key has bridge or overhang wall moves. The paths around the loop
-can take tension in plane. Twisting the loop can still split the shaft
-roots. Look there and at the layer lines across the two upright supports.
+The PETG ring prints on its broad flat outside face. At the middle of
+the straight tube, the first layer runs 2.81 mm across. Through one
+leg, the widths are 3.73 mm at Z 0.20 and 4.27 mm at Z 1.20. The flange
+and crossbar also start on the bed. The loop can take tension along
+the paths around the opening. The tops of the bearings and the loop
+near the hinge are more vulnerable to prying across layers.
 
-The PETG support probe requests trees. **Print without them.** A tree
-against the bearing ceiling risks scarring the surface the axle runs on.
-In the actual support-free slice only Z 10.60 contains bridges or overhang
-walls. Through the centre of each bearing, two ledges at Z 10.40 leave
-a 3.42 mm gap. At Z 10.60 the paths cover both gaps. The ten continuous
-extrusions with those roles start over previous lines, with at least
-0.13 mm to the edge of a previous footprint. The longest uncovered
-interval on a single move is 3.42 mm. A strand can span multiple moves.
+The first circular bore looked easy to bridge. Just under its roof, the
+sliced gap was 0.96 mm. But a line ran **along** that gap for 31.75 mm
+without a preceding footprint underneath its centre. One run also
+started about 0.09 mm outside the previous footprints. That was a
+risk in a proposed slice. It does not explain the earlier tangled print.
 
-The flat on the axle gives 0.35 mm nominal headroom when down and the
-round portion has 0.15 mm when up. There is 0.18 mm below the full
-radius, with 0.26 mm at each side of the channel. Sag, a raised seam
-or a flared foot can use that up. Clear loose strings only. Check
-movement with the key backed before putting a phone in. A force fit
-risks splitting the bearing roof. The slot is open from below until
-assembly.
+The final [barrel](../pivot.py) tapers near its printed roof.
+The last opening is about 0.67 mm. At Z 3.40, the longest uncovered
+part of a bridge or overhang command is 0.27 mm. In the two carrier
+bores at Z 3.60 it is 0.96 mm. The three and six continuous extrusions
+containing these moves start over previous lines by at least 0.05 and
+0.13 mm respectively. A real suspended strand can span several commands.
+
+Seven sections of the nominal paths leave at least 0.14 mm radially
+around a straight 1.75 mm pin. The check subtracts the pin radius from
+the distance to the nearest layer rectangle. Sag, shrinkage, seams and
+filament curl can consume that margin. Dry the PETG as its maker advises.
+Pass a short piece of the same stock through each bore separately.
+If it binds, locate the tight end before trying the full pin. Avoid
+forcing a bent pin into the thin roof.
 
 The [previous plate](../../pixel_grip/paths.md) used temporary supports
 with long spans and gaps. One of four supports on the owner's last
 print tangled. Which file, feature and layer failed remain
-[unknown](../../pixel_grip/feedback.md). The new plate removes that
-support and cleanup operation altogether.
+[unknown](../../pixel_grip/feedback.md). The new plates print without
+supports. The automatic probes requested none either.
 
 ## Flexible case
 
-The exterior, round shield and separate camera trim foot all start on
-the bed. The socket widens above the ledge, leaving an open recess.
-At radii 28.0–32.1 mm the continuous TPU underneath the loaded flange
-needs solid paths even with 7% interior fill. Integrating nominal line
-widths through all nine ledge layers at 3° intervals gives a least
-equivalent thickness of 1.463 mm on the case and 1.468 mm on the trial.
-Both medians are 1.480 mm. At the middle of the bottom brake slit the
-clear interval at Z 0.84 is 1.25 mm on both plates. Remove strings in
-the slits so the pads can move. The two-layer shield measures about
-65.28 mm across its centre on the second layer. The TPU probe requested
-no supports.
+The exterior, round shield and separate camera trim foot start on the
+bed. The socket widens above the ledge, leaving an open recess.
+At radii 32–35.9 mm, the TPU under the flange needs solid paths even
+with 7% interior fill. Integrating nominal line widths through the nine
+ledge layers at 3° intervals gives a least equivalent thickness of
+1.458 mm on the case and 1.453 mm on the trial. The two medians are
+1.477 and 1.480 mm. At the middle of the brake towards the camera, the
+slit spans radii 37.85 to 39.00 mm at Z 1.64 on both plates. It starts
+above the solid ledge. Remove strings in the slits so the pads can move.
+The second layer of the shield spans 71.78 mm across the centre on the
+full plate. Let it cool before peeling.
 
 The low USB sill leaves the opening unroofed. Across the upper mic at
 Y 82.3 mm, the space between lines narrows from 1.02 mm at Z 10.92 to
@@ -68,8 +71,7 @@ adhesion, actual seam size, layer strength, surface finish or TPU recovery.
 ## Rebuild from the repository root
 
 Use the [locked environment](../../../execution/README.md) and external
-OrcaSlicer. The PETG job returns 2 for the support review described above.
-Check the summary and retained report before continuing.
+OrcaSlicer. Keep the three runs for the targeted path inspection.
 
 ```sh
 d=model/pixel_pocket
@@ -91,11 +93,8 @@ done
 [fit.py](../fit.py) checks the nominal reference phone, plug and microphone
 gauges, three intended pad interferences, assembly strokes, stops and
 intermediate positions. [review.py](../review.py) generates the assembly
-meshes. The [bulk comparison](../bulk.mjs), [finger and accessory sweeps](../access.mjs)
+meshes. The [bulk comparison](../bulk.mjs), [opening, camera and accessory checks](../access.mjs)
 and [hand checks](../hands.mjs) use those same surfaces.
-The sweeps also write the first-contact distances and levers in
-[pocket-entry.json](../../../docs/objects/pocket-entry.json).
-[sheets.mjs](../sheets.mjs) exports the sections and checks the progress
-of each pad at 0.1 mm travel intervals.
+[sheets.mjs](../sheets.mjs) exports cuts through the pin, shelf and posed fingertip.
 [balance.py](../balance.py) uses the right-hand grip and two estimates
 of the contact surfaces for a static balance sensitivity check.

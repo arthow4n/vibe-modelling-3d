@@ -1,9 +1,8 @@
-// Matched longitudinal cuts. USB left in the pickup study. The hinge
-// stays at the left in both mechanical details. All geometry is in mm.
+// Cut the assembled parts and posed fingertip at their true scale in mm.
 import fs from 'node:fs'
 import {unpack} from '../../docs/objects/solids.mjs'
 import {scenes} from '../../docs/objects/pocket.mjs'
-import {section,padMotion} from '../../docs/objects/pocket-sections.mjs'
+import {section,fingertip} from '../../docs/objects/pocket-sections.mjs'
 const read=path=>fs.readFileSync(new URL(path,import.meta.url))
 const scene=scenes(unpack(JSON.parse(read('../../docs/objects/pixel-pocket.json'))))
 const frame=(lines,view,offset,width,height)=>{
@@ -22,18 +21,9 @@ function sheet(file,w,h,title,frames){
     '<title>'+title+'</title>\n'+frames.join('\n')+'\n</svg>\n'
   fs.writeFileSync(new URL(file,import.meta.url),content)
 }
-const core={key:'case',at:5.85,angle:0}
-sheet('joint.svg',896,492,'Bearing roof and key, then the loop resting on a rigid foot',
-  [1,2].map((cut,i)=>frame(section(scene(core),cut===1?9.31:14.96),'-38 -11.2 56',252*i,896,240)))
-const pad=padMotion(scene)
-sheet('entry.svg',836,999,'Pad approaching from the left, catching the rim and lifting it',
-  [-34,-28,-16].map((y,i)=>frame(pad(y,7).lines,'-48 -20.5 64',337*i,836,325)))
-for(const r of [7,9]){
-  let angle=5.85
-  for(let i=0;i<=300;i++){
-    const {fold}=pad(-40+i/10,r)
-    if(fold<angle||fold>=32)throw Error('Non-monotone motion')
-    angle=fold
-  }
-  console.log('Radius',r,'first contact',pad(-40,r).first,'terminal fold',angle)
-}
+const core=scene({key:'case',at:0,angle:0})
+sheet('joint.svg',1000,454,'Along the PETG filament pin, then through the left shelf and hinge',[
+  frame(section(core,0,true),'-42 -3.2 84',0,1000,190),
+  frame(section(core,14.04),'-42 -5.3 84',200,1000,254)])
+sheet('entry.svg',824,1406,'The middle finger enters from the USB end, reaches the inside edge and curls through the opening',
+  [4,6,12,17].map((at,i)=>frame(fingertip(scene({key:'pickup',at})),at>12?'-26 -28 88':'-23 -19 68',354*i,824,344)))

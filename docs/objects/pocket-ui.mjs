@@ -2,64 +2,54 @@ import {linkView} from './view-link.mjs'
 import {unpack} from './solids.mjs'
 import {scenes} from './pocket.mjs'
 import {last} from './pocket-use.mjs'
-import {padMotion,section} from './pocket-sections.mjs'
+import {fingertip,section} from './pocket-sections.mjs'
 const $=id=>document.getElementById(id)
-const fold={range:['Fold',5.85,76,.05],at:5.85,buttons:[['Down',5.85],['Part open',25],['Raised',73]]}
+const fold={range:['Fold',0,105,.5],at:0,buttons:[['Flat',0],['Part open',25],['Upright',90]]}
+const reach={at:6,range:['Reach',0,last,1],buttons:[['Approach',0],['Find',6],['Lift',12],['Hook',last]]}
 const pages={
-  case:{...fold,turn:true,follow:['pickup','Try pickup']},
-  pickup:{at:2,range:['Reach',0,last,1],variants:['Straight','Diagonal','Other side','Hinge first'],
-    buttons:[['Approach',0],['Find',2],['Lift',12],['Hook',last]],follow:['entry','Try other angles']},
-  entry:{at:0,range:['Turn from the curve',0,180,5],variants:['14 mm pad','18 mm pad'],
-    buttons:[['Curve',0],['Side',90],['Hinge',180]],follow:['pad','Slide in section']},
-  pad:{at:12,range:['Slide',0,30,.1],variants:['14 mm pad','18 mm pad'],
-    buttons:[['Before',0],['Start lift',12],['Pass under',26]],follow:['entry','Turn under pad']},
-  hold:{at:0,variants:['Right hand','Left hand'],follow:['case','Turn the ring']},
-  inside:{at:0,buttons:[['Carrier',0],['Ring',1],['Key',2],['Shield',3],['Trial',4]],follow:['joint','Cut through the hinge']},
-  joint:{...fold,follow:['inside&at=2','Fit the key']},
+  case:{...fold,turn:true,follow:['face','Set a charger down']},
+  pickup:{...reach,variants:['Flat','Diagonal','Part open','At an angle'],follow:['pad','See inside']},
+  pad:{...reach,variants:['Flat','Part open'],follow:['pickup','See the whole hand']},
+  hold:{at:0,variants:['Right hand','Left hand'],range:['Adjust grip',0,10,1],
+    buttons:[['Reading',0],['Photo',10]],follow:['case','Turn the ring']},
+  inside:{at:0,buttons:[['Carrier',0],['Ring',1],['Pin',2],['Seated',3],['Shield',4],['Trial',5]],follow:['joint','Cut through the hinge']},
+  joint:{...fold,follow:['inside&at=2','Thread the pin']},
   face:{at:0,turn:true,variants:['56 mm disc','65 × 100 mm','40 mm disc'],
     buttons:[['At contact',0],['Lift away',16]],follow:['case&side=1','Edge profile']}
 }
 const steps=[
-  'Hold the flange towards you. The straight groove is at the bottom and the two bearing bridges point away.',
-  'Push the closed loop through the U from this side, flat face away. Leave the straight shaft in its groove.',
-  'Raise the loop a little. Feed the key shoulders first, with its crossbar under the shaft. Its flat base sits level with the flange.',
-  'Set the flange inside the trial frame, then lay the thin TPU shield over it. Only the shield and joint are shown here.',
-  'Hold a rigid board firmly against the shield and frame in place of the phone. Keep it there when you turn the joint over.'
+  'Start with the flat outside face up. The wide flange goes inside the case. The two small ledges support the curve when folded.',
+  'Lower the loop into the carrier with its broad flat face up. Line up the three holes along the straight side.',
+  'Slide a straight 60 mm length of 1.75 mm PETG filament through from the side. Use smooth, square ends.',
+  'Centre the pin with both ends recessed. The loop should fold freely. Keep the pin in place as you pick up the carrier.',
+  'From inside the trial frame, lower the carrier through the opening. Lay the thin round TPU shield over the flange.',
+  'Press a rigid board firmly against the shield in place of the phone. Keep it there when turning the frame over to try the grip.'
 ]
 function describe({key,variant,at,side},shot){
   switch(key){
   case 'case':return ['Fold and turn separately',
-    'The orange feet set the lowest angle. Three flexible pads bear on the green carrier to slow the turn. There is no release to press.',
-    'At the lower stop the ring projects 10.53 mm. The assembled case is about 24 mm thick there. A flat mount cannot sit against it.']
-  case 'pickup':return [variant===3?'Over the hinge':'From the USB end',
-    variant===3?'A straight slide stops at the axle. Follow the finger over it, down between the legs and under the far curve.':
-      'The phone sits camera first in the pocket. The middle finger approaches the back, catches the curved end and curls through.',
-    'These are posed movements with one side of the pocket cut away. The skin and rounded contact model differ. Fabric can still prevent a lift.']
-  case 'entry':{
-    const m=shot.lever
-    const heading=m==='fixed'?'The base blocks the pad':m==='axle'?'Shaft first':
-      m===0?'Almost no leverage':m<0?'The pad pushes down':'The pad pushes upwards'
-    const text=typeof m==='number'?
-      'A 1 N push perpendicular to the rim gives '+m.toFixed(2)+' N·mm of opening moment. '+
-        (m<=0?'A straight slide stalls here. Try a sideways sweep.':'A small positive value may still be too little to lift the ring.'):
-      'A straight pass cannot lift here. Try moving across the back or follow the hinge-first pickup.'
-    return [heading,text,'First touch only. The pad slides from the USB end against a pressed ring at 4.4°. Friction, fabric and finger compression can change the outcome.']
-  }
-  case 'pad':return ['Can a fingertip start the lift?',
-    'Slide a round pad along the back, from left to right. The section shows the lowest ring angle that clears it. The pad has no nail.',
-    'This is a centre cut, 0.04 mm above the back. It leaves out friction and fabric. A broadside push can stall. The hinge-first path needs a curl.']
-  case 'hold':return [side?'Reach across the screen':'Holding the phone',
-    side?'The thumb reaches the centreline about 20 mm below mid-screen. The other hand is free.':
-      'The middle finger threads through the ring. Swap hands to see the grip move around the same low pivot.',
-    'The estimated camera views stay clear. The balance check is sensitive to how firmly the fingers settle. Try turning to landscape with the thumb lifted over padding.']
-  case 'inside':return [['Phone side','Thread the ring','Close the bearings','Protect the phone','Try the backed joint'][at],steps[at],
-    'Green, cream and orange are all PETG. The case and shield are TPU 95A. The loose pieces can fall out until backed.']
-  case 'joint':return ['Two cuts through the joint',
-    'The green bridge captures the cream axle above the orange key. The same key supports the loop at the lower stop. Lift to see the foot separate from the leg.',
-    'At the left, the broad flange sits under the dark TPU ledge. The thin shield separates the joint from the phone. These cuts show the hinge area only.']
-  case 'face':return ['A flat mount stands off',
-    'Rotate the folded ring beneath the test face. At this angle the grip reaches about '+shot.standoff.toFixed(1)+' mm into the footprint above the case back.',
-    'The circles assume a centred coil. The larger rectangular face extends farther towards USB. Geometry alone cannot predict charging or magnetic hold.']
+    'The cream loop folds level with the green carrier. The hinge pin passes through the swivel centre, 62.4 mm from the USB end. Watch its midpoint as you turn it.',
+    'Folded, the grip adds 1.16 mm above the case back. The whole phone measures 14.56 mm here and 14.9 mm at the camera guard in CAD.']
+  case 'pickup':return [variant<2?'From flat in the pocket':'Under a moving ring',
+    variant<2?'The middle finger comes from the USB end, passes over the hinge and curls into the opening. The camera end is deeper in the pocket.':
+      'This time the curve meets the finger first. The ring starts at 20°. The hand slides under it as it lifts.',
+    'The hand and ring follow prescribed poses. Fabric pressure and skin contact will decide whether the first curl works.']
+  case 'pad':return ['Where the finger can reach',
+    'The darker outline is the posed hand. The lighter one is a second estimate of the fingertip on the same bones. These poses show how closely the fingertip can approach the band.',
+    'The curved band is 2.2 mm thick with 2 mm open underneath. The movement is posed. The real question is whether a single curl starts the lift under fabric pressure.']
+  case 'hold':return [side?'Reach across the screen':'From reading to a photo',
+    side?'The thumb reaches the lower part of the screen in this example. It lifts as the phone turns.':
+      'The carrier turns 40° around one spot. The middle finger stays through the ring. Try the same movement with the other hand.',
+    'Both poses clear the estimated main and ultrawide views. Check the real viewfinder at 0.5×. Finger size and grip pressure can change both balance and reach.']
+  case 'inside':return [['Outside up','Seat the loop','Thread the pin','Fold flat','Cover the joint','Try the backed joint'][at],steps[at],
+    'The ring, carrier and blue pin are PETG. The case and shield are TPU 95A. The ledge can stretch under a sideways pull. Test over padding.']
+  case 'joint':return ['Inside the hinge',
+    'The pin spans the ring and both sides of the green carrier. The surrounding case limits how far the pin can slide. Below, watch the ring lift off one of its two shelves.',
+    'The broad flange pulls against a continuous TPU ledge. A thin shield separates the rotating parts from the phone.']
+  case 'face':return ['A level contact surface',
+    (variant===2?'This smaller face relies on the ring being down. ':'The flat face can rest across the carrier and closed loop. ')+
+    'Turn the folded ring underneath. The contact plane is '+(3.4+shot.standoff).toFixed(2)+' mm from the phone’s rear glass.',
+    'The coil location is estimated. A flat face can land here in CAD. Magnetic attachment and charging need real tests.']
   }
 }
 function drawCut(id,label,caption,box,lines){
@@ -91,17 +81,16 @@ function numeric(params,name,lo,hi,initial,step=1){
   if(!raw||!Number.isFinite(v)||v<lo||v>hi)return initial
   return +(lo+Math.round((v-lo)/step)*step).toFixed(2)
 }
-function start(data,entries){
-  const scene=scenes(data,entries),pad=padMotion(scene)
+function start(data){
+  const scene=scenes(data)
   let state,title
   const link=linkView({name:'Pixel 11 Pro XL',caption:()=>title,reset:()=>{draw();link.replace()},
     fragment:()=>{
       const {key,at,variant,angle,plain,side}=state
       const p=new URLSearchParams()
       if(variant)p.set('variant',variant)
-      if(state.track!==1)p.set('track',state.track)
       if(at!==pages[key].at)p.set('at',at)
-      if(angle!==180)p.set('angle',angle)
+      if(angle!==0)p.set('angle',angle)
       if(plain)p.set('plain',1)
       if(side)p.set('side',1)
       return [key,p]
@@ -125,26 +114,32 @@ function start(data,entries){
     $('angle').value=angle
     $('azimuth').textContent=angle+'°'
     const [url,label]=page.follow
-    $('follow').href='#'+url+(key==='hold'?'&at=67&angle='+(variant?241:119):
-      variant&&(key==='pad'||key==='entry')?'&variant=1':'')
+    let suffix=''
+    if(key==='hold')suffix='&at=95&angle='+(variant?260+4*at:100-4*at)
+    if(key==='pickup'||key==='pad'){
+      const v=key==='pickup'?Math.floor(variant/2):2*variant
+      suffix='&at='+at+(v?'&variant='+v:'')
+    }
+    $('follow').href='#'+url+suffix
     $('follow').textContent=label
     active('actions',at)
     active('variants',variant)
-    active('tracks',state.track)
     let read=at+'°'
+    if(key==='hold')read=4*at+'°'
     if(key==='pickup')read=(at+1)+' / '+(last+1)+' · '+shot.fold+'°'
     if(key==='pad'){
-      const r=variant===1?9:7
-      const result=pad(at-40,r)
-      read=at.toFixed(1)+' mm · '+result.fold.toFixed(1)+'°'
-      drawCut('upper','topLabel','USB end  →  Camera    ·    '+(r*2)+' mm pad','-52 -25 72 35',result.lines)
-      $('hint').textContent='First contact after '+(40+result.first).toFixed(1)+' mm of travel'
+      const pose=scene({key:'pickup',at,variant:variant*2})
+      read=(at+1)+' / '+(last+1)+' · '+pose.fold+'°'
+      drawCut('upper','topLabel','USB end  →  Camera    ·    through the middle finger',
+        '-49 -33 98 44',fingertip(pose))
+      $('hint').textContent='Pale area · 14 mm round pad estimate'
     }else if(key==='joint'){
       const v=scene({key:'case',at,angle:0})
-      drawCut('upper','topLabel','Across the shaft and bearing','-38 -12 54 17',section(v,9.31))
-      drawCut('lower','bottomLabel','Across the leg and foot','-38 -12 54 17',section(v,14.96))
-      $('hint').textContent='Orange key · Green carrier · Cream ring'
-    }else $('hint').textContent=key==='entry'?'From USB · 0° faces the pad':'Drag to turn · Tap a surface to mark it'
+      drawCut('upper','topLabel','Along the pin and its two bearings','-42 -3.2 84 17',section(v,0,true))
+      const box=at>15?'-42 -30 84 40':'-42 -11 84 22'
+      drawCut('lower','bottomLabel','Through the leg and its shelf',box,section(v,14.04))
+      $('hint').textContent='Blue pin · Green carrier · Cream ring'
+    }else $('hint').textContent='Drag to turn · Tap a surface to mark it'
     if(page.range){
       const [name,min,max,step]=page.range
       $('label').textContent=name
@@ -152,8 +147,7 @@ function start(data,entries){
       $('travel').setAttribute('aria-valuetext',read)
       $('readout').textContent=read
     }
-    const labelParts=[heading,page.variants?.[variant],page.range?read:null,page.turn?angle+'° turn':null,
-      key==='entry'?((state.track-1)*12)+' mm offset':null]
+    const labelParts=[heading,page.variants?.[variant],page.range?read:null,page.turn?angle+'° turn':null]
     title=labelParts.filter(Boolean).join(' · ')
     link.show(shot?{...shot,alt:title}:null,params,keep)
   }
@@ -164,28 +158,27 @@ function start(data,entries){
   }
   function route(initial=false){
     let [key,...rest]=location.hash.slice(1).split('&')
+    if(key==='entry')key='pad' // Previous first-contact links
     if(!Object.hasOwn(pages,key)){
       if(!initial)return
       key='case'
     }
     const p=new URLSearchParams(rest.join('&')), page=pages[key]
     const variant=numeric(p,'variant',0,(page.variants?.length||1)-1,0)
-    const angle=page.turn?numeric(p,'angle',0,360,180):180
+    const angle=page.turn?numeric(p,'angle',0,360,0):0
     let at=page.at
     if(page.range){
       const [,min,max,step]=page.range
       at=numeric(p,'at',min,max,at,step)
     }else if(page.buttons?.some(([,v])=>String(v)===p.get('at')))at=+p.get('at')
     const orbit=key!=='joint'&&key!=='pad'
-    const track=key==='entry'?numeric(p,'track',0,2,1):1
-    state={key,at,angle,variant,track,plain:orbit&&p.get('plain')==='1',side:orbit&&p.get('side')==='1'}
-    const parent=key==='joint'?'inside':key==='entry'?'pad':key
+    state={key,at,angle,variant,plain:orbit&&p.get('plain')==='1',side:orbit&&p.get('side')==='1'}
+    const parent=key==='joint'?'inside':key
     for(const tab of $('steps').children){
       if(tab.hash==='#'+parent)tab.setAttribute('aria-current','page')
       else tab.removeAttribute('aria-current')
     }
     choices('variants',page.variants?.map((t,i)=>[t,i]),variant=>change({variant},key!=='hold'))
-    choices('tracks',key==='entry'?[['−12 mm',0],['Centre',1],['+12 mm',2]]:[],track=>change({track}))
     choices('actions',page.buttons,at=>change({at},key!=='inside'))
     $('steps').hidden=$('controls').hidden=$('share').hidden=false
     draw(p)
@@ -211,8 +204,7 @@ async function load(file){
   if(!r.ok)throw Error('Missing viewing data')
   return r.json()
 }
-Promise.all([load('pixel-pocket.json'),load('pocket-entry.json')])
-  .then(([data,entries])=>start(unpack(data),entries)).catch(error=>{
+load('pixel-pocket.json').then(data=>start(unpack(data))).catch(error=>{
   console.warn(error)
   for(const id of ['steps','share','controls','tools','cuts'])$(id).hidden=true
   document.querySelector('canvas').hidden=true

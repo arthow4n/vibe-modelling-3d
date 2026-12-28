@@ -1,126 +1,93 @@
-// Geometric screens on the same triangle surfaces as the interactive review.
-// Run with node model/pixel_pocket/access.mjs. No magnetic or fabric model.
+// Rigid accessory faces on the folded product, viewed from the back.
+// A support polygon describes seating. It says nothing about attraction.
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-import {unpack,unit,subtract} from '../../docs/objects/solids.mjs'
+import {unpack} from '../../docs/objects/solids.mjs'
 import {frame,lenses} from '../../docs/objects/pixel-lens.mjs'
-import {map,locate,hinge,axis} from '../../docs/objects/pocket-use.mjs'
-import {inspectSurface} from '../../examples/fit/hand-clearance.mjs'
-
+import {map,locate,axis} from '../../docs/objects/pocket-use.mjs'
 const file=new URL('../../docs/objects/pixel-pocket.json',import.meta.url)
 const meshes=unpack(JSON.parse(fs.readFileSync(file)))
-const ring=inspectSurface(meshes.band)
-// The pad cannot contact triangles fully below the back plane.
-const fixed=['disk','shoe'].map(k=>{
-  const {points,faces}=meshes[k]
-  return inspectSurface({points,faces:faces.filter(f=>f.some(i=>points[i][2]>3.04))})
-})
-const rad=Math.PI/180
-const round=n=>Number(n.toFixed(2))
+const round=x=>Number(x.toFixed(2))
+const cross=([x,y],[a,b],[u,v])=>(a-x)*(v-y)-(b-y)*(u-x)
 
-// Follow a spherical pad towards the camera from the USB edge. Transform
-// the pad into the ring's frame. Report the moment about the shaft per N
-// of frictionless normal force at the first contact. The applied force
-// points from the centre of the pad to the point on the moving ring.
-function advance(angle,fold,x,r,rise=0){
-  const c=Math.cos(angle*rad),s=Math.sin(angle*rad)
-  const u=Math.cos(fold*rad),v=Math.sin(fold*rad)
-  const z=r+.04+3.04-hinge[2]-rise
-  for(let y=-40;y<=32;){
-    const q=-s*x+c*y-hinge[1]
-    const a=[c*x+s*y,hinge[1]+u*q+v*z,hinge[2]-v*q+u*z]
-    const g=ring.near({a,b:a,r},3)
-    const pos=[c*x+s*y,-s*x+c*y,r+.04+3.04]
-    const obstacles=fixed.map(part=>part.near({a:pos,b:pos,r},3))
-    const gap=Math.min(g.gap,...obstacles.map(t=>t.gap))
-    if(gap<.001){
-      if(gap!==g.gap)return [y,'fixed']
-      const [,dy,dz]=subtract(g.v,hinge)
-      if(Math.hypot(dy,dz)<1.6)return [y,'axle']
-      const [,ny,nz]=unit(subtract(g.v,g.u))
-      return [y,round(dy*nz-dz*ny)]
+// Use only sampled points on the planar faces, inside each footprint.
+// Positive signed distance means the load line lies inside their hull.
+function support(points,centre){
+  function half(list){
+    const row=[]
+    for(const p of list){
+      while(row.length>1&&cross(row.at(-2),row.at(-1),p)<=0)row.pop()
+      row.push(p)
     }
-    y+=gap
+    return row.slice(0,-1)
   }
-  return null
+  points.sort((a,b)=>a[0]-b[0]||a[1]-b[1])
+  const hull=[...half(points),...half(points.reverse())]
+  if(hull.length<3)return -Infinity
+  return Math.min(...hull.map(([x,y],i)=>{
+    const a=hull.at(i-1)
+    return cross(a,[x,y],centre)/Math.hypot(x-a[0],y-a[1])
+  }))
 }
 
-const entry=(...args)=>advance(...args)?.[1]
-
-// Precompute the actual first encounter. Do not prescribe a lift.
-// Positive lever opens the hoop in the frictionless normal model.
-const table=[7,9].map(r=>[-12,0,12].map(x=>
-  Array.from({length:37},(_,i)=>{
-    const hit=advance(180+5*i,4.4,x,r,.296)
-    assert(hit)
-    return [Math.floor(hit[0]*1000)/1000,hit[1]]
-  })))
-const dest=new URL('../../docs/objects/pocket-entry.json',import.meta.url)
-fs.writeFileSync(dest,JSON.stringify(table)+'\n')
-
-for(const radius of [7,9]){
-  console.log('Pad radius',radius,'· lever in mm, straight passes at 0–180° in 15° steps')
-  for(const [fold,rise] of [[3,.50],[4.4,.296],[5.85,0],[12,0],[20,0],[32,0],[48,0]]){
-    const row=Array.from({length:13},(_,i)=>entry(180+15*i,fold,0,radius,rise))
-    console.log(fold,row.map(x=>x??'–').join(' '))
-  }
-  // Change the ring alone, holding the original exclusion surfaces.
-  // Compare only first contact on the arc and the exposed side.
-  console.log('Higher axis, head on and broadside',
-    [180,270].map(a=>entry(a,3.6,0,radius,1.35)))
-}
-for(const angle of [180,225,270,300,360]){
-  console.log('Minimum fold · azimuth',angle,'offsets −12 to +12 by 4',
-    [-12,-8,-4,0,4,8,12].map(x=>entry(angle,5.85,x,7)??'–').join(' '))
-}
-
-// Centred gauges translated normally to the back. A point above zero
-// inside a footprint proves interference. For each, even the smallest
-// sampled first-contact height is a lower bound at that orientation.
 const gauges=[
-  ['56 mm centre',(x,y)=>x*x+y*y<=28**2],
-  ['56 mm up 5',(x,y)=>x*x+(y-5)**2<=28**2],
-  ['56 mm down 5',(x,y)=>x*x+(y+5)**2<=28**2],
-  ['65 × 100',(x,y)=>Math.abs(x)<=32.5 && y>=-65 && y<=35],
-  ['40 mm centre',(x,y)=>x*x+y*y<=20**2]
+  ...[[0,0],[0,5],[0,-5],[5,0],[-5,0]].map(([u,v])=>[
+    '56 at '+[u,v],[u,v],([x,y])=>(x-u)**2+(y-v)**2<=28**2]),
+  ['40 at centre',[0,0],([x,y])=>x*x+y*y<=20**2],
+  ['65 × 100',[0,-15],([x,y])=>Math.abs(x)<=32.5&&y>=-65&&y<=35]
 ]
-const stats=gauges.map(()=>[Infinity,-Infinity])
-const image={wide:1,ultra:1}
+const stats=gauges.map(()=>[Infinity,Infinity])
+const onTop=([,,z])=>Math.abs(z-1.16)<.0001
+const rear=['shell','guard'].flatMap(n=>meshes[n].points.filter(p=>p[2]>1.16))
+for(let angle=0;angle<360;angle+=5){
+  const [disk,band]=['disk','band'].map(n=>meshes[n].points.map(locate({angle},n)).filter(onTop))
+  for(let i=0;i<gauges.length;i++){
+    const [,centre,inside]=gauges[i]
+    assert(!rear.some(inside))
+    const fixed=disk.filter(inside)
+    const all=fixed.concat(band.filter(inside))
+    stats[i][0]=Math.min(stats[i][0],support(all,centre))
+    stats[i][1]=Math.min(stats[i][1],support(fixed,centre))
+  }
+}
+for(const [i,[name]] of gauges.entries()){
+  console.log(name,'least hull margin · all, carrier only',stats[i].map(round))
+  assert(stats[i][0]>0)
+}
+
+// How much of the central well stays open for a curled finger? A
+// cylindrical gauge is free to drop from the exterior at every yaw.
+const centre=[0,14.24]
+for(const name of ['disk','band']){
+  let r=Infinity
+  const mesh=meshes[name]
+  for(const f of mesh.faces)for(let k=0;k<3;k++){
+    const [x,y]=mesh.points[f[k]],[a,b]=mesh.points[f[(k+1)%3]]
+    const dx=a-x,dy=b-y
+    const t=Math.max(0,Math.min(1,(-x*dx+(14.24-y)*dy)/(dx*dx+dy*dy||1)))
+    r=Math.min(r,Math.hypot(x+t*dx,y+t*dy-14.24))
+  }
+  console.log(name,'open radius at',centre,round(r))
+}
+
 let swept=0
-for(const fold of [5.85,10,20,30,40,50,60,65,68,70,73,76,80,83]){
-  const local=map(meshes.band,locate({angle:0,fold},'band'))
-  for(let angle=0;angle<360;angle+=5){
-    const c=Math.cos(angle*rad),s=Math.sin(angle*rad)
-    const pts=local.points.map(([x,y,z])=>{
-      const dx=x*c-(y-axis[1])*s, dy=x*s+(y-axis[1])*c
-      swept=Math.max(swept,Math.hypot(dx,dy))
-      return [dx,dy+axis[1],z]
-    })
-    if(fold===5.85){
-      const samples=[...pts]
-      for(const name of ['disk','shoe'])
-        samples.push(...map(meshes[name],locate({angle,fold},name)).points)
-      for(let j=0;j<gauges.length;j++){
-        const test=gauges[j][1]
-        let top=0
-        for(const [x,y,z] of samples)if(z>top&&test(x,y))top=z
-        stats[j][0]=Math.min(stats[j][0],top)
-        stats[j][1]=Math.max(stats[j][1],top)
-      }
-    }
-    if(angle%15===0){
-      const hoop={points:pts,faces:local.faces}
-      for(const [name,lens] of Object.entries(lenses)){
-        const top=frame(hoop,{...lens,z:-.90}).top
-        if(top<image[name])console.log('First obstruction',name,angle,fold,top)
-        image[name]=Math.min(image[name],top)
-      }
+const worst={wide:1,ultra:1}
+for(const fold of [0,5,10,20,30,40,50,60,70,75,80,85,90,95,100,105]){
+  const local=map(meshes.band,locate({fold},'band'))
+  for(const [x,y] of local.points)swept=Math.max(swept,Math.hypot(x,y-axis[1]))
+  let hidden=0
+  for(let angle=0;angle<360;angle+=10){
+    const hoop=map(meshes.band,locate({angle,fold},'band'))
+    for(const [name,lens] of Object.entries(lenses)){
+      const top=frame(hoop,{...lens,z:-.90}).top
+      if(name==='ultra'&&top<1)hidden++
+      worst[name]=Math.min(worst[name],top)
     }
   }
+  console.log(fold+'° · ring visible on ultrawide',hidden,'of 36')
 }
 console.log('Greatest radius from bearing axis',round(swept))
-assert(swept<24.5)
-for(let j=0;j<gauges.length;j++)console.log(gauges[j][0],'standoff mm',stats[j].map(round))
-console.log('First obstruction by ring (1 means clear)',image)
+assert(swept<31.0)
+console.log('First obstruction by ring (1 clear)',worst)
 for(const [name,lens] of Object.entries(lenses))
-  console.log('Guard at',name,'(1 means clear)',frame(meshes.guard,{...lens,z:-.9}).top)
+  console.log('Guard at',name,'(1 clear)',frame(meshes.guard,{...lens,z:-.9}).top)

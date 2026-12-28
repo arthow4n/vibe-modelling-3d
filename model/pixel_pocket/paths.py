@@ -62,31 +62,39 @@ def bridge(layers, top):
 
 
 def petg(layers):
-    # Axle centre, then one arm across its shallowest section.
-    for z in (.2, .4, 1.2, 1.8, 2.2):
-        pin = sections(layers[z], 37, (2, 10))
-        print(f"Pin at Z {z:g}", [(round(float(a), 3), round(float(b), 3)) for a, b in pin])
-    for z in (.2, 1.2, 1.4, 2):
-        rotated = [(b, a, d, c, z, w, t) for a,b,c,d,_,w,t in layers[z]]
-        rail = sections(rotated, 17.0, (48, 56))
-        assert rail[0][0] > 48.5
-        print(f"Leg at Z {z:g}", [(round(float(a-37), 3), round(float(b-37), 3)) for a, b in rail])
+    # Take sections through the two cheeks and three parts of the
+    # hinge tube. A circular filament gauge has to pass all five.
+    for x in (-48, -40, 0, 8, 23, 38, 53):
+        axis = p.HEIGHT if x < 20 else p.DECK-p.HEIGHT
+        clear = []
+        layers_at_pin = {}
+        for z, rows in sorted(layers.items()):
+            if abs(z-.1-axis) > p.BORE+.25:
+                continue
+            for a,b in sections(rows, x, (p.HINGE-1.6,p.HINGE+1.6)):
+                side = max(a-p.HINGE,p.HINGE-b,0)
+                end = max(z-.2-axis,axis-z,0)
+                clear.append((hypot(side,end)-p.PIN,z))
+                layers_at_pin[z] = min(side,layers_at_pin.get(z,2))
+        gap, height = min(clear)
+        empty = [z for z,s in layers_at_pin.items() if s>0]
+        print(f"X {x} · tightest radial margin {gap:.3f} at Z {height:g}, "
+              f"opening under roof {2*layers_at_pin[max(empty)]:.3f}")
+        assert gap > 0
     for z, lines in layers.items():
-        spans = [s for s in lines if s[-1] in ("Bridge", "Overhang wall")]
-        if not spans:
-            continue
-        bridge(layers, z)
-        assert all(s[0] < 13 for s in spans if s[-1] == "Bridge")
-    for x in (-31, -13):
-        for z in (10.4, 10.6, 10.8):
-            roof = sections(layers[z], x, (-16.4, -8.2))
-            print(f"Journal at X {x}, Z {z:g}", [(round(float(a), 3), round(float(b), 3))
-                                                  for a,b in roof])
+        if any(s[-1] in ("Bridge", "Overhang wall") for s in lines):
+            bridge(layers, z)
+    for z in (.2, 1.2, 2):
+        rotated = [(b, a, d, c, z, w, t) for a,b,c,d,_,w,t in layers[z]]
+        rail = sections(rotated, 8, (48,56))
+        print(f"Leg at Z {z:g} · {sum(b-a for a,b in rail):.3f} across")
+    foot = sections(layers[.2], 38, (-4, 4))
+    print(f"Tube foot at X 38 · {sum(b-a for a,b in foot):.3f} across")
 
 
 def ledge(layers, cy):
     """Is there sparse infill hiding between the TPU skins near a brake?"""
-    band = (28.0, p.RIM-.5)
+    band = (32.0, p.RIM-.5)
     levels = sorted(z for z in layers if z <= p.LEDGE)
     assert len(levels) == 9
     a,b,c,d,z,w = np.array([s[:6] for h in levels for s in layers[h]]).T
@@ -109,10 +117,10 @@ def ledge(layers, cy):
 
 def soft(layers, y):
     for z in (.2, .36):
-        sect = sections(layers[z], 86, (-36, 36))
+        sect = sections(layers[z], 86, (-37, 37))
         print(f"Sheet Z {z:g} · {sum(b-a for a,b in sect):.3f} at centre")
-    for z in (.2, .84, 1.32, 1.48, 1.64):
-        seat = sections(layers[z], 0, (y-36, y-24))
+    for z in (.2, 1.48, 1.64, 2.44, 3.40):
+        seat = sections(layers[z], 0, (y+30, y+41))
         print(f"Brake Z {z:g}", [(round(float(a-y), 2), round(float(b-y), 2)) for a,b in seat])
     ledge(layers, y)
 

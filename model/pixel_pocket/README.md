@@ -1,34 +1,32 @@
-# Pixel 11 Pro XL case with a rotating finger ring
+# Pixel 11 Pro XL case with a flat folding ring
 
-[Turn the case](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html) · [Reach into the pocket](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pickup) · [Try a pressed ring](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#entry) · [Slide a fingertip](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pad) · [See the joint](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#joint)
+[Fold and turn](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html) · [Reach into a pocket](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pickup) · [See the first curl](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pad) · [Turn in one hand](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#hold) · [Try a flat accessory](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#face)
 
-The ring stays open just far enough to catch with the pad of a middle
-finger. Two rigid feet under the legs keep pocket pressure from folding
-it flush. Hook the curved end, or follow the hinge over into the opening
-and curl underneath the far side. The whole carrier turns in the case.
+The hinge pin runs through the centre of the swivel. Its midpoint stays
+**62.4 mm from the bottom** as the ring turns through 360°. Fold the
+loop flat and it sits level with the carrier. The opening is 24.7 mm
+across, with room underneath for the pad of a curled middle finger.
 
-![Resting on the two orange feet, picking up from the USB end with the camera deep in the pocket, then reaching across the screen](backs.webp)
+![The folded grip, a diagonal reach from the USB end with the camera deep in the pocket and a one-handed turn](backs.webp)
 
-**Try the joint off the phone first.** This is an unprinted design.
-At the lower stop, the middle of the curved end sits **7.65 mm** clear
-of the back in CAD. Axle play can reduce this to about 7 mm under
-pressure. A fingertip still has to lift the loop. A straight slide can
-stall against a leg or the hinge. **A flat
-charger or mount cannot sit against this back with the grip installed.**
+**Unprinted. Try the joint first.** Can you catch the ring after fabric
+presses it flat? Can the flexible lip hold the carrier under a sideways
+pull? Plates 1 and 2 test both questions before a full case print.
 
 ## Print these plates
 
 | QIDI Q2C · one copy | STEP | STL | Source | Orca estimate |
 | --- | --- | --- | --- | --- |
-| 1 · PETG carrier, ring and key | [swivel](swivel.step) | [Mesh](swivel.stl) | [Bed](swivel.py) · [Joint](pivot.py) | 12.01 g · 30 min |
-| 2 · TPU 95A trial frame and shield | [trial](trial.step) | [Mesh](trial.stl) | [Bed](trial.py) · [Seat](cover.py) | 11.24 g · 1 h 23 |
-| 3 · TPU 95A case, camera trim and shield | [case](case.step) | [Mesh](case.stl) | [Bed](case.py) · [Shell](cover.py) | 36.34 g · 4 h 25 |
+| 1 · PETG carrier and ring | [swivel](swivel.step) | [Mesh](swivel.stl) | [Bed](swivel.py) · [Joint](pivot.py) | 8.55 g · 18 min |
+| 2 · TPU 95A trial frame and shield | [trial](trial.step) | [Mesh](trial.stl) | [Bed](trial.py) · [Seat](cover.py) | 10.73 g · 1 h 20 |
+| 3 · TPU 95A case, camera trim and shield | [case](case.step) | [Mesh](case.stl) | [Bed](case.py) · [Shell](cover.py) | 34.31 g · 4 h 12 |
 
-**Trial** · Print 1 and 2. **Full case** · Use 1 and 3. Reuse all three
-PETG parts. Install just one thin round TPU shield. The second is a spare.
-No other base, shroud, supports, hardware or glue. Use all files from
-this revision together. The [spring prototype](https://github.com/arthow4n/vibe-modelling-3d/tree/31582d02047809b909b62b858898ccf498ed7d8c/model/pixel_pocket)
-has different dimensions.
+Cut **60 mm of 1.75 mm PETG filament** for the pin. Use a straight
+piece with smooth square ends. The pin is cut from stock, so it is absent
+from the print beds. Use plates **1 and 3** for the full phone. Reuse
+the trial mechanism and fit just one shield. There is no loose release
+key, spring, shroud, glue or purchased hardware. Keep all files from
+this revision together.
 
 Centre a complete layout in mm at 100%. Keep it together and in the
 supplied orientation. Print by layer with **supports off**. The estimates
@@ -38,12 +36,11 @@ Match the actual bed surface and its release instructions. These slices
 assume High Temp Plate. Time and mass are estimates from the STLs.
 
 - **[PETG](../pixel_grip/profiles/petg.json)** · Broad flange, ring’s
-  flat face and key base on the bed. 0.20 mm, Arachne, four walls, solid, rear seam,
-  no brim. Generic PETG at 245 then 250 °C, bed 80 °C. Both the shaft and
-  loop print flat with continuous paths around the loop. Orca's automatic
-  probe would put support under the two bearing roofs. The [sliced paths](notes/build.md)
-  span 3.42 mm there. Check both for sag or loose strands from underneath
-  before inserting the axle. Reject a collapsed roof or a cracked shaft.
+  flat outside face on the bed. 0.20 mm, Arachne, four walls, solid,
+  rear seam, no brim. Generic PETG at 245 then 250 °C, bed 80 °C.
+  Check for strings in all three bores with a short piece of filament.
+  Reject a collapsed roof or a cracked hinge. The [roof shape](notes/build.md)
+  is important for printing this long, narrow passage cleanly.
 - **[TPU process](../pixel_grip/profiles/tpu.json)** ·
   [95A](../tpu_damping_box/profiles/tpu95a.json) at 230 °C, bed 35 °C.
   First layer 0.20 mm then 0.16, Classic, two walls, four bottom layers,
@@ -51,67 +48,58 @@ assume High Temp Plate. Time and mass are estimates from the STLs.
   its flange. Let everything cool. Peel the two-layer shield up slowly. Clear strings
   and brim at the ports, three narrow slots and trim.
 
-## Assemble from inside
+## Assemble the grip
 
-[Step through assembly](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#inside) · [Look through the bearings](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#joint)
+[Step through assembly](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#inside) · [See the pin and supports](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#joint)
 
-![Underside of the empty carrier, with the cream hoop inserted, then with the orange PETG key closing the groove](inside.webp)
+<img src="inside.webp" width="590" alt="Clockwise from top left, the empty carrier, ring above the two shelves, assembled trial and the pin going in from the right.">
 
-All three coloured pieces are PETG. The orange key forms both feet and
-the floor of the axle bearings. Keep the raised bearing blocks pointing
-**away** from you for the first two steps.
-
-1. Hold the broad flange towards you with the straight groove at the
-   bottom. Lay the loop parallel to the disc, flat print face away from
-   you. Push the whole arch through the U-shaped slot. Leave its straight
-   shaft in the groove under the two bridges.
-2. Lift the curved end a little on the far side. Fit the key from your
-   side, tall shoulders first, crossbar across the shaft. Its flat bed
-   face should sit level with the flange. The ring now rests on the two
-   shoulders when lowered. **Hold the key in place until backed.**
-3. Set the trial frame exterior down over a gap for the ring. Lower
-   the assembly into the frame from inside. Keep the broad flange on
-   your side. Cover it with the TPU shield, smooth side towards the
-   phone. Hold a smooth, flat, rigid board snug against the entire
-   frame and shield, then turn the assembly over. The board substitutes
-   for the phone. Keep it in place throughout the test.
-4. Push the ring down against both feet. Slide a relaxed fingertip into
-   it from several directions without watching or setting the angle.
-   Try again inside a pocket with the fabric pressing down on the ring.
-   Fold and turn separately, then together. Pull gradually in several
-   directions, including at the upper stop. Reject binding, a slipping
-   key, a wrinkling shield, a cracked root or a lip rolling over the
-   flange. Look again after repeated use.
-5. On the full case press the camera trim through from inside, broad
-   foot towards the phone. Check that the bead clears the opening all
-   round. Install the grip and shield as above. Keep the case level
+1. Set the carrier wide flange down. Lower the ring flat side up onto
+   the two short shelves. Line up the barrel with the side holes.
+2. **Thread the pin before installing the carrier.** Feed it from the
+   side, through the ring and into the far bearing. Centre it about
+   1 mm in from each outside edge. It should slide by hand without
+   splitting the roof. Check that the band swings freely, lies flat
+   on both shelves and lifts slightly past upright.
+3. Put the trial frame exterior down. Lower the swivel into the hole
+   from the inside, ring towards the table. Lay the thin round shield
+   flat over the flange. Back the frame and shield firmly with a smooth
+   rigid board in place of the phone. Keep the board in place during use.
+4. Try turning and folding separately. Check for pin migration, a dragging
+   heel or a wrinkling shield. Pull gradually straight and sideways,
+   watching for separation of the flange, lip roll or whitening at the
+   hinge. Stop at any crack, escaping part, binding or permanent stretch.
+   Check again after repeated turns and a night at rest.
+5. For the full case, press the camera trim through from inside, broad
+   foot towards the phone. Check that its bead clears the opening all
+   round. Install the swivel and shield as above. Keep the case level
    while seating the phone, button side first. Pull the four corners
-   over it. Check the shield stayed flat, the controls release, the screen
-   rim sits evenly and the trim clears the glass. To service, remove
-   the phone over a tray, then lift out the shield and key.
+   over it. Check the shield, button release, even screen rim and
+   clearance to the camera glass. For service, remove the phone over a
+   tray, lift the shield and carrier out, then push the pin out sideways.
 
 **Keep a second hold over padding until thoroughly tested.** First try
-off-axis pulls with a [dummy](../pixel_11_pro_xl/README.md). A flexible case
-can peel away from the phone even when the bearing stays together.
+off-axis pulls with a [dummy](../pixel_11_pro_xl/README.md). A soft case
+can peel away from the phone even when the hinge stays together.
 There is no drop or suspension rating.
 
 ## What changes in the pocket
 
-<img src="side.webp" width="510" alt="At one scale from top to bottom, the earlier dial at its lowest, the new case at the lower stop, then the ring opened to 73 degrees.">
+<img src="side.webp" width="560" alt="At one scale from top to bottom, the earlier dial at its lowest, the new case with the ring flat, then opened to 73 degrees.">
 
-The [old dial](../pixel_grip/case.md) could settle at 10.1 to 16.6 mm
-above the back depending on axle play. At the new lower stop, the loop
-projects **10.53 mm**, or about **23.9 mm overall** including the front
-lip, phone and back. The best previous pose was about 24.1 mm overall.
-Most of the change is around the hinge. The solid volume above the back
-falls from **5.11 to 2.78 cm³** in the [two folded models](notes/design.md).
-The full print estimate including waste falls from 57.31 to 48.35 g.
-There are no equivalent measurements for the commercial setup.
+At the grip, overall thickness drops from **24.1 mm** in the lowest
+[guarded dial pose](../pixel_grip/case.md) to **14.56 mm** folded.
+The camera guard sets the new maximum of **14.9 mm**. Grip material
+above the back drops from 5.11 to 1.69 cm³ in the folded models.
+The PETG and full case plates together fall from 57.31 to 42.86 g
+including waste, before the cut pin.
 
-The opening is 24.7 mm wide. The swivel centre sits 64.4 mm from the
-bottom. The hinge moves between 52.4 and 76.4 mm as you turn it. The
-[commercial measurements](../pixel_grip/feedback.md) were to pivot edges.
-They guided the low, central location.
+The [flat mount study](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#face) places a 56 mm face at the
+phone centre. It seats across the folded assembly, 4.56 mm from the
+rear glass. At some angles it needs the loop itself for support.
+A ring standing past upright can block seating. Magnetic hold and
+charging at this distance are unknown. Try real accessories over a
+soft surface.
 
 ## Evidence and print status
 
@@ -123,7 +111,7 @@ attempts in the usual pocket tells more than a successful staged lift.
 
 | Item | Print report | What still needs trying |
 | --- | --- | --- |
-| swivel + trial | None | Which approaches catch after a firm press? Are the fold and full turn independent? Does the backed lip hold under diagonal pull? |
+| swivel + trial | None | Which approaches catch after a firm press? Does the pin stay recessed? Are the fold and full turn independent? Does the backed lip hold under diagonal pull? |
 | swivel + case | None | Pocket retrieval from the USB end, corner retention, one-handed reach, buttons, both ends, camera, pocket snagging and wear |
 
 [Design and handling evidence](notes/design.md) · [Print and rebuild](notes/build.md) ·

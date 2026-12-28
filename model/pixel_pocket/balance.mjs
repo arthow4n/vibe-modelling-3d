@@ -12,7 +12,7 @@ const file=new URL('../../docs/objects/pixel-pocket.json',import.meta.url)
 const scene=unpack(JSON.parse(fs.readFileSync(file)))
 const body=['shell','phone','guard','sheet']
 const state=reading()
-const parts={frame:body,carrier:['disk','shoe'],ring:['band']}
+const parts={frame:body,carrier:['disk','pin'],ring:['band']}
 const region=([x,y,z])=>Math.abs(x)<60&&Math.abs(y)<98&&Math.abs(z)<60
 const solids=Object.entries(parts).map(([key,names])=>{
   const pieces=names.map(n=>({points:scene[n].points.map(locate(state,n)),faces:scene[n].faces}))

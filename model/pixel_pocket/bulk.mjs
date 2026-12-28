@@ -27,7 +27,7 @@ function above({points,faces},floor){
   }
   return Math.abs(volume)
 }
-for(const [n,view,at] of [['grip',previous,0],['pocket',current,5.85]]){
+for(const [n,view,at] of [['grip',previous,0],['pocket',current,0]]){
   const scene=view(read(n))({key:'case',at})
   const parts=scene.parts.filter(p=>p.kind==='print'&&
     !['soft case','TPU case','camera trim'].includes(p.name))
