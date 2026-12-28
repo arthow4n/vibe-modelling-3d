@@ -1,15 +1,18 @@
 # A shallower sunglasses box
 
-**Unprinted design study.** Keep using [E](../sunglasses_case/notes/printing_and_design.md).
-Its closure works, its hinges turn and the two [S16 liners](../sunglasses_case_liner/README.md)
-fit. Here is what would make a second case worth printing.
+**Unprinted prototype · keep using [E](../sunglasses_case/notes/printing_and_design.md).**
+If the bulky hinges get in the way, try the [fold trial](print.md)
+before the new case. The printed E and its [S16 liners](../sunglasses_case_liner/README.md)
+already work well. Secure closure and lid support have to earn a change.
+
+[Trial STEP](fold_trial.step) · [Full case STEP](sunglasses_shell.step) · [Both STLs, sources and Q2C setup](print.md) · [Loads and limits](support.md)
 
 ![Same scale. Printed design E on the left, slimmer study on the right, from front, behind and above](envelope.webp)
 
 The two shells hold the same space. The tan one on the left packs like a
-**106 mm** deep box. The green one on the right aims for **96 mm**. The
-rear pivots project 7.25 mm instead of 14.32. Two short springs beside
-them aim to stop the lid before it lands on the fingers. Both halves print
+**106 mm** deep box. The green one on the right takes **96 mm**. The
+rear pivots project 7.25 mm instead of 14.32. Two stops project
+7.37 mm and aim to keep the lid off the backs of the fingers. Both halves print
 flat together, with no rods or separate keeper. The trade is a much smaller bearing
 and a catch that must spring open under the thumbs yet stay shut in a bag.
 
@@ -24,7 +27,9 @@ recorded measurements describe the **box**. No scan of the glasses exists here.
 
 ## Room to close
 
-Let the frame settle into the base. Keep the high curve away from the
+Cup the base. Spread the two offset lips with the thumbs. Guide the lid
+upright. Take the frame by a corner. To put it back, fold the arms and
+let the frame settle into the base. Keep the high curve away from the
 moving front edge if it is propped up. Never force the lid over a frame.
 
 The [illustrated glasses](../../docs/objects/shades.mjs) rest on both rims
@@ -38,13 +43,17 @@ on one illustrative frame against the nominal liner extended to the seam.
 
 ## Print status and credits
 
-[Case geometry](shell.py) and [flat layout](sunglasses_shell.py) for review.
-The first Q2C slices put this version at about **223 g · 5 h 19**
-and E at 216 g · 4 h 57 under the same [solid PETG process](../dental_cup/profiles/).
-OrcaSlicer 2.4.2, 0.20 mm layers, 0.4 mm nozzle, without supports.
+| Item | Printed | What remains |
+| --- | --- | --- |
+| [Fold trial](print.md) | No | First fold, spring condition and deliberate release. |
+| [Full case](print.md) | No | Grip, lid balance, security, frame fit and handling in use. |
+
+[Case geometry](shell.py) · [Flat layout](sunglasses_shell.py) · [Reopened layouts and slicing record](beds.json).
+OrcaSlicer 2.4.2 estimates **228 g · 5 h 28** for this box and 217 g ·
+5 h 03 for E under the same [solid PETG process](profiles/).
 The automatic support probe proposed material under E's front loop,
 none here. E has worked in practice. These are comparison estimates.
-Check the smaller pivots, first fold and retention before printing a box.
+
 [Printed case and files](../sunglasses_case/notes/printing_and_design.md).
 Original design and images by OpenAI GPT-6 in Codex Cloud. Reasoning
 effort unavailable. [Hand model credits](form.md#hands).

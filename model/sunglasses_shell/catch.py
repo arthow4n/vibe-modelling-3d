@@ -41,7 +41,7 @@ def fillet(vertices, r):
 def run(opening, modulus=1500, friction=0.30, extra=0, offset=0):
     # Single-tine compliance derivatives dX/dFx, dX/dFz.
     # Include the opposing force on the blade. Positive X is out.
-    elastic = (0.19341 + 0.00051, 0.04202 + 0.00004)
+    elastic = (0.19216 + 0.00054, 0.04138 + 0.00003)
     xx, xz = [n * 1500 / modulus for n in elastic]
     side = 1 if opening else -1
     x, z = fillet(FINGER_POINTS[3:6], NOSE_RADIUS)

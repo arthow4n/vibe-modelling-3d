@@ -16,8 +16,9 @@ design, tests it and brings back the views, files and recommendation.
 
 **Sunglasses box.** [Compare with the printed case](model/sunglasses_shell/README.md) ·
 [See both hands and the lid stop](model/sunglasses_shell/handling.md) ·
-[Inside the new catch](model/sunglasses_shell/catch.md).
-The new shell aims to save 10 mm of packed depth and keep the same liners.
+[Inside the new catch](model/sunglasses_shell/catch.md) ·
+[85 g fold trial and unprinted prototype](model/sunglasses_shell/print.md).
+The new shell saves nearly 10 mm of packed depth and keeps the same liner space.
 
 ### Open 3D reviews from a link
 
@@ -59,7 +60,7 @@ no separate trial applies. [Status definitions](.agents/skills/cadquery-3d-desig
 | Model and instructions | Sample | Finished object | Decision | Files |
 | --- | --- | --- | --- | --- |
 | [Upright dental kit](model/dental_cup/README.md) | Unprinted | Unprinted prototype | Check the two grips before making the kit. | [Trial STEP](model/dental_cup/seat_trial.step) · [Trial STL](model/dental_cup/seat_trial.stl) · [Both plates and settings](model/dental_cup/print.md) |
-| [Shallower sunglasses box](model/sunglasses_shell/README.md) | No | Design study | Keep using E while testing the new catch. | [CAD](model/sunglasses_shell/shell.py) · [Closure](model/sunglasses_shell/catch.md) · [Lid sweep](model/sunglasses_shell/sweep.mjs) |
+| [Shallower sunglasses box](model/sunglasses_shell/README.md) | Unprinted | Unprinted prototype | Check first folding and closure before making a full case. Keep E. | [Trial STEP](model/sunglasses_shell/fold_trial.step) · [Full STEP](model/sunglasses_shell/sunglasses_shell.step) · [Both STLs and settings](model/sunglasses_shell/print.md) |
 | [Sink tray](model/sink_kit/README.md) | No | Rejected | Do not print. Fingers cross the rim and grip post. Needs a counter to open. | [Hands](model/sink_kit/hand-check.mjs) · [Decision](model/sink_kit/README.md#where-the-hands-run-out-of-room) |
 | [Dental travel case](model/dental_travel_case/README.md) | Failed hand trial | On hold | Do not print the inset design. The slider was unusable. The older rotary teeth broke. | [Failure](model/dental_travel_case/notes/inset_mini.md#physical-feedback) · [Credits](model/dental_travel_case/notes/provenance.md) |
 | [Pixel 11 Pro XL case V10](model/pixel_11_pro_xl_case/README.md) | V9 PETG tested | V10 unknown | Check the TPU socket and PETG lock together first. | [Socket STEP](model/pixel_11_pro_xl_case/covered_trial.step) [STL](model/pixel_11_pro_xl_case/covered_trial.stl) · [Lock STEP](model/pixel_11_pro_xl_case/covered_pair.step) [STL](model/pixel_11_pro_xl_case/covered_pair.stl) · [Credits](model/pixel_11_pro_xl_case/README.md#attribution) |
@@ -116,6 +117,7 @@ This is a mixed-license repository. [MIT](LICENSE) is the default for repository
 | [MyoSim hand coordinates](docs/objects/myohand.mjs) | [Apache 2.0](docs/objects/myosim-license.txt) | [MyoArm 0.2.3](https://github.com/MyoHub/myo_sim/blob/0a3e0814f68d01be9bd0700054d759236e1ea951/myo_sim/models/arm/assets/myoarm_r_chain.xml) · Wrist frame, millimetres and reflection for the opposite side |
 | [Integrated MacBook charger holder](model/macbook_charger_holder/) | [CC BY-NC-SA 4.0](model/macbook_charger_holder/LICENSE) | [Original model and modifications](model/macbook_charger_holder/ATTRIBUTION.md) |
 | [TPU damping-box Orca snapshots](model/tpu_damping_box/profiles/) — profile JSONs only | [AGPL-3.0](model/tpu_damping_box/profiles/LICENSE.txt) | [Orca/Qidi sources and changes](model/tpu_damping_box/profiles/ATTRIBUTION.md); model geometry retains the default licence |
+| [Sunglasses case PETG process](model/sunglasses_shell/profiles/) — profile JSON only | [AGPL-3.0](model/dental_cup/profiles/LICENSE.txt) | [Orca/Qidi sources and variable wall setting](model/sunglasses_shell/profiles/README.md) |
 | [Dental stand PETG process](model/dental_cup/profiles/) — profile JSON only | [AGPL-3.0](model/dental_cup/profiles/LICENSE.txt) | [Orca/Qidi sources and solid-fill changes](model/dental_cup/profiles/ATTRIBUTION.md) |
 | [Dental TPU Orca processes](model/dental_travel_case_liner/profiles/) — profile JSON only | [AGPL-3.0](model/dental_travel_case_liner/profiles/LICENSE.txt) | [Source and layer-height changes](model/dental_travel_case_liner/profiles/ATTRIBUTION.md); liner geometry retains the default licence |
 | [Dental short-lap Orca process](model/dental_travel_case/notes/short_lap/profiles/) — profile JSON only | [AGPL-3.0](model/dental_travel_case/notes/short_lap/profiles/LICENSE.txt) | [Source and three-wall change](model/dental_travel_case/notes/short_lap/profiles/ATTRIBUTION.md); geometry retains the default licence |

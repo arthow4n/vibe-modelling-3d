@@ -1,0 +1,118 @@
+{
+  "scope": "Unprinted PETG. Reopened STEP and binary STL, mm. Orca estimates. This check compares bounds, centres and volumes per skin.",
+  "mesh_limits": {
+    "position_mm": 0.04,
+    "volume_fraction": 0.002
+  },
+  "geometry_files": {
+    "model/sunglasses_shell/shell.py": "bafd412dccb5eeb96bb2f6d4585231e5500d7ca6ac869f090bfbb0bd49b1db92",
+    "model/sunglasses_shell/sunglasses_shell.py": "ee8f4164fb10e1be3324d12d7cb6561ff6c3e1aa4ac2842787bfc5f3ac447cf2",
+    "model/sunglasses_shell/fold_trial.py": "255ab9e312305b67015c76662253bf558cbf26db1d1bdc6bdebef003d07b42b8"
+  },
+  "profiles": {
+    ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json": "9c90ce4b621cbdea40fcc457361ecbab7734c6fbd2be56fdcb8e15a69a767cfd",
+    "model/sunglasses_shell/profiles/solid.json": "93116077713d763eb64caa4acfb503cc40aad54c59d6d163459c8885d647cd83",
+    ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json": "186159c2b3f1e046f0004e86bdf99722da291e31cc6472be277302767113e2db"
+  },
+  "plates": [
+    {
+      "name": "fold_trial",
+      "step_sha256": "423ff34b2f6e721f4d70e5ceb7f60905756a9ffd24f4becc458a19a12dbfa55c",
+      "stl_sha256": "8f2c83e250e9d7575471347bae9edcb77aa0feffc6c727206a83552b965d34d4",
+      "solids": 2,
+      "enclosed_voids": 0,
+      "triangles": 65504,
+      "step_mm3": 67919.3541,
+      "stl_mm3": 67914.6482,
+      "max_coordinate_error_mm": 0.000948,
+      "max_relative_volume_error": 7.201e-05,
+      "orca": {
+        "slicer_version": "2.4.2",
+        "placement": "center",
+        "plate_estimates": [
+          {
+            "plate": 1,
+            "filament_g": 84.89,
+            "normal_time": "2h 49m 11s"
+          }
+        ],
+        "support_probe": {
+          "ok": true,
+          "generated": false,
+          "supported_plates": [],
+          "effective_support_type": "tree(auto)",
+          "effective_support_threshold_angle": "30",
+          "effective_max_bridge_length_mm": "10"
+        },
+        "log_notices": [],
+        "primary_gcode_sha256": {
+          "plate_1.gcode": "d8b90de4d89c80167f40b20b64cc1832f01f854cf7cd1bc61dc3962f6bc28816"
+        }
+      }
+    },
+    {
+      "name": "sunglasses_shell",
+      "step_sha256": "f295cc215626f0e350e48d8ab57df198890711cfbcbe74fedfa3af182cb6df74",
+      "stl_sha256": "15058dfa0772fc068e5399c04792522fc202c8c3b9a9a739205f60145e8de6f8",
+      "solids": 2,
+      "enclosed_voids": 0,
+      "triangles": 134506,
+      "step_mm3": 186705.4838,
+      "stl_mm3": 186697.5776,
+      "max_coordinate_error_mm": 0.000948,
+      "max_relative_volume_error": 4.34e-05,
+      "orca": {
+        "slicer_version": "2.4.2",
+        "placement": "center",
+        "plate_estimates": [
+          {
+            "plate": 1,
+            "filament_g": 227.83,
+            "normal_time": "5h 27m 42s"
+          }
+        ],
+        "support_probe": {
+          "ok": true,
+          "generated": false,
+          "supported_plates": [],
+          "effective_support_type": "tree(auto)",
+          "effective_support_threshold_angle": "30",
+          "effective_max_bridge_length_mm": "10"
+        },
+        "log_notices": [],
+        "primary_gcode_sha256": {
+          "plate_1.gcode": "031786bd3588e4a34cab6aaadb9bd8a7a14baafe0a59baa8a67aab7f87ca89ac"
+        }
+      }
+    }
+  ],
+  "historical_comparison": {
+    "input_sha256": "e4a50be7515bacf406a94f48d40622f2f1543750fb655f10b5adc68608dd8e75",
+    "plate_estimates": [
+      {
+        "plate": 1,
+        "filament_g": 216.95,
+        "normal_time": "5h 3m 8s"
+      }
+    ],
+    "support_probe": {
+      "ok": true,
+      "generated": true,
+      "supported_plates": [
+        {
+          "plate": 1,
+          "roles": [
+            "Support",
+            "Support interface"
+          ]
+        }
+      ],
+      "effective_support_type": "tree(auto)",
+      "effective_support_threshold_angle": "30",
+      "effective_max_bridge_length_mm": "10"
+    },
+    "log_notices": [
+      "plate 1: It seems object input.stl has floating cantilever. Please re-orient the object or enable support generation."
+    ]
+  }
+}

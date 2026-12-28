@@ -24,19 +24,36 @@ and each set of fingers.
 
 | Friction assumed | Gap allowed | Around end | Over lid |
 | --- | ---: | ---: | ---: |
-| 0.40 | 0.55 mm | 73 N | 16 N |
-| 0.25 | 0.90 mm | 48 N | 14 N |
-| 0.40 | 0.90 mm | 23 N | 12 N |
-| 0.60 | 0.90 mm | 15 N | 11 N |
-| 0.40 | 1.25 mm | 12 N | 12 N |
+| 0.40 | 0.55 mm | 25 N | 16 N |
+| 0.25 | 0.90 mm | 24 N | 17 N |
+| 0.40 | 0.90 mm | 14 N | 14 N |
+| 0.60 | 0.90 mm | 11 N | 12 N |
+| 0.40 | 1.25 mm | 14 N | 12 N |
 
 These figures compare reliance on grip and contact area. The solver
 minimises total normal load. It can concentrate force on one spot or
 use capacities a hand cannot produce. It cannot certify comfort.
 The 9 N is close to the middle [catch estimate](catch.md). The actual catch and tissue compliance are unknown.
-The pictures show [posed hands](form.md#hands). The tan box is an earlier
-free-swinging shell. The end grip stays unsuitable even where the force
-estimates tie.
+The pictures show [posed hands](form.md#hands). Both grips in this comparison use
+the revised corners. They tie under some assumptions. The collision
+on lifting rules out the end grip.
+
+## Can the right hand let go?
+
+The [stronger edge](support.md#in-the-bag) made both old hand meshes
+cross the case. Moving the skin clear and repeating the grip check
+exposed a second problem. With the lid up, most lower contacts were
+over 35 mm left of centre. Supporting the loaded case depended on
+closing a 1.14 mm gap under the ring finger. With only 0.9 mm available
+the force estimate exceeded 70 N.
+
+Set the middle and ring fingers against the lower rear edge before
+opening. They now reach to the middle of the case. At 87°, allowing
+0.9 mm and friction 0.40, the largest group effort is about **4 N**
+for support with a 40 g frame, **3 N** once empty. Tilt by 10° either
+way in pitch or roll and the loaded estimates stay under 5 N. This
+uses a stationary lid and one reference anatomy. Keep a second hand
+there until its balance is familiar.
 
 ## Where does the lid go?
 
@@ -48,8 +65,8 @@ one hand has to manage the lid while reaching for the glasses.
 
 Keep two short spring stops alongside the pivots. The aim is to fold the
 box once from its flat print position, then guide it to about a right angle
-in daily use. The right picture shows a proposed 90° position, allowing
-0.20 mm of pivot play. The lid can still go over if forced or if the stops
+in daily use. The right picture shows 87° with
+0.24 mm of pivot play. The lid can still go over if forced or if the stops
 yield. The frame coming out, an empty lid tipping the box and a hard flick
 are different load cases.
 
@@ -63,7 +80,7 @@ to 0.24 mm. Leave the stops inboard, clear of the main grip. Spend
 This comparison used static quadratic tetrahedra, 1500 MPa isotropic
 material, 0.36 Poisson ratio, symmetry at the middle and a clamp at the cut
 18 mm in from the back. Loads are distributed across the cone faces and a
-band of the rim. It screens wall flexibility only. Pivot play, wear, first
-folding and the actual stopping angle still need separate checks.
+band of the rim. It screens wall flexibility only. See the [first fold and lid balance](support.md)
+for the second calculation. Wear and the real angle are unmeasured.
 
 [Back to the shell](README.md) · [Printed E](../sunglasses_case/notes/printing_and_design.md)

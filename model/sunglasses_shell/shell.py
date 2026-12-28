@@ -17,7 +17,7 @@ BARREL, CONE = 3.45, 2.25
 AXIAL, RADIAL = 0.20, 0.25
 HINGES = (-49, 49)
 STOP_DISTANCE = 16.9  # inboard of the hinge, including on the test piece
-TIP_HEIGHT = 4
+TIP_HEIGHT, TIP_OFFSET = 4.18, 3.57
 ROOT, STEM, TINE, THICKNESS = 12, 4.65, 2.96, 3.62
 BLADE_RADIUS, NOSE_RADIUS = 0.56, 0.49
 FINGER_POINTS = [
@@ -34,10 +34,6 @@ POCKET_FRONT, BLADE_FRONT = -45.14, -44.04
 
 def box(x0, x1, y0, y1, z0, z1):
     return cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
-
-
-def side(points, x, width):
-    return cq.Workplane("YZ", origin=(x, 0, 0)).polyline(points).close().extrude(width)
 
 
 def lip():
@@ -79,10 +75,10 @@ def lip():
 @cache
 def blank():
     x, y = WIDTH / 2, DEPTH / 2
-    part = box(-x, x, -y, y, 0, SEAM).edges("|Z").fillet(CORNER).edges("<Z").chamfer(3.43)
+    part = box(-x, x, -y, y, 0, SEAM).edges("|Z").fillet(CORNER).edges("<Z").chamfer(2.24)
     part = (
-        part.edges(cq.selectors.BoxSelector((-83, -43, 3.41), (83, 43, 3.45)))
-        .fillet(7.08)
+        part.edges(cq.selectors.BoxSelector((-83, -43, 2.22), (83, 43, 2.26)))
+        .fillet(6.11)
         .edges("<Z")
         .fillet(0.6)
     )
@@ -130,21 +126,33 @@ def hinge(x):
 
 
 def stop(x):
-    """Flex to pass the lid rim on the first fold from the bed."""
-    y = PIVOT + 3.32
+    """Rounded cam. Sloped inside face leaves only one crest for the rim."""
+    y = PIVOT + TIP_OFFSET
     z = SEAM + TIP_HEIGHT
-    t = 2.4
-    p = side(
-        [(41.11, 7.36), (y, 16.10), (y, z), (y - t, z), (y - t, 16.16), (41.11, 16.16)], x - 6, 12
-    )
+    t, r = 2.4, 0.65
+    d = r / sqrt(2)
+    inner = z - t + 2 * d
     p = (
-        p.edges("|X")
-        .filter(lambda e: abs(e.Center().z - 16.16) < 0.001 and e.Center().y > 43)
-        .fillet(1.37)
+        cq.Workplane("YZ", origin=(x - 6, 0, 0))
+        .moveTo(40.85, 5.10)
+        .lineTo(y, 14.22)
+        .lineTo(y, z - r)
+        .threePointArc((y - r, z), (y - r - d, z - r + d))
+        .lineTo(y - t, inner)
+        .lineTo(y - t, 14.28)
+        .lineTo(40.85, 14.28)
+        .close()
+        .extrude(12)
     )
-    p = p.edges("|X").filter(lambda e: abs(e.Center().z - 16.10) < 0.005).fillet(3.72)
-    p = p.edges("|Z").filter(lambda e: e.Center().y > 44).fillet(0.67)
-    return p.edges(">Z").fillet(0.65)
+    for height, radius in [(14.28, 1.37), (14.22, 3.72), (inner, 0.75)]:
+        p = (
+            p.edges("|X")
+            .filter(
+                lambda e, height=height: abs(e.Center().z - height) < 0.001 and e.Center().y > 43
+            )
+            .fillet(radius)
+        )
+    return p.edges("|Z").filter(lambda e: e.Center().y > 44).fillet(0.5)
 
 
 def finger():
@@ -178,9 +186,12 @@ def turn(lid, degrees):
 
 @cache
 def pair():
-    body = blank()
+    return assemble(blank(), HINGES)
+
+
+def assemble(body, centres):
     lid = body.rotate((0, 0, SEAM), (0, 1, SEAM), 180)
-    for x in HINGES:
+    for x in centres:
         socket, ears = hinge(x)
         body = body.union(socket).union(stop(x - STOP_DISTANCE if x > 0 else x + STOP_DISTANCE))
         lid = lid.union(ears)
