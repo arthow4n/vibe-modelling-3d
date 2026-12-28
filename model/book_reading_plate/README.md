@@ -1,16 +1,23 @@
-# Book reading plate — final printable set
+# Book support for reading on a lap or table
 
-Two PETG plate halves, joined by four printed screws. **Print one left half, one right half and the four-screw layout, all at 100% scale.** Use your existing **8 mm Allen key**; no printed tool is supplied. This set replaces all previous plate and joint-test files.
+<a id="book-reading-plate--final-printable-set"></a>
+
+Rest the book against the back plate with its bottom edge on the 40 mm
+lip. Support the plate on your lap or a table. The owner liked the
+completed print. Load capacity and long-term bending under the weight
+of a book remain unmeasured.
+
+[Print the left half, right half and four-screw layout](#download-and-print)
+as three PETG jobs at 100% scale. Join the overlapping halves using the
+four printed screws and an 8 mm Allen key. No printed tool is supplied.
+This set replaces the earlier plate and joint trials.
 
 The usable dimensions remain **400 mm wide × 250 mm inner back height × 40 mm inner lip**, with **10 mm walls extending outward**. Overall assembled envelope: 400 × 260 × 50 mm. The 70 mm-wide overlap continues through the back and around the lip. Two screws fasten the lip; two fasten the back near its upper end. Exterior faces align, and both ends of every seated screw are nominally **0.2 mm recessed**.
 
-**Current outcome:** the user reports the complete revised plate printed with a
-really nice result. The earlier L sample's thread fit was retained; the poor
-head/socket print led to an upward-facing, deeper socket and revised seating.
-[What changed and why](#what-changed-after-the-successful-l-sample) gives the
-interface details. Specific physical load capacity and long-term creep remain
-unknown; no further revision is requested. [Physical status](#physical-status)
-records the report's exact scope and unknown print settings.
+The screw fitted the earlier L-shaped joint sample, but its head and hex
+socket printed poorly. The [revised screw](#what-changed-after-the-successful-l-sample)
+keeps the thread fit and has a deeper socket that faces up during printing.
+[Physical report and limits](#physical-status). No further revision is requested.
 
 ![Book-facing side](renders/final/book_reading_plate_isometric.png)
 

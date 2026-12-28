@@ -1,7 +1,14 @@
-# Vaseline transfer spatula
+# Spatula for filling the 50 mm Vaseline jar
 
-A flat, single-piece scrape-and-fill tool for transferring Vaseline from a
-larger container into the repository's 50 mm Vaseline jar.
+<a id="vaseline-transfer-spatula"></a>
+
+Scrape a small portion from a larger container and wipe the flat blade
+against the inside of the [small jar](../vaseline_container/README.md).
+The owner reported that the tool worked well and the handle felt right.
+At 141 mm long it takes up enough storage space to prompt interest in a
+shorter version.
+
+[STEP](vaseline_transfer_spatula.step) · [STL](vaseline_transfer_spatula.stl) · [Print orientation and material](#print-plan)
 
 ## Design and use
 
@@ -18,8 +25,8 @@ from the large container with the rounded nose, place the blade through the
 small jar mouth, and press/draw the blade against the inner wall to release the
 material. Repeat as needed and leave headspace below the thread.
 
-The source of truth is `vaseline_transfer_spatula.py`. It produces one solid in
-print orientation. The delivered STEP and STL are matching exports of that model.
+The [CadQuery source](vaseline_transfer_spatula.py) produces one solid in
+print orientation. The STEP and STL are matching exports.
 
 ## Print plan
 

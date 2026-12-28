@@ -1,16 +1,20 @@
-# CornerFlowTest
+# Single-wall print test for extrusion around corners
 
-`CornerFlowTest` is a solid vase-mode calibration object for Orca Slicer. Its
-constant perimeter combines sustained straight runs, sharp convex and reflex
-corners, an R10 quarter-turn, R5 and R2 hairpins, and a 45-degree direction
-change. Orca Slicer owns every printing and flow-calibration setting; the model
-contains geometry only.
+<a id="cornerflowtest"></a>
+
+Use this shape with OrcaSlicer’s maximum volumetric speed calibration
+to compare straight runs, sharp turns and rounded hairpins as flow
+increases. The model is solid. [Vase mode](#printing) produces a single
+wall. Set the flow ramp and all printing parameters in the slicer.
+
+Each layer follows the same outline. It includes convex and inward
+corners, an R10 quarter-turn, R5 and R2 hairpins and a 45° change of
+direction. CAD and reference slicing have been checked. There is no
+print report showing how the corners behave at high flow.
 
 ## Files and parameters
 
-- `CornerFlowTest.py` is the authoritative parametric CadQuery source.
-- `CornerFlowTest.step` is the authoritative analytic CAD export in millimetres.
-- `CornerFlowTest.stl` is the matching print-ready mesh.
+- [CadQuery source](CornerFlowTest.py) · [STEP in mm](CornerFlowTest.step) · [Matching STL](CornerFlowTest.stl).
 - `CornerFlowTest.py` asserts its bounds, analytic edge types, radii and topology
   during every build.
 - `renders/print/` contains useful views of the final print orientation.

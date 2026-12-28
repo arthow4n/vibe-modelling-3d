@@ -1,7 +1,7 @@
 # D — captive threaded barrel connector
 
-This is the first of the requested sequential CAD models. D replaces each open
-mouth with a screw-driven sleeve. Turn a sleeve four turns toward the middle to
+This untested [cord and key-ring connector](../README.md) has two hooks.
+A threaded sleeve closes each opening independently. Turn a sleeve four turns toward the middle to
 expose the mouth; reverse four turns to cover the fixed nose again. The other end
 stays closed. Neither attached loop turns with the sleeve.
 

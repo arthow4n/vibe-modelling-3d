@@ -104,17 +104,20 @@ and usable. Explain consequential tradeoffs.
 
 - [Swatches](../../../../model/filament_swatch_box_study/README.md#requirements-to-preserve)
   need all-printed storage, firm alignment including sparse cards, easy entry
-  and a removable hood. Prefer a five-card trial first. Keep unprinted variants
-  for comparison. [TPU noise work stopped](../../../../model/filament_swatch_box_study/README.md#tpu-damping-discontinued-2026-10-06).
+  and a removable hood. Use the [printed 15-card box](../../../../model/filament_swatch_box_study/README.md)
+  for storage. For display changes the owner preferred a five-card trial
+  first. The card tilt fix is deferred. Keep the unprinted comparisons. [TPU noise work stopped](../../../../model/filament_swatch_box_study/README.md#tpu-damping-discontinued-2026-10-06).
 - [Telephone cord](../../../../model/tpu_coil_cord/notes/r9_decisions.md) retained the
   octagonal winding with relieved outer vertices. The [connector](../../../../model/double_ended_connector/notes/hand_lock_decisions.md)
   must be entirely printed and hand-operated.
-- For most impact liners and the dental cups use the [shared uniform L20](../../../../model/tpu_damping_box/notes/l20_standard.md)
+- For most impact liners use the [shared uniform L20](../../../../model/tpu_damping_box/notes/l20_standard.md)
   source. Walls, floor and lid pad use **0.8 skin / 0.4 air / 0.8 skin** in mm.
   Choose a thin overall assembly with substantial local paths. Both skins
   continuous. [G16 felt modestly better](../../../../model/tpu_damping_box/notes/gap_comparison.md#physical-comparison-and-application-selection)
-  but L20 remains preferred. [Dental use](../../../../model/dental_travel_case_liner/README.md)
-  confirmed usable walls and uneven floor. Keep the earlier failed floor separate.
+  but L20 remains preferred. The [older rotary case](../../../../model/dental_travel_case_liner/README.md)
+  had usable liner walls and an uneven floor. Keep the failed thin floor
+  separate. The [upright kit](../../../../model/dental_cup/README.md) uses
+  this section in different parts, with solid fingers around the toothpaste.
 - For this liner work, show how each proposal prints with actual paths, including
   upright walls. Prefer one preformed cup, allow two pieces plus the usual lid pad.
   [Folding and nested thin cups were set aside](../../../../model/tpu_damping_box/notes/print_first_concepts.md).

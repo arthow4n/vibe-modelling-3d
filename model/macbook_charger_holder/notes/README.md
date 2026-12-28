@@ -1,19 +1,23 @@
-# Integrated 96 W MacBook charger cable holder
+# Cable holder for a 96 W MacBook charger
 
-One-piece PETG replacement with a slide-in MagSafe 3 cradle beside the band.
-The primary Python file is standalone and does not import downloaded geometry.
-STEP and STL use the same print orientation: ring flat on XY at Z=0.
-Envelope: 85 × 42.84 × 24.98 mm. One valid solid, about 6.14 cm³.
+<a id="integrated-96-w-macbook-charger-cable-holder"></a>
+
+A band around the charger holds the disconnected MagSafe 3 plug in a
+sliding cradle. Winding the cable around the charger keeps the plug against
+its stop and traps the USB-C end under the last wraps. The plug can slide
+out before winding.
+
+The owner reported a good full print and skipped the optional cradle test.
+This remix of [seanbeaton’s holder](#reference-attribution) is licensed
+[CC BY-NC-SA 4.0](../LICENSE).
 
 ## Files and use
 
-- `../macbook_charger_holder.py`: authoritative full model, evaluate directly.
-- `../macbook_charger_holder.step` and `.stl`: full printable replacement.
-- `../cradle_test.py`, `.step`, `.stl`: optional representative connector coupon.
-- `../export_and_check.py`: regenerate exports and geometry verification report.
-- `../renders/`: inspected full views and coupon view.
+- **One-piece holder** · [STEP](../macbook_charger_holder.step) · [STL](../macbook_charger_holder.stl) · [Source](../macbook_charger_holder.py). The design calls for PETG. Print the ring flat as supplied.
+- **Optional connector test** · [STEP](../cradle_test.step) · [STL](../cradle_test.stl) · [Source](../cradle_test.py).
+- [Regenerate and check the exports](../export_and_check.py) · [Full views and test piece](../renders/). The standalone Python source builds one solid without importing downloaded geometry. It measures 85 × 42.84 × 24.98 mm and occupies about 6.14 cm³. Both layouts start at Z=0.
 
-Slide the band onto the charger as with the original. Orient the cradle on a
+Slide the band onto the charger. Orient the cradle on a
 broad face, facing away from the mains plug so that the first cable run leads
 toward the plug end. With both ends disconnected, slide the MagSafe housing
 cable-first down the rails until its shoulders meet the stop. Its contact face
@@ -24,15 +28,8 @@ through the right-side opening, then continue across the row. Tuck the disconnec
 wraps within the charger's outline. Do not force the cable over a sharp bend.
 Unwind before sliding the MagSafe head back out; grip its housing at the scallop.
 
-The cradle's rails retain the head laterally and outward. The wound cable holds
-it toward the stop; this is not a snap-lock and can slide out before winding.
-USB-C retention uses the wraps, not a precisely positioned USB-C socket. The
-user has now printed the full holder directly, without printing the optional
-connector coupon, and reports that the actual print was good.
-
-Physical result (user report recorded 2026-09-12): the full holder was printed
-successfully without the `cradle_test` piece. The print date, material, printer
-and profile were not recorded.
+The rails keep the plug from moving sideways or outward. The cable wraps
+provide the remaining restraint. There is no snap lock or separate USB-C socket.
 
 ## Physical print status
 

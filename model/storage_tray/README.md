@@ -1,6 +1,17 @@
-# Rounded storage tray
+# Rounded square storage tray
 
-A one-piece storage tray based on the [supplied photo](references/photo.jpg), with a rounded square cavity, broad tapered exterior, lower shoulder and softened rim. The exterior corners use staggered vertices and planar triangular faces between the rim and lower shoulder, matching the reference's faceted character. Each corner has mirrored triangular side panels around a central planar face; all four corners repeat by 90° rotation. Dimensions and proportions beyond the requested approximately 22 cm interior were chosen autonomously.
+<a id="rounded-storage-tray"></a>
+
+This one-piece tray has a smooth interior 220 mm across and 34 mm deep.
+The rounded corners leave less space for square items. There is no
+physical print report for this version. For the tray with patterned
+sides that the owner printed, see [H Soft](../faceted_storage_tray/README.md).
+
+The [reference photo](references/photo.jpg) guided the tapered exterior,
+lower shoulder and softened rim. Staggered vertices form mirrored
+triangles around a central flat face on each corner. The same pattern
+repeats every 90°. The requested inside width was about 22 cm. The
+remaining dimensions and proportions were design choices.
 
 ## Files and dimensions
 

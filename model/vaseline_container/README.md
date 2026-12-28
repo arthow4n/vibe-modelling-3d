@@ -1,14 +1,22 @@
-# Scalloped Vaseline container
+# 50 mm screw-top Vaseline jar
 
-Two-piece, nearly round screw-top jar, within a **50 mm diameter envelope × 25 mm closed height**. Twelve broad scallops on both pieces give oily fingers purchase without sharp knurling. A 38 mm mouth, rounded lip and 2 mm inside floor radius make scooping easier. Cavity capacity is approximately 23 mL to the rim; leave headspace and keep the threads clean.
+<a id="scalloped-vaseline-container"></a>
+
+The jar holds about 23 mL to the rim. Leave space below the threads when
+filling through the 38 mm mouth. Twelve broad scallops on both the base
+and lid give oily fingers a grip. The rounded lip and 2 mm inside floor
+radius make it easier to scoop out the contents.
+
+The owner reported a good print of the base and lid. There is no gasket
+or leak-tightness claim. The closed pair fits within a cylinder 50 mm
+across and 25 mm high. [Transfer spatula](../vaseline_transfer_spatula/README.md).
 
 ## Use and files
 
 Turn clockwise to close gently against the shoulder; turn counterclockwise to unscrew and lift off. The coarse, single-start 3 mm pitch thread engages over approximately 1.5 turns. No extra hardware, gasket or snap assembly.
 
-- `vaseline_container.py`: authoritative parameterized CadQuery source; millimetres.
-- `vaseline_container.step` / `.stl`: both parts in matching print placement.
-- `base.step` / `.stl`, `lid.step` / `.stl`: individual parts, same print orientation.
+- **Base and lid together** · [STEP](vaseline_container.step) · [STL](vaseline_container.stl) · [Parametric CadQuery source in mm](vaseline_container.py).
+- **Separate prints** · [Base STEP](base.step) · [STL](base.stl) · [Lid STEP](lid.step) · [STL](lid.stl). The orientations match the combined layout.
 - `vaseline_container_assembled.step`: closed inspection pose only.
 - `renders/`: final print and assembled views.
 - `verify_and_export.py`: shared-command evaluation entry point for exports and mechanical geometry checks.
@@ -28,14 +36,8 @@ Print the base floor down and the lid outside-top down, as exported. Assumed PET
 - `notes/thread_layers.png`: inspected current/preceding paths at lid groove and base thread heights. Thread contours grow from adjoining walls; no isolated starts or unsupported cavity roof. Internal solid-fill bridges are over infill, not across the open jar.
 - A 52 × 27 mm alternate parameter configuration was checked for a valid two-solid build. Fit and print checks apply to the delivered 50 × 25 mm configuration.
 
-This is a screw closure without a gasket; no leak-tight seal is claimed. The
-user has now printed the full pair directly, without a separate thread coupon,
-and reports that the actual print was good.
-
-Physical result (user report recorded 2026-09-12): the base and lid were printed
-successfully as the delivered pair. The print date, material, printer and
-profile were not recorded. If a future print binds, remove stray extrusion
-first, then increase `RADIAL_CLEARANCE` by 0.1 mm and regenerate. Tighten gently.
+If a future print binds, remove stray extrusion first. If it still binds,
+increase `RADIAL_CLEARANCE` by 0.1 mm and regenerate. Tighten gently.
 
 ## Physical print status
 

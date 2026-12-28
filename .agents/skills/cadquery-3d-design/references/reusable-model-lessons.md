@@ -14,7 +14,7 @@ The records own the detailed results. None of these cases requests more work.
 | Is the mechanism paying for its space? | [V2's footprint](../../../../model/analysis_phone_stand/HISTORY_V2.md#rejection-before-printing-and-footprint-explanation) included feet and rear support. The user declined even the [smaller V3](../../../../model/analysis_phone_stand/README.md). Local elastic contact and rear-button reach could not establish usefulness. |
 | Will the intervention solve the perceived problem? | The [vent enclosure](../../../../model/circular_vent_enclosure/notes/development_record.md#fit-and-sound-trial--discontinued-2026-10-24) fit but sounded louder. The source and transmission path remain uncertain. Work stopped. |
 | Is a simple form enough? | [Wave](../../../../model/postcard_display/README.md#print-status) uses gravity and a small support. [Faceted tray](../../../../model/faceted_storage_tray/README.md#options-and-files) H was well received. Compare silhouettes early. Texture or edge feel may still need a sample. |
-| Can a functioning object still feel wrong? | [Swatch D](../../../../model/filament_swatch_box_study/README.md#physical-history-and-print-status) fit, yet the hood looked bulky and the edges needed rounding. A local relief running up the entire wall costs space. |
+| Can a functioning object still feel wrong? | The [printed swatch box (D)](../../../../model/filament_swatch_box_study/notes/development_record.md#printed-reference--d) fit. The cover still looked bulky and the edges needed rounding. A local relief running up the entire wall costs space. |
 
 ## Can someone actually operate it?
 
@@ -32,9 +32,9 @@ The records own the detailed results. None of these cases requests more work.
 - [Sparse cards](../../../../model/filament_swatch_box_study/notes/cap_comparison.md#continuous-rim-wall-height-study)
   can lean worst at an intermediate position. [Wrong bottom geometry](../../../../model/filament_swatch_box_study/notes/cap_comparison.md#archive-r2--four-retaining-forms)
   made some contact fixtures float. The corrected CAD showed several
-  arrangements could work. Only [A](../../../../model/filament_swatch_box_study/notes/cap_comparison.md#archive-r2-a-print-report--2026-10-04)
-  received the reported print acceptance. With 15 cards it stayed attached
-  when lifted by its G hood. No load or wear rating follows.
+  arrangements could work. The owner printed only the
+  [continuous walls (A)](../../../../model/filament_swatch_box_study/notes/cap_comparison.md#archive-r2-a-print-report--2026-10-04).
+  The base held all 15 cards when lifted by the cover (G). No load or wear rating follows.
 - [Short trials](../../../../model/dental_travel_case/notes/closure_short.md#printed-feedback-and-direction-change--2026-10-19)
   exposed high effort and noise. [M1](../../../../model/dental_travel_case/notes/m1.md#full-box-print-feedback--2026-10-15)
   packed real items diagonally but pulled apart without deliberate release.
@@ -48,8 +48,8 @@ The records own the detailed results. None of these cases requests more work.
 cleared CAD and showed separated paths. The owner found the printed hinge
 loose. The [case trials](../../../../model/sunglasses_case/notes/mechanism_history.md)
 also found tilt. Compare freedom from fusion, torque and end play separately.
-The [D/E closure trials and full E case](../../../../model/sunglasses_case/notes/printing_and_design.md#e-mechanism-integration)
-worked well. The owner still finds the hinges bulky. Include the hinge in
+The owner tried two [latch loops](../../../../model/sunglasses_case/notes/printing_and_design.md#confirmed-dimensions-and-physical-feedback)
+and slightly preferred the thicker one (E). The full case worked well. The owner still finds the hinges bulky. Include the hinge in
 the packed silhouette.
 
 ## Does the connection hold and release?

@@ -1,21 +1,25 @@
-# TPU coil cord — R9 recessed octagon corners
+# Short stretchable TPU cord with recessed corners
 
-**R9 printed successfully.** The user reports it works okay, with no particular
-problem, and that the edges feel less obvious when extended. Eight shallow
-negative scallops bite into the winding's
-outward octagon vertices, targeting the protruding corner tips visible and felt
-after extension. The broad-face cord section and inner octagonal roof are retained.
-**R8 is kept as a separate control**, as requested.
+<a id="tpu-coil-cord--r9-recessed-octagon-corners"></a>
 
-Print [R9 STEP](coil_r9_corner_recess.step) or [STL](coil_r9_corner_recess.stl),
-horizontal/flat-down as supplied. [Python source](coil_r9_corner_recess.py) owns
-the corner cuts, starting from unchanged R8 geometry.
-For the retained R8 control in Orca 2.4.2, use [R8 STL](coil_r8_soft_octagon.stl).
-The [R8 STEP](coil_r8_soft_octagon.step) gave a
-[mesh warning](notes/r8_retained.md#orca-import-comparison).
-[R5 STEP](coil_r5_octagonal.step) remains the printed working baseline.
-Do not repeat R7's defective circular print or R6's rejected form. This is one
-short sample; the ~70 mm version remains deferred.
+A five-turn coil with a loop at each end is intended to stretch under
+a pull and spring back when released. The short sample measures 25.2 mm
+long at rest in CAD. The planned 70 mm version is deferred.
+
+The earlier octagonal coil left prominent corners when stretched.
+Shallow grooves along all eight corners make the tips less prominent.
+The owner printed this revision (R9) and reported that the edges felt
+less obvious when extended. Recovery force, fatigue life and safe
+extension remain unmeasured.
+
+**Short sample (R9)** · [STEP](coil_r9_corner_recess.step) · [STL](coil_r9_corner_recess.stl) · [Source](coil_r9_corner_recess.py).
+Print horizontally with the flat faces on the bed as supplied. The cuts
+preserve the broad faces and the octagonal inside of the earlier coil (R8).
+
+For comparison in OrcaSlicer 2.4.2, use the [R8 STL](coil_r8_soft_octagon.stl).
+Its [STEP](coil_r8_soft_octagon.step) gave a [mesh warning](notes/r8_retained.md#orca-import-comparison).
+[R5](coil_r5_octagonal.step) is the earlier printed reference. Avoid the
+rejected R6 shape and the circular R7 print that showed many defects.
 
 | Item | R9 trial |
 | --- | --- |
@@ -30,9 +34,9 @@ short sample; the ~70 mm version remains deferred.
 | Supports / brim / ironing | Off / off / off |
 | Placement / bridge direction | Horizontal X axis, original flat facets on bed / automatic |
 
-![R9 octagonal cord with negative exterior corner relief](renders/print/coil_r9_corner_recess_isometric.png)
+![Five turns of cord with shallow grooves across the eight corners](renders/print/coil_r9_corner_recess_isometric.png)
 
-[End view: the eight corner bites](renders/print/coil_r9_corner_recess_right.png) ·
+[End view of the eight grooves](renders/print/coil_r9_corner_recess_right.png) ·
 [Actual corner comparison](renders/print/coil_r9_corner_recess_inspections/negative-corner.png)
 (gray: retained R8; teal: recessed R9).
 

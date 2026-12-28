@@ -1,15 +1,15 @@
-# Compact filament archive swatch
+# Filament sample card for comparing colour and translucency
 
-Flat **80 × 50 × 2 mm** filament sample card for labeling and comparing stored
-filaments. The card combines a thumb notch, a shallow concave finger recess,
-engraved brand/material/color fields, five translucency/opacity thickness steps,
-and integrated chamfer/fillet test features.
+<a id="compact-filament-archive-swatch"></a>
 
-This object intentionally remains an OpenSCAD source-only model. The
-`filament_archive_swatch.scad` file is the authoritative source and is meant to
-be edited, rendered and exported to STL in the user's SCAD live editor. No
-replacement script, CadQuery source, STEP export or repository-generated STL is
-included.
+Print a labelled 80 × 50 × 2 mm card from each filament. Compare how
+much light passes through its five thickness steps. A thumb notch and
+a shallow finger recess help lift the card from the [storage box](../filament_swatch_box_study/README.md).
+The corners also show how chamfers and fillets print.
+
+The owner reported that an earlier card worked as intended. Edit the
+[OpenSCAD source](filament_archive_swatch.scad), render it and export the
+STL in your editor. The repository keeps this model as OpenSCAD only.
 
 ## Use and parameters
 

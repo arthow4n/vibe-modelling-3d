@@ -1,9 +1,14 @@
 # Five-finger folding glove drying insert
 
-One insert per glove: **two skeletal hand panels, five paired slotted branches,
-a wrist hinge and a removable opening brace**. The branches enter the index,
-middle, ring, little-finger and thumb compartments. Separating the panels holds
-an air space along each digit, connected to the open palm and cuff.
+Slide the two folded panels into a glove, placing one pair of slotted
+branches in each finger and the thumb. Spread them at the wrist hinge
+and fit the removable brace. The panels hold open a path for air from
+each fingertip through the palm to the cuff. Use one insert per glove.
+
+There is no print report for the [hinge sample](hinge_fit_sample.step)
+or [four-part insert](glove_drying_insert.step). The sample checks how
+the axle fits and moves. Glove fit and drying performance need separate
+tests. [Print and assemble the insert](#printing-and-assembly).
 
 ![Five-finger insert, expanded](renders/open/inspect_isometric.png)
 
@@ -50,9 +55,9 @@ CAD nor slicing verifies real drying rate, fit or the position of wet lining.
 ## Files and adjustments
 
 - `glove_drying_insert.py`: authoritative parametric source; evaluates to the print layout.
-- `glove_drying_insert.stl` / `.step`: matching four-part print-ready geometry in millimetres.
+- [Full insert STEP](glove_drying_insert.step) · [STL](glove_drying_insert.stl). Four parts in print position, in millimetres.
 - `glove_drying_insert_assembled.step`: expanded inspection pose, not for printing.
-- `hinge_fit_sample.stl` / `.step`: optional three-part sample of the current wrist hinge.
+- [Hinge sample STEP](hinge_fit_sample.step) · [STL](hinge_fit_sample.stl). Three parts to check the wrist hinge.
 - `inspect.py` / `inspect_folded.py`: assembled inspection entry points.
 - `verify.py`: validity, sampled motion, retention, five digit slots and alternate sizing.
 - `export.py`: batch export of the production layout and optional hinge-fit sample.

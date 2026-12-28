@@ -1,26 +1,31 @@
-# Two-ended connector — all-printed hand locks
+# Screw-lock connector for a cord and a key ring
 
-**First CAD increment: D, the threaded barrel connector.** It has a complete
-assembled model, an open pose, an assembly-order view and a print layout containing
-eight separated parts. Each end is designed to open with four turns of a
-captive barrel. All parts are printable. **Hand operation is untested.**
+<a id="two-ended-connector--all-printed-hand-locks"></a>
 
-[**D assembled**](renders/d/d_barrel_gate_inspections/closed.png) ·
-[**D one end open**](renders/d/d_barrel_gate_inspections/open.png) ·
+Each end opens separately so you can change the cord or key ring while
+the other stays attached. Turn the threaded sleeve four turns toward the
+middle to expose the opening. Slip the loop over the tip and turn the
+sleeve back until it covers the tip. The sleeve stays on the connector.
+
+**No physical trial reported.** This is the first modelled option (D).
+It assumes a cord about 3.2 mm thick and ring wire up to 3 mm. Check that
+the parts fit and can be operated by hand. There is no load or shaking rating.
+
+[**Both ends closed**](renders/d/d_barrel_gate_inspections/closed.png) ·
+[**One end open**](renders/d/d_barrel_gate_inspections/open.png) ·
 [**Assembly order**](renders/d/d_barrel_gate_inspections/assembly.png) ·
 [**Lock section**](renders/d/d_barrel_gate_inspections/section.png)
 
-**D trial files:** [STEP](d_barrel_gate.step) · [STL](d_barrel_gate.stl) ·
+**Threaded sleeve trial (D)** · [STEP](d_barrel_gate.step) · [STL](d_barrel_gate.stl) ·
 [Python entry point](d_barrel_gate.py). Read the [assembly and print instructions](notes/d_model.md).
-The STEP/STL are the separated print layout; the pictures show the actual assembled
-geometry. Print as supplied in PLA or PETG, 0.4 mm nozzle, 0.2 mm layers, solid fill.
-Use the 5 mm brim for the small stems and screws; supports off for the first trial.
-D remains physically untested and has no load or shaking rating.
+The layout has eight separate parts. Printing the assembled model shown
+above would fuse them together. Print as supplied in PLA or PETG with a
+0.4 mm nozzle, 0.2 mm layers and solid fill. Use a 5 mm brim for the small
+stems and screws. Leave supports off for the first trial.
 
-**Sequence:** D is the first modelled increment. E, then F remain next; their
-[current SVG comparison](renders/hand_locks/hand_lock_options.svg) is retained
-for reference. The old A/B/C proposals are superseded. Do not print an assembled
-pose as a single fused part.
+The next options in the requested sequence are the screw-driven bolt (E)
+and rotary gate (F). Both are still [concept drawings](renders/hand_locks/hand_lock_options.svg).
+They replace the earlier A, B and C proposals.
 
 ## Concept comparison retained for E and F
 
