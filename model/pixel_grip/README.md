@@ -10,7 +10,8 @@ working case.
 
 Scoop up the end of the folded loop near the charging port. Turn the loop to suit either hand. To remove the
 grip, keep the phone in the other palm, press into the notch, sweep right
-and lift the grip off by the loop.
+and lift the grip off by the loop. For [ultrawide photos](camera.md),
+fold the loop down toward USB or remove the grip.
 
 ![On the XL. Folded toward USB, raised and just above the keyed socket.](guard.webp)
 

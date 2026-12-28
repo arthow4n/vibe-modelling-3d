@@ -112,6 +112,10 @@ buttons. Check the screen lip, real cables, microphones, camera contact
 and the corners of photos at the widest setting. Stop for a lifted
 corner, pressure mark, sticking button, loose component or visible obstruction.
 
+**At 0.5×, fold toward USB or remove the grip.** The raised loop and
+a camera-side fold can [clip the lower frame](camera.md). Check the
+saved picture with the loop in place and with it removed.
+
 The square leaves out the side rails and camera opening. Repeat the
 retention checks on the full case over padding, supporting the phone
 separately. Do not rely on this prototype to catch a fall. The old

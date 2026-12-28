@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400">
+  <title>Illustrated target for the camera projection</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#87bdcd"/><stop offset="1" stop-color="#f9e3bb"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#65a19f"/><stop offset="1" stop-color="#e4edd1"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h300v243H0z"/>
+  <circle cx="207" cy="111" r="32" fill="#fff2c4"/>
+  <path fill="#fffbe4" d="M21 83q14-5 24-4t24-3q18-20 38-1l38 8Z" opacity=".8"/>
+  <path fill="#779397" d="m0 216 55-74 27 16 22-25 34 40 15 3 28 31 16-9 50 2 38-16 15 18v48H0Z"/>
+  <path fill="#496d73" d="m0 153 38 14 42 46 27 7 15 7 36-2 47-29 16-1 35-25 9 2 35-21v91H0Z"/>
+  <path fill="#22464a" d="M0 232v-37l18 3 46 25 6 6 42 7 62 1 11-2 43-9 27-16 7 1 38-25v59H0Z"/>
+  <path fill="url(#lake)" d="M0 240h300v160H0Z"/>
+  <path fill="#235459" d="M0 239h99l-5 3-44 4 22 3-14 3-44 4 21 3-35 3Zm300 0h-118l14 3 47 4-9 4 55 5-24 5 35 6Z" opacity=".85"/>
+  <path d="M189 250h30m-21 7h30m-58 12h26m-32 19h41m-99 21h98m-102 5h31m58 2h41M36 335h50m159 7h30m-37 18h34" stroke="#fff9dc" stroke-width="2.25" opacity=".7"/>
+  <path fill="#f3bd75" d="M90 254v-54l-28 54Z"/>
+  <path fill="#fff7d9" d="M93 254v-40l17 40Z"/>
+  <path fill="#374c4f" d="M57 257h59l-12 8H68Z"/>
+  <path d="M100 0v400m100-400v400M0 133H300M0 267H300" stroke="white" opacity=".36" fill="none" stroke-width="1.25"/>
+  <path d="M130 194v-13h12m16 0h12v13m0 12v13h-12m-16 0h-12v-13" stroke="#fffcea" opacity=".86" fill="none" stroke-width="2.5"/>
+</svg>

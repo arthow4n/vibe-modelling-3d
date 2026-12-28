@@ -78,6 +78,7 @@ one combination of play. A flexible or worn hinge can behave differently.
 The covered keys retain the 0.76 mm diaphragms and separate rocker
 contacts from the working button trial. The camera rim has 0.85 mm
 nominal clearance around the island, down from 1.35 mm in V4S.
-Check the real island and keys, including the fit when the case is
+Check the [view past the rim and grip](camera.md), the real island
+and the keys, including the fit when the case is
 gripped. The grip still needs checks for deliberate turning, drift,
 assembly and removal. No drop, dust, charging or print claim.

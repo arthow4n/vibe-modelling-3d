@@ -69,6 +69,14 @@ def run():
                 trial(sites, gap=gap, mu=mu)
         for settings in ({"press": 4}, {"gravity_y": 7}, {"gravity_y": -9}, {"ratio": 0.74}):
             trial(sites, **settings)
+    # Same hand relative to the grip. Moving the centre of weight up
+    # screens the cost of moving the control down for the camera.
+    for d in (0.35, 0.55):
+        counts = [trial(data["palm"], gap=d, gravity_y=drop - 1) for drop in (0, 10, 15)]
+        print("Control drop 0, 10, 15", counts)
+        assert counts[0] == 18
+        if d == 0.35:
+            assert counts[-1] < counts[0]
     for edge, sign in (("turn", 1), ("reverse", -1)):
         for gap in (0.15, 0.35, 0.55):
             print(edge, gap, [local_friction(data[edge], sign, gap, f) for f in (0.43, 0.52, 0.74)])
