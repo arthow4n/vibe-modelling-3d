@@ -70,3 +70,30 @@ function landmarks(h) {
 }
 
 export {flesh,patch,landmarks}
+
+// Optional visual continuation past the WebXR wrist cut. The measured
+// landmarks and the original flesh() surface stay unchanged. Use MyoArm's
+// full forearm solids separately for collisions beyond the wrist.
+export function forearm(h,length=145){
+  const ring=[902,903,906,908,910,918,917,913,915,1154,1156,1158,1157,1055,1056,927,929,923,925,920]
+  const {points,faces}=flesh(h)
+  const rim=new Set(ring)
+  const keep=faces.filter(f=>!f.every(i=>rim.has(i)))
+  const addFace=(a,b,c)=>keep.push(h.side==='r'?[a,c,b]:[a,b,c])
+  const root=h.P[1],M=h.M[0]
+  let prev=ring
+  for(const [dy,w] of [[15,1.04],[length,1+length*.0017]]){
+    const row=ring.map(i=>{
+      const [x,y,z]=vertices[i]
+      return points.push(add(root,apply(M,[(x+3)*w-3,y+dy,(z+2)*w-2])))-1
+    })
+    for(let i=0;i<row.length;i++){
+      const j=(i+1)%row.length
+      addFace(prev[i],prev[j],row[i])
+      addFace(row[i],prev[j],row[j])
+    }
+    prev=row
+  }
+  for(let i=2;i<ring.length;i++)addFace(prev[0],prev[i-1],prev[i])
+  return {points,faces:keep}
+}

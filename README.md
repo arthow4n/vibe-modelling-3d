@@ -9,11 +9,10 @@ design, tests it and brings back the views, files and recommendation.
 
 ## On the bench
 
-**Dental travel kit.** [See the loaded case](model/dental_cup/README.md)
-and [compare the grips](model/dental_cup/form.md). Hold the short cup.
-Press and lift. A removable insert holds the handle and cups the toothpaste
-cap. This is a fit study. The [sink tray](model/sink_kit/README.md) is
-rejected. The sunglasses box and phone case follow.
+**Dental travel kit.** The short cup leaves the brush and toothpaste within
+reach. Press the front and lift. Turn the flat seal in the new review to see
+where it would catch. [Digital fit study](model/dental_cup/README.md) ·
+[Grip comparison](model/dental_cup/form.md). Sunglasses and phone case next.
 
 ### Open 3D reviews from a link
 
@@ -22,6 +21,7 @@ Open a model in the browser. Where available, tap a surface and choose
 
 | Review | Subject | What to look for | Views |
 | --- | --- | --- | --- |
+| [A case that stands at the sink](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html) | Dental kit · Unprinted study | Follow both hands through the lift, turn the tube to try a fit and mark an edge for feedback. | [Kit](docs/images/dental/pair.webp) · [Grasp](docs/images/dental/press.webp) · [Lift](docs/images/dental/lift.webp) · [Inside](docs/images/dental/inside.webp) |
 | [Why the tray failed](https://arthow4n.github.io/vibe-modelling-3d/reviews/sink-kit.html) | Dental kit · Rejected | Slide a section through the palm. Compare the full hand with the simpler contact shapes. | [Both hands](docs/images/sink-grip.png) · [Open](docs/images/sink-open.png) · [Packed](docs/images/sink-packed.png) |
 | [The failed recessed lock](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-lock.html#view=drive-06) | Failed print trial | A 13 mm gauge meets the rim. The pink circle tests clearance. The slider positions were imposed, so this replay cannot show a hand driving it. | [Exterior](docs/images/outside.png) · [Section](docs/images/seated.png) |
 | [Lift or tip?](https://arthow4n.github.io/vibe-modelling-3d/reviews/hinge-release.html#view=fixed-02) | Sunglasses case | Two hinge assumptions change which half moves first. Compare the front edge 60 ms after release. | [Stiff hinge](docs/images/fixed.png) · [Free hinge](docs/images/free.png) |

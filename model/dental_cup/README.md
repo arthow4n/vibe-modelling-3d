@@ -1,5 +1,7 @@
 # A travel case that becomes a brush stand
 
+[**Open in 3D**](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html) · [Try the lift](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#open) · [Check the diagonal](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#fit)
+
 **Digital fit study · unprinted.** Keep the head attached. Wrap one hand
 around the dark cup, press the three lines with the thumb and lift the hood
 with the other hand. Keep the cup upright or tilted. At the sink, stand the

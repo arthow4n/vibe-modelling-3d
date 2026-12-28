@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self'">
+<title>Dental travel kit · Upright case and stand</title>
+<meta name="description" content="Press the short cup, lift the hood and keep both items upright. Inspect the hands, soft insert and packing angles. A QIDI Q2C design study.">
+<link rel="stylesheet" href="../objects/product.css">
+<script type="module" src="../objects/dental-ui.mjs"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><span aria-hidden="true">←</span> Workshop</a>
+  <span class="status">Unprinted study</span>
+  <a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/dental_cup">GitHub ↗</a>
+</header>
+<main>
+<section class="product" aria-label="Explore the dental kit">
+  <div class="intro">
+    <small>Dental travel kit</small>
+    <h1>A case that stands at the sink</h1>
+    <p>Keep the brush head attached. Lift the hood with one hand while the other holds both items upright in the cup.</p>
+  </div>
+  <div class="stage">
+    <div class="scene">
+      <canvas tabindex="0" aria-label="Rotate the case with the arrow keys or drag. Tap a surface to mark it. Home resets the view." hidden></canvas>
+      <img id="poster" src="../images/dental/pair.webp" alt="The same kit closed and open, showing the tube and brush handle above the rim">
+      <div id="pin" hidden></div>
+      <svg hidden id="plan" viewBox="-54 -49 108 98" role="img" aria-labelledby="plan-title">
+        <title id="plan-title">Looking down the hood at the toothpaste seal as it passes the two pairs of catches</title>
+        <text y="-39" text-anchor="middle" class="plan-label">BACK</text>
+        <g transform="scale(1 -1)">
+          <rect x="-43" y="-30" width="86" height="60" rx="19" fill="#146067"/>
+          <rect x="-41.72" y="-28.72" width="83.44" height="57.44" rx="17.72" fill="#fffdf8"/>
+          <g id="jaws"></g>
+          <circle cx="19.415" cy="4.37" r="15" fill="#d7e6df" stroke="#146067" stroke-width=".32"/>
+          <circle cx="-18" cy="-1.6" r="15" fill="none" stroke="#a28564" stroke-width=".3" stroke-dasharray="1 1"/>
+          <polygon id="seal" stroke-width=".45" stroke-linejoin="round"/>
+          <circle id="near" r="2" fill="#fff" stroke-width=".95"/>
+        </g>
+        <text x="19.4" y="-3.4" text-anchor="middle">Handle</text>
+        <text y="41" text-anchor="middle" class="plan-label">BUTTON SIDE</text>
+      </svg>
+      <div id="tools" class="tools" hidden>
+        <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset</button>
+      </div>
+    </div>
+    <div class="under">
+      <span id="hint">Closed and loaded · same scale</span>
+      <button hidden id="share">Copy view for chat</button>
+    </div>
+    <div id="message" role="status"></div>
+    <input id="manual" hidden readonly aria-label="Copy this view link manually">
+  </div>
+  <div class="guide">
+    <nav id="steps" aria-label="Kit views" hidden>
+      <a href="#case">Case</a>
+      <a href="#open">Open</a>
+      <a href="#reach">Reach</a>
+      <a href="#fit">Pack</a>
+      <a href="#inside">Inside</a>
+    </nav>
+    <div class="copy">
+      <h2 id="heading">One kit, closed and open</h2>
+      <p id="description">The 114 mm rim leaves about 50 mm of tube and handle to take hold of. The hood fits either way round. Stand it on its closed end once it’s off.</p>
+      <div id="controls" hidden>
+        <div id="travel" hidden>
+          <label for="stroke">Open the case <output for="stroke" id="lift"></output></label>
+          <input type="range" min="0" max="100" step="1" value="0" id="stroke">
+          <div class="actions">
+            <button data-position="12">Press</button><button data-position="36">Clear catch</button><button data-position="100">Lift off</button>
+          </div>
+          <button id="reverse">See the back</button>
+        </div>
+        <div id="angle" hidden>
+          <label for="degrees">Turn the tube <output for="degrees" id="reading"></output></label>
+          <input type="range" min="0" max="180" value="127" step="1" id="degrees">
+          <div class="actions">
+            <button data-angle="0">Across</button><button data-angle="90">Front to back</button><button data-angle="127">Diagonal</button>
+          </div>
+        </div>
+        <div class="actions" id="items" hidden>
+          <button data-item="0">Both</button><button data-item="1">Brush out</button><button data-item="2">Tube out</button><button data-item="3">Empty</button>
+        </div>
+        <div class="actions" id="liner" hidden>
+          <button data-item="0">Loaded</button><button data-item="1">Insert alone</button>
+        </div>
+      </div>
+      <p class="note" id="note">265 × 86 × 60 mm, plus 0.49 mm at the button. Approximate contents. Colours distinguish the two shells.</p>
+    </div>
+    <a class="evidence-link" href="#evidence">What changed and what still needs testing ↓</a>
+  </div>
+</section>
+<section id="evidence">
+  <div class="lead">
+    <small>At the sink</small>
+    <h2>Press low, lift high</h2>
+    <p>Find the three lines with your thumb. Brace the back with your index finger. Press before pulling. Lift straight up until the catches clear, then past the brush head. A tilted cup still needs a free hand for the hood.</p>
+  </div>
+  <div class="sequence">
+    <figure><img loading="lazy" src="../images/dental/press.webp" alt="One whole hand on each half, thumb on the release"><figcaption>Press the front</figcaption></figure>
+    <figure><img loading="lazy" src="../images/dental/back.webp" alt="Finger positions on the smooth back, below the opening"><figcaption>Brace the back</figcaption></figure>
+    <figure><img loading="lazy" src="../images/dental/lift.webp" alt="The upper hand raises the light hood clear of the head"><figcaption>Lift about 18 cm</figcaption></figure>
+  </div>
+  <div class="split">
+    <img loading="lazy" src="../images/dental/inside.webp" alt="The cap sits inside a soft collar. A tall soft sleeve holds the handle.">
+    <div>
+      <small>In the bag</small>
+      <h2>Keep the tube off the bristles</h2>
+      <p>Place the closed cap in the soft seat. Angle the flat seal diagonally across the opening. The broad end stays easy to pick up and the fingers at the base can grip the cap. A pad inside the hood cushions an end impact.</p>
+      <p>Face the bristles toward the button. Take the handle above the switch. Rinse the brush and <a href="https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes">let it dry upright</a> before closing the case.</p>
+    </div>
+  </div>
+  <div class="findings">
+    <small>Design decision</small>
+    <h2>Why this shape?</h2>
+    <div class="columns">
+      <div><h3>Less to coordinate</h3><p>The old <a href="sink-kit.html#palm">side tray</a> needed a counter and a change of grip. The new cup keeps both items together through the lift. The tradeoff is finding a place for the separate hood.</p></div>
+      <div><h3>Fewer ways to get it wrong</h3><p>A <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/form.md">narrower crown</a> can hit the brush if reversed. The straight hood keeps its width in either orientation and saves 24 mm of bag depth over the round sketch.</p></div>
+      <div><h3>Less lining to carry</h3><p>The four solids use about 149 cm³ of modelled material. The old shells and full lining alone used about 265 cm³. There is less cushioning around the tube. Neither number is a measured weight.</p></div>
+    </div>
+  </div>
+  <div id="print" class="print">
+    <small>QIDI Q2C · digital fit study</small>
+    <h2>No print recommendation yet</h2>
+    <p>The shells seat both ways in CAD. A straight lift with the button untouched meets solid material. The printed joint could still spread. The grip, opening force, tube restraint and noise reduction remain untested.</p>
+    <p>The hands illustrate one proposed movement. The turn-the-tube check calculates clearance for a flat 55 × 2 mm seal. Real tubes can twist, lean or fold.</p>
+    <a class="record" href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/dental_cup">CAD source and study notes on GitHub ↗</a>
+  </div>
+</section>
+</main>
+<footer><a href="../">← All models</a><span>Hand geometry from <a href="../objects/myosim-license.txt">MyoSim</a> and <a href="../objects/webxr-license.txt">WebXR</a></span></footer>
+</body>
+</html>

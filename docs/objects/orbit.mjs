@@ -38,14 +38,18 @@ function frame(parts,width,height,eye) {
     span:Math.max(u1-u0,(v1-v0)*width/height)*1.13}
 }
 
-function raster(parts,width,height,eye,{target,span}) {
+function raster(parts,width,height,eye,{target,span},hit) {
   const {view,right,up} = projection(eye)
   const {min,max,ceil,floor} = Math, k = width/span
   const pixels = new Uint8ClampedArray(width*height*4)
   const depth = new Float32Array(width*height).fill(-Infinity)
+  if (hit) Object.assign(hit,{width,height,view,right,up,k,target,depth,
+    owner:new Uint16Array(width*height)})
+  let part=0
   const light = unit(view.map((v,i) => .48*v+.82*up[i]-.42*right[i]))
   const half = unit(light.map((v,i) => v+view[i]))
   for (const {mesh,color,shift=[0,0,0]} of parts) {
+    part++
     const {xyz,indices,normals,screen:p} = prepare(mesh)
     const col = [1,3,5].map(i => parseInt(color.slice(i,i+2),16))
     const q = subtract(target,shift)
@@ -78,6 +82,7 @@ function raster(parts,width,height,eye,{target,span}) {
           const d=z+u*dz+v*dw, id=j*width+i
           if (d<=depth[id]) continue
           depth[id]=d
+          if (hit) hit.owner[id]=part
           const o=4*id
           pixels[o]=red
           pixels[o+1]=green
@@ -92,24 +97,26 @@ function raster(parts,width,height,eye,{target,span}) {
 
 // Named viewpoints may use a still from the same model. Dragging, zooming
 // or moving a part immediately switches to the live geometry.
-function viewer(canvas,poster) {
+function viewer(canvas,poster,{onDraw}={}) {
   let parts=[], zoom=1, azimuth=0, tilt=0, current, pointer, request
+  const hit = onDraw ? {} : null
   const context = canvas.getContext('2d')
   function render(moving=false) {
-    if (!parts.length) return
+    if (!parts.length || canvas.hidden) return
     const scale = moving ? .72 : Math.min(1.7,window.devicePixelRatio || 1)
     const width = Math.min(1550,Math.round((canvas.clientWidth||660)*scale))
     const height = Math.round(width*(canvas.clientHeight||410)/(canvas.clientWidth||660))
     const eye = [Math.sin(azimuth)*Math.cos(tilt),-Math.cos(azimuth)*Math.cos(tilt),Math.sin(tilt)]
     const camera = current.focus ?
-      {target:current.focus.target,span:current.focus.span*Math.max(1,width/height/1.53)} :
+      {target:current.focus.target,span:current.focus.span*Math.max(1,width/height/(current.focus.aspect||1.53))} :
       frame(parts,width,height,eye)
     camera.span /= zoom
     if (canvas.width!==width) canvas.width=width
     if (canvas.height!==height) canvas.height=height
-    const data = raster(parts,width,height,eye,camera)
+    const data = raster(parts,width,height,eye,camera,hit)
     context.putImageData(new ImageData(data,width,height),0,0)
     poster.hidden=true
+    onDraw?.()
   }
   function draw() {
     cancelAnimationFrame(request)
@@ -127,10 +134,14 @@ function viewer(canvas,poster) {
       poster.hidden=false
     } else draw()
   }
-  function show(view) {
+  function show(view, {keepAngle=false, camera=null}={}) {
     current=view
     parts=view.parts
-    reset()
+    if (camera) {
+      [azimuth,tilt,zoom]=camera
+      draw()
+    } else if (keepAngle) draw()
+    else reset()
   }
   function turn(dx,dy) {
     azimuth+=dx
@@ -164,7 +175,37 @@ function viewer(canvas,poster) {
   })
   window.addEventListener('resize',() => { if (poster.hidden) draw() })
   poster.addEventListener('error',draw)
-  return {show,reset,magnify,turn}
+  // Keep the inspection angle across a mechanism stroke. A shared
+  // link can now bring a reader back to this exact side of the object.
+  function camera() {
+    return poster.hidden ? [azimuth,tilt,zoom].map(x=>+x.toFixed(5)) : null
+  }
+  // Only reviews with a marker request the depth buffer. Pixel centres
+  // follow the same orthographic transform as raster(), in assembly mm.
+  function pick(clientX,clientY) {
+    if (!hit) return
+    if (!poster.hidden) render()
+    const {width:w,height:h,target,view,right,up,k,depth,owner}=hit
+    if (!w) return
+    const box=canvas.getBoundingClientRect()
+    const x=Math.floor((clientX-box.left)*w/box.width)
+    const y=Math.floor((clientY-box.top)*h/box.height)
+    const i=y*w+x
+    if (x<0 || y<0 || x>=w || y>=h || !owner[i]) return
+    const point=target.map((a,j)=>+(a+view[j]*depth[i]+
+      (right[j]*(x+.5-w/2)+up[j]*(h/2-y-.5))/k).toFixed(1))
+    return {part:parts[owner[i]-1].name,point}
+  }
+  function project(p) {
+    if (!hit?.width) return
+    const {width:w,height:h,target,right,up,view,k,depth}=hit
+    const q=subtract(p,target)
+    const x=w/2+dot(q,right)*k,y=h/2-dot(q,up)*k
+    // Do not pin a different face after the marked surface turns away.
+    if(depth[Math.floor(y)*w+Math.floor(x)]>dot(q,view)+1.5/k+.15)return
+    return [x/w,y/h]
+  }
+  return {show,reset,magnify,turn,camera,pick,project}
 }
 
 // A named, indexed GLB mesh per visible part. Right-handed Z-up mm to Y-up m.
