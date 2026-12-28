@@ -47,6 +47,10 @@ for(const radius of [7,9]){
     const row=Array.from({length:13},(_,i)=>entry(180+15*i,fold,0,radius,rise))
     console.log(fold,row.map(x=>x??'–').join(' '))
   }
+  // Change the ring alone, holding the original exclusion surfaces.
+  // Compare only first contact on the arc and the exposed side.
+  console.log('Higher axis, head on and broadside',
+    [180,270].map(a=>entry(a,3.6,0,radius,1.35)))
 }
 for(const angle of [180,225,270,300,360]){
   console.log('Minimum fold · azimuth',angle,'offsets −12 to +12 by 4',

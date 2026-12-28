@@ -117,8 +117,26 @@ def soft(layers, y):
     ledge(layers, y)
 
 
+def controls(layers):
+    # Follow the printed walls. Bridge labels alone miss the converging
+    # mic and the narrow unfilled strip inside the rocker rib.
+    def across(z, y, window):
+        swapped = [(b,a,d,c,z,w,t) for a,b,c,d,_,w,t in layers[z]]
+        return [(round(float(lo),3), round(float(hi),3))
+                for lo,hi in sections(swapped, y, window)]
+
+    for z in (5.48, 7.24, 10.44):
+        print(f"Keys Z {z:g} · power, web, rocker ends, rib edges and centre")
+        for y in (28.95, 23.8, .4, 10.4, 4.5, 6.1, 5.4):
+            print(f"Y {y:g}", across(z, y, (37.5,42)))
+    for z in (10.92, 11.08, 11.24, 11.40):
+        print(f"Mic Z {z:g}", across(z, 82.3, (19,31)))
+
+
 if __name__ == "__main__":
     swivel, trial, case = sys.argv[1:]
     petg(read("swivel", swivel))
     soft(read("trial", trial), 0)
-    soft(read("case", case), p.Y)
+    shell = read("case", case)
+    soft(shell, p.Y)
+    controls(shell)

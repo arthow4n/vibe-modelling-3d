@@ -77,10 +77,11 @@ the floor of the axle bearings. Keep the raised bearing blocks pointing
    for the phone. Keep it in place throughout the test.
 4. Push the ring down against both feet. Slide a relaxed fingertip into
    it from several directions without watching or setting the angle.
-   Try again through pocket fabric. Fold and turn separately, then
-   together. Pull gradually in several directions, including at the
-   up-stop. Reject binding, a slipping key, a wrinkling shield, a cracked
-   root or a lip rolling over the flange. Look again after repeated use.
+   Try again inside a pocket with the fabric pressing down on the ring.
+   Fold and turn separately, then together. Pull gradually in several
+   directions, including at the upper stop. Reject binding, a slipping
+   key, a wrinkling shield, a cracked root or a lip rolling over the
+   flange. Look again after repeated use.
 5. On the full case press the camera trim through from inside, broad
    foot towards the phone. Check that the bead clears the opening all
    round. Install the grip and shield as above. Keep the case level
@@ -90,8 +91,9 @@ the floor of the axle bearings. Keep the raised bearing blocks pointing
    the phone over a tray, then lift out the shield and key.
 
 **Keep a second hold over padding until thoroughly tested.** First try
-off-axis pulls with a dummy. A flexible case can peel away from the phone
-even when the bearing stays together. There is no drop or suspension rating.
+off-axis pulls with a [dummy](../pixel_11_pro_xl/README.md). A flexible case
+can peel away from the phone even when the bearing stays together.
+There is no drop or suspension rating.
 
 ## What changes in the pocket
 
@@ -112,6 +114,12 @@ bottom. The hinge moves between 52.4 and 76.4 mm as you turn it. The
 They guided the low, central location.
 
 ## Evidence and print status
+
+For the first pickup trials let the ring fall wherever it will. Put
+the camera end down and bring the middle finger in from the USB end.
+On a miss, note whether the finger met a straight leg, the shaft or
+the curve, and whether the phone slid away. A short sequence of first
+attempts in the usual pocket tells more than a successful staged lift.
 
 | Item | Print report | What still needs trying |
 | --- | --- | --- |

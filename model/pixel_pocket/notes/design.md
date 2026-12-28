@@ -61,6 +61,13 @@ head-on pad can pass underneath all the way to the axle. A negative lever
 pushes the ring towards the feet. **A straight slide cannot be relied on
 from every direction.**
 
+Raising the hinge while flattening the hoop is a poor trade for the
+broader pad. In a ring-only comparison at a similar peak height, a
+1.35 mm higher shaft with a 3.6° resting angle changed the 7 mm pad's
+broadside lever from 0.41 to 1.70. For the 9 mm pad the broadside result
+was still negative (−0.46) and the head-on lever fell from 5.51 to 4.07.
+It would also make the bearing a higher obstacle on the reverse approach.
+
 The [articulated hand](../hands.mjs) follows 20 sampled poses on each
 of four paths. Straight and ±22° approaches include one where the loop
 starts 24° across the finger and the finger sweeps sideways 8 mm. With

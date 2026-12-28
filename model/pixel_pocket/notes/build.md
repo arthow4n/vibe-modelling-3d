@@ -49,6 +49,18 @@ the slits so the pads can move. The two-layer shield measures about
 65.28 mm across its centre on the second layer. The TPU probe requested
 no supports.
 
+The low USB sill leaves the opening unroofed. Across the upper mic at
+Y 82.3 mm, the space between lines narrows from 1.02 mm at Z 10.92 to
+0.38 at Z 11.24, then closes at 11.40. Check for strings at the point.
+
+At Z 7.24, the power pad reaches X 38.97 on the inside, while the
+diaphragm beside it spans 39.54–40.30. The two volume pads are separate.
+In the middle of the rocker rib, the two 0.42 mm paths leave 0.385 mm
+between them. They rejoin at the rib edges and the wall fills across
+the centre at Z 10.44. The rib can be softer than a solid CAD section
+suggests. Try a press near each end with the phone fitted. Check that
+the opposite end stays clear and that both return freely.
+
 These are centred Q2C toolpaths with the [listed profiles](../README.md#print-these-plates).
 Widths use Orca's line metadata and round ends. They cannot establish
 adhesion, actual seam size, layer strength, surface finish or TPU recovery.
