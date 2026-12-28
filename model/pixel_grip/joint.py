@@ -61,6 +61,7 @@ RAIL = 1.30
 LIMIT = 0.45
 OFFSET = 5.0
 DIAL = 5.2
+WEB = 7.80
 
 
 # shallow hourglass held both ways on a single waist
@@ -178,9 +179,9 @@ def rotor(*, stop=True, limit=LIMIT):
 def bridged():
     """Two break points under the heels. Leave the space between the eyes clear."""
     base = rotor()
-    for x in (-7.0, 7.0):
+    for x in (-WEB, WEB):
         web = cq.Workplane("XY", origin=(x, OFFSET, DECK)).box(
-            0.52, 3.0, 2.0, centered=(True, True, False)
+            0.52, 2.90, 2.0, centered=(True, True, False)
         )
         base = base.union(web)
     return base.union(hoop())
@@ -194,9 +195,15 @@ def _skirt(*, fixed):
     # Both sectors have their own rounded skirt and axial landing.
     # The upper sector is joined to the key, over the moving collar.
     limits = GUARD if fixed else PADDLE
-    plate = _arc(16.55 if fixed else 13.45, WIDE, limits, 3.60, DIAL)
+    plate = _arc(16.55 if fixed else 13.45, WIDE, limits, 3.80, DIAL)
     if fixed:
-        plate = plate.union(_arc(12.45, 22.0, limits, 4.2, DIAL))
+        # Break up the long tangential bridges over the rotating collar.
+        # Short radial ribs print a layer before the continuous roof.
+        plate = plate.union(_arc(12.45, 22.0, limits, 4.4, DIAL))
+        ribs = [sector(12.68, 17.0, a - 4, a + 4, 4.20, 4.5).val() for a in range(20, 201, 15)]
+        plate = plate.union(cq.Compound.makeCompound(ribs))
+    else:
+        plate = plate.union(_arc(13.45, RIM, limits, 3.5, 4.0, 0.6))
     rim = _arc(24.55, WIDE, limits, 1.60, 4.6, 0.72).edges("<Z").chamfer(0.13)
     slope = revolved([(23.40, DIAL), (27, DIAL - 0.95), (27, 6), (23.40, 6)])
     return plate.union(rim).cut(slope)

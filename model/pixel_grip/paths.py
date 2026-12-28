@@ -1,0 +1,148 @@
+"""Stroke witnesses in a retained, centred grip_trial slice. Millimetres.
+
+One stroke is one extrusion command. Neither width metadata nor a strand
+over a support shoe establishes how hot PETG will actually bridge.
+"""
+
+import json
+import sys
+from collections import defaultdict
+from hashlib import sha256
+from math import hypot
+from pathlib import Path
+
+import numpy as np
+
+from physical_analysis.manufacturing import orca_linear_paths, section_coverage
+
+
+def collect(run):
+    plate = run / "input.stl"
+    faces = np.fromfile(
+        plate, dtype=[("normal", "<3f4"), ("points", "<9f4"), ("tag", "<u2")], offset=84
+    )
+    vertices = faces["points"].reshape((-1, 3)).astype(float)[:, :2]
+    x, y = 135 - (vertices.min(axis=0) + vertices.max(axis=0)) / 2
+    print("Print origin", x, y)
+    layers = defaultdict(list)
+    for a, b, c, d, z, w, t in orca_linear_paths(run / "plate_1.gcode"):
+        assert not t.startswith(("Support", "Brim"))
+        assert abs(z * 5 - round(z * 5)) < 1e-5
+        layers[round(5 * z)].append((a - x, b - y, c - x, d - y, z, w, t))
+    return layers, x, y
+
+
+def axle(layers):
+    def row(n, at, reverse=False):
+        lines = [(a, b - 41, c, d - 41, z, w, t) for a, b, c, d, z, w, t in layers[n] if b > 5]
+        if reverse:
+            lines = [(b, a, d, c, z, w, t) for a, b, c, d, z, w, t in lines]
+        return section_coverage(lines, x_mm=at, z_mm=n / 5, span_mm=(-18, 18))["intervals_mm"]
+
+    for n in range(23, 33):
+        for x in (-7.8, 7.8):
+            assert any(a < -1.3 and b > 1.3 for a, b in row(n, x))
+    a, b, *_, role = next(p for p in layers[33] if abs(p[0]) < 12 and abs(p[1] - 41) < 1.6)
+    margin = max(min(a - i, j - a) for i, j in row(32, b - 41, True))
+    print("First axle strand, local XY, role and margin", a, b - 41, role, margin)
+    assert margin > 0.15 and abs(abs(a) - 7.8) < 0.09 and role == "Inner wall"
+    for n in (33, 205):
+        print(
+            "Z and longest X overhang command",
+            n / 5,
+            max(abs(p[0] - p[2]) for p in layers[n] if p[-1] == "Overhang wall"),
+        )
+    radial, ends = [], []
+    for n in range(33, 54):
+        for x in (-5.85, -4.35, -2.8, 2.8, 4.35, 5.85):
+            spans = row(n, x)
+            a, b = next((lo, hi) for lo, hi in spans if lo < 0 < hi)
+            radial.extend(
+                [a - max(q for p, q in spans if q < a), min(p for p, q in spans if p > b) - b]
+            )
+    for n in range(56, 62):
+        for y in (-1, 0, 1):
+            spans = row(n, y, True)
+            for k in (-1, 1):
+                intervals = [sorted((k * a, k * b)) for a, b in spans]
+                ends.append(
+                    min(a for a, b in intervals if b > 7)
+                    - max(b for a, b in intervals if 2.2 < b < 6.6)
+                )
+    print("Least transverse gap in eyes and gap at ends", min(radial), min(ends))
+    assert min(radial) > 0.31 and min(ends) > 0.30
+
+
+def clear_span(stroke, lower):
+    # Project all nearby paths under this one bridge onto its centreline.
+    a, b, c, d, *_ = stroke
+    length = hypot(c - a, d - b)
+    ux, uy = (c - a) / length, (d - b) / length
+    xlo, xhi = min(a, c) - 0.6, max(a, c) + 0.6
+    ylo, yhi = min(b, d) - 0.6, max(b, d) + 0.6
+
+    def aligned():
+        for px, py, qx, qy, _, w, t in lower:
+            if min(px, qx) > xhi or max(px, qx) < xlo or min(py, qy) > yhi or max(py, qy) < ylo:
+                continue
+            x, y, u, v = px - a, py - b, qx - a, qy - b
+            yield x * uy - y * ux, x * ux + y * uy, u * uy - v * ux, u * ux + v * uy, 0, w, t
+
+    filled = section_coverage(aligned(), x_mm=0, z_mm=0, span_mm=(0, length))["intervals_mm"]
+    previous = 0
+    worst = 0
+    for start, end in filled:
+        worst = max(worst, start - previous)
+        previous = end
+    return max(worst, length - previous)
+
+
+def bridges(layers):
+    for n in (10, 15, 20, 22, 23):
+        paths = [p for p in layers[n] if (p[1] > 2) == (n != 10) and p[-1] == "Bridge"]
+        if not paths:
+            print("No Bridge role at", n / 5)
+            continue
+
+        def largest(count, n=n, paths=paths):
+            lower = layers[n - 1] + (layers[n - 2] if count == 2 else [])
+            span = 0
+            for p in paths:
+                if hypot(p[0] - p[2], p[1] - p[3]) > span:
+                    span = max(span, clear_span(p, lower))
+            return span
+
+        print(
+            "Bridge Z, longest without a path one and up to two layers below",
+            n / 5,
+            largest(1),
+            largest(2),
+            flush=True,
+        )
+
+
+def check(report):
+    result = json.loads(Path(report).read_text())["slice"]
+    assert result["ok"] and result["placement"] == "center"
+    root = Path(result["kept_run_directory"])
+    stl = Path(__file__).with_name("grip_trial.stl").read_bytes()
+    assert (root / "input.stl").read_bytes() == stl and sha256(stl).hexdigest() == result[
+        "input_sha256"
+    ]
+    assert (
+        sha256((root / "plate_1.gcode").read_bytes()).hexdigest()
+        == result["primary_gcode_sha256"]["plate_1.gcode"]
+    )
+    layers, x, y = collect(root)
+    axle(layers)
+    bridges(layers)
+    probe = [
+        (a - x, b - y, z)
+        for a, b, c, d, z, w, t in orca_linear_paths(root / "support_probe/plate_1.gcode")
+        if t == "Support interface"
+    ]
+    print("Probe interface start coordinates", [(min(i), max(i)) for i in zip(*probe)])
+
+
+if __name__ == "__main__":
+    check(sys.argv[1])

@@ -21,6 +21,7 @@ design, tests it and brings back the views, files and recommendation.
 [85 g fold trial and prototype](model/sunglasses_shell/print.md).
 
 **Pixel case.** Rest a finger on the fixed cover. Sweep the lower notch to remove the grip.
+[Try the grip without the phone](model/pixel_grip/print.md) ·
 [See how the guard works](model/pixel_grip/guard.md) ·
 [See both hands and the risk](model/pixel_grip/handling.md) ·
 [See the case and the corners](model/pixel_grip/case.md) ·
@@ -68,7 +69,7 @@ no separate trial applies. [Status definitions](.agents/skills/cadquery-3d-desig
 | --- | --- | --- | --- | --- |
 | [Upright dental kit](model/dental_cup/README.md) | Unprinted | Unprinted prototype | Check the two grips before making the kit. | [Trial STEP](model/dental_cup/seat_trial.step) · [Trial STL](model/dental_cup/seat_trial.stl) · [Both plates and settings](model/dental_cup/print.md) |
 | [Shallower sunglasses box](model/sunglasses_shell/README.md) | Unprinted | Unprinted prototype | Check first folding and closure before making a full case. Keep E. | [Trial STEP](model/sunglasses_shell/fold_trial.step) · [Full STEP](model/sunglasses_shell/sunglasses_shell.step) · [Both STLs and settings](model/sunglasses_shell/print.md) |
-| [Pixel 11 Pro XL grip](model/pixel_grip/README.md) | N/A | Study | The cover keeps the release away from the reading hand. Check the smaller lugs. | [Guard and key](model/pixel_grip/guard.md) · [Case and hinge](model/pixel_grip/case.md) |
+| [Pixel 11 Pro XL grip](model/pixel_grip/README.md) | Unprinted | Unprinted prototype | Check the guarded release and joint off the phone. | [Grip STEP](model/pixel_grip/grip_trial.step) · [Test seat STEP](model/pixel_grip/seat_trial.step) · [Shell STEP](model/pixel_grip/pixel_case.step) · [STLs and assembly](model/pixel_grip/print.md) |
 | [Sink tray](model/sink_kit/README.md) | No | Rejected | Do not print. Fingers cross the rim and grip post. Needs a counter to open. | [Hands](model/sink_kit/hand-check.mjs) · [Decision](model/sink_kit/README.md#where-the-hands-run-out-of-room) |
 | [Dental travel case](model/dental_travel_case/README.md) | Failed hand trial | On hold | Do not print the inset design. The slider was unusable. The older rotary teeth broke. | [Failure](model/dental_travel_case/notes/inset_mini.md#physical-feedback) · [Credits](model/dental_travel_case/notes/provenance.md) |
 | [Pixel 11 Pro XL case V10](model/pixel_11_pro_xl_case/README.md) | V9 PETG tested | V10 unknown | Check the TPU socket and PETG lock together first. | [Socket STEP](model/pixel_11_pro_xl_case/covered_trial.step) [STL](model/pixel_11_pro_xl_case/covered_trial.stl) · [Lock STEP](model/pixel_11_pro_xl_case/covered_pair.step) [STL](model/pixel_11_pro_xl_case/covered_pair.stl) · [Credits](model/pixel_11_pro_xl_case/README.md#attribution) |
@@ -125,6 +126,7 @@ This is a mixed-license repository. [MIT](LICENSE) is the default for repository
 | [MyoSim hand coordinates](docs/objects/myohand.mjs) | [Apache 2.0](docs/objects/myosim-license.txt) | [MyoArm 0.2.3](https://github.com/MyoHub/myo_sim/blob/0a3e0814f68d01be9bd0700054d759236e1ea951/myo_sim/models/arm/assets/myoarm_r_chain.xml) · Wrist frame, millimetres and reflection for the opposite side |
 | [Integrated MacBook charger holder](model/macbook_charger_holder/) | [CC BY-NC-SA 4.0](model/macbook_charger_holder/LICENSE) | [Original model and modifications](model/macbook_charger_holder/ATTRIBUTION.md) |
 | [TPU damping-box Orca snapshots](model/tpu_damping_box/profiles/) — profile JSONs only | [AGPL-3.0](model/tpu_damping_box/profiles/LICENSE.txt) | [Orca/Qidi sources and changes](model/tpu_damping_box/profiles/ATTRIBUTION.md); model geometry retains the default licence |
+| [Pixel grip PETG and TPU processes](model/pixel_grip/profiles/) — profile JSONs only | [AGPL-3.0](model/dental_cup/profiles/LICENSE.txt) | [Orca/Qidi sources and changes](model/pixel_grip/profiles/README.md) |
 | [Sunglasses case PETG process](model/sunglasses_shell/profiles/) — profile JSON only | [AGPL-3.0](model/dental_cup/profiles/LICENSE.txt) | [Orca/Qidi sources and variable wall setting](model/sunglasses_shell/profiles/README.md) |
 | [Dental stand PETG process](model/dental_cup/profiles/) — profile JSON only | [AGPL-3.0](model/dental_cup/profiles/LICENSE.txt) | [Orca/Qidi sources and solid-fill changes](model/dental_cup/profiles/ATTRIBUTION.md) |
 | [Dental TPU Orca processes](model/dental_travel_case_liner/profiles/) — profile JSON only | [AGPL-3.0](model/dental_travel_case_liner/profiles/LICENSE.txt) | [Source and layer-height changes](model/dental_travel_case_liner/profiles/ATTRIBUTION.md); liner geometry retains the default licence |

@@ -1,6 +1,13 @@
 # A detachable grip for the Pixel 11 Pro XL
 
-**Guarded grip study · unprinted. No print files released yet.** Scoop up the end of the
+**Unprinted prototype · [Print and assembly](print.md) · [What the slice exposed](paths.md)**
+
+Start off the phone with the [22 g PETG mechanism](grip_trial.step)
+and then the [8 g TPU seat](seat_trial.step). The [complete case](pixel_case.step)
+uses the same PETG parts. The grip still needs checks for ease of opening,
+play, strength and drift when unloaded. Keep the working case.
+
+Scoop up the end of the
 folded loop near the charging port. Turn the loop to suit either hand. To remove the
 grip, keep the phone in the other palm, press into the notch, sweep right
 and lift the grip off by the loop.
