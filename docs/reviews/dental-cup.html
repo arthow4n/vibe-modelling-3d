@@ -34,12 +34,12 @@
           <rect x="-43" y="-30" width="86" height="60" rx="19" fill="#146067"/>
           <rect x="-41.72" y="-28.72" width="83.44" height="57.44" rx="17.72" fill="#fffdf8"/>
           <g id="jaws"></g>
-          <circle cx="19.415" cy="4.37" r="15" fill="#d7e6df" stroke="#146067" stroke-width=".32"/>
+          <circle cx="18.87" cy="3.76" r="5.5" fill="#d7e6df" stroke="#146067" stroke-width=".32"/>
           <circle cx="-18" cy="-1.6" r="15" fill="none" stroke="#a28564" stroke-width=".3" stroke-dasharray="1 1"/>
           <polygon id="seal" stroke-width=".45" stroke-linejoin="round"/>
           <circle id="near" r="2" fill="#fff" stroke-width=".95"/>
         </g>
-        <text x="19.4" y="-3.4" text-anchor="middle">Handle</text>
+        <text x="18.87" y="7" text-anchor="middle">Neck</text>
         <text y="41" text-anchor="middle" class="plan-label">BUTTON SIDE</text>
       </svg>
       <div id="tools" class="tools" hidden>
@@ -63,13 +63,13 @@
     </nav>
     <div class="copy">
       <h2 id="heading">One kit, closed and open</h2>
-      <p id="description">The 114 mm rim leaves about 50 mm of tube and handle to take hold of. The hood fits either way round. Stand it on its closed end once it’s off.</p>
+      <p id="description">The 119 mm rim leaves about 50 mm of handle and 79 mm of full tube to hold. The hood fits either way round. Stand it on its closed end once it’s off.</p>
       <div id="controls" hidden>
         <div id="travel" hidden>
           <label for="stroke">Open the case <output for="stroke" id="lift"></output></label>
-          <input type="range" min="0" max="100" step="1" value="0" id="stroke">
+          <input type="range" min="-20" max="100" step="1" value="0" id="stroke">
           <div class="actions">
-            <button data-position="12">Press</button><button data-position="36">Clear catch</button><button data-position="100">Lift off</button>
+            <button data-position="-20">Hold</button><button data-position="12">Press</button><button data-position="36">Clear catch</button><button data-position="100">Lift off</button>
           </div>
           <button id="reverse">See the back</button>
         </div>
@@ -79,9 +79,17 @@
           <div class="actions">
             <button data-angle="0">Across</button><button data-angle="90">Front to back</button><button data-angle="127">Diagonal</button>
           </div>
+          <label class="width"><input id="wide" type="checkbox"> Try a wider 62 mm seal</label>
         </div>
         <div class="actions" id="items" hidden>
-          <button data-item="0">Both</button><button data-item="1">Brush out</button><button data-item="2">Tube out</button><button data-item="3">Empty</button>
+          <button data-item="0">Both</button><button data-item="1">Take brush</button><button data-item="2">Take tube</button><button data-item="3">Empty</button>
+        </div>
+        <div id="removal" hidden>
+          <label for="pickup">Take it out <output for="pickup" id="taken"></output></label>
+          <input type="range" min="-40" max="125" step="1" value="0" id="pickup">
+          <div class="actions">
+            <button data-take="-40">Approach</button><button data-take="0">Grasp</button><button data-take="125">Lift out</button>
+          </div>
         </div>
         <div class="actions" id="liner" hidden>
           <button data-item="0">Loaded</button><button data-item="1">Insert alone</button>
@@ -108,8 +116,18 @@
     <div>
       <small>In the bag</small>
       <h2>Keep the tube off the bristles</h2>
-      <p>Place the closed cap in the soft seat. Angle the flat seal diagonally across the opening. The broad end stays easy to pick up and the fingers at the base can grip the cap. A pad inside the hood cushions an end impact.</p>
+      <p>Place the closed cap in the raised seat. Turn the flat end diagonally. The tube stays within reach even as you use it up. Six soft fingers bear on the cap. A pad inside the hood cushions an end impact.</p>
       <p>Face the bristles toward the button. Take the handle above the switch. Rinse the brush and <a href="https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes">let it dry upright</a> before closing the case.</p>
+    </div>
+  </div>
+  <div class="compare">
+    <div><small>Within reach</small>
+      <h2>Lift the tube, leave the switch alone</h2>
+      <p>The first version left only the narrow top of the tube to pinch. Raising the cap by 34 mm puts more of the tube in your hand. Hold the cup to free the cap. For the brush, rest the cup on its flat base and take hold just above the switch.</p>
+    </div>
+    <div class="pickers">
+      <figure><img loading="lazy" src="../images/dental/tube.webp" alt="One hand steadies the cup as the other takes the tube above the rim"><figcaption><a href="#reach&amp;at=2">Try taking the tube ↑</a></figcaption></figure>
+      <figure><img loading="lazy" src="../images/dental/brush.webp" alt="Fingers reaching around the handle above the power button"><figcaption><a href="#reach&amp;at=1">Try taking the brush ↑</a></figcaption></figure>
     </div>
   </div>
   <div class="findings">
@@ -118,14 +136,14 @@
     <div class="columns">
       <div><h3>Less to coordinate</h3><p>The old <a href="sink-kit.html#palm">side tray</a> needed a counter and a change of grip. The new cup keeps both items together through the lift. The tradeoff is finding a place for the separate hood.</p></div>
       <div><h3>Fewer ways to get it wrong</h3><p>A <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/form.md">narrower crown</a> can hit the brush if reversed. The straight hood keeps its width in either orientation and saves 24 mm of bag depth over the round sketch.</p></div>
-      <div><h3>Less lining to carry</h3><p>The four solids use about 149 cm³ of modelled material. The old shells and full lining alone used about 265 cm³. There is less cushioning around the tube. Neither number is a measured weight.</p></div>
+      <div><h3>Less lining to carry</h3><p>The four solids use about 157 cm³ of modelled material. The old shells and full lining alone used about 265 cm³. There is less cushioning around the tube. Neither number is a measured weight.</p></div>
     </div>
   </div>
   <div id="print" class="print">
     <small>QIDI Q2C · digital fit study</small>
     <h2>No print recommendation yet</h2>
-    <p>The shells seat both ways in CAD. A straight lift with the button untouched meets solid material. The printed joint could still spread. The grip, opening force, tube restraint and noise reduction remain untested.</p>
-    <p>The hands illustrate one proposed movement. The turn-the-tube check calculates clearance for a flat 55 × 2 mm seal. Real tubes can twist, lean or fold.</p>
+    <p>The shells seat both ways in CAD. The <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/lap.md">longer guide</a> cuts estimated rocking from 2.8° to 1.6° in one lift calculation. The printed joint could still spread. The grip, opening force, tube restraint and noise reduction remain untested.</p>
+    <p>The hands illustrate one proposed movement. The packing check calculates clearance for a flat 2 mm thick seal at two widths. Real tubes can twist, lean or fold.</p>
     <a class="record" href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/dental_cup">CAD source and study notes on GitHub ↗</a>
   </div>
 </section>

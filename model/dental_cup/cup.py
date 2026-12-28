@@ -6,8 +6,8 @@ from model.dental_travel_case.m1_design import rounded_wire
 
 W, D, R, H = 86.0, 60.0, 19.0, 265.0
 WALL, FLOOR = 1.28, 1.6
-SEAM, RIM, SEAT = 89.0, 114.0, 0.2
-PLAY = 0.32
+SEAM, RIM, SEAT = 89.0, 119.0, 0.2
+PLAY = 0.22
 LAP = WALL + PLAY
 KEY = 15.75
 ROOT, PRESS, FORK, TIP = 29.0, 69.0, 96.0, 112.6
@@ -243,6 +243,8 @@ def body(weld=True):
         )
     )
     base = sides.fillet(0.32)
+    # Both sides of the short cup remain touch surfaces with the lid off.
+    base = base.edges(">Z").fillet(0.24)
     if not weld:
         return base
     joined = base.union(latch())

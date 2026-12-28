@@ -7,6 +7,9 @@ import {forearm} from './palm.mjs'
 const lower={"side":"r","q":[0,0,0,0.0464206,0.6220233,-0.3644652,0.0959348,0.4419071,0.0641498,0.5394484,0.3301952,0.516873,-0.0579408,0.6602103,0.0329628,0.3532596,-0.1211564,0.8222992,0.0302524,0.03,-0.1769772,0.8574556,0.2084501],"R":[[0.0913734,-0.3249065,0.9413218],[0.3954084,-0.855726,-0.3337443],[0.9139492,0.4027019,0.0502801]],"wrist":[94.1131433,-58.2797469,0.1719718]}
 const upper={"side":"l","q":[0,0,0,0.0463983,0.6849826,-0.3699911,0.1324559,0.4422642,-0.0156462,0.7448805,0.1982061,0.5583507,-0.1141734,0.6453492,0.0772578,0.4721436,-0.2394574,0.6529678,0.0360364,0.0250541,-0.251799,0.8306089,0.2547804],"R":[[0.0364,-0.2920024,0.9557247],[-0.4208016,-0.8719179,-0.2503702],[0.9064221,-0.393057,-0.1546129]],"wrist":[-93.9107553,-58.7798392,127]}
 
+const brushHand={"side":"r","R":[[-0.6601572,-0.137578,0.7384205],[0.3231607,-0.9394679,0.1138738],[0.6780558,0.3138031,0.6646562]],"wrist":[116.6482122,-60.1174977,171.0507705],"q":[0,0,0,-0.413978,0.5523012,-0.0852597,0.418332,0.9796297,0.2418364,0.4319103,0.018,0.7802166,-0.0405193,0.6014221,0.5214328,0.5318488,-0.0861386,1.127933,0.6284484,0.5745613,-0.1345764,1.0938468,0.5227467]}
+const tubeHand={"side":"l","R":[[0.490758,-0.0737445,0.8681695],[-0.536264,-0.8108905,0.2342597],[0.686715,-0.5805329,-0.4374975]],"wrist":[-123.8479572,-35.0572701,168.3305252],"q":[0,0,0,-0.3467956,0.6846816,-0.034922,0.3683985,0.9547142,0.2031389,0.6658681,0.0418909,0.516873,-0.0579408,0.6602103,0.0329628,0.3532596,-0.1411564,0.8222992,0.0302524,0.03,-0.1969772,0.8574556,0.2084501]}
+
 function rr(rows,n=12){
  let points=[],faces=[]
  const count=n*4
@@ -28,7 +31,7 @@ export function contents(angle=127,diameter=30,height=160,brushX=22,brushY=7.3){
  const brush=(z,x,y)=>[brushX+x-1.5*(z+2)/94,brushY+y-1.7*(z+2)/94,z+3.6]
  const tube=(z,x,y)=>{
    const a=angle*Math.PI/180
-   return [-18+x*Math.cos(a)-y*Math.sin(a),-1.6+x*Math.sin(a)+y*Math.cos(a),z+3.6]
+   return [-18+x*Math.cos(a)-y*Math.sin(a),-1.6+x*Math.sin(a)+y*Math.cos(a),z+37.6]
  }
  const out=[]
  function part(name,mesh,color,frame,kind){
@@ -52,13 +55,34 @@ export function contents(angle=127,diameter=30,height=160,brushX=22,brushY=7.3){
 
 // Both hands are independently posed on the finished section. The 4.7 N
 // reference case uses a 1.43 mm press. The hood lift is prescribed.
-export function grasp(press=0, lift=0) {
+export function grasp(press=0, lift=0,approach=0) {
   function pose({q,R,side,wrist},dz,delta) {
     const angles=q.slice()
-    angles[4]-=delta
-    return hand(side,angles,R,[wrist[0],wrist[1],wrist[2]+dz])
+    if(side==='r'){
+      // Keep the tip clear of the fixed wall while rolling the pad in.
+      angles[3]-=.032
+      angles[4]-=delta
+      angles[5]+=.0064
+      angles[6]+=.21
+    }
+    const pos=[wrist[0],wrist[1],wrist[2]+dz]
+    if(side==='l'&&approach>0){
+      const open=Math.min(1,approach*4),d=Math.max(0,(approach-.26)/.74)
+      angles[3]+=.018*open
+      angles[4]+=.08*open
+      angles[5]+=.124*open
+      for(const j of [7,11,15,19]){
+        angles[j]-=Math.min(.16,q[j]-.015)*open
+        angles[j+2]-=.16*open
+        angles[j+3]-=Math.min(.08,q[j+3]-.01)*open
+      }
+      pos[0]-=52*d
+      pos[1]-=17*d
+      pos[2]+=8*d
+    }
+    return hand(side,angles,R,pos)
   }
-  return [pose(lower,0,.0048+.0368*press),pose(upper,lift,0)]
+  return [pose(lower,0,.00195+.03025*press),pose(upper,lift,0)]
 }
 
 function bent(leaf,fraction) {
@@ -89,8 +113,27 @@ const at=(items,shift)=>items.map(p=>({...p,shift}))
 const tube=p=>['cap','paste','seal'].includes(p.name)
 
 export function stroke(value) {
-  return {press:Math.min(value/12,1),
+  return {press:Math.max(0,Math.min(value/12,1)),approach:Math.max(0,-value/20),
     lift:value<=12 ? 0 : value<36 ? value-12 : 24+159*(value-36)/64}
+}
+
+// Negative travel approaches with open fingers. Positive travel lifts
+// the hand and the item together. These poses illustrate a proposed action.
+export function pickup(isTube,travel=0) {
+  const grip=isTube?tubeHand:brushHand
+  const p=Math.max(0,-travel/40),open=Math.min(1,p*6)
+  const approach=Math.max(0,(p-.16)/.84)
+  const lift=Math.max(0,travel)
+  const shift=isTube?[0,0,lift]:[-1.5*lift/94,-1.7*lift/94,lift]
+  const lead=isTube?[-45,4,49]:[52,-16,19]
+  const wrist=grip.wrist.map((v,j)=>v+shift[j]+approach*lead[j])
+  const q=grip.q.slice()
+  q[4]+=(isTube?.068:.102)*open
+  q[7]-=.111*open
+  q[9]-=.064*open
+  q[5]+=.057*open
+  return {moving:hand(grip.side,q,grip.R,wrist),shift,
+    held:isTube?grasp()[0]:null}
 }
 
 export function scenes(meshes) {
@@ -100,36 +143,47 @@ export function scenes(meshes) {
   const cover=[cad('lid'),cad('pad')]
   const load=contents()
   const main=[cad('base'),cad('boot')]
-  return (key,value)=>{
+  return (key,value,travel=0)=>{
     let parts,eye,target,span,aspect,still
     if(key==='open') {
-      const {press,lift}=stroke(value)
-      const [a,b]=grasp(press,lift)
+      const {press,lift,approach}=stroke(value)
+      const [a,b]=grasp(press,lift,approach)
       parts=[cad('fixed'),cad('leaf',bent(meshes.leaf,press)),cad('boot'),...load,
         ...at(cover,[0,0,lift]),{name:'cup hand',mesh:forearm(a,225),color:'#cb9169'},
         {name:'lifting hand',mesh:forearm(b,225),color:'#cb9169'}]
       eye=[.12,-1,.27]
       target=[0,-4,115+lift*.53]
       span=304+lift*.70
-      aspect=.91
+      aspect=value===100?925/1130:.91
       if(value===0)still='press'
       if(value===100)still='lift'
     } else if(key==='reach') {
-      const take=p=>value===1 ? !tube(p) : value===2&&tube(p)
-      const kept=load.filter(p=>!take(p))
-      parts=[...main,...(value===3?[]:kept)]
-      eye=[-.55,-1,value===3?1.67:.66]
-      target=value===3?[0,0,66]:[-4,0,131]
-      span=value===3?164:193
-      aspect=1.08
-      still=['reach',null,null,'empty'][value]
+      if(value===1||value===2){
+        const isTube=value===2
+        const {moving,held,shift}=pickup(isTube,travel)
+        const lifted=load.map(p=>tube(p)===isTube?{...p,shift}:p)
+        parts=[...main,...lifted,{name:'taking hand',mesh:forearm(moving,225),color:'#cb9169'}]
+        if(held)parts.push({name:'cup hand',mesh:forearm(held,225),color:'#cb9169'})
+        eye=isTube?[.25,-1,.3]:[-.17,-1,.32]
+        target=[0,0,125+.53*Math.max(0,travel)]
+        span=315+.75*Math.max(0,travel)
+        aspect=.97
+        if(travel===0)still=isTube?'tube':'brush'
+      } else {
+        parts=[...main,...(value===3?[]:load)]
+        eye=value===3?[.25,-1,1.67]:[-.55,-1,.66]
+        target=value===3?[0,0,68]:[-1,0,125]
+        span=value===3?164:232
+        aspect=value===3?880/847:880/1100
+        still=value===3?'empty':'reach'
+      }
     } else if(key==='inside') {
       const items=value===0 ? load:[]
       parts=[cad('boot'),...items]
-      eye=[.36,-1,value===0?.41:.8]
+      eye=value===0?[.36,-1,.41]:[-.24,-1,.79]
       target=[0,0,value===0?90:42]
-      span=value===0?176:145
-      aspect=value===0?.82:1
+      span=value===0?180:145
+      aspect=value===0?.73:780/775
       still=value===0?'inside':'insert'
     } else {
       const group=(list,d,angle)=>list.map(p=>{
@@ -151,11 +205,12 @@ export function scenes(meshes) {
 // catches have these full projections at the opening. Model a straight
 // 55 × 2 mm crimp; its end is 160 mm above the seated cap.
 export const jaws=[-1,1].flatMap(f=>[-1,1].map(s=>[f*(15.75+s*7.825),-f*27.92]))
-export function passage(degrees) {
+export function passage(degrees,width=55) {
   const {abs,sin,cos,min,max,hypot}=Math
   const a=degrees*Math.PI/180
   const point=(x,y)=>[-18+x*cos(a)-y*sin(a),-1.6+x*sin(a)+y*cos(a)]
-  const corners=[[-27.5,1],[27.5,1],[27.5,-1],[-27.5,-1]].map(p=>point(...p))
+  const half=width/2
+  const corners=[[-half,1],[half,1],[half,-1],[-half,-1]].map(p=>point(...p))
   function rect(x,y,w,d,r=0) {
     const u=abs(x)-w+r,v=abs(y)-d+r
     return hypot(max(0,u),max(0,v))+min(0,max(u,v))-r
@@ -164,18 +219,18 @@ export function passage(degrees) {
   function test(p) {
     const [x,y]=p
     const scores=[-rect(x,y,41.72,28.72,17.72),
-      hypot(x-(22-162*1.5/94),y-(7.3-162*1.7/94))-15,
+      hypot(x-(22-196*1.5/94),y-(7.3-196*1.7/94))-5.5,
       ...jaws.map(([u,v])=>rect(x-u,y-v,3.225,2.08))]
     const g=min(...scores)
     if(g<gap) {
       at=p
       gap=g
-      limit=['hood','handle','catch','catch','catch','catch'][scores.indexOf(g)]
+      limit=['hood','neck','catch','catch','catch','catch'][scores.indexOf(g)]
     }
   }
   for(const s of [-1,1]){
-    for(let i=-550;i<=550;i++)test(point(i/20,s))
-    for(let i=-19;i<=19;i++)test(point(s*27.5,i/20))
+    for(let i=-width*10;i<=width*10;i++)test(point(i/20,s))
+    for(let i=-19;i<=19;i++)test(point(s*half,i/20))
   }
   return {gap,at,limit,corners}
 }

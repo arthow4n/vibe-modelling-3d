@@ -14,6 +14,7 @@ TOP = 94.0
 OUT = BORE + TOTAL
 EDGE = 5.52
 FLARE = 0.91
+LIFT = 34.0
 
 
 def centre(z):
@@ -84,6 +85,30 @@ def sleeve():
     return rim.chamfer(1.0).cut(wall_air())
 
 
+def stand():
+    """Open under the cap so a rinsed insert can empty on either side."""
+    x, y = TOOTH
+    z = TOTAL + LIFT
+    profile = [
+        (14.2, TOTAL - 0.2),
+        (16.0, TOTAL - 0.2),
+        (16.0, z - 4.8),
+        (18.0, z - 2.0),
+        (18.0, z),
+        (11.2, z),
+        (11.2, z - 1.6),
+        (14.2, z - 5.8),
+    ]
+    bell = cq.Workplane("XZ", origin=(x, y, 0)).polyline(profile).close().revolve()
+    window = (
+        cq.Workplane("XZ", origin=(x, y + 21, 0))
+        .polyline([(-9, 0), (9, 0), (9, 16), (0, 26), (-9, 16)])
+        .close()
+        .extrude(42)
+    )
+    return bell.cut(window.edges("|Y").fillet(2.5))
+
+
 def seat():
     x, y = TOOTH
     profile = [
@@ -97,7 +122,7 @@ def seat():
         (14.55, 8.5),
     ]
     tooth = cq.Workplane("XZ", origin=(x, y, 0)).polyline(profile).close().revolve(45)
-    tooth = tooth.edges(">Z").fillet(0.48)
+    tooth = tooth.edges(">Z").fillet(0.48).translate((0, 0, LIFT))
     return cq.Workplane(
         obj=cq.Compound.makeCompound(
             [tooth.val().rotate((x, y, 0), (x, y, 1), i * 60 + 7.5) for i in range(6)]
@@ -107,7 +132,7 @@ def seat():
 
 @cache
 def insert():
-    return foot(False).union(sleeve()).union(seat())
+    return foot(False).union(sleeve()).union(stand()).union(seat())
 
 
 def layout():

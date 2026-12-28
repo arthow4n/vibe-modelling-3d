@@ -57,6 +57,15 @@ p+p{margin-top:14px}
 label{display:flex;justify-content:space-between;font-size:.94rem;font-weight:630;gap:8px}
 output{color:var(--accent);font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;margin:1px 0 5px;height:36px;accent-color:var(--accent);cursor:pointer}
+.width{display:inline-flex;align-items:center;font-size:.88rem;margin-top:12px;cursor:pointer}
+.width input{width:20px;height:20px;accent-color:var(--accent)}
+#removal{margin-top:13px}
+.compare{margin-top:54px}
+.compare p{max-width:70ch}
+.pickers{margin-top:25px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pickers figure{background:var(--panel);overflow:hidden;border-radius:16px}
+.pickers img{display:block;width:100%;height:min(48vw,412px);object-fit:contain}
+.pickers figcaption{text-align:center}
 #evidence{border-top:1px solid var(--line);padding-top:47px;margin:50px 0}
 #evidence small{display:block;margin:0 0 10px}
 .lead p{max-width:75ch}
@@ -94,7 +103,7 @@ figcaption{padding:12px 16px 16px;color:var(--ink);font-weight:640;font-size:.95
   #evidence{margin-top:28px;padding-top:28px}
   figcaption{font-size:.81rem;padding:7px 9px 12px}
   .tools{right:7px;bottom:7px}
-  .split,.print,.findings{margin-top:34px}
+  .split,.print,.findings,.compare{margin-top:34px}
   .columns{grid-template-columns:1fr;gap:27px}
 }
 @media(max-width:560px){

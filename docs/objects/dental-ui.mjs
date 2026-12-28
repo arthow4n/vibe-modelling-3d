@@ -13,22 +13,24 @@ const descriptions={
     'Press the three lines with your thumb. Keep hold of both halves as the hood slides past the catch. Lift until you can see the bristles.',
     'Illustrated motion with one reference pair of hands. The press travels about 1.4 mm in a beam estimate. The lift and the poses are prescribed.'],
   reach:['Take either item',
-    'Take the brush above the switch, or pinch the broad end of the tube. Set the hood on its flat end. Both items stay within reach while the cup stands open.',
+    'Set the hood on its closed end. Choose an item below to see how to take it from the cup.',
     'The brush and full tube are approximate. A very short or rolled-up tube will sit deeper.'],
   fit:['Angle the flat seal',
-    'Look down through the hood. Turn the 55 mm seal past the handle and the four dark catches. The outlined dot follows the tightest spot.',
-    'The circle shows where the cap sits below. This checks only the straight seal passing the mouth with both items centred in their seats.'],
+    'Look down through the hood. The dot marks the closest point on the flat seal. Turn it to miss the wall and the four catches.',
+    'The dashed circle shows the cap below. This checks a 2 mm thick seal passing the hood mouth with both items centred. Other sections can have less room.'],
   inside:['Soft where the load lands',
     'The high sleeve supports the handle. Six flexible fingers cup the closed cap so it has less room to slide toward the head.',
     'The shell is hidden. The seat is shown relaxed, with 0.45 mm of intended flex per side for a round 30 mm cap. Grip on a real cap is unknown.']
 }
 
-let view,build,key='case',value=0,marker=null,rear=false,down=null
+let view,build,key='case',value=0,travel=0,wide=false,marker=null,rear=false,down=null
 const msg=$('message')
-function cameraText() {
+function cameraText(withCamera=true) {
   const params=new URLSearchParams()
   if(value!==defaults[key])params.set('at',value)
-  if(key!=='fit') {
+  if(key==='reach'&&travel)params.set('take',travel)
+  if(key==='fit'&&wide)params.set('width',62)
+  if(withCamera&&key!=='fit') {
     const pose=view.camera()
     if(pose)params.set('eye',pose.join(','))
     if(rear&&!pose)params.set('back','1')
@@ -54,9 +56,10 @@ function highlight(node,selected) {
   node.setAttribute('aria-pressed',String(selected))
 }
 function plan() {
-  const result=passage(value)
+  const result=passage(value,wide?62:55)
+  $('wide').checked=wide
   const {gap,at,limit,corners}=result
-  const stop=gap<-.03,close=gap<1
+  const stop=gap<-.05,close=gap<1
   const tone=stop?'#b73d22':close?'#926213':'#106051'
   $('seal').setAttribute('points',corners.map(p=>[p[0],p[1]].join(',')).join(' '))
   $('seal').setAttribute('fill',stop?'#ff957e':'#ffb762')
@@ -64,7 +67,7 @@ function plan() {
   $('near').setAttribute('cx',at[0])
   $('near').setAttribute('cy',at[1])
   $('near').setAttribute('stroke',tone)
-  $('reading').textContent=value+'°'
+  $('reading').textContent=(wide?'62':'55')+' mm · '+value+'°'
   $('degrees').value=value
   const amount=Math.abs(gap).toFixed(1)+' mm'
   const reading=stop?'Overlaps the '+limit+' by '+amount:gap<.05?'At the '+limit:amount+' to the '+limit
@@ -85,13 +88,26 @@ function draw({keep=false,angle=null}={}) {
     plan()
     return
   }
-  const scene=build(key,value)
+  const scene=build(key,value,travel)
+  if(key==='reach') {
+    const take=value===1||value===2
+    $('removal').hidden=!take
+    $('heading').textContent=[descriptions.reach[0],'Above the switch','Steady the cup','Two separate seats'][value]
+    $('description').textContent=[descriptions.reach[1],
+      'Rest the cup on the counter. Take the exposed handle and lift along the sleeve.',
+      'Keep the cup raised in one hand. Take the broad part of the tube and pull up to free the cap.',
+      'The sleeve guides the brush. The six soft fingers guide the cap. Pull up on the sleeve to remove the insert for cleaning.'][value]
+    $('note').textContent=take?'Posed reach and lift. The tube, switch and brush are approximate. Real grip and extraction forces are unknown.':descriptions.reach[2]
+    $('pickup').value=travel
+    $('taken').textContent=travel<0?'Reaching':travel===0?'At grip':travel+' mm lift'
+    document.querySelectorAll('[data-take]').forEach(n=>highlight(n,+n.dataset.take===travel))
+  }
   if(key==='open') {
     const {press,lift}=stroke(value)
     $('stroke').value=value
-    $('lift').textContent=value<=12?(press*1.43).toFixed(1)+' mm press':Math.round(lift)+' mm lift'
-    $('heading').textContent=value<12?'Press first, then lift':value<36?'Keep the button in':value<98?'Lift past the brush':'Both items stay in the cup'
-    $('description').textContent=value<12?descriptions.open[1]:value<36?
+    $('lift').textContent=value<0?'Reaching':value<=12?(press*1.43).toFixed(1)+' mm press':Math.round(lift)+' mm lift'
+    $('heading').textContent=value<0?'Hold the lower cup':value<12?'Press first, then lift':value<36?'Keep the button in':value<98?'Lift past the brush':'Both items stay in the cup'
+    $('description').textContent=value<0?'Keep one hand on the short end. Wrap the other hand around the hood.':value<12?descriptions.open[1]:value<36?
       'Move the hood straight up. Your other hand stays below the seam, away from the moving edge.':
       value<98?'The catches have passed. Keep the hood in line with the brush until the bristles are clear.':
       'Put the hood aside. At the sink, turn it over and stand it on its closed end.'
@@ -107,11 +123,18 @@ function draw({keep=false,angle=null}={}) {
   view.show(scene,{keepAngle:keep,camera:angle})
 }
 function change(n,keep=true) {
-  value=Math.max(0,Math.min(limits[key],Math.round(n)))
+  value=Math.max(key==='open'?-20:0,Math.min(limits[key],Math.round(n)))
+  travel=0
   clear()
   const preserve=keep&&key==='open'&&!!view.camera()
   draw({keep:preserve})
-  history.replaceState(null,'','#'+key+(value===defaults[key]?'':'&at='+value))
+  history.replaceState(null,'',cameraText(false))
+}
+function take(position) {
+  travel=position
+  clear()
+  draw({keep:!!view.camera()})
+  history.replaceState(null,'',cameraText(false))
 }
 function vector(text) {
   if(!text)return
@@ -124,7 +147,10 @@ function route() {
   const params=new URLSearchParams(parts.join('&'))
   key=keys.includes(page)?page:'case'
   const at=Number(params.get('at'))
-  value=params.has('at')&&Number.isInteger(at)&&at>=0&&at<=limits[key]?at:defaults[key]
+  value=params.has('at')&&Number.isInteger(at)&&at>=(key==='open'?-20:0)&&at<=limits[key]?at:defaults[key]
+  const distance=Number(params.get('take'))
+  travel=key==='reach'&&(value===1||value===2)&&Number.isInteger(distance)&&distance>=-40&&distance<=125?distance:0
+  wide=key==='fit'&&params.get('width')==='62'
   let angle=vector(params.get('eye'))
   if(angle&&(Math.abs(angle[1])>1.571||angle[2]<.6||angle[2]>3))angle=null
   rear=key==='open'&&params.has('back')
@@ -141,6 +167,7 @@ function route() {
   $('travel').hidden=key!=='open'
   $('angle').hidden=key!=='fit'
   $('items').hidden=key!=='reach'
+  $('removal').hidden=key!=='reach'||(value!==1&&value!==2)
   $('liner').hidden=key!=='inside'
   const point=vector(params.get('mark'))
   if(point&&angle&&key!=='fit') {
@@ -177,6 +204,12 @@ function start(data) {
   for(const n of document.querySelectorAll('[data-position]'))n.onclick=()=>change(+n.dataset.position)
   for(const n of document.querySelectorAll('[data-angle]'))n.onclick=()=>change(+n.dataset.angle)
   for(const n of document.querySelectorAll('[data-item]'))n.onclick=()=>change(+n.dataset.item)
+  for(const n of document.querySelectorAll('[data-take]'))n.onclick=()=>take(+n.dataset.take)
+  $('pickup').oninput=e=>take(+e.target.value)
+  $('wide').onchange=e=>{wide=e.target.checked;change(value)}
+  for(const link of document.querySelectorAll('.pickers a')){
+    link.onclick=()=>document.querySelector('.product').scrollIntoView()
+  }
   $('stroke').oninput=e=>change(+e.target.value)
   $('degrees').oninput=e=>change(+e.target.value)
   $('reverse').onclick=()=>{clear();rear=!rear;draw()}

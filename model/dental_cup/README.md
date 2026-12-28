@@ -13,8 +13,8 @@ hood on its closed end. Both items stay within reach.
 | --- | --- | --- |
 | ![Lower thumb on the pad](../../docs/images/dental/press.webp) | ![Index finger bracing opposite the pad](../../docs/images/dental/back.webp) | ![The light hood lifted clear](../../docs/images/dental/lift.webp) |
 
-This is a longer lift than the old tall cup. The reward is **about 50 mm
-of each item above the rim**. Let the bristles face the front, toward the
+This is a longer lift than the old tall cup. The reward is **50 mm of handle
+and 79 mm of full tube above the rim**. Let the bristles face the front, toward the
 release. Take the handle above the switch. Try the tube **cap down** with its
 flat end diagonal. No need to fish for the cap at the bottom of a long shell.
 
@@ -26,32 +26,48 @@ The old [packed print](../dental_travel_case/notes/m1.md#full-box-print-feedback
 was loaded with the flat seal down. A [caddy in use](https://www.hsw.com.au/joseph-joseph-easystore-toothbrush-caddy-ecru/)
 shows a hand picking up the tube by the broad end. The important change for
 travel is that the six flexible fingers now have a firm cap to bear against.
-An unrestrained 160 mm tube can slide nearly 100 mm in a bag. A soft pad
+An unrestrained 160 mm tube could slide over 60 mm in a bag. A soft pad
 backs up the far end. How well the seat grips a real cap, especially with a
 hinge or a tapered edge, remains open.
 
-### Next revision
+### Take something out
 
-[Compare the loaded joints](lap.md). A 5 mm longer guide with 0.22 mm
-play per side cuts predicted rocking from 2.8° to 1.6° in a centred lift.
-Check the effect on access before adopting the higher rim.
+| [Brush on the counter](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#reach&at=1) | [Tube in the hand](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#reach&at=2) |
+| --- | --- |
+| ![Picking up the brush above the switch](../../docs/images/dental/brush.webp) | ![Holding the cup while taking the tube](../../docs/images/dental/tube.webp) |
+
+[Extending the guide](lap.md) by 5 mm and reducing the play cut predicted
+rocking from 2.8° to 1.6° in one lift calculation. That left just 45 mm
+of soft tube sticking out. The first hand reached the narrow seal. A
+34 mm rise under the cap puts the broad part in the same hand. Keep the
+cup raised for that pull. The lower wrist extends below the base. For the
+brush alone, set the cup down.
+
+Run `node model/dental_cup/hands.mjs` to [check the illustrated grips](hands.mjs).
+The opening hand initially looked clear while its inner thumb shape hit the
+stationary wall by 1.76 mm. Changing the thumb angle clears both surfaces.
+Across 34 opening and 36 pickup positions the posed skin clears the parts,
+surrounding fingers and other hand. A 0.1 mm outward probe finds skin on
+the pad through the press. In the pickup poses, two points on opposite
+sides come within 0.35 mm of each item. These checks cover one hand size
+and sampled motion. They leave pressure, wet grip and variation open.
 
 ## What the model shows so far
 
 - The [shells](cup.py) and [inserts](boot.py) seat in either hood orientation.
   The outside measures 265 × 86 × 60 mm plus 0.49 mm tactile lines. The
-  25 mm overlap guides the halves. The spring has two wide shoulders. With
+  30 mm overlap guides the halves. The spring has two wide shoulders. With
   it at rest, a straight 2 mm lift drives the catches into solid material.
   The [printed M1](../dental_travel_case/notes/m1.md) also passed a rigid
   check and pulled apart by hand. Check bending and the actual grip too.
-- The [four solids](review.py) total about 149 cm³. The prior [covered
+- The [four solids](review.py) total about 157 cm³. The prior [covered
   case](../dental_travel_case/rotary_covered_case.stl) and [uniform liner](../dental_travel_case_liner/rotary_l20_uniform_liner.stl)
   alone total about 265 cm³ by mesh volume. This saves material by
   concentrating the soft lining at the boot and end. The sides of the tube
   have less cushioning. Neither figure is a scale reading.
 - The [uniform L20](../tpu_damping_box/notes/l20_standard.md) floor section
   stays. Around the handle the 0.8 mm ties run in rings at 4.4 mm pitch.
-  On the same Q2C TPU 95A profile, changing vertical ties to rings reduced
+  In the first flat insert, on the same Q2C TPU 95A profile, changing vertical ties to rings reduced
   separate deposition paths on the 50 mm layer from 26 to four and the
   slicer estimate from 6 h 10 min to 5 h 42 min. The skins are still 0.8 mm
   each around 0.4 mm air. The flexible cap fingers are solid.
@@ -115,6 +131,6 @@ outside a closed travel container.
 
 ## Print status and credits
 
-Study only. No sample or finished case printed. Original design and illustrations by
+Study only. No sample or finished case printed. [Hand model credits](form.md) · Original design and illustrations by
 OpenAI GPT-6 in Codex Cloud. Reasoning effort unavailable. Measurements and
 physical history are linked above. Commercial photos are referenced only.
