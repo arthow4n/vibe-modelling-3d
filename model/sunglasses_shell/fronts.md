@@ -1,6 +1,6 @@
 # If somebody grabs just the lid
 
-[The case](README.md) · [The two springs](catch.md) · [Hold the lips](handling.md) · [Printed E](../sunglasses_case/notes/printing_and_design.md)
+[The case](alternate.md) · [The two springs](catch.md) · [Hold the lips](handling.md) · [Printed E](../sunglasses_case/notes/printing_and_design.md)
 
 ![Four studies on the same shallow rear. Loop and offset shelves across the top. Two press catches below.](notes/fronts.webp)
 
@@ -54,7 +54,7 @@ A 40 g frame falling 5.15 mm releases **2.06 mJ**. Only some of that
 energy would turn the shell. Slipping glasses matter most in the first
 row. Neither estimate predicts a drop or a shake test.
 
-[Integrate](tug.py) the [same contact forces](catch.md) past the crest,
+[Integrate the first catch](https://github.com/arthow4n/vibe-modelling-3d/blob/e37eaa9/model/sunglasses_shell/tug.py) or [repeat for the revised case](tug.py) past the crest,
 including sliding friction. At each travel compare the work done with
 the energy supplied by gravity. Take the largest difference for reserve,
 the largest ratio for a sustained step from rest. Assume small angles,
@@ -63,3 +63,13 @@ length, damping, movement inside the liner and impact transfer are unknown.
 E needs the loop to move outwards, so this calculation doesn't rate E.
 
 Run from the root with `./execute.py --isolated model/sunglasses_shell/tug.py`.
+
+
+## Where the two versions landed
+
+The [revised catch](catch.md) increases the engagement from 0.99 to
+1.22 mm. In the soft case the reserve rises from 0.91 to **2.28 mJ**
+and the weight multiple to 2.21. Another 0.2 mm free travel drops
+these to 2.08 mJ and 1.98. The middle estimate is 10.56 mJ and 6.15.
+A sharp tug or moving contents remain concerns. The [simpler revision](README.md)
+keeps the original loop and removes 7.07 mm at the hinges alone.

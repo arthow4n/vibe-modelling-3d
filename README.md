@@ -15,11 +15,11 @@ design, tests it and brings back the views, files and recommendation.
 [Why the catch can bind](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#release) ·
 [13 g grip trial and kit files](model/dental_cup/print.md)
 
-**Sunglasses.** Keep the same liner space and trim nearly 10 mm off the packed depth. Keep using the printed box for now.
-[Open the lid](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open&at=39) ·
-[Lift the glasses](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#take) ·
-[Compare with printed E](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#compare) ·
-[85 g fold trial and box files](model/sunglasses_shell/print.md)
+**Sunglasses.** Shrink the two hinges. Keep E’s printed lock, opening motion and liner seats.
+[Compare the backs](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html#printed) ·
+[See inside](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html#open) ·
+[30 g hinge trial and case files](model/sunglasses_shell/README.md#making-the-smaller-hinges) ·
+[Alternate catch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open)
 
 **Pixel case.** Turn the loop to suit either hand. Press and sweep the separate dial to take the grip off the case.
 [Hold the phone](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#hold) ·
@@ -35,7 +35,8 @@ Open a model in the browser. Where available, tap a surface and choose
 | Review | Subject | What to look for | Views |
 | --- | --- | --- | --- |
 | [Upright dental kit](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html) | Unprinted · 265 mm tall | Compare lifting before and after pressing the catch. Try the flat seal at an angle. | [Packed and open](docs/images/dental/pair.webp) · [Press and lift](docs/images/dental/press.webp) · [Take the tube](docs/images/dental/tube.webp) |
-| [Slimmer sunglasses box](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html) | Unprinted · 96 mm deep | Guide the lid and find the frame that only fits when shut. Compare with the printed case. | [Open box](docs/images/sunglasses/inside.webp) · [Open the lid](docs/images/sunglasses/two.webp) · [Lift the glasses](docs/images/sunglasses/four.webp) |
+| [E with smaller hinges](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html) | Unprinted · 98.75 mm deep | Switch between the two backs at the same scale. The front matches E. | [Smaller hinges](docs/images/sunglasses/e-new.webp) · [Compare the backs](docs/images/sunglasses/e-old.webp) · [See inside](docs/images/sunglasses/e-inside.webp) |
+| [Alternate two-thumb catch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html) | Unprinted · 96 mm deep | Guide the lid and find the frame that only fits when shut. Compare with the printed case. | [Open box](docs/images/sunglasses/inside.webp) · [Open the lid](docs/images/sunglasses/two.webp) · [Lift the glasses](docs/images/sunglasses/four.webp) |
 | [Pixel 11 Pro XL grip](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html) | Unprinted · 24 mm finger opening | Try turning under load and see when the loop gets into a photo. | [Mounted grip](docs/images/pixel/up.webp) · [Hold the phone](docs/images/pixel/right.webp) · [Release the grip](docs/images/pixel/press.webp) |
 | [Why the tray failed](https://arthow4n.github.io/vibe-modelling-3d/reviews/sink-kit.html) | Dental kit · Rejected | Slide a section through the palm. Compare the full hand with the simpler contact shapes. | [Both hands](docs/images/sink-grip.png) · [Open](docs/images/sink-open.png) · [Packed](docs/images/sink-packed.png) |
 | [The failed recessed lock](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-lock.html#view=drive-06) | Failed print trial | A 13 mm gauge meets the rim. The pink circle tests clearance. The slider positions were imposed, so this replay cannot show a hand driving it. | [Exterior](docs/images/outside.png) · [Section](docs/images/seated.png) |
@@ -69,7 +70,7 @@ no separate trial applies. [Status definitions](.agents/skills/cadquery-3d-desig
 | Model and instructions | Sample | Finished object | Decision | Files |
 | --- | --- | --- | --- | --- |
 | [Upright dental kit](model/dental_cup/README.md) | Unprinted | Unprinted prototype | Check the two grips before making the kit. | [Trial STEP](model/dental_cup/seat_trial.step) · [Trial STL](model/dental_cup/seat_trial.stl) · [Both plates and settings](model/dental_cup/print.md) |
-| [Shallower sunglasses box](model/sunglasses_shell/README.md) | Unprinted | Unprinted prototype | Check first folding and closure before making a full case. Keep E. | [Trial STEP](model/sunglasses_shell/fold_trial.step) · [Full STEP](model/sunglasses_shell/sunglasses_shell.step) · [Both STLs and settings](model/sunglasses_shell/print.md) |
+| [E with smaller hinges](model/sunglasses_shell/README.md) | Unprinted | Unprinted prototype | Check both smaller bearings on a short strip. The two-thumb alternate has its own files. | [Hinge STEP](model/sunglasses_shell/hinge_trial.step) [Case STEP](model/sunglasses_shell/compact_e.step) [STL](model/sunglasses_shell/compact_e.stl) [Alternate](model/sunglasses_shell/print.md) |
 | [Pixel 11 Pro XL grip](model/pixel_grip/README.md) | Unprinted | Unprinted prototype | Check the guarded release and joint off the phone. | [Grip STEP](model/pixel_grip/grip_trial.step) · [Test seat STEP](model/pixel_grip/seat_trial.step) · [Shell STEP](model/pixel_grip/pixel_case.step) · [STLs and assembly](model/pixel_grip/print.md) |
 
 ### Trials and decisions

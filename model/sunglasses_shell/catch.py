@@ -22,6 +22,9 @@ from shell import (
     TINE,
 )
 
+# Static response at 1500 MPa, including opposing key displacement.
+XX, XZ = 0.19597 + 0.00047, 0.03856 + 0.00004
+
 
 def fillet(vertices, r):
     """Centre of the arc, from the bisector of the two CAD facets."""
@@ -41,8 +44,7 @@ def fillet(vertices, r):
 def run(opening, modulus=1500, friction=0.30, extra=0, offset=0):
     # Single-tine compliance derivatives dX/dFx, dX/dFz.
     # Include the opposing force on the blade. Positive X is out.
-    elastic = (0.19216 + 0.00054, 0.04138 + 0.00003)
-    xx, xz = [n * 1500 / modulus for n in elastic]
+    xx, xz = [n * 1500 / modulus for n in (XX, XZ)]
     side = 1 if opening else -1
     x, z = fillet(FINGER_POINTS[3:6], NOSE_RADIUS)
     u, _ = fillet(KEY_EDGE[1:], BLADE_RADIUS)

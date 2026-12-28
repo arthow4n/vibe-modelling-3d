@@ -21,32 +21,30 @@ of the thumb push in and up, or in and down, without using the nail.
 
 ## Is there purchase?
 
-The first part of the opening has to spread the springs. Compare
-the right hand placements under the same 9 N load at the catch, close
-to the [middle estimate](catch.md). Allow skin to close small gaps.
-Use 1.43 N on top, 1.83 N below including glasses, and free pivots.
+The [middle estimate](catch.md) is 10.32 N at the catch. Use
+1.43 N on top, 1.83 N below including glasses, and free pivots.
 The [solver](../../physical_analysis/statics.py) finds one static balance
 with low total normal force. Compare the largest group effort, summing
 the magnitudes at each thumb and each set of fingers.
 
-| Friction assumed | Gap allowed | Around end | Over lid |
-| --- | ---: | ---: | ---: |
-| 0.40 | 0.55 mm | 27 N | 16 N |
-| 0.25 | 0.90 mm | 22 N | 17 N |
-| 0.40 | 0.90 mm | 14 N | 13 N |
-| 0.60 | 0.90 mm | 11 N | 12 N |
-| 0.40 | 1.25 mm | 14 N | 13 N |
+| Friction assumed | Gap allowed to close | Over lid |
+| --- | ---: | ---: |
+| 0.40 | 0.55 mm | 13.6 N |
+| 0.25 | 0.90 mm | 15.4 N |
+| 0.40 | 0.90 mm | 13.6 N |
+| 0.60 | 0.90 mm | 12.5 N |
+| 0.40 | 1.25 mm | 13.2 N |
 
-The two holds are close under some assumptions. The increasing conflict on lifting
-makes the end grip a poor choice. Both calculations can concentrate large forces
-on a small area or require pressure a real hand cannot apply. Keep
-the opening and security tests in the [fold trial](print.md).
+The old end grip barely reaches the sloping shelf. It fails to balance
+in the first two rows and calls for implausible forces in the next two.
+Even the last row needs about 50 N. A force check can also concentrate
+effort on a sliver of skin. [Check available area](pressure.md).
 
 ## From the catch to the stop
 
 ![Hold the case, lift clear of the catch, slip the fingers forward over the cover, then bring the index finger opposite the thumb](guide.webp)
 
-At 1.3° the middle case still needs 13 N at the busiest group of
+At 1.3° the middle case still needs about 14 N at the busiest group of
 contacts. Once free, let the fingers slide over the dome. Keep the
 thumb on the rounded shelf. Come to a light thumb and index finger
 grip near the leading edge before the lid tips away under its own
@@ -55,8 +53,10 @@ weight at about 65°. Let it reach the stops gently.
 Following the whole lid with a fixed grip put the right elbow more than
 200 mm above the base. Allowing the wrist to turn still took it near
 the limit of its sideways bend. Moving the fingers forward instead
-keeps the modelled elbow within 80 mm of base height through the turn. At 18 intermediate
-and open positions from 4° to 87° the load estimate drops below 4.4 N
+keeps the modelled elbow within 80 mm of base height through the turn. The first
+clear path over the sloped lip lost thumb support between the fitted
+poses. After moving the thumb inboard and adjusting the grip during
+the turn, each degree from 4° to 87° balances at 5.3 N or less
 at friction 0.4 with 0.9 mm closure. These are sample equilibria. Drag
 in a rough pivot or a lid that snaps open can change the motion.
 
@@ -79,7 +79,7 @@ there until its balance is familiar.
 
 ## Pick up the glasses
 
-![The corner grip at left and the grip higher on the upper rim at right](pickup.webp)
+![Earlier case study. The corner grip at left and the grip higher on the upper rim at right](pickup.webp)
 
 On this folded frame a corner looks inviting. Most of the weight then
 hangs far from the grip. The comparison at left couldn't hold it level
@@ -151,4 +151,4 @@ material, 0.36 Poisson ratio, symmetry at the middle and a clamp at the cut
 band of the rim. It screens wall flexibility only. See the [first fold and lid balance](support.md)
 for the second calculation. Wear and the real angle are unmeasured.
 
-[Back to the shell](README.md) · [Printed E](../sunglasses_case/notes/printing_and_design.md)
+[Back to the shell](alternate.md) · [Printed E](../sunglasses_case/notes/printing_and_design.md)

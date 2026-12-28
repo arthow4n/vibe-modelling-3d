@@ -1,6 +1,6 @@
 # Give the thumbs a place to land
 
-[Box](README.md) · [Why change the catch?](fronts.md) · [The rest of the hand](handling.md)
+[Box](alternate.md) · [Why change the catch?](fronts.md) · [The rest of the hand](handling.md)
 
 ![Flat edges above, sloped below. On the lower box the thumbs come further over the lips.](notes/thumbs.webp)
 
@@ -63,5 +63,6 @@ With smaller cells and 20 directions it gave 656. The choice of available
 skin movement matters much more. Real skin redistributes load unevenly.
 Patch closure, contact angle, slip and comfort remain physical questions.
 
-The lower image is a **shape study**. The first STEP on this revision
-still has the straight edge. Keep using [printed E](../sunglasses_case/notes/printing_and_design.md).
+[Rerun the straight edge at the study revision](https://github.com/arthow4n/vibe-modelling-3d/blob/e37eaa9/model/sunglasses_shell/pressure.py).
+On the revised STEP and the closer grip the finer samples give
+371, 229 and 182 kPa. The [fold trial](print.md) uses that lower shape.

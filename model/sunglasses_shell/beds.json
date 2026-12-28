@@ -5,26 +5,30 @@
     "volume_fraction": 0.002
   },
   "geometry_files": {
-    "model/sunglasses_shell/shell.py": "bafd412dccb5eeb96bb2f6d4585231e5500d7ca6ac869f090bfbb0bd49b1db92",
+    "model/sunglasses_shell/shell.py": "f19ffacff734833c844aa001b12fcd523c7aa54916d125e4ffab51d7065b5155",
     "model/sunglasses_shell/sunglasses_shell.py": "ee8f4164fb10e1be3324d12d7cb6561ff6c3e1aa4ac2842787bfc5f3ac447cf2",
-    "model/sunglasses_shell/fold_trial.py": "255ab9e312305b67015c76662253bf558cbf26db1d1bdc6bdebef003d07b42b8"
+    "model/sunglasses_shell/fold_trial.py": "2cdb2c37a87a19a4d3159b49edbd6699d07fe86d52a6cb4019ef057886b4e333",
+    "model/sunglasses_shell/short_hinge.py": "2a78ac05878f0402257439cfdf514beecaac46254ce73264bf2079896e319dbf",
+    "model/sunglasses_shell/compact_e.py": "e5800d3c01260e142ce87ab9629b9f517e4efa48343ddb6c49c996515298b80c",
+    "model/sunglasses_shell/hinge_trial.py": "1c39e0ba342f49031875c42e4e52562167d29d8034dff20864f03b455faa162d",
+    "model/sunglasses_case/e_closure.py": "1b0c1a608499716515ce870fc706aef6646cc5c62575d9490b74da7a649cd6e9"
   },
   "plates": [
     {
-      "name": "fold_trial",
-      "step_sha256": "423ff34b2f6e721f4d70e5ceb7f60905756a9ffd24f4becc458a19a12dbfa55c",
-      "stl_sha256": "8f2c83e250e9d7575471347bae9edcb77aa0feffc6c727206a83552b965d34d4",
+      "name": "hinge_trial",
+      "step_sha256": "0a656d8103220bd2c8318c29cba394496ea5d722cbb9c53ca81fe7b4fdc30aed",
+      "stl_sha256": "498cb7c8e559594a934decc4e3b7c612668f9d3e4978aa2982597947d195542f",
       "solids": 2,
       "enclosed_voids": 0,
-      "triangles": 65504,
-      "step_mm3": 67919.3541,
-      "stl_mm3": 67914.6482,
-      "max_coordinate_error_mm": 0.000948,
-      "max_relative_volume_error": 7.201e-05,
+      "triangles": 9736,
+      "step_mm3": 23651.2621,
+      "stl_mm3": 23650.4659,
+      "max_coordinate_error_mm": 0.00095,
+      "max_relative_volume_error": 4.384e-05,
       "orca_import": {
-        "triangles": 75628,
-        "max_coordinate_error_mm": 0.000943,
-        "max_relative_volume_error": 7.206e-05
+        "triangles": 16128,
+        "max_coordinate_error_mm": 0.000951,
+        "max_relative_volume_error": 4.439e-05
       },
       "orca": {
         "slicer_version": "2.4.2",
@@ -58,13 +62,13 @@
         "plate_estimates": [
           {
             "plate": 1,
-            "filament_g": 84.89,
-            "normal_time": "2h 49m 11s"
+            "filament_g": 29.57,
+            "normal_time": "1h 2m 38s"
           }
         ],
         "review_required": false,
         "primary_gcode_sha256": {
-          "plate_1.gcode": "99acafa644598ada0764f411a2a55620bb52747164000c880f7b8d479dfa533c"
+          "plate_1.gcode": "5ad796f6f3ff17b8d494054c44458d20347a16e37f05fbedce1861b3902c1458"
         },
         "notice_count": 0,
         "support_probe": {
@@ -81,8 +85,178 @@
             "sha256": "9c90ce4b621cbdea40fcc457361ecbab7734c6fbd2be56fdcb8e15a69a767cfd"
           },
           "process": {
-            "file": "model/sunglasses_shell/profiles/solid.json",
-            "sha256": "93116077713d763eb64caa4acfb503cc40aad54c59d6d163459c8885d647cd83"
+            "file": "model/sunglasses_shell/profiles/panels.json",
+            "sha256": "3c679a514eb3b685a731a139ac2662fe8c5334457d27bee487161aa23a87edc4"
+          },
+          "filament": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json",
+            "sha256": "186159c2b3f1e046f0004e86bdf99722da291e31cc6472be277302767113e2db"
+          }
+        }
+      }
+    },
+    {
+      "name": "compact_e",
+      "step_sha256": "e580bfec85012dcb5560735a90df746c5d5d55ae9b06ad4257aaa12bd8b1e0e7",
+      "stl_sha256": "649c10ec26fff3dd5332fc53dfd31500ca5f16ae695aa4d8d911ed9aa4d73e2a",
+      "solids": 3,
+      "enclosed_voids": 0,
+      "triangles": 38888,
+      "step_mm3": 172258.774,
+      "stl_mm3": 172255.2627,
+      "max_coordinate_error_mm": 0.00095,
+      "max_relative_volume_error": 2.198e-05,
+      "orca_import": {
+        "triangles": 46040,
+        "max_coordinate_error_mm": 0.000949,
+        "max_relative_volume_error": 2.218e-05
+      },
+      "orca": {
+        "slicer_version": "2.4.2",
+        "placement": "center",
+        "temperatures": {
+          "requested": "High Temp Plate",
+          "bed_type": "High Temp Plate",
+          "bed_initial_c": [
+            "80"
+          ],
+          "bed_c": [
+            "80"
+          ],
+          "nozzle_initial_c": [
+            "245"
+          ],
+          "nozzle_c": [
+            "250"
+          ],
+          "q2c_starts": [
+            {
+              "plate": 1,
+              "print_start": {
+                "bed_c": 80,
+                "hotend_c": 245
+              },
+              "verified": true
+            }
+          ]
+        },
+        "plate_estimates": [
+          {
+            "plate": 1,
+            "filament_g": 183.84,
+            "normal_time": "4h 21m 50s"
+          }
+        ],
+        "review_required": true,
+        "primary_gcode_sha256": {
+          "plate_1.gcode": "9326ea4844709b1526c312b144aae00a7333274387ebd3f474ecd7e9a1a3cf1f"
+        },
+        "notice_count": 1,
+        "support_probe": {
+          "ok": true,
+          "generated": true,
+          "supported_plates": [
+            {
+              "plate": 1,
+              "roles": [
+                "Support",
+                "Support interface"
+              ]
+            }
+          ],
+          "effective_support_type": "tree(auto)",
+          "effective_support_threshold_angle": "30",
+          "effective_max_bridge_length_mm": "10"
+        },
+        "profiles": {
+          "printer": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json",
+            "sha256": "9c90ce4b621cbdea40fcc457361ecbab7734c6fbd2be56fdcb8e15a69a767cfd"
+          },
+          "process": {
+            "file": "model/sunglasses_shell/profiles/panels.json",
+            "sha256": "3c679a514eb3b685a731a139ac2662fe8c5334457d27bee487161aa23a87edc4"
+          },
+          "filament": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json",
+            "sha256": "186159c2b3f1e046f0004e86bdf99722da291e31cc6472be277302767113e2db"
+          }
+        }
+      }
+    },
+    {
+      "name": "fold_trial",
+      "step_sha256": "caa4c10285de73cef56fa5fc7e1e9a5b239efb51ee66abbba72f61cf13a84035",
+      "stl_sha256": "1bfaccf67cbd19bacb79241794559de735e7a0b0c623d07bcc4ef038e2a2c785",
+      "solids": 2,
+      "enclosed_voids": 0,
+      "triangles": 86400,
+      "step_mm3": 55652.5559,
+      "stl_mm3": 55648.3396,
+      "max_coordinate_error_mm": 0.000948,
+      "max_relative_volume_error": 7.904e-05,
+      "orca_import": {
+        "triangles": 95730,
+        "max_coordinate_error_mm": 0.000943,
+        "max_relative_volume_error": 7.916e-05
+      },
+      "orca": {
+        "slicer_version": "2.4.2",
+        "placement": "center",
+        "temperatures": {
+          "requested": "High Temp Plate",
+          "bed_type": "High Temp Plate",
+          "bed_initial_c": [
+            "80"
+          ],
+          "bed_c": [
+            "80"
+          ],
+          "nozzle_initial_c": [
+            "245"
+          ],
+          "nozzle_c": [
+            "250"
+          ],
+          "q2c_starts": [
+            {
+              "plate": 1,
+              "print_start": {
+                "bed_c": 80,
+                "hotend_c": 245
+              },
+              "verified": true
+            }
+          ]
+        },
+        "plate_estimates": [
+          {
+            "plate": 1,
+            "filament_g": 69.77,
+            "normal_time": "2h 25m 22s"
+          }
+        ],
+        "review_required": false,
+        "primary_gcode_sha256": {
+          "plate_1.gcode": "ab04afde31a75cb3b9f553210aca82298d15d87b4bef14c9f9abe6c09c2033b2"
+        },
+        "notice_count": 0,
+        "support_probe": {
+          "ok": true,
+          "generated": false,
+          "supported_plates": [],
+          "effective_support_type": "tree(auto)",
+          "effective_support_threshold_angle": "30",
+          "effective_max_bridge_length_mm": "10"
+        },
+        "profiles": {
+          "printer": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json",
+            "sha256": "9c90ce4b621cbdea40fcc457361ecbab7734c6fbd2be56fdcb8e15a69a767cfd"
+          },
+          "process": {
+            "file": "model/sunglasses_shell/profiles/panels.json",
+            "sha256": "3c679a514eb3b685a731a139ac2662fe8c5334457d27bee487161aa23a87edc4"
           },
           "filament": {
             "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json",
@@ -93,19 +267,19 @@
     },
     {
       "name": "sunglasses_shell",
-      "step_sha256": "f295cc215626f0e350e48d8ab57df198890711cfbcbe74fedfa3af182cb6df74",
-      "stl_sha256": "15058dfa0772fc068e5399c04792522fc202c8c3b9a9a739205f60145e8de6f8",
+      "step_sha256": "fa47a145e832a616730e7fe43d709f211098b396b939f0a44bfb1d173f5e6f3a",
+      "stl_sha256": "225c7df8a448e9856c2711c5d68d5e796ed85fbd9d1ea2a68313f4b6205dfa20",
       "solids": 2,
       "enclosed_voids": 0,
-      "triangles": 134506,
-      "step_mm3": 186705.4838,
-      "stl_mm3": 186697.5776,
+      "triangles": 159298,
+      "step_mm3": 185241.1731,
+      "stl_mm3": 185233.379,
       "max_coordinate_error_mm": 0.000948,
-      "max_relative_volume_error": 4.34e-05,
+      "max_relative_volume_error": 4.312e-05,
       "orca_import": {
-        "triangles": 139380,
+        "triangles": 163318,
         "max_coordinate_error_mm": 0.000943,
-        "max_relative_volume_error": 4.358e-05
+        "max_relative_volume_error": 4.331e-05
       },
       "orca": {
         "slicer_version": "2.4.2",
@@ -139,13 +313,13 @@
         "plate_estimates": [
           {
             "plate": 1,
-            "filament_g": 227.83,
-            "normal_time": "5h 27m 42s"
+            "filament_g": 200.01,
+            "normal_time": "5h 4m 17s"
           }
         ],
         "review_required": false,
         "primary_gcode_sha256": {
-          "plate_1.gcode": "1068a57fbd395ab527b26f7a18d75b7d50659f6a788970612d16870f3d3d0b10"
+          "plate_1.gcode": "253d27fe748f73e670fc3a25697abd2eab2e6a624fda196ce37309456c81440e"
         },
         "notice_count": 0,
         "support_probe": {
@@ -162,8 +336,8 @@
             "sha256": "9c90ce4b621cbdea40fcc457361ecbab7734c6fbd2be56fdcb8e15a69a767cfd"
           },
           "process": {
-            "file": "model/sunglasses_shell/profiles/solid.json",
-            "sha256": "93116077713d763eb64caa4acfb503cc40aad54c59d6d163459c8885d647cd83"
+            "file": "model/sunglasses_shell/profiles/panels.json",
+            "sha256": "3c679a514eb3b685a731a139ac2662fe8c5334457d27bee487161aa23a87edc4"
           },
           "filament": {
             "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json",
@@ -175,11 +349,14 @@
   ],
   "historical_comparison": {
     "input_sha256": "e4a50be7515bacf406a94f48d40622f2f1543750fb655f10b5adc68608dd8e75",
+    "primary_gcode_sha256": {
+      "plate_1.gcode": "3511b3274586dbfb0f3535ff4fe99687959d2333fb72a4e1323010256b69d35c"
+    },
     "plate_estimates": [
       {
         "plate": 1,
-        "filament_g": 216.95,
-        "normal_time": "5h 3m 8s"
+        "filament_g": 190.64,
+        "normal_time": "4h 42m 14s"
       }
     ],
     "support_probe": {

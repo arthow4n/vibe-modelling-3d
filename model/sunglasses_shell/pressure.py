@@ -53,7 +53,7 @@ def shelf(samples, sign, gap=0.9):
 def study():
     print("Maximum normal pressure with ideal redistribution in kPa")
     print("pitch mm · degrees · catch N · available closure 0.90 / 1.25 / 1.50 mm")
-    for step, angles in [(1.65, [0]), (0.83, [0])]:
+    for step, angles in [(1.65, [0, 16, 26, 34, 39, 45, 50, 52, 59, 64, 66]), (0.83, [0, 26, 50])]:
         data = sample(step, angles)
         for angle in angles:
             for catch in [8.9, 10.32, 22.15] if angle == 0 else [0]:

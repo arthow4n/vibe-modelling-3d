@@ -25,7 +25,7 @@ function grip(h,test) {
   return samples.map(([v,n,g])=>[v,n,g,Number(shelf(v))])
 }
 const guide={}
-for(const deg of [0,1.3,4,9,16,21,27,34,39,43,48,52,56,59,62,64,66,72,80,87]){
+for(const deg of [1.3,...Array.from({length:88},(_,i)=>i)]){
   guide[deg]=grip(open(deg).local,roof)
 }
 const frames=join(rested().filter(a=>a.name!=='lens').map(a=>a.mesh))

@@ -7,8 +7,7 @@ the two noses meet. Compare work throughout, rather than only peak force.
 from math import hypot
 
 import numpy as np
-
-from catch import fillet, run
+from catch import XX, XZ, fillet, run
 from shell import BLADE_RADIUS, FINGER_POINTS, KEY_EDGE, NOSE_RADIUS, PIVOT
 
 
@@ -38,7 +37,7 @@ def step(modulus, friction, extra, play=0, intervals=8000):
     slope_here = arc / width
     spread = np.maximum(0, width - (gap - arc) * slope_here + u - x + extra)
     ratio = (slope_here + friction) / (1 - friction * slope_here)
-    force = 2 * spread * ratio * (modulus / 1500) / (0.19270 + 0.04141 * ratio)
+    force = 2 * spread * ratio * (modulus / 1500) / (XX + XZ * ratio)
     if force[-1] or abs(force.max() - run(True, modulus, friction, extra)[0]) > 0.02:
         raise ValueError("Check the release path against the peak calculation")
 

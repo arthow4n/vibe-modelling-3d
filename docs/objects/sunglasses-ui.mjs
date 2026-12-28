@@ -132,14 +132,14 @@ function start(meshes) {
         'Same scale. Both are 164 mm long and 69 mm tall. Compare their backs at the same angle by switching between the two solo views.')
     }
     if(key==='trial')text(['Print the hollow frame','Fold past the two stops','Check the catch','The full box on the bed'][at],
-      ['Keep the two halves together. Let them cool and clear strings from both pivots. This 85 g trial preserves the real lever length.',
+      ['Keep the two halves together. Let them cool and clear strings from both pivots. This 70 g trial preserves the real lever length.',
         'Hold both ends evenly and start closing like a book. Expect some resistance. Stop for whitening, jamming or one side moving ahead of the other.',
-        'Both shelves should sit level. Try a gentle pull, then use both thumb pads. Reject a false click or a catch that needs a nail.',
+        'Both halves should sit flush. Try a gentle pull, then use both thumb pads. Reject a false click or a catch that needs a nail.',
         'Only print this after the trial. Place both outer faces down as shown. No assembly, separate pins or support material.'][at],
       ['The trial has narrower hinge spacing. It cannot establish full lid balance or resistance to crushing.',
         'Illustrated at 118°. The rigid surfaces overlap here. The real stops have to flex during the first fold. Keep fingers away from the pivots.',
         'Use the box near upright after the initial fold. Forcing it back to flat can damage the stops.',
-        'Orca estimates 228 g and 5 h 28 min. Verify the pivots and lid both before and after fitting the liners.'][at])
+        'Orca estimates 200 g and 5 h 04 min. Verify the pivots and lid both before and after fitting the liners.'][at])
   }
   function draw(params=null,keep=false){
     action=''

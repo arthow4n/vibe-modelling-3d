@@ -38,3 +38,18 @@ if __name__ == "__main__":
     write("shell", base=base, lid=lid, liner=liner())
     foot, top = closed("fold_trial")
     write("comparison", trialBase=foot, trialLid=top, **original())
+
+    from verify_e import assembly
+
+    case, cover, clasp = assembly()
+    block, strip = closed("hinge_trial")
+    write(
+        "e",
+        base=case,
+        lid=cover,
+        keeper=clasp,
+        lower=block,
+        upper=strip,
+        liner=liner(),
+        **{k: v for k, v in original().items() if k != "keeper"},
+    )

@@ -18,17 +18,17 @@ AXIAL, RADIAL = 0.20, 0.25
 HINGES = (-49, 49)
 STOP_DISTANCE = 16.9  # inboard of the hinge, including on the test piece
 TIP_HEIGHT, TIP_OFFSET = 4.18, 3.57
-ROOT, STEM, TINE, THICKNESS = 12, 4.65, 2.96, 3.62
-BLADE_RADIUS, NOSE_RADIUS = 0.56, 0.49
+ROOT, STEM, TINE, THICKNESS = 9.9, 4.65, 3.38, 3.62
+BLADE_RADIUS, NOSE_RADIUS = 0.84, 0.77
 FINGER_POINTS = [
     (STEM, ROOT - 1),
     (STEM + TINE, ROOT - 1),
-    (STEM + TINE, 33.65),
-    (5.07, 33.65),
-    (3, 30.65),
-    (STEM, 28.731),
+    (STEM + TINE, 33.949),
+    (5.07, 33.949),
+    (2.69, 31.1),
+    (STEM, 29.1361),
 ]
-KEY_EDGE = [(2.51, 37), (2.51, 31), (4.21, 29.03), (2.65, 25.43)]
+KEY_EDGE = [(2.44, 37), (2.44, 31.1805), (4.31, 29.3068), (2.81, 25.1516)]
 POCKET_FRONT, BLADE_FRONT = -45.14, -44.04
 
 
@@ -52,24 +52,29 @@ def lip():
     )
     plate = plate.faces("<Y").edges().filter(lambda e: e.Center().z < 34).chamfer(5.09)
     plate = plate.faces("<Y").edges().filter(lambda e: e.Center().z < 34).fillet(3.2)
-    cuts = []
-    front = -46.72
-    for x, r in [(-81, 3.83), (-19, 3.83), (-11.5, 0.87), (29, 0.87)]:
-        section = (
+
+    def edge(x, r, dz):
+        front = -46.72
+        top = z - dz
+        return (
             cq.Workplane("YZ", origin=(x, 0, 0))
-            .moveTo(front - 3, z + 2)
-            .lineTo(front + 11, z + 2)
-            .lineTo(front + 11, z)
-            .lineTo(front + r, z)
-            .threePointArc((front + r - r / sqrt(2), z - r + r / sqrt(2)), (front, z - r))
-            .lineTo(front, z - 7)
-            .lineTo(front - 3, z - 7)
+            .moveTo(front - 5, z + 4)
+            .lineTo(front + 12, z + 4)
+            .lineTo(front + 12, top)
+            .lineTo(front + r, top)
+            .threePointArc((front + r - r / sqrt(2), top - r + r / sqrt(2)), (front, top - r))
+            .lineTo(front, top - 6)
+            .lineTo(front - 5, top - 6)
             .close()
             .wire()
             .val()
         )
-        cuts.append(section)
-    return plate.intersect(box(-76, 30, -48, -40, 2, z)).cut(cq.Solid.makeLoft(cuts, ruled=True))
+
+    # Fall outward by 0.21 mm/mm so the thumb can wrap over the round.
+    # Return to a small radius where the pocket needs its full thickness.
+    pts = [(-81, 3.83, 0.21 * 58), (-23, 3.83, 0), (-12.2, 0.87, 0), (29, 0.87, 0)]
+    cut = cq.Solid.makeLoft([edge(*args) for args in pts], ruled=True)
+    return plate.intersect(box(-76, 30, -49, -40, 2, z)).cut(cut)
 
 
 @cache

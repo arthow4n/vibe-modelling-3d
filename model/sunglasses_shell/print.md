@@ -1,6 +1,8 @@
-# Print the mechanism before the box
+# Alternate catch · print the mechanism before the box
 
-**Unprinted prototype · QIDI Q2C** · [**See the fold**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#trial) · [The design](README.md) · [The grip](handling.md) · [Loads and limits](support.md) · [File checks](beds.json)
+**Unprinted prototype · QIDI Q2C** · [**See the fold**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#trial) · [The design](alternate.md) · [The grip](handling.md) · [Loads and limits](support.md) · [File checks](beds.json)
+
+[For E with the smaller hinges, start here.](README.md)
 
 Keep using [E](../sunglasses_case/notes/printing_and_design.md). The reason
 to try this version is a smaller packed case with no separate keeper. The
@@ -10,8 +12,8 @@ first test has to show both easy opening **and** useful resistance to a pull.
 
 | One PETG plate per row | Primary | Matching mesh | Source | Orca 2.4.2 estimate |
 | --- | --- | --- | --- | --- |
-| 1 · Fold trial | [STEP](fold_trial.step) | [STL](fold_trial.stl) | [Frame](fold_trial.py) | 84.89 g · 2 h 49 |
-| 2 · Complete case | [STEP](sunglasses_shell.step) | [STL](sunglasses_shell.stl) | [Bed](sunglasses_shell.py) · [Geometry](shell.py) | 227.83 g · 5 h 28 |
+| 1 · Fold trial | [STEP](fold_trial.step) | [STL](fold_trial.stl) | [Frame](fold_trial.py) | 69.77 g · 2 h 25 |
+| 2 · Complete case | [STEP](sunglasses_shell.step) | [STL](sunglasses_shell.stl) | [Bed](sunglasses_shell.py) · [Geometry](shell.py) | 200.01 g · 5 h 04 |
 
 The frame is a separate experiment. It contributes no parts to the full case.
 It keeps both thumb contacts, both pivots, both stops and the actual
@@ -26,8 +28,9 @@ It cannot check one-handed support, lid balance, bag protection or full-length w
 1. **Keep the two solids together**, centred in mm as supplied, both
    outer faces down. No supports, assembly, pins or glue. Use the Q2C
    [0.4 mm printer and Generic PETG](../../.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/)
-   with [this process](profiles/solid.json). 0.20 mm layers, four
-   **Arachne** walls, 100% rectilinear infill, by layer. Allow for the
+   with [this process](profiles/panels.json). 0.20 mm layers, four
+   **Arachne** walls, 31% rectilinear infill with a 2400 mm² minimum sparse
+   area. Only the [large panels](notes/panel.svg) have a sparse core. Allow for the
    5 mm auto brim. These are slicer estimates. Both jobs use
    **High Temp Plate** in Orca (`--slice-bed "High Temp Plate"`), as on a
    fresh Q2C desktop project here. Bed 80 °C, nozzle 245 then 250 °C.
@@ -41,8 +44,8 @@ It cannot check one-handed support, lid balance, bag protection or full-length w
    moving ahead of the other. A stuck pivot needs more clearance or a
    process adjustment. A free pivot that jams at the bump implicates
    the stops. Never lever a stuck lid with a tool.
-3. **Check the catch.** Press centrally to close. Both lips should sit
-   level. Pull gently on the two halves, then spread the offset shelves
+3. **Check the catch.** Press centrally to close. Both halves should sit
+   flush. Keep thumbs outside the seam. Pull gently on the two halves, then spread the offset shelves
    with the pads of both thumbs. Close and repeat several times. Reject
    a false click, a catch that pops free when handling one half, one that
    needs a nail or one that loosens. Check for strings and excess width
@@ -66,12 +69,13 @@ It cannot check one-handed support, lid balance, bag protection or full-length w
 | --- | --- |
 | ![Open channels behind the points of the two springs](notes/classic.svg) | ![The same cut now filled along the stems and points](notes/claw.svg) |
 
-The trial's Classic slice left a **0.49 mm** central channel in each stem
+The [earlier trial](https://github.com/arthow4n/vibe-modelling-3d/blob/e37eaa9/model/sunglasses_shell/print.md) with Classic left a **0.49 mm** central channel in each stem
 and up to **1.20 mm** missing near the tooth. Turning on small gap fills
 closed the long channel but left up to 0.68 mm near the tooth. Arachne
-alone closed the centre cuts. Across 13 parallel cuts on the right spring
-the worst nominal missing width dropped below 0.04 mm on both plates.
-This change cost about seven minutes per job.
+closed the centre cuts. The revised 3.38 mm stems on the two plates
+retain that fill at the [centre cut](notes/claw.svg). The shorter frame
+keeps both bearings and both inclined shelves. Hold it close to the front.
+Its rails can flex much more than a full panel.
 
 The conical clearance changed too. At 0.20 mm radial gap and 0.20 mm layers,
 the ends of the nominal strokes on adjacent layers nearly met across the

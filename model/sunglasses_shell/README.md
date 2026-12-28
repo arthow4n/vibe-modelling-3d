@@ -1,66 +1,74 @@
-# A shallower sunglasses box
+# E with smaller hinges
 
-[**Turn the case over**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html) · [**Guide the lid**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open) · [**Lift the glasses**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#take) · [**Compare with E**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#compare)
+[**Switch between both backs**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html) · [**Look along the hinge**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html#back&side=1) · [**See inside**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html#open)
 
-**Unprinted prototype · keep using [E](../sunglasses_case/notes/printing_and_design.md).**
-If the bulky hinges get in the way, try the [fold trial](print.md)
-before the new case. The printed E and its [S16 liners](../sunglasses_case_liner/README.md)
-already work well. Secure closure and lid support have to earn a change.
+**Unprinted revision.** Keep using [printed E](../sunglasses_case/notes/printing_and_design.md).
+If the hinges get in the way, this is the change I would try. Keep the
+same loop, keeper, seats for the [S16 liners](../sunglasses_case_liner/README.md)
+and 180° opening. Nothing extra to fit or operate.
 
-[Trial STEP](fold_trial.step) · [Full case STEP](sunglasses_shell.step) · [Both STLs, sources and Q2C setup](print.md) · [Loads and limits](support.md)
+| Printed E · 105.82 mm deep | Smaller hinges · 98.75 mm deep |
+| --- | --- |
+| ![E, back](../../docs/images/sunglasses/e-old.webp) | ![Short hinges, same scale](../../docs/images/sunglasses/e-new.webp) |
+| ![E, along the hinge](../../docs/images/sunglasses/e-orig.webp) | ![Short hinges, along the hinge](../../docs/images/sunglasses/e-end.webp) |
 
-![Same scale. Printed design E on the left, slimmer study on the right, from front, behind and above](envelope.webp)
+Hinge projection falls from **14.32 to 7.25 mm**. The axis sits 3.80 mm off
+the wall, with a 3.45 mm barrel radius. Both hinge centres stay 60 mm
+apart. The cone root radius falls from 3.50 to 2.25 mm. There's less
+material to resist a twist. Don't load the lid as a handle.
 
-The two shells hold the same space. The tan one on the left packs like a
-**106 mm** deep box. The green one on the right takes **96 mm**. The
-rear pivots project 7.25 mm instead of 14.32. Two stops project
-7.37 mm and aim to keep the lid off the backs of the fingers. Both halves print
-flat together, with no rods or separate keeper. The trade is a much smaller bearing
-and a catch that must spring open under the thumbs yet stay shut in a bag.
+I compared the closed STEP assemblies outside the two hinge feet by
+symmetric volume difference. Both halves and the keeper match to
+0.001 mm³. This preserves the 158 × 78 × 63 mm interior with 7 mm
+corners. The liners leave 154.4 × 74.4 × 59.4 mm between flat surfaces.
 
-[**See the hands and the stop**](handling.md) · [Inside the new catch](catch.md) · [Guarded buttons and a sudden pull](fronts.md) · [Thumb pressure](pressure.md) · [Earlier shapes](form.md) · [What failed on earlier prints](../sunglasses_case/notes/mechanism_history.md)
+## Making the smaller hinges
 
-Both retain the specified 158 × 78 × 63 mm straight-wall interior with
-7 mm plan corner radii. The liners leave 154.4 × 74.4 × 59.4 mm.
-The folded frame is an original illustration of a demanding fit. The
-recorded measurements describe the **box**. No scan of the glasses exists here.
+| Separate plates | STEP | STL | Source | OrcaSlicer estimate |
+| --- | --- | --- | --- | --- |
+| Optional hinge trial | [STEP](hinge_trial.step) | [STL](hinge_trial.stl) | [Test](hinge_trial.py) | 29.57 g · 1 h 03 |
+| Full E with smaller hinges | [STEP](compact_e.step) | [STL](compact_e.stl) | [Plate](compact_e.py) · [Parts](short_hinge.py) | 183.84 g · 4 h 22 |
 
-<img src="loaded.webp" width="528" alt="The liner follows the walls around the corners. The catch and pivot stay outside the space for the folded arms and lenses.">
+![Two short walls hold both hinges in their actual positions.](../../docs/images/sunglasses/e-hinge.webp)
 
-## Room to close
+1. Use PETG, QIDI Q2C [0.4 mm and Generic PETG](../../.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/),
+   [panel preset](profiles/panels.json), 0.20 mm, four Arachne walls.
+   Centre in mm, as supplied. Keep the hinges together. Supports off.
+   The retained High Temp Plate setup starts at 80 °C bed and 245 °C
+   nozzle, then 250 °C nozzle. Use the actual surface and a suitable release layer.
+2. Cool, remove brim and strings, then move both ends evenly. The
+   [trial](notes/e-trial.svg) keeps both [hinges](notes/e-cone.svg) at the
+   full spacing. Reject binding, whitening, splitting or pins riding out
+   of their sockets. A light tack suggests checking the 0.25 mm radial
+   and 0.20 mm side gaps. If a free joint wobbles or pulls out, keep E's
+   larger bearings. The strip can't test long-panel warp or service life.
+3. On the [full bed](../../docs/images/sunglasses/e-bed.webp), leave the
+   [keeper](notes/e-keeper.svg) on its side. Slide the narrow end, printed
+   last, into the receiver until flush. Ramp up, square shoulder down.
+   Pull the loop outwards and lift to open. Fold the arms inside the liner.
+   Press the front shut. Check that the loop seats, first with the box empty.
 
-[**Move the lid through the tight spot**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#fit)
+**Orca flags the original [12 mm loop bridge](notes/e-loop.svg).** Its 10 mm
+automatic probe put interface only there, between the legs. The unsupported
+plate uses overhang walls across the gap. This loop worked on E. Check for
+sag and incomplete capture. Keep supports out of the bearings.
 
-Cup the base. Spread the two offset lips with the thumbs. Guide the lid
-upright. [Grip the upper rim](handling.md#pick-up-the-glasses) near the bridge.
-To put it back, fold the arms and
-let the frame settle into the base. Keep the high curve away from the
-moving front edge if it is propped up. Never force the lid over a frame.
+The [panel core](notes/panel.svg) uses 31% rectilinear infill between
+four solid layers on each side. Sparse paths occur only at layer tops
+1.0–2.2 mm on the full case and nowhere on the strip. Under the same
+settings E estimates 190.64 g and 4 h 42. Neither time is a printer measurement.
 
-The [illustrated glasses](../../docs/objects/shades.mjs) rest on both rims
-and one arm, tipping back about 7°. In the centre they clear the liner by
-1.77 mm at the ends. Reverse the frame and the clearance holds.
-Now prop the arms high so the frame tips **12° forward**. It still fits
-inside with 0.94 mm to spare, but the passing lid would cut in by
-**1.14 mm**. Turn it round and it clears. [Run the sweep](sweep.mjs)
-with `node model/sunglasses_shell/sweep.mjs`. These are sample points
-on one illustrative frame against the nominal liner extended to the seam.
-The propped frame also crosses the reopened liner mesh with its real
-setback and assumed pivot movement from 4° to 15° in 1° steps.
+[Assembly and retention checks](verify_e.py) · [Source and export hashes, slicer results and desktop STEP import checks](beds.json).
+Run `./execute.py --isolated model/sunglasses_shell/verify_e.py` from the root.
+The check samples the hinge sweep through 180°, verifies obstruction
+without release and checks room for the rail held outwards during the
+first 6°. Force, fatigue and protection in a bag remain unmeasured.
 
-## Print status and credits
+## Another way to open
 
-| Item | Printed | What remains |
-| --- | --- | --- |
-| [Fold trial](print.md) | No | First fold, spring condition and deliberate release. |
-| [Full case](print.md) | No | Grip, lid balance, security, frame fit and handling in use. |
+The [two-thumb version](alternate.md) has its own [interactive review](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open)
+and [fold trial](print.md). It saves another 2.7 mm and can stand open.
+Its two new springs and stops add uncertainty. E already has a working
+lock. The smaller hinges address the main complaint directly.
 
-[Case geometry](shell.py) · [Flat layout](sunglasses_shell.py) · [Reopened layouts and slicing record](beds.json).
-OrcaSlicer 2.4.2 estimates **228 g · 5 h 28** for this box and 217 g ·
-5 h 03 for E under the same [solid PETG process](profiles/).
-The automatic support probe proposed material under E's front loop,
-none here. E has worked in practice. These are comparison estimates.
-
-[Printed case and files](../sunglasses_case/notes/printing_and_design.md).
-Original design and images by OpenAI GPT-6 in Codex Cloud. Reasoning
-effort unavailable. [Hand model credits](form.md#hands).
+Case revision and renders by OpenAI GPT-6 in Codex Cloud. Reasoning effort unavailable.

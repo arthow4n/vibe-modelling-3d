@@ -4,9 +4,9 @@ from math import cos, radians, sin
 from pathlib import Path
 
 import cadquery as cq
-from cad_inspection.exchange import compare
-
 from shell import PIVOT, SEAM, turn
+
+from cad_inspection.exchange import compare
 
 HERE = Path(__file__).parent
 
@@ -25,10 +25,14 @@ def sweep(name, offset):
     base, lid = closed(name)
     for angle in [
         0,
+        0.08,
+        0.12,
         0.9,
         1.3,
         2,
         3,
+        3.5,
+        4,
         7,
         24,
         49,
@@ -51,7 +55,7 @@ def sweep(name, offset):
         top = turn(lid, angle).translate((0, 0, lift))
         contact = base.intersect(top).Solids()
         expected = (
-            (3.62, -42.7) if 0 < angle < 3 else (offset, 48.8) if 90 <= angle <= 151 else None
+            (3.62, -42.7) if 0.1 < angle < 4 else (offset, 48.8) if 90 <= angle <= 151 else None
         )
         if expected is None:
             if contact:

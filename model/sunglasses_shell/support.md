@@ -1,6 +1,6 @@
 # Where the lid comes to rest
 
-[See the hands](handling.md) · [Fold the test piece](print.md) · [Return to the case](README.md)
+[See the hands](handling.md) · [Fold the test piece](print.md) · [Return to the case](alternate.md)
 
 **Open gently and let the stops take the lid.** Overthrow matters. With
 no glasses, the new box has about **6 mm** of support behind its centre

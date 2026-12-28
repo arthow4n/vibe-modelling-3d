@@ -96,11 +96,14 @@ def lift(where, gap, mu):
 
 if __name__ == "__main__":
     for gap, mu in [(0.55, 0.4), (0.9, 0.25), (0.9, 0.4), (0.9, 0.6), (1.25, 0.4)]:
-        print("End and over lid", gap, mu, *(effort(0, gap, mu, 9, end=e) for e in [True, False]))
+        print("End and over lid", gap, mu, *(effort(0, gap, mu, 10.32, end=e) for e in [True, False]))
     for deg in sorted(map(float, sites()["guide"])):
         angle = deg if deg % 1 else int(deg)
-        peak = 9 if deg < 2 else 0
-        print("Guide", angle, *(effort(angle, mu=f, catch=peak) for f in [0.25, 0.4, 0.6]))
+        peak = 10.32 if deg < 4 else 0
+        row = [effort(angle, mu=f, catch=peak) for f in [0.25, 0.4, 0.6]]
+        if row[1] in ("impossible", "unresolved"):
+            raise RuntimeError(f"No support in the middle scenario at {angle} degrees")
+        print("Guide", angle, *row)
     for grip in ["short", "lower"]:
         print("Open", grip, *(effort(87, g, lower=grip, one=True) for g in [0.65, 0.9, 1.15]))
     for tilt in [(0, 0), (0, 10), (0, -10), (10, 0), (-10, 0)]:

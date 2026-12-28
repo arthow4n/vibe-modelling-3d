@@ -1,0 +1,99 @@
+// The two backs use the same camera. Change only the model while comparing.
+import {linkView} from './view-link.mjs'
+import {unpack} from './solids.mjs'
+import {rested} from './shades.mjs'
+
+const $=id=>document.getElementById(id)
+const tabs=Array.from($('steps').querySelectorAll('a'))
+const initial=[$('heading'),$('description'),$('note')].map(e=>e.textContent)
+const captions={
+  back:initial,
+  printed:['The original projects 14.32 mm',
+    'The larger pins on the printed case work well. Switch cases without moving the camera to see the difference.',
+    'Tan is the printed design. Teal is the proposed change. Both pictures are renders.'],
+  loop:['Pull out, then lift',
+    'Hold the base. Hook the ridge on the loop, ease it away from the wall and lift the lid. Press the front closed until the loop catches.',
+    'The square shoulder, tapered keeper and both leaves of the loop match the printed parts.'],
+  open:['Both halves rest flat',
+    'Lay the lid down. Take the frame by the rim, clear of the lenses. The liners leave 154.4 × 74.4 × 59.4 mm between their flat faces.',
+    'The glasses illustrate the space. The liner geometry comes from the printed S16 pair.'],
+  trial:['Keep both bearings together',
+    'Print this short strip flat as shown. After cooling, free the brim and strings. Close both ends together, then open flat several times.',
+    'Stop for binding, splitting, white roots or excessive play. This trial can’t show how the full panels warp.'],
+  plate:['One plate, one loose keeper',
+    'Leave the hinges together. The keeper at the side prints on its end. Slide its narrow end into the receiver with the ramp facing up.',
+    'Keep supports away from the captive bearings. Check the original 12 mm loop bridge before printing.']
+}
+const transform=(mesh,move)=>({points:mesh.points.map(move),faces:mesh.faces})
+const flat=p=>transform(p,([x,y,z])=>[x,91.6-y,69-z])
+const ink='#4c7174',tan='#ab8965'
+const part=(name,mesh,color=ink)=>({name,mesh,color})
+function start(m) {
+  const bed=[part('body',m.base),part('lid',flat(m.lid))]
+  const keeper=part('keeper',m.keeper)
+  const shut=[bed[0],part('lid',m.lid),keeper]
+  const old=[part('printed base',m.oldBase,tan),part('printed lid',m.oldLid,tan),part('keeper',m.keeper,tan)]
+  const loaded=[...bed,keeper,part('lower liner',m.liner,'#e1b273'),
+    part('upper liner',transform(m.liner,([x,y,z])=>[-x,91.6-y,z]),'#e1b273'),...rested()]
+  const plate=[...bed,part('keeper',transform(m.keeper,([x,y,z])=>[129.9-z,y+44.1,5.5+x]))]
+  const trial=[part('base strip',m.lower),part('lid strip',flat(m.upper))]
+  const rear=[[-.5,1,.48],216,[0,0,34]]
+  const side=[[1,.095,.075],150,[0,3.8,34],964/685]
+  const views={
+    back:[shut,'new',...rear],printed:[old,'old',...rear],
+    loop:[shut,'loop',[.44,-1,.49],219,[0,0,34]],
+    open:[loaded,'inside',[.26,-1,2.1],280,[0,46,14],960/770],
+    trial:[trial,'hinge',[.43,-1,.61],115,[0,45.8,18]],
+    plate:[plate,'bed',[.11,-1,1.81],284,[7,46,16],960/765]
+  }
+  let key='back',end=false
+  const comparing=()=>key==='back'||key==='printed'
+  const view=linkView({name:'Sunglasses case E',caption:()=>captions[key][0],
+    fragment:()=>[key,new URLSearchParams(end?'side=1':'')],reset:()=>draw()})
+  function draw(params,keep=false) {
+    const [parts,file,eye,span,target,aspect=960/650]=end?
+      [views[key][0],key==='printed'?'orig':'end',...side]:views[key]
+    const [heading,text,note]=captions[key]
+    $('heading').textContent=heading
+    $('description').textContent=text
+    $('note').textContent=note
+    $('angles').hidden=!comparing()
+    $('angles').style.marginTop='14px'
+    $('switch').textContent=key==='printed'?'Show smaller hinges':'Show printed E'
+    $('tip').textContent=end?'Look from behind':'Look along the hinge'
+    for(const a of tabs){
+      if(a.hash==='#'+key)a.setAttribute('aria-current','page')
+      else a.removeAttribute('aria-current')
+    }
+    const still='../images/sunglasses/e-'+file+'.webp'
+    view.show({parts,eye,focus:{span,target,aspect},still,alt:heading+'. '+text},params,keep)
+  }
+  function route(first=false){
+    const [id,...rest]=location.hash.slice(1).split('&')
+    if(!first&&id&&!Object.hasOwn(views,id))return
+    const params=new URLSearchParams(rest.join('&'))
+    key=Object.hasOwn(views,id)?id:'back'
+    end=comparing()&&params.get('side')==='1'
+    draw(params)
+  }
+  $('switch').onclick=()=>{
+    key=key==='printed'?'back':'printed'
+    view.replace()
+    draw(null,view.hasCamera())
+  }
+  $('tip').onclick=()=>{end=!end;view.replace();draw()}
+  $('steps').hidden=$('share').hidden=false
+  $('hint').textContent='Drag to turn · tap to mark'
+  window.addEventListener('hashchange',()=>route())
+  route(true)
+}
+
+fetch(new URL('sunglasses-e.json',import.meta.url)).then(async response=>{
+  if(!response.ok)throw Error('Missing case')
+  start(unpack(await response.json()))
+}).catch(()=>{
+  for(const id of ['steps','share','angles','tools'])$(id).hidden=true
+  document.querySelector('canvas').hidden=true
+  $('poster').hidden=false
+  $('hint').textContent='Still views · step files below'
+})

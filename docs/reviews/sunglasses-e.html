@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self'">
+<link rel="icon" href="../workshop.svg">
+<title>Sunglasses · E with smaller hinges</title>
+<meta name="description" content="Compare the backs of two cases at the same scale. The printed loop, keeper, liner seats and opening motion stay the same.">
+<link rel="stylesheet" href="../objects/product.css">
+<script type="module" src="../objects/sunglasses-e.mjs"></script>
+</head>
+<body>
+<header>
+  <a href="../">← Workshop</a>
+  <span class="status">Unprinted change</span>
+  <a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/sunglasses_shell">GitHub</a>
+</header>
+<main>
+<section class="product" aria-label="Compare the sunglasses cases">
+  <div class="intro">
+    <small>Sunglasses · 164 × 98.75 × 69 mm</small>
+    <h1>E with smaller hinges</h1>
+    <p>The back fits 7 mm closer to the wall of a bag. Same loop to pull, same keeper, same room for the liners.</p>
+  </div>
+  <div class="stage">
+    <div class="scene">
+      <canvas tabindex="0" aria-label="Turn the case" hidden></canvas>
+      <img id="poster" src="../images/sunglasses/e-new.webp" alt="The back of the revised case with two small hinges">
+      <div id="pin" hidden></div>
+      <div class="tools" id="tools" hidden>
+        <button id="minus" aria-label="Zoom out">−</button>
+        <button id="plus" aria-label="Zoom in">+</button>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+    <div class="under">
+      <span id="hint">Views of the proposed case</span>
+      <button id="share" hidden>Copy for chat</button>
+    </div>
+    <div id="message" role="status"></div>
+    <input id="manual" hidden readonly aria-label="Link to this view">
+  </div>
+  <div class="guide">
+    <nav id="steps" aria-label="Case views" hidden>
+      <a href="#back">New back</a><a href="#printed">Printed E</a><a href="#loop">Latch</a>
+      <a href="#open">Open</a><a href="#trial">Trial</a><a href="#plate">Plate</a>
+    </nav>
+    <div class="copy">
+      <h2 id="heading">A smaller barrel at each end</h2>
+      <p id="description">Each hinge projects 7.25 mm past the wall, down from 14.32 mm. The axes stay 60 mm apart. The lid still opens flat.</p>
+      <div class="actions" id="angles" hidden>
+        <button id="tip">Look along the hinge</button><button id="switch">Show printed E</button>
+      </div>
+      <p class="note" id="note">Keep the printed case. Try the smaller hinges first if the extra depth gets in the way.</p>
+    </div>
+    <div class="guide-links">
+      <a href="#print">Print files</a>
+      <a href="#compare">What changed</a>
+      <a href="sunglasses-shell.html#open">Alternate catch</a>
+    </div>
+  </div>
+</section>
+<section class="split" id="compare">
+  <img src="../images/sunglasses/e-old.webp" alt="Previous E at the same scale. Its two hinge barrels stand far off the back.">
+  <div>
+    <small>Printed E · 105.82 mm deep</small>
+    <h2>The change stays at the back</h2>
+    <p>The printed case works. I compared the two closed STEP assemblies outside the two hinge feet. The rest of the shell, including the loop, receiver and keeper, matches. Both S16 liners still seat with 0.20 mm of nominal clearance.</p>
+    <p>The pins are slimmer. They could stick, wear sooner or pull free if the lid twists. The CAD clears through 180°. Only a print can tell how they run.</p>
+  </div>
+</section>
+<section class="split">
+  <img src="../images/sunglasses/e-inside.webp" alt="Both lined halves flat on a surface with folded glasses in the base">
+  <div>
+    <small>Daily use</small>
+    <h2>Pull the loop and lift</h2>
+    <p>Hold the base level with the lid on top. Pull the front loop out, lift and let the lid rest flat on a surface. Fold the arms inside the liner and press the front closed. Check the loop seats under the shoulder.</p>
+    <p>The illustrated glasses show scale. The usable lined space stays 154.4 × 74.4 × 59.4 mm, with rounded corners.</p>
+    <p><a href="sunglasses-shell.html#open">Compare the two-thumb experiment</a>. It saves another 2.7 mm and has a lid stop. Its new catch has no printed record of staying shut in a bag.</p>
+  </div>
+</section>
+<section class="print" id="print">
+  <small>Unprinted · PETG · QIDI Q2C</small>
+  <h2>Try just the hinges</h2>
+  <p>The short pair uses the same spacing and supports. Let it cool. Fold both ends evenly, open flat and check for binding, whitening or excessive play. A free trial still leaves full-length warping and long-term wear to check.</p>
+  <div class="split">
+    <img src="../images/sunglasses/e-hinge.webp" alt="Two back strips as printed with captive hinges between them">
+    <div>
+      <h3>1 · Both hinges</h3>
+      <p>29.57 g · 1 h 03 min · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/hinge_trial.step">STEP</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/hinge_trial.stl">STL</a></p>
+      <h3 style="margin-top:20px">2 · Complete E with smaller hinges</h3>
+      <p>183.84 g · 4 h 22 min · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/compact_e.step">STEP</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/compact_e.stl">STL</a></p>
+      <p>OrcaSlicer estimates for separate plates. Keep the two halves together. The keeper prints on its side. Orca flags the 12 mm bridge on the original loop.</p>
+      <a class="record" href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/README.md#making-the-smaller-hinges">Settings, bridge check and assembly →</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><a href="../">Workshop</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/verify_e.py">Assembly checks</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/beds.json">Print records</a></footer>
+</body>
+</html>
