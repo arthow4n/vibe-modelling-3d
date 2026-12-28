@@ -54,7 +54,10 @@ actually needs the observation. No automatic coupon or repeat print.
 ## Standard per-object print-status record
 
 Keep the two scopes distinct in the object and [catalog](../../../../README.md#models).
-Use the existing record. A compact example follows.
+Use the existing record. In [reader-facing text](../../documentation-writing/SKILL.md)
+explain the result of the trial and name the version. Translate the status
+into ordinary language such as “No print reported” or “No separate trial”.
+Keep the distinctions below.
 
 | Item | Print status | Files | User observation or remaining question |
 | --- | --- | --- | --- |

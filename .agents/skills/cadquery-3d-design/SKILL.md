@@ -12,6 +12,11 @@ matching parts, supplied references and actual print feedback. Look up
 a dimension. Ask for a measurement or choice only when it matters and
 you cannot recover it, bound it or decide under authorization.
 
+Use [documentation writing](../documentation-writing/SKILL.md) as you name
+the object, explain a mechanism or change, label a view and update print
+advice. Check the rendered text independently of the design history before
+handoff, including any public catalogue entry and linked review state.
+
 ## Decide what to build next
 
 For a working product, start at the affected surfaces. Preserve the parts

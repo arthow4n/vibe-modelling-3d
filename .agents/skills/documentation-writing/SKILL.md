@@ -1,52 +1,70 @@
 ---
 name: documentation-writing
-description: Write or reorganize the catalogue, object records and engineering explanations so that the owner can review, print or skip the right revision. Preserve physical history and working evidence links.
+description: Use whenever a modelling or documentation task creates, changes or reviews human-facing text, including a model name, print result, catalogue row, caption, control, interactive state or publication.
 ---
 
-# Write for the person making the object
+# Explain the object to someone seeing it for the first time
 
-Lead with what the reader can do. For a printable item give direct matching
-STEP and STL links, material and orientation, special settings, preparation,
-assembly and how to use it. If the owner declined it, a trial failed or a
-matching part is missing, put the reason and what to avoid before file links.
-Replace obsolete advice in place. Never stack conflicting “latest” updates.
+A reader may land on a print sheet or a shared view months later, without
+the chat, a picture or any knowledge of earlier versions. For existing
+material, try the [reader check](#check-the-rendered-result) **before**
+reading the history. Fix the source that produced the confusion.
 
-Keep the root [catalog](../../../README.md#models) scannable. Summarize the
-decision, sample and full print status and link the current record, files
-and existing credits. Keep one table row per model folder. Keep the [review list](../../../README.md#open-3d-reviews-from-a-link)
-and [current work](../../../README.md#on-the-bench) in step with the object.
-The [Pages build](../../../cad_inspection/README.md#share-a-review-on-github-pages)
-uses these same rows. The object's README is the entry point. Link directly
-to the relevant history or instructions. Avoid chains of redirects.
+<a id="explain-the-change-in-terms-of-its-consequence"></a>
 
-## Explain the change in terms of its consequence
+## Write for the decision at hand
 
-Name the problem, what changed, how to tell and what remains uncertain.
-Use numbers when they explain a choice. A steady 12.6 N push is roughly the
-weight of 1.3 kg. A knock may behave differently. A 0.6 mm hook gained little
-if play allows 0.7 mm of separation first.
+- **Discover.** Name the physical object and its job in the heading or
+  opening. Explain how it works before directing anyone to use a part.
+  Give revisions a physical description. Keep IDs alongside it for matching
+  files and parts. Explain what worked before, the problem and the change.
+- **Evaluate.** Say what someone saw, with which version, and why it matters.
+  Separate intent, CAD clearances, calculations, simulated motion, slicer
+  estimates, printed samples, complete prints and owner feedback. A posed
+  hand can reveal a collision. A clear pose cannot establish comfort.
+  If the report says only that the print went well, leave load and wear open.
+- **Make or skip.** Recommend the next view, trial or matching STEP and STL
+  files. Give material, orientation, special settings, preparation, assembly,
+  operation and stop conditions where needed. Put a rejection or missing
+  part before downloads. Point old entry points to the current choice.
+- **Investigate.** Keep detailed alternatives, calculations and reproduction
+  steps in linked records. Replace outdated advice in place. Preserve unique
+  measurements, corrections, failures, print conditions, attribution and
+  licences. Check incoming links, anchors, code, inventories and receipts
+  before moving or removing anything.
 
-Use meaningful views at the decision. For a mechanism, show the normal
-exterior and an SVG section of the action. Identify the holding hand,
-the moving part, what flexes into which space, and what signals completion.
-Show before and loaded states at comparable scale. Use labels as well as
-colour. Explain when colours separate parts of one material. Keep editable
-drawings and their source. Link to the [published view](../../../cad_inspection/README.md#share-a-review-on-github-pages)
-and matching files on GitHub. Give the recommendation in the message.
+Use ordinary descriptive headings. A control can say “Open” once the object
+and action are clear. Keep enough words to explain the consequence. Remove
+slogans, unexplained shorthand and repetition. [Examples](examples.md)
 
-## Preserve evidence, links, and verification contracts
+## Write the view as well as the page
 
-Keep the human summary short. Put detailed development records, calculations,
-failed investigations, receipts and reproduction commands under linked
-`notes/`. Preserve unique dimensions, user comments, negative results, print
-conditions and historical attribution. Distinguish observed behaviour from
-hypotheses and unprinted proposals. A [print status](../cadquery-3d-design/references/physical-experiments.md#standard-per-object-print-status-record)
-is separate from a CAD or slicer result.
+Show the exterior and how the parts move. Use a section for a hidden joint,
+labels as well as colour, comparable scales and editable drawings. Explain
+what holds still, where to press, what moves and how to recognise release.
+For a failed design give the finding before asking the reader to explore it.
+Check captions supplied by JavaScript, the first frame and the static fallback.
 
-Before delivery read the opening as a user. Take dimensions, orientation
-and print settings from the matching source or receipt. A summary copied
-from memory can change the design brief. Follow file and anchor links in
-both directions. Check references from Python, inventories and retained
-receipts too. Preserve referenced heading IDs or supply explicit anchors.
-Keep tested revisions identifiable. Review the diff for lost evidence.
-Verify affected contracts without rerunning unrelated CAD for prose edits.
+Keep the [catalogue](../../../README.md#models), [current work](../../../README.md#on-the-bench)
+and [review rows](../../../README.md#open-3d-reviews-from-a-link) consistent
+with the object record and its [print status](../cadquery-3d-design/references/physical-experiments.md#standard-per-object-print-status-record).
+Follow the [Pages build](../../../cad_inspection/README.md#share-a-review-on-github-pages).
+Link the revealing view and the matching instructions directly.
+
+## Check the rendered result
+
+1. **Read in isolation.** Open the changed entry as delivered. For public
+   work also enter through a shared state on a narrow screen. Hide notes,
+   source and chat. Using only visible words and controls, point to the
+   evidence for each relevant answer. What is it? What is it for? How
+   does it work? What changed and why? What was tested, with what result?
+   What remains uncertain? What should I inspect, download or do next?
+   Treat anything supplied from memory or guessed from the image as a gap.
+2. **Check the facts separately.** Compare those answers with the matching
+   object record, source, print receipts and actual reports. Check dimensions,
+   settings and file identity. Correct contradictions and overclaims. Follow
+   the links and try the controls, comparison and fallback. Review the diff
+   for lost evidence, then reread the affected entry on its own.
+
+Scale this to the change. A caption needs its surrounding view. No extra
+report, reviewer or unrelated CAD run is required for prose.

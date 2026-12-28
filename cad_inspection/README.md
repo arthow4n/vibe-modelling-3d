@@ -77,9 +77,12 @@ For a useful public review, give the owner an ordinary link. The
 on `master`. Keep **GitHub Actions** as the Pages source. New links can go
 directly to the file.
 
-Start with what the owner needs to see. Put the object, size, status and
-ordinary action first. Separate prescribed movement, calculations and print
-reports. For custom pages reuse [camera and surface links](../docs/objects/view-link.mjs)
+Use [documentation writing](../.agents/skills/documentation-writing/SKILL.md)
+when choosing the title, captions, controls and each view's explanation.
+Introduce the object, purpose, size, status and ordinary action. Check the
+rendered result in isolation, including links that skip the opening view.
+Separate prescribed movement, calculations and print reports.
+For custom pages reuse [camera and surface links](../docs/objects/view-link.mjs)
 where useful. A fixed camera makes a [small change](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html#back&side=1)
 easy to compare. Try the [actual finish](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#remove&detail=1&plain=1)
 before using colour to explain the joint.
@@ -454,7 +457,7 @@ three images. Ordinary model environment changes still invalidate identity.
 | --- | --- |
 | Vent joint | Same installed assembly/hardware; camera, local anchor, frame and section replace the special rotated/cropped inspection pose. |
 | Historical dental C2 | Whole, seam and catch sections share actual component builders and section/annotation primitives; existing explanatory drawings stay intact. |
-| Current uniform L20 liner | Installed and rim-detail views share the real rigid/TPU scene, without rotating product geometry toward a fixed camera. |
+| Earlier dental case liner (uniform L20) | Installed and rim-detail views share the real rigid/TPU scene, without rotating product geometry toward a fixed camera. |
 
 The C2/liner sheets remain applicable across the bookkeeping-only environment
 identity correction: their builders, recipes, rendering implementation and tool

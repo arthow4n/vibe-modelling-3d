@@ -23,7 +23,8 @@ evidence. Do not restart a discontinued product.
 ## Put the result in its owning source
 
 - Keep the feedback, scope, decision and useful engineering record with
-  the object. Update the [catalog](../../../README.md#models) and any live
+  the object. Use [documentation writing](../documentation-writing/SKILL.md) to update
+  the [catalog](../../../README.md#models) and any live
   verification claims. Leave historical results labelled and intact.
 - A [preference](../cadquery-3d-design/references/user-preferences.md#updating-this-record)
   needs an explicit or repeated choice and its context. A suggestion or an

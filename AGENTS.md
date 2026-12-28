@@ -6,6 +6,12 @@ implementation, inspection and handoff. Work headlessly. No local CAD setup
 or live review session should be necessary. Use the latest user instructions
 and existing authorization. **No subagents unless explicitly requested.**
 
+Use the [documentation-writing skill](.agents/skills/documentation-writing/SKILL.md)
+whenever you create or change text for a reader, including during CAD work.
+Apply it to model records, design changes, captions, controls, print feedback
+and catalogue entries. Check the rendered opening and linked views in isolation
+before publishing, even for an update to an existing object.
+
 ## What would make this worth printing?
 
 Start with the object's record and the [design skill](.agents/skills/cadquery-3d-design/SKILL.md).
@@ -14,7 +20,7 @@ Respect stopped work. Preserve accepted objects.
 
 - **A product already works.** Try the smallest useful change first. Show
   the two at the same scale. Check the affected interfaces and what should
-  stay identical. [Smaller hinges on E](model/sunglasses_shell/README.md)
+  stay identical. [Slimmer sunglasses case hinges](model/sunglasses_shell/README.md)
   kept the printed lock, liner seats and opening. A new mechanism has to
   earn the extra work and risk.
 - **The need is open.** What would you make if you had never seen the old
@@ -66,7 +72,7 @@ Consult just the relevant specialist material.
 | Articulated human interaction | [Hands and arms](.agents/skills/articulated-human-interaction/SKILL.md) |
 | Python interfaces or implementation | [Coding](.agents/skills/coding-conventions/SKILL.md) |
 | Recovery or performance investigation | [Execution](.agents/skills/engineering-execution/SKILL.md) · [Requested workflow studies](.agents/skills/workflow-performance-analysis/SKILL.md) |
-| Substantial writing, feedback or workflow changes | [Documentation](.agents/skills/documentation-writing/SKILL.md) · [Reflection](.agents/skills/engineering-reflection/SKILL.md) |
+| Print feedback or workflow changes | [Reflection](.agents/skills/engineering-reflection/SKILL.md) |
 
 ## Avoid repeated work
 
@@ -99,8 +105,9 @@ Keep private sources, conversations and personal data out of Git history.
 
 Keep each object in `model/<object>/` with authoritative parametric Python,
 related components, references, exports, drawings and notes. Lead its README
-with the current decision, matching files, how to print and use them, and
-anything to avoid. Put detailed development history in linked `notes/`.
+with the object, its purpose and how it works. Give the current decision,
+matching files, print and use instructions and anything to avoid. Put detailed
+development history in linked `notes/`.
 Preserve physical reports, corrections, useful negative results and attribution.
 
 For agreed printable items including samples, supply raw Python, STEP

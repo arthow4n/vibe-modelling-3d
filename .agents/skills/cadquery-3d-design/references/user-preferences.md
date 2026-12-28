@@ -7,7 +7,7 @@ choices with their scope. A catalogue part or a preference is no proof of fit.
 
 When given responsibility for the outcome, challenge the idea, choose and
 finish it. For a useful existing product, first try fixing just the complaint.
-[E with smaller hinges](../../../../model/sunglasses_shell/README.md) keeps
+[The sunglasses case with slimmer hinges](../../../../model/sunglasses_shell/README.md) keeps
 the familiar opening. Keep comparisons available without making the owner
 sort through the development history. Use [GitHub and Pages links](../../../../AGENTS.md#delivery-and-provenance).
 
