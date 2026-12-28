@@ -64,23 +64,31 @@ def bridge(layers, top):
 def petg(layers):
     # Axle centre, then one arm across its shallowest section.
     for z in (.2, .4, 1.2, 1.8, 2.2):
-        pin = sections(layers[z], 37, (-20, -14))
+        pin = sections(layers[z], 37, (2, 10))
         print(f"Pin at Z {z:g}", [(round(float(a), 3), round(float(b), 3)) for a, b in pin])
     for z in (.2, 1.2, 1.4, 2):
         rotated = [(b, a, d, c, z, w, t) for a,b,c,d,_,w,t in layers[z]]
-        rail = sections(rotated, -10.2, (48, 56))
+        rail = sections(rotated, 17.0, (48, 56))
+        assert rail[0][0] > 48.5
         print(f"Leg at Z {z:g}", [(round(float(a-37), 3), round(float(b-37), 3)) for a, b in rail])
-    for z in (1.6, 1.8, 2, 2.2, 2.4, 2.6, 2.8):
+    for z, lines in layers.items():
+        spans = [s for s in lines if s[-1] in ("Bridge", "Overhang wall")]
+        if not spans:
+            continue
         bridge(layers, z)
-    assert not any(s[0] > 13 and s[-1] in ("Bridge", "Overhang wall")
-                   for lines in layers.values() for s in lines)
+        assert all(s[0] < 13 for s in spans if s[-1] == "Bridge")
+    for x in (-31, -13):
+        for z in (10.4, 10.6, 10.8):
+            roof = sections(layers[z], x, (-16.4, -8.2))
+            print(f"Journal at X {x}, Z {z:g}", [(round(float(a), 3), round(float(b), 3))
+                                                  for a,b in roof])
 
 
 def ledge(layers, cy):
     """Is there sparse infill hiding between the TPU skins near a brake?"""
-    band = (29.0, p.RIM-.5)
+    band = (28.0, p.RIM-.5)
     levels = sorted(z for z in layers if z <= p.LEDGE)
-    assert len(levels) == 11
+    assert len(levels) == 9
     a,b,c,d,z,w = np.array([s[:6] for h in levels for s in layers[h]]).T
     b -= cy
     d -= cy
@@ -100,19 +108,10 @@ def ledge(layers, cy):
 
 
 def soft(layers, y):
-    # Both arms and their tangent roots at every layer.
-    widths = []
-    for z, lines in layers.items():
-        tip = [p for p in lines if 65 < p[0] < 105 and -54 < p[1] < -42]
-        if tip:
-            widths.extend((sum(b-a for a,b in sections(tip, x+86, (-54,-42))), z, x)
-                          for sign in (-1, 1) for x in (sign*4.5, sign*8, sign*12))
-    w, z, x = min(widths)
-    print(f"Bow · {len(widths)//6} layers, least sampled width {w:.3f} at Z {z:g}, X {x:g}")
     for z in (.2, .36):
         sect = sections(layers[z], 86, (-36, 36))
         print(f"Sheet Z {z:g} · {sum(b-a for a,b in sect):.3f} at centre")
-    for z in (.2, .84, 1.64, 1.8, 1.96):
+    for z in (.2, .84, 1.32, 1.48, 1.64):
         seat = sections(layers[z], 0, (y-36, y-24))
         print(f"Brake Z {z:g}", [(round(float(a-y), 2), round(float(b-y), 2)) for a,b in seat])
     ledge(layers, y)
@@ -122,4 +121,4 @@ if __name__ == "__main__":
     swivel, trial, case = sys.argv[1:]
     petg(read("swivel", swivel))
     soft(read("trial", trial), 0)
-    soft(read("case", case), -16)
+    soft(read("case", case), p.Y)

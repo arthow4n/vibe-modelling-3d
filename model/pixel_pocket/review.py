@@ -1,7 +1,7 @@
 """Geometry for the pocket review. The case back is at Z=0, camera at +Y.
 
 The pivot uses its bearing face as the origin so it can also be shown
-exploded and in the test surround. Only the free spring goes on a bed.
+exploded and in the test surround.
 """
 
 import json
@@ -20,13 +20,12 @@ def parts():
     return {
         "phone": p.shift(cq.importers.importStep(str(c.s.PHONE)), -p.BACK - c.s.D),
         "shell": j.invert(c.body()),
-        "guard": p.shift(j.guard(), -j.TRIM_FOOT),
+        "guard": p.shift(c.guard(), -c.TRIM_FOOT),
         "trial": j.invert(c.witness()),
         "sheet": c.sheet(),
         "disk": p.rotor(),
         "band": p.ring(),
-        "bow": p.spring(),
-        "flat": p.spring(.03),
+        "shoe": p.shoe(),
     }
 
 

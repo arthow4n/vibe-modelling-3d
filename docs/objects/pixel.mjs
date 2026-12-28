@@ -19,7 +19,7 @@ const rad=Math.PI/180
 const foot={fold:87.59,rise:.327}
 const moving=['dial','hub','carrier','hoop']
 
-function details(){
+export function details(){
   function glass(z,y,w,h,r){
     // Round the four corners without changing the straight length.
     const corners=oval(2,[[z,0,y,r,r],[z+.12,0,y,r,r]],48)

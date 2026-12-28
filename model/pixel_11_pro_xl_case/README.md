@@ -4,7 +4,7 @@
 
 <a id="pixel-11-pro-xl--v10-covered-lift-off-grip"></a>
 
-For the [case with an inset rotating ring](../pixel_pocket/README.md), use its matching PETG and TPU plates.
+For the [case with the raised rotating ring](../pixel_pocket/README.md), use its matching PETG and TPU plates.
 
 **The owner retired the [later detachable ring](../pixel_grip/README.md)
 for bulk.** The [base shroud was always printed in PETG](../pixel_grip/feedback.md).

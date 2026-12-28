@@ -12,6 +12,7 @@ SLOT = 1.25
 LENGTH = 12.0
 PADS = (30, 150, 270)
 LINER = p.RIM + .05
+TRIM_FOOT = s.FOOT + s.GUARD_SEAT
 
 
 def socket():
@@ -46,14 +47,17 @@ def recess(blank, y):
 def body():
     # Keep the split power/rocker diaphragms, diamond mic, low cable sill,
     # narrow camera guard and screen returns. Delete the old lock markings.
-    assert p.BACK == old.g.REAR
+    assert p.BACK == s.BACK
     blank = s.with_keys(skin=.76, air=.22, split=True, bore=None, dock=lambda case: case)
-    rails = p.shift(old.port_support.pointed(blank), old.RAISE)
-    panel = (s.rounded(s.GAP+s.WALL, 0, old.RAISE+1.50)
-             .edges("<Z").chamfer(1.50)
-             .edges(cq.selectors.BoxSelector((-50,-90,1.49),(50,90,1.51)))
-             .fillet(1.0).cut(s.capsule(s.WINDOW,-1,p.BACK)))
-    return recess(old.lower_edge(rails.union(panel)), p.Y)
+    rails = old.port_support.pointed(blank)
+    # Keep both acoustic and cable slots in the phone's frame.
+    step = old.g.REAR - p.BACK
+    body = p.shift(old.lower_edge(p.shift(rails, step)), -step)
+    return recess(body, p.Y)
+
+
+def guard():
+    return s.guard(margin=.85, flare=1.35)
 
 
 def witness():
@@ -70,7 +74,6 @@ def plate(*, sample):
     layout = cq.Assembly(name="trial" if sample else "case")
     layout.add(witness() if sample else body(), name="frame" if sample else "shell")
     layout.add(sheet(),name="shield",loc=cq.Location((86,0,0)))
-    layout.add(p.bow_on_bed(),name="spring",loc=cq.Location((86,-46,0)))
     if not sample:
-        layout.add(old.guard(), name="guard", loc=cq.Location((0,106 - s.BAR_Y,0)))
+        layout.add(guard(), name="guard", loc=cq.Location((0,106 - s.BAR_Y,0)))
     return layout

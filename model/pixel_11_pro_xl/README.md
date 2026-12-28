@@ -4,7 +4,7 @@
 <a id="at-a-glance"></a>
 
 Use this model to compare the estimated phone shape and port positions
-with an empty case. For the case itself, see the [spring-lifted
+with an empty case. For the case itself, see the [raised
 rotating ring](../pixel_pocket/README.md).
 
 **Check both ends separately with the two short gauges (revision 2).**

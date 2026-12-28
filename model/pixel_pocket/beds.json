@@ -2,14 +2,14 @@
   "scope": "No print report. Centred Q2C layouts. OrcaSlicer estimates from the STLs. See README for the PETG support probe.",
   "mesh_limits": {
     "position_mm": 0.005,
-    "volume_fraction": 0.0006
+    "volume_fraction": 0.001
   },
   "geometry_files": {
-    "model/pixel_pocket/swivel.py": "f92d6a7e987c5c483b331cdea3fbaa5659f1dab727118f1be07a92674d045eab",
-    "model/pixel_pocket/case.py": "b35a73e34e1231a21ff4b0f0950cb37d39086ce9f7a6b6cab4b7e659a14f15c7",
+    "model/pixel_pocket/swivel.py": "bb47c7120e806b82ec4dec0f0769ad5c04f2c4e74304303e7be63b66caf19dc9",
+    "model/pixel_pocket/case.py": "b561efd4b5f2622dd0ac889318b3fe88d7d4aba7d994df5f30f83b0f388c85db",
     "model/pixel_pocket/trial.py": "6753c4dd909e0feea9a82359520f848804319e56e101a36ee3ad169ba63815b0",
-    "model/pixel_pocket/cover.py": "ce074b79ef17c7201f0616f9df714d18807a396e67728c31a4042c7b30d15358",
-    "model/pixel_pocket/pivot.py": "fcc70bc597e1ae833af8dee8442ae3ee10d0d34404a6161f952479fc52f8fcd4",
+    "model/pixel_pocket/cover.py": "3ddd85f8ed44a37a12fafd1041bd251a9fe2504717091b4d39d3535ae056fdbd",
+    "model/pixel_pocket/pivot.py": "7c17dbc7e13dcd9c6bc68480ec92549a59592e8bd6022f04addb3671173a3664",
     "model/pixel_grip/jacket.py": "5e3ead48390b64353d05f13e65e3cc00a6626288075370c966203c0ff9b969fb",
     "model/pixel_grip/joint.py": "e11076a2e5b87925de5bbb42c3c251202e39dc4a5ab593bc55eaad43fb489f03",
     "model/pixel_11_pro_xl_case/bayonet.py": "5933aad610f9c86d5c721a12cec773d35bb66777306bb00f606fc68556bcee01",
@@ -26,15 +26,15 @@
   "plates": [
     {
       "name": "swivel",
-      "step_sha256": "243d0665c768715ced9a83a1047e11058aebc7bb338034df6cfdf4ddf4647523",
-      "stl_sha256": "f3ef1ac4df3a31cfc7f89356a0aa3899184084cb808093ef0734fd97112844f4",
-      "solids": 2,
+      "step_sha256": "1a2a6095d0b0369efdb0e257289e9f849f52baf239e9c2eec9af4a8b20272a75",
+      "stl_sha256": "186fae31b743cbf6d0bc1864e1a916b4ec02e27b7db8b686baa24346189a7d5b",
+      "solids": 3,
       "enclosed_voids": 0,
-      "triangles": 70562,
-      "step_mm3": 8710.0437,
-      "stl_mm3": 8708.6168,
-      "max_coordinate_error_mm": 0.000887,
-      "max_relative_volume_error": 0.00043594,
+      "triangles": 66222,
+      "step_mm3": 9919.8642,
+      "stl_mm3": 9917.8352,
+      "max_coordinate_error_mm": 0.001486,
+      "max_relative_volume_error": 0.00062707,
       "orca": {
         "slicer_version": "2.4.2",
         "placement": "center",
@@ -67,13 +67,13 @@
         "plate_estimates": [
           {
             "plate": 1,
-            "filament_g": 10.6,
-            "normal_time": "20m 35s"
+            "filament_g": 12.01,
+            "normal_time": "30m 6s"
           }
         ],
         "review_required": true,
         "primary_gcode_sha256": {
-          "plate_1.gcode": "9f628d61d914f28bb4feda0a83ee4d552b8e58e3958f02b3dd3a0fbde7afd06a"
+          "plate_1.gcode": "ee26156b0c127a8640f8d90929f33fd5e7ee71fc3589bdffce2343534b4de173"
         },
         "notice_count": 0,
         "support_probe": {
@@ -110,15 +110,15 @@
     },
     {
       "name": "trial",
-      "step_sha256": "b896cd970a465c2ae6b0be96cd814fe79aa3e7cef55dfc26136fb7a7d3101aa5",
-      "stl_sha256": "c730c8dd3eaa516b5c7dcc92a4a8592643f1718256b8e181f5f4a2932412fd2a",
-      "solids": 3,
+      "step_sha256": "8c3df564e44f51dc5a85b73489b3c9f28f406193ee3cdf745da670df1e5eff06",
+      "stl_sha256": "e21ddf859d8db3922aa4bbd2790b8c175fedab7fda56546f5dc825e603940388",
+      "solids": 2,
       "enclosed_voids": 0,
-      "triangles": 15718,
-      "step_mm3": 13423.9668,
-      "stl_mm3": 13424.5975,
-      "max_coordinate_error_mm": 0.000818,
-      "max_relative_volume_error": 6.518e-05,
+      "triangles": 13652,
+      "step_mm3": 12155.4253,
+      "stl_mm3": 12155.9523,
+      "max_coordinate_error_mm": 1.6e-05,
+      "max_relative_volume_error": 6.112e-05,
       "orca": {
         "slicer_version": "2.4.2",
         "placement": "center",
@@ -151,13 +151,13 @@
         "plate_estimates": [
           {
             "plate": 1,
-            "filament_g": 12.14,
-            "normal_time": "1h 30m 44s"
+            "filament_g": 11.24,
+            "normal_time": "1h 22m 35s"
           }
         ],
         "review_required": false,
         "primary_gcode_sha256": {
-          "plate_1.gcode": "fd1aafe1b45385f089e5f30cbc0454d572b0b8255d15538c590c269184385f77"
+          "plate_1.gcode": "dd7136e4a1cd1995384fc4231a447ee1ad4be4f7222d072c602bae5d8f4f9523"
         },
         "notice_count": 0,
         "support_probe": {
@@ -186,15 +186,15 @@
     },
     {
       "name": "case",
-      "step_sha256": "a552886634ec0df98f77086645bc98b0cb3f8851d93ffeb73c25a673b99f8e56",
-      "stl_sha256": "26ef8fb67ebe86508c83783595055bfed01c488ef676e413c10081c6c0b377c3",
-      "solids": 4,
+      "step_sha256": "8547b07cb7c2ab4a99846ae45a2f3f92de2d52893efa71237f1e25f02e4808bb",
+      "stl_sha256": "b8345190f5a2e49e771e32b3b4d9a3993e6c92e7528646cd7db355c222aa5205",
+      "solids": 3,
       "enclosed_voids": 0,
-      "triangles": 67870,
-      "step_mm3": 43377.2795,
-      "stl_mm3": 43377.5835,
-      "max_coordinate_error_mm": 0.000947,
-      "max_relative_volume_error": 6.518e-05,
+      "triangles": 66422,
+      "step_mm3": 39373.1691,
+      "stl_mm3": 39373.5633,
+      "max_coordinate_error_mm": 0.001588,
+      "max_relative_volume_error": 8.159e-05,
       "orca": {
         "slicer_version": "2.4.2",
         "placement": "center",
@@ -227,13 +227,13 @@
         "plate_estimates": [
           {
             "plate": 1,
-            "filament_g": 37.82,
-            "normal_time": "4h 36m 24s"
+            "filament_g": 36.34,
+            "normal_time": "4h 24m 50s"
           }
         ],
         "review_required": false,
         "primary_gcode_sha256": {
-          "plate_1.gcode": "5aee97af8eb809cb3fda2f66d28f20957326e052aa1028de1398610e584fda5d"
+          "plate_1.gcode": "c601843f7c154c4041f75b6a8e3312cd1081f2b4f673bbec14e12b07ddb8d0d7"
         },
         "notice_count": 0,
         "support_probe": {

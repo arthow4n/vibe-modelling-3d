@@ -21,8 +21,8 @@ reviews let you turn the parts and follow a mechanism through its motion.
 [Alternative case with a two-thumb latch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open) ·
 [30 g hinge trial and case files](model/sunglasses_shell/README.md#making-the-smaller-hinges)
 
-**Pixel 11 Pro XL case with a spring-lifted ring.** The previous base felt bulky. The new ring turns in the back of the case and can fold into it under pressure. Test the spring and the soft retaining lip off the phone first.
-[Raised and pressed flat](model/pixel_pocket/README.md#what-changes-in-the-pocket) ·
+**Pixel 11 Pro XL case with a rotating finger ring.** Two feet under the ring keep a finger gap when a pocket presses on it. The base is smaller, but a flat charger cannot sit against it.
+[Compare the folded profiles](model/pixel_pocket/README.md#what-changes-in-the-pocket) ·
 [23 g trial and case files](model/pixel_pocket/README.md#print-these-plates) ·
 [How the joint fits together](model/pixel_pocket/README.md#assemble-from-inside)
 
@@ -72,7 +72,7 @@ whole object separately. “No report” means the print outcome is unknown.
 | --- | --- | --- | --- | --- |
 | [Travel case and stand for an electric toothbrush and toothpaste](model/dental_cup/README.md) | Unprinted | Unprinted | Check how the flexible grips hold your brush handle and toothpaste tube before making the whole case. | [Trial STEP](model/dental_cup/seat_trial.step) · [Trial STL](model/dental_cup/seat_trial.stl) · [Both plates and settings](model/dental_cup/print.md) |
 | [Sunglasses case with slimmer hinges](model/sunglasses_shell/README.md) | Unprinted | Unprinted | Test both hinges on one strip for sticking or wobble. The full case retains the original pull-loop latch. The two-thumb design uses separate files. | [Hinge trial STEP](model/sunglasses_shell/hinge_trial.step) [STL](model/sunglasses_shell/hinge_trial.stl) · [Case STEP](model/sunglasses_shell/compact_e.step) [STL](model/sunglasses_shell/compact_e.stl) · [Two-thumb alternative](model/sunglasses_shell/print.md) |
-| [Pixel 11 Pro XL case with a spring-lifted ring](model/pixel_pocket/README.md) | No print reported | No print reported | Test the PETG ring and TPU spring in the trial frame before printing the case. | [PETG STEP](model/pixel_pocket/swivel.step) · [TPU trial STEP](model/pixel_pocket/trial.step) · [Case STEP](model/pixel_pocket/case.step) · [Meshes and assembly](model/pixel_pocket/README.md#print-these-plates) |
+| [Pixel 11 Pro XL case with a rotating finger ring](model/pixel_pocket/README.md) | No print reported | No print reported | Try blind pickup and a diagonal pull with the trial backed before printing the case. | [PETG STEP](model/pixel_pocket/swivel.step) · [TPU trial STEP](model/pixel_pocket/trial.step) · [Case STEP](model/pixel_pocket/case.step) · [Meshes and assembly](model/pixel_pocket/README.md#print-these-plates) |
 
 ### Trials and decisions
 

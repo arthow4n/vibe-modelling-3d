@@ -1,54 +1,57 @@
-# Where the plastic goes
+# How the joint prints
 
 [Case and print order](../README.md) · [Q2C records](../beds.json) · [Path checks](../paths.py)
 
-## Two short roofs left in the PETG
+## Two short roofs in the carrier
 
-The loop and shaft lie on the plate. The shaft presents a 1.16 mm wide
-first layer at its centre in the slice. The middle layer spans 2.40 mm.
-At the spring relief the leg has a continuous 5.2 mm span at Z 1.2,
-then a narrower outer rail. The loop has no Bridge or Overhang wall
-moves. This orientation keeps tension around the loop largely in the
-layer plane. A sideways twist can still split the shaft roots.
+All three PETG parts start on broad faces. The ring prints on its flat
+outer face. The sliced axle has a continuous 1.47 mm wide first layer
+at its centre, widening to 2.88 mm at Z 1.20. A section across one leg
+gives 4.42 mm at Z 0.20 and 5.06 mm at Z 1.20. Neither the ring nor
+the key has bridge or overhang wall moves. The paths around the loop
+can take tension in plane. Twisting the loop can still split the shaft
+roots. Look there and at the layer lines across the two upright supports.
 
-The carrier's flange and central island start on the bed. The slot for
-the orange strip closes in stages. The second slot takes the shaft.
-**Orca's automatic probe calls for support** in these channels. Leave
-it off. A tree trapped against either ceiling could spoil the fit.
-Inspect the short roofs after cooling. The underside is accessible
-before the loose parts go in.
+The PETG support probe requests trees. **Print without them.** A tree
+against the bearing ceiling risks scarring the surface the axle runs on.
+In the actual support-free slice only Z 10.60 contains bridges or overhang
+walls. Through the centre of each bearing, two ledges at Z 10.40 leave
+a 3.42 mm gap. At Z 10.60 the paths cover both gaps. The ten continuous
+extrusions with those roles start over previous lines, with at least
+0.13 mm to the edge of a previous footprint. The longest uncovered
+interval on a single move is 3.42 mm. A strand can span multiple moves.
 
-| Material underneath the channel | Layer at Z | Longest uncovered interval on one move | Least margin at start of an extrusion containing a bridge or overhang |
-| --- | --- | --- | --- |
-| Sides of spring key | 1.60 to 2.40 | 3.40 mm | 0.19 mm |
-| Spring key roof | 2.60 | 3.80 mm | 0.03 mm |
-| Shaft roof | 2.80 | 2.92 mm | 0.09 mm |
+The flat on the axle gives 0.35 mm nominal headroom when down and the
+round portion has 0.15 mm when up. There is 0.18 mm below the full
+radius, with 0.26 mm at each side of the channel. Sag, a raised seam
+or a flared foot can use that up. Clear loose strings only. Check
+movement with the key backed before putting a phone in. A force fit
+risks splitting the bearing roof. The slot is open from below until
+assembly.
 
-An extrusion can contain many moves with a turn or speed change in the
-air. The margin measures how far its starting centre lies inside a line
-on the previous layer. The 0.03 mm margin is small. Neither positive
-margins nor short spans guarantee a clean underside. The **0.20 mm
-total nominal height allowance** around the round shaft leaves little
-room for sag. Free only loose strands. Reject a collapsed roof. The
-[previous approach](../../pixel_grip/paths.md) needed removable structures
-beneath much longer spans. Which of four supports failed on the owner's
-print and why are [unknown](../../pixel_grip/feedback.md).
+The [previous plate](../../pixel_grip/paths.md) used temporary supports
+with long spans and gaps. One of four supports on the owner's last
+print tangled. Which file, feature and layer failed remain
+[unknown](../../pixel_grip/feedback.md). The new plate removes that
+support and cleanup operation altogether.
 
 ## Flexible case
 
-The outer 29.0–33.75 mm radial strip under the flange needs solid paths
-even with 7% interior fill. Integrate nominal strand widths through all
-11 ledge layers at 3° intervals. The minimum equivalent thickness across
-that strip is 1.789 mm in the case and 1.785 mm in the test. The median
-is 1.800 in each. The modelled 1.25 mm brake slot remains open at its
-centre. The shield has two layers. The spring has 21 layers along its
-width. Six sections across its arms give a least filled width of about
-0.95 mm on the first layer. Check for underextrusion there. The TPU
-auto-support probe requested no supports.
+The exterior, round shield and separate camera trim foot all start on
+the bed. The socket widens above the ledge, leaving an open recess.
+At radii 28.0–32.1 mm the continuous TPU underneath the loaded flange
+needs solid paths even with 7% interior fill. Integrating nominal line
+widths through all nine ledge layers at 3° intervals gives a least
+equivalent thickness of 1.463 mm on the case and 1.468 mm on the trial.
+Both medians are 1.480 mm. At the middle of the bottom brake slit the
+clear interval at Z 0.84 is 1.25 mm on both plates. Remove strings in
+the slits so the pads can move. The two-layer shield measures about
+65.28 mm across its centre on the second layer. The TPU probe requested
+no supports.
 
-Widths use Orca's line metadata and round ends. These are local samples.
-They leave TPU stiffness, bending, tear resistance, PETG adhesion, surface
-texture and long-term recovery unresolved.
+These are centred Q2C toolpaths with the [listed profiles](../README.md#print-these-plates).
+Widths use Orca's line metadata and round ends. They cannot establish
+adhesion, actual seam size, layer strength, surface finish or TPU recovery.
 
 ## Rebuild from the repository root
 
@@ -67,10 +70,13 @@ done
 ./execute.py "$d/paths.py" .execution/pocket-swivel.json .execution/pocket-trial.json .execution/pocket-case.json
 ./execute.py "$d/fit.py"
 ./execute.py "$d/review.py"
+for check in bulk access hands; do
+    node "$d/$check.mjs"
+done
 ```
 
 [fit.py](../fit.py) checks the nominal reference phone, plug and microphone
-gauges, three intended pad interferences, pressed and raised positions and
-two settings beyond the fold stop. The bow at intermediate angles is an
-assumed shape that fits. The free shape alone goes to the printer.
-[review.py](../review.py) generates the assembly meshes separately.
+gauges, three intended pad interferences, assembly strokes, stops and
+intermediate positions. [review.py](../review.py) generates the assembly
+meshes. The [bulk comparison](../bulk.mjs), [finger and accessory sweeps](../access.mjs)
+and [hand checks](../hands.mjs) use those same surfaces.
