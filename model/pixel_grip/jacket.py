@@ -51,10 +51,12 @@ def padlock(opened):
 
 
 def pocket():
+    mark = cq.Workplane("XY", origin=(0, 30.5, -0.5)).slot2D(3.9, 1.1, 90).extrude(0.7)
     # Installed frame. The seat and mouth are centred on the phone.
     return (
         g.flange(32.4 + PLAY, 30.9 + PLAY, -g.REAR - 1, -1.8)
         .union(g.rotate(g.disk(THROAT, -g.REAR - 1, 0.2), 27))
+        .union(mark)
         .union(padlock(True))
         .union(padlock(False))
     )

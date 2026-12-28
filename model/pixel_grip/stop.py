@@ -60,14 +60,17 @@ def contact(dial):
     assert flat.distance(dial) > 1 and overlap > 4
     assert held.BoundingBox().zmin > g.LOCK + 2
     hoop, base = g.hoop().val(), g.rotor().val()
+    fixed = g.stator().val()
     for sign in (-1, 1):
         for rise in (0.0, 0.327, -0.327):
             a, gap, height = limit(hoop, base, dial, sign, rise)
+            cover = fold(hoop, a, rise).distance(fixed)
             print(
-                f"Pin {rise:+.3f}, fold {a:.2f}°, dial gap {gap:.3f}, height {height:.2f}",
+                f"Pin {rise:+.3f}, fold {a:.2f}°, dial gap {gap:.3f}, "
+                f"cover gap {cover:.3f}, height {height:.2f}",
                 flush=True,
             )
-            assert gap > 1.25 and 74 < abs(a) < 88
+            assert cover > 0.1 and gap > 1.25 and 74 < abs(a) < 88
             if rise > 0:
                 assert height < 10.1
                 gap, overlap = tipped(hoop, dial, base, a)

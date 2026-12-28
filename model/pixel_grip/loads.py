@@ -72,8 +72,10 @@ def run():
     for edge, sign in (("turn", 1), ("reverse", -1)):
         for gap in (0.15, 0.35, 0.55):
             print(edge, gap, [local_friction(data[edge], sign, gap, f) for f in (0.43, 0.52, 0.74)])
-    for name in ("pickup", "take", "dial", "hoop"):
+    for name in ("pickup", "take", "dial", "mirror", "fixed", "hoop"):
         print(name, "nearest patch", data[name][:1])
+    assert min(data[name][0][2] for name in ("dial", "mirror")) > 1.5
+    assert data["fixed"][0][2] < 0.25
 
 
 if __name__ == "__main__":

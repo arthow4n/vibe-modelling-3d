@@ -2,7 +2,7 @@
 
 [Pixel case](README.md) · [The first mount](mount.md) · [The revised stop and rim](case.md)
 
-**Hand study · unprinted.** The single notch is easier to reach than the
+**Earlier hand study · [See the new fixed cover](guard.md).** The single notch is easier to reach than the
 two opposed pads. Keep it. The rest of the moving disc is **too exposed**.
 In this reading grip, the index finger is just 0.23 mm from the dial, near
 its outer edge. It could press and turn the control while the middle finger
@@ -96,8 +96,10 @@ the actual printed contact, especially for rocking, residue and snags.
 These coefficients are scenarios. No measured friction, successful
 lift, retention strength or print result is available.
 
-From the repository root, regenerate the installed surfaces if needed,
-then run the checks.
+At [f4badcb](https://github.com/arthow4n/vibe-modelling-3d/tree/f4badcb1a2501f9e3c43266c4108e6558f7766a3/model/pixel_grip)
+these checks use the original disc illustrated above. On the current
+branch they use the fixed cover and include the mirrored reading pose.
+Run from the root, regenerating the installed surfaces only after a change.
 
 ```sh
 ./execute.py --isolated model/pixel_grip/review.py

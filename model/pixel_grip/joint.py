@@ -44,7 +44,12 @@ RIM = 16.0
 WIDE = 26.30
 TAB = 22.40
 TURN = 40
-ARC = 30.0
+ARC = 24.0
+HALF_WINDOW = 16.6
+# Room for 40 degrees of travel in the fixed cover. The open part
+# faces solid receiver material at the locked stop.
+PADDLE = (-151.0, -29.0)
+GUARD = (PADDLE[1] + TURN + 3.0, PADDLE[0] + 360.0 - 3.0)
 # Opposed pairs. The 100° intervals leave two substantial webs beside
 # the indexing key. A square pattern reduced both to one extrusion.
 LUGS = (20, 120, 200, 300)
@@ -181,65 +186,61 @@ def bridged():
     return base.union(hoop())
 
 
+def _arc(r, R, limits, z, t, radius=0.90):
+    return sector(r, R, *limits, z, t).edges("|Z").fillet(radius)
+
+
+def _skirt(*, fixed):
+    # Both sectors have their own rounded skirt and axial landing.
+    # The upper sector is joined to the key, over the moving collar.
+    limits = GUARD if fixed else PADDLE
+    plate = _arc(16.55 if fixed else 13.45, WIDE, limits, 3.60, DIAL)
+    if fixed:
+        plate = plate.union(_arc(12.45, 22.0, limits, 4.2, DIAL))
+    rim = _arc(24.55, WIDE, limits, 1.60, 4.6, 0.72).edges("<Z").chamfer(0.13)
+    slope = revolved([(23.40, DIAL), (27, DIAL - 0.95), (27, 6), (23.40, 6)])
+    return plate.union(rim).cut(slope)
+
+
 def stator():
-    core = race(HUB)
-    # The low tongue runs under the collar roof, including its full turn.
-    post = sector(11, 20, 84, 96, 0, 2.48)
-    # Pair of marks. With the post against the removal stop, this one
-    # points at the short radial groove on the moving cap.
-    mark = cq.Workplane("XY", origin=(0, 11.70, DECK - 0.55)).circle(0.68).extrude(0.8)
-    return rotate(
-        core.union(post)
-        .cut(race(INNER + 0.46))
-        .edges(">Z")
-        .fillet(0.22)
-        .edges("<Z")
-        .chamfer(0.10)
-        .cut(mark),
-        MOUNT,
-    )
+    # Keep the cap still even when an index finger rests against it.
+    post = sector(11, 20, 84, 96, 0, 2.05)
+    core = race(HUB).union(post).cut(race(INNER + 0.46)).edges("<Z").chamfer(0.10)
+    plate = rotate(core, MOUNT).union(_skirt(fixed=True))
+    mark = cq.Workplane("XY", origin=(0, 22.4, 4.52)).slot2D(5.2, 1.1, 90).extrude(0.98)
+    return plate.edges(">Z").fillet(0.38).cut(mark)
 
 
-def dial():
-    core = disk(RIM, 0, DECK).cut(race(HUB + 0.42))
-    # An interrupted wall only below the roof. Full circle above the stop.
-    core = core.cut(quarter.sector(24, 44, 96, -1, 3.33)).edges("<Z").chamfer(0.13)
+def dial(*, arc=ARC):
+    core = disk(RIM, 0, 3.60).cut(race(HUB + 0.42))
+    # Keep a continuous 0.80 mm roof over the projecting key.
+    core = core.cut(quarter.sector(24, 44, 96, -1, 2.80)).edges("<Z").chamfer(0.13)
     for a in LUGS:
         toe = (
-            sector(RIM - 0.83, TAB, a - ARC / 2, a + ARC / 2, 0, LEG)
+            sector(RIM - 0.83, TAB, a - arc / 2, a + arc / 2, 0, LEG)
             .edges("|Z")
             .fillet(0.64)
             .edges("<Z")
-            .chamfer(0.13)
+            .chamfer(0.20)
         )
         if a != LUGS[2]:
-            # Ease the leading edge over the three shallow guides. Keep
-            # the lug directly beneath the finger square.
+            # Ease the three guides. Keep the lug below the finger square.
             toe = toe.edges(">Z").chamfer(0.35)
         core = core.union(toe)
-    # The opening parks directly over the lug with the square lock face.
-    over = disk(WIDE, 3.60, DIAL).cut(disk(13.45, 3, 6))
-    over = rotate(core.union(over), MOUNT)
-    # Close the side seam. Land the full edge on the socket at full press.
-    rim = disk(WIDE, 1.6, 4.85).cut(disk(24.55, 1.5, 6)).edges("<Z").chamfer(0.13)
-    over = over.union(rim)
-    # Slope the outside edge away from the folded hoop.
-    over = over.cut(revolved([(23.40, DIAL), (27, DIAL - 0.95), (27, 6), (23.40, 6)]))
     scoop = sector(16.95, 29, -106, -74, 2.9, 6.0).edges("|Z").fillet(1.75)
-    over = over.cut(scoop)
-    cover = (
-        over.edges("|Z")
+    wing = _skirt(fixed=False).cut(scoop)
+    wing = (
+        wing.edges("|Z")
         .filter(lambda e: hypot(e.Center().x, e.Center().y) > 26 and e.Center().y < -18)
         .fillet(1.0)
-        .edges(">Z")
-        .fillet(0.42)
     )
-    score = cq.Workplane("XY", origin=(0, 15.60, DIAL - 0.55)).slot2D(2.2, 1.13, 90).extrude(0.75)
-    return cover.cut(rotate(score, MOUNT - TURN))
+    return rotate(core, MOUNT).union(wing).edges(">Z").fillet(0.42)
 
 
 def flange(r, x, z, t):
-    return disk(r, z, t).intersect(slab(-x, x, -34, 34, z - 1, t + 1)).edges("|Z").fillet(4.3)
+    # The third flat points at the camera. Two flats alone allow the
+    # key to sit opposite its mark, with the control over the wrong end.
+    return disk(r, z, t).intersect(slab(-x, x, -34, x, z - 1, t + 1)).edges("|Z").fillet(4.3)
 
 
 def floor():
@@ -255,7 +256,7 @@ def receiver(*, ramps=True):
     full = face.union(lip)
     mouth = disk(RIM + GAP, -1, 6).union(sector(14, 20.45, 82.5, 97.5, -1, 6))
     for a in LUGS:
-        half = ARC / 2 + 1.6
+        half = HALF_WINDOW
         for b, c, z in [
             (a - half, a + half, SEAT),
             (a - half, a + TURN + half, DOOR),

@@ -44,7 +44,11 @@ plug insertion depth or actual port location.
 
 ## Turn the rim, keep the loop independent
 
+This intermediate rim became [a stationary cover and a separate control](guard.md).
+
 ![Rear view with the closed padlock under the notch. On the right the notch has moved to the open padlock.](turn.webp)
+
+[The earlier full-width dial on the phone](body.webp)
 
 The [new dial](joint.py) reaches down around the rim of the rigid
 socket. That shields the open side gap and puts support under a press

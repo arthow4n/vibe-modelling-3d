@@ -52,8 +52,14 @@ export function take(out=0,lift=0) {
   return {turn:40,press:1,lift,right:pose(upper),left:support()}
 }
 
-export function readScreen() {
-  return {angle:118,right:pose(scroll)}
+export function readScreen(mirror=false) {
+  if(!mirror) return {angle:118,right:pose(scroll)}
+  // Mirror the wrist and hand in the phone's centre, keeping the
+  // actual side buttons and the off-centre release where they are.
+  const reflect=([i,j,k])=>[-i,j,k]
+  const [a,b,c]=scroll.R.map(reflect)
+  const left=pose({...scroll,side:'l',R:[a,b,c.map(t=>-t)],wrist:reflect(scroll.wrist)})
+  return {angle:-118,left}
 }
 
 // With the grip pulled home the receiver stays flush with the case back.

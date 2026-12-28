@@ -15,13 +15,15 @@ from model.pixel_grip import joint as g
 from model.pixel_grip.stop import fold
 
 
-def drive(mu, *, r=22.3, guide=16.0, zg=-1.05, extra=0.0, track=25.42, height=1.75):
+def drive(
+    mu, *, r=22.3, guide=16.0, zg=-1.05, extra=0.0, track=25.42, height=1.75, sector=g.PADDLE
+):
     """Tangential force per unit downward force. x radial, y tangential.
 
     Fully pressed rim on a circle at Z=-1.8. The sum of sliding tractions
     depends only on the pressure centroid x,y. Take moments about the guide
     centre. Its horizontal reaction is a normal N plus perpendicular mu*N.
-    The pressure centroid must still be inside the circle. A nonnegative
+    The centre of pressure must lie over the supported arc. A nonnegative
     solution permits balance but cannot exclude rocking or multiple jams.
     """
     dz = height - zg
@@ -32,7 +34,18 @@ def drive(mu, *, r=22.3, guide=16.0, zg=-1.05, extra=0.0, track=25.42, height=1.
         y = (t * dz - a * r) / (1 + a * a)
         reaction = hypot(-mu * y / track, mu * x / track - t) / hypot(1, mu)
         if details:
-            return t, hypot(x, y), reaction
+            # Only the moving sector can provide the sliding reaction.
+            # Exclude 2.5° at either end for fillets. A point inside
+            # the circle but behind the chord requires negative pressure.
+            lo, hi = sector
+            mid = (lo + hi) / 2
+            chord = track * cos(radians((hi - lo) / 2 - 2.5))
+            theta = 16 + degrees(atan2(y, x))
+            radius = hypot(x, y)
+            margin = min(
+                radius * cos(radians(-90 + sign * theta - mid)) - chord for sign in (-1, 1)
+            )
+            return t, radius, reaction, margin
         return t * r - (mu * track + mu * reaction * guide + extra)
 
     return residual(brentq(residual, 0, 8), True)
@@ -95,15 +108,30 @@ def run():
         ]
         low, high = min(t[0] for t in tests), max(t[0] for t in tests)
         print(
-            "mu, nominal, range, extra 1.5, max centroid",
+            "mu, nominal, range, extra 1.5, max centroid, min chord margin",
             mu,
             drive(mu)[0],
             low,
             high,
             drive(mu, extra=1.5)[0],
             max(t[1] for t in tests),
+            min(t[3] for t in tests),
         )
         assert max(t[1] for t in tests) < 24.68
+        assert min(t[3] for t in tests) > 0
+    # The first fixed cover displaced part of the track needed by
+    # a finger pressing towards the inside of the notch.
+    for sector in ((-130, -29), g.PADDLE):
+        margins = [
+            drive(mu, r=r, guide=guide, zg=h, track=b, extra=drag, sector=sector)[3]
+            for r in (18.75, 20.0, 22.3)
+            for mu in (0.25, 0.35, 0.40, 0.50)
+            for guide, h in ((12, -0.5), (16, -1.05), (22.4, -2.8), (24.55, -0.9))
+            for b in (24.68, 26.17)
+            for drag in (0, 1.5)
+        ]
+        print(sector, len(margins), "min chord margin", min(margins))
+        assert min(margins) > 2 if sector == g.PADDLE else min(margins) < -3
     item = fold(g.hoop().val(), 87.59, 0.327)
     for press in (0, 1):
         for radius in (5, 6, 7, 8, 9, 10):
