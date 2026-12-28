@@ -1,0 +1,68 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
+import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {dirname, join} from 'node:path'
+import {fileURLToPath} from 'node:url'
+
+const builder = fileURLToPath(new URL('../docs/build-index.mjs', import.meta.url))
+const url = 'https://arthow4n.github.io/vibe-modelling-3d/reviews/bracket.html'
+const catalog = `# Workshop
+
+## On the bench
+
+**Folding shelf bracket.** The brace supports the shelf.
+[Fold the shelf](${url}#view=fold) · [Print files](model/bracket/README.md)
+
+### Open 3D reviews from a link
+
+| [Shelf bracket](${url}) | CAD only | Watch the brace clear the wall. | [Open](docs/images/open.png) · [Moving brace](docs/images/side.png#view=fold) |
+
+## Models
+
+### Prototypes
+
+| [Shelf bracket](model/bracket/README.md) | No sample | Unprinted | Check the hinge. | [Files](model/bracket/README.md) |
+
+### How to interpret the records
+`
+
+test('Pages keeps object names and matches thumbnails by view across caption edits', t => {
+  const cwd = mkdtempSync(join(tmpdir(), 'workshop-'))
+  t.after(() => rmSync(cwd, {recursive:true, force:true}))
+  const run = (cmd, ...args) => execFileSync(cmd, args, {cwd, stdio:'pipe'})
+  const build = (...args) => run(process.execPath, builder, ...args)
+  function write(file, content) {
+    mkdirSync(dirname(join(cwd, file)), {recursive:true})
+    writeFileSync(join(cwd, file), content)
+  }
+  run('git', 'init', '-q')
+  write('README.md', catalog)
+  write('docs/index.html', readFileSync(new URL('../docs/index.html', import.meta.url)))
+  for (const file of ['docs/filter.js','docs/workshop.svg','docs/images/open.png',
+                      'docs/images/side.png','model/bracket/README.md']) write(file, '')
+  // Legacy portable pages assign their source filename on startup.
+  const path = 'docs/reviews/bracket.html'
+  write(path, `<title>Model review</title><h1 id="title"></h1>
+<script type="application/json" id="data">{"source":"frame.py","scenes":[{"name":"fold"}]}</script>
+<script>document.title=model.source+' · Model review';</script>`)
+  run('git', 'add', '.')
+  build()
+  const home = readFileSync(join(cwd, 'docs/index.html'), 'utf8')
+  assert.match(home, /<h3><a [^>]+>Folding shelf bracket<\/a>/)
+  const tile = home.match(/<a [^>]*href="reviews\/bracket.html#view=fold"[^>]*>.*?<\/a>/)?.[0]
+  assert.ok(tile?.includes('src="images/side.png"') && tile.includes('Fold the shelf'))
+  const page = readFileSync(join(cwd, path), 'utf8')
+  assert.ok(page.includes('<title>Shelf bracket</title>') && page.includes('<h1>Shelf bracket</h1>'))
+  assert.ok(page.includes('Watch the brace clear the wall.'))
+  assert.ok(!page.includes('document.title=model.source'))
+  // --check reads the index even while the next edit is in the working tree.
+  write('README.md', catalog.replaceAll('view=fold','view=missing'))
+  build('--check')
+  run('git', 'add', 'README.md')
+  assert.throws(() => build('--check'), /Missing scene/)
+  write('README.md', catalog.replace('side.png#view=fold','side.png'))
+  run('git', 'add', 'README.md')
+  assert.throws(() => build('--check'), /Missing On the bench link/)
+})

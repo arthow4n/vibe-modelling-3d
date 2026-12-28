@@ -26,12 +26,17 @@
 #layers button{min-height:38px;font-size:.88rem}
 @media(max-width:780px){#palm .study{grid-template-columns:1fr}}
 </style>
+<noscript><style>
+.hero figcaption,.hero canvas,#views,#layers,#save,#palm .diagram,
+#palm .controls > :not(p),#operate .trial,.interactive-only,#lip{display:none}
+#palm .study{display:block}
+</style></noscript>
 <script type="module" src="../objects/sink-kit-ui.mjs"></script>
 </head>
 <body>
 <header>
   <a href="../">← Workshop</a>
-  <nav><a href="#palm">Palm section</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/sink_kit">Design record ↗</a></nav>
+  <nav><a href="#palm">Palm section</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/sink_kit">Design record</a></nav>
 </header>
 <main>
 <div class="preface">
@@ -55,7 +60,7 @@
         <button id="reset">Reset</button>
       </span>
     </figcaption>
-    <noscript>Enable JavaScript for the moving model and tests.</noscript>
+    <noscript>Enable JavaScript to rotate the case, compare hand models and vary the forces.</noscript>
   </figure>
   <div class="details">
     <span class="eyebrow">Check the grip</span>
@@ -75,7 +80,7 @@
       <button id="bars" aria-pressed="false">Contact shapes</button>
     </div>
     <h2 id="view-title">The grip is blocked before the tray moves</h2>
-    <p id="caption">The left hand must pinch a release strip against a post while the right pushes the tray from behind. Red marks where the modelled skin crosses the plastic. The simpler contact shapes miss the overlap under the right little finger.</p>
+    <p id="caption">The left hand must pinch a release strip against a post while the right pushes the tray from behind. In the 3D view, red highlights show where the modelled skin crosses the plastic. The simpler contact shapes miss the overlap under the right little finger.</p>
     <dl class="stat">
       <div><dt>Left index misses target by</dt><dd>9.1 mm</dd></div>
       <div><dt>Left middle finger overlap</dt><dd>5.8 mm</dd></div>
@@ -104,7 +109,7 @@
         <h3 id="distance"></h3>
         <p>The dashed line measures how far the hand and rear wall overlap vertically.</p>
       </div>
-      <p>The simplified shape under the little finger clears the rim by about 0.1 mm. At the same pose, the continuous palm surface overlaps the wall by 8.6 mm at the marked section. Move the cut to see how quickly the overlap disappears on either side.</p>
+      <p>The simplified shape under the little finger clears the rim by about 0.1 mm. With the hand in the same position, the full palm overlaps the wall by 8.6 mm in a section 214.3 mm along the case. <span class="interactive-only">Move the cut to see how quickly the overlap disappears on either side.</span></p>
       <p class="note">Each slice uses the 3D meshes above. The section measures a rigid overlap. It does not predict how much skin would compress.</p>
     </div>
   </div>
@@ -112,7 +117,7 @@
 <section id="operate">
   <span class="eyebrow">Toothbrush drawer · Simplified calculation</span>
   <h2>Why the simplified test predicted the tray would open</h2>
-  <p>The calculation places two pairs of fingertip pads exactly on the latch and push surfaces. Select “Full push” to see the tray move. The calculation omits the palms, wrists and neighbouring fingers that need room to reach those positions.</p>
+  <p>The calculation places one pair of fingertip pads on the latch and a second pair on the cover and tray. It omits the palms, wrists and neighbouring fingers that need room to reach those positions. <span class="interactive-only">Select “Full push” to see how far the tray moves under these assumptions.</span></p>
   <div class="study trial">
     <div>
       <div class="choices cuts"><button id="cut-left" aria-pressed="true">1 · Pinch</button><button id="cut-back" aria-pressed="false">2 · Push</button></div>
@@ -158,7 +163,7 @@
   <div class="article">
     <div>
       <h3>Changing grip to pull the tray out</h3>
-      <p>The drawing also assumes a change of grip at 28 mm. That would ask the hand to hook another thin edge and support the tray. The next design should give each hand a broad, continuous surface and keep the brush upright.</p>
+      <p>After pushing the tray out by 28 mm, you would have to hook a finger behind a thin edge and support the tray while pulling it out. The <a href="dental-cup.html#open">upright case</a> lets you hold the base and lift the cover away.</p>
       <p><a href="#model" id="lip">See the change of grip ↑</a></p>
     </div>
     <div>
@@ -179,13 +184,13 @@
     <summary>Force and friction assumptions</summary>
     <p>Each change starts a fresh attempt. A planar beam calculation solves the squeeze force and tooth position with a 2.1 GPa modulus. A 0.6 mm allowance reduces the indicated sideways clearance. A negative value means the catch still obstructs travel.</p>
     <p>The push is compared with sliding resistance and the forces at diagonal guide contacts every 0.25 mm. The assumed weight is 3.7 N at 142 mm from the left. The calculation releases the pinch at 14 mm. Hand transfer and unloading are shown as separate poses. The model treats the cover and post as rigid and assumes the tray is supported level.</p>
-    <p><a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/sink_kit">Geometry, tests and references ↗</a></p>
+    <p><a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/sink_kit">Geometry, tests and references</a></p>
   </details>
 </section>
 </main>
 <footer>
   <a href="../">← All models</a>
-  <a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/sink_kit">Source and test results ↗</a>
+  <a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/sink_kit">Source and test results</a>
 </footer>
 </body>
 </html>

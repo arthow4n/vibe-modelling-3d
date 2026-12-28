@@ -175,7 +175,7 @@ const bench = notes.filter(n => !n.used).map(n => '<p>'+format(n.text)+'</p>').j
 const reviews = active.join('\n')
 const archive = older.join('\n')
 const shortcuts = jumps.join(' ')
-const groups = sections('## Models','### How to interpret the records').split('\n### ').slice(1)
+const groups = sections('## Models','### How to interpret the records').split(/^### /m).slice(1)
 const models = groups.map(block => {
   const title = block.split('\n')[0]
   return '<div class="family"><h3>'+html(title)+'</h3><ul>'+rows(block,5).map(model).join('\n')+'</ul></div>'

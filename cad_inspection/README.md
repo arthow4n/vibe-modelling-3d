@@ -117,6 +117,8 @@ before using colour to explain the joint.
    job runs `node docs/build-index.mjs` with a sparse checkout of `docs`
    and root files. It checks tracked paths via Git. Try this in a disposable
    copy before publishing. Do not edit the generated lists in HTML.
+   When changing the builder or portable template, run
+   `node --test tests/pages.test.mjs` for the title, view and thumbnail checks.
    Verify the current plate, cleanup steps and linked print files still
    match each other after edits.
 5. Use `https://arthow4n.github.io/vibe-modelling-3d/reviews/<filename>`.
