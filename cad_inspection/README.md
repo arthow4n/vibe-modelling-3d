@@ -468,3 +468,31 @@ sliced_sha256=report["slice"]["input_sha256"])` to reject a stale slice.
 The checks can catch a shifted bed at identical total volume. They cannot
 certify surface identity, self-intersection, CAD source freshness or printability.
 Keep checking the actual features that matter.
+
+### Check a STEP import in Orca
+
+A separate STL slice cannot tell us how Orca tessellated a STEP. When a
+seam matters, use an isolated test session. Open the STEP on a fresh
+Q2C 0.4 plate, keep the parts together and record the deflections.
+Save a temporary project immediately. Keep it private. The saved
+project can contain local paths and machine information.
+
+```sh
+uv run --locked python -m cad_inspection.exchange --mm .04 --fraction .002 \
+  --orca-project /tmp/just-imported.3mf model/sunglasses_shell/fold_trial.step
+```
+
+This optional check reads trusted, centred, unedited Orca 2.4 projects
+with one assembly. It checks edge pairs **by vertex index**, keeps the
+part offsets and compares the resulting surfaces to the STEP. It also
+checks the matching STL. It does not inspect toolpaths or enforce a
+print profile. Keep the usual slice and placement checks.
+
+**Why keep the indices?** We reopened the [original Pixel V4S](https://github.com/arthow4n/vibe-modelling-3d/tree/9ad30d92112e7eccc26c9cd0493577efa7672406/model/pixel_11_pro_xl_case)
+and the [repair](../model/pixel_11_pro_xl_case/notes/import.md) in
+Linux OrcaSlicer 2.4.2, linear 0.003 mm, angular 0.50 and splitting
+off. Both had zero repair counters. The first showed four non-manifold
+edges in Orca and failed this check. Joining coincident vertices would
+hide the seam. The repair passed with 67,868 imported triangles. See
+also the [dental liners](../model/dental_cup/beds.json) including the
+enclosed air and [sunglasses hinge](../model/sunglasses_shell/beds.json).

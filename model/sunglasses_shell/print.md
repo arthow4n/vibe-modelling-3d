@@ -84,7 +84,11 @@ Both STEP layouts reopen as two valid solids. Each triangle edge of the
 matching STL has two opposite uses. Per-surface bounds and centres agree
 within 0.001 mm and volumes within 0.008%. Orca sliced those meshes,
 with no notices or generated paths in the automatic support probes.
-This checks for gross discrepancies. Recheck a separate GUI STEP import.
+[Checked both STEP imports too](../../cad_inspection/README.md#check-a-step-import-in-orca).
+In Linux OrcaSlicer 2.4.2 on Q2C 0.4, linear 0.003 mm and angular 0.50,
+splitting off, both retained paired edges at the same bounds above.
+If another tessellation gives an edge warning, use the matching STL on
+a fresh plate. Check the hinge gaps again before printing.
 
 [Hashes, settings and estimates](beds.json) · [Geometry check](check.py)
 · [Catch calculation](catch.py) · [Stop calculation](rear.py).

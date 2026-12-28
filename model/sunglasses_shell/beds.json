@@ -48,6 +48,11 @@
         "primary_gcode_sha256": {
           "plate_1.gcode": "d8b90de4d89c80167f40b20b64cc1832f01f854cf7cd1bc61dc3962f6bc28816"
         }
+      },
+      "orca_import": {
+        "triangles": 75628,
+        "max_coordinate_error_mm": 0.000943,
+        "max_relative_volume_error": 7.206e-05
       }
     },
     {
@@ -83,6 +88,11 @@
         "primary_gcode_sha256": {
           "plate_1.gcode": "031786bd3588e4a34cab6aaadb9bd8a7a14baafe0a59baa8a67aab7f87ca89ac"
         }
+      },
+      "orca_import": {
+        "triangles": 139380,
+        "max_coordinate_error_mm": 0.000943,
+        "max_relative_volume_error": 4.358e-05
       }
     }
   ],
@@ -114,5 +124,6 @@
     "log_notices": [
       "plate 1: It seems object input.stl has floating cantilever. Please re-orient the object or enable support generation."
     ]
-  }
+  },
+  "step_import": "Fresh Linux OrcaSlicer 2.4.2 projects on Q2C 0.4. Linear 0.003 mm, angular 0.50, split off. Paired edges by index before welding. Compare each closed surface with STEP at the limits above. Slicing estimates still come from the supplied STL."
 }

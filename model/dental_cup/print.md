@@ -120,7 +120,15 @@ each binary STL has two opposite uses. Individual skin bounds and centres
 agree within 0.003 mm, signed volumes within 0.061%, including 15 enclosed
 air pockets in the liner pair. This screens gross mismatch. The corresponding
 STLs were sliced in Orca. All three support probes were clear, with no
-reported notices. A GUI STEP import could behave differently.
+reported notices.
+
+[Checked the STEP route separately](../../cad_inspection/README.md#check-a-step-import-in-orca).
+All three opened as single layouts in Linux OrcaSlicer 2.4.2 on Q2C 0.4,
+linear 0.003 mm and angular 0.50 with splitting off. The saved meshes
+retained paired edges and all 15 air spaces. The largest differences
+from STEP for a single surface were 0.0021 mm and 0.061% by volume.
+Other settings can give different triangles. If Orca reports a seam or
+tries to repair a piece, use the matching STL on a fresh plate.
 
 The [assembled beds](service.py) seat both ways. With assumed 140 g brush
 and 135 g tube at heights 98 and 112 mm, uniform 1.27 and 1.21 g/cm³ plastic

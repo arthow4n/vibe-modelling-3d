@@ -60,6 +60,11 @@
           "process": "model/tpu_damping_box/profiles/l20-uniform-process.json",
           "filament": "model/tpu_damping_box/profiles/tpu95a.json"
         }
+      },
+      "orca_import": {
+        "triangles": 128612,
+        "max_coordinate_error_mm": 0.000878,
+        "max_relative_volume_error": 0.00024298
       }
     },
     {
@@ -101,6 +106,11 @@
           "process": "model/dental_cup/profiles/process.json",
           "filament": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json"
         }
+      },
+      "orca_import": {
+        "triangles": 154178,
+        "max_coordinate_error_mm": 7.6e-05,
+        "max_relative_volume_error": 3.282e-05
       }
     },
     {
@@ -142,7 +152,13 @@
           "process": "model/tpu_damping_box/profiles/l20-uniform-process.json",
           "filament": "model/tpu_damping_box/profiles/tpu95a.json"
         }
+      },
+      "orca_import": {
+        "triangles": 284754,
+        "max_coordinate_error_mm": 0.00203,
+        "max_relative_volume_error": 0.00060452
       }
     }
-  ]
+  ],
+  "step_import": "Fresh Linux OrcaSlicer 2.4.2 projects on Q2C 0.4. Linear 0.003 mm, angular 0.50, split off. Paired edges by index before welding. Compare each closed surface with STEP at the limits above. Slicing estimates still come from the supplied STL."
 }
