@@ -69,8 +69,9 @@ freely it flops.
 **The first stop check missed a collision.** Tilt the keyed middle ring
 1.31° and the swivel 3.21° while the rim stays level. A lower stop
 allowed just over 90.86° of fold, forcing 0.70 mm³ of band through the
-dial in this pose. Raising the two ledges by 0.184 mm leaves **1.39 mm**
-to the dial at the new stop in that direction. This is roughly one
+old dial. With the new profile the same fault produces 1.31 mm³
+of overlap. Raising the two ledges by 0.184 mm leaves **1.36 mm**
+to the new dial at the stop in that direction. This is roughly one
 print layer. [Check both folds](stop.py) with
 `./execute.py --isolated model/pixel_grip/stop.py`. This example tests
 one combination of play. A flexible or worn hinge can behave differently.

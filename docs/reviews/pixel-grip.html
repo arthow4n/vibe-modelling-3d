@@ -79,6 +79,7 @@
         <div class="actions" id="actions"></div>
         <div class="switches">
           <button id="detail" hidden>See the edge</button>
+          <button id="surface" hidden>One colour</button>
           <a id="follow" href="#hold" hidden>Hold the phone</a>
         </div>
       </div>
@@ -105,7 +106,7 @@
     <div>
       <small>Under the index finger</small>
       <h2>Give it somewhere to rest</h2>
-      <p>The first dial ran right under that finger. A fixed cover moves the contact away from the release. In the illustrated grip, the gap to a turning part of the dial grew from 0.23 to 1.63 mm.</p>
+      <p>The first dial ran right under that finger. A fixed cover moves the contact away from the release. In the illustrated grip, the gap to a turning part of the dial grew from 0.23 to 1.44 mm.</p>
       <p>The cover made the dial bottom-heavy. While pressed, it could start turning under its own weight. A thin rim <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/guard.md#try-turning-the-phone">balances it better</a>. Test for drift in a pocket.</p>
       <a class="record" href="#hold&amp;at=1">Try the left hand</a>
     </div>
@@ -120,6 +121,7 @@
     <figure><a href="#remove&amp;at=40"><img src="../images/pixel/swept.webp" alt="Notch has moved right to the open padlock. The camera end of the cover has stayed still." loading="lazy"></a><figcaption>2 · Sweep right</figcaption></figure>
     <figure><a href="#lift&amp;at=18"><img src="../images/pixel/lift.webp" alt="Side view of the grip lifted off the back with one finger through the loop" loading="lazy"></a><figcaption>3 · Lift away</figcaption></figure>
   </div>
+  <p class="note"><a href="#remove&amp;detail=1&amp;plain=1">Find the notch in one colour</a>. A raised border marks the edge to push. Select <strong>Highlight dial</strong> to see which parts should turn.</p>
   <p class="note">To put it back, <a href="#refit">match the lines</a>, lower it with the notch at the open padlock and sweep left. Give the loop a gentle pull. There is no spring or click. The <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/handling.md">hand study</a> checks space and balance for proposed grips. You may need to change your hold between steps. Comfort and effort are open questions.</p>
   <div class="split">
     <img src="../images/pixel/side.webp" loading="lazy" alt="End view showing the folded height, open cable edge and raised corners">
@@ -149,16 +151,26 @@
       <div>
         <h2>First try the 22 g grip</h2>
         <p>Free the hinge. Try the bare socket on a flat table. Then fit it inside the small TPU square and hold a flat backing behind it. Reject an easy accidental release, a jam or a socket that peels through.</p>
-        <a class="record" href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/print.md">See where to cut and how to fit the parts</a>
+        <a class="record" href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/print.md">Free the moving parts and fit the socket</a>
       </div>
       <img src="../images/pixel/trial.webp" loading="lazy" alt="The grip, orange release and socket shown above the square of soft material">
     </div>
     <div class="jobs">
-      <div><h3>1 · PETG grip and socket</h3><span>21.80 g · 1 h 09 min</span><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/grip_trial.step">STEP</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/grip_trial.stl">STL</a></div>
+      <div><h3>1 · PETG grip and socket</h3><span>21.85 g · 1 h 09 min</span><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/grip_trial.step">STEP</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/grip_trial.stl">STL</a></div>
       <div><h3>2 · TPU seat trial</h3><span>8.87 g · 1 h 05 min</span><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/seat_trial.step">STEP</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/seat_trial.stl">STL</a></div>
       <div><h3>3 · TPU case and trim</h3><span>35.46 g · 4 h 17 min</span><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/pixel_case.step">STEP</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/pixel_case.stl">STL</a></div>
     </div>
-    <p>Use 1 and 3 together for the full phone case. Keep each plate together as supplied. The grip prints in one colour with <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/paths.md">removable webs and pads</a>. Leave generated supports off. Use four bottom layers on the TPU. Times and weights are <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/beds.json">Orca estimates</a>.</p>
+    <p>Use 1 and 3 together for the full phone case. Keep each plate together as supplied. The grip prints in one colour with <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/paths.md">pull tabs and removable pads</a>. Leave generated supports off. Use four bottom layers on the TPU. Times and weights are <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/beds.json">Orca estimates</a>.</p>
+    <details id="cleanup">
+      <summary>What comes off before the first fold?</summary>
+      <p>Keep the round disc. Orange marks waste in this sequence. Let the parts cool and wear eye protection.</p>
+      <div class="sequence service">
+        <figure><img src="../images/pixel/pads.webp" loading="lazy" alt="Four orange supports around the underside. Four lighter lugs stay on the grip."><figcaption>Pull the four pads down. Keep the lugs.</figcaption></figure>
+        <figure><img src="../images/pixel/tab.webp" loading="lazy" alt="Two flat orange tabs stick up just in front of the axle"><figcaption>Leave the loop up. Find the two tabs.</figcaption></figure>
+        <figure><img src="../images/pixel/grasp.webp" loading="lazy" alt="Slim plier tips on a tab well clear of the bearing"><figcaption>Ease each tab outwards. Slide it towards you and lift.</figcaption></figure>
+      </div>
+      <p>The four loose pads under the socket also come off. Stop if anything starts to bend or split. <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/print.md#free-the-moving-parts">See the side view and full sequence</a>.</p>
+    </details>
     <p class="note">No new parts have been printed. Keep the <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_11_pro_xl_case/README.md#verification-and-print-status">earlier working parts</a>. Check the tighter camera trim, keys and real cable. Charging through the empty socket, dust protection and drop resistance remain unverified.</p>
   </div>
 </section>

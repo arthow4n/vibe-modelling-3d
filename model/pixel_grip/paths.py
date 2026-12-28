@@ -8,7 +8,7 @@ import json
 import sys
 from collections import defaultdict
 from hashlib import sha256
-from math import hypot
+from math import atan2, degrees, hypot
 from pathlib import Path
 
 import numpy as np
@@ -37,6 +37,18 @@ def collect(run):
     return layers, x, y
 
 
+def start_margin(x, y, lower):
+    """Best single preceding line, using its commanded width and rounded ends."""
+
+    def margin(a, b, c, d, z, width, material):
+        u, v = c - a, d - b
+        t = ((x - a) * u + (y - b) * v) / max(u * u + v * v, 1e-12)
+        t = max(0, min(1, t))
+        return width / 2 - hypot(x - a - t * u, y - b - t * v)
+
+    return max(margin(*p) for p in lower)
+
+
 def axle(layers):
     def row(n, at, reverse=False):
         lines = [(a, b - 41, c, d - 41, z, w, t) for a, b, c, d, z, w, t in layers[n] if b > 5]
@@ -44,13 +56,23 @@ def axle(layers):
             lines = [(b, a, d, c, z, w, t) for a, b, c, d, z, w, t in lines]
         return section_coverage(lines, x_mm=at, z_mm=n / 5, span_mm=(-18, 18))["intervals_mm"]
 
-    for n in range(23, 33):
-        for x in (-7.8, 7.8):
+    for sign in (-1, 1):
+        x = sign * 7.40
+        feet = row(23, x)
+        assert any(lo < -8 and hi > -7.5 for lo, hi in feet)
+        assert any(lo < 0.6 and hi > 1.2 for lo, hi in feet)
+        a, b, *_, role = next(
+            p for p in layers[24] if 6.85 < sign * p[0] < 8.04 and -3.60 < p[1] - 36 < 6.45
+        )
+        back = start_margin(a, b, layers[23])
+        print("Handle first line", a, b - 36, role, back)
+        assert back > 0.15
+        for n in range(24, 33):
             assert any(a < -1.3 and b > 1.3 for a, b in row(n, x))
     a, b, *_, role = next(p for p in layers[33] if abs(p[0]) < 12 and abs(p[1] - 41) < 1.6)
-    margin = max(min(a - i, j - a) for i, j in row(32, b - 41, True))
+    margin = start_margin(a, b, layers[32])
     print("First axle strand, local XY, role and margin", a, b - 41, role, margin)
-    assert margin > 0.15 and abs(abs(a) - 7.8) < 0.09 and role == "Inner wall"
+    assert margin > 0.15 and role == "Inner wall"
     for n in (33, 205):
         print(
             "Z and longest X overhang command",
@@ -88,16 +110,13 @@ def skirts(layers):
         x, y, *_, role = next(
             row
             for row in layers[n]
-            if row[1] > (2 if n == 9 else 27) and inner < hypot(row[0], row[1] - 36) < outer
+            if inner < hypot(row[0], row[1] - 36) < outer
+            # The higher support shoe can reach the same radius on
+            # this layer. Only the guard spans 14° to 206° on the bed.
+            and (n == 9 or 14 < degrees(atan2(row[1] - 36, row[0])) % 360 < 206)
         )
 
-        def margin(a, b, c, d, z, width, material, x=x, y=y):
-            u, v = c - a, d - b
-            t = ((x - a) * u + (y - b) * v) / max(u * u + v * v, 1e-12)
-            t = max(0, min(1, t))
-            return width / 2 - hypot(x - a - t * u, y - b - t * v)
-
-        back = max(margin(*p) for p in layers[n - 1])
+        back = start_margin(x, y, layers[n - 1])
         print("First rim or cover line Z, XY, role, margin", n / 5, x, y - 36, role, back)
         assert back > 0.15 and role == "Inner wall"
 

@@ -5,28 +5,28 @@
     "volume_fraction": 0.0006
   },
   "geometry_files": {
-    "model/pixel_grip/joint.py": "58a8a8c4c613c62ee98463f5e4c5ff49f883c906fea0fa5d3d0fb07dee67ffe9",
+    "model/pixel_grip/joint.py": "e11076a2e5b87925de5bbb42c3c251202e39dc4a5ab593bc55eaad43fb489f03",
     "model/pixel_grip/jacket.py": "5e3ead48390b64353d05f13e65e3cc00a6626288075370c966203c0ff9b969fb",
-    "model/pixel_grip/grip_trial.py": "d83607a7f97c09a6c14a77f5e20216eb3d21d03674fe46cbdf5af69359e90c42",
+    "model/pixel_grip/grip_trial.py": "1cbc8df7a025bd6092388bbd75f455bcd5619020a63dcdb9e3d758ad82cc52cf",
     "model/pixel_grip/pixel_case.py": "70200e49f4c393307629c8976df35d8c611055fbe2998eaa4a5906b7e8a38f2c",
     "model/pixel_grip/seat_trial.py": "8d19df889637f14fc6a96cf761809cb47ef0049bcbeded79db60dbd1a3d4e89d"
   },
   "plates": [
     {
       "name": "grip_trial",
-      "step_sha256": "ca80fdf662f82a5ea6895338e2c7d12b28340ff85ee0e8f509b198712eb5870a",
-      "stl_sha256": "0b51aafc6d03a5c7e3aa4f88651f118ac81f76d49ebd1013152d71c4df27b7aa",
+      "step_sha256": "9308fea17b804b5c2c12caad82ffdc83847b04f8c80f2d6ebc051a0ce1495764",
+      "stl_sha256": "e695f5ac7dab85bef84defa2b9132c2a605beec12e80d438342bb8c2a857d425",
       "solids": 9,
       "enclosed_voids": 0,
-      "triangles": 96864,
-      "step_mm3": 18068.6621,
-      "stl_mm3": 18066.7789,
-      "max_coordinate_error_mm": 0.001202,
-      "max_relative_volume_error": 0.00029998,
+      "triangles": 101952,
+      "step_mm3": 18115.8594,
+      "stl_mm3": 18113.9393,
+      "max_coordinate_error_mm": 0.001212,
+      "max_relative_volume_error": 0.00028905,
       "orca_import": {
-        "triangles": 100614,
-        "max_coordinate_error_mm": 0.001122,
-        "max_relative_volume_error": 0.00030692
+        "triangles": 105752,
+        "max_coordinate_error_mm": 0.001134,
+        "max_relative_volume_error": 0.0002957
       },
       "orca": {
         "slicer_version": "2.4.2",
@@ -60,13 +60,13 @@
         "plate_estimates": [
           {
             "plate": 1,
-            "filament_g": 21.8,
-            "normal_time": "1h 8m 56s"
+            "filament_g": 21.85,
+            "normal_time": "1h 9m 29s"
           }
         ],
         "review_required": true,
         "primary_gcode_sha256": {
-          "plate_1.gcode": "f12b06e1f50859837d81bf6aec822fcb62bbdb7316d554547062b56cd61d49a6"
+          "plate_1.gcode": "b44daa602c433fccdac90ff130413d44491be1bc6d6127be4e3887622853157c"
         },
         "notice_count": 1,
         "support_probe": {

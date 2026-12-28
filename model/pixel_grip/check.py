@@ -40,6 +40,68 @@ def clear(a, b):
     assert volume < 1e-5, volume
 
 
+def release(hinge, fixed, dial):
+    """Cut just three one-layer ties on each tab, then follow its exit.
+
+    Conservative blocks sweep from the notch side. Rocking is a separate
+    rigid clearance check on loose waste. It cannot predict fracture.
+    """
+    cuts = [
+        g.slab(6.76, 8.04, -3.60, 6.50, 4.40, 4.60),
+        g.slab(6.76, 8.04, 3.40, 6.50, 6.20, 6.40),
+    ]
+    removed = hinge.intersect(
+        cq.Compound.makeCompound([p.val() for c in cuts for p in (c, c.mirror("YZ"))])
+    )
+    assert len(removed.Solids()) == 6
+    expect = (0.52 * 2.90 + 1.08 * 0.94 + 0.63 * 1.10) * 0.20
+    assert abs(removed.Volume() - 2 * expect) < 1e-5
+    rest = hinge.cut(removed).Solids()
+    assert len(rest) == 4
+    left, first, second, right = sorted(rest, key=lambda p: p.Center().x)
+    rotor, loop = sorted((first, second), key=lambda p: p.Center().z)
+    assert abs(hinge.Volume() - sum(p.Volume() for p in rest) - 2 * expect) < 1e-4
+    assert abs(rotor.Volume() - g.rotor().val().Volume()) < 1e-4
+    assert abs(loop.Volume() - g.hoop().val().Volume()) < 1e-4
+    for side, tab, other in [(-1, left, right), (1, right, left)]:
+        x = side * g.WEB
+        a, b = x - 0.52, x + 0.52
+        rail = g.slab(a, b, -8.20, 6.45, 4.60, 6.20)
+        head = (
+            cq.Workplane("YZ", origin=(a, 0, 0))
+            .polyline(
+                [
+                    (-8.20, 4.60),
+                    (1.72, 4.60),
+                    (1.72, 13.80),
+                    (-10.56, 13.80),
+                    (-10.56, 7.56),
+                    (-8.20, 5.20),
+                ]
+            )
+            .close()
+            .extrude(1.04)
+        )
+        slide = rail.union(head).val()
+        lift = g.slab(a, b, -10.56, 1.85, 4.60, 48).val()
+        grip = g.slab(a - 3.1, b + 3.1, -40, 0, 8.0, 12.55).val()
+        out = tab.translate((0, -4.60, 0))
+        assert tab.cut(slide).Volume() < 1e-5
+        assert out.cut(slide).Volume() < 1e-5
+        assert out.cut(lift).Volume() < 1e-5
+        rest = cq.Compound.makeCompound([rotor, loop, fixed, dial, other])
+        spaces = [v.distance(rest) for v in (slide, lift, grip)]
+        print("Tab", side, "slide, lift, jaw clearance", spaces, flush=True)
+        assert min(spaces) > 0.19 and spaces[2] > 0.69
+        for direction in [-1, 1]:
+            roll = tab.rotate((x, 0, 5.4), (x, 1, 5.4), direction * side * 8)
+            if direction < 0:
+                assert roll.intersect(rotor).Volume() > 1e-5
+            else:
+                assert roll.distance(rest) > 0.12
+    return rotor, loop
+
+
 def separate():
     parts = bed("grip_trial")
     assert len(parts) == 9
@@ -53,9 +115,7 @@ def separate():
     for pad in loose:
         shoe(pad)
     hinge = hinge.translate((0, -36, 0))
-    cut = g.slab(-9, 9, 3.35, 6.65, 4.4, 6.4).cut(g.slab(-6.72, 6.72, 3, 7, 4, 7)).val()
-    rotor, loop = sorted(hinge.cut(cut).Solids(), key=lambda x: x.Center().z)
-    assert abs(hinge.Volume() - rotor.Volume() - loop.Volume() - 2 * 0.52 * 2.9 * 2) < 1e-4
+    rotor, loop = release(hinge, fixed.translate((0, -36, 0)), dial.translate((0, -36, 0)))
     low = g.disk(35, 1.4, 1.6).cut(g.disk(25, 1.3, 1.7)).val()
     high = g.disk(18.7, 3.2, 3.4).cut(g.disk(17.25, 3.1, 3.5)).val()
     moving = []
@@ -79,10 +139,12 @@ def separate():
     assert all(p.isValid() for p in grip)
     centre = grip[-1].Center()
     offset = hypot(centre.x, centre.y)
-    assert offset < 2.1
+    assert offset < 1.7
     print("Release centre of mass offset", offset, flush=True)
     print(
-        "Two webs, four ties, eight clear shoes", [round(p.Volume(), 2) for p in grip], flush=True
+        "Two handles, four rim ties, eight clear shoes",
+        [round(p.Volume(), 2) for p in grip],
+        flush=True,
     )
     return (*grip, j.invert(rim.translate((34, 32, 0))), floor.translate((-34, 32, -g.REAR)))
 

@@ -25,7 +25,7 @@ design, tests it and brings back the views, files and recommendation.
 [Hold the phone](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#hold) ·
 [Release the grip](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#remove) ·
 [Try the ultrawide](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#camera) ·
-[See the release in one colour](model/pixel_grip/finish.md) ·
+[Find the release in one colour](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#remove&detail=1&plain=1) ·
 [22 g grip, 9 g seat and case files](model/pixel_grip/print.md)
 
 ### Open 3D reviews from a link
@@ -72,7 +72,7 @@ no separate trial applies. [Status definitions](.agents/skills/cadquery-3d-desig
 | --- | --- | --- | --- | --- |
 | [Upright dental kit](model/dental_cup/README.md) | Unprinted | Unprinted prototype | Check the two grips before making the kit. | [Trial STEP](model/dental_cup/seat_trial.step) · [Trial STL](model/dental_cup/seat_trial.stl) · [Both plates and settings](model/dental_cup/print.md) |
 | [E with smaller hinges](model/sunglasses_shell/README.md) | Unprinted | Unprinted prototype | Check both smaller bearings on a short strip. The two-thumb alternate has its own files. | [Hinge STEP](model/sunglasses_shell/hinge_trial.step) [Case STEP](model/sunglasses_shell/compact_e.step) [STL](model/sunglasses_shell/compact_e.stl) [Alternate](model/sunglasses_shell/print.md) |
-| [Pixel 11 Pro XL grip](model/pixel_grip/README.md) | Unprinted | Unprinted prototype | Check the guarded release and joint off the phone. | [Grip STEP](model/pixel_grip/grip_trial.step) · [Test seat STEP](model/pixel_grip/seat_trial.step) · [Shell STEP](model/pixel_grip/pixel_case.step) · [STLs and assembly](model/pixel_grip/print.md) |
+| [Pixel 11 Pro XL grip](model/pixel_grip/README.md) | Unprinted | Unprinted prototype | Free the two tabs and try the guarded release off the phone. | [Grip STEP](model/pixel_grip/grip_trial.step) · [Test seat STEP](model/pixel_grip/seat_trial.step) · [Shell STEP](model/pixel_grip/pixel_case.step) · [STLs and assembly](model/pixel_grip/print.md) |
 
 ### Trials and decisions
 

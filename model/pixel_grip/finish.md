@@ -11,15 +11,28 @@ two symbols tell you where the notch should end up. The alignment line
 above the hinge stays put. These are renders of the earlier guard at
 one scale. The broad slot on the right can look like another control.
 The [coloured hand view](handling.md) makes the correct part much
-easier to pick out. Try making the finger contact stand out on the
-part itself. Keep the loop easy to scoop up.
+easier to pick out. The release should be easy to find on the part itself.
+
+![Two deep panels, a row of grooves on each wing and the chosen border around the notch. Same scale and lighting.](edge-choice.webp)
+
+The two panels suggest two buttons. The grooves invite rubbing the
+top of a wing. Put the finger **inside the notch** where a wall can
+drive the turn. Keep a rounded border at the old height there and
+lower both wings by 0.4 mm. The outline and folded height stay the
+same. [Try the movement](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#remove&detail=1&plain=1) and switch the highlight on.
+
+The outer wings are now four PETG layers thick above the removable
+pads. Check for flex, especially if a finger presses outside the
+border. A taller counterweight brought the centre of mass to 1.04 mm
+from the axis, but moved closer to the reading hand and [spoiled
+a print start](paths.md#make-the-first-line-count). Keep the low
+rim. The lighter wings alone cut the offset from 2.01 to 1.50 mm.
 
 ## Can it come off without two precise cuts under each heel?
 
-**Print study.** The hardest operation might be getting the new part
-ready to use. The [old phone supports](case.md) printed but were
+The [old phone supports](case.md) printed but were
 hard to remove. A cutter could also reach the bottom of the
-[earlier axle support](paths.md) and foul the top.
+[earlier axle support](https://github.com/arthow4n/vibe-modelling-3d/blob/9ee9e85fd35d32756fa77c220266715027216d4c/model/pixel_grip/paths.md) and foul the top.
 
 ![Orange shows the waste. Approach from the notch side. The support under each heel can slide forward once its short ties give way.](peel.webp)
 
@@ -35,7 +48,8 @@ where to hold it.
 | Thin long web with a handle | 0.023 mm outside | 0.099 mm inside |
 | Wide rear foot and narrow top | 0.201 mm inside | 0.249 mm inside |
 
-These are start points relative to the preceding extrusions using
+These are study slices. See the [final plate](paths.md#make-the-first-line-count)
+for both import paths. The margins use the preceding extrusions and
 commanded widths, back seam, 0.20 mm layers. The first design asks
 the printer to start the axle in the air. Widening the rear foot
 to 1.08 mm gives the first two handle walls a place to start. Moving

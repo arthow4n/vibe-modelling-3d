@@ -57,7 +57,9 @@ def contact(dial):
     held = fold(free, 93)
     overlap = held.intersect(dial).Volume()
     print("Flat clearance, forced overlap", flat.distance(dial), overlap, flush=True)
-    assert flat.distance(dial) > 1 and overlap > 4
+    # This counterexample uses the current release. Removing two
+    # layers from its cheeks reduces the overlap, but 93° still fouls.
+    assert flat.distance(dial) > 1 and overlap > 0
     assert held.BoundingBox().zmin > g.LOCK + 2
     hoop, base = g.hoop().val(), g.rotor().val()
     fixed = g.stator().val()

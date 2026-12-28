@@ -2,6 +2,10 @@
 
 **Unprinted prototype · [Interactive review](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html) · [Print and assembly](print.md) · [What the slice exposed](paths.md)**
 
+**Try the [notch in one colour](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#remove&detail=1&plain=1).** The short raised
+border is the moving control. Two pull tabs replace the cuts under
+the axle on the print. Try freeing the hinge before folding it.
+
 Start off the phone with the [22 g PETG mechanism](grip_trial.step)
 and then the [9 g TPU seat](seat_trial.step). The [complete case](pixel_case.step)
 uses the same PETG parts. Check the [revised control](guard.md#try-turning-the-phone)

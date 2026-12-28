@@ -42,7 +42,7 @@ def layout(*, full=True):
             # Leave each break point over an opening in the socket,
             # clear of the bearing faces.
             tie = g.slab(17.66, 18.25, -0.37, 0.37, 3.05, 3.57)
-            fixed = fixed.union(shoe.union(g.rotate(tie, 30 if j == 1 else 120)))
+            fixed = fixed.union(shoe.union(g.rotate(tie, 30 if j == 1 else 118.2)))
         else:
             tie = g.slab(25.72, 26.31, -0.37, 0.37, 1.25, 1.77)
             control = control.union(shoe.union(g.rotate(tie, 358 if j == 0 else 192)))

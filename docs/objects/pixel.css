@@ -72,3 +72,11 @@
   #steps a{font-size:.755rem}
   .actions button{font-size:.77rem}
 }
+#cleanup{margin-top:20px;scroll-margin:20px}
+#cleanup summary{cursor:pointer;color:var(--accent);font-weight:655;padding-block:9px}
+#cleanup .sequence img{transform:none;aspect-ratio:1.28}
+@media(max-width:600px){
+  #cleanup .sequence{grid-template-columns:1fr}
+  #cleanup figure{display:grid;grid-template-columns:46% 1fr;align-items:center}
+  #cleanup figcaption{margin:auto 0;padding:10px}
+}

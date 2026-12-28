@@ -8,11 +8,11 @@ square of TPU to test the joint through the soft case wall. Keep the
 PETG parts for the full case. This grip has no drop or load rating. Use the grip and socket **from the same
 file**. The [new balance](guard.md#try-turning-the-phone) changes the key position.
 
-<img src="trial.webp" width="510" alt="The grip aligned over the small TPU test surround. Orange marks the moving control.">
+<img src="../../docs/images/pixel/trial.webp" width="510" alt="The grip aligned over the small TPU test surround. Orange marks the moving control.">
 
 | One plate per row | Primary | Matching mesh | Source | Orca 2.4.2 estimate |
 | --- | --- | --- | --- | --- |
-| 1 · Grip and socket · PETG | [STEP](grip_trial.step) | [STL](grip_trial.stl) | [Bed](grip_trial.py) · [Joint](joint.py) | 21.80 g · 1 h 09 |
+| 1 · Grip and socket · PETG | [STEP](grip_trial.step) | [STL](grip_trial.stl) | [Bed](grip_trial.py) · [Joint](joint.py) | 21.85 g · 1 h 09 |
 | 2 · Seat trial · TPU 95A | [STEP](seat_trial.step) | [STL](seat_trial.stl) | [Surround](seat_trial.py) | 8.87 g · 1 h 05 |
 | 3 · Shell and camera trim · TPU 95A | [STEP](pixel_case.step) | [STL](pixel_case.stl) | [Bed](pixel_case.py) · [Shell](jacket.py) | 35.46 g · 4 h 17 |
 
@@ -44,7 +44,7 @@ parts of a single-material print.
 ## Free the moving parts
 
 <img src="bed.webp" width="370" alt="PETG print orientation with the upright loop, socket and separate thin round disc.">
-<img src="supports.webp" width="370" alt="Turn over the grip to see four orange pieces that come off downwards. Keep the four intervening pale lugs.">
+<img src="../../docs/images/pixel/pads.webp" width="370" alt="Turn over the grip to see four orange pieces that come off downwards. Keep the four intervening pale lugs.">
 
 1. Set aside the thin **round disc**. Keep the socket and the four broad
    **lugs** on the grip. Remove the four loose curved pads under the socket.
@@ -52,31 +52,33 @@ parts of a single-material print.
    their small ties. Pull each orange sector out towards the bed side.
    Smooth two tie marks on the rim and two higher up inside the guard.
    Do not cut the lugs or the narrow key.
-2. **Leave the loop upright.** Wear eye protection. Hold the base and
-   reach the two orange webs under the heels with fine flush cutters.
-   Work from both faces, tips angled slightly out towards each heel.
-   Take small bites close to the deck and then close to the heel.
-   Pick out the cut pieces. Check both gaps in good light before folding.
-   A thick cutter may fit at the bottom and foul the top.
-   Stop if access requires levering on an eye or twisting the ring.
+2. **Leave the loop upright.** Wear eye protection. Hold the base with the
+   little line at the far side. Find the tabs in front of the hinge, shown
+   in orange below. Grip one flat tab with slim pliers. Ease its top
+   a little **outwards**, away from the adjacent bearing. Avoid
+   levering against the ring. Once loose, pull it straight forward
+   about 5 mm and then lift it away. Repeat on the other side.
+   Check the empty gaps under both heels for strings and stumps.
+   The middle tongue and both round bearings stay.
 
-![Two thin sacrificial webs outside the two eyes. The central tongue and ledges stay.](web.webp)
+![Grip a tab from the front. Pull the short foot forward until clear, then lift. The second tab stays in place in this sequence.](tabs.webp)
 
-<img src="tip.webp" width="370" alt="Approximate slim cutter tips at the deck under the right heel.">
-<img src="high.webp" width="370" alt="Invert the cutters to trim up to the moving heel.">
+   Stop if a tab stretches, cracks or starts to take the bearing with it.
+   Clean breakage is untested. The [earlier complete plate](https://github.com/arthow4n/vibe-modelling-3d/blob/9ee9e85fd35d32756fa77c220266715027216d4c/model/pixel_grip/print.md#free-the-moving-parts)
+   uses fine cutters instead. Keep its instructions and parts together.
 
 3. Remove strings. Turn the centre a little and fold the loop gently
    both ways. Then check a full swivel. The lower notch must move between
    stops independently while the outer cover stays still. Stop at a hard
    snag, whitening, a cracked eye, a loose arm or a joint that needs force.
    A snag once per revolution suggests residue or warp. A frozen hinge
-   needs the web, axle floor and bores inspected before changing the fit.
+   needs the heel gaps, axle floor and bores inspected before changing the fit.
 
 ## Lock and unlock
 
 Set the socket face up on a flat surface. Match the projecting key to
 the narrow slot. With the line on the cover pointing up, the notch
-starts **down and right**. Lower it flat. Press the notch and sweep it
+starts **down and right**. [Find it in one colour](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#remove&detail=1&plain=1). Lower it flat. Press the notch and sweep it
 left to the bottom stop. Pull the loop gently to seat the lugs. Repeat
 in reverse to remove it. There is **no spring or click**. Make sure a
 partial turn or a false seat cannot be mistaken for locked.

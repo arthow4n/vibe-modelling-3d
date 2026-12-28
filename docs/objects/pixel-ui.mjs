@@ -24,7 +24,7 @@ function number(p,key,min,max,defaultValue){
 const tag=(b,active)=>b.setAttribute('aria-pressed',String(active))
 const labelAngle=t=>Math.abs(t)+'°'+(t<0?' toward USB':t>0?' toward camera':' · upright')
 
-function describe({key,at,detail,variant,angle},shot){
+function describe({key,at,detail,variant,angle,plain},shot){
   const grip='Hand positions are illustrated. Check the real fit between adjacent fingers and whether the dial stays put.'
   const showHand=detail?'Show hands':'See the notch'
   if(key==='case')return {
@@ -64,7 +64,8 @@ function describe({key,at,detail,variant,angle},shot){
         'Lower the grip with the two lines pointing toward the camera. Start at the open padlock. Press and slide left.':
         at===40?'Lift your fingertip off the control. Put the finger through the loop for the next step.':
         'Rest the screen on the other palm. With the loop up, press the side of the notch toward the phone and move right.',
-      note:detail?'Orange turns. The teal cover keeps its direction. These colours show how the single PETG print works.':
+      note:plain?'Look for the raised edge around the notch. Match it to a padlock. The mark above the hinge stays still.':
+        detail?'Orange turns. The teal cover keeps its direction. Try the same movement in one colour.':
         'Posed hands. A grip just under the corner let the phone tip in the calculation. Spread the support across the screen.',
       detail:showHand,next:back?['lock','Look inside']:['lift','Next · lift it off'],
       action:at<-5?'Approach':at===-5?'Touch':at<=0?((at+5)/5).toFixed(1)+' mm press':at+'° '+(back?'left':'right')
@@ -106,6 +107,7 @@ function start(meshes){
     const p=new URLSearchParams(),{key,at,detail,variant,angle}=state
     if(pages[key].at!==at)p.set('at',at)
     if(detail)p.set('detail','1')
+    if(state.plain)p.set('plain','1')
     if(variant)p.set('variant',variant)
     if(angle)p.set('angle',angle)
     return [key,p]
@@ -153,11 +155,13 @@ function start(meshes){
     $('note').textContent=copy.note
     $('detail').hidden=!copy.detail
     $('detail').textContent=copy.detail||''
+    $('surface').hidden=!(detail&&(key==='remove'||key==='refit'))
+    $('surface').textContent=state.plain?'Highlight dial':'One colour'
     $('follow').hidden=false
     $('follow').href='#'+copy.next[0]
     $('follow').textContent=copy.next[1]
     const viewName=detail?{case:'edge',hold:'screen',scoop:'both hands',remove:'control',refit:'control',lift:'socket'}[key]:''
-    title=[copy.heading,copy.action,view.variants?.[variant],viewName].filter(Boolean).join(' · ')
+    title=[copy.heading,copy.action,view.variants?.[variant],viewName,state.plain?'one colour':''].filter(Boolean).join(' · ')
     shot.alt=copy.heading+'. '+copy.text
     link.show(shot,params,keep)
   }
@@ -190,7 +194,8 @@ function start(meshes){
     const variant=number(p,'variant',0,(page.variants?.length??1)-1,0)
     const angle=key==='case'&&at===1?number(p,'angle',0,360,0):0
     const detail=p.get('detail')==='1'&&!page.variants
-    state={key,at,variant,angle,detail}
+    const plain=detail&&(key==='remove'||key==='refit')&&p.get('plain')==='1'
+    state={key,at,variant,angle,detail,plain}
     const parent={refit:'remove',lift:'remove',scoop:'hold'}[key]||key
     for(const tab of tabs){
       if(tab.hash==='#'+parent)tab.setAttribute('aria-current','page')
@@ -201,7 +206,8 @@ function start(meshes){
     $('steps').hidden=$('controls').hidden=$('share').hidden=false
     draw(p)
   }
-  $('detail').onclick=()=>change({detail:!state.detail},false)
+  $('detail').onclick=()=>change({detail:!state.detail,plain:false},false)
+  $('surface').onclick=()=>change({plain:!state.plain})
   $('travel').oninput=e=>change({[state.key==='case'?'angle':'at']:+e.target.value})
   document.addEventListener('click',event=>{
     const a=event.target.closest('a[href^="#"]')

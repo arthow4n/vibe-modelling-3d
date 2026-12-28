@@ -84,7 +84,7 @@ export function scenes(meshes){
     return {parts,eye,focus:{span,target,aspect:w/h},size:[w,h],still:still?icon(still):null}
   }
   const handView=(state,eye,span,target,w,h,still)=>scene(assemble(state),eye,span,target,w,h,still)
-  return function pose({key,at=0,detail=false,variant=0,angle=0}){
+  return function pose({key,at=0,detail=false,variant=0,angle=0,plain=false}){
     if(key==='case'){
       const state=[foot,{angle},{bare:true},{turn:40,angle:-11,lift:29,press:1}][at]
       if(detail)return scene(assemble(state,{shade:false}),[-.09,-1,.16],126,[0,-6,9],840,610,
@@ -111,8 +111,15 @@ export function scenes(meshes){
       const t=Math.max(0,at)
       const state=hook?take(Math.max(0,-at),t):
         drive(back?40-t:t,back,Math.max(0,Math.min(1,1+at/5)),Math.max(0,-at-5))
-      if(detail)return scene(assemble(state,{show:false}),[-.13,-1,1.3],96,[0,-6,9+(state.lift||0)*.43],757,677,
-        hook||at<0?null:state.turn===0?'down':state.turn===40?'open':null)
+      if(detail){
+        const parts=assemble(state,{show:false})
+        if(plain)for(const p of parts){
+          if(p.kind==='print')p.color=shell
+        }
+        const end=state.turn===0?'down':state.turn===40?'open':null
+        return scene(parts,[-.13,-1,1.3],96,[0,-6,9+(state.lift||0)*.43],757,677,
+          hook||at<0||!end?null:plain?'plain-'+end:end)
+      }
       if(hook)return handView(state,[-1,-.28,.26],203,[0,-6,9],810,698,
         at===18?'lift':at===0?'hook':null)
       if(back)return handView(state,[-.17,-1,1.84],220,[0,-17,4],815,748,at===0?'refit':null)

@@ -63,7 +63,8 @@ RAIL = 1.30
 LIMIT = 0.45
 OFFSET = 5.0
 DIAL = 5.2
-WEB = 7.80
+WING = 4.8
+WEB = 7.40
 
 
 # shallow hourglass held both ways on a single waist
@@ -178,15 +179,44 @@ def rotor(*, stop=True, limit=LIMIT):
     return base
 
 
-def bridged():
-    """Two break points under the heels. Leave the space between the eyes clear."""
-    base = rotor()
-    for x in (-WEB, WEB):
-        web = cq.Workplane("XY", origin=(x, OFFSET, DECK)).box(
-            0.52, 2.90, 2.0, centered=(True, True, False)
+def handle():
+    """Sacrificial strip on the right. Pull toward -Y before lifting."""
+    a, b = WEB - 0.52, WEB + 0.52
+    strip = slab(a, b, -3.60, 6.45, 4.60, 6.20)
+    tab = (
+        cq.Workplane("YZ", origin=(a, 0, 0))
+        .polyline(
+            [
+                (-3.60, 4.60),
+                (1.72, 4.60),
+                (1.72, 13.80),
+                (-5.96, 13.80),
+                (-5.96, 7.56),
+                (-3.60, 5.20),
+            ]
         )
-        base = base.union(web)
-    return base.union(hoop())
+        .close()
+        .extrude(1.04)
+        .edges("|X and >Z")
+        .fillet(1.05)
+    )
+    body = strip.union(tab)
+    # One layer at each joint. Put material under the start of the
+    # strip at the rear and the first long strand of the axle above.
+    for y, z, width, length in [
+        (OFFSET, 6.20, 0.52, 2.90),
+        (5.91, DECK, 1.08, 0.94),
+        (-2.87, DECK, 0.63, 1.10),
+    ]:
+        body = body.union(
+            slab(WEB - width / 2, WEB + width / 2, y - length / 2, y + length / 2, z, z + 0.20)
+        )
+    return body
+
+
+def bridged():
+    tab = handle()
+    return rotor().union(tab).union(tab.mirror("YZ")).union(hoop())
 
 
 def _arc(r, R, limits, z, t, radius=0.90):
@@ -198,7 +228,11 @@ def _skirt(*, fixed):
     # The control runs one step lower, on the flange around it.
     limits = GUARD if fixed else PADDLE
     plate = _arc(
-        16.55 if fixed else 13.45, 23.84 if fixed else WIDE, limits, 3.40 if fixed else 4.0, DIAL
+        16.55 if fixed else 13.45,
+        23.84 if fixed else WIDE,
+        limits,
+        3.40 if fixed else 4.0,
+        DIAL if fixed else WING,
     )
     if fixed:
         # Break up the long tangential bridges over the rotating collar.
@@ -208,9 +242,8 @@ def _skirt(*, fixed):
         plate = plate.union(cq.Compound.makeCompound(ribs))
         return plate
     plate = plate.union(_arc(13.45, RIM, limits, 3.5, 4.3, 0.6))
-    rim = _arc(25.12, WIDE, limits, 1.60, 4.6, 0.49).edges("<Z").chamfer(0.13)
-    slope = revolved([(23.40, DIAL), (27, DIAL - 0.95), (27, 6), (23.40, 6)])
-    return plate.union(rim).cut(slope)
+    rim = _arc(25.12, WIDE, limits, 1.60, 4.2, 0.49).edges("<Z").chamfer(0.13)
+    return plate.union(rim)
 
 
 def stator():
@@ -245,13 +278,22 @@ def dial(*, arc=ARC):
         .filter(lambda e: hypot(e.Center().x, e.Center().y) > 26 and e.Center().y < -18)
         .fillet(1.0)
     )
-    # Recess this arc under the finger. Continuing the runner around
-    # the top of the hub brings the dial mass closer to the axis.
+    # Keep the original contact height and rounded leading face at the
+    # notch. Drop both wings two layers so the finger can find that edge.
+    plate = rotate(core, MOUNT).union(wing).edges(">Z").fillet(0.30)
+    lip = _arc(14.55, 25.31, (-114, -66), WING - 0.68, DIAL, 3.20).cut(scoop)
+    lip = (
+        lip.edges("|Z")
+        .filter(lambda e: abs(e.Center().x) < 7.6 and e.Center().y < -22)
+        .fillet(0.75)
+    )
+    plate = plate.union(lip.edges(">Z").fillet(0.42))
+    # Shift mass toward the camera. Leave this rim below the guard.
     upper = sector(24.47, 26.65, PADDLE[1] - 5, PADDLE[0] + 365, 1.60, RUN)
     upper = upper.edges("|Z").fillet(0.44)
     upper = upper.edges("<Z").chamfer(0.13)
     upper = upper.edges(">Z").fillet(0.32)
-    return rotate(core, MOUNT).union(wing).edges(">Z").fillet(0.42).union(upper)
+    return plate.union(upper)
 
 
 def flange(r, x, z, t):

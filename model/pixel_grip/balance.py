@@ -73,7 +73,7 @@ def check():
     assert 1.7 < baseline < 1.8
     travel = g.TURN - g.HALF_WINDOW + g.ARC / 2
     radius = report("Release", g.dial().val(), travel)
-    assert radius < 2.1
+    assert radius < baseline
 
 
 if __name__ == "__main__":

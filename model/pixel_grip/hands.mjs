@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import {unpack,subtract,dot} from '../../docs/objects/solids.mjs'
 import {flesh,forearm,landmarks} from '../../docs/objects/palm.mjs'
 import {support,readScreen,raise,drive,missed,take,locate} from '../../docs/objects/pixel-use.mjs'
-import {join} from '../../examples/fit/contact.mjs'
+import {contacts,join} from '../../examples/fit/contact.mjs'
 import {inspectSurface,selfClear,encloses,crossings,between} from '../../examples/fit/hand-clearance.mjs'
 
 const file=new URL('../../docs/objects/pixel-grip.json',import.meta.url)
@@ -82,7 +82,9 @@ function check(label,state) {
 const bad=missed()
 const nail=atPart(forearm(bad.right),bad.right,bad,'dial')
 assert.equal(nail.touch.length,0)
-assert(nail.gaps[11]<-1)
+// This is a signed ellipsoid bound. The missed contact matters, not
+// the size of the old overlap before the release face was lowered.
+assert(nail.gaps[11]<0,'early wrist pose should catch the hidden nail')
 const first=support(true)
 const old=forearm(first,184)
 anatomy(first,old)
@@ -101,6 +103,17 @@ assert(warning<-.45 && edge.gaps[11]>0)
 check('read',readScreen())
 const reflected=readScreen(true)
 check('mirror',{angle:reflected.angle,right:reflected.left})
+for(const h of [readScreen().right,reflected.left]){
+  const region=([x,y,z])=>Math.abs(x)<40&&Math.abs(y)<37&&Math.abs(z)<12
+  for(const name of ['hub','dial']){
+    const patches=contacts(forearm(h,184),objects[name].near,
+      {distance:3,resolution:7,spacing:.9,region})
+    const gap=Math.min(...patches.map(p=>p[2]))
+    console.log('Reading pose',h.side,name,'nearest sampled skin, mm',gap)
+    if(name==='hub')assert(gap>=0&&gap<.5)
+    else assert(gap>1,'moving rim too near a resting finger')
+  }
+}
 for(let d=15;d>0;d-=3) check('scoop approach '+d,raise(0,d))
 for(let a=0;a<87.59;a+=2.5) check('scoop '+a,raise(a))
 check('scoop raised',raise(87.59))

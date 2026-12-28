@@ -18,8 +18,10 @@ The [earlier disc](https://github.com/arthow4n/vibe-modelling-3d/tree/f4badcb1a2
 came within 0.23 mm of the index finger while the middle finger was
 inside the band. With the new cover, the same patch lies 0.19 mm from
 the stationary part. The nearest sampled skin to the moving part is
-**1.63 mm away** near the next finger down. Mirroring the reach with
-the buttons and release left in place gives 1.63 mm too.
+**1.44 mm away** with the new notch, down from 1.63 mm on the
+[earlier plate](https://github.com/arthow4n/vibe-modelling-3d/blob/9ee9e85fd35d32756fa77c220266715027216d4c/model/pixel_grip/guard.md). A flatter outer edge brings
+the moving surface slightly closer. Mirroring the reach with the buttons
+and release left in place gives the same gap to two decimal places.
 
 These are two positions of one hand model. The cover can still move
 in and out and take up play in its key. A tight grip, another hand or
@@ -35,7 +37,7 @@ sideways. If the lugs clear their steps, **the weight of the dial
 itself could turn it**. Continuing its low rim around the camera end
 and moving the key brings the mass back towards the axis.
 
-![Sections through each moving part, viewed from the back. The red dot moves from 6.84 mm to 2.01 mm off centre.](balance.svg)
+![Sections through each moving part, viewed from the back. The red dot moves from 6.84 mm to 1.50 mm off centre.](balance.svg)
 
 The rim sits 1.8 mm below the top of the guard. A taller arc came
 within 0.86 mm of the reading hand. A thin rim can also bend sideways.
@@ -46,7 +48,8 @@ and test for drift **with the assembly backed, off the phone**.
 | --- | ---: | ---: | ---: |
 | [V9](../pixel_11_pro_xl_case/notes/bayonet.md) | 1.74 mm | 0.040 N mm | 0.29 s |
 | First guard | 6.84 mm | 0.171 N mm | 0.09 s |
-| Recessed rim | 2.01 mm | 0.058 N mm | 0.26 s |
+| Recessed rim, first face | 2.01 mm | 0.058 N mm | 0.26 s |
+| Raised notch, lighter wings | 1.50 mm | 0.041 N mm | 0.51 s |
 
 [Calculated](balance.py) with the camera end pointing right, all
 shoulders clear, the axis fixed and no axial pressure. For low drag
@@ -54,11 +57,11 @@ use the weight of the dial on a 16 mm journal at friction 0.08. At 0.18
 and 0.35 only the first guard reaches its exit. If the journal carries
 3.5 times the dial weight at 0.18 none start. These are **sensitivity
 cases**. The weight carried at each bearing and friction are unknown.
-A loaded straight pull engages a [physical stop](paths.md#after-clipping).
+A loaded straight pull engages a [physical stop](paths.md#after-removing-the-tabs).
 
-Moving material outward also raises rotational inertia. Turning the
+Moving material outward can also raise rotational inertia. Turning the
 phone 90° in 0.30 s with equal acceleration and braking would start
-the new dial with the equivalent of a **2.64 mm** gravity arm, up
+the new dial with the equivalent of a **2.65 mm** gravity arm, up
 from 2.29 mm. Turning one way can oppose gravity and the other way
 can add to it. Try quick turns in both directions. The printed V9
 pair [felt strong](../pixel_11_pro_xl_case/README.md#v9-petg-trial--2026-12-19).
@@ -66,7 +69,10 @@ Its behaviour in this particular test is unknown.
 
 Run `./execute.py --isolated model/pixel_grip/balance.py` from the root.
 For the earlier guard use the same calculation with its own dial.
-Both the source and [released STEP](check.py) give 2.01 mm here.
+Both the source and [released STEP](check.py) give 1.50 mm here.
+The [new face](finish.md) makes the release less bottom-heavy while
+keeping the low rim. The dial **still reaches the exit** in the
+lowest drag scenario.
 
 ## Leave a wide enough foot
 
