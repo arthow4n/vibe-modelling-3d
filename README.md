@@ -14,11 +14,11 @@ design, tests it and brings back the views, files and recommendation.
 [See why timing matters](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#release) ·
 [10 g grip trial and unprinted kit](model/dental_cup/print.md).
 
-**Sunglasses box.** [Compare with the printed case](model/sunglasses_shell/README.md) ·
-[Open it and take the glasses](model/sunglasses_shell/handling.md) ·
-[Inside the new catch](model/sunglasses_shell/catch.md) ·
-[85 g fold trial and unprinted prototype](model/sunglasses_shell/print.md).
-The new shell saves nearly 10 mm of packed depth and keeps the same liner space.
+**Sunglasses box.** Keep the liner space and save nearly 10 mm of packed depth.
+[Open it](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open) ·
+[See where the liner catches](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#fit) ·
+[Compare with printed E](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#compare) ·
+[85 g fold trial and prototype](model/sunglasses_shell/print.md).
 
 ### Open 3D reviews from a link
 
@@ -28,6 +28,7 @@ Open a model in the browser. Where available, tap a surface and choose
 | Review | Subject | What to look for | Views |
 | --- | --- | --- | --- |
 | [A case that stands at the sink](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html) | Dental kit · Unprinted prototype | Follow both hands through the lift. Take out either item or compare a press before and during a pull. | [Kit](docs/images/dental/pair.webp) · [Grasp](docs/images/dental/press.webp) · [Take the tube](docs/images/dental/tube.webp) · [Inside](docs/images/dental/inside.webp) |
+| [A slimmer box for the same frames](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html) | Sunglasses · Unprinted prototype | Compare the footprint with printed E. Guide the lid, lift the glasses, and find the frame that only fits when shut. | [Loaded](docs/images/sunglasses/inside.webp) · [Packed](docs/images/sunglasses/flat.webp) · [Opening](docs/images/sunglasses/two.webp) · [Pick up](docs/images/sunglasses/four.webp) |
 | [Why the tray failed](https://arthow4n.github.io/vibe-modelling-3d/reviews/sink-kit.html) | Dental kit · Rejected | Slide a section through the palm. Compare the full hand with the simpler contact shapes. | [Both hands](docs/images/sink-grip.png) · [Open](docs/images/sink-open.png) · [Packed](docs/images/sink-packed.png) |
 | [The failed recessed lock](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-lock.html#view=drive-06) | Failed print trial | A 13 mm gauge meets the rim. The pink circle tests clearance. The slider positions were imposed, so this replay cannot show a hand driving it. | [Exterior](docs/images/outside.png) · [Section](docs/images/seated.png) |
 | [Lift or tip?](https://arthow4n.github.io/vibe-modelling-3d/reviews/hinge-release.html#view=fixed-02) | Sunglasses case | Two hinge assumptions change which half moves first. Compare the front edge 60 ms after release. | [Stiff hinge](docs/images/fixed.png) · [Free hinge](docs/images/free.png) |

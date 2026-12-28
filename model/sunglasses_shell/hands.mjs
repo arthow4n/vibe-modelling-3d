@@ -3,6 +3,7 @@
 // at each degree. No result here establishes purchase, comfort or spring load.
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
+import {endSection} from '../../docs/objects/sunglasses.mjs'
 import {open,take,swing} from '../../docs/objects/sunglasses-hands.mjs'
 import {flesh,forearm,landmarks} from '../../docs/objects/palm.mjs'
 import {rested} from '../../docs/objects/shades.mjs'
@@ -67,6 +68,7 @@ for(const deg of [0,1]){
   const ids=list=>list.map(x=>[x.i,x.j]).sort(([i,j],[k,l])=>i-k||j-l)
   assert.deepEqual(ids(cuts),ids(crossings(right,deck)))
   assert.equal(cuts.length>0,deg===1)
+  assert.deepEqual(new Set(cuts.map(c=>c.i)),new Set(deg?[179,180,286,314]:[]))
   if(!deg) {
     pair('end',h)
     screen('end lid',moving,right,h)
@@ -74,6 +76,12 @@ for(const deg of [0,1]){
   } else console.log('Finger around the end, 1°',cuts.length,'crossings near',cuts[0].point.map(Math.round))
 }
 
+// The whole grip hides two crossing fingers. The cut in the review
+// shows the lower one, with a much larger conflict if the grip stays fixed.
+for(const [deg,expected] of [[0,.29],[1,-.20],[6,-2.57],[8,-3.50]]){
+  const {gap}=endSection({base,lid},deg)
+  assert(Math.abs(gap-expected)<.025,'little finger at '+deg+'° '+gap)
+}
 anatomy('lower',lower,leftSkin)
 screen('lower',fixed,leftSkin,lower)
 screen('lower frame',item,leftSkin,lower)

@@ -1,0 +1,50 @@
+:root{--accent:#175954}
+.guide nav a{padding-inline:7px}
+.guide nav,.actions{gap:5px}
+.sequence img{aspect-ratio:1.28}
+.split img{height:auto;max-height:430px}
+#actions button,#poses button{flex-grow:1;padding-inline:9px}
+#poses{margin-top:7px}
+.switches{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem;font-weight:625;align-items:center}
+.switches:has(>:not([hidden])){margin-top:11px}
+#reverse{min-height:32px}
+#detail{position:absolute;right:9px;bottom:9px;background:#fffef9eb}
+#grip{position:absolute;width:100%;height:100%;inset:0}
+#grip path{fill-rule:evenodd}
+#grip text{font-size:1.75px;font-weight:625;fill:var(--ink)}
+#plan path{fill:#365f62;fill-rule:evenodd}
+#plan #foot,#plan #upper{fill:#e2af62;stroke:#976a32;stroke-width:.14}
+#plan #lens{fill:#4c8792}
+#plan #rim,#plan #arms{fill:#713a25}
+#plan #touch{fill:#f93815}
+#room{margin-top:12px;padding:9px 14px;background:#e8f0ea;border-radius:10px;font-size:.85rem}
+#room:not([hidden]){display:flex;gap:8px}
+#room>div{flex:1}
+#room strong,#room span{display:block}
+#room strong{font-variant-numeric:tabular-nums;color:var(--accent)}
+#moving.warn{color:#972c0a}
+.guide-links{margin-top:15px}
+#poses button,#actions button{min-height:40px}
+@media(min-width:851px){.scene{height:clamp(406px,65svh,649px)}}
+@media(max-width:850px){
+  #steps{gap:4px}
+  #steps a{padding-inline:4px}
+  .product:has(#controls:not([hidden])) .scene{height:clamp(242px,38svh,446px)}
+}
+@media(max-width:560px){
+  .sequence{gap:7px}
+  .sequence figure{display:flex;flex-direction:column;height:100%}
+  .sequence a{display:block}
+  figcaption{font-size:.77rem}
+  #steps a,#actions button,#poses button{font-size:.81rem;padding-inline:6px}
+  .product:has(#controls:not([hidden])) .scene:has(#plan:not([hidden])){height:clamp(242px,34svh,426px)}
+  .copy{margin-top:5px}
+  #controls:not([hidden]){margin-top:10px}
+  #room{font-size:.8rem}
+  #detail{font-size:.77rem;min-height:34px;padding:5px 9px}
+}
+@media(max-width:375px){
+  #steps a,#actions button,#poses button{font-size:.76rem;padding-inline:4px}
+  #steps{gap:3px}
+  .under{font-size:.72rem}
+}

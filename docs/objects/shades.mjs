@@ -82,3 +82,27 @@ export function rested(phi=null) {
   for(const {mesh:m}of parts)m.points=m.points.map(([x,y,z])=>[x,y+yShift,z+4.8-bottom])
   return parts
 }
+
+// Nominal rounded liner to the seam. See the triangle check in sweep.mjs.
+const hinge=45.8, seam=34.5
+function side(x,y) {
+  const {max,min,hypot}=Math
+  const u=abs(x)-72, v=abs(y)-32
+  return 5.2-hypot(max(u,0),max(v,0))-min(0,max(u,v))
+}
+
+export function excursion(parts,reverse,shift=0) {
+  const {max,min,hypot}=Math
+  let front=Infinity,wall=Infinity,swing=Infinity,roof=Infinity
+  for(const {mesh} of parts)for(const [x,a,z] of mesh.points) {
+    const y=(reverse?-a:a)+shift
+    // In lid coordinates y reaches its minimum when local z reaches
+    // the seam. No later angle matters once the point is below the rim.
+    const nearest=hinge-hypot(hinge-y,max(z-seam,0))
+    front=min(front,37.2+nearest)
+    wall=min(wall,side(x,y))
+    swing=min(swing,side(x,nearest))
+    roof=min(roof,64.2-z)
+  }
+  return {front,wall,swing,roof}
+}

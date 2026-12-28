@@ -1,5 +1,7 @@
 # Spread the two lips
 
+[**Try the opening**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open) · [**See the blocked finger**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#end) · [**Lift the frame**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#take)
+
 **Use the hold at top right.** Cup the base from below. Reach over the lid
 with the other hand. Left thumb down, right thumb up. Let the fingers behind
 the box take some of the pressure. The first few degrees matter most.
@@ -7,8 +9,12 @@ the box take some of the pressure. The first few degrees matter most.
 ![Top row, end grip at left and fingers over the lid at right. Bottom row, view from behind and the initial lift](underhand.webp)
 
 The end grip in tan looks easy. Try following the lid with that hand. At
-just 1° a finger already runs into the base at the back. The two thumbs also
-tend to roll the case. Bringing the fingers over the lid gives them a better
+just 1° the ring and little fingers already reach the base at the back.
+In the [cut through the little finger](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#end),
+the nearest horizontal gap starts at 0.29 mm. Holding the same pose
+gives 0.20 mm of overlap at 1° and 2.57 mm by 6°. Skin can yield or
+slide. A grip that asks for this adjustment just as the springs release
+makes the lid harder to guide. The two thumbs also tend to roll the case. Bringing the fingers over the lid gives them a better
 place to push back. The early [small ledges](form.md) left the thumb close
 to a vertical wall. A **3.83 mm round** on each exposed shelf lets the side
 of the thumb push in and up, or in and down, without using the nail.
@@ -31,8 +37,8 @@ the magnitudes at each thumb and each set of fingers.
 | 0.60 | 0.90 mm | 11 N | 12 N |
 | 0.40 | 1.25 mm | 14 N | 13 N |
 
-The two holds are close under some assumptions. The crossing on lifting
-rules out the end grip. Both calculations can concentrate large forces
+The two holds are close under some assumptions. The increasing conflict on lifting
+makes the end grip a poor choice. Both calculations can concentrate large forces
 on a small area or require pressure a real hand cannot apply. Keep
 the opening and security tests in the [fold trial](print.md).
 

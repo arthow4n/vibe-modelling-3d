@@ -1,6 +1,6 @@
 # Print the mechanism before the box
 
-**Unprinted prototype · QIDI Q2C** · [The design](README.md) · [The grip](handling.md) · [Loads and limits](support.md) · [File checks](beds.json)
+**Unprinted prototype · QIDI Q2C** · [**See the fold**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#trial) · [The design](README.md) · [The grip](handling.md) · [Loads and limits](support.md) · [File checks](beds.json)
 
 Keep using [E](../sunglasses_case/notes/printing_and_design.md). The reason
 to try this version is a smaller packed case with no separate keeper. The

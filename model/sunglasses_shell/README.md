@@ -1,5 +1,7 @@
 # A shallower sunglasses box
 
+[**Turn the case over**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html) · [**Guide the lid**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open) · [**Lift the glasses**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#take) · [**Compare with E**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#compare)
+
 **Unprinted prototype · keep using [E](../sunglasses_case/notes/printing_and_design.md).**
 If the bulky hinges get in the way, try the [fold trial](print.md)
 before the new case. The printed E and its [S16 liners](../sunglasses_case_liner/README.md)
@@ -27,6 +29,8 @@ recorded measurements describe the **box**. No scan of the glasses exists here.
 
 ## Room to close
 
+[**Move the lid through the tight spot**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#fit)
+
 Cup the base. Spread the two offset lips with the thumbs. Guide the lid
 upright. [Grip the upper rim](handling.md#pick-up-the-glasses) near the bridge.
 To put it back, fold the arms and
@@ -41,6 +45,8 @@ inside with 0.94 mm to spare, but the passing lid would cut in by
 **1.14 mm**. Turn it round and it clears. [Run the sweep](sweep.mjs)
 with `node model/sunglasses_shell/sweep.mjs`. These are sample points
 on one illustrative frame against the nominal liner extended to the seam.
+The propped frame also crosses the reopened liner mesh with its real
+setback and assumed pivot movement from 4° to 15° in 1° steps.
 
 ## Print status and credits
 

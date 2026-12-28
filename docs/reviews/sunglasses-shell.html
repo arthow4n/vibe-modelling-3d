@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self'">
+<title>Sunglasses · A slimmer box for the same frames</title>
+<meta name="description" content="Compare the printed case and a slimmer prototype. Open it with both hands, take out the frame, and see why a closed box can still pinch a lens rim.">
+<link rel="stylesheet" href="../objects/product.css">
+<link rel="stylesheet" href="../objects/sunglasses.css">
+<script type="module" src="../objects/sunglasses-ui.mjs"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">← Workshop</a>
+  <span class="status">Unprinted prototype</span>
+  <a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/sunglasses_shell">GitHub</a>
+</header>
+<main>
+<section class="product" aria-label="Explore the sunglasses case">
+  <div class="intro">
+    <small>Sunglasses · 164 × 96 × 69 mm</small>
+    <h1>A slimmer box for the same frames</h1>
+    <p>Two smaller hinges and a tucked-in catch save nearly 10 mm of packed depth. Both liners from the printed box still fit.</p>
+  </div>
+  <div class="stage">
+    <div class="scene">
+      <canvas tabindex="0" aria-label="Rotate the case with arrow keys or drag. Tap a surface to mark it." hidden></canvas>
+      <img id="poster" src="../images/sunglasses/inside.webp" alt="The lined box with a pair of curved sunglasses, folded arms and upright lid">
+      <div id="pin" hidden></div>
+      <svg hidden id="grip" viewBox="21 -41 44 46" role="img" aria-labelledby="grip-title">
+        <title id="grip-title">Cut across the back wall. The two lowest fingers ride into the teal case when the lid turns. Red shows where the surfaces overlap.</title>
+        <defs><clipPath id="wall-cut"><path id="cut-base" clip-rule="evenodd"/></clipPath></defs>
+        <g transform="scale(1 -1)">
+          <path id="bottom" fill="#365f62"/><path id="top" fill="#528588"/>
+          <path id="skin" fill="#e1aa84"/>
+          <path id="clash" clip-path="url(#wall-cut)" fill="#d33518"/>
+          <circle id="bump" cx="39.7" cy="7.5" r="4.3" fill="none" stroke="#a22010" stroke-width=".28"/>
+        </g>
+        <text x="33" y="-15" text-anchor="end">Base</text>
+        <text x="48" y="2">Little finger</text>
+      </svg>
+      <svg hidden id="plan" viewBox="-61 -118 125 130" role="img" aria-labelledby="plan-title">
+        <title id="plan-title">Side section through a rim, the two halves of the box and their soft liners. The front is on the left.</title>
+        <defs>
+          <clipPath id="crop"><path id="cut-rim"/></clipPath>
+        </defs>
+        <g transform="scale(1 -1)">
+          <path id="lower"/><path id="foot"/>
+          <path id="arms"/><path id="lens"/><path id="rim"/>
+          <path id="cover"/><path id="upper"/>
+          <path id="touch" clip-path="url(#crop)"/>
+          <circle id="spot" r="4.25" fill="none" stroke="#b23120" stroke-width=".66"/>
+          <circle cx="45.8" cy="34.5" r="1.8" fill="#365f62"/>
+        </g>
+        <text x="-41" y="6" text-anchor="start">Front</text>
+        <text x="25" y="6" text-anchor="end">Hinge</text>
+      </svg>
+      <div id="tools" class="tools" hidden>
+        <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset</button>
+      </div>
+      <button id="detail" hidden>See contact</button>
+    </div>
+    <div class="under">
+      <span id="hint">Loaded with an illustrative frame</span>
+      <button hidden id="share">Copy view for chat</button>
+    </div>
+    <div id="message" role="status"></div>
+    <input id="manual" hidden readonly aria-label="Copy this view link manually">
+  </div>
+  <div class="guide">
+    <nav id="steps" aria-label="Case views" hidden>
+      <a href="#box">Box</a><a href="#open">Open</a><a href="#take">Lift</a><a href="#fit">Fit</a><a href="#compare">Compare</a><a href="#trial">Trial</a>
+    </nav>
+    <div class="copy">
+      <h2 id="heading">One hand stays under the box</h2>
+      <p id="description">Spread the two lips with your thumbs. Guide the lid upright and take the glasses by the top of the rim.</p>
+      <div id="controls" hidden>
+        <div id="motion">
+          <label for="travel"><span id="label">Opening</span><output id="readout" for="travel"></output></label>
+          <input id="travel" type="range" min="0" max="87" value="0">
+        </div>
+        <div id="actions" class="actions"></div>
+        <div id="poses" class="actions" hidden>
+          <button data-pose="0">Resting</button><button data-pose="1">Tipped 12°</button><button data-pose="2">Turned round</button>
+        </div>
+        <div id="room" hidden>
+          <div><span>When shut</span><strong id="static"></strong></div>
+          <div><span>While closing</span><strong id="moving"></strong></div>
+        </div>
+        <div class="switches">
+          <button id="reverse" hidden>See the back</button>
+          <a id="other" href="#end" hidden>Why hold it this way?</a>
+        </div>
+      </div>
+      <p class="note" id="note">Keep using the printed case until the new catch and lid stops pass a physical trial. The glasses show a possible fit. The measurements describe the box.</p>
+      <div class="guide-links">
+        <a href="#evidence">How it works</a><a href="#print">Print files</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_case/notes/printing_and_design.md">Printed case E</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="evidence">
+  <div class="lead">
+    <small>From the bag to your hand</small>
+    <h2>Lift the lid without changing hands</h2>
+    <p>The fingers under the base reach its centre. That leaves the other hand free once the lid is up. Keep hold of the lid until you know the stops will support it.</p>
+  </div>
+  <div class="sequence">
+    <figure><a href="#open"><img src="../images/sunglasses/one.webp" loading="lazy" alt="Left thumb holds down the lower lip. The other hand reaches over the lid."></a><figcaption>1 · Spread the lips</figcaption></figure>
+    <figure><a href="#open&amp;at=39"><img src="../images/sunglasses/two.webp" loading="lazy" alt="Right thumb pushes up. The fingers slide forward towards the raised edge."></a><figcaption>2 · Follow the edge</figcaption></figure>
+    <figure><a href="#take&amp;at=47"><img src="../images/sunglasses/five.webp" loading="lazy" alt="With the lid upright the right hand lifts the upper rim near the bridge."></a><figcaption>3 · Lift by the rim</figcaption></figure>
+  </div>
+  <div class="split">
+    <img src="../images/sunglasses/close.webp" loading="lazy" alt="Close view of the offset ledges. The index fingers stay behind the box.">
+    <div>
+      <small>Why the two ledges?</small>
+      <h2>Space for a thumb pad</h2>
+      <p>These are handles. Push them apart. Two springs inside the lower lip spread around the key. To close, fold the lid down and squeeze the broad faces together.</p>
+      <p>In the middle calculation it takes about 9 N at the catch to open and 10 N to close. Different stiffness, friction and fit put the opening estimate anywhere from 3 to 19 N. The <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/catch.md">catch section</a> shows why the print test matters.</p>
+    </div>
+  </div>
+  <div class="findings">
+    <small>What changed after the first sketch</small>
+    <h2>Three ways it could have gone wrong</h2>
+    <div class="columns">
+      <div><h3><a href="#end">A finger in the way</a></h3>
+        <p>Hold the short end and two fingers wrap below the seam. They meet the base after just 1° of lift. Reach over the lid and the fingers can slip forward instead.</p></div>
+      <div><h3><a href="#open&amp;at=72&amp;back=1">A lid on your knuckles</a></h3>
+        <p>Without stops the lid can swing right over onto the supporting fingers. Two springs aim to stop it near upright. A hard flick may still carry it over.</p></div>
+      <div><h3><a href="#fit">A pinched frame</a></h3>
+        <p>A frame propped up by its folded arms can fit when shut and still catch as the liner swings past. Let the rims settle. Try the other way round. Stop if anything catches.</p></div>
+    </div>
+    <p class="note">These are digital tests with one pair of reference hands and an illustrative frame. The mouth of the box is 158 × 78 mm before lining. The printed liners leave 154.4 × 74.4 × 59.4 mm of room. <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/handling.md">See the grip, CAD clearances and assumed loads</a>.</p>
+  </div>
+  <div class="split">
+    <img src="../images/sunglasses/flat.webp" loading="lazy" alt="Closed teal shell. The thumb ledges meet along the seam.">
+    <div>
+      <small>Keep the working one</small>
+      <h2>When is it worth changing?</h2>
+      <p>The <a href="#compare">new shell packs smaller</a>. It prints flat in one job, with no separate keeper to insert. It costs about 11 g more and takes roughly 25 minutes longer on the same solid settings.</p>
+      <p>The printed box already closes securely. Keep it for everyday use until a print confirms the new catch holds in a bag and the lid can stand on its own.</p>
+      <a class="record" href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/form.md">Compare the other shapes and real cases</a>
+    </div>
+  </div>
+  <div id="print" class="print">
+    <small>QIDI Q2C · PETG · Unprinted</small>
+    <div class="trial">
+      <div>
+        <h2>Try the 85 g frame first</h2>
+        <p>Print the two halves together as supplied. Fold from flat once. Check both hinges, both stops and the full catch before spending another 228 g. Stop for whitening, jamming or a catch that opens by accident.</p>
+        <a class="record" href="#trial">Turn the trial over</a>
+      </div>
+      <img src="../images/sunglasses/fold-flat.webp" loading="lazy" alt="The trial as printed. Two narrow rails maintain the distance between the ledges and the pivots.">
+    </div>
+    <div class="jobs">
+      <div><h3>1 · Fold trial</h3><span>85 g · 2 h 49 min</span>
+        <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/fold_trial.step">STEP</a>
+        <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/fold_trial.stl">STL</a></div>
+      <div><h3>2 · Full shell</h3><span>228 g · 5 h 28 min</span>
+        <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/sunglasses_shell.step">STEP</a>
+        <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/sunglasses_shell.stl">STL</a></div>
+      <div><h3>3 · Soft liners</h3><span>Use the accepted pair</span>
+        <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_case_liner/README.md#installation">Fit and files</a></div>
+    </div>
+    <p>Use four Arachne walls and 0.20 mm layers. The Classic slice left channels through the spring even at 100% infill. Orca estimates are for the supplied STLs. No support paths appeared in the probes.</p>
+    <a class="record" href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/print.md">Settings, layer cuts and first fold</a>
+  </div>
+</section>
+</main>
+<footer>
+  <a href="../">← Workshop</a>
+  <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/handling.md#what-was-checked">Checks and limits</a>
+  <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/form.md#hands">Hand credits and licences</a>
+</footer>
+</body>
+</html>
