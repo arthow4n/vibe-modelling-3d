@@ -17,6 +17,8 @@ slope on the bottom helps it press home.
 
 ## Can it stay shut in a bag?
 
+[What if someone grabs just the lid?](fronts.md#can-the-opposing-lips-come-apart)
+
 The [printed E](../sunglasses_case/notes/printing_and_design.md) has a
 shoulder that the loop must pass. Keep using E. This new catch can
 open under a hard pull. Its attractions are the everyday opening motion,

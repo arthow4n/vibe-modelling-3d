@@ -18,7 +18,7 @@ rear pivots project 7.25 mm instead of 14.32. Two stops project
 flat together, with no rods or separate keeper. The trade is a much smaller bearing
 and a catch that must spring open under the thumbs yet stay shut in a bag.
 
-[**See the hands and the stop**](handling.md) · [Inside the new catch](catch.md) · [Earlier shapes](form.md) · [What failed on earlier prints](../sunglasses_case/notes/mechanism_history.md)
+[**See the hands and the stop**](handling.md) · [Inside the new catch](catch.md) · [Guarded buttons and a sudden pull](fronts.md) · [Earlier shapes](form.md) · [What failed on earlier prints](../sunglasses_case/notes/mechanism_history.md)
 
 Both retain the specified 158 × 78 × 63 mm straight-wall interior with
 7 mm plan corner radii. The liners leave 154.4 × 74.4 × 59.4 mm.
