@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 622" width="960" height="622" role="img" aria-labelledby="name description">
+<title id="name">How much can you pick up when the lid comes off?</title>
+<desc id="description">At the same scale a deep cup hides the tube. A 132 mm cup exposes 28 mm. At 108 mm it exposes 52 mm and leaves a 57 mm section of handle. The last sketch shows a proposed hood that narrows above the tube.</desc>
+<defs>
+ <style>
+ text{font-family:DejaVu Sans,sans-serif;fill:#162f34;font-size:15px}
+ .title{font-weight:bold;font-size:24px}.label{font-weight:bold;font-size:17px}
+ .note{fill:#4a6364;font-size:14px}.num{font-size:15px;fill:#9d3e18;font-weight:bold}
+ .body{fill:#327470;stroke:#1b5853;stroke-width:1.2}
+ .measure{fill:none;stroke:#bc5229;stroke-width:1.35}
+ </style>
+ <!-- Elevation in mm, sitting surface at zero, up is negative. -->
+ <g id="pair">
+  <path d="M-32 -4 L-36 -104 Q-36 -127 -27 -133 L-27 -138 H-3 V-133 Q5 -128 5 -104 L1 -4 Z" fill="#edb65f" stroke="#996423"/>
+  <rect x="-30" y="-160" width="30" height="22" rx="3" fill="#f3d9ac" stroke="#996423"/>
+  <path d="M-30 -153H0 M-32 -8H1" stroke="#996423" stroke-width=".7"/>
+  <path d="M18 -142 L20 -221 H17 V-251 Q21 -258 27 -253 V-225 L28 -142Z" fill="#d2dedb" stroke="#566f74"/>
+  <path d="M27 -252H41V-226H27Z" fill="#589895"/>
+  <path d="M27 -248H41 M27 -241H41 M27 -234H41 M27 -228H41" stroke="white" stroke-width=".9"/>
+  <rect x="7" y="-165" width="30" height="165" rx="9" fill="#faf8ef" stroke="#52696a" stroke-width="1.1"/>
+  <rect x="18" y="-125" width="8" height="20" rx="4" fill="#b9cecc"/>
+ </g>
+ <g id="low">
+  <use href="#pair"/>
+  <path d="M-42 -108 H42 V-5 Q42 4 33 4 H-33 Q-42 4 -42 -5Z" class="body"/>
+  <path d="M-42 -93H42" stroke="#69aaa2" stroke-width="1.1"/>
+ </g>
+</defs>
+<rect width="960" height="622" rx="18" fill="#f5f4ee"/>
+<text x="32" y="44" class="title">What can you lift out?</text>
+<text x="32" y="72" class="note">Same 255 mm brush and 160 mm tube, cap up. Heights from the inside floor.</text>
+<g stroke="#c7d2ca" stroke-dasharray="4 4">
+ <path d="M32 113H928M32 256H686M32 496H928"/>
+</g>
+<g transform="translate(137 496) scale(1.5)">
+ <use href="#pair"/>
+ <path d="M-37 -201 H37 V-5 Q37 4 28 4 H-28 Q-37 4 -37 -5Z" class="body"/>
+ <path d="M-30 -160 H0 V-138 H-3 Q5 -130 5 -104 L1 -4 H-32 L-36 -104 Q-36 -130 -27 -138 H-30Z" stroke="#c3dad2" fill="none" stroke-dasharray="3 3"/>
+ <path d="M-44 -201 H-53 V-160 H-44" class="measure"/>
+</g>
+<text x="15" y="230" class="num">−41</text>
+<g transform="translate(367 496) scale(1.5)">
+ <use href="#pair"/>
+ <path d="M-42 -132 H42 V-5 Q42 4 33 4 H-33 Q-42 4 -42 -5Z" class="body"/>
+ <path d="M-44 -160 H-53 V-132 H-44" class="measure"/>
+</g>
+<text x="258" y="282" class="num">28</text>
+<g transform="translate(588 496) scale(1.5)">
+ <use href="#low"/>
+ <path d="M-44 -160 H-53 V-108 H-44 M44 -165H53V-108H44" class="measure"/>
+</g>
+<text x="482" y="301" class="num">52</text><text x="674" y="301" class="num">57</text>
+<g transform="translate(827 496) scale(1.5)">
+ <use href="#low"/>
+ <path d="M-42 -94 V-170 C-42 -209 -4 -207 -4 -247 Q-4 -261 9 -261 H31 Q42 -261 42 -250 V-94Z" fill="#9dc7bc" stroke="#327470" stroke-width="1.2"/>
+ <path d="M-42 -94 H42" stroke="#f5f4ee" stroke-width="1.6"/>
+</g>
+<g text-anchor="middle">
+ <text x="137" y="541" class="label">Deep · 201 mm</text>
+ <text x="137" y="568">Reach in or tip it.</text><text x="137" y="590" class="note">Neck and head only.</text>
+ <text x="367" y="541" class="label">Halfway · 132 mm</text>
+ <text x="367" y="568">Grab the cap.</text><text x="367" y="590" class="note">Little room below it.</text>
+ <text x="588" y="541" class="label">Low · 108 mm</text>
+ <text x="588" y="568">Take either item.</text><text x="588" y="590" class="note">Check the power button.</text>
+ <text x="827" y="541" class="label">Shaped hood</text>
+ <text x="827" y="568">Save the empty corner.</text><text x="827" y="590" class="note">Check for a head snag.</text>
+</g>
+</svg>

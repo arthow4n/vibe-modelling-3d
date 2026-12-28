@@ -1,8 +1,6 @@
 # Dental travel containers — user measurements and historical clamshell baseline
 
-> **Looking for the current model to print?** Go to the main [**Dental Travel Case README**](../README.md).
-> - **Current printable model:** [`short_lap_case_three_line_grip.step`](../short_lap_case_three_line_grip.step) ([`.stl`](../short_lap_case_three_line_grip.stl)) — `30 mm` short-lap wall-snap box with `1.2 mm` (3-line) walls and smooth `+55 / -30 mm` wraparound grip bands ([design & opening details](grip_human.md#implemented-three-line-case)).
-> - **What this file is:** This file (`notes/README.md`) preserves the **original 2026-10-13 user item measurements**, the **2026-10-14 handle-clip print feedback**, and the **historical two-lane clamshell / cylinder baselines** referenced by automated verification.
+> **Historical measurements and tests.** [Current status](../README.md) · [New upright study](../../dental_cup/README.md). Print directions and file lists below describe past proposals.
 
 The historical M1 slim sleeve box (`264 × 74.2 × 51.2 mm`, [m1.md](m1.md)) was printed on 2026-10-15 and is usable as a shell, but its joint pulled apart too easily ([full-box feedback](m1.md#full-box-print-feedback--2026-10-15)). On 2026-10-19 the user discarded the hinged alternatives (`C6`–`C8`) and authorized the current [30 mm short-lap wall-snap architecture](short_lap.md), followed by the [1.2 mm three-line wall comparison](wall_comparison.md) and the [wraparound grip bands](grip_human.md). Earlier clamshell/cylinder test layouts remain in [current_design.md](current_design.md).
 

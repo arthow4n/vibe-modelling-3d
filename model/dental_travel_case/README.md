@@ -23,7 +23,7 @@ print were correct. The design failed in actual hand use.
   [two L20 liner cups](../dental_travel_case_liner/notes/uniform_l20.md).
   The previous lined rotary shell was usable until its teeth broke.
 
-No replacement has been selected. Earlier files below are retained for
+See the [new upright design](../dental_cup/README.md). Earlier files below are retained for
 identification and engineering history.
 
 ## Previous rotary box
@@ -46,7 +46,7 @@ defects. [Physical report and prior repair record](notes/matte_rotary.md).
   - **Review:** [Actual CAD sections](renders/assembled/smooth_case_sections.svg) · [design and evidence](notes/smooth_exterior.md) · [closed inspection STEP](short_lap_case_smooth_assembled.step).
 - **What NOT to Do / Closed Branches:**
   - **Do NOT print the hinged cases (`C6`, `C7`, `C8`):** The `C8` shortened loop broke on its first push and the hinged direction is **permanently discarded**.
-  - **Do NOT print `M1`–`M5` deep-sleeve cases:** `M1` was printed and works as a shell (and was used for the original [TPU liner experiment](../dental_travel_case_liner/README.md)), but its `78 mm` sleeve and cantilever hooks had weak retention and pulled apart too easily.
+  - **Do NOT print `M1`–`M5` deep-sleeve cases:** `M1` was printed and works as a shell (and was used for the original [TPU liner experiment](../dental_travel_case_liner/README.md)), but its `12 mm` sleeve and cantilever hooks had weak retention and pulled apart too easily.
   - **Use matching variants:** Smooth C adds a new internal cap stop and seam reveal. Use its matching pair; the older `2 mm` and three-line variants also have different mating offsets. The wrap-grip files are retained as a superseded comparison.
   - **Old coupled-contact branch remains closed:** The new C retention review uses fresh pull/compliance and side-bearing screens. Earlier incomplete side-knock solves remain `INCONCLUSIVE`; a static screen does not qualify actual bag impacts.
 
