@@ -4,9 +4,10 @@
 
 <a id="pixel-11-pro-xl--v10-covered-lift-off-grip"></a>
 
-**For the current design, see the [case with a detachable rotating ring](../pixel_grip/README.md)
-and [off-phone print trials](../pixel_grip/print.md).** It uses a PETG socket
-in a TPU surround. The parts, release angles and hinge cleanup below belong
+**The owner retired the [later detachable ring](../pixel_grip/README.md)
+for bulk.** The [base shroud was always printed in PETG](../pixel_grip/feedback.md).
+TPU socket instructions below describe historical designs and proposed tests.
+The parts, release angles and hinge cleanup below belong
 to older designs. Keep each mechanism with its matching case and instructions.
 
 - On the [earlier full case](#verification-and-print-status) (V4S with the

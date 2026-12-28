@@ -2,7 +2,7 @@
 
 <a id="a-detachable-grip-for-the-pixel-11-pro-xl"></a>
 
-**Unprinted prototype** · [Interactive review](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html) · [Print and assembly](print.md) · [Slicer checks](paths.md)
+**Retired for bulk. Skip this print.** · [Compare the design](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html) · [Owner feedback](feedback.md) · [Slicer checks](paths.md)
 
 Slip a finger through the ring to hold the phone in either hand. The ring
 swivels independently of the dial that locks the grip to the case. On an
@@ -11,12 +11,15 @@ to risk turning it by accident. A [fixed guard](guard.md) now covers
 that area. The improvement in clearance is measured on a posed hand.
 Fit, comfort, strength and resistance to accidental release are untested.
 
-**Start off the phone.** Print the [22 g PETG grip and socket](grip_trial.step).
-Free the two pull tabs under the axle before folding the ring. Try the lock
-on a flat surface, then in the [9 g TPU test square](seat_trial.step) with
-a flat backing. Check for [dial drift](guard.md#try-turning-the-phone).
-Reuse those PETG parts with the [full TPU case](pixel_case.step) only
-after the trials. Keep the earlier working case.
+The owner would skip the thick base even if it printed perfectly.
+The illustrated two-hand lift misses the everyday action of curling
+a middle finger into the ring with the phone still in a pocket.
+Keep the [original files and assembly sequence](print.md) for identifying old parts.
+
+| Item | Print report | Remaining uncertainty |
+| --- | --- | --- |
+| [PETG set](grip_trial.step) and [TPU test square](seat_trial.step) | Ring printed, exact revision and square unknown | One of four supports malformed. Three came away. Rotation felt slightly loose. |
+| [Full case](pixel_case.step) with grip | Earlier complete case tried, exact pairing unknown | Retention may be adequate. The owner rejected the bulk of the combined product. |
 
 **To remove the grip**, support the screen in the other palm with the
 camera at the top. Raise the ring from the charging end. Press the
@@ -48,9 +51,9 @@ Magnetic hold, charging and heat through the plastic remain unverified.
 - The earlier [V6 test](../pixel_11_pro_xl_case/README.md#earlier-print-evidence)
   could fall apart even with nominal bump interference. The [V9 test](../pixel_11_pro_xl_case/README.md#v9-petg-trial--2026-12-19)
   felt strong with **both pieces in PETG**. Neither report qualifies a
-  flexible socket. Aim for broad rigid bearing faces, a covered joint,
-  positive stops and an independent rotary release. Avoid relying on spring
-  force, friction, a tool or a second catch.
+  flexible socket. The owner used PETG for the base shroud throughout.
+  The independent release belonged to this design. Flat accessory
+  access is the goal that led to it.
 
 OpenAI Codex Cloud · GPT-6 · reasoning effort unknown. Earlier attribution
 and physical reports stay with the [original case](../pixel_11_pro_xl_case/README.md).

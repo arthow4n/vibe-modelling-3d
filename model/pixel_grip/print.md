@@ -2,7 +2,9 @@
 
 <a id="try-the-grip-without-the-phone"></a>
 
-**Unprinted prototype · QIDI Q2C** · [The design](README.md) · [Why the ribs matter](paths.md) · [What the hand can reach](guard.md) · [Files and slice checks](beds.json)
+**Archive only. Skip this print.** The owner rejected the bulk and reported a [support failure on a ring print](feedback.md). The exact plate is unknown. The following instructions identify the previous guarded set.
+
+[The design](README.md) · [Why the ribs matter](paths.md) · [What the hand can reach](guard.md) · [Files and slice checks](beds.json)
 
 Start with **one PETG plate**. It has the whole grip, the socket and
 the back disc. If the hinge frees and the control works, print the small
