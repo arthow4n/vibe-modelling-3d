@@ -20,7 +20,8 @@ design, tests it and brings back the views, files and recommendation.
 [Compare with printed E](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#compare) ·
 [85 g fold trial and prototype](model/sunglasses_shell/print.md).
 
-**Pixel case.** The grip lifts off as a unit. One low edge clears all three lower ports.
+**Pixel case.** Try a turn with one finger. The resting index finger could move the dial.
+[See both hands and the risk](model/pixel_grip/handling.md) ·
 [See the case and the corners](model/pixel_grip/case.md) ·
 [Why the pinch failed](model/pixel_grip/form.md).
 

@@ -27,7 +27,11 @@ Show a cut through the tightest place as well as an outside view.
 - `crossings(A,B)` locates triangle crossings. It skips coplanar touch.
   It cannot detect complete containment on its own. `encloses` uses ray
   parity on closed surfaces. `meshIndex` checks segments with thickness.
-  Treat an ellipsoid's bounding sphere as a warning if it hits.
+  If the ball around a nail hits, use `inspectSurface(mesh).bound(s)`
+  with the **oriented** ellipsoid in mesh coordinates. It checks the
+  triangles in the unit sphere's frame and returns a capped lower bound
+  in mm. A negative result indicates intrusion. Its magnitude can exceed
+  the depth. [See both kinds of error on the phone](../../model/pixel_grip/handling.md#the-hidden-edge).
   [Sections](../../docs/objects/sections.mjs) link actual triangle cuts
   by shared edges. A distance along a section line is directional.
 - Check **where** contact occurs, the available surface normals, the

@@ -110,6 +110,39 @@ function inspectSurface(mesh) {
     return result
   }
 
+  // Clearance lower bound in mm, capped at limit. For a nail ellipsoid
+  // the ball can cross a lip the actual nail clears by millimetres. If
+  // that happens, test the triangles in the unit sphere's coordinates.
+  // The sign then detects intrusion at the surface. Full containment
+  // needs a separate inside test. Keep R in the surface's frame too.
+  function bound(s,limit=1) {
+    const coarse=near(s,limit).gap
+    if (!s.c || coarse>=0) return coarse
+    const lo=Math.min(...s.size), hi=Math.max(...s.size)
+    const origin=[0,0,0]
+    let best=1+limit/lo
+    const local=p=>{
+      const d=subtract(p,s.c)
+      return s.R.map((axis,i)=>dot(d,axis)/s.size[i])
+    }
+    function visit(node) {
+      const radius=hi*best
+      for (let j=0;j<3;j++)
+        if (node.lo[j]>s.c[j]+radius || node.hi[j]<s.c[j]-radius) return
+      if (node.list) {
+        for (const f of node.list) {
+          const d=segmentFace(origin,origin,...f.corners.map(local)).gap
+          best=Math.min(best,d)
+        }
+      } else {
+        visit(node.left)
+        visit(node.right)
+      }
+    }
+    visit(root)
+    return Math.min(limit,(best-1)*(best<1?hi:lo))
+  }
+
   // This is the two-surface check, in crossings(moving,mesh) order.
   function against(moving) {
     if(moving===mesh)return crossings(mesh)
@@ -133,7 +166,7 @@ function inspectSurface(mesh) {
     moving.faces.forEach((f,i)=>visit(root,triangle(moving,f,i)))
     return hits
   }
-  return {near,against}
+  return {near,bound,against}
 }
 
 // Same within-hand pair selection as the repository's native hand audit.
