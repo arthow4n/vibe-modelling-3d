@@ -29,6 +29,12 @@ more exposed length that could tip into a narrowing hood.
 
 ## What to try before detailing a lock
 
+[Compare the three forms and both hands](form.md). I would pursue the flat
+reversible hood. Narrowing the top on one side puts the head at risk if
+the hood goes back on the other way round.
+
+![Three 265 mm travel cases at equal scale](forms.webp)
+
 - A [small brush cap](https://www.matadorequipment.com/products/toothbrush-caps)
   and wash bag save weight. In the photo the fingers are on the neck and
   silicone. There's little protection for a tube squeezed between hard objects.

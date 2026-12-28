@@ -9,10 +9,11 @@ design, tests it and brings back the views, files and recommendation.
 
 ## On the bench
 
-**Dental travel kit.** Compare [three cup heights](model/dental_cup/README.md).
-A lower rim exposes both the handle and the toothpaste. Next check how two
-hands lift a longer lid past the brush. The [sink tray](model/sink_kit/README.md)
-is rejected. The sunglasses box and phone case follow.
+**Dental travel kit.** [Compare the grips](model/dental_cup/form.md).
+The short cup exposes both items. A straight hood can go back on either way
+without bringing a narrow shoulder down on the bristles. Next check the
+loaded fit and thumb release. The [sink tray](model/sink_kit/README.md) is
+rejected. The sunglasses box and phone case follow.
 
 ### Open 3D reviews from a link
 
