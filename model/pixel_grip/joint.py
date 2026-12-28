@@ -32,16 +32,16 @@ def revolved(pts):
     return cq.Workplane("XZ").polyline(pts).close().revolve(360, (0, 0), (0, 1))
 
 
-SEAT = 1.30
-REAR = 3.8
-DOOR = 1.90
+SEAT = 1.20
+REAR = 4.0
+DOOR = 1.80
 GAP = 0.40
 LEG = 1.2
 LOCK = SEAT + LEG
-RUN = DOOR + LEG + 0.20
+RUN = 3.40  # rim on shoulder
 HUB = 11.25
 RIM = 16.0
-WIDE = 25.50
+WIDE = 26.30
 TAB = 22.40
 TURN = 40
 ARC = 30.0
@@ -53,7 +53,7 @@ DECK = 4.4
 MOUNT = 70
 TOE = 4.2
 RAIL = 1.30
-LIMIT = 0.196
+LIMIT = 0.45
 OFFSET = 5.0
 DIAL = 5.2
 
@@ -77,7 +77,7 @@ def race(r):
 def hoop(*, stop=True):
     # Keep axle and the Ø24 clear aperture rising from the short feet.
     foot = captive.FOOT
-    root = 7.82
+    root = 6.72
     centre = captive.AXIS + grip.ARM
     ri = 12.0
     ro = 16.2
@@ -140,13 +140,13 @@ def hoop(*, stop=True):
     return move(loop, DECK - grip.DECK).translate((0, OFFSET, 0))
 
 
-def rotor(*, stop=True):
+def rotor(*, stop=True, limit=LIMIT):
     base = race(INNER)
     cone = revolved([(0, 3.8), (9.46, 3.8), (19, 13.34), (0, 13.34)])
-    for x in (-4.9, 4.9):
+    for x in (-4.35, 4.35):
         eye = (
             cq.Workplane("XY", origin=(x, 0, grip.DECK - 0.1))
-            .box(5.2, 8.6, captive.AXIS + 4.2 - grip.DECK + 0.1, centered=(True, True, False))
+            .box(4.10, 8.6, captive.AXIS + 4.2 - grip.DECK + 0.1, centered=(True, True, False))
             .edges("|X and >Z")
             .fillet(4.1)
             .edges("|Z")
@@ -157,7 +157,7 @@ def rotor(*, stop=True):
         )
         base = base.union(part.intersect(cone))
     for sign in (-1, 1) if stop else ():
-        cap = DECK - grip.DECK + captive.AXIS - RAIL + LIMIT
+        cap = DECK - grip.DECK + captive.AXIS - RAIL + limit
         a, b = sorted((sign * 2.86, sign * 4.44))
         plinth = (
             slab(-2.70, 2.7, a + OFFSET, b + OFFSET, DECK - 0.1, cap)
@@ -170,12 +170,32 @@ def rotor(*, stop=True):
     return base
 
 
+def bridged():
+    """Two break points under the heels. Leave the space between the eyes clear."""
+    base = rotor()
+    for x in (-7.0, 7.0):
+        web = cq.Workplane("XY", origin=(x, OFFSET, DECK)).box(
+            0.52, 3.0, 2.0, centered=(True, True, False)
+        )
+        base = base.union(web)
+    return base.union(hoop())
+
+
 def stator():
     core = race(HUB)
     # The low tongue runs under the collar roof, including its full turn.
     post = sector(11, 20, 84, 96, 0, 2.48)
+    # Pair of marks. With the post against the removal stop, this one
+    # points at the short radial groove on the moving cap.
+    mark = cq.Workplane("XY", origin=(0, 11.70, DECK - 0.55)).circle(0.68).extrude(0.8)
     return rotate(
-        core.union(post).cut(race(INNER + 0.46)).edges(">Z").fillet(0.22).edges("<Z").chamfer(0.10),
+        core.union(post)
+        .cut(race(INNER + 0.46))
+        .edges(">Z")
+        .fillet(0.22)
+        .edges("<Z")
+        .chamfer(0.10)
+        .cut(mark),
         MOUNT,
     )
 
@@ -200,24 +220,39 @@ def dial():
     # The opening parks directly over the lug with the square lock face.
     over = disk(WIDE, 3.60, DIAL).cut(disk(13.45, 3, 6))
     over = rotate(core.union(over), MOUNT)
-    scoop = sector(17.25, 29, -106, -74, 3.0, 6.0).edges("|Z").fillet(1.85)
+    # Close the side seam. Land the full edge on the socket at full press.
+    rim = disk(WIDE, 1.6, 4.85).cut(disk(24.55, 1.5, 6)).edges("<Z").chamfer(0.13)
+    over = over.union(rim)
+    # Slope the outside edge away from the folded hoop.
+    over = over.cut(revolved([(23.40, DIAL), (27, DIAL - 0.95), (27, 6), (23.40, 6)]))
+    scoop = sector(16.95, 29, -106, -74, 2.9, 6.0).edges("|Z").fillet(1.75)
     over = over.cut(scoop)
-    return (
+    cover = (
         over.edges("|Z")
-        .filter(lambda e: hypot(e.Center().x, e.Center().y) > 25 and e.Center().y < -18)
-        .fillet(1.2)
+        .filter(lambda e: hypot(e.Center().x, e.Center().y) > 26 and e.Center().y < -18)
+        .fillet(1.0)
         .edges(">Z")
         .fillet(0.42)
     )
+    score = cq.Workplane("XY", origin=(0, 15.60, DIAL - 0.55)).slot2D(2.2, 1.13, 90).extrude(0.75)
+    return cover.cut(rotate(score, MOUNT - TURN))
+
+
+def flange(r, x, z, t):
+    return disk(r, z, t).intersect(slab(-x, x, -34, 34, z - 1, t + 1)).edges("|Z").fillet(4.3)
+
+
+def floor():
+    return disk(25.1, -REAR, -3.60)
 
 
 def receiver(*, ramps=True):
     # Coordinates are from rear of case +Z into phone; convert at end.
-    face = disk(24.8, 0.10, 3.4)
-    flange = (
-        disk(30.8, 1.8, 3.4).intersect(slab(-28.5, 28.5, -32, 32, 1, 4)).edges("|Z").fillet(3.2)
-    )
-    full = face.union(flange)
+    face = disk(24, 0, 3.60)
+    # Seat the thin back disc against the shoulder, between the insert
+    # and phone. No moving part should rub the glass of the back.
+    lip = flange(32.4, 30.9, 1.8, REAR).cut(disk(25.42, 3.6, REAR + 0.2))
+    full = face.union(lip)
     mouth = disk(RIM + GAP, -1, 6).union(sector(14, 20.45, 82.5, 97.5, -1, 6))
     for a in LUGS:
         half = ARC / 2 + 1.6

@@ -1,9 +1,9 @@
-"""Two ways to accidentally drive the collar. Sample the rigid contacts in mm.
+"""Look for a way to rub the release when folding the ring. Distances in mm.
 
-Use the unbridged parts. A free geometric path can still stick.
+The old 90° pose cleared but the hand could carry on through 93°. Then
+centred bearings passed the stop test while tilted bearings let the ring
+hit the cap. Keep both of these counterexamples in the design check.
 """
-
-from math import atan, degrees
 
 from model.pixel_grip import joint as g
 
@@ -14,8 +14,8 @@ def fold(hoop, angle, rise=0):
 
 
 def limit(hoop, base, dial, sign, rise):
-    # Bracket the first contact in a neighbourhood of the intended fold.
-    lo, hi = 77.0, 101.0
+    # Bracket first contact in the neighbourhood of the intended fold.
+    lo, hi = 70.0, 101.0
     assert fold(hoop, sign * lo, rise).distance(base) > 0.00001
     assert fold(hoop, sign * hi, rise).distance(base) < 0.00001
     for _ in range(12):
@@ -29,13 +29,35 @@ def limit(hoop, base, dial, sign, rise):
     return sign * lo, item.distance(dial), height
 
 
+def tipped(hoop, dial, base, angle):
+    # One particular tilt combination. Press the assembly 0.42 towards the
+    # floor with the collar 1 degree off its end stop. Let the pin rise to
+    # within 0.003 of the roof, with the lock level and both bearings tipped.
+    def lean(obj, degrees):
+        body = obj.translate((0, 0, -g.LOCK))
+        return body.rotate((0, 0, -0.2), (1, 0, -0.2), degrees).translate((0, 0, -0.42))
+
+    control = lean(dial.rotate(*g.AXIS, 1), 0)
+    swivel = lean(base, 3.21)
+    key = lean(g.stator().val(), 1.31)
+    ring = lean(fold(hoop, angle, 0.327), 3.21)
+    seat, floor = g.receiver().val(), g.floor().val()
+    for part in (ring, swivel, control, key):
+        for other in (seat, floor):
+            assert part.distance(other) > 0.035
+    assert min(swivel.distance(key), key.distance(control), ring.distance(key)) > 0.035
+    assert swivel.distance(control) > 0.8
+    assert ring.distance(swivel) > 0
+    return ring.distance(control), ring.intersect(control).Volume()
+
+
 def contact(dial):
     free = g.hoop(stop=False).val()
     flat = fold(free, 90)
     held = fold(free, 93)
     overlap = held.intersect(dial).Volume()
     print("Flat clearance, forced overlap", flat.distance(dial), overlap, flush=True)
-    assert flat.distance(dial) > 0.98 and overlap > 10
+    assert flat.distance(dial) > 1 and overlap > 4
     assert held.BoundingBox().zmin > g.LOCK + 2
     hoop, base = g.hoop().val(), g.rotor().val()
     for sign in (-1, 1):
@@ -45,35 +67,18 @@ def contact(dial):
                 f"Pin {rise:+.3f}, fold {a:.2f}°, dial gap {gap:.3f}, height {height:.2f}",
                 flush=True,
             )
-            assert gap > 0.5 and 79 < abs(a) < 92
-            if not rise:
-                assert height < 10
-
-
-def tip(dial, turn, near, far):
-    # A virtual press at each end of the contact diameter. Both are positive
-    # towards the phone. The dial turns in its own plane before applying tilt.
-    roll = degrees(atan((near - far) / (2 * g.TAB)))
-    body = dial.rotate(*g.AXIS, turn).rotate((0, 0, 0), (1, 0, 0), roll)
-    return body.translate((0, 0, -g.LOCK - (near + far) / 2))
-
-
-def guides(dial):
-    square, ramp = (g.receiver(ramps=v).val() for v in (False, True))
-    frozen = tip(dial, 6, 0.81, 0.05)
-    assert frozen.intersect(ramp).Volume() > 0.3
-    for a in (0, 1.65, 2, 4, 6, 8, 10, 26, 38, 40):
-        drop = 0.05 + 0.76 * min(a / 8, 1)
-        item = tip(dial, a, 0.81, drop)
-        assert item.BoundingBox().zmin > -3.32
-        gap = item.distance(ramp)
-        assert gap > 0.05
-        if a == 4:
-            assert item.intersect(square).Volume() > 0.5
-        print(f"Turn {a:g}°, far drop {drop:.3f}, receiver gap {gap:.3f}", flush=True)
+            assert gap > 1.25 and 74 < abs(a) < 88
+            if rise > 0:
+                assert height < 10.1
+                gap, overlap = tipped(hoop, dial, base, a)
+                print("Tipped clearance", gap, "overlap", overlap, flush=True)
+                assert gap > 0.35 and overlap == 0
+    low = g.rotor(limit=0.266).val()
+    a, _, _ = limit(hoop, low, dial, 1, 0.327)
+    gap, overlap = tipped(hoop, dial, low, a)
+    print("Lower stop", a, "tipped clearance", gap, "overlap", overlap)
+    assert overlap > 0.6
 
 
 if __name__ == "__main__":
-    part = g.dial().val()
-    contact(part)
-    guides(part)
+    contact(g.dial().val())

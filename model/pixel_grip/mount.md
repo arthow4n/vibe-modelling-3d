@@ -1,8 +1,12 @@
 # Keep the folded ring off the release
 
-[Pixel grip](README.md) · [Why a pinch costs too much room](form.md) · [Geometry](joint.py) · [Check the contacts](stop.py)
+**First mount study.** See [what changed when the bearings tipped](case.md).
+
+[Pixel grip](README.md) · [Why a pinch costs too much room](form.md) · [Geometry](https://github.com/arthow4n/vibe-modelling-3d/blob/4d3ea6014384a0d17314edd0d2d9d9471841472a/model/pixel_grip/joint.py) · [Check the contacts](https://github.com/arthow4n/vibe-modelling-3d/blob/4d3ea6014384a0d17314edd0d2d9d9471841472a/model/pixel_grip/stop.py)
 
 ![Closed from the side. The underside shows four orange lugs around a stationary blue ring with a single projecting key.](edge.webp)
+
+[See the first grip on the XL](swivel.webp)
 
 The proposed release is the **51 mm rim**. The cutout below the loop
 leaves room to lift it. With the loop up, the same opening puts a
@@ -58,7 +62,7 @@ still obstruct the lugs by 0.56 mm³. Three short ramps give 0.15 mm
 clearance there. **Keep the tilt fixed** instead and the ramped design
 still jams by 6°.
 
-Run `./execute.py --isolated model/pixel_grip/stop.py` for the hinge
+At revision `4d3ea60`, run `./execute.py --isolated model/pixel_grip/stop.py` for the hinge
 contact search, obstruction tests and ten samples of this proposed turn.
 A clear path leaves several questions open. Can a finger actually get
 the far side down and keep the dial turning? Can an unloaded grip drift

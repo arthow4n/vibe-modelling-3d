@@ -20,8 +20,8 @@ design, tests it and brings back the views, files and recommendation.
 [Compare with printed E](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#compare) ·
 [85 g fold trial and prototype](model/sunglasses_shell/print.md).
 
-**Pixel case.** Lift the loop, sweep the rim and take the grip off.
-[See inside the hinge](model/pixel_grip/mount.md) ·
+**Pixel case.** The grip lifts off as a unit. One low edge clears all three lower ports.
+[See the case and the corners](model/pixel_grip/case.md) ·
 [Why the pinch failed](model/pixel_grip/form.md).
 
 ### Open 3D reviews from a link
@@ -66,7 +66,7 @@ no separate trial applies. [Status definitions](.agents/skills/cadquery-3d-desig
 | --- | --- | --- | --- | --- |
 | [Upright dental kit](model/dental_cup/README.md) | Unprinted | Unprinted prototype | Check the two grips before making the kit. | [Trial STEP](model/dental_cup/seat_trial.step) · [Trial STL](model/dental_cup/seat_trial.stl) · [Both plates and settings](model/dental_cup/print.md) |
 | [Shallower sunglasses box](model/sunglasses_shell/README.md) | Unprinted | Unprinted prototype | Check first folding and closure before making a full case. Keep E. | [Trial STEP](model/sunglasses_shell/fold_trial.step) · [Full STEP](model/sunglasses_shell/sunglasses_shell.step) · [Both STLs and settings](model/sunglasses_shell/print.md) |
-| [Pixel 11 Pro XL grip](model/pixel_grip/README.md) | N/A | Study | Keep the folded ring off the release. Test a one-finger turn. | [Hinge and mount](model/pixel_grip/mount.md) · [Shapes and reach](model/pixel_grip/form.md) |
+| [Pixel 11 Pro XL grip](model/pixel_grip/README.md) | N/A | Study | The body wraps the corners and leaves the cable clear. Test the detachable grip. | [Case and hinge](model/pixel_grip/case.md) · [Shapes and reach](model/pixel_grip/form.md) |
 | [Sink tray](model/sink_kit/README.md) | No | Rejected | Do not print. Fingers cross the rim and grip post. Needs a counter to open. | [Hands](model/sink_kit/hand-check.mjs) · [Decision](model/sink_kit/README.md#where-the-hands-run-out-of-room) |
 | [Dental travel case](model/dental_travel_case/README.md) | Failed hand trial | On hold | Do not print the inset design. The slider was unusable. The older rotary teeth broke. | [Failure](model/dental_travel_case/notes/inset_mini.md#physical-feedback) · [Credits](model/dental_travel_case/notes/provenance.md) |
 | [Pixel 11 Pro XL case V10](model/pixel_11_pro_xl_case/README.md) | V9 PETG tested | V10 unknown | Check the TPU socket and PETG lock together first. | [Socket STEP](model/pixel_11_pro_xl_case/covered_trial.step) [STL](model/pixel_11_pro_xl_case/covered_trial.stl) · [Lock STEP](model/pixel_11_pro_xl_case/covered_pair.step) [STL](model/pixel_11_pro_xl_case/covered_pair.stl) · [Credits](model/pixel_11_pro_xl_case/README.md#attribution) |
