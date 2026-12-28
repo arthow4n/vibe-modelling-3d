@@ -18,11 +18,25 @@ function local(path) {
   return path
 }
 
+function reviewPath(url) {
+  if (!url.startsWith(site+'reviews/')) throw Error('Unexpected published URL ' + url)
+  const target = url.slice(site.length)
+  local('docs/'+target.split(/[?#]/)[0])
+  return target
+}
+
 function format(s) {
   let out = '', at = 0
-  for (const match of s.matchAll(/\[([^\]]+)\]\((model\/[^)]+)\)/g)) {
-    local(match[2].split('#')[0])
-    out += html(s.slice(at,match.index)) + '<a href="' + repo + html(match[2]) + '">' + html(match[1]) + '</a>'
+  for (const match of s.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)) {
+    const [, label, url] = match
+    let href
+    if (url.startsWith('model/')) {
+      local(url.split('#')[0])
+      href = repo + url
+    } else {
+      href = reviewPath(url)
+    }
+    out += html(s.slice(at,match.index)) + '<a href="' + html(href) + '">' + html(label) + '</a>'
     at = match.index + match[0].length
   }
   return (out + html(s.slice(at))).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
@@ -39,9 +53,8 @@ function rows(block, n) {
 const seenReviews = new Set()
 function review([name,tag,description,pictures]) {
   const {label,url} = links(name)[0]
-  if (!url.startsWith(site+'reviews/')) throw Error('Unexpected published URL ' + url)
-  const target = url.slice(site.length)
-  const file = local('docs/'+target.split('#')[0])
+  const target = reviewPath(url)
+  const file = 'docs/'+target.split(/[?#]/)[0]
   if (seenReviews.has(file)) throw Error('Duplicate review ' + file)
   seenReviews.add(file)
   const id = 'view-' + seenReviews.size
@@ -55,7 +68,7 @@ function review([name,tag,description,pictures]) {
   }).join('')
   const figure = views.length ? '<figure aria-label="'+html(label)+'">'+media+'</figure>' : ''
   return '<article>'+figure+'<small>'+html(tag)+'</small><h3><a href="'+html(target)+'">'+html(label)+
-    '</a></h3><p>'+html(description)+'</p><a class="open" href="'+html(target)+'">Open review ↗</a></article>'
+    '</a></h3><p>'+html(description)+'</p><a class="open" href="'+html(target)+'">Open review</a></article>'
 }
 
 const seenModels = new Set()
@@ -68,7 +81,8 @@ function model([name,sample,status,decision,files]) {
     html(status)+'</dd></div></dl><div class="files">'+format(files)+'</div></li>'
 }
 
-const bench = format(sections('## On the bench','### Open 3D reviews from a link'))
+const bench = sections('## On the bench','### Open 3D reviews from a link')
+  .split(/\n\s*\n/).map(s => '<p>'+format(s)+'</p>').join('\n')
 const reviews = rows(sections('### Open 3D reviews from a link','## Models'),4).map(review).join('\n')
 const groups = sections('## Models','### How to interpret the records').split('\n### ').slice(1)
 const models = groups.map(block => {
@@ -88,5 +102,6 @@ for (const [key,value] of Object.entries({bench,reviews,models,count:seenModels.
   if (!pattern.test(page)) throw Error('Missing marker ' + key)
   page = page.replace(pattern, () => '<!-- '+key+' -->'+value+'<!-- /'+key+' -->')
 }
+if (page.includes('](')) throw Error('Unrendered Markdown link in workshop')
 if (!process.argv.includes('--check')) writeFileSync('docs/index.html',page)
 console.log(seenModels.size,'models,',seenReviews.size,'interactive reviews')
