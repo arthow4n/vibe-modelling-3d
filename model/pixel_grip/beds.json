@@ -9,7 +9,17 @@
     "model/pixel_grip/jacket.py": "5e3ead48390b64353d05f13e65e3cc00a6626288075370c966203c0ff9b969fb",
     "model/pixel_grip/grip_trial.py": "1cbc8df7a025bd6092388bbd75f455bcd5619020a63dcdb9e3d758ad82cc52cf",
     "model/pixel_grip/pixel_case.py": "70200e49f4c393307629c8976df35d8c611055fbe2998eaa4a5906b7e8a38f2c",
-    "model/pixel_grip/seat_trial.py": "8d19df889637f14fc6a96cf761809cb47ef0049bcbeded79db60dbd1a3d4e89d"
+    "model/pixel_grip/seat_trial.py": "8d19df889637f14fc6a96cf761809cb47ef0049bcbeded79db60dbd1a3d4e89d",
+    "model/pixel_11_pro_xl_case/bayonet.py": "5933aad610f9c86d5c721a12cec773d35bb66777306bb00f606fc68556bcee01",
+    "model/pixel_11_pro_xl_case/captive.py": "04ee18164d6e80e01d37392cd1933c8fc94e4a1fc8775509963d7b7a7378dce9",
+    "model/pixel_11_pro_xl_case/dock.py": "715e76f9e3183eb163c376894cef1a697a4b1d927d5450d78b028d17eb0b9a1b",
+    "model/pixel_11_pro_xl_case/grip.py": "69a19475873f97d707ae4cd465320d3156d228456a606acb1220e9f6435170bb",
+    "model/pixel_11_pro_xl_case/indexed.py": "7e763273ea53478552591249de08d26e66a5af89752bd513b4fe991bb1c55dc0",
+    "model/pixel_11_pro_xl_case/interface.py": "0859a7d222282746fd8babc191f639d87294c177938d51d55d2a227a85104555",
+    "model/pixel_11_pro_xl_case/keyway.py": "e530590c4f623264f90e826bfd7cbbd4d2d40e320b775a34590de009c7daf105",
+    "model/pixel_11_pro_xl_case/port_support.py": "3f9cfb34847a77fd64f4a205763bbfb3bfa228b9f3b7808d1f93c191210cd790",
+    "model/pixel_11_pro_xl_case/quarter.py": "5df83c7e16585b96ab798161483a59325dd17a7da92a3c57ac9f7c6a383bd3d4",
+    "model/pixel_11_pro_xl_case/shell.py": "408e194f38ffe7934290862639895a422a94e694f53694a50c8a57e41bdd5825"
   },
   "plates": [
     {
@@ -264,5 +274,6 @@
         }
       }
     }
-  ]
+  ],
+  "step_import": "Fresh Linux OrcaSlicer 2.4.2 projects on Q2C 0.4. Linear 0.003 mm, angular 0.50, split off. Paired edges by index before welding. Compare each closed surface with STEP at the limits above. Slicing estimates still come from the supplied STL."
 }

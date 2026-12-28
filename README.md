@@ -18,8 +18,8 @@ design, tests it and brings back the views, files and recommendation.
 **Sunglasses.** Shrink the two hinges. Keep E’s printed lock, opening motion and liner seats.
 [Compare the backs](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html#printed) ·
 [See inside](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html#open) ·
-[30 g hinge trial and case files](model/sunglasses_shell/README.md#making-the-smaller-hinges) ·
-[Alternate catch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open)
+[Alternate catch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open) ·
+[30 g hinge trial and case files](model/sunglasses_shell/README.md#making-the-smaller-hinges)
 
 **Pixel case.** Turn the loop to suit either hand. Press and sweep the separate dial to take the grip off the case.
 [Hold the phone](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#hold) ·
@@ -30,8 +30,9 @@ design, tests it and brings back the views, files and recommendation.
 
 ### Open 3D reviews from a link
 
-Open a model in the browser. Where available, tap a surface and choose
-**Copy for chat** to mark a change. [Publishing a review](cad_inspection/README.md#share-a-review-on-github-pages)
+Open a model and drag to turn it. In the current prototypes, tap a surface
+and choose **Copy for chat**. Paste the link with your feedback to show the
+exact view and the spot you mean. [Publishing a review](cad_inspection/README.md#share-a-review-on-github-pages)
 
 | Review | Subject | What to look for | Views |
 | --- | --- | --- | --- |

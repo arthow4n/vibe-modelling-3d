@@ -64,15 +64,19 @@ function details(text, label, views) {
   const start = text.indexOf('[')
   const list = text.slice(start)
   if (start < 0 || /[^\s·.]/.test(list.replace(linkPattern,''))) return '<p>'+format(text)+'</p>'
-  const tiles = [], more = []
+  const tiles = [], more = [], records = []
   for (const action of links(list)) {
-    const image = views.find(v => v.label === action.label)
+    // Keep the print record distinct even when a comparison follows it.
+    const record = action.url.startsWith('model/')
+    const image = !record && views.find(v => v.label === action.label)
     const a = link(action.label,action.url,image)
     if (image) tiles.push(a)
+    else if (record) records.push(a)
     else more.push(a)
   }
   return '<p>'+format(text.slice(0,start))+'</p><aside aria-label="'+html(label)+'">'+
-    (tiles.length ? '<div class="poses">'+tiles.join('')+'</div>' : '')+more.join('')+'</aside>'
+    (tiles.length ? '<div class="poses">'+tiles.join('')+'</div>' : '')+
+    more.join('')+records.join('')+'</aside>'
 }
 
 const notes = sections('## On the bench','### Open 3D reviews from a link')

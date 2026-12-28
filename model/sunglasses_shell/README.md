@@ -67,7 +67,8 @@ first 6°. Force, fatigue and protection in a bag remain unmeasured.
 ## Another way to open
 
 The [two-thumb version](alternate.md) has its own [interactive review](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open)
-and [fold trial](print.md). It saves another 2.7 mm and can stand open.
+and [fold trial](print.md). It saves another 2.7 mm and adds
+[stops to hold the lid upright](support.md).
 Its two new springs and stops add uncertainty. E already has a working
 lock. The smaller hinges address the main complaint directly.
 

@@ -115,6 +115,12 @@ matched the three plates with no reported repairs. Comparing each skin's
 bounds, centre and volume cannot detect every shape change. A separate
 slice of the desktop grip triangles also started the axle over its web.
 Use the paired STL on a fresh plate if the import changes or splits.
+The [print record](beds.json) includes the imported Python modules from
+the earlier case. For example, the loop uses the original
+[shaft](../pixel_11_pro_xl_case/captive.py) and the side buttons start
+from the [old shell](../pixel_11_pro_xl_case/shell.py).
+Run `uv run --locked pytest tests/test_exchange.py -k print_records`
+after a change to check which stored inputs still match.
 
 The [three- and four-layer processes](pull.md#what-holds-the-socket-in-the-soft-case)
 used the same TPU case STL. A mesh hash by itself accepted both slices.

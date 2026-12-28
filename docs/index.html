@@ -47,7 +47,7 @@ article p{max-width:56ch;margin-bottom:auto}
 .hero:hover{text-decoration:none}
 aside{margin-top:5px}
 aside>a{display:flex;align-items:center;font-size:.93rem;font-weight:540;min-height:42px}
-aside>a:last-child{border-top:1px solid var(--line);font-weight:680}
+aside>a[href^="https://github.com/"]{border-top:1px solid var(--line);font-weight:680}
 .poses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:5px}
 .poses a{font-size:.91rem;text-decoration:none;font-weight:650;text-align:center;padding-bottom:5px}
 .poses a:hover,h3 a:hover{color:#9e3b18!important;text-decoration:underline}
@@ -127,7 +127,7 @@ footer{border-top:1px solid var(--line);margin:40px 0}
 <section id="reviews">
   <div class="intro">
     <h1>On the bench</h1>
-    <p>Drag a model to turn it. Tap a surface and choose <strong>Copy for chat</strong> to mark a change.</p>
+    <p>Open a model and tap a surface. Choose <strong>Copy for chat</strong> to share that spot and angle.</p>
   </div>
   <nav id="jump" aria-label="On the bench"><!-- shortcuts --><!-- /shortcuts --></nav>
   <div id="notes"><!-- bench --><!-- /bench --></div>
