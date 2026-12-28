@@ -84,9 +84,14 @@ directly to the file.
    filename and local assets. Keep private drafts in scratch.
 3. In the same commit, add one [review row](../README.md#open-3d-reviews-from-a-link)
    per published HTML file. Link to the useful pose, name the subject, explain
-   the decision and add up to two representative views in `docs/images/`.
+   the decision and link representative views in `docs/images/`.
    Link the page from the object's current record. Update its [model
    row](../README.md#models) and [current work](../README.md#on-the-bench).
+   A paragraph under **On the bench** promotes the first review it links.
+   Start with a short bold name and the decision. End with links separated
+   by `·`, including a useful trial or print record. The first review image
+   opens the model. Match other image captions to the link text to send
+   readers straight to those poses. A plain progress note also works.
    For a replacement, retire stale entries and images together. Preserve
    valuable comparisons and give archived links an immutable commit.
 4. Stage the files, then run `node docs/build-index.mjs --check`. The Pages
@@ -95,9 +100,10 @@ directly to the file.
 5. Use `https://arthow4n.github.io/vibe-modelling-3d/reviews/<filename>`.
    Link straight to a view in `review.scenes` with `#view=drive-06` or to an
    exact rigid motion sample with `#view=short&at=0.5` (parameter value).
-   Verify the deployed revision before calling it live. If Pages is off or
-   the review is private, send the file in chat. Include the useful picture
-   and decision either way.
+   Verify the deployed revision in a browser before calling it live.
+   Check the index, a phone-sized screen and direct links. Send the
+   GitHub and Pages links with the decision. Keep private work private.
+   If a deployment fails, fix the publishing path or report the blocker.
 
 ## Compare before detailing
 

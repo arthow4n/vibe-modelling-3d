@@ -5,12 +5,19 @@ import { execFileSync } from 'node:child_process'
 
 const site = 'https://arthow4n.github.io/vibe-modelling-3d/'
 const repo = 'https://github.com/arthow4n/vibe-modelling-3d/blob/master/'
-const source = readFileSync('README.md', 'utf8')
-const template = readFileSync('docs/index.html', 'utf8')
+// The catalog and the tracked file list must describe the same commit, even
+// when another round of edits is already in the working tree.
+const check = process.argv.includes('--check')
+const read = file => check
+  ? execFileSync('git', ['show', ':'+file], {encoding:'utf8'})
+  : readFileSync(file, 'utf8')
+const source = read('README.md')
+const template = read('docs/index.html')
 const paths = new Set(execFileSync('git', ['ls-files', '-z', 'docs', 'model'],
   {encoding: 'utf8', maxBuffer: 8 * 1024 * 1024}).split('\0').filter(Boolean))
 const html = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const links = s => [...s.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)].map(([,label,url]) => ({label,url}))
+const linkPattern = /\[([^\]]+)\]\(([^)]+)\)/g
+const links = s => [...s.matchAll(linkPattern)].map(([,label,url]) => ({label,url}))
 const sections = (a,b) => source.split('\n'+a+'\n')[1].split('\n'+b+'\n')[0].trim()
 
 function local(path) {
@@ -25,18 +32,19 @@ function reviewPath(url) {
   return target
 }
 
+function link(label,url,image) {
+  const model = url.startsWith('model/')
+  if (model) local(url.split('#')[0])
+  const href = model ? repo+url : reviewPath(url)
+  const thumb = image ? '<span><img loading="lazy" src="'+image.src+'" alt=""></span>' : ''
+  return '<a href="'+html(href)+'">'+thumb+html(label)+'</a>'
+}
+
 function format(s) {
   let out = '', at = 0
-  for (const match of s.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)) {
+  for (const match of s.matchAll(linkPattern)) {
     const [, label, url] = match
-    let href
-    if (url.startsWith('model/')) {
-      local(url.split('#')[0])
-      href = repo + url
-    } else {
-      href = reviewPath(url)
-    }
-    out += html(s.slice(at,match.index)) + '<a href="' + html(href) + '">' + html(label) + '</a>'
+    out += html(s.slice(at,match.index)) + link(label,url)
     at = match.index + match[0].length
   }
   return (out + html(s.slice(at))).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
@@ -50,25 +58,65 @@ function rows(block, n) {
   })
 }
 
+// A plain paragraph works by itself. A final list of links separated by
+// dots becomes shortcuts. Matching a picture by caption is optional.
+function details(text, label, views) {
+  const start = text.indexOf('[')
+  const list = text.slice(start)
+  if (start < 0 || /[^\s·.]/.test(list.replace(linkPattern,''))) return '<p>'+format(text)+'</p>'
+  const tiles = [], more = []
+  for (const action of links(list)) {
+    const image = views.find(v => v.label === action.label)
+    const a = link(action.label,action.url,image)
+    if (image) tiles.push(a)
+    else more.push(a)
+  }
+  return '<p>'+format(text.slice(0,start))+'</p><aside aria-label="'+html(label)+'">'+
+    (tiles.length ? '<div class="poses">'+tiles.join('')+'</div>' : '')+more.join('')+'</aside>'
+}
+
+const notes = sections('## On the bench','### Open 3D reviews from a link')
+  .split(/\n\s*\n/).filter(Boolean).map(text => ({
+    text, review:links(text).find(link => link.url.startsWith(site+'reviews/'))?.url.split('#')[0]
+  }))
 const seenReviews = new Set()
+const active = []
+const older = []
+const jumps = []
 function review([name,tag,description,pictures]) {
   const {label,url} = links(name)[0]
   const target = reviewPath(url)
   const file = 'docs/'+target.split(/[?#]/)[0]
   if (seenReviews.has(file)) throw Error('Duplicate review ' + file)
   seenReviews.add(file)
-  const id = 'view-' + seenReviews.size
-  const views = links(pictures)
-  const media = views.map(({label,url},i) => {
+  const views = links(pictures).map(({label,url}) => {
     if (!url.startsWith('docs/images/')) throw Error('Review image must be in docs/images')
-    const src = html(local(url).slice(5))
-    return '<input type="radio" name="'+id+'" id="'+id+'-'+i+'" '+(i?'':'checked')+'>'+
-      '<label for="'+id+'-'+i+'">'+html(label)+'</label>'+
-      '<a class="still" href="'+html(target)+'"><img loading="lazy" src="'+src+'" alt="'+html(label)+'"></a>'
-  }).join('')
+    return {label,src:html(local(url).slice(5))}
+  })
+  const note = notes.find(n => n.review === url.split('#')[0])
+  const title = '<h3><a href="'+html(target)+'">'+html(label)+'</a></h3>'
+  const subject = '<small>'+html(tag)+'</small>'
+  if (note) {
+    note.used = true
+    const id = 'review-'+html(file.slice('docs/reviews/'.length,-5))
+    const photo = views[0]
+    const heading = note.text.match(/^\*\*([^*]+?)\.?\*\*\s*/)
+    jumps.push('<a href="#'+id+'">'+html(heading?.[1] || label)+'</a>')
+    const detail = details(note.text.slice(heading?.[0].length || 0),label,views)
+    const hero = photo ? '<a href="'+html(target)+'" class="hero" aria-label="Explore '+html(label)+
+      ' in 3D"><img src="'+photo.src+'" alt="'+html(photo.label)+'"></a>' : ''
+    active.push('<article><div id="'+id+'">'+hero+'</div>'+subject+title+detail+'</article>')
+    return
+  }
+  const id = 'view-' + seenReviews.size
+  const media = views.map(({label,src},i) =>
+    '<input type="radio" name="'+id+'" id="'+id+'-'+i+'" '+(i?'':'checked')+'>'+
+    '<label for="'+id+'-'+i+'">'+html(label)+'</label>'+
+    '<a class="still" href="'+html(target)+'"><img loading="lazy" src="'+src+'" alt="'+html(label)+'"></a>'
+  ).join('')
   const figure = views.length ? '<figure aria-label="'+html(label)+'">'+media+'</figure>' : ''
-  return '<article>'+figure+'<small>'+html(tag)+'</small><h3><a href="'+html(target)+'">'+html(label)+
-    '</a></h3><p>'+html(description)+'</p><a class="open" href="'+html(target)+'">Open review</a></article>'
+  older.push('<article>'+figure+subject+title+'<p>'+html(description)+'</p>'+
+    '<a class="open" href="'+html(target)+'">Open review</a></article>')
 }
 
 const seenModels = new Set()
@@ -81,9 +129,11 @@ function model([name,sample,status,decision,files]) {
     html(status)+'</dd></div></dl><div class="files">'+format(files)+'</div></li>'
 }
 
-const bench = sections('## On the bench','### Open 3D reviews from a link')
-  .split(/\n\s*\n/).map(s => '<p>'+format(s)+'</p>').join('\n')
-const reviews = rows(sections('### Open 3D reviews from a link','## Models'),4).map(review).join('\n')
+rows(sections('### Open 3D reviews from a link','## Models'),4).forEach(review)
+const bench = notes.filter(n => !n.used).map(n => '<p>'+format(n.text)+'</p>').join('\n')
+const reviews = active.join('\n')
+const archive = older.join('\n')
+const shortcuts = jumps.join(' ')
 const groups = sections('## Models','### How to interpret the records').split('\n### ').slice(1)
 const models = groups.map(block => {
   const title = block.split('\n')[0]
@@ -95,13 +145,15 @@ for (const path of paths) {
   const name = path.match(/^model\/([^/]+)\//)?.[1]
   if (name && !seenModels.has(name)) throw Error('Add model ' + name)
 }
-if (!reviews || !seenModels.size) throw Error('Empty catalog')
+if (!seenReviews.size || !seenModels.size) throw Error('Empty catalog')
+local('docs/filter.js')
+local('docs/workshop.svg')
 let page = template
-for (const [key,value] of Object.entries({bench,reviews,models,count:seenModels.size})) {
+for (const [key,value] of Object.entries({bench,shortcuts,reviews,archive,models,count:seenModels.size})) {
   const pattern = new RegExp('<!-- '+key+' -->[\\s\\S]*?<!-- /'+key+' -->')
   if (!pattern.test(page)) throw Error('Missing marker ' + key)
   page = page.replace(pattern, () => '<!-- '+key+' -->'+value+'<!-- /'+key+' -->')
 }
 if (page.includes('](')) throw Error('Unrendered Markdown link in workshop')
-if (!process.argv.includes('--check')) writeFileSync('docs/index.html',page)
+if (!check) writeFileSync('docs/index.html',page)
 console.log(seenModels.size,'models,',seenReviews.size,'interactive reviews')
