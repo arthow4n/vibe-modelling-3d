@@ -1,0 +1,166 @@
+# From the two seats to a complete dental kit
+
+[**Return to the kit**](README.md) · [See the parts in use](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#open) · [Reopened layouts and slicing record](beds.json)
+
+**Unprinted prototype.** Start with the two seats. A round 30 mm cap is
+a guess about the shape near the hinge. A 27 mm handle and a 30 mm handle
+can behave very differently in the same sleeve. This check costs about
+5% of the filament for the complete kit.
+
+<img src="../../docs/images/dental/trial.webp" width="490" alt="The short cap seat on the left has a stop underneath. The taller brush sample on the right is open at both ends.">
+
+| QIDI Q2C · one material per job | Primary | Matching mesh | Source | Orca 2.4.2 estimate |
+| --- | --- | --- | --- | --- |
+| 1 · Seat trial · TPU 95A | [STEP](seat_trial.step) | [STL](seat_trial.stl) | [Contact sections](seat_trial.py) | 10.03 g · 1 h 29 |
+| 2 · Cup and hood · PETG | [STEP](dental_cup.step) | [STL](dental_cup.stl) | [Layout](dental_cup.py) · [Shells](cup.py) | 141.23 g · 3 h 56 |
+| 3 · Insert and end pad · TPU 95A | [STEP](cushions.step) | [STL](cushions.stl) | [Layout](cushions.py) · [Lining](boot.py) | 45.86 g · 6 h 47 |
+
+The full kit uses **jobs 2 and 3**. Together about 187 g and 10 h 43.
+The estimated time often runs long on this printer. There is no measured
+correction here. All three are single plates. Centre each layout as a unit,
+in mm, with the supplied spacing and orientation. No purchased parts,
+generated supports or glue. The colours in the pictures distinguish the
+parts. Both hard halves print together in one colour.
+
+## Which result changes the decision?
+
+1. **Before printing**, check the cap is round for the first 12 mm from
+   its closed face. A prominent hinge, wider skirt or shorter landing could
+   jam. The handle end must pass a 31.7 mm bore. Check for a flare.
+2. **Fit the two trial pieces.** Hold the solid bases. Press the closed
+   cap into the short one. Slide the tall one, fingers pointing toward
+   the head, up the handle from the butt. Put the narrowest part of the
+   grip roughly 85 mm from the butt. Try each over a towel, dry and
+   damp. Change tubes. A light sideways shake should leave both guided,
+   and each should come out with a straight pull on its ordinary grip.
+   If a cap catches or a finger folds, adjust the seat diameter or clear the
+   hinge before job 3. If an item slides freely, reduce the throat for its
+   actual diameter. Never force it past the switch or pull on the bristles.
+   These shortened supports have different compliance from the complete boot.
+3. **Try the empty shells.** Remove strings and any brim. Check both spring
+   slots, the rounded ramp and both pairs of catches for burrs. Press the
+   ridges and lower the hood, level either way round. Let go. Check the
+   joint sits level and the pad returns. Try a light pull without the thumb.
+   Hold the cup normally and press first, then lift. Repeat slightly tilted.
+   Stop for binding, an awkward reach, whitening or a false click. Check guide
+   drag with the button held before changing the spring. A small lock coupon
+   missed the [effect of a full box](../dental_travel_case/notes/m1.md#full-box-print-feedback--2026-10-15).
+4. **Only then finish the lining.** Check the sleeve stays in the cup
+   as each item comes out. For a loose heel, adjust the cams. For a difficult
+   pickup with a secure heel, reduce the grip. Check upright and tilted use
+   with the other item in place. Over something soft, try lifting the packed
+   case briefly by the hood with the thumb away from the release. Check for
+   separation, switch movement, noise, tube movement, wear and dislodgement
+   after carrying. Hold the cup for transport until these checks are convincing.
+
+## Install, remove and dry
+
+| Cup | Hood |
+| --- | --- |
+| ![Tall sleeve above the right side, deep notch behind the button](../../docs/images/dental/install.webp) | ![Solid pad behind the oval in the closed end](../../docs/images/dental/port.webp) |
+| Face the button. Put the handle sleeve on the right and match the deep notch to the guard. Press the floor past all three cams with a blunt handle. To remove, empty the cup, lift at the tall sleeve and peel the foot past the cams. | Stand the hood on its closed end. Lower the pad with the narrower bed face down. Press each short end under its lip with a long, smooth handle. To remove, press through the oval with a blunt eraser end, ease the lifted pad sideways toward that end, then tip it out. |
+
+The old pad was unreachable 17 cm down. Even free of its clips it would
+have met the catches by 0.46 mm per side. The narrower pad now clears them
+by 0.80 mm per side when centred. Either end can cover the oval with solid
+TPU. The [reopened STEP check](service.py) sees rigid interference as the
+pad tilts 1–2°, clears by 3° and passes the mouth at the sampled heights.
+The boot needs to flex at the three heel cams over the first 3 mm of travel.
+**Both removals need a physical check.** Stop if excessive force is needed.
+
+Drain, rinse and dry the parts separately. Check for retained water or residue
+around the slots, behind the pad, under the raised seat and along printed
+seams. Leave open to air dry. Treat as a transport cover. There is no water,
+dust or hygiene rating. Avoid packing a wet brush for storage.
+
+## Print settings and actual paths
+
+Use the [Q2C 0.4 mm setup](../../.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/).
+Both use 0.20 mm, Classic walls, 100% rectilinear infill, by layer,
+supports off. Keep the 0.4 mm **modelled voids**. They serve a different
+purpose from slicer infill.
+
+- PETG uses [four walls](profiles/process.json) with Generic PETG from the
+  Q2C setup. Stand both halves on their closed ends. The 175.8 mm hood fits
+  below the 256 mm height limit. Inspect the first layers on both curved
+  feet, the seam near the sliding fit and any curl on the tall free end.
+- TPU 95A uses the [two-wall L20 process](../tpu_damping_box/profiles/l20-uniform-process.json)
+  and [9 mm³/s filament profile](../tpu_damping_box/profiles/tpu95a.json)
+  for **both** flexible jobs. Four top and bottom layers, top ironing at
+  50% flow. Print fingers up. Check for strings, a raised ironed edge, a
+  bridged-over slot, a snag in the bore and an uneven floor.
+  The previous [uniform liner](../dental_travel_case_liner/notes/uniform_l20.md)
+  had a rough floor despite usable walls.
+
+![Actual PETG toolpaths through the spring root, thumb pad and hood catches](notes/spring.svg)
+
+At the spring centre, 7% infill had left a 2.10 mm internal gap at
+Z 27 in an earlier slice. Solid fill here leaves 0.076 mm between
+nominal strokes. The adjacent stem has eight passes at Z 32.
+See the **vertical sections** through the [root](notes/root.svg),
+[shoulder](notes/tooth.svg), [keeper](notes/keeper.svg) and [oval](notes/slot.svg).
+Check the stepped undersides even if the automatic support probe stays quiet.
+
+![Twin handle walls and both sets of separate fingers](notes/liner.svg)
+
+Compare [the trial layer](notes/trial.svg), [short seat](notes/seat.svg)
+and [taller sample](notes/cuff.svg) with the full [cap](notes/cap.svg) and
+[handle](notes/finger.svg) cuts. The [upright barrel](notes/shell.svg)
+has two skins and intermittent ties. The [end pad](notes/floor.svg)
+bridges its core and turns solid at the [oval](notes/landing.svg).
+These are centreline and nominal width reconstructions. The red contour
+in a section is the delivered STL. Bonding, sag, local swelling and real
+surface texture remain open.
+
+## What was checked
+
+[Each bed](beds.json) records the source, profiles, STEP, STL and sliced
+plate hashes. Both solids on each STEP reopen as valid. Every edge in
+each binary STL has two opposite uses. Individual skin bounds and centres
+agree within 0.003 mm, signed volumes within 0.061%, including 15 enclosed
+air pockets in the liner pair. This screens gross mismatch. The corresponding
+STLs were sliced in Orca. All three support probes were clear, with no
+reported notices. A GUI STEP import could behave differently.
+
+The [assembled beds](service.py) seat both ways. With assumed 140 g brush
+and 135 g tube at heights 98 and 112 mm, uniform 1.27 and 1.21 g/cm³ plastic
+and 5 mm allowed for the bevel, the loaded cup would tip at about 15° on
+a non-slipping surface. For the hood on its crown, about 19°. Keep both away
+from the counter edge. A lateral tug, slick surface or a tight brush that
+lifts the base calls for the other hand.
+
+[Packed projections](packing.mjs) leave 2.42 mm at the tip of a 255 mm brush
+and over 6 mm sideways around the brush on a centred vertical lift. The
+modelled tube leaves about 3.5 mm to the hood. A 2 mm rectangular crimp
+gives 3.38 mm in the [packing view](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#fit).
+At 160 mm above the cap just 1.3° of lean can consume that room. Guide the
+hood the last part of the way. A folded seal, turned brush, wider tube or
+different cap can change the result. The illustrated seat recovery and
+35 withdrawal samples show no unexpected triangle crossings on the tested
+skins. They exclude individual bristles and the joint ring during pickup,
+and allow contact at the seat and cup floors.
+
+### Reproduce from the root
+
+```sh
+q=.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg
+t=model/tpu_damping_box/profiles
+d=model/dental_cup
+./evaluate_model.py "$d/dental_cup.py" --isolated --slice --slice-keep-run \
+  --slice-printer "$q/qidi-q2c-0.4-nozzle.json" --slice-process "$d/profiles/process.json" \
+  --slice-filament "$q/generic-petg-qidi-q2c-0.4.json"
+for job in seat_trial cushions; do
+  ./evaluate_model.py "$d/$job.py" --isolated --slice --slice-keep-run \
+    --slice-printer "$q/qidi-q2c-0.4-nozzle.json" --slice-process "$t/l20-uniform-process.json" \
+    --slice-filament "$t/tpu95a.json"
+done
+uv run --locked python -m cad_inspection.exchange --mm .04 --fraction .002 "$d"/*.step
+./execute.py --isolated "$d/service.py"
+./execute.py --isolated "$d/review.py"
+node "$d/packing.mjs"
+node "$d/hands.mjs"
+```
+
+Re-exporting can change timestamps and file hashes. The actual delivered
+files are the ones in this directory. Use [matched sections](../../cad_inspection/sliced.py)
+with the retained slice for a fresh revision.

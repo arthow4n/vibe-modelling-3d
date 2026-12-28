@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self'">
 <title>Dental travel kit · Upright case and stand</title>
-<meta name="description" content="Press the short cup, lift the hood and keep both items upright. Inspect the hands, soft insert and packing angles. A QIDI Q2C design study.">
+<meta name="description" content="Press the short cup, lift the hood and keep both items upright. Inspect the hands, soft insert and packing angles. Unprinted QIDI Q2C prototype and seat trial.">
 <link rel="stylesheet" href="../objects/product.css">
 <script type="module" src="../objects/dental-ui.mjs"></script>
 </head>
 <body>
 <header>
   <a class="brand" href="../"><span aria-hidden="true">←</span> Workshop</a>
-  <span class="status">Unprinted study</span>
-  <a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/dental_cup">GitHub ↗</a>
+  <span class="status">Unprinted prototype</span>
+  <a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/dental_cup">GitHub</a>
 </header>
 <main>
 <section class="product" aria-label="Explore the dental kit">
@@ -97,14 +97,14 @@
       </div>
       <p class="note" id="note">265 × 86 × 60 mm, plus 0.49 mm at the button. Approximate contents. Colours distinguish the two shells.</p>
     </div>
-    <a class="evidence-link" href="#evidence">What changed and what still needs testing ↓</a>
+    <div class="guide-links"><a href="#evidence">How it works ↓</a><a href="#service">Cleaning ↓</a><a href="#print">Print files ↓</a></div>
   </div>
 </section>
 <section id="evidence">
   <div class="lead">
     <small>At the sink</small>
     <h2>Press low, lift high</h2>
-    <p>Find the three lines with your thumb. Brace the back with your index finger. Press before pulling. Lift straight up until the catches clear, then past the brush head. A tilted cup still needs a free hand for the hood.</p>
+    <p>Find the three lines with your thumb. Brace the back with your index finger. Press before pulling. Lift straight up until the catches clear, then past the brush head. Keep the cup upright or tilted. Stand the hood on its closed end once it’s off.</p>
   </div>
   <div class="sequence">
     <figure><img loading="lazy" src="../images/dental/press.webp" alt="One whole hand on each half, thumb on the release"><figcaption>Press the front</figcaption></figure>
@@ -150,13 +150,13 @@
       <small>In the bag</small>
       <h2>Give each item its own seat</h2>
       <p>Place the closed cap in the raised seat. Turn the flat end diagonally. Six soft fingers steady the cap. With a loose fit the tube could still slide when inverted. The hood has a soft pad at the far end.</p>
-      <p>Face the bristles toward the button. Take the handle above the switch. Rinse the brush and <a href="https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes">let it dry upright</a> before closing the case.</p>
+      <p>Face the bristles toward the button. To close, lower the hood over the brush and guide the seal past the catches. Press the ridges if needed. Let go and check the joint sits level. Rinse the brush and <a href="https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes">let it dry upright</a> before closing the case.</p>
     </div>
   </div>
   <div class="compare">
     <div><small>Within reach</small>
       <h2>Lift the tube, leave the switch alone</h2>
-      <p>Raising the cap by 34 mm lets your fingers reach the flat sides below the seal. Keep the cup raised in your other hand as you pull. To take the brush, stand the cup on its base and grip the handle above the switch.</p>
+      <p>Raising the cap by 34 mm lets your fingers reach the flat sides below the seal. Keep the cup raised in your other hand as you pull. To take the brush, stand the cup on its base and grip the handle above the switch. Brace the cup if it lifts.</p>
     </div>
     <div class="pickers">
       <figure><img loading="lazy" src="../images/dental/tube.webp" alt="One hand steadies the cup as the other takes the tube above the rim"><figcaption><a href="#reach&amp;at=2">Try taking the tube ↑</a></figcaption></figure>
@@ -172,12 +172,34 @@
       <div><h3>Less lining to carry</h3><p>The four solids use about 157 cm³ of modelled material. The old shells and full lining alone used about 265 cm³. There is less cushioning around the tube. Neither number is a measured weight.</p></div>
     </div>
   </div>
+  <div id="service" class="compare">
+    <small>Cleaning</small>
+    <h2>Lift the insert out to dry</h2>
+    <p>Empty the cup. Lift at the tall sleeve to peel its base free. The narrow oval on the hood lets you push one end of the deep pad loose with a blunt eraser end. Tip the pad out and rinse the pieces separately. The case has no water seal.</p>
+    <div class="pickers service">
+      <figure><img loading="lazy" src="../images/dental/install.webp" alt="The insert just above its installed orientation"><figcaption>Match the notch to the button</figcaption></figure>
+      <figure><img loading="lazy" src="../images/dental/port.webp" alt="Oval opening backed by a solid patch of orange TPU"><figcaption>Push here to release the pad</figcaption></figure>
+    </div>
+    <p>Both parts need to flex past small clips. <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/print.md#install-remove-and-dry">Removal clears the other catches in CAD</a>. The force to unclip the pieces is unknown.</p>
+  </div>
   <div id="print" class="print">
-    <small>QIDI Q2C · digital fit study</small>
-    <h2>No print recommendation yet</h2>
-    <p>The shells seat both ways in CAD. The <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/lap.md">longer guide</a> cuts estimated rocking from 2.8° to 1.6° in one lift calculation. The printed joint could still spread. The grip, opening force, tube restraint and noise reduction remain untested.</p>
-    <p>The hands illustrate one proposed movement. The packing check calculates clearance for a flat 2 mm thick seal at two widths. Real tubes can twist, lean or fold.</p>
-    <a class="record" href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/dental_cup">CAD source and study notes on GitHub ↗</a>
+    <small>QIDI Q2C · Unprinted prototype</small>
+    <div class="trial">
+      <img loading="lazy" src="../images/dental/trial.webp" alt="Two short TPU samples, one for the closed tube cap, the other for the brush handle">
+      <div>
+        <h2>Start with 10 g of TPU</h2>
+        <p>Try the closed cap in the short piece and the brush handle in the taller one. Check both damp and dry. If either slips freely or sticks, adjust the seat before printing the kit.</p>
+        <a class="record" href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/print.md">Print settings and test sequence</a>
+      </div>
+    </div>
+    <div class="jobs">
+      <div><h3>1 · Trial grips</h3><span>TPU 95A · 10 g · 1 h 29</span><div><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/seat_trial.step">STEP</a> <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/seat_trial.stl">STL</a></div></div>
+      <div><h3>2 · Both shells</h3><span>PETG · 141 g · 3 h 56</span><div><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/dental_cup.step">STEP</a> <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/dental_cup.stl">STL</a></div></div>
+      <div><h3>3 · Insert and pad</h3><span>TPU 95A · 46 g · 6 h 47</span><div><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/cushions.step">STEP</a> <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/cushions.stl">STL</a></div></div>
+    </div>
+    <p>For the full kit, use plates 2 and 3. Try opening the empty shells first. The <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/lap.md">longer guide</a> cuts estimated rocking from 2.8° to 1.6° in one lift calculation. The printed joint could still spread. Grip, opening force, bag retention and noise remain untested.</p>
+    <p class="note">OrcaSlicer estimates at 0.20 mm. Real time varies. The parts on each plate share one material and one colour. The pictures use two shell colours so you can follow the lift.</p>
+    <a class="record" href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/dental_cup">CAD source and verification on GitHub</a>
   </div>
 </section>
 </main>

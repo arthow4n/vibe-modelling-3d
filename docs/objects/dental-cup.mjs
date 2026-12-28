@@ -220,7 +220,7 @@ export function scenes(meshes) {
         const c=Math.cos(angle),s=Math.sin(angle)
         return {...p,mesh:{points:p.mesh.points.map(([x,y,z])=>[x*c-y*s+d,x*s+y*c,z]),faces:p.mesh.faces}}
       })
-      parts=[...group([cad('base'),cad('lid')],-58,.06),...group([...main,...load],58,.08)]
+      parts=[...group([cad('base'),...cover],-58,.06),...group([...main,...load],58,.08)]
       eye=[.41,-1,.27]
       target=[0,0,130]
       span=283

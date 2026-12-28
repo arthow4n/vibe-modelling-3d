@@ -1,6 +1,7 @@
 """Travel stand. Millimetres, assembly vertical, front at negative Y."""
 
 from functools import cache
+
 import cadquery as cq
 from model.dental_travel_case.m1_design import rounded_wire
 
@@ -80,7 +81,7 @@ def keepers_for_lining(length, lid=False):
 
     if lid:
         for i in [0, 180]:
-            parts.append(lip(D / 2, 24).rotate((0, 0, 0), (0, 0, 1), i))
+            parts.append(lip(W / 2, 14).rotate((0, 0, 0), (0, 0, 1), i + 90))
     else:
         parts.append(lip(W / 2, 13).rotate((0, 0, 0), (0, 0, 1), 90))
         parts.append(lip(D / 2, 11).translate((8.5, 0, 0)))
@@ -264,9 +265,21 @@ def body(weld=True):
 
 @cache
 def hood():
-    # Build as printed. A symmetric crown can go back on either way.
+    # Build as printed. Both long edges fit the release.
     length = H - SEAM - SEAT
     shell = end(0, length).edges(">Z").fillet(0.54).cut(rounded_void(FLOOR, length))
+    # One small service opening, backed by the liner. Push close to a
+    # retaining lip so the opposite edge can pivot, then tip out the pad.
+    port = cq.Workplane("XY").center(28, 0).slot2D(15, 10, 90).extrude(FLOOR + 1)
+    shell = shell.cut(port)
+    edges = shell.edges().filter(
+        lambda e: (
+            abs(e.Center().y) < 9
+            and 21 < e.Center().x < 35
+            and (abs(e.Center().z) < 0.001 or abs(e.Center().z - FLOOR) < 0.001)
+        )
+    )
+    shell = edges.chamfer(0.42)
     shell = (
         shell.union(keepers_for_lining(length, True))
         .rotate((0, 0, 0), (1, 0, 0), 180)

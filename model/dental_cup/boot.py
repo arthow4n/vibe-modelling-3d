@@ -1,10 +1,12 @@
 """One lift-out handle guide with soft cap seat, plus one crown pad."""
 
-from math import cos, radians, sin
 from functools import cache
+from math import cos, radians, sin
+
 import cadquery as cq
-from model.tpu_damping_box.l20_standard import SKIN, CORE, TOTAL, TIE, PITCH, floor_void
-from cup import W, D, R, rounded_wire, box
+from model.tpu_damping_box.l20_standard import CORE, PITCH, SKIN, TIE, TOTAL, floor_void
+
+from cup import D, R, W, box, rounded_wire
 
 TOOTH = (-18.0, -1.6)
 ORIGIN = (22.0, 7.3)
@@ -49,7 +51,16 @@ def foot(lid):
         shape = relief(shape)
     core = floor_void(W - 2 * EDGE, D - 2 * EDGE)
     limit = cq.Workplane(obj=cq.Solid.extrudeLinear(boundary(0, 0, 4.2), [], (0, 0, TOTAL)))
-    if not lid:
+    if lid:
+        # No squeeze required past the four hood catches. Retain the
+        # ends, perpendicular to those catches.
+        shape = shape.intersect(box(-44, 44, -25.04, 25.04, -1, 3))
+        # Keep a solid thumb landing on both edges, so either way around
+        # covers the service opening without exposing the air layer.
+        for sign in (-1, 1):
+            stop = box(21.3, 42, -9.9, 9.9, -1, 3).rotate((0, 0, 0), (0, 0, 1), 90 * (1 - sign))
+            limit = limit.cut(stop)
+    else:
         limit = relief(limit, 3.4)
     return shape.cut(core.intersect(limit))
 
@@ -103,10 +114,10 @@ def guides():
     flutes = []
     for i in range(6):
 
-        def wire(z, a, b):
+        def wire(z, a, b, slot=i):
             h = SPLIT + z
             c = (*centre(h), h)
-            return shoulder(h, a, b).rotate(c, (c[0], c[1], h + 1), 42 + i * 60)
+            return shoulder(h, a, b).rotate(c, (c[0], c[1], h + 1), 42 + slot * 60)
 
         finger = cq.Workplane(obj=cq.Solid.makeLoft([wire(*row) for row in HANDLE], True))
         finger = finger.edges(">Z").fillet(0.48)

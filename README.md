@@ -9,10 +9,11 @@ design, tests it and brings back the views, files and recommendation.
 
 ## On the bench
 
-**Dental travel kit.** The short cup leaves the brush and toothpaste within
-reach. Try the [same press with and without a pull](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#release).
-[See how the grip changed](model/dental_cup/pickup.md) · [Digital fit study](model/dental_cup/README.md) ·
-[Grip comparison](model/dental_cup/form.md). Sunglasses and phone case next.
+**Dental kit.** Press the cup and lift the hood. The brush stays upright.
+[Try the opening](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#open) ·
+[See why timing matters](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#release) ·
+[10 g grip trial and unprinted kit](model/dental_cup/print.md).
+Sunglasses and phone case next.
 
 ### Open 3D reviews from a link
 
@@ -21,7 +22,7 @@ Open a model in the browser. Where available, tap a surface and choose
 
 | Review | Subject | What to look for | Views |
 | --- | --- | --- | --- |
-| [A case that stands at the sink](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html) | Dental kit · Unprinted study | Follow both hands through the lift. Take out either item or compare a press before and during a pull. | [Kit](docs/images/dental/pair.webp) · [Grasp](docs/images/dental/press.webp) · [Take the tube](docs/images/dental/tube.webp) · [Inside](docs/images/dental/inside.webp) |
+| [A case that stands at the sink](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html) | Dental kit · Unprinted prototype | Follow both hands through the lift. Take out either item or compare a press before and during a pull. | [Kit](docs/images/dental/pair.webp) · [Grasp](docs/images/dental/press.webp) · [Take the tube](docs/images/dental/tube.webp) · [Inside](docs/images/dental/inside.webp) |
 | [Why the tray failed](https://arthow4n.github.io/vibe-modelling-3d/reviews/sink-kit.html) | Dental kit · Rejected | Slide a section through the palm. Compare the full hand with the simpler contact shapes. | [Both hands](docs/images/sink-grip.png) · [Open](docs/images/sink-open.png) · [Packed](docs/images/sink-packed.png) |
 | [The failed recessed lock](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-lock.html#view=drive-06) | Failed print trial | A 13 mm gauge meets the rim. The pink circle tests clearance. The slider positions were imposed, so this replay cannot show a hand driving it. | [Exterior](docs/images/outside.png) · [Section](docs/images/seated.png) |
 | [Lift or tip?](https://arthow4n.github.io/vibe-modelling-3d/reviews/hinge-release.html#view=fixed-02) | Sunglasses case | Two hinge assumptions change which half moves first. Compare the front edge 60 ms after release. | [Stiff hinge](docs/images/fixed.png) · [Free hinge](docs/images/free.png) |
@@ -53,7 +54,7 @@ no separate trial applies. [Status definitions](.agents/skills/cadquery-3d-desig
 
 | Model and instructions | Sample | Finished object | Decision | Files |
 | --- | --- | --- | --- | --- |
-| [Upright dental kit](model/dental_cup/README.md) | N/A | Unprinted study | Try a short stand with cap-down toothpaste. | [Shells](model/dental_cup/cup.py) · [Lining](model/dental_cup/boot.py) |
+| [Upright dental kit](model/dental_cup/README.md) | Unprinted | Unprinted prototype | Check the two grips before making the kit. | [Trial STEP](model/dental_cup/seat_trial.step) · [Trial STL](model/dental_cup/seat_trial.stl) · [Both plates and settings](model/dental_cup/print.md) |
 | [Sink tray](model/sink_kit/README.md) | No | Rejected | Do not print. Fingers cross the rim and grip post. Needs a counter to open. | [Hands](model/sink_kit/hand-check.mjs) · [Decision](model/sink_kit/README.md#where-the-hands-run-out-of-room) |
 | [Dental travel case](model/dental_travel_case/README.md) | Failed hand trial | On hold | Do not print the inset design. The slider was unusable. The older rotary teeth broke. | [Failure](model/dental_travel_case/notes/inset_mini.md#physical-feedback) · [Credits](model/dental_travel_case/notes/provenance.md) |
 | [Pixel 11 Pro XL case V10](model/pixel_11_pro_xl_case/README.md) | V9 PETG tested | V10 unknown | Check the TPU socket and PETG lock together first. | [Socket STEP](model/pixel_11_pro_xl_case/covered_trial.step) [STL](model/pixel_11_pro_xl_case/covered_trial.stl) · [Lock STEP](model/pixel_11_pro_xl_case/covered_pair.step) [STL](model/pixel_11_pro_xl_case/covered_pair.stl) · [Credits](model/pixel_11_pro_xl_case/README.md#attribution) |
@@ -110,6 +111,7 @@ This is a mixed-license repository. [MIT](LICENSE) is the default for repository
 | [MyoSim hand coordinates](docs/objects/myohand.mjs) | [Apache 2.0](docs/objects/myosim-license.txt) | [MyoArm 0.2.3](https://github.com/MyoHub/myo_sim/blob/0a3e0814f68d01be9bd0700054d759236e1ea951/myo_sim/models/arm/assets/myoarm_r_chain.xml) · Wrist frame, millimetres and reflection for the opposite side |
 | [Integrated MacBook charger holder](model/macbook_charger_holder/) | [CC BY-NC-SA 4.0](model/macbook_charger_holder/LICENSE) | [Original model and modifications](model/macbook_charger_holder/ATTRIBUTION.md) |
 | [TPU damping-box Orca snapshots](model/tpu_damping_box/profiles/) — profile JSONs only | [AGPL-3.0](model/tpu_damping_box/profiles/LICENSE.txt) | [Orca/Qidi sources and changes](model/tpu_damping_box/profiles/ATTRIBUTION.md); model geometry retains the default licence |
+| [Dental stand PETG process](model/dental_cup/profiles/) — profile JSON only | [AGPL-3.0](model/dental_cup/profiles/LICENSE.txt) | [Orca/Qidi sources and solid-fill changes](model/dental_cup/profiles/ATTRIBUTION.md) |
 | [Dental TPU Orca processes](model/dental_travel_case_liner/profiles/) — profile JSON only | [AGPL-3.0](model/dental_travel_case_liner/profiles/LICENSE.txt) | [Source and layer-height changes](model/dental_travel_case_liner/profiles/ATTRIBUTION.md); liner geometry retains the default licence |
 | [Dental short-lap Orca process](model/dental_travel_case/notes/short_lap/profiles/) — profile JSON only | [AGPL-3.0](model/dental_travel_case/notes/short_lap/profiles/LICENSE.txt) | [Source and three-wall change](model/dental_travel_case/notes/short_lap/profiles/ATTRIBUTION.md); geometry retains the default licence |
 | [Rotary indexed-trial](model/dental_travel_case/notes/rotary_refinement/profiles/) / [solid printed-fastener](model/dental_travel_case/notes/printed_fasteners/profiles/) Orca processes — profile JSONs only | [AGPL-3.0](model/dental_travel_case/notes/rotary_refinement/profiles/LICENSE.txt) | [Original support change](model/dental_travel_case/notes/rotary_refinement/profiles/ATTRIBUTION.md), [solid fastener change](model/dental_travel_case/notes/printed_fasteners/profiles/ATTRIBUTION.md) |

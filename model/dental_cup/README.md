@@ -2,10 +2,22 @@
 
 [**Open in 3D**](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html) · [Try the lift](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#open) · [Check the diagonal](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#fit)
 
-**Digital fit study · unprinted.** Keep the head attached. Wrap one hand
+**Unprinted prototype.** Keep the head attached. Wrap one hand
 around the dark cup, press the three lines with the thumb and lift the hood
 with the other hand. Keep the cup upright or tilted. At the sink, stand the
 hood on its closed end. Both items stay within reach.
+
+**Start with [the two grips](print.md).** See how the real cap and handle fit
+before making the whole kit. Try the full-length shells empty before committing
+to the lining. One colour per plate.
+
+| Print order | STEP | STL | Orca estimate |
+| --- | --- | --- | --- |
+| 1 · TPU 95A sample | [Trial](seat_trial.step) | [Trial](seat_trial.stl) | 10 g · 1 h 29 |
+| 2 · PETG shells | [Cup and hood](dental_cup.step) | [Cup and hood](dental_cup.stl) | 141 g · 3 h 56 |
+| 3 · TPU 95A lining | [Insert and pad](cushions.step) | [Insert and pad](cushions.stl) | 46 g · 6 h 47 |
+
+[Print settings and checks](print.md#print-settings-and-actual-paths) · [Install and clean](print.md#install-remove-and-dry) · [Force and retention](release.md) · [Files and hashes](beds.json)
 
 <img src="../../docs/images/dental/pair.webp" width="510" alt="The same 265 mm case closed and open. A full-size electric brush and the end of the toothpaste stick out of the short cup.">
 
@@ -78,9 +90,9 @@ harder pickup.
   separate deposition paths on the 50 mm layer from 26 to four and the
   slicer estimate from 6 h 10 min to 5 h 42 min. The skins are still 0.8 mm
   each around 0.4 mm air. The flexible fingers are solid. The final split sleeve and raised seat
-  bring the pair to an estimated 45.82 g and 6 h 50 min.
+  bring the pair to an estimated 45.86 g and 6 h 47 min.
 
-No manufacturing recommendation yet. The images use the CAD exterior,
+The images use the CAD exterior,
 approximate contents and [posed hands](form.md). They illustrate the action.
 They cannot establish comfort, effort or bag retention.
 
@@ -139,6 +151,6 @@ outside a closed travel container.
 
 ## Print status and credits
 
-Study only. No sample or finished case printed. [Hand model credits](form.md) · Original design and illustrations by
+Sample and complete prototype both unprinted. [Hand model credits](form.md) · Original design and illustrations by
 OpenAI GPT-6 in Codex Cloud. Reasoning effort unavailable. Measurements and
 physical history are linked above. Commercial photos are referenced only.

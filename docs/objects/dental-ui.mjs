@@ -20,7 +20,7 @@ const descriptions={
     'The dashed circle shows the cap below. This checks a 2 mm thick seal passing the hood mouth with both items centred. Other sections can have less room.'],
   inside:['Soft where the load lands',
     'The high sleeve supports the handle. Six flexible fingers cup the closed cap so it has less room to slide toward the head.',
-    'The shell is hidden. The seat is shown relaxed, with 0.45 mm of intended flex per side for a round 30 mm cap. Grip on a real cap is unknown.']
+    'The shell is hidden. The loaded view illustrates flex for two 30 mm diameters. Radial interference is 0.55 mm at the cap and 1.1 mm at the handle. Real grip is unknown.']
 }
 
 let view,build,key='case',value=0,travel=0,wide=false,marker=null,rear=false,down=null
