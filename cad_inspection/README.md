@@ -448,3 +448,23 @@ Initial implementation attribution: GPT-6-based Codex (exact variant/reasoning
 effort not exposed), OpenAI, shared-workspace Codex agent; no subagents.
 Follow-up fixes include an independent fresh-context Codex code review; its exact
 model variant/reasoning effort is not exposed.
+
+## Check an exported bed
+
+For a STEP and binary STL made together, reopen the actual files. For example,
+the following uses a 0.04 mm mesh comparison budget per bound and centroid
+coordinate and 0.2% per signed volume. Choose these for the export resolution,
+independently of fit or printer tolerance.
+
+```sh
+uv run --locked python -m cad_inspection.exchange --mm .04 --fraction .002 \
+  model/sunglasses_case_liner/sunglasses_case_liner.step
+```
+
+Two parts there have 276 enclosed air pockets. [The comparison](exchange.py)
+matches each separately, checks oriented triangle edges and reports both
+hashes. With evaluator JSON in hand, call `compare(step, mm=.04, fraction=.002,
+sliced_sha256=report["slice"]["input_sha256"])` to reject a stale slice.
+The checks can catch a shifted bed at identical total volume. They cannot
+certify surface identity, self-intersection, CAD source freshness or printability.
+Keep checking the actual features that matter.
