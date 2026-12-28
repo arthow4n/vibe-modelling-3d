@@ -22,9 +22,9 @@ def bearing(a, b, point, axis):
 
 
 def check(pose, angle, gap, mu, tilt):
-    base = np.array([0, -21, 0])
+    base = np.array([0, -25, 0])
     axis = np.array([np.cos(angle), np.sin(angle), 0])
-    pin = base + np.array([0, 0, -.74])
+    pin = base + np.array([6.7*np.sin(angle), -6.7*np.cos(angle), -.74])
     bearings = [*bearing("frame", "carrier", base, np.array([0,0,1])),
                 *bearing("carrier", "ring", pin, axis)]
     sites = [PointContact(name, p, n, mu, normal_limit_N=12)

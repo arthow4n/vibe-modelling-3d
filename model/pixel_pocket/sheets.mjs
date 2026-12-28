@@ -2,11 +2,11 @@
 import fs from 'node:fs'
 import {unpack} from '../../docs/objects/solids.mjs'
 import {scenes} from '../../docs/objects/pocket.mjs'
-import {section,fingertip} from '../../docs/objects/pocket-sections.mjs'
+import {section,fingertip,linkage} from '../../docs/objects/pocket-sections.mjs'
 const read=path=>fs.readFileSync(new URL(path,import.meta.url))
 const scene=scenes(unpack(JSON.parse(read('../../docs/objects/pixel-pocket.json'))))
 const frame=(lines,view,offset,width,height)=>{
-  const paths=lines.map(({color,d})=>'<path fill="'+color+'" d="'+d+'"/>')
+  const paths=lines.map(({color,d,outline})=>'<path '+(outline?'fill-rule="nonzero" stroke="none" ':'')+'fill="'+color+'" d="'+d+'"/>')
   const [x,y,w]=view.split(' ').map(Number)
   const id='crop'+offset
   return '<clipPath id="'+id+'"><rect width="'+width+'" height="'+height+'"/></clipPath>'+
@@ -21,9 +21,13 @@ function sheet(file,w,h,title,frames){
     '<title>'+title+'</title>\n'+frames.join('\n')+'\n</svg>\n'
   fs.writeFileSync(new URL(file,import.meta.url),content)
 }
-const core=scene({key:'case',at:0,angle:0})
-sheet('joint.svg',1000,454,'Along the PETG filament pin, then through the left shelf and hinge',[
+const core=scene({key:'case',at:0,angle:180})
+sheet('joint.svg',1000,454,'Along the PETG filament pin, then through the rocker arm and hinge',[
   frame(section(core,0,true),'-42 -3.2 84',0,1000,190),
-  frame(section(core,14.04),'-42 -5.3 84',200,1000,254)])
-sheet('entry.svg',824,1406,'The middle finger enters from the USB end, reaches the inside edge and curls through the opening',
-  [4,6,12,17].map((at,i)=>frame(fingertip(scene({key:'pickup',at})),at>12?'-26 -28 88':'-23 -19 68',354*i,824,344)))
+  frame(section(core,14.45),'-42 -5.3 84',200,1000,254)])
+sheet('entry.svg',824,2200,'USB on the left. The round pad depresses the rocker. Its two arms lift the ring before the finger passes under.',
+  [6,12,18,30].flatMap((at,i)=>{
+    const view=scene({key:'pickup',at})
+    return [frame(fingertip(view),at===30?'-59 -26 87':'-53 -18 68',550*i,824,275),
+      frame(linkage(view),at===30?'-63 -25 87':'-39 -14 55',550*i+277,824,263)]
+  }))

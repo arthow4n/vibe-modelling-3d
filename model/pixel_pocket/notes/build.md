@@ -17,14 +17,17 @@ without a preceding footprint underneath its centre. One run also
 started about 0.09 mm outside the previous footprints. That was a
 risk in a proposed slice. It does not explain the earlier tangled print.
 
-The final [barrel](../pivot.py) tapers near its printed roof.
-The last opening is about 0.67 mm. At Z 3.40, the longest uncovered
-part of a bridge or overhang command is 0.27 mm. In the two carrier
-bores at Z 3.60 it is 0.96 mm. The three and six continuous extrusions
-containing these moves start over previous lines by at least 0.05 and
-0.10 mm respectively. A real suspended strand can span several commands.
+Both long horizontal passages now taper near the top. On the first
+rocker slice the last opening was 0.67 mm. Orca ran **19.29 mm** of a
+single command along that opening with no preceding footprint under
+its centre. One chain even started 0.14 mm outside the previous paths.
+Narrowing the top to a point brought the final opening down to
+0.27 mm on this plate. The longest uncovered interval on that layer
+at Z 3.40 fell to 0.45 mm. At Z 3.60 on the carrier it was 1.85 mm.
+All affected chains start over existing lines with at least 0.04 mm
+margin. A suspended strand can still span several commands.
 
-Seven sections of the nominal paths leave at least 0.14 mm radially
+Twelve sections of the nominal paths leave at least 0.14 mm radially
 around a straight 1.75 mm pin. The check subtracts the pin radius from
 the distance to the nearest layer rectangle. Sag, shrinkage, seams and
 filament curl can consume that margin. Dry the PETG as its maker advises.
@@ -35,14 +38,16 @@ forcing a bent pin into the thin roof.
 The [previous plate](../../pixel_grip/paths.md) used temporary supports
 with long spans and gaps. One of four supports on the owner's last
 print tangled. Which file, feature and layer failed remain
-[unknown](../../pixel_grip/feedback.md). The new plates print without
-supports. The automatic probes requested none either.
+[unknown](../../pixel_grip/feedback.md). The two new PETG slices use no supports. The automatic probes
+requested none either.
 
 ## Flexible case
 
-These paths come from the original slices of the unchanged trial and
-case. The covered face only changes the PETG swivel plate. For a rigid
-mock-up, see the [PETG trial guidance](../README.md#print-these-plates).
+The following TPU observations are from the
+[previous plate](https://github.com/arthow4n/vibe-modelling-3d/tree/d5e7880d3020f4b4d4901904d1a180faa90952cf/model/pixel_pocket).
+The socket has since moved 4 mm towards USB. Its local cross section,
+buttons, ports and camera guard are unchanged. The current bench trial
+uses PETG. The full case has fresh CAD exports only.
 
 The exterior, round shield and separate camera trim foot start on the
 bed. The socket widens above the ledge, leaving an open recess.
@@ -75,17 +80,17 @@ adhesion, actual seam size, layer strength, surface finish or TPU recovery.
 ## Rebuild from the repository root
 
 Use the [locked environment](../../../execution/README.md) and external
-OrcaSlicer. Keep the three runs for the targeted path inspection.
+OrcaSlicer. Retain the swivel run for the targeted path inspection.
 
 ```sh
 d=model/pixel_pocket
 p=.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg
 profile=model/pixel_grip/profiles
-./evaluate_model.py "$d/swivel.py" --slice --slice-placement center --slice-keep-run --summary --report .execution/pocket-swivel.json --slice-printer "$p/qidi-q2c-0.4-nozzle.json" --slice-process "$profile/petg.json" --slice-filament "$p/generic-petg-qidi-q2c-0.4.json"
-for job in trial case; do
-    ./evaluate_model.py "$d/$job.py" --slice --slice-placement center --slice-keep-run --summary --report ".execution/pocket-$job.json" --slice-printer "$p/qidi-q2c-0.4-nozzle.json" --slice-process "$profile/tpu.json" --slice-filament model/tpu_damping_box/profiles/tpu95a.json
+for job in swivel trial; do
+    ./evaluate_model.py "$d/$job.py" --slice --slice-placement center --slice-keep-run --summary --report ".execution/pocket-$job.json" --slice-printer "$p/qidi-q2c-0.4-nozzle.json" --slice-process "$profile/petg.json" --slice-filament "$p/generic-petg-qidi-q2c-0.4.json"
 done
-./execute.py "$d/paths.py" .execution/pocket-swivel.json .execution/pocket-trial.json .execution/pocket-case.json
+./evaluate_model.py "$d/case.py" --export --summary
+./execute.py "$d/paths.py" .execution/pocket-swivel.json
 ./execute.py "$d/fit.py"
 ./execute.py "$d/review.py"
 for check in bulk access hands sheets; do

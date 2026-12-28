@@ -2,49 +2,50 @@ import {linkView} from './view-link.mjs'
 import {unpack} from './solids.mjs'
 import {scenes} from './pocket.mjs'
 import {last} from './pocket-use.mjs'
-import {fingertip,section} from './pocket-sections.mjs'
+import {fingertip,section,linkage} from './pocket-sections.mjs'
 const $=id=>document.getElementById(id)
 const fold={range:['Fold',0,105,.5],at:0,buttons:[['Flat',0],['Part open',25],['Upright',90]]}
-const reach={at:6,range:['Reach',0,last,1],buttons:[['Approach',0],['Find',6],['Lift',12],['Hook',last]]}
+const reach={at:6,range:['Reach',0,last,1],buttons:[['Approach',0],['Touch',6],['Lift',14],['Under',23],['Hook',last]]}
 const pages={
   case:{...fold,turn:true,follow:['face','Set a charger down']},
   pickup:{...reach,variants:['Flat','Diagonal','Part open','At an angle'],follow:['pad','See inside']},
   pad:{...reach,variants:['Flat','Part open'],follow:['pickup','See the whole hand']},
   hold:{at:0,variants:['Right hand','Left hand'],range:['Adjust grip',0,10,1],
     buttons:[['Reading',0],['Photo',10]],follow:['case','Turn the ring']},
-  inside:{at:0,buttons:[['Carrier',0],['Ring',1],['Pin',2],['Seated',3],['Shield',4],['Trial',5]],follow:['joint','Cut through the hinge']},
+  inside:{at:0,buttons:[['Carrier',0],['Rocker',1],['33 mm',2],['Ring',3],['58 mm',4],['Shield',5],['Trial',6]],follow:['joint','Cut through the hinge']},
   joint:{...fold,follow:['inside&at=2','Thread the pin']},
   face:{at:0,turn:true,variants:['56 mm disc','65 × 100 mm','40 mm disc'],
     buttons:[['At contact',0],['Lift away',16]],follow:['case&side=1','Edge profile']}
 }
 const steps=[
-  'Start with the flat outside face up. The wide flange goes inside the case. The two small ledges support the curve when folded.',
-  'Lower the loop into the carrier with its broad flat face up. Line up the three holes along the straight side.',
-  'Slide a straight 60 mm length of 1.75 mm PETG filament through from the side. Use smooth, square ends.',
-  'Centre the pin with both ends recessed. The loop should fold freely. Keep the pin in place as you pick up the carrier.',
-  'From inside the trial frame, lower the carrier through the opening. Lay the thin round TPU shield over the flange.',
-  'Press a rigid board firmly against the shield in place of the phone. Keep it there when turning the frame over to try the grip.'
+  'Set the wide flange on the table. The two short bearings go towards the USB end.',
+  'Lower the rocker, flat underside down. Its two arms point towards the longer hinge.',
+  'Thread the 33 mm PETG pin through the short bearings and rocker. Centre it within the rim.',
+  'Lower the ring with the flat face up. Its legs rest on the arms and its free end points towards the paddle.',
+  'Feed the 58 mm PETG pin through the hinge. Recess both ends equally and test the rocker.',
+  'Fit the carrier through the trial frame from inside. Cover it with the round shield.',
+  'Back the trial with a rigid board in place of the phone. Slide one finger towards the paddle, then under the ring.'
 ]
 function describe({key,variant,at,side},shot){
   switch(key){
   case 'case':return ['Fold and turn separately',
-    'The cream loop folds level with the green carrier. The hinge pin passes through the swivel centre, 62.4 mm from the USB end. Watch its midpoint as you turn it.',
-    'Folded, the grip adds 1.16 mm above the case back. The whole phone measures 14.56 mm here and 14.9 mm at the camera guard in CAD.']
-  case 'pickup':return [variant<2?'From flat in the pocket':'Under a moving ring',
-    variant<2?'The middle finger comes from the USB end, passes over the hinge and curls into the opening. The camera end is deeper in the pocket.':
-      'This time the curve meets the finger first. The ring starts at 20°. The hand slides under it as it lifts.',
-    'The hand and ring follow prescribed poses. Fabric pressure and skin contact will decide whether the first curl works.']
-  case 'pad':return ['Where the finger can reach',
-    'The darker outline is the posed hand. The lighter one is a second estimate of the fingertip on the same bones. These poses show how closely the fingertip can approach the band.',
-    'The recess is 3.8 mm deep with 1.6 mm under the curved band. The movement is posed. Try a single curl after fabric presses the ring flat.']
+    'The free end points towards USB at 180°. The pale green paddle is just outside the cream ring. Both fold level with the carrier.',
+    'The hinge is now 6.7 mm off the turn axis to make room for the rocker. The folded grip adds 1.16 mm to the case back.']
+  case 'pickup':return [variant<2?'Push from outside':'Under a moving ring',
+    variant<2?'Start at the USB end with the hand low. The middle finger meets the paddle first. As the finger advances, the other end of the rocker lifts both legs.':
+      'Here the ring already stands 28° open. Follow the finger as it passes under the free end and curls through.',
+    'These are contact and clearance studies. Pin play, flex and pocket pressure can change whether the finger gets under the ring.']
+  case 'pad':return [variant?'Starting partway open':'What starts the lift?',
+    variant?'The ring has a head start. The rocker can move underneath without lifting it.':'The upper view cuts through the middle finger. The lower view hides the carrier so you can see both pivots. Slide from Touch to Lift.',
+    'The darker curve is the original 14 mm round finger pad. It moves level through the press. No spring or latch. The required pressure needs a print.']
   case 'hold':return [side?'Reach across the screen':'From reading to a photo',
     side?'The thumb reaches the lower part of the screen in this example. It lifts as the phone turns.':
-      'The carrier turns 40° around one spot. The middle finger stays through the ring. Try the same movement with the other hand.',
+      'The carrier turns 32° and the hinge follows a short arc. The middle finger stays through the ring. Try the same movement with the other hand.',
     'Both poses clear the estimated main and ultrawide views. Check the real viewfinder at 0.5×. Finger size and grip pressure can change both balance and reach.']
-  case 'inside':return [['Outside up','Seat the loop','Thread the pin','Fold flat','Cover the joint','Try the backed joint'][at],steps[at],
-    'The ring, carrier and blue pin are PETG. The case and shield are TPU 95A. The ledge can stretch under a sideways pull. Test over padding.']
+  case 'inside':return [['Outside up','Seat the rocker','Thread the short pin','Lay the ring on top','Thread the hinge','Cover the joint','Try the backed joint'][at],steps[at],
+    'Cut both blue pins from 1.75 mm PETG filament. Try the joint on the bench before testing retention in a soft TPU case.']
   case 'joint':return ['Inside the hinge',
-    'The pin spans the ring and both sides of the green carrier. The surrounding case limits how far the pin can slide. Below, watch the ring lift off one of its two shelves.',
+    'The long pin carries the ring. Below, see how it folds independently of the shorter rocker. The rocker rests on the floor when the loop is flat.',
     'The broad flange pulls against a continuous TPU ledge. A thin shield separates the rotating parts from the phone.']
   case 'face':return ['A level contact surface',
     (variant===2?'This smaller face relies on the ring being down. ':'The flat face can rest across the carrier and closed loop. ')+
@@ -57,10 +58,11 @@ function drawCut(id,label,caption,box,lines){
   $(label).textContent=caption
   svg.setAttribute('aria-label',caption)
   svg.setAttribute('viewBox',box)
-  svg.replaceChildren(...lines.map(({d,color})=>{
+  svg.replaceChildren(...lines.map(({d,color,outline})=>{
     const p=document.createElementNS(svg.namespaceURI,'path')
     p.setAttribute('fill',color)
     p.setAttribute('d',d)
+    if(outline){p.style.fillRule='nonzero';p.style.stroke='none'}
     return p
   }))
 }
@@ -90,7 +92,7 @@ function start(data){
       const p=new URLSearchParams()
       if(variant)p.set('variant',variant)
       if(at!==pages[key].at)p.set('at',at)
-      if(angle!==0)p.set('angle',angle)
+      if(angle!==180&&pages[key].turn)p.set('angle',angle)
       if(plain)p.set('plain',1)
       if(side)p.set('side',1)
       return [key,p]
@@ -104,7 +106,7 @@ function start(data){
     $('description').textContent=text
     $('note').textContent=note
     $('cuts').hidden=!cut
-    $('second').hidden=key!=='joint'
+    $('second').hidden=!cut
     $('motion').hidden=!page.range
     $('rotate').hidden=!page.turn
     $('edge').hidden=$('plain').hidden=cut
@@ -115,7 +117,7 @@ function start(data){
     $('azimuth').textContent=angle+'°'
     const [url,label]=page.follow
     let suffix=''
-    if(key==='hold')suffix='&at=95&angle='+(variant?260+4*at:100-4*at)
+    if(key==='hold')suffix='&at=95&angle='+(variant?260+3.2*at:100-3.2*at)
     if(key==='pickup'||key==='pad'){
       const v=key==='pickup'?Math.floor(variant/2):2*variant
       suffix='&at='+at+(v?'&variant='+v:'')
@@ -125,19 +127,22 @@ function start(data){
     active('actions',at)
     active('variants',variant)
     let read=at+'°'
-    if(key==='hold')read=4*at+'°'
+    if(key==='hold')read=+(3.2*at).toFixed(1)+'°'
     if(key==='pickup')read=(at+1)+' / '+(last+1)+' · '+shot.fold+'°'
     if(key==='pad'){
       const pose=scene({key:'pickup',at,variant:variant*2})
       read=(at+1)+' / '+(last+1)+' · '+pose.fold+'°'
-      drawCut('upper','topLabel','USB end  →  Camera    ·    through the middle finger',
-        '-49 -33 98 44',fingertip(pose))
-      $('hint').textContent='Pale area · 14 mm round pad estimate'
+      const wide=pose.fold>32||at<3
+      drawCut('upper','topLabel','USB end  →  Camera    ·    middle finger',
+        wide?'-70 -32 100 40':'-51 -21 68 28',fingertip(pose))
+      drawCut('lower','bottomLabel','Rocker under the ring  ·  side view',
+        pose.fold>35?'-39 -33 55 38':'-39 -19 55 24',linkage(pose))
+      $('hint').textContent='Blue pins · Green rocker · Cream ring'
     }else if(key==='joint'){
-      const v=scene({key:'case',at,angle:0})
+      const v=scene({key:'case',at,angle:180})
       drawCut('upper','topLabel','Along the pin and its two bearings','-42 -3.2 84 17',section(v,0,true))
       const box=at>15?'-42 -30 84 40':'-42 -11 84 22'
-      drawCut('lower','bottomLabel','Through the leg and its shelf',box,section(v,14.04))
+      drawCut('lower','bottomLabel','Through a leg and the rocker arm',box,section(v,14.45))
       $('hint').textContent='Blue pin · Green carrier · Cream ring'
     }else $('hint').textContent='Drag to turn · Tap a surface to mark it'
     if(page.range){
@@ -165,7 +170,7 @@ function start(data){
     }
     const p=new URLSearchParams(rest.join('&')), page=pages[key]
     const variant=numeric(p,'variant',0,(page.variants?.length||1)-1,0)
-    const angle=page.turn?numeric(p,'angle',0,360,0):0
+    const angle=page.turn?numeric(p,'angle',0,360,180):180
     let at=page.at
     if(page.range){
       const [,min,max,step]=page.range

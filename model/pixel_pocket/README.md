@@ -2,41 +2,38 @@
 
 [Fold and turn](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html) · [Reach into a pocket](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pickup) · [See the first curl](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pad) · [Turn in one hand](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#hold) · [Try a flat accessory](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#face)
 
-The hinge pin runs through the centre of the swivel. Its midpoint stays
-**62.4 mm from the bottom** as the ring turns through 360°. Fold the
-loop flat and it sits level with the smooth carrier. The only recess
-is the 24.7 mm finger opening and the space the loop needs to move.
-Raise the loop to wipe the floor clean. The seams can still admit lint.
+**The finger pushes from outside.** The ring lies flat with its free end
+towards the USB port. Slide up the back. The paddle just in front of the
+ring tips down, lifting the ring so the finger can pass underneath. In
+the [cutaway](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pad) move from **Touch** to **Lift** to see how this starts.
 
 ![The folded grip, a diagonal reach from the USB end with the camera deep in the pocket and a one-handed turn](backs.webp)
 
-**Unprinted. Try the joint first.** Can you catch the ring after fabric
-presses it flat? Can the flexible lip hold the carrier under a sideways
-pull? Plates 1 and 2 test both questions before a full case print.
+**Unprinted. Start with plates 1 and 2 in PETG.** This is a roughly
+50 minute bench test. Start with the paddle facing the approaching
+finger. Try a light, continuous slide with the loop pressed fully flat.
+Then try a loose pocket and random positions. The rocker only helps
+when you encounter its end. Check how often you get it on the first try.
 
 ## Print these plates
 
 | QIDI Q2C · one copy | STEP | STL | Source | Orca estimate |
 | --- | --- | --- | --- | --- |
-| 1 · PETG carrier and ring | [swivel](swivel.step) | [Mesh](swivel.stl) | [Bed](swivel.py) · [Joint](pivot.py) | 13.48 g · 23 min |
-| 2 · TPU 95A trial frame and shield | [trial](trial.step) | [Mesh](trial.stl) | [Bed](trial.py) · [Seat](cover.py) | 10.73 g · 1 h 20 |
-| 3 · TPU 95A case, camera trim and shield | [case](case.step) | [Mesh](case.stl) | [Bed](case.py) · [Shell](cover.py) | 34.31 g · 4 h 12 |
+| 1 · PETG carrier, rocker and ring | [swivel](swivel.step) | [Mesh](swivel.stl) | [Bed](swivel.py) · [Joint](pivot.py) | 13.46 g · 25 min |
+| 2 · PETG trial frame and shield | [trial](trial.step) | [Mesh](trial.stl) | [Bed](trial.py) · [Seat](cover.py) | 13.89 g · 25 min |
+| 3 · TPU 95A case, camera trim and shield | [case](case.step) | [Mesh](case.stl) | [Bed](case.py) · [Shell](cover.py) | CAD only |
 
-Cut **60 mm of 1.75 mm PETG filament** for the pin. Use a straight
-piece with smooth square ends. The pin is cut from stock, so it is absent
-from the print beds. Use plates **1 and 3** for the full phone. Reuse
-the trial mechanism and fit just one shield. There is no loose release
-key, spring, shroud, glue or purchased hardware. Keep all files from
-this revision together.
+Cut two straight pieces of **1.75 mm PETG filament** with smooth square
+ends. Use **33 mm for the rocker** and **58 mm for the ring**. No other
+hardware or glue. For the full phone use plates **1 and 3**. The rocker
+needs this carrier and ring. Keep the parts from this revision together.
 
-**For a rigid PETG mock-up**, use your PETG profile for both plates.
-The trial on a board is enough to feel the first curl and check the
-pin. If you print the full case in PETG, keep the real phone out.
-Its 1.44 mm corner returns and buttons need to flex. Three small
-pads inside the socket deliberately overlap the flange by 0.10 mm.
-If the rigid mock-up binds, ease just those high spots a little.
-Leave the retaining lip intact. Judge drag, retention and button feel
-on the TPU version. The frame and case estimates in the table use TPU.
+**The rigid frame is for testing the lift.** Its socket has three pads
+sized for 0.10 mm overlap in TPU. If your PETG trial binds, ease just
+those high spots. Leave the retaining lip intact. A PETG mock-up of the
+full shell is also for bench use only. Keep the phone out of it. The
+corner returns, buttons and brake pads rely on flex. Judge rotation
+and security in a TPU shell with a TPU shield.
 
 Centre a complete layout in mm at 100%. Keep it together and in the
 supplied orientation. Print by layer with **supports off**. The estimates
@@ -45,10 +42,10 @@ and [these process settings](../pixel_grip/profiles/README.md).
 Match the actual bed surface and its release instructions. These slices
 assume High Temp Plate. Time and mass are estimates from the STLs.
 
-- **[PETG](../pixel_grip/profiles/petg.json)** · Broad flange, ring’s
-  flat outside face on the bed. 0.20 mm, Arachne, four walls, solid,
+- **[PETG](../pixel_grip/profiles/petg.json)** · Carrier on its flange, ring on its flat outside
+  face, rocker on both arms. Trial exterior and shield flat. 0.20 mm, Arachne, four walls, solid,
   rear seam, no brim. Generic PETG at 245 then 250 °C, bed 80 °C.
-  Check for strings in all three bores with a short piece of filament.
+  Check for strings in each bore with a short piece of filament.
   Reject a collapsed roof or a cracked hinge. The [roof shape](notes/build.md)
   is important for printing this long, narrow passage cleanly.
 - **[TPU process](../pixel_grip/profiles/tpu.json)** ·
@@ -60,36 +57,34 @@ assume High Temp Plate. Time and mass are estimates from the STLs.
 
 ## Assemble the grip
 
-[Step through assembly](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#inside) · [See the pin and supports](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#joint)
+[Step through assembly](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#inside) · [See the rocker lift the ring](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pad&at=14)
 
-<img src="inside.webp" width="590" alt="Clockwise from top left, the empty carrier, ring above the two shelves, assembled trial and the pin going in from the right.">
+<img src="inside.webp" width="590" alt="The rocker above the carrier, insertion of the short pin, insertion of the long pin and the completed trial.">
 
-1. Set the carrier wide flange down. Lower the ring flat side up onto
-   the two short shelves. Line up the barrel with the side holes.
-2. **Thread the pin before installing the carrier.** Feed it from the
-   side, through the ring and into the far bearing. Centre it about
-   1 mm in from each outside edge. It should slide by hand without
-   splitting the roof. Check that the band swings freely, lies flat
-   on both shelves and lifts slightly past upright.
-3. Put the trial frame exterior down. Lower the swivel into the hole
-   from the inside, ring towards the table. Lay the thin round shield
-   flat over the flange. Back the frame and shield firmly with a smooth
-   rigid board in place of the phone. For reach, use a roughly 80 × 167 mm
-   board. Centre the frame across it with the lower edge 20 mm up from
-   the USB end. Tape both short ends clear of the swivel for a pocket
-   rehearsal. Clamp or hold the frame against the board for pull tests.
-4. Try turning and folding separately. Check for pin migration, a dragging
-   heel or a wrinkling shield. Pull gradually straight and sideways,
-   watching for separation of the flange, lip roll or whitening at the
-   hinge. Stop at any crack, escaping part, binding or permanent stretch.
-   Check again after repeated turns and a night at rest.
-5. For the full case, press the camera trim through from inside, broad
-   foot towards the phone. Check that its bead clears the opening all
-   round. Install the swivel and shield as above. Keep the case level
-   while seating the phone, button side first. Pull the four corners
-   over it. Check the shield, button release, even screen rim and
-   clearance to the camera glass. For service, remove the phone over a
-   tray, lift the shield and carrier out, then push the pin out sideways.
+1. Set the carrier wide flange down. Lower the rocker with its flat
+   underside down and the paddle at the short bearings. Its two arms
+   should lie flat in the recess pointing towards the long hinge.
+2. Feed the **33 mm** pin through from the side. Centre it. Check the
+   paddle tips down freely and both ends move up together.
+3. Lay the ring flat face up, legs on the arms and curve towards the
+   paddle. Thread the **58 mm** pin through the hinge. Keep both ends
+   recessed. Check that the band lifts freely, including past upright,
+   and presses the rocker back level when folded.
+4. Put the trial frame exterior down. Lower the swivel through from
+   inside with the ring towards the table. Lay the round shield over the
+   flange. Hold a smooth board firmly against the shield in place of
+   the phone before turning it over. For reach on an 80 × 167 mm board,
+   put the trial's lower edge 16 mm up from the USB end.
+5. Slide a middle finger along the board from USB onto the paddle.
+   Try again after pressing the ring firmly shut. Watch for the paddle
+   sinking without lifting the hoop, the phone sliding away, the finger
+   hitting the top, or the hoop falling shut during entry.
+6. For the full TPU case, press the trim in from inside with the broad
+   foot towards the phone. Check that its bead clears all round.
+   Install the swivel and the **TPU shield**. Seat the phone button
+   side first. Pull the four corners over it. Check the shield, key
+   release, rim and camera clearance. Remove the phone over a tray to
+   service the mechanism. Slide the pins out in reverse order.
 
 **Keep a second hold over padding until thoroughly tested.** First try
 off-axis pulls with a [dummy](../pixel_11_pro_xl/README.md). A soft case
@@ -103,9 +98,9 @@ There is no drop or suspension rating.
 At the grip, overall thickness drops from **24.1 mm** in the lowest
 [guarded dial pose](../pixel_grip/case.md) to **14.56 mm** folded.
 The camera guard sets the new maximum of **14.9 mm**. Grip material
-above the back drops from 5.11 to 2.73 cm³ in the folded models.
-The PETG and full case plates together fall from 57.31 to 47.79 g
-including waste, before the cut pin.
+above the back drops from 5.11 to 2.68 cm³ in the folded models.
+The paddle and ring sit level. Lift the band to clean the shallow
+well. The moving seams can still admit lint.
 
 The [flat mount study](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#face) places a 56 mm face at the
 phone centre. It seats across the folded assembly, 4.56 mm from the
@@ -116,16 +111,15 @@ soft surface.
 
 ## Evidence and print status
 
-For the first pickup trials let the ring fall wherever it will. Put
+For the blind trials let the ring fall wherever it will. Put
 the camera end down and bring the middle finger in from the USB end.
-On a miss, note whether the finger met a straight leg, the shaft or
-the curve, and whether the phone slid away. A short sequence of first
+On a miss, note whether the finger met the paddle, a leg or the hinge, and whether the phone slid away. A short sequence of first
 attempts in the usual pocket tells more than a successful staged lift.
 
 | Item | Print report | What still needs trying |
 | --- | --- | --- |
-| swivel + trial | None | Which approaches catch after a firm press? Does the pin stay recessed? Are the fold and full turn independent? Does the backed lip hold under diagonal pull? |
-| swivel + case | None | Pocket retrieval from the USB end, corner retention, one-handed reach, buttons, both ends, camera, pocket snagging and wear |
+| swivel + trial | None | Which approaches catch after a firm press? Do both pins stay recessed? Can the finger get under before the band drops? |
+| swivel + case | None | Pocket retrieval from the USB end, rotation drag, diagonal pull on the lip, corner retention, one-handed reach, buttons, both ends, camera, pocket snagging and wear |
 
 [Design and handling evidence](notes/design.md) · [Print and rebuild](notes/build.md) ·
 [Source and slice records](beds.json) ·

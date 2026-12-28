@@ -5,13 +5,17 @@ import {subtract} from './solids.mjs'
 
 const rad=Math.PI/180
 const yaw=a=>rotate([0,0,1],a*rad), tilt=a=>rotate([1,0,0],a*rad)
-export const hinge=[0,0,2.30], axis=[0,-21,0]
+export const hinge=[0,-6.7,2.30], pivot=[0,25.3,2.30], axis=[0,-25,0]
 export const map=(m,fn)=>({points:m.points.map(fn),faces:m.faces})
 
-export function locate({angle=0,fold=0,lift=0},name){
+export function locate({angle=0,fold=0,lift=0,press=0},name){
   const turn=yaw(angle), roll=tilt(fold), origin=add(axis,[0,0,-3.04+lift])
   if(name==='sheet')return p=>add(p,[0,axis[1],-3.4])
-  if(!['disk','band','pin'].includes(name))return p=>p
+  if(!['disk','band','pin','rocker','axle'].includes(name))return p=>p
+  if(name==='rocker'){
+    const swing=tilt(-press)
+    return p=>add(origin,apply(turn,add(pivot,apply(swing,subtract(p,pivot)))))
+  }
   if(name==='band'){
     return p=>add(origin,apply(turn,add(hinge,apply(roll,subtract(p,hinge)))))
   }
@@ -19,41 +23,44 @@ export function locate({angle=0,fold=0,lift=0},name){
 }
 
 // The wrist enters from the USB edge. No hand supports the screen.
-// Each row gives the imposed loop angle and longitudinal distance of
-// the distal middle-finger capsule tip from the phone's transverse axis.
 const reach=[0,0,0,.2,-.25,-.2,0, .20,.13,.15,.07, .32,.02,.20,.09, .11,-.13,.09,.08, 0,-.16,.045,.045]
 const curl=[0,0,0,.4,-.47,.15,0, .13,.13,.15,.07, .27,.02,.26,.23, .03,-.13,.09,.08, 0,-.16,.005,.01]
-// Two examples, not a contact solver. Over the hinge into the open
-// middle when level, and directly under a curve already partly raised.
-// Each row gives the angle and distances from the centre and the back.
-const flat=[
-  [0,60,8.45],[0,38,8.45],[0,19,8.4],[0,9,8.35],[0,2.1,5.6],
-  [0,0,4.54],[0,-6.96,4.54],[5,-2.10,4.54],[10,-2.5,4.54],[15,-1.7,4.54],
-  [20,-2.45,4.54],[25,-4.2,4.89],[30,-6,5.24],[35,-7.6,5.79],[40,-8,6.34],
-  [45,-8,6.89],[50,-7.5,7.44],[55,-6,7.99],[60,-4,8.54],[65,-2,9.09]
+// Contact between the toe of the rocker and the underside of the
+// straight ring leg. Rotate the toe into the ring frame and solve for
+// its height of -0.30 relative to the hinge. Both pin centres nominal.
+export function drive(fold){
+  const k=fold*rad
+  return (Math.asin((32*Math.sin(k)-.30)/Math.hypot(26.5,.30))
+    +Math.atan2(.30,26.5)-k)/rad
+}
+// Rows give distance towards USB from the bearing, pad centre height,
+// ring angle and optional rocker angle after the finger takes over.
+// Fixed height through the press, then follow the paddle and turn up
+// under the raised curve. The other start skips the press altogether.
+const path=[
+  [64,7.46,0],[54,7.46,0],[45,7.46,0],[39,7.46,0],[36,7.46,0],[34,7.46,0],
+  [33.321,7.46,0],[33.29,7.46,1],[33.245,7.46,2.5],[33.163,7.46,5],
+  [32.979,7.46,10],[32.763,7.46,15],[32.491,7.46,20],[32.137,7.46,25],
+  [31.94,7.46,27],[30,7.71,27],[28,7.94,27],[27,8.05,27],
+  [26.5,8.10,27.6,6.1],[26,8.15,28.8,6],[25.5,8.19,30.1,5],[25,8.22,31.3,4],
+  [24.5,8.23,32.4,3],[24,8.23,33.6,2],[23.5,8.21,34.7,1],[23,8.15,35.7,0],
+  [22,8.35,37.3,0],[21,8.50,38.7,0],[20,8.65,39.6,0],[18,8.95,41.1,0],
+  [15,9.40,43.9,0],[12,9.85,46.8,0],[9,10.30,50,0],[6,10.75,54,0],
+  [3,11.20,59.3,0],[0,11.65,65,0],[-3,12.10,71.3,0],[-5,12.40,75.5,0]
 ]
-const part=[
-  [20,60,8.45],[20,45,8.45],[20,36,8.45],[20,32,8.45],[20,29,8.45],
-  [20,27,8.45],[20,25,8.45],[23,24.5,8.62],[26,23.5,8.89],[29,22,9.16],
-  [32,20,9.43],[35,17,9.7],[40,13,10.15],[45,9,10.60],[50,4,11.05],
-  [55,1,11.5],[60,-2.5,11.95],[65,-6,12.4],[70,-9,12.85],[75,-12,13.3]
-]
-export const last=flat.length-1
+export const last=path.length-1
 export function pickup(step,diagonal=0,raised=false){
-  const [fold,y,z]=(raised?part:flat)[step]
-  const t=Math.max(0,Math.min(1,(fold-20)/45))
+  const [y,z,a,motion]=path[step]
+  const fold=raised?Math.max(28,a):a
+  const press=motion??drive(a)
+  const t=Math.max(0,Math.min(1,(24-y)/28))
   const joints=reach.map((v,k)=>v+(curl[k]-v)*t)
-  const extend=raised?0:Math.min(1,Math.max(0,(step-3)/2),Math.max(0,(10-step)/3))
-  joints[3]+=.20*extend
-  joints[4]-=.22*extend
-  joints[5]+=.35*extend
-  joints[13]-=.08*extend
-  joints[14]-=.07*extend
-  const R=product(yaw(180+diagonal),tilt(4-12*t-4*extend))
-  const retract=raised?Math.min(3.1,Math.max(0,(step-8)*.55)):Math.min(1.35,Math.max(0,(step-8)*.51))
-  const target=add(axis,apply(yaw(diagonal),[0,(raised?-13:13)-y-retract,z]))
+  joints[13]-=.13*(1-t)
+  joints[14]-=.08*(1-t)
+  const R=product(yaw(180+diagonal),tilt(4-12*t-9*(1-t)))
+  const target=add(axis,apply(yaw(diagonal),[0,-y,z]))
   const wrist=subtract(target,flexor(hand('r',joints,R),2).b)
-  return {angle:diagonal+(raised?180:0),fold,grip:hand('r',joints,R,wrist)}
+  return {angle:diagonal+180,fold,press,grip:hand('r',joints,R,wrist)}
 }
 
 // Curl the middle finger around the hinge and bring the other three
@@ -64,10 +71,10 @@ const hold=[.203506535,.038575471,.14164875,-.205237573,-.003393944,-.293553711,
   .498,.173520719,.259203877,.018753022,.70,-.04,.24,.14,
   .824,-.147563922,.106331096,.011191826,.747,-.253799,.138539141,.056495637]
 export function reading(mirror=false,photo=0){
-  // Turn the hand around the common pivot. The phone stays put.
-  const roll=yaw(-40*photo), basis=product(roll,R)
-  const origin=add(axis,apply(roll,wrist))
-  const angle=100-40*photo,fold=95
+  // Track the small hinge offset as the carrier turns.
+  const roll=yaw(-32*photo), basis=product(roll,R)
+  const origin=add(axis,add(apply(roll,wrist),apply(yaw(100-32*photo),[0,hinge[1],0])))
+  const angle=100-32*photo,fold=95
   const joints=hold.slice()
   joints[4]+=.034*Math.sin(photo*Math.PI) // Thumb clears the screen rim while turning.
   if(!mirror)return {angle,fold,grip:hand('r',joints,basis,origin)}

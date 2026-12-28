@@ -23,6 +23,8 @@ def parts():
         "trial": j.invert(c.witness()),
         "sheet": c.sheet(),
         "disk": p.rotor(),
+        "rocker": p.rocker(),
+        "axle": p.drive_pin(),
         "band": p.ring(),
         "pin": p.pin(),
     }

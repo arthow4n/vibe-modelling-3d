@@ -13,7 +13,7 @@ const file=new URL('../../docs/objects/pixel-pocket.json',import.meta.url)
 const meshes=unpack(JSON.parse(fs.readFileSync(file)))
 const body=['shell','guard','phone','sheet'].map(n=>map(meshes[n],locate({},n)))
 const objects={phone:inspectSurface(join(body))}
-for(const name of ['disk','band','pin'])objects[name]=inspectSurface(meshes[name])
+for(const name of ['disk','band','pin','rocker','axle'])objects[name]=inspectSurface(meshes[name])
 
 // Test skin and the oriented primitives, including nail ellipsoids,
 // in each part's local frame. Keep the screen hand-free in pickup.
@@ -47,7 +47,7 @@ function check(label,state,anatomy=true){
   return gap
 }
 
-for(const [direction,raised] of [[0,false],[0,true],[22,false],[-22,true]]){
+for(const [direction,raised] of [[0,false],[0,true],[22,false],[-10,true]]){
   let least=Infinity
   for(let i=0;i<=last;i++){
     const pose=pickup(i,direction,raised)

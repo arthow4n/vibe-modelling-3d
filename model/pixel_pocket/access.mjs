@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import {inspectSurface} from '../../examples/fit/hand-clearance.mjs'
 import {unpack,unit,subtract} from '../../docs/objects/solids.mjs'
 import {frame,lenses} from '../../docs/objects/pixel-lens.mjs'
-import {map,locate,axis,hinge} from '../../docs/objects/pocket-use.mjs'
+import {map,locate,axis,pivot,pickup,drive} from '../../docs/objects/pocket-use.mjs'
 const file=new URL('../../docs/objects/pixel-pocket.json',import.meta.url)
 const meshes=unpack(JSON.parse(fs.readFileSync(file)))
 const round=x=>Number(x.toFixed(2))
@@ -59,15 +59,15 @@ function surface(mesh){
   }
   return samples
 }
-const faces=['disk','band'].map(n=>surface(meshes[n]))
+const faces=['disk','band','rocker'].map(n=>surface(meshes[n]))
 const rear=['shell','guard'].flatMap(n=>meshes[n].points.filter(p=>p[2]>1.16))
 for(let angle=0;angle<360;angle+=5){
-  const [disk,band]=faces.map(points=>points.map(locate({angle},'disk')))
+  const [disk,band,rocker]=faces.map(points=>points.map(locate({angle},'disk')))
   for(let i=0;i<gauges.length;i++){
     const [,centre,inside]=gauges[i]
     assert(!rear.some(inside))
     const fixed=disk.filter(inside)
-    const all=fixed.concat(band.filter(inside))
+    const all=fixed.concat(band.filter(inside),rocker.filter(inside))
     stats[i][0]=Math.min(stats[i][0],support(all,centre))
     stats[i][1]=Math.min(stats[i][1],support(fixed,centre))
   }
@@ -77,60 +77,54 @@ for(const [i,[name]] of gauges.entries()){
   assert(stats[i][0]>0)
 }
 
-// How much of the central well stays open for a curled finger? A
-// cylindrical gauge is free to drop from the exterior at every yaw.
-const centre=[0,14.24]
-for(const name of ['disk','band']){
-  let r=Infinity
-  const mesh=meshes[name]
-  for(const f of mesh.faces)for(let k=0;k<3;k++){
-    if(name==='disk'&&f.every(i=>mesh.points[i][2]<=.401))continue
-    const [x,y]=mesh.points[f[k]],[a,b]=mesh.points[f[(k+1)%3]]
-    const dx=a-x,dy=b-y
-    const t=Math.max(0,Math.min(1,(-x*dx+(14.24-y)*dy)/(dx*dx+dy*dy||1)))
-    r=Math.min(r,Math.hypot(x+t*dx,y+t*dy-14.24))
+// The same unmodified middle-finger capsule as the rest of the hand.
+// Keep the finger low. Check contact against the moving paddle and
+// the sign of the moment about the short pin, through the first press.
+const lever=inspectSurface(meshes.rocker)
+const centres=[]
+for(let i=6;i<=17;i++){
+  const state=pickup(i)
+  // Rotate the finger into the local frame of the lever.
+  const pad=state.grip.shapes[15]
+  assert.equal(pad.r,7)
+  const theta=state.press*Math.PI/180
+  function local([x,y,z]){
+    const u=axis[1]-y-pivot[1],v=z+3.04-pivot[2]
+    return [-x,pivot[1]+u*Math.cos(theta)-v*Math.sin(theta),
+      pivot[2]+v*Math.cos(theta)+u*Math.sin(theta)]
   }
-  console.log(name,'open radius at',centre,round(r))
+  const found=lever.near({a:local(pad.a),b:local(pad.b),r:pad.r},1)
+  const [,y,z]=subtract(found.v,pivot),[,u,v]=unit(subtract(found.v,found.u))
+  const arm=z*u-y*v
+  console.log('Pad · fold, press, gap, driving arm',state.fold,round(state.press),
+    +found.gap.toFixed(3),round(arm))
+  assert(found.gap>=-.001 && found.gap<.04 && arm>0)
+  if(i<=14)centres.push(pad.b)
 }
-
-// Compare the largest finger recess with the smooth fixed face.
-// The floor of the recess is two PETG layers over the shield.
-const moving=inspectSurface(meshes.band)
-const fixed=inspectSurface(meshes.disk)
-function pad(r,y,z){
-  const a=[0,y,z]
-  const probe={a,b:a,r}
-  const hit=moving.near(probe,5)
-  return {hit,clearance:Math.min(hit.gap,fixed.near(probe,5).gap)}
-}
-function reach(r,y){
-  let z=4.2+r
-  for(let i=0;i<30&&z>r;i++){
-    const gap=pad(r,y,z).clearance
-    if(gap<.0001)break
-    z-=gap
-  }
-  return 4.2+r-Math.max(r,z)
-}
+assert(centres.every(p=>Math.abs(p[2]-centres[0][2])<.001))
+console.log('Level stroke',round(centres.at(-1)[1]-centres[0][1]))
 for(const r of [7,9]){
-  const rear=reach(r,-17.5)
-  const well=reach(r,centre[1])
-  console.log(2*r+' mm pad · closed face, moving opening',round(rear),round(well))
-  assert(rear<.01&&well>3.79)
-
-  // Advance inside the well above the floor. At first contact the
-  // friction cone has to reach a direction that opens the ring.
-  let y=centre[1]
-  for(let i=0;i<40;i++){
-    const {hit,clearance}=pad(r,y,r+.58)
-    if(clearance>.0001){y+=clearance;continue}
-    assert(hit.gap===clearance)
-    const [,u,v]=subtract(hit.v,hinge),normal=unit(subtract(hit.v,hit.u))
-    const m=u*normal[2]-v*normal[1]
-    const t=Math.sqrt(Math.max(0,u*u+v*v-m*m))
-    console.log('Initial contact · advance, normal arm, minimum tangential ratio',
-      round(y-centre[1]),round(m),round(Math.max(0,-m/t)))
-    break
+  // At each fold, run a round end along the back towards the paddle.
+  // Stop at contact. Look for an obstructing band or case on approach.
+  const z=r+.46
+  const stop=inspectSurface(meshes.shell)
+  let travel=0
+  for(const fold of [0,5,10,15,20,25,27]){
+    const state={fold,angle:180,press:drive(fold)}
+    const moving=n=>inspectSurface(map(meshes[n],locate(state,n)))
+    const plate=moving('rocker'),ring=moving('band')
+    let y=axis[1]-36, g
+    for(let i=0;i<80;i++){
+      const a=[0,y,z],probe={a,b:a,r}
+      g=plate.near(probe,3).gap
+      assert(ring.near(probe,1).gap>0&&stop.near(probe,1).gap>0)
+      if(g<.001)break
+      y+=g
+    }
+    assert(g<.001)
+    if(!fold)travel=y
+    else assert(y>=travel)
+    if(fold===27)console.log('Diameter, stroke to 27°',2*r,round(y-travel))
   }
 }
 
@@ -140,6 +134,12 @@ const shoulder=meshes.disk.points.filter(p=>p[2]>1.401)
 const outer=Math.max(...shoulder.map(([x,y])=>Math.hypot(x,y)))
 console.log("Radius above flange",round(outer))
 assert(outer<31.01)
+for(const press of [0,3,7,10]){
+  const edge=map(meshes.rocker,locate({press},'rocker')).points
+  const r=Math.max(...edge.map(([x,y])=>Math.hypot(x,y-axis[1])))
+  console.log('Press, radius',press,round(r))
+  assert(r<31.24)
+}
 let swept=0
 const worst={wide:1,ultra:1}
 for(const fold of [0,5,10,20,30,40,50,60,70,75,80,85,90,95,100,105]){

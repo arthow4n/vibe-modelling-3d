@@ -1,15 +1,16 @@
 // Build the visible product from the same surfaces used in the fit study.
 import {oval} from './solids.mjs'
+import {handParts} from './myohand.mjs'
 import {forearm} from './palm.mjs'
 import {details} from './pixel.mjs'
 import {map,locate,pickup,reading,axis} from './pocket-use.mjs'
 
 const ink='#4c6566', green='#367e79', cream='#d2ddc7', pin='#6c83b6'
 const names={
-  disk:'PETG carrier',band:'PETG loop',pin:'filament pin',
+  disk:'PETG carrier',band:'PETG loop',pin:'hinge pin',rocker:'PETG rocker',axle:'rocker pin',
   sheet:'TPU shield',shell:'TPU case',guard:'camera trim',trial:'TPU trial frame'
 }
-const colours={disk:green,band:cream,pin,sheet:'#324847',shell:ink,guard:ink,trial:ink}
+const colours={disk:green,band:cream,pin,rocker:'#75aaa0',axle:pin,sheet:'#324847',shell:ink,guard:ink,trial:ink}
 const item=(name,mesh,color,kind='reference')=>({name,mesh,color,kind})
 function panel(w,h,r,y,z,t){
   const disc=oval(2,[[z,0,0,r,r],[z+t,0,0,r,r]],80)
@@ -40,32 +41,37 @@ export function scenes(meshes){
   }
   const fixed=[item('phone',meshes.phone,'#89908a'),...glass,
     ...['shell','guard','sheet'].map(n=>part(n,{}))]
-  const assembled=(state,plain)=>fixed.concat(['disk','pin','band'].map(n=>part(n,state,plain)))
+  const assembled=(state,plain)=>fixed.concat(['disk','pin','band','rocker','axle'].map(n=>part(n,state,plain)))
   const frame=(parts,eye,target,span,aspect=1)=>({parts,eye,focus:{span,target,aspect}})
-  return function scene({key,at,angle=0,variant=0,side=false,plain=false}){
+  return function scene({key,at,angle=180,variant=0,side=false,plain=false}){
     if(key==='inside'){
-      const state={fold:0,angle:0}
-      const parts=['disk','band','pin'].slice(0,at+1).map(n=>part(n,state,plain))
+      const state={fold:0,angle:180}
+      const count=[1,2,3,4,5,5,5][at]
+      const parts=['disk','rocker','axle','band','pin'].slice(0,count).map(n=>part(n,state,plain))
       if(at===1)parts[1].shift=[0,0,6]
-      if(at===2)parts[2].shift=[27,0,0]
-      if(at>=4)parts.push(part('trial',state,plain),part('sheet',state,plain))
-      if(at>=4)parts.at(-2).shift=axis
-      if(at===4)parts.at(-1).shift=[0,0,-8]
-      const eye=at===4?side?[.74,.34,-.6]:[.24,.72,-1]
-        :side?[.96,-.3,.24]:at===2?[.3,-.67,.85]:[.34,-.56,1]
-      return frame(parts,eye,[at===2?10:0,axis[1],0],at>=4?110:at===2?111:91)
+      if(at===2)parts[2].shift=[15,0,0]
+      if(at===3)parts[3].shift=[0,0,6]
+      if(at===4)parts[4].shift=[27,0,0]
+      if(at>=5)parts.push(part('trial',state,plain),part('sheet',state,plain))
+      if(at>=5)parts.at(-2).shift=axis
+      if(at===5)parts.at(-1).shift=[0,0,-8]
+      const eye=at===5?side?[.74,.34,-.6]:[.24,.72,-1]
+        :side?[.96,-.3,.24]:at===2||at===4?[.3,-.67,.85]:[.34,-.56,1]
+      return frame(parts,eye,[at===4?10:0,axis[1],0],at>=4?111:93)
     }
     if(key==='pickup'||key==='hold'){
       const picking=key==='pickup'
-      const state=!picking?reading(variant===1,at/10):pickup(at,[0,22,0,-22][variant],variant>=2)
+      const state=!picking?reading(variant===1,at/10):pickup(at,[0,22,0,-10][variant],variant>=2)
       const parts=assembled(state,plain)
       parts.push(item('hand',forearm(state.grip,144),'#d89770','hand'))
       if(picking){
+        if(side)parts.push(item('round contact pad',handParts(state.grip,{n:48})[15].mesh,'#cb8862','hand'))
         if(!side)parts.push(...fabric)
-        const eye=side?[-1,.12,.19]:[.12,.8,1.46]
-        const view=frame(parts,eye,[0,-33,10],side?236:230,.94)
+        const eye=side?[-1,.04,.055]:[.12,.8,1.46]
+        const view=frame(parts,eye,side?[0,-45,10]:[0,-33,10],side?108:230,.94)
         view.grip=state.grip
         view.fold=state.fold
+        view.press=state.press
         return view
       }
       const sign=variant===0?1:-1
@@ -78,7 +84,7 @@ export function scenes(meshes){
       const under=([x,y])=>variant===1?Math.abs(x)<=32.5&&y>=-65&&y<=35
         :Math.hypot(x,y)<=(variant===2?20:28)
       let top=0
-      for(const {mesh} of parts.slice(-3)){
+      for(const {mesh} of parts.slice(-5)){
         for(const p of mesh.points)if(under(p))top=Math.max(top,p[2])
       }
       parts.push(...device(variant,top+at))
@@ -86,7 +92,7 @@ export function scenes(meshes){
       view.standoff=top
       return view
     }
-    return frame(assembled({angle,fold:at},plain),side?[1,.015,.11]:[.44,-.67,1],
+    return frame(assembled({angle,fold:at,press:0},plain),side?[1,.015,.11]:[.44,-.67,1],
       [0,0,2],side?185:175,.97)
   }
 }

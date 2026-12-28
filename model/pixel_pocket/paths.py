@@ -1,6 +1,6 @@
 """Inspect the actual statements Orca wrote for the three centred Q2C layouts.
 
-Run with the three retained evaluator reports in order (see README). Distances
+Pass the swivel report and optional TPU reports (see README). Distances
 use the preceding layer's rounded nominal line footprints. A path is neither
 a polymer measurement nor evidence of bonding.
 """
@@ -62,17 +62,19 @@ def bridge(layers, top):
 
 
 def petg(layers):
-    # Take sections through both bearings and the hinge tube.
-    # A straight piece of filament has to pass all seven sections.
-    for x in (-48, -40, 0, 8, 23, 38, 53):
-        axis = p.HEIGHT if x < 20 else p.DECK-p.HEIGHT
+    # Each pin crosses two carrier bearings and a moving part.
+    long = [(x, p.HINGE, p.HEIGHT if x < 20 else p.DECK-p.HEIGHT)
+            for x in (-48, -40, 0, 8, 23, 38, 53)]
+    short = [(x, p.FULCRUM, p.HEIGHT) for x in (-34, -6)]
+    short += [(x, p.FULCRUM-44, p.HEIGHT-p.FLOOR) for x in (29, 38, 47)]
+    for x, y, axis in long + short:
         clear = []
         layers_at_pin = {}
         for z, rows in sorted(layers.items()):
             if abs(z-.1-axis) > p.BORE+.25:
                 continue
-            for a,b in sections(rows, x, (p.HINGE-1.6,p.HINGE+1.6)):
-                side = max(a-p.HINGE,p.HINGE-b,0)
+            for a,b in sections(rows, x, (y-1.6,y+1.6)):
+                side = max(a-y,y-b,0)
                 end = max(z-.2-axis,axis-z,0)
                 clear.append((hypot(side,end)-p.PIN,z))
                 layers_at_pin[z] = min(side,layers_at_pin.get(z,2))
@@ -86,9 +88,9 @@ def petg(layers):
             bridge(layers, z)
     for z in (.2, 1.2, 2):
         rotated = [(b, a, d, c, z, w, t) for a,b,c,d,_,w,t in layers[z]]
-        rail = sections(rotated, 8, (48,56))
+        rail = sections(rotated, 2, (48,56))
         print(f"Leg at Z {z:g} · {sum(b-a for a,b in rail):.3f} across")
-    foot = sections(layers[.2], 38, (-4, 4))
+    foot = sections(layers[.2], 38, (p.HINGE-3, p.HINGE+3))
     print(f"Tube foot at X 38 · {sum(b-a for a,b in foot):.3f} across")
 
 
@@ -142,9 +144,11 @@ def controls(layers):
 
 
 if __name__ == "__main__":
-    swivel, trial, case = sys.argv[1:]
+    swivel, *optional = sys.argv[1:]
     petg(read("swivel", swivel))
-    soft(read("trial", trial), 0)
-    shell = read("case", case)
-    soft(shell, p.Y)
-    controls(shell)
+    if optional:
+        trial, case = optional
+        soft(read("trial", trial), 0)
+        shell = read("case", case)
+        soft(shell, p.Y)
+        controls(shell)

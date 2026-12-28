@@ -21,14 +21,14 @@ reviews let you turn the parts and follow a mechanism through its motion.
 [Alternative case with a two-thumb latch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open) ·
 [30 g hinge trial and case files](model/sunglasses_shell/README.md#making-the-smaller-hinges)
 
-**Pixel 11 Pro XL case with a flat folding ring.** A smooth face surrounds one shallow finger recess. The ring folds level and turns around a fixed pivot 62.4 mm from the bottom. Try the first curl under pocket pressure and check the soft retaining lip before using the phone.
+**Pixel 11 Pro XL case with a flat folding ring.** Slide a finger from the USB end onto a level paddle. Two arms tip the ring up from underneath. Test the first lift with the PETG trial before trusting the grip.
 [Fold and turn](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html) ·
-[Reach from the USB end](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pickup&variant=1&at=12) ·
-[Look through the pin](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#joint) ·
+[Reach from the USB end](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pickup&variant=1&at=23) ·
+[See the rocker lift the ring](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pad&at=12) ·
 [Turn in one hand](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#hold&at=10) ·
 [Thread the hinge](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#inside&at=2) ·
 [Try a flat accessory](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#face) ·
-[24 g joint trial and case files](model/pixel_pocket/README.md#print-these-plates) ·
+[27 g PETG trial and case files](model/pixel_pocket/README.md#print-these-plates) ·
 [Compare the folded profiles](model/pixel_pocket/README.md#what-changes-in-the-pocket)
 
 ### Open 3D reviews from a link
@@ -40,7 +40,7 @@ The views show digital models, including reconstructions of printed designs.
 
 | Review | Evidence | What to look for | Views |
 | --- | --- | --- | --- |
-| [Pixel 11 Pro XL pocket grip](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html) | Unprinted · 24.7 mm opening | Fold level with the smooth carrier, then reach into the recess from the USB end. | [Folded flat](docs/images/pocket/ready.webp) · [Diagonal pickup](docs/images/pocket/oblique.webp#pickup&variant=1&at=12) · [Turning the phone](docs/images/pocket/photo.webp#hold&at=10) · [Thread the pin](docs/images/pocket/pin.webp#inside&at=2) |
+| [Pixel 11 Pro XL pocket grip](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html) | Unprinted · 24.7 mm opening | Push from outside with the free end facing USB. Watch the rocker lift the ring. | [Folded flat](docs/images/pocket/ready.webp) · [Diagonal pickup](docs/images/pocket/oblique.webp#pickup&variant=1&at=23) · [Turning the phone](docs/images/pocket/photo.webp#hold&at=10) · [Thread the pin](docs/images/pocket/pin.webp#inside&at=2) |
 | [Toothbrush travel case](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html) | Unprinted · 265 mm tall | Compare lifting the cover before and after pressing the button. Pulling early can trap the latch in the calculation. | [Case and stand](docs/images/dental/pair.webp) · [Thumb on release](docs/images/dental/press.webp#open) · [Gripping the tube](docs/images/dental/tube.webp#reach&at=2) |
 | [Slimmer sunglasses case hinges](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html) | Unprinted revision · 98.75 mm deep | Switch between the printed and proposed hinges at the same scale. The lid still opens flat in CAD. | [Proposed hinges](docs/images/sunglasses/e-new.webp) · [Original hinges](docs/images/sunglasses/e-old.webp#printed) · [Lined interior](docs/images/sunglasses/e-inside.webp#open) |
 | [Sunglasses case with a two-thumb latch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html) | Alternative prototype · Unprinted | Pushing two tabs apart releases the lid. A tilted pair of glasses can fit inside the closed case yet catch on the lid as it swings shut. | [Interior](docs/images/sunglasses/inside.webp) · [Opening](docs/images/sunglasses/two.webp#open&at=39) · [Pickup](docs/images/sunglasses/four.webp#take) |
@@ -78,7 +78,7 @@ whole object separately. “No report” means the print outcome is unknown.
 | --- | --- | --- | --- | --- |
 | [Travel case and stand for an electric toothbrush and toothpaste](model/dental_cup/README.md) | Unprinted | Unprinted | Check how the flexible grips hold your brush handle and toothpaste tube before making the whole case. | [Trial STEP](model/dental_cup/seat_trial.step) · [Trial STL](model/dental_cup/seat_trial.stl) · [Both plates and settings](model/dental_cup/print.md) |
 | [Sunglasses case with slimmer hinges](model/sunglasses_shell/README.md) | Unprinted | Unprinted | Test both hinges on one strip for sticking or wobble. The full case retains the original pull-loop latch. The two-thumb design uses separate files. | [Hinge trial STEP](model/sunglasses_shell/hinge_trial.step) [STL](model/sunglasses_shell/hinge_trial.stl) · [Case STEP](model/sunglasses_shell/compact_e.step) [STL](model/sunglasses_shell/compact_e.stl) · [Two-thumb alternative](model/sunglasses_shell/print.md) |
-| [Pixel 11 Pro XL case with a rotating finger ring](model/pixel_pocket/README.md) | No print reported | No print reported | Check a flat start, swivel drag and sideways pull with the trial backed. Use a 60 mm PETG filament pin. | [PETG STEP](model/pixel_pocket/swivel.step) · [TPU trial STEP](model/pixel_pocket/trial.step) · [Case STEP](model/pixel_pocket/case.step) · [Meshes and assembly](model/pixel_pocket/README.md#print-these-plates) |
+| [Pixel 11 Pro XL case with a rotating finger ring](model/pixel_pocket/README.md) | No print reported | No print reported | Check a flat start with the rocker just outside the ring. Cut 33 and 58 mm PETG filament pins. | [PETG STEP](model/pixel_pocket/swivel.step) · [PETG trial STEP](model/pixel_pocket/trial.step) · [Case STEP](model/pixel_pocket/case.step) · [Meshes and assembly](model/pixel_pocket/README.md#print-these-plates) |
 
 ### Trials and decisions
 
