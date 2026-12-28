@@ -1,9 +1,12 @@
-# From the two seats to a complete dental kit
+# Printing the electric toothbrush travel case and stand
 
 [**Return to the kit**](README.md) · [See the parts in use](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#open) · [Reopened layouts and slicing record](beds.json)
 
-**Unprinted prototype.** Try the two guides first. The shoulder above
-the cap may be narrow or tapered, and the lid can have a hinge. A 27 mm
+**Unprinted prototype.** The lower cup holds the toothbrush and toothpaste
+upright when the cover (hood) lifts off. Start with the two flexible test
+pieces. One fits around the brush handle, the other around the toothpaste
+tube above its closed cap. A narrow shoulder or a flip-top hinge can
+change the fit. A 27 mm
 handle and a 30 mm handle will feel very different in the same sleeve.
 The trial uses about 7% of the filament for the kit.
 
@@ -11,7 +14,7 @@ The trial uses about 7% of the filament for the kit.
 
 | QIDI Q2C · one material per job | Primary | Matching mesh | Source | Orca 2.4.2 estimate |
 | --- | --- | --- | --- | --- |
-| 1 · Seat trial · TPU 95A | [STEP](seat_trial.step) | [STL](seat_trial.stl) | [Contact sections](seat_trial.py) | 13.21 g · 1 h 52 |
+| 1 · Grip samples · TPU 95A | [STEP](seat_trial.step) | [STL](seat_trial.stl) | [Contact sections](seat_trial.py) | 13.21 g · 1 h 52 |
 | 2 · Cup and hood · PETG | [STEP](dental_cup.step) | [STL](dental_cup.stl) | [Layout](dental_cup.py) · [Shells](cup.py) | 141.23 g · 3 h 56 |
 | 3 · Insert and end pad · TPU 95A | [STEP](cushions.step) | [STL](cushions.stl) | [Layout](cushions.py) · [Lining](boot.py) | 55.77 g · 8 h 05 |
 

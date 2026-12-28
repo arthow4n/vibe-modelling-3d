@@ -11,7 +11,7 @@ const pages={
   end:{at:6,buttons:[['At rest',0],['Lift 1°',1],['Lift 6°',6]],range:[0,8,'Lid angle']},
   take:{at:0,buttons:[['Reach',-42],['Pinch',0],['Lift out',47]],range:[-42,68,'Take the frame']},
   fit:{at:13,buttons:[['Shut',0],['Passing',13],['Clear',35]],range:[0,35,'Lid angle']},
-  compare:{at:0,buttons:[['Both',0],['E · printed',1],['New shell',2]]},
+  compare:{at:0,buttons:[['Both',0],['Printed case',1],['Two-thumb case',2]]},
   trial:{at:0,buttons:[['Flat',0],['At stops',1],['Folded',2],['Full plate',3]]}
 }
 const pressed=(button,on)=>button.setAttribute('aria-pressed',String(on))
@@ -38,7 +38,7 @@ function start(meshes) {
     }
     return [key,p]
   }
-  const link=linkView({name:'Sunglasses box',fragment:hash,
+  const link=linkView({name:'Sunglasses case with a two-thumb latch',fragment:hash,
     caption:()=>$('heading').textContent+(action?' · '+action:''),
     reset:()=>{back=false;draw();link.replace()}})
   function change(n,keep=true) {
@@ -80,29 +80,29 @@ function start(meshes) {
     for(const ctl of $('poses').children)pressed(ctl,+ctl.dataset.pose===pose)
     const label=['Resting','Tipped','Turned round'][pose]
     action=label+' · '+at+'°'
-    text(['Let the rims settle',hit?'The liner catches':clash&&at<=3?'It fits when shut':'Watch the leading edge','Turn the frame round'][pose],
+    text(['Glasses resting on the liner',hit?'The lid liner hits the frame':clash&&at<=3?'The tilted frame fits when shut':'Watch the front edge of the lid','Reversing the glasses clears the lid'][pose],
       ['Both rims and one folded arm rest on the bottom. Try tipping the frame forward on its arms.',
-        'This frame fits when shut. The upper liner runs into it from 4° to 15°. Turn the frame round to keep the high rim away from the moving edge.',
+        'Tilted forward 12°, the frame fits when shut. The lid liner crosses the raised rim between 4° and 15° as the lid closes. Turn the glasses round to move that rim away from the front edge.',
         'Same 12° tilt, lenses facing the hinge. The moving edge now passes the arms. Check your own frame before closing.'][pose],
-      'Gold is the soft liner. The cut is 18 mm from centre. Values show the tightest sampled clearance over the whole frame, with the liner extended to the seam. The cut uses the actual setback.')
+      'Gold shows the soft liner. The cut is 18 mm off centre and shows the actual liner edge. The figures give the smallest sampled gaps over the whole frame, assuming the liner reaches the seam.')
   }
   function describe(){
-    const moving='Posed hands and prescribed movement. The springs stay rigid in this view. The catch force and lid balance are estimates.'
+    const moving='The hands follow a preset path. The springs stay rigid in this view. Opening effort and lid balance are estimates.'
     const pick='This is an illustrative 40 g frame. No support from the lenses was assumed. The real frame may sit differently.'
     if(key==='box'){
       if(at===1)text(...initial)
-      else if(!at)text('A smaller footprint','The ledges protect the catch, leaving two places to push with your thumbs. The back now projects about 7 mm beyond the wall.',
+      else if(!at)text('Where the front latch sits','The two tabs shield the latch and give your thumbs a place to push. At the back, the stops extend about 7 mm beyond the wall.',
         '164 × 96 × 69 mm including the catch and stops. Compare the 106 mm depth of the printed case.')
       else if(at===2)text('Two matching soft cups','Each liner sits half a millimetre below the join. Keep the edges smooth and use no more than 0.20 mm of tape.',
-        'The accepted S16 inserts fit in CAD. Leave them in the working case if taking them out would risk damaging them.')
+        'The liners from the printed case (S16) fit in CAD. Leave them in the working case if taking them out would risk damaging them.')
       else text('A single print with moving parts','Two pivots, two stops and a pair of small springs in the lower lip. Both halves print flat, side by side.',
         'Open and close the bare shell first. Only install the liners once the lid holds and the catch works.')
     }
     if(key==='open'){
       action=at<0?'Reaching':at>87?'Letting go':at+'°'
-      text(at<0?'Cup the base':at<=3?'Spread the two lips':at<60?'Follow the lid up':at<=87?'Slow it with a finger':'Keep the base steady',
+      text(at<0?'Cup the base':at<=3?'Push the upper tab up':at<60?'Follow the lid up':at<=87?'Slow it with a finger':'Keep the base steady',
         at<0?'Reach across the top. Bring the lower fingers towards the middle of the base.':
-          at<=3?'Left thumb down, right thumb up. Let the fingers behind the box take some of the pressure.':
+          at<=3?'Hold the lower tab down with the left thumb and lift the upper tab with the right. Brace the back with your fingers.':
           at<60?'Let the fingers slide forward as you lift with your thumb. Leave the other hand under the box.':
           at<=87?'Bring the index finger opposite your thumb as the lid starts to fall away. Guide it gently to the stops.':
           'Once the lid can stand, move the right hand away. Leave the other hand in place to support the loaded case.',
@@ -110,7 +110,7 @@ function start(meshes) {
     }
     if(key==='end'){
       action=at+'°'
-      text(at?'The grip has to change':'Clear when closed',
+      text(at?'Fingers collide with the base':'The fingers clear the closed case',
         at?(back?'The lower two fingers wrap below the seam. Switch to the cut to see what happens if they follow the lid.':
             'Red shows where the fingers run into the base. Reach over the lid to keep the fingers above the join.'):
           'Two fingers wrap below the join. Try lifting with the hand in that position.',
@@ -118,27 +118,27 @@ function start(meshes) {
     }
     if(key==='take'){
       action=at<0?'Reaching':at?at+' mm lift':'At the rim'
-      text(at<0?'Reach from above':at?'Lift clear of the case':'Take the top of the rim',
+      text(at<0?'Reach from above':at?'Lift clear of the case':'Grasp the rim near the bridge',
         at<0?'Let the lid rest against the stops. Open the thumb and index finger over the rim near the bridge.':
           at?'Keep the frame level until the folded arms are clear. Set it back with both arms down and the rims on the liner.':
           'Pinch the upper rim near the bridge. A grip at the corner can let the far end swing into the box.',
         pick)
     }
     if(key==='compare'){
-      text(['Nearly 10 mm shallower','E · 106 mm deep','New shell · 96 mm deep'][at],
-        ['Tan is the working box. Teal keeps the same room inside. Turn either case over to see where the depth went.',
-          'A separate keeper slides into the front. The big hinges project 14.3 mm beyond the back. Keep this case for its proven closure.',
+      text(['The two-thumb case is nearly 10 mm shallower','Original case (E) · 105.82 mm deep','Two-thumb case · 96 mm deep'][at],
+        ['Tan shows the printed case with its pull loop. Teal shows the two-thumb design. Both have the same interior. Select each to compare the latch and hinges.',
+          'The front loop hooks over a separate insert. The big hinges project 14.3 mm beyond the back. Keep this case for its proven closure.',
           'The stops project 7.4 mm, just past the smaller pivots. Two short springs sit inside the front lip. Try the test piece before committing to this catch.'][at],
         'Same scale. Both are 164 mm long and 69 mm tall. Compare their backs at the same angle by switching between the two solo views.')
     }
-    if(key==='trial')text(['Print the hollow frame','Fold past the two stops','Check the catch','The full box on the bed'][at],
-      ['Keep the two halves together. Let them cool and clear strings from both pivots. This 70 g trial preserves the real lever length.',
+    if(key==='trial')text(['Test the hinges and latch together','Fold past the two stops once','Check that the latch holds','Full case on the print bed'][at],
+      ['Keep the two halves together. Let them cool and clear strings from both pivots. This 70 g test piece keeps the full distance from the hinges to the latch.',
         'Hold both ends evenly and start closing like a book. Expect some resistance. Stop for whitening, jamming or one side moving ahead of the other.',
         'Both halves should sit flush. Try a gentle pull, then use both thumb pads. Reject a false click or a catch that needs a nail.',
         'Only print this after the trial. Place both outer faces down as shown. No assembly, separate pins or support material.'][at],
       ['The trial has narrower hinge spacing. It cannot establish full lid balance or resistance to crushing.',
         'Illustrated at 118°. The rigid surfaces overlap here. The real stops have to flex during the first fold. Keep fingers away from the pivots.',
-        'Use the box near upright after the initial fold. Forcing it back to flat can damage the stops.',
+        'After the first fold, open the lid only to the upright stops. Forcing it back to flat can damage the stops.',
         'Orca estimates 200 g and 5 h 04 min. Verify the pivots and lid both before and after fitting the liners.'][at])
   }
   function draw(params=null,keep=false){
@@ -155,7 +155,7 @@ function start(meshes) {
     $('reverse').hidden=!(key==='open'||key==='end'||(key==='compare'&&at))
     $('reverse').textContent=key==='end'?(back?'See the cut':'Whole grip'):back?(key==='compare'?'From above':'See the front'):'See the back'
     $('other').hidden=key!=='open'&&key!=='end'
-    $('other').textContent=key==='end'?'Use the grip over the lid':'Why hold it this way?'
+    $('other').textContent=key==='end'?'Show the grip over the lid':'Why the end grip fails'
     $('other').href=key==='end'?'#open':'#end'
     if(flat){
       link.show(null)

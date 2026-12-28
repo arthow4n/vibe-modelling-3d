@@ -1,4 +1,4 @@
-# Try the grip without the phone
+# Print and test the detachable Pixel 11 Pro XL grip off the phone
 
 **Unprinted prototype · QIDI Q2C** · [The design](README.md) · [Why the ribs matter](paths.md) · [What the hand can reach](guard.md) · [Files and slice checks](beds.json)
 
@@ -24,8 +24,8 @@ full assembly uses plates 1 and 3. The square is only a test.
 
 Centre each layout as a unit at 100%, in mm. Keep the orientation. Avoid
 splitting or arranging individual pieces. Use [Q2C 0.4 mm](../../.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/)
-and slice by layer. **Generated supports off**. Colours below identify
-parts of a single-material print.
+and slice by layer. **Generated supports off**. Each plate prints in one colour. Orange marks the dial in the
+overview. In the cleanup images below it marks supports to remove.
 
 - **[PETG process](profiles/petg.json)** · Generic PETG, 245 then 250 °C,
   0.20 mm, Arachne, four walls, 100% rectilinear, **back seam**, no brim.

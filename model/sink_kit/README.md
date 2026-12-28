@@ -1,8 +1,16 @@
-# Rejected · Sink tray
+# Rejected slide-out travel case for a toothbrush and toothpaste
 
-**Do not print.** The pinch puts fingers against cut edges on both sides.
-It also requires a level surface. The [opening brief](../dental_travel_case/notes/grip_human/native_search.md#user-direction)
+**Rejected before printing.** The proposed drawer needs one hand to pinch
+a release strip against a post while the other pushes the tray out of its
+cover. A calculation with fingertip pads suggested the tray could slide.
+In the modelled grip, fingers collide with the post and rim before the
+tray moves. The simplified contact shapes also missed part of the palm
+overlap. The model cannot predict pressure or pain.
+
+**Do not print.** Even a different grip would leave sharp edges and require
+a level counter. The [opening brief](../dental_travel_case/notes/grip_human/native_search.md#user-direction)
 calls for holding the case upright or tilted so the brush stays put.
+The [current upright case](../dental_cup/README.md) uses a lift-off cover.
 
 [![Rejected opening pose with intersecting hand segments in red](../../docs/images/sink-grip.png)](https://arthow4n.github.io/vibe-modelling-3d/reviews/sink-kit.html)
 

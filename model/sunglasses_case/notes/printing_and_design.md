@@ -1,14 +1,20 @@
-# Sunglasses case — reduced interior and accepted E closure
+# Printed sunglasses case with a pull-loop latch (revision E)
 
-The printed case works well. The owner finds the hinges bulky.
+The lid opens flat. Pull the front loop away from the latch insert (keeper)
+to release it. The owner reports that this case works well, including the
+optional [flexible liners](../../sunglasses_case_liner/README.md), but finds
+the hinges bulky. **Use these files to repeat the printed design.**
+The [slimmer hinges](../../sunglasses_shell/README.md) save about 7 mm of
+depth in CAD and still need a physical trial.
+
 [STEP](../sunglasses_case.step) and [STL](../sunglasses_case.stl) use the same
 open, bed-ready arrangement: body, captive hinged lid, and one separate keeper.
 Both large exterior panels lie on the bed. All dimensions below are millimetres.
 
 ## Confirmed dimensions and physical feedback
 
-The user printed D and E and found both satisfactory, with a slight preference
-for E. The accepted E artifact is retained at revision `bca684e`, STL SHA256
+The owner tried two latch samples and slightly preferred the thicker
+loop on E (2.8 mm) to the 2.2 mm loop on D. Both were satisfactory. The accepted E artifact is retained at revision `bca684e`, STL SHA256
 `e9062bcc54901fe00ca580ce24eed744d63309ab8796496524affcfe0961c00c`.
 
 After trying the earlier full case, the user explicitly confirmed a new interior
@@ -44,8 +50,8 @@ and 0.04 mm trailing-end nominal interference. The receiver captures vertical
 and outward loads; sideways retention relies on the same tapered fit.
 
 The full shell is stiffer and the hinge/latch distance is greater than on the
-coupon. E's physical success supports this choice but does not physically
-validate the resized full case's closure force, fatigue or backpack durability.
+coupon. The owner later reported a successful full print. The force needed to
+open it, fatigue life and durability in a backpack remain unmeasured.
 
 ## Optional S16 damping retrofit
 

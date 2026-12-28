@@ -1,9 +1,9 @@
-# The other hand has a job
+# Pixel grip hand study before the release dial had a guard
 
 [Pixel case](README.md) · [The first mount](mount.md) · [The revised stop and rim](case.md)
 
-**Earlier hand study · [See the new fixed cover](guard.md).** The single notch is easier to reach than the
-two opposed pads. Keep it. The rest of the moving disc is **too exposed**.
+**Earlier hand study · [See the new fixed cover](guard.md).** In the model, one finger could reach a single notch more easily than
+two fingers could reach opposed pads. This left much of the release dial exposed.
 In this reading grip, the index finger is just 0.23 mm from the dial, near
 its outer edge. It could press and turn the control while the middle finger
 turns the loop. Independent bearings alone cannot prevent that.

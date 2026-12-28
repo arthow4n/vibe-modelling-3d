@@ -1,18 +1,24 @@
-# E with smaller hinges
+# Sunglasses case with slimmer hinges
 
-[**Switch between both backs**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html) · [**Look along the hinge**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html#back&side=1) · [**See inside**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html#open)
+[**Compare the original and slimmer hinges**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html) · [**Look along the hinge**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html#back&side=1) · [**See the lined interior**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html#open)
 
-**Unprinted revision.** Keep using [printed E](../sunglasses_case/notes/printing_and_design.md).
-If the hinges get in the way, this is the change I would try. Keep the
-same loop, keeper, seats for the [S16 liners](../sunglasses_case_liner/README.md)
-and 180° opening. Nothing extra to fit or operate.
+**Keep using the [printed case (revision E)](../sunglasses_case/notes/printing_and_design.md).**
+The owner likes how it works but finds the two hinges bulky. This unprinted
+revision reduces the closed depth by **7.07 mm** in CAD while preserving the
+space for the glasses, [soft liners](../sunglasses_case_liner/README.md) and
+front latch. Pull the loop away from its latch insert (keeper) and lift the
+lid. It still opens flat.
 
-| Printed E · 105.82 mm deep | Smaller hinges · 98.75 mm deep |
+[Try both hinges on a short strip](#making-the-smaller-hinges) before
+printing the whole case. Smaller pins may stick, wear or pull out under
+twist. The latch and liners have a print history. The new hinges do not.
+
+| Printed case (E) · 105.82 mm deep | Smaller hinges · 98.75 mm deep |
 | --- | --- |
 | ![E, back](../../docs/images/sunglasses/e-old.webp) | ![Short hinges, same scale](../../docs/images/sunglasses/e-new.webp) |
 | ![E, along the hinge](../../docs/images/sunglasses/e-orig.webp) | ![Short hinges, along the hinge](../../docs/images/sunglasses/e-end.webp) |
 
-Hinge projection falls from **14.32 to 7.25 mm**. The axis sits 3.80 mm off
+The hinges extend **7.25 mm beyond the back wall**, down from 14.32 mm. The axis sits 3.80 mm off
 the wall, with a 3.45 mm barrel radius. Both hinge centres stay 60 mm
 apart. The cone root radius falls from 3.50 to 2.25 mm. There's less
 material to resist a twist. Don't load the lid as a handle.
@@ -27,7 +33,7 @@ corners. The liners leave 154.4 × 74.4 × 59.4 mm between flat surfaces.
 | Separate plates | STEP | STL | Source | OrcaSlicer estimate |
 | --- | --- | --- | --- | --- |
 | Optional hinge trial | [STEP](hinge_trial.step) | [STL](hinge_trial.stl) | [Test](hinge_trial.py) | 29.57 g · 1 h 03 |
-| Full E with smaller hinges | [STEP](compact_e.step) | [STL](compact_e.stl) | [Plate](compact_e.py) · [Parts](short_hinge.py) | 183.84 g · 4 h 22 |
+| Case with slimmer hinges | [STEP](compact_e.step) | [STL](compact_e.stl) | [Plate](compact_e.py) · [Parts](short_hinge.py) | 183.84 g · 4 h 22 |
 
 ![Two short walls hold both hinges in their actual positions.](../../docs/images/sunglasses/e-hinge.webp)
 
@@ -45,7 +51,7 @@ corners. The liners leave 154.4 × 74.4 × 59.4 mm between flat surfaces.
 3. On the [full bed](../../docs/images/sunglasses/e-bed.webp), leave the
    [keeper](notes/e-keeper.svg) on its side. Slide the narrow end, printed
    last, into the receiver until flush. Ramp up, square shoulder down.
-   Pull the loop outwards and lift to open. Fold the arms inside the liner.
+   Pull the loop outwards and lift to open. Place the folded sunglasses inside the liner.
    Press the front shut. Check that the loop seats, first with the box empty.
 
 **Orca flags the original [12 mm loop bridge](notes/e-loop.svg).** Its 10 mm
@@ -69,7 +75,7 @@ first 6°. Force, fatigue and protection in a bag remain unmeasured.
 The [two-thumb version](alternate.md) has its own [interactive review](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open)
 and [fold trial](print.md). It saves another 2.7 mm and adds
 [stops to hold the lid upright](support.md).
-Its two new springs and stops add uncertainty. E already has a working
+Its two new springs and stops add uncertainty. The printed case already has a working
 lock. The smaller hinges address the main complaint directly.
 
 Case revision and renders by OpenAI GPT-6 in Codex Cloud. Reasoning effort unavailable.

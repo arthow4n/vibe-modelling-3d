@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self'">
 <link rel="icon" href="../workshop.svg">
-<title>Dental travel kit · Upright case and stand</title>
-<meta name="description" content="Press the short cup, lift the hood and keep both items upright. Inspect the hands, soft insert and packing angles. Unprinted QIDI Q2C prototype and seat trial.">
+<title>Travel case and stand for an electric toothbrush and toothpaste</title>
+<meta name="description" content="Pack an electric toothbrush with its head attached beside a tube of toothpaste. See how the base doubles as a stand and check the unprinted latch and flexible grips.">
 <link rel="stylesheet" href="../objects/product.css">
 <script type="module" src="../objects/dental-ui.mjs"></script>
 </head>
@@ -19,14 +19,14 @@
 <main>
 <section class="product" aria-label="Explore the dental kit">
   <div class="intro">
-    <small>Dental travel kit</small>
-    <h1>A case that stands at the sink</h1>
-    <p>Keep the brush head attached. Lift the hood with one hand while the other holds both items upright in the cup.</p>
+    <small>Travel case and stand · 265 mm tall</small>
+    <h1>Electric toothbrush and toothpaste case</h1>
+    <p>Pack the toothbrush with its head attached. Press the ridged button on the lower cup and lift off the cover. The cup becomes a freestanding holder for both items at the sink.</p>
   </div>
   <div class="stage">
     <div class="scene">
       <canvas tabindex="0" aria-label="Rotate the case with the arrow keys or drag. Tap a surface to mark it. Home resets the view." hidden></canvas>
-      <img id="poster" src="../images/dental/pair.webp" alt="The same kit closed and open, showing the tube and brush handle above the rim">
+      <img id="poster" src="../images/dental/pair.webp" alt="Closed travel case beside the open stand with an electric toothbrush and a tube of toothpaste">
       <div id="pin" hidden></div>
       <svg hidden id="plan" viewBox="-54 -49 108 98" role="img" aria-labelledby="plan-title">
         <title id="plan-title">Looking down the hood at the toothpaste seal as it passes the two pairs of catches</title>
@@ -48,7 +48,7 @@
       </div>
     </div>
     <div class="under">
-      <span id="hint">Closed and loaded · same scale</span>
+      <span id="hint">Closed case and open stand · same scale</span>
       <button hidden id="share">Copy for chat</button>
     </div>
     <div id="message" role="status"></div>
@@ -58,19 +58,19 @@
     <nav id="steps" aria-label="Kit views" hidden>
       <a href="#case">Case</a>
       <a href="#open">Open</a>
-      <a href="#reach">Reach</a>
-      <a href="#fit">Pack</a>
+      <a href="#reach">Pickup</a>
+      <a href="#fit">Tube fit</a>
       <a href="#inside">Inside</a>
     </nav>
     <div class="copy">
-      <h2 id="heading">One kit, closed and open</h2>
-      <p id="description">The 119 mm rim leaves about 50 mm of handle and 79 mm of full tube to hold. The hood fits either way round. Stand it on its closed end once it’s off.</p>
+      <h2 id="heading">What fits in the stand?</h2>
+      <p id="description">The model uses a 255 mm brush and a 160 mm tube, cap down. About 50 mm of handle and 115 mm of tube extend above the rim. The cover fits either way round.</p>
       <div id="controls" hidden>
         <div id="travel" hidden>
           <label for="stroke">Open the case <output for="stroke" id="lift"></output></label>
           <input type="range" min="-20" max="100" step="1" value="0" id="stroke">
           <div class="actions">
-            <button data-position="-20">Hold</button><button data-position="12">Press</button><button data-position="36">Clear catch</button><button data-position="100">Lift off</button>
+            <button data-position="-20">Hold</button><button data-position="12">Press</button><button data-position="36">Clear latch</button><button data-position="100">Lift off</button>
           </div>
           <button id="reverse">See the back</button>
         </div>
@@ -83,21 +83,21 @@
           <label class="width"><input id="wide" type="checkbox"> Try a wider 62 mm seal</label>
         </div>
         <div class="actions" id="items" hidden>
-          <button data-item="0">Both</button><button data-item="1">Take brush</button><button data-item="2">Take tube</button><button data-item="3">Empty</button>
+          <button data-item="0">Both</button><button data-item="1">Lift brush</button><button data-item="2">Lift toothpaste</button><button data-item="3">Empty</button>
         </div>
         <div id="removal" hidden>
-          <label for="pickup">Take it out <output for="pickup" id="taken"></output></label>
+          <label for="pickup">Pickup motion <output for="pickup" id="taken"></output></label>
           <input type="range" min="-40" max="125" step="1" value="0" id="pickup">
           <div class="actions">
             <button data-take="-40">Approach</button><button data-take="0">Grasp</button><button data-take="125">Lift out</button>
           </div>
         </div>
         <div class="actions" id="liner" hidden>
-          <button data-item="0">Loaded</button><button data-item="1">Insert</button>
+          <button data-item="0">Loaded</button><button data-item="1">Insert only</button>
           <button data-item="2">Upside down</button><button data-item="3">Short tube</button>
         </div>
       </div>
-      <p class="note" id="note">265 × 86 × 60 mm, plus 0.49 mm at the button. Approximate contents. Colours distinguish the two shells.</p>
+      <p class="note" id="note">Case size in CAD is 265 × 86 × 60 mm, plus 0.49 mm at the button. Colours distinguish the two shells. Try the small fit samples below with your own brush and tube.</p>
     </div>
     <div class="guide-links"><a href="#evidence">How it works ↓</a><a href="#service">Cleaning ↓</a><a href="#print">Print files ↓</a></div>
   </div>
@@ -105,18 +105,18 @@
 <section id="evidence">
   <div class="lead">
     <small>At the sink</small>
-    <h2>Press low, lift high</h2>
-    <p>Find the three lines with your thumb. Brace the back with your index finger. Press before pulling. Lift straight up until the catches clear, then past the brush head. Keep the cup upright or tilted. Stand the hood on its closed end once it’s off.</p>
+    <h2>Press the release button before lifting the cover</h2>
+    <p>Hold the cup upright or slightly tilted. Brace the back with your index finger and press the three ridges with your thumb. With the other hand, lift the cover straight up past the latch and brush head. Stand it on its closed end. These poses show the intended movement. Grip and effort still need a physical trial.</p>
   </div>
   <div class="sequence">
-    <figure><img loading="lazy" src="../images/dental/press.webp" alt="One whole hand on each half, thumb on the release"><figcaption>Press the front</figcaption></figure>
+    <figure><img loading="lazy" src="../images/dental/press.webp" alt="One whole hand on each half, thumb on the release"><figcaption>Press the ridged button</figcaption></figure>
     <figure><img loading="lazy" src="../images/dental/back.webp" alt="Finger positions on the smooth back, below the opening"><figcaption>Brace the back</figcaption></figure>
     <figure><img loading="lazy" src="../images/dental/lift.webp" alt="The upper hand raises the light hood clear of the head"><figcaption>Lift about 18 cm</figcaption></figure>
   </div>
   <div class="split release" id="release">
     <figure>
       <svg viewBox="-4.8 -106.6 21 13" role="img" aria-labelledby="section-title">
-        <title id="section-title">Side section through one shoulder. The dark spring must move right of the light catch to let the hood rise.</title>
+        <title id="section-title">Side section through one ledge. The dark spring must move right of the light catch to let the hood rise.</title>
         <g transform="scale(1 -1)">
           <path fill="#d2dcd5" d="M9.47 93.6L10.94 106.6H12.3L10.83 93.6Z"/>
           <path id="keeper" fill="#9ad6c2" stroke="#28665b" stroke-width=".06" d="M0 92H4.16V98.45L1.28 98.14V108H0Z"/>
@@ -125,7 +125,7 @@
           <path id="bearing" stroke="#ae4e17" stroke-width=".22" stroke-linecap="round" d="M1.95 98.97L4.16 99.21"/>
         </g>
         <g fill="#203936" font-size=".84" font-weight="650">
-          <text x="-4.1" y="-101.3">Hood</text>
+          <text x="-4.1" y="-101.3">Cover</text>
           <text x="12.05" y="-102.2">Spring</text>
           <text x="5.52" y="-95.37">Catch</text>
           <path id="leader" d="M3.55 -102.5H11.7" fill="none" stroke="#203936" stroke-width=".07"/>
@@ -136,61 +136,61 @@
       <figcaption id="distance" aria-live="polite">2.21 mm of overlap</figcaption>
     </figure>
     <div>
-      <small>Estimated movement · side section</small>
-      <h2>Why press first?</h2>
-      <p>Two shoulders on the spring sit over the catches inside the hood. A pull can wedge them together. Try the same thumb force with and without that pull.</p>
+      <small>Toothbrush case latch · calculated movement</small>
+      <h2>Why pulling first can jam the latch</h2>
+      <p>The button bends a spring strip in the cup. The two ledges near its free end move farther than the button. In this calculation, pressing the button about 1.4 mm moves the ledge shown about 3.2 mm, enough to clear the catch inside the cover. Pulling up too soon can wedge them together.</p>
       <div id="effort" class="actions" hidden>
         <button data-force="0" aria-pressed="true">Rest</button><button data-force="1">Press first</button><button data-force="2">Pull early</button>
       </div>
       <p id="outcome">The line marks the edge to clear. Press the three ridges to move the spring to the right.</p>
-      <p class="note">One section through a shoulder. The <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/release.md">beam calculation</a> assumes a centred hood and a particular material and friction. Real print and grip forces are unknown.</p>
+      <p class="note">This side view shows one ledge. The <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/release.md">beam calculation</a> assumes a centred cover, material stiffness and friction. The actual release force is unknown.</p>
     </div>
   </div>
   <div class="split">
     <img loading="lazy" src="../images/dental/inside.webp" alt="Four fingers surround the shoulder above the cap. A sleeve holds the brush.">
     <div>
       <small>Pack it</small>
-      <h2>Give each item its own seat</h2>
-      <p>Place the closed cap in the raised seat. Turn the flat end <a href="#fit">diagonally</a>, with its back corner toward the left. Four soft fingers guide the shoulder above the cap.</p>
-      <p>Face the bristles toward the button. To close, lower the hood over the brush and guide the seal past the catches. Press the ridges if needed. Let go and check the joint sits level. Rinse the brush and <a href="https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes">let it dry upright</a> before closing the case.</p>
+      <h2>Pack the toothpaste cap down</h2>
+      <p>Put the closed cap in the raised socket. Turn the flat sealed end of the tube <a href="#fit">diagonally</a>, with its back corner toward the left. Four flexible tabs steady the tube just above the cap.</p>
+      <p>Slide the handle into the round sleeve with the bristles facing the button. Lower the cover over the brush and guide the sealed end past the catches. Press the ridges if needed. Let go and check the joint sits level. Rinse the brush and <a href="https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes">let it dry upright</a> before closing the case.</p>
     </div>
   </div>
   <div class="compare">
     <div><small>Within reach</small>
-      <h2>Lift the tube, leave the switch alone</h2>
-      <p>With the cap raised 70 mm you can reach the flats below the seal. Keep the cup raised in your other hand as you pull. To take the brush, stand the cup on its base and grip the handle above the switch. Brace the cup if it lifts.</p>
+      <h2>Where to grip the brush and tube</h2>
+      <p>The raised socket leaves room to grip the toothpaste just below its flat end. Hold the cup in your other hand as you pull. To take the brush, stand the cup on its base and grip the handle above the switch. Brace the cup if it lifts.</p>
     </div>
     <div class="pickers">
-      <figure><img loading="lazy" src="../images/dental/tube.webp" alt="One hand steadies the cup as the other takes the tube above the rim"><figcaption><a href="#reach&amp;at=2">Try taking the tube ↑</a></figcaption></figure>
-      <figure><img loading="lazy" src="../images/dental/brush.webp" alt="Fingers reaching around the handle above the power button"><figcaption><a href="#reach&amp;at=1">Try taking the brush ↑</a></figcaption></figure>
+      <figure><img loading="lazy" src="../images/dental/tube.webp" alt="One hand steadies the cup as the other takes the tube above the rim"><figcaption><a href="#reach&amp;at=2">Lift the toothpaste ↑</a></figcaption></figure>
+      <figure><img loading="lazy" src="../images/dental/brush.webp" alt="Fingers reaching around the handle above the power button"><figcaption><a href="#reach&amp;at=1">Lift the toothbrush ↑</a></figcaption></figure>
     </div>
   </div>
   <div class="compare" id="bag">
     <small>In the bag</small>
-    <h2>What if it slides?</h2>
-    <p>Turn the closed case upside down. Raising the seat cuts the space above a full tube from 64 to 28 mm. A shorter or rolled tube can still slip out of the guide. The pictures show both items resting against the hood pad, with the hard shell hidden.</p>
+    <h2>Can a short tube slip out of its holder?</h2>
+    <p>If the case turns upside down, the raised socket leaves a full tube 28 mm to slide, down from 64 mm in the earlier design. A short or rolled tube can still slip free. These views hide the shell and place both items against the pad inside the cover. Actual movement depends on friction and fit.</p>
     <div class="pickers">
-      <figure><img loading="lazy" src="../images/dental/inverted.webp" alt="The cap still sits between the fingers at the top of the upside-down kit"><figcaption><a href="#inside&amp;at=2">160 mm · still guided ↑</a></figcaption></figure>
-      <figure><img loading="lazy" src="../images/dental/short.webp" alt="A small gap separates the cap of a shorter tube from the fingers"><figcaption><a href="#inside&amp;at=3">145 mm · can drift ↑</a></figcaption></figure>
+      <figure><img loading="lazy" src="../images/dental/inverted.webp" alt="The cap still sits between the fingers at the top of the upside-down kit"><figcaption><a href="#inside&amp;at=2">160 mm tube stays in the guide ↑</a></figcaption></figure>
+      <figure><img loading="lazy" src="../images/dental/short.webp" alt="A small gap separates the cap of a shorter tube from the fingers"><figcaption><a href="#inside&amp;at=3">145 mm tube can slip free ↑</a></figcaption></figure>
     </div>
-    <p>I tried adding stops inside the hood. A turned brush could hit them. <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/packing.md">See the collision and compare three seats.</a></p>
+    <p>In CAD the brush head could hit the proposed stops inside the cover, so they were left out. <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/packing.md">See the collision and compare three seats.</a></p>
   </div>
   <div class="findings">
     <small>Design decision</small>
-    <h2>Why this shape?</h2>
+    <h2>Why use a short cup and a straight cover?</h2>
     <div class="columns">
-      <div><h3>Less to coordinate</h3><p>The old <a href="sink-kit.html#palm">side tray</a> needed a counter and a change of grip. The new cup keeps both items together through the lift. The tradeoff is finding a place for the separate hood.</p></div>
-      <div><h3>Fewer ways to get it wrong</h3><p>A <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/form.md">narrower crown</a> can hit the brush if reversed. The straight hood keeps its width in either orientation and saves 24 mm of bag depth over the round sketch.</p></div>
-      <div><h3>Less lining to carry</h3><p>The four solids use about 165 cm³ of modelled material. The old shells and full lining alone used about 265 cm³. There is less cushioning around the tube. Neither number is a measured weight.</p></div>
+      <div><h3>Opening without a counter</h3><p>The <a href="sink-kit.html#palm">rejected sliding tray</a> needed a counter and a change of grip. With the upright case you can hold both items in one hand while removing the cover with the other. You still need somewhere to put the cover.</p></div>
+      <div><h3>Reversible cover</h3><p>A <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/form.md">tapered cover</a> can hit the brush if reversed. The straight cover fits either way round and is 24 mm shallower than the proposed round case.</p></div>
+      <div><h3>Less lining to carry</h3><p>The cup, cover, insert and pad use about 165 cm³ of material in CAD. The earlier case with a full lining used about 265 cm³. There is less cushioning around the tube. Neither number is a measured weight.</p></div>
     </div>
   </div>
   <div id="service" class="compare">
     <small>Cleaning</small>
     <h2>Lift the insert out to dry</h2>
-    <p>Empty the cup. Lift at the tall sleeve to peel its base free. The narrow oval on the hood lets you push one end of the deep pad loose with a blunt eraser end. Tip the pad out and rinse the pieces separately. The case has no water seal.</p>
+    <p>Empty the cup. Lift at the tall sleeve to peel its base free. The oval hole in the cover lets you push one end of the deep pad loose with a blunt eraser end. Tip the pad out and rinse the pieces separately. The case has no water seal.</p>
     <div class="pickers service">
       <figure><img loading="lazy" src="../images/dental/install.webp" alt="The insert just above its installed orientation"><figcaption>Match the notch to the button</figcaption></figure>
-      <figure><img loading="lazy" src="../images/dental/port.webp" alt="Oval opening backed by a solid patch of orange TPU"><figcaption>Push here to release the pad</figcaption></figure>
+      <figure><img loading="lazy" src="../images/dental/port.webp" alt="Oval opening backed by a solid patch of orange TPU"><figcaption>Push through the oval to release the pad</figcaption></figure>
     </div>
     <p>Both parts need to flex past small clips. <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/print.md#install-remove-and-dry">Removal clears the other catches in CAD</a>. The force to unclip the pieces is unknown.</p>
   </div>
@@ -199,14 +199,14 @@
     <div class="trial">
       <img loading="lazy" src="../images/dental/trial.webp" alt="Two short TPU samples, one for the closed tube cap, the other for the brush handle">
       <div>
-        <h2>Start with 13 g of TPU</h2>
-        <p>Put the closed tube in the four wide fingers on the left. Try the handle in the six on the right. Check both dry and damp. Stop if the lid catches, the tube dents or the handle jams.</p>
+        <h2>Test the toothbrush and toothpaste grips first</h2>
+        <p>Print the two small flexible samples together. Fit the closed tube between the four tabs on the left and the handle between the six on the right. Try both dry and damp. Stop if the cap catches, the tube dents or the handle jams.</p>
         <a class="record" href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/print.md">Print settings and test sequence</a>
       </div>
     </div>
     <div class="jobs">
-      <div><h3>1 · Trial grips</h3><span>TPU 95A · 13 g · 1 h 52</span><div><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/seat_trial.step">STEP</a> <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/seat_trial.stl">STL</a></div></div>
-      <div><h3>2 · Both shells</h3><span>PETG · 141 g · 3 h 56</span><div><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/dental_cup.step">STEP</a> <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/dental_cup.stl">STL</a></div></div>
+      <div><h3>1 · Fit samples</h3><span>TPU 95A · 13 g · 1 h 52</span><div><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/seat_trial.step">STEP</a> <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/seat_trial.stl">STL</a></div></div>
+      <div><h3>2 · Cup and cover</h3><span>PETG · 141 g · 3 h 56</span><div><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/dental_cup.step">STEP</a> <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/dental_cup.stl">STL</a></div></div>
       <div><h3>3 · Insert and pad</h3><span>TPU 95A · 56 g · 8 h 05</span><div><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/cushions.step">STEP</a> <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/cushions.stl">STL</a></div></div>
     </div>
     <p>For the full kit, use plates 2 and 3, about 197 g and 12 hours. Try opening the empty shells first. The <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/lap.md">longer guide</a> cuts estimated rocking from 2.8° to 1.6° in one lift calculation. The printed joint could still spread. Grip, opening force, bag retention and noise remain untested.</p>

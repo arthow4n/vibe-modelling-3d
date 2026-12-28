@@ -1,18 +1,25 @@
-# Alternate case with two thumb shelves
+# Alternative sunglasses case with a two-thumb latch
 
-[**Turn the case over**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html) · [**Guide the lid**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open) · [**Lift the glasses**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#take) · [**Compare with E**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#compare)
+[**Turn the case over**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html) · [**Guide the lid**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open) · [**Lift the glasses**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#take) · [**Compare with the printed case**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#compare)
 
-**Unprinted prototype · keep using [E](../sunglasses_case/notes/printing_and_design.md).**
-For smaller hinges alone, [keep E’s latch](README.md). To try this
-alternate opening, start with the [fold trial](print.md). The printed E and its [S16 liners](../sunglasses_case_liner/README.md)
-already work well. Secure closure and lid support have to earn a change.
+**Unprinted alternative.** Push the front tabs apart with both thumbs and
+guide the lid to two stops near upright. This replaces the pull loop on the
+[printed case (E)](../sunglasses_case/notes/printing_and_design.md). The
+owner reports that the original case and [liners](../sunglasses_case_liner/README.md)
+work well. Keep using them. To reduce depth without changing the latch,
+[try the slimmer hinges](README.md).
+
+For the two-thumb design, start with the [fold trial](print.md). Check
+whether the springs release easily but resist an accidental pull. The test
+piece cannot establish whether the full lid will stay upright.
 
 [Trial STEP](fold_trial.step) · [Full case STEP](sunglasses_shell.step) · [Both STLs, sources and Q2C setup](print.md) · [Loads and limits](support.md)
 
-![E with smaller hinges and the alternate front](envelope.webp)
+![The slim hinges with the original pull loop on the left and the two-thumb latch on the right](envelope.webp)
 
-The two shells hold the same space. E with smaller hinges on the left is
-**98.75 mm** deep. The alternate box on the right takes **96 mm**. The
+Both cases keep the original interior. The printed case is 105.82 mm
+deep. The slimmer hinges on the left reduce that to **98.75 mm**. The
+two-thumb latch on the right brings it down to **96 mm**. The
 rear pivots project 7.25 mm instead of 14.32. Two stops project
 7.37 mm and aim to keep the lid off the backs of the fingers. Both halves print
 flat together, with no rods or separate keeper. The trade is a much smaller bearing

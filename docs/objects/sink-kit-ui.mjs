@@ -17,15 +17,15 @@ const focus={
   edge:{target:[22,9,20],span:139}
 }
 const views = {
-  grip:['Blocked before the first push',$('caption').textContent,{},[-.34,-1,2.1],'sink-grip'],
-  pinch:['No space beside the post','Cover and contents hidden. The left index cuts through the post. Its neighbour crosses the cut end of the front wall by 5.8 mm. Curling that finger away leaves the thumb and index to hold and release the tray alone.',{shell:false,empty:true},[-.12,.28,1.8]],
-  rim:['A finger across the slot','The index reaches to within 0.9 mm of its target, but the next segment overlaps the square lip of the slot by 1.0 mm. The little finger catches the corner farther along.',{},[-.67,1,.05]],
-  edge:['A sharp neighbour','The thumb comes up against the corner of the cover beside the release strip. A squeeze or slip here loads an edge. Neither the strip nor the window has a comfortable rolled rim.',{},[-1,-.38,.14]],
-  open:['The old layout','Separate seats let the two items lift independently once the tray is on a counter.',{travel:106},angles,'sink-open'],
-  packed:['The original cover','The cover slides over both lanes. The exposed left strip locks through the small side window. The hollow on top is for your thumb.',{},[-.47,-1,.91],'sink-packed'],
+  grip:['The grip is blocked before the tray moves',$('caption').textContent,{},[-.34,-1,2.1],'sink-grip'],
+  pinch:['The left index finger intersects the post','Cover and contents hidden. The index finger overlaps the post by 2.7 mm. The middle finger crosses the front wall by 5.8 mm. Curling that finger away leaves the thumb and index to hold and release the tray alone.',{shell:false,empty:true},[-.12,.28,1.8]],
+  rim:['The right index finger catches on the slot','The index reaches to within 0.9 mm of its target, but the next segment overlaps the square lip of the slot by 1.0 mm. The little finger catches the corner farther along.',{},[-.67,1,.05]],
+  edge:['The cover crowds the left thumb','The thumb comes up against the corner of the cover beside the release strip. A squeeze or slip here loads an edge. The model has square edges here.',{},[-1,-.38,.14]],
+  open:['The toothbrush and tube sit side by side','Separate seats let the two items lift independently once the tray is on a counter.',{travel:106},angles,'sink-open'],
+  packed:['How the tray locks into the cover','The cover slides over both lanes. The exposed left strip locks through the small side window. The hollow on top is for your thumb.',{},[-.47,-1,.91],'sink-packed'],
   empty:['Two parts, no loose fastener','The left strip, the stop behind it and the opposing post all belong to the tray. Look for the two seats beneath the handle and the taller rib under the tube.',{shell:false,empty:true},[-.55,-1,1.56]],
-  brush:['Lift across the handle','The gap in the rear wall lines up with the empty space in front of the handle. Close two fingertips below the widest part of the handle, away from the button.',{shell:false,brush:42},[-.38,-1,.93]],
-  tube:['Lift the flat end first','The cap is close to the brush head. Slip a finger under the raised seam on the left instead. The support at 116 mm leaves a 20 mm overhang.',{shell:false,tube:42},[-.38,-1,.93]],
+  brush:['Lifting the toothbrush','The gap in the rear wall lines up with the empty space in front of the handle. Close two fingertips below the widest part of the handle, away from the button.',{shell:false,brush:42},[-.38,-1,.93]],
+  tube:['Lifting the toothpaste by the sealed end','The cap is close to the brush head. Slip a finger under the raised seam on the left instead. The support at 116 mm leaves a 20 mm overhang.',{shell:false,tube:42},[-.38,-1,.93]],
   lip:['Change grip after the push','Keep the cover steady. Put a finger behind the middle of the exposed lip and draw the tray forward while supporting it from below.',{travel:28},[.23,-1,1.7]]
 }
 let selected, parts, trial
@@ -39,7 +39,7 @@ function select(key) {
   $('layers').hidden=!showHands
   $('surface').setAttribute('aria-pressed',String(tissue))
   $('bars').setAttribute('aria-pressed',String(!tissue))
-  if (showHands && !tissue) $('caption').textContent='Red shows whole MyoSim contact shapes that intersect a part. Check the continuous surface for the palm and webs between fingers.'
+  if (showHands && !tissue) $('caption').textContent='Red marks simplified shapes that intersect the case. These shapes leave gaps between fingers and under the palm. Switch to Full hand to see the missed overlap at the back rim.'
   parts=scene(settings)
   const visible=showHands ? parts.concat(tissue?surface:proxies) : parts
   display.show({parts:visible,eye,focus:focus[key],still:photo && (!showHands||tissue) && '../images/'+photo+'.png',alt:title})
@@ -59,7 +59,7 @@ $('less').addEventListener('click',() => display.magnify(.8))
 $('save').addEventListener('click',() => saveView(parts,'sink-tray-'+selected))
 $('lip').addEventListener('click',() => select('lip'))
 $('see').addEventListener('click',() => {
-  views.test = ['After this push',$('reason').textContent,
+  views.test = ['Tray position with fingertip pads alone',$('reason').textContent,
     {travel:trial.slide,beam:trial.beam},[-.8,-1,.75]]
   select('test')
   $('model').scrollIntoView({block:'center'})
@@ -81,7 +81,7 @@ function test() {
   const results = {
     caught:['Caught after '+position,'The tooth takes up the play and hits the edge of the window. Take the push off, squeeze further and try again.'],
     stall:['Stopped at '+position,'The push needs to reach '+needed.toFixed(2)+' N here. A squeeze by itself cannot pull the tray out.'],
-    ready:['Pads alone move '+position,'The tooth passed the wall. The peak required push was '+needed.toFixed(2)+' N. The full hand is missing here.'],
+    ready:['Calculated tray travel is '+position,'The tooth passed the wall. The peak required push was '+needed.toFixed(2)+' N. The calculation omits the rest of the hand.'],
     bind:['Tray wedged','The push makes the diagonal contact forces grow too quickly.'],
     blocked:['No room','The thumb or the strip meets a stop before this squeeze.']
   }

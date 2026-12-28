@@ -1,9 +1,10 @@
-# What holds the hood?
+# Why the toothbrush case can jam if you pull before pressing
 
 [**Try the side cut**](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#release) · [Watch the hands](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#open) · [Back to the kit](README.md)
 
-Press the ridges before lifting. The thumb bends a broad strip. The
-index finger supplies the opposing push. Both shoulders withdraw together.
+Two catches inside the cover (hood) hook under ledges on the cup.
+Press the ridged button before lifting. Your thumb bends a broad strip. The
+index finger supplies the opposing push. Both ledges (shoulders) retract together.
 The inner wall keeps the brush away from the strip and limits its travel.
 Let the hood settle onto the cup if it catches. No sideways swipe.
 

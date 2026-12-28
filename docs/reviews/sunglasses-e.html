@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self'">
 <link rel="icon" href="../workshop.svg">
-<title>Sunglasses · E with smaller hinges</title>
-<meta name="description" content="Compare the backs of two cases at the same scale. The printed loop, keeper, liner seats and opening motion stay the same.">
+<title>Sunglasses case with slimmer hinges</title>
+<meta name="description" content="Compare the printed sunglasses case with its unprinted revision. Smaller hinges save 7 mm of depth while preserving the original latch and lined interior in CAD.">
 <link rel="stylesheet" href="../objects/product.css">
 <script type="module" src="../objects/sunglasses-e.mjs"></script>
 </head>
 <body>
 <header>
   <a href="../">← Workshop</a>
-  <span class="status">Unprinted change</span>
+  <span class="status">Unprinted revision</span>
   <a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/sunglasses_shell">GitHub</a>
 </header>
 <main>
 <section class="product" aria-label="Compare the sunglasses cases">
   <div class="intro">
-    <small>Sunglasses · 164 × 98.75 × 69 mm</small>
-    <h1>E with smaller hinges</h1>
-    <p>The back fits 7 mm closer to the wall of a bag. Same loop to pull, same keeper, same room for the liners.</p>
+    <small>Proposed size · 164 × 98.75 × 69 mm</small>
+    <h1>Sunglasses case with slimmer hinges</h1>
+    <p>The printed case works well, but the owner finds its hinges bulky. Slimmer hinges reduce the closed depth by about 7 mm in CAD. The interior, soft liners and front latch stay the same.</p>
   </div>
   <div class="stage">
     <div class="scene">
@@ -43,55 +43,55 @@
   </div>
   <div class="guide">
     <nav id="steps" aria-label="Case views" hidden>
-      <a href="#back">New back</a><a href="#printed">Printed E</a><a href="#loop">Latch</a>
-      <a href="#open">Open</a><a href="#trial">Trial</a><a href="#plate">Plate</a>
+      <a href="#back">Slim hinges</a><a href="#printed">Original</a><a href="#loop">Latch</a>
+      <a href="#open">Open</a><a href="#trial">Hinge test</a><a href="#plate">Print layout</a>
     </nav>
     <div class="copy">
-      <h2 id="heading">A smaller barrel at each end</h2>
-      <p id="description">Each hinge projects 7.25 mm past the wall, down from 14.32 mm. The axes stay 60 mm apart. The lid still opens flat.</p>
+      <h2 id="heading">How far do the hinges stick out?</h2>
+      <p id="description">The new hinges extend 7.25 mm beyond the back of the case, down from 14.32 mm. Switch designs to compare them at the same scale. Both lids open flat in CAD.</p>
       <div class="actions" id="angles" hidden>
-        <button id="tip">Look along the hinge</button><button id="switch">Show printed E</button>
+        <button id="tip">Look along the hinge</button><button id="switch">Show original hinges</button>
       </div>
-      <p class="note" id="note">Keep the printed case. Try the smaller hinges first if the extra depth gets in the way.</p>
+      <p class="note" id="note">Keep using the printed case. Test the slimmer pins on a short strip first. They could stick, wear sooner or pull free.</p>
     </div>
     <div class="guide-links">
       <a href="#print">Print files</a>
       <a href="#compare">What changed</a>
-      <a href="sunglasses-shell.html#open">Alternate catch</a>
+      <a href="sunglasses-shell.html#open">Two-thumb alternative</a>
     </div>
   </div>
 </section>
 <section class="split" id="compare">
-  <img src="../images/sunglasses/e-old.webp" alt="Previous E at the same scale. Its two hinge barrels stand far off the back.">
+  <img src="../images/sunglasses/e-old.webp" alt="Original case at the same scale, showing the two larger hinges projecting from the back.">
   <div>
-    <small>Printed E · 105.82 mm deep</small>
-    <h2>The change stays at the back</h2>
-    <p>The printed case works. I compared the two closed STEP assemblies outside the two hinge feet. The rest of the shell, including the loop, receiver and keeper, matches. Both S16 liners still seat with 0.20 mm of nominal clearance.</p>
-    <p>The pins are slimmer. They could stick, wear sooner or pull free if the lid twists. The CAD clears through 180°. Only a print can tell how they run.</p>
+    <small>Original printed case (E) · 105.82 mm deep</small>
+    <h2>The latch and lined interior are unchanged</h2>
+    <p>The front loop hooks over a small insert called the keeper. Comparing the closed STEP models shows that both halves match outside the hinge mounts, including the latch. The <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_case_liner/README.md">two flexible liners (S16)</a> still fit in CAD with 0.20 mm of nominal clearance.</p>
+    <p>The <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_case/notes/printing_and_design.md">original case and latch</a> have been printed and used. The redesigned lid clears the base through 180° in the sampled CAD positions. The feel and life of the smaller hinges are unknown.</p>
   </div>
 </section>
 <section class="split">
   <img src="../images/sunglasses/e-inside.webp" alt="Both lined halves flat on a surface with folded glasses in the base">
   <div>
-    <small>Daily use</small>
-    <h2>Pull the loop and lift</h2>
-    <p>Hold the base level with the lid on top. Pull the front loop out, lift and let the lid rest flat on a surface. Fold the arms inside the liner and press the front closed. Check the loop seats under the shoulder.</p>
+    <small>Opening and closing</small>
+    <h2>Pull the front loop out to release the lid</h2>
+    <p>Hold the base level with the lid on top. Pull the front loop out, lift and let the lid rest flat on a surface. Lay the sunglasses in the liner with their arms folded and press the front closed. Check the loop seats under the shoulder.</p>
     <p>The illustrated glasses show scale. The usable lined space stays 154.4 × 74.4 × 59.4 mm, with rounded corners.</p>
-    <p><a href="sunglasses-shell.html#open">Compare the two-thumb experiment</a>. It saves another 2.7 mm and has a lid stop. Its new catch has no printed record of staying shut in a bag.</p>
+    <p><a href="sunglasses-shell.html#open">Compare the case with a two-thumb latch</a>. It saves another 2.7 mm and has a lid stop. Its new latch has yet to be tested in a bag.</p>
   </div>
 </section>
 <section class="print" id="print">
   <small>Unprinted · PETG · QIDI Q2C</small>
-  <h2>Try just the hinges</h2>
-  <p>The short pair uses the same spacing and supports. Let it cool. Fold both ends evenly, open flat and check for binding, whitening or excessive play. A free trial still leaves full-length warping and long-term wear to check.</p>
+  <h2>Print a hinge test before the full case</h2>
+  <p>The test strip has both hinges at their full spacing of 60 mm. Let it cool. Fold both ends evenly, open flat and check for binding, whitening or excessive play. Even if the strip moves freely, check the full case for warping and the pins for wear over time.</p>
   <div class="split">
     <img src="../images/sunglasses/e-hinge.webp" alt="Two back strips as printed with captive hinges between them">
     <div>
-      <h3>1 · Both hinges</h3>
+      <h3>1 · Hinge test strip</h3>
       <p>29.57 g · 1 h 03 min · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/hinge_trial.step">STEP</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/hinge_trial.stl">STL</a></p>
-      <h3 style="margin-top:20px">2 · Complete E with smaller hinges</h3>
+      <h3 style="margin-top:20px">2 · Complete case with slimmer hinges</h3>
       <p>183.84 g · 4 h 22 min · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/compact_e.step">STEP</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/compact_e.stl">STL</a></p>
-      <p>OrcaSlicer estimates for separate plates. Keep the two halves together. The keeper prints on its side. Orca flags the 12 mm bridge on the original loop.</p>
+      <p>OrcaSlicer estimates for separate plates. Keep the two halves together. The small <a href="#loop">latch insert (keeper)</a> prints on its side. Orca flags the 12 mm bridge on the original loop.</p>
       <a class="record" href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/README.md#making-the-smaller-hinges">Settings, bridge check and assembly →</a>
     </div>
   </div>

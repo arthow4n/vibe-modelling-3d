@@ -1,4 +1,4 @@
-# Where the lid comes to rest
+# Lid stops and tipping in the two-thumb sunglasses case
 
 [See the hands](handling.md) · [Fold the test piece](print.md) · [Return to the case](alternate.md)
 

@@ -1,16 +1,21 @@
-# A travel case that becomes a brush stand
+# Travel case and stand for an electric toothbrush and toothpaste
 
-[**Open in 3D**](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html) · [Try the lift](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#open) · [Check the diagonal](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#fit)
+[**Open in 3D**](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html) · [Open the case](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#open) · [Check the toothpaste angle](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#fit)
 
-**Unprinted prototype.** Keep the head attached. Wrap one hand
-around the dark cup, press the three lines with the thumb and lift the hood
-with the other hand. Keep the cup upright or tilted. At the sink, stand the
-hood on its closed end. Both items stay within reach.
+**Unprinted prototype.** Pack an electric toothbrush without removing the head.
+The short bottom cup doubles as a stand at the sink. A flexible insert
+holds the handle beside a tube of toothpaste with its cap facing down.
+The tall cover (hood) clips to the cup.
 
-**Start with [the two grips](print.md).** See how the real cap and handle fit
-before making the whole kit. Try the full-length shells empty before investing
-in the lining. One colour per plate. About 197 g and 12 hours for the kit,
-excluding the sample.
+Hold the cup upright or slightly tilted. Press the three raised lines on the
+front with your thumb **before** lifting the cover with your other hand.
+Pulling first can wedge the latch. Stand the cover on its closed end.
+
+**[Try the two flexible grips first](print.md).** Check your own handle and
+tube before printing the case. The hand poses and latch calculations leave
+actual effort, wet grip and retention in a bag untested. Try the empty shells
+before making the lining. The complete kit uses plates 2 and 3, about 197 g
+and 12 hours by the slicer estimate. Use one colour per plate.
 
 | Print order | STEP | STL | Orca estimate |
 | --- | --- | --- | --- |
@@ -26,8 +31,9 @@ excluding the sample.
 | --- | --- | --- |
 | ![Lower thumb on the pad](../../docs/images/dental/press.webp) | ![Index finger bracing opposite the pad](../../docs/images/dental/back.webp) | ![The light hood lifted clear](../../docs/images/dental/lift.webp) |
 
-This is a longer lift than the old tall cup. The reward is **50 mm of handle
-and 115 mm of full tube above the rim**. Let the bristles face the front, toward the
+The short cup leaves **about 50 mm of handle and 115 mm of tube above the
+rim**. In the [illustrated fit](../../docs/objects/dental-cup.mjs), the
+160 mm tube sits 73.6 mm above the base and the rim is 119 mm high. Let the bristles face the front, toward the
 release. Take the handle above the switch. Try the tube **cap down** with its
 flat end diagonal. No need to fish for the cap at the bottom of a long shell.
 
@@ -46,7 +52,9 @@ slide in a bag to about 28 mm for the measured length. The earlier seat
 allowed 64 mm. Roof stops could hit a turned brush. A [shorter tube](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#inside&at=3)
 can still come loose.
 
-### Take something out
+<a id="take-something-out"></a>
+
+### Removing the toothbrush or toothpaste
 
 | [Brush on the counter](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#reach&at=1) | [Tube in the hand](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#reach&at=2) |
 | --- | --- |
@@ -69,8 +77,8 @@ sides come within 0.41 mm of each item. These checks cover one hand size
 and sampled motion. They leave pressure, wet grip and variation open.
 
 [Try the shoulder close-up](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#release).
-A 6 N press can clear the lock or leave it hooked, depending on when
-you pull. [The force comparison](pickup.md) changed the brush grip and
+In the calculation a 6 N press clears the catch at this section.
+Pull up with 2 N at the same time and the catch can stay hooked. [The force comparison](pickup.md) changed the brush grip and
 the flexible guides on both seats. Wet, slippery toothpaste remains the
 harder pickup.
 
@@ -114,7 +122,8 @@ suggests checking a smaller handle too. A full tube is about 160 × 55 × 40 mm
 with a 30 mm cap. The [narrow box](../dental_travel_case/notes/m1.md#full-box-print-feedback--2026-10-15)
 took both together with effort, tube cap up. Floss can go elsewhere.
 
-The drawing compares access, with both items on the floor. It uses approximate
+This earlier drawing compares access with both items on the floor. The
+current raised tube socket and 119 mm rim are shown above. It uses approximate
 profiles and common heights, ignoring any lift from a folded tail. The
 [lined case](../dental_travel_case_liner/notes/uniform_l20.md) has a roughly
 201 mm deep cup. A 108 mm rim puts 52 mm of tube and 57 mm of handle above it.
@@ -124,8 +133,8 @@ more exposed length that could tip into a narrowing hood.
 
 ## Which familiar approach to pursue
 
-[Compare the three forms and both hands](form.md). I would pursue the flat
-reversible hood. Narrowing the top on one side puts the head at risk if
+[Compare the three forms and both hands](form.md). The design uses a straight,
+reversible cover. Narrowing the top on one side puts the head at risk if
 the hood goes back on the other way round.
 
 ![Three 265 mm travel cases at equal scale](forms.webp)

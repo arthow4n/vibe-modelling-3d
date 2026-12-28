@@ -1,4 +1,8 @@
-# S16 TPU Damping Liner for the Printed Sunglasses Case
+# Flexible liners for the printed sunglasses case (S16)
+
+The owner reported that the two cups fit the printed case, damped rattling
+and had no wall breakage. Fit in the [slimmer prototype](../sunglasses_shell/README.md)
+has only been checked in CAD.
 
 Two identical flexible TPU 95A cups (`157.6 × 77.6 × 30.8 mm` each) that line both halves of the printed [Variant E sunglasses case](../sunglasses_case/notes/printing_and_design.md) using the `1.6 mm` **`S16`** ribbed air-core damping profile across the floor, straight walls, and all four rounded corners.
 

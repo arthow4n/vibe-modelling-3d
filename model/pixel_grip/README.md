@@ -1,31 +1,34 @@
-# A detachable grip for the Pixel 11 Pro XL
+# Pixel 11 Pro XL case with a detachable rotating finger ring
 
-**Unprinted prototype · [Interactive review](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html) · [Print and assembly](print.md) · [What the slice exposed](paths.md)**
+**Unprinted prototype** · [Interactive review](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html) · [Print and assembly](print.md) · [Slicer checks](paths.md)
 
-**Try the [notch in one colour](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#remove&detail=1&plain=1).** The short raised
-border is the moving control. Two pull tabs replace the cuts under
-the axle on the print. Try freeing the hinge before folding it.
+Slip a finger through the ring to hold the phone in either hand. The ring
+swivels independently of the dial that locks the grip to the case. On an
+earlier design the index finger came close enough to the exposed dial
+to risk turning it by accident. A [fixed guard](guard.md) now covers
+that area. The improvement in clearance is measured on a posed hand.
+Fit, comfort, strength and resistance to accidental release are untested.
 
-Start off the phone with the [22 g PETG mechanism](grip_trial.step)
-and then the [9 g TPU seat](seat_trial.step). The [complete case](pixel_case.step)
-uses the same PETG parts. Check the [revised control](guard.md#try-turning-the-phone)
-for ease of opening, play, strength and drift when unloaded. Keep the
-working case.
+**Start off the phone.** Print the [22 g PETG grip and socket](grip_trial.step).
+Free the two pull tabs under the axle before folding the ring. Try the lock
+on a flat surface, then in the [9 g TPU test square](seat_trial.step) with
+a flat backing. Check for [dial drift](guard.md#try-turning-the-phone).
+Reuse those PETG parts with the [full TPU case](pixel_case.step) only
+after the trials. Keep the earlier working case.
 
-Scoop up the end of the folded loop near the charging port. Turn the loop to suit either hand. To remove the
-grip, keep the phone in the other palm, press into the notch, sweep right
-and lift the grip off by the loop. For [ultrawide photos](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#camera),
-fold the loop down toward USB or remove the grip.
+**To remove the grip**, support the screen in the other palm with the
+camera at the top. Raise the ring from the charging end. Press the
+[raised edge of the lower notch](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#remove&detail=1&plain=1)
+toward the phone, sweep right to the open padlock and let go. Lift the
+grip straight off by the ring. For [ultrawide photos](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#camera)
+fold the ring toward USB or remove the grip.
 
 ![On the XL. Folded toward USB, raised and just above the keyed socket.](guard.webp)
 
 [The first five minutes](finish.md) · [Check the two camera fields](camera.md) · [Under a sideways pull](pull.md) · [The new guard and key](guard.md) · [Can both hands use this grip?](handling.md) · [The new case and lower edge](case.md) · [First mount and its limits](mount.md) · [Compare six shapes and see the two hands](form.md) · [Earlier builds and physical observations](../pixel_11_pro_xl_case/README.md#verification-and-print-status) · [Phone measurements](../pixel_11_pro_xl/README.md)
 
-The grip needs to stay put under a pull, swivel completely around with
-one finger inside, and fold to go into a pocket. The whole grip should
-come off from the back with the phone still in the case. Leave a flat
-contact face. Charging is a secondary goal. A flat face alone tells us
-little about magnet strength or heat through several millimetres of plastic.
+The socket stays in the case. Its flat back may help with wireless charging.
+Magnetic hold, charging and heat through the plastic remain unverified.
 
 ![Support the screen in the other palm. Press the side of the notch and sweep right to the open padlock.](use.webp)
 

@@ -8,21 +8,21 @@ const tabs=Array.from($('steps').querySelectorAll('a'))
 const initial=[$('heading'),$('description'),$('note')].map(e=>e.textContent)
 const captions={
   back:initial,
-  printed:['The original projects 14.32 mm',
-    'The larger pins on the printed case work well. Switch cases without moving the camera to see the difference.',
-    'Tan is the printed design. Teal is the proposed change. Both pictures are renders.'],
-  loop:['Pull out, then lift',
-    'Hold the base. Hook the ridge on the loop, ease it away from the wall and lift the lid. Press the front closed until the loop catches.',
-    'The square shoulder, tapered keeper and both leaves of the loop match the printed parts.'],
+  printed:['Original hinges on the printed case',
+    'The original hinges extend 14.32 mm beyond the back wall. The closed case is 105.82 mm deep. Switch to the slimmer hinges to see the proposed 98.75 mm depth from the same angle.',
+    'Tan shows the printed design (E). Teal shows the unprinted revision. Both views are CAD renders.'],
+  loop:['How the front latch releases',
+    'Hold the base and pull the raised front loop away from the case. When the loop clears the small latch insert, lift the lid. Press the front closed until the loop catches again.',
+    'The latch insert (keeper) and flexible loop match the printed design.'],
   open:['Both halves rest flat',
     'Lay the lid down. Take the frame by the rim, clear of the lenses. The liners leave 154.4 × 74.4 × 59.4 mm between their flat faces.',
     'The glasses illustrate the space. The liner geometry comes from the printed S16 pair.'],
-  trial:['Keep both bearings together',
-    'Print this short strip flat as shown. After cooling, free the brim and strings. Close both ends together, then open flat several times.',
-    'Stop for binding, splitting, white roots or excessive play. This trial can’t show how the full panels warp.'],
-  plate:['One plate, one loose keeper',
-    'Leave the hinges together. The keeper at the side prints on its end. Slide its narrow end into the receiver with the ramp facing up.',
-    'Keep supports away from the captive bearings. Check the original 12 mm loop bridge before printing.']
+  trial:['Test both hinges on one strip',
+    'Print the strip flat as shown. Let it cool, then remove the brim and loose strands. Close both ends together, then open flat several times.',
+    'Stop if the pins bind or wobble, or if the plastic whitens or splits. This trial can’t show how the full panels warp.'],
+  plate:['Print the case open with the latch insert beside it',
+    'Keep both halves together. Print the small insert on the right on its side. Select Latch to see where it goes. Slide the narrow end into the front slot with the ramp facing up.',
+    'Leave supports off. Check the 12 mm span across the latch loop for sag before relying on the closure.']
 }
 const transform=(mesh,move)=>({points:mesh.points.map(move),faces:mesh.faces})
 const flat=p=>transform(p,([x,y,z])=>[x,91.6-y,69-z])
@@ -48,7 +48,7 @@ function start(m) {
   }
   let key='back',end=false
   const comparing=()=>key==='back'||key==='printed'
-  const view=linkView({name:'Sunglasses case E',caption:()=>captions[key][0],
+  const view=linkView({name:'Sunglasses case with slimmer hinges',caption:()=>captions[key][0],
     fragment:()=>[key,new URLSearchParams(end?'side=1':'')],reset:()=>draw()})
   function draw(params,keep=false) {
     const [parts,file,eye,span,target,aspect=960/650]=end?
@@ -59,7 +59,7 @@ function start(m) {
     $('note').textContent=note
     $('angles').hidden=!comparing()
     $('angles').style.marginTop='14px'
-    $('switch').textContent=key==='printed'?'Show smaller hinges':'Show printed E'
+    $('switch').textContent=key==='printed'?'Show slimmer hinges':'Show original hinges'
     $('tip').textContent=end?'Look from behind':'Look along the hinge'
     for(const a of tabs){
       if(a.hash==='#'+key)a.setAttribute('aria-current','page')
@@ -95,5 +95,5 @@ fetch(new URL('sunglasses-e.json',import.meta.url)).then(async response=>{
   for(const id of ['steps','share','angles','tools'])$(id).hidden=true
   document.querySelector('canvas').hidden=true
   $('poster').hidden=false
-  $('hint').textContent='Still views · step files below'
+  $('hint').textContent='Still images · STEP and STL files below'
 })

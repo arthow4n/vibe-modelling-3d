@@ -1,4 +1,4 @@
-# What keeps it shut?
+# How the two-thumb sunglasses case stays shut
 
 [Hold the case](handling.md) · [See the shell](alternate.md) · [CAD](shell.py)
 

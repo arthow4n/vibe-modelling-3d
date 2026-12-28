@@ -1,11 +1,12 @@
-# Let the finger rest on the cover
+# Keeping the index finger off the Pixel grip release dial
 
 [Pixel case](README.md) · [Earlier hand study](handling.md) · [Why the band needs a stop](case.md)
 
-Raise the loop. Press the notch near the charging end, sweep it to
-the open padlock and lift the loop straight off. The loop can swivel
-without turning the lock. The camera end now stays still under the
-index finger.
+While holding the phone by its rotating ring, the index finger could
+press the exposed dial and unlock the grip by accident. A fixed guard
+now covers the camera end of the dial. The lower notch remains accessible
+for deliberate release. These checks use CAD and posed hands. The revised
+grip has yet to be printed.
 
 ![Rear and finger views. Left, the first fully moving disc. Right, the upper part stays still.](shelter.webp)
 

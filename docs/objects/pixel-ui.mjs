@@ -5,7 +5,7 @@ import {scenes} from './pixel.mjs'
 const $=id=>document.getElementById(id)
 const tabs=Array.from($('steps').children)
 const pages={
-  case:{at:1,buttons:[['Folded',0],['Raised',1],['Lifted off',3],['Bare',2]]},
+  case:{at:1,buttons:[['Folded',0],['Raised',1],['Lifted off',3],['Case only',2]]},
   hold:{at:0,buttons:[['Right hand',0],['Left hand',1]]},
   scoop:{at:0,range:[-15,88,'Lift the loop'],buttons:[['Reach',-15],['Catch edge',0],['Raised',88]]},
   remove:{at:0,range:[-25,40,'Release'],buttons:[['Reach',-25],['Press',0],['Sweep right',40]]},
@@ -13,7 +13,7 @@ const pages={
   refit:{at:0,range:[-25,40,'Reattach'],buttons:[['Aligned',-25],['Press',0],['Sweep left',40]]},
   camera:{at:0,range:[-81,81,'Fold the loop'],variants:['0.5× ultrawide','1× wide'],
     buttons:[['Toward USB',-81],['Upright',0],['Toward camera',81]]},
-  lock:{at:40,range:[0,40,'Try to turn'],variants:['Pull out','Tip it','Press in'],
+  lock:{at:40,range:[0,40,'Try to turn'],variants:['Pull straight','Pull at an angle','Press in'],
     buttons:[['Start',0],['Try 8°',8],['Try 40°',40]]}
 }
 function number(p,key,min,max,defaultValue){
@@ -25,31 +25,31 @@ const tag=(b,active)=>b.setAttribute('aria-pressed',String(active))
 const labelAngle=t=>Math.abs(t)+'°'+(t<0?' toward USB':t>0?' toward camera':' · upright')
 
 function describe({key,at,detail,variant,angle,plain},shot){
-  const grip='Hand positions are illustrated. Check the real fit between adjacent fingers and whether the dial stays put.'
+  const grip='These are posed hands. Comfort and accidental release still need testing on a print.'
   const showHand=detail?'Show hands':'See the notch'
   if(key==='case')return {
-    heading:['Fold it toward USB','Turn the loop to suit your hand','Leave the socket in place','Take the grip off in one piece'][at],
+    heading:['Fold the ring toward USB','Swivel the ring without turning the dial','The socket stays in the case','Remove the grip in one piece'][at],
     text:['Push the loop down toward the charging end to pack it away. Lift at the part that overhangs the disc.',
-      'Slip a finger through the band and swivel it either way. Only the centre turns with the band.',
-      'The socket stays flush with the surrounding back. Its windows are open. Check for lint before putting the grip back.',
+      'Slip a finger through the 24 mm opening. Move the slider to turn the ring and its centre while the release dial stays still.',
+      'The mounting socket sits flush with the back. Its slots stay open. Check for lint before putting the grip back.',
       'Raise the loop first. Press and turn the lower notch, then lift away. The handset stays covered.'][at],
     note:['The projection can vary from 10 to 17 mm with play in the hinge. Shown pressed flat. Check pocket comfort.',
-      'The base is 53 mm across on an 81 mm case. This is an unprinted design. Try the grip off the phone first.',
+      'The base is 53 mm across on an 81 mm case. Test the lock off the phone before relying on it.',
       'The back is 4 mm thick. A flat face alone cannot tell us whether wireless charging will work.',
       'The dial, cover, swivel and hoop print together in PETG. Check the supports and free the joint before use.'][at],
     detail:detail?'See the back':'Edge view',
-    next:at===0?['scoop','Lift with a fingertip']:at===1?['hold','Put a hand on it']:['remove','See both hands'],
+    next:at===0?['scoop','Lift with a fingertip']:at===1?['hold','Compare hand positions']:['remove','See both hands'],
     action:at===1?angle+'°':''
   }
   if(key==='hold')return {
-    heading:detail?'How far can the thumb reach?':'Rest on the fixed cover',
+    heading:detail?'How far can the thumb reach?':'Where the index finger rests',
     text:detail?'The thumb reaches across the middle of the display in this grip. Check whether you can still reach the keys.':
-      'Keep the middle finger through the loop. The index finger rests over the teal cover, clear of the orange control.',
+      'With the middle finger through the ring, the index finger lies over the fixed teal guard. In this pose it clears the orange dial by 1.44 mm.',
     note:grip,detail:detail?'Behind the phone':'Screen side',next:['scoop','How to lift it'],
     action:(at?'Left':'Right')+' hand · '+(detail?'screen':'back')
   }
   if(key==='scoop')return {
-    heading:at<=0?'Start at the rounded end':'Roll the fingertip up',
+    heading:at<=0?'Lift the ring at the charging end':'Roll the fingertip up',
     text:at<=0?'Lay the screen across the other palm. Slide one fingertip in from the charging end.':'Follow the end of the band as it comes up. Let go once the finger opening is clear.',
     note:'Proposed lift. A broad pad can push the loop down instead. Check for enough purchase with a short nail.',
     detail:detail?'See the edge':'Both hands',next:['hold','Slip a finger through'],
@@ -58,30 +58,31 @@ function describe({key,at,detail,variant,angle,plain},shot){
   if(key==='remove'||key==='refit'){
     const back=key==='refit'
     return {
-      heading:back?at===40?'Pull gently to seat the lugs':'Sweep back to the closed padlock':
+      heading:back?at===40?'Pull gently to seat the locking tabs':'Sweep back to the closed padlock':
         at<0?'Support the screen':at<40?'Press in and sweep right':'Stop at the open padlock',
       text:back?at===40?'The notch is back at the bottom. Let go, then pull up gently. There is no spring or click.':
         'Lower the grip with the two lines pointing toward the camera. Start at the open padlock. Press and slide left.':
         at===40?'Lift your fingertip off the control. Put the finger through the loop for the next step.':
         'Rest the screen on the other palm. With the loop up, press the side of the notch toward the phone and move right.',
-      note:plain?'Look for the raised edge around the notch. Match it to a padlock. The mark above the hinge stays still.':
-        detail?'Orange turns. The teal cover keeps its direction. Try the same movement in one colour.':
+      note:plain?(back?'Sweep the raised notch left to the closed padlock. The mark above the hinge stays still.':
+        'Sweep the raised notch right to the open padlock. Release the dial before lifting the grip.'):
+        detail?'The orange dial turns under the fixed teal guard. Try finding the raised notch in one colour as it would print.':
         'Posed hands. A grip just under the corner let the phone tip in the calculation. Spread the support across the screen.',
       detail:showHand,next:back?['lock','Look inside']:['lift','Next · lift it off'],
       action:at<-5?'Approach':at===-5?'Touch':at<=0?((at+5)/5).toFixed(1)+' mm press':at+'° '+(back?'left':'right')
     }
   }
   if(key==='lift')return {
-    heading:at<0?'Change to a hook':'Lift straight off',
+    heading:at<0?'Hook a finger through the ring':'Lift straight off',
     text:'Slide a finger through the opening, then lift the whole base away. Keep supporting the phone.',
     detail:detail?'Show hands':'See the socket',next:['refit','Next · put it back'],
-    note:'The grip is already unlocked here. Turn the control fully to its stop if a lug catches. Avoid levering against the case.',
+    note:'The grip is already unlocked here. Turn the dial fully to its stop if a locking tab catches. Avoid levering against the case.',
     action:at<0?'Reaching':at===0?'Finger through':at+' mm lift'
   }
   if(key==='camera'){
     const intrusion=(1-shot.photo.top)*100
     return {
-      heading:intrusion?'The loop enters the frame':'The loop clears this view',
+      heading:intrusion?'The ring enters the projected photo':'The ring clears this projection',
       text:intrusion?'Look along the bottom of the picture. Fold the loop toward the charging port or remove it for ultrawide shots.':
         'Compare both lenses with the band up. Check the saved photo with and without the grip.',
       note:'Illustrated test card. The dark shape is the loop projected from the estimated lens position. A real camera can blur, crop or correct the image.',
@@ -90,12 +91,12 @@ function describe({key,at,detail,variant,angle,plain},shot){
   }
   const moving=shot.turn===at
   return {
-    heading:!moving?(variant?'The far lug meets a ramp':'The square step stops the turn'):
-      at>=36?'The lugs line up with the exits':variant===2?'The lugs pass below the steps':'A little movement before the stop',
-    text:!moving?(variant?'One edge tips under its step. Hold that tilt and the opposite lug catches near 6°.':'An outward pull seats the lugs against the ledges. Try the same turn with the dial pressed in.'):
-      variant===2?'Press 1 mm to leave space over all four lugs. The orange dial can now turn the full 40°.':'Try a full 40° turn. Then compare a sideways pull with a finger pressing the dial into the phone.',
-    note:'View from inside with the back disc removed. The cuts follow two lugs. Turns stop at sampled clear positions. Force, wear and accidental release still need testing.',
-    action:at+'°'+(!moving?' → '+shot.turn+'° shown':''),
+    heading:!moving?(variant?'The opposite tab hits a ramp':'The square step stops the turn'):
+      at>=36?'The tabs line up with the slots':variant===2?'The tabs pass below the stops':'A little movement before the stop',
+    text:!moving?(variant?'One tab tips under its stop, but the opposite tab hits a ramp at about 6°. Press straight in to compare.':'Pulling the ring seats four locking tabs under ledges in the socket. A stop blocks the turn. Compare with the dial pressed in.'):
+      variant===2?'Pressing the dial 1 mm toward the phone clears all four locking tabs. Turn the dial 40° to line them up with the slots.':'Try a full 40° turn. Then compare a sideways pull with a finger pressing the dial into the phone.',
+    note:'In these two sections, orange tabs move inside the teal socket. The model stops at the last clear angle sampled. Force, wear and accidental release still need physical tests.',
+    action:moving?at+'°':'Tried '+at+'° · stopped at '+shot.turn+'°',
     next:['remove&detail=1','See the outside']
   }
 }

@@ -9,18 +9,18 @@ const defaults={case:0,open:0,reach:0,fit:127,inside:0}
 const limits={case:0,open:100,reach:3,fit:180,inside:3}
 const descriptions={
   case:[$('heading').textContent,$('description').textContent,$('note').textContent],
-  open:['Press first, then lift',
-    'Press the three lines with your thumb. Keep hold of both halves as the hood slides past the catch. Lift until you can see the bristles.',
-    'Illustrated motion with one reference pair of hands. The press travels about 1.4 mm in a beam estimate. The lift and the poses are prescribed.'],
-  reach:['Take either item',
-    'Set the hood on its closed end. Choose an item below to see how to take it from the cup.',
+  open:['Press the release before lifting',
+    'Brace the cup with your index finger and press the ridged button with your thumb. Hold it in while your other hand lifts the cover past the latch.',
+    'The hands follow a preset path for one hand size. A bending calculation estimates about 1.4 mm of button travel. This cannot tell us how the grip will feel.'],
+  reach:['Removing the brush or toothpaste',
+    'Choose the brush or toothpaste to see where to grip it and how to steady the cup.',
     'The brush and full tube are approximate. A very short or rolled-up tube will sit deeper.'],
-  fit:['Angle the flat seal',
-    'Look down through the hood. The dot marks the closest point on the flat seal. Turn it to miss the wall and the four catches.',
-    'The dashed circle shows the cap below. This checks a 2 mm thick seal passing the hood mouth with both items centred. Other sections can have less room.'],
-  inside:['Soft where the load lands',
-    'The round sleeve steadies the brush. Four soft fingers guide the tube just above the cap so the lid can pass between them.',
-    'Shells hidden. Estimated flex around a 40 mm shoulder and a 30 mm brush. Turn the case over to see where each item can go if it slips.']
+  fit:['Turn the sealed end of the tube',
+    'Look down through the cover. The orange bar is the flat sealed end of the toothpaste tube. Rotate it to clear the wall and four catches. The dot marks the closest point.',
+    'The dashed circle marks the cap below. This checks a 2 mm thick seal at the opening with both items centred. Clearance can be smaller farther inside.'],
+  inside:['How the flexible insert holds both items',
+    'The round sleeve steadies the brush. Four flexible tabs grip the toothpaste above its cap so the cap can slide between them.',
+    'Shells hidden. Estimated flex around a 40 mm tube shoulder and a 30 mm handle. Turn the case over to see where each item can go if it slips.']
 }
 
 let view,build,key='case',value=0,travel=0,wide=false,marker=null,rear=false,down=null
@@ -90,21 +90,21 @@ function draw({keep=false,angle=null}={}) {
   }
   const scene=build(key,value,travel)
   if(key==='inside') {
-    $('heading').textContent=[descriptions.inside[0],'The insert lifts out','Still in the guide','Clear of the guide'][value]
+    $('heading').textContent=[descriptions.inside[0],'The insert lifts out for cleaning','A full tube stays between the tabs','A shorter tube can slip free'][value]
     $('description').textContent=[descriptions.inside[1],
       'The brush sleeve is on the right. Three openings under the raised tube seat let rinse water out.',
-      'Upside down, a 160 mm tube can slide 28 mm to the soft pad. About 6 mm of the cap is still inside the fingers.',
-      'With a 145 mm tube, the cap could end up 9 mm clear of the fingers. It can tip sideways or come back down crooked.'][value]
+      'Upside down, a 160 mm tube can slide 28 mm to the soft pad. About 6 mm of the cap remains between the tabs.',
+      'With a 145 mm tube, the cap could end up 9 mm clear of the tabs. It can tip sideways or come back down crooked.'][value]
     $('note').textContent=value>=2?'Both items shown at the end of a straight slide. The outer case is hidden. Real slip, tilt and impact depend on the fit.':
       value===1?'The insert is one flexible print. Its foot tucks under three small clips in the cup.':descriptions.inside[2]
   }
   if(key==='reach') {
     const take=value===1||value===2
     $('removal').hidden=!take
-    $('heading').textContent=[descriptions.reach[0],'Above the switch','Steady the cup','Two separate seats'][value]
+    $('heading').textContent=[descriptions.reach[0],'Grip the brush above its switch','Hold the cup while lifting the toothpaste','Separate sockets for the cap and handle'][value]
     $('description').textContent=[descriptions.reach[1],
       'Rest the cup on the counter. Lift the handle along the sleeve. Brace the cup if it starts to move.',
-      'Keep the cup raised in one hand. Grip the tube just below the flat seal and pull up to free the cap.',
+      'Hold the cup in one hand. Grasp the tube below its flat sealed end and lift until the cap clears the flexible tabs.',
       'Put the closed cap on the left and the handle on the right. To clean, empty the cup and pull up on the round sleeve.'][value]
     $('note').textContent=take?'Posed reach and lift. The tube, switch and brush are approximate. Effort depends on grip, fit and moisture.':descriptions.reach[2]
     $('pickup').value=travel
@@ -115,11 +115,11 @@ function draw({keep=false,angle=null}={}) {
     const {press,lift}=stroke(value)
     $('stroke').value=value
     $('lift').textContent=value<0?'Reaching':value<=12?(press*1.43).toFixed(1)+' mm press':Math.round(lift)+' mm lift'
-    $('heading').textContent=value<0?'Hold the lower cup':value<12?'Press first, then lift':value<36?'Keep the button in':value<98?'Lift past the brush':'Both items stay in the cup'
-    $('description').textContent=value<0?'Keep one hand on the short end. Wrap the other hand around the hood.':value<12?descriptions.open[1]:value<36?
-      'Move the hood straight up. Your other hand stays below the seam, away from the moving edge.':
-      value<98?'The catches have passed. Keep the hood in line with the brush until the bristles are clear.':
-      'Put the hood aside. At the sink, turn it over and stand it on its closed end.'
+    $('heading').textContent=value<0?'Hold the lower cup':value<12?descriptions.open[0]:value<36?'Hold the button in until the latch clears':value<98?'Lift past the brush':'Both items stay in the cup'
+    $('description').textContent=value<0?'Keep one hand on the short end. Wrap your other hand around the cover.':value<12?descriptions.open[1]:value<36?
+      'Lift the cover straight up. Keep the hand holding the cup below the seam, away from the moving edge.':
+      value<98?'The catches have passed. Keep the cover in line with the brush until the bristles are clear.':
+      'Stand the cover on its closed end. The short cup now serves as a toothbrush and toothpaste holder.'
     $('reverse').textContent=rear?'See the front':'See the back'
     document.querySelectorAll('[data-position]').forEach(n=>highlight(n,+n.dataset.position===value))
     if(rear) {
@@ -189,7 +189,7 @@ async function share() {
   const url=location.href.split('#')[0]+cameraText()
   const what=key==='fit'?$('hint').textContent:$('heading').textContent
   const label=marker&&!$('pin').hidden?' · '+(marker.part||'mark')+' at '+marker.point.join(', ')+' mm':''
-  const text='Dental travel kit · '+what+label+'\n'+url
+  const text='Toothbrush and toothpaste travel case · '+what+label+'\n'+url
   history.replaceState(null,'',url)
   try {
     await navigator.clipboard.writeText(text)
@@ -248,7 +248,7 @@ const sections=[
   ['1.95 98.97L5.15 99.32V105.6L5.85 108H3.02L1.95 105.4',3.55,0,
     '2.21 mm of overlap','The line marks the edge to clear. Press the three ridges to move the spring to the right.'],
   ['5.096 98.883L8.311 99.062L8.648 105.331L9.42 108H6.72L5.442 105.304',6.9,0,
-    '0.94 mm clear here','With a 6 N press before lifting, the spring moves clear of the catch. Now lift the hood.'],
+    '0.94 mm clear here','With a 6 N press before lifting, the spring moves clear of the catch. The cover can now lift past it.'],
   ['3.109 98.955L6.313 99.268L6.389 105.546L7.01 108H4.3L3.187 105.385',4.76,.60,
     'Still caught by 1.05 mm','With 2 N of pull already on the catch, the same 6 N press can leave it hooked. Ease the pull and press again.']
 ]

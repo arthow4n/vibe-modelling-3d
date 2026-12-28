@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
-<title>Why the sink tray failed · Vibe modelling</title>
-<meta name="description" content="See the two hands, the square edges and the grip that fails before the drawer moves. Rejected dental case concept.">
+<title>Rejected slide-out travel case for a toothbrush and toothpaste</title>
+<meta name="description" content="A simplified calculation predicted the toothbrush tray would open. A detailed hand model showed the fingers and palm intersecting the case before the tray moved.">
 <link rel="stylesheet" href="../objects/review.css">
 <style>
 .diagrams{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -20,7 +20,7 @@
 .controls small{font-weight:550;letter-spacing:0;text-transform:none;font-size:.81rem}
 @media(max-width:1080px){.trial{grid-template-columns:1fr}.trial .controls{max-width:760px}}
 @media(max-width:620px){.diagrams{grid-template-columns:1fr}.diagrams .diagram{max-width:378px;width:100%}.diagram svg{max-height:302px}.cuts{display:flex;margin-bottom:8px}.diagram:not([data-current]){display:none}.diagram h3{display:none}.diagram svg{height:clamp(162px,26vh,225px)}.diagram figcaption{font-size:.85rem;padding-top:6px}.trial .controls>*{margin-top:8px}.trial .controls>:first-child{margin-top:0}.trial{gap:9px}.trial .controls label{font-size:.94rem}}
-#palm .diagram svg{width:100%;max-height:405px;background:#f3f0e9}
+#palm .diagram svg{width:100%;max-height:405px;background:#f3f0e9;overflow:hidden}
 #palm .diagram svg text{font-size:4.2px;font-weight:650;fill:#173c3e}
 #palm .study{grid-template-columns:1.55fr 1fr}
 #layers button{min-height:38px;font-size:.88rem}
@@ -36,10 +36,10 @@
 <main>
 <div class="preface">
   <div>
-    <span class="eyebrow">Dental travel kit · Rejected · Do not print</span>
-    <h1>Why the tray failed</h1>
+    <span class="eyebrow">Rejected before printing · Do not print</span>
+    <h1>Why the toothbrush drawer failed</h1>
   </div>
-  <p class="lede">The left hand has to pinch a narrow strip while the right reaches over a sharp rim. The drawer also needs a counter. The brush should stay put when the case opens upright or tilted.</p>
+  <p class="lede">This travel case would carry a toothbrush and toothpaste in a slide-out tray. A calculation using only fingertip pads suggested it could open. With both hands modelled, fingers intersect the tray before it moves. The drawer also needs a counter. The <a href="dental-cup.html">current upright case</a> uses a lift-off cover.</p>
 </div>
 <section class="hero" aria-label="Assembly">
   <figure>
@@ -68,29 +68,29 @@
       <button data-view="open">Open</button>
       <button data-view="empty">Empty</button>
       <button data-view="brush">Lift brush</button>
-      <button data-view="tube">Lift tube</button>
+      <button data-view="tube">Lift toothpaste</button>
     </nav>
     <div class="inline" id="layers" aria-label="Hand model">
-      <button id="surface" aria-pressed="true">Flesh</button>
+      <button id="surface" aria-pressed="true">Full hand</button>
       <button id="bars" aria-pressed="false">Contact shapes</button>
     </div>
-    <h2 id="view-title">Blocked before the first push</h2>
-    <p id="caption">The thumb and index reach across the case. The edge cuts into the palm under the little finger. Red marks triangles that cross the case. Switch layers to see why the simpler hand missed this.</p>
+    <h2 id="view-title">The grip is blocked before the tray moves</h2>
+    <p id="caption">The left hand must pinch a release strip against a post while the right pushes the tray from behind. Red marks where the modelled skin crosses the plastic. The simpler contact shapes miss the overlap under the right little finger.</p>
     <dl class="stat">
-      <div><dt>Index aim error, left</dt><dd>9.1 mm</dd></div>
-      <div><dt>Middle finger at wall, left</dt><dd>5.8 mm</dd></div>
-      <div><dt>Palm section, right</dt><dd>8.6 mm</dd></div>
+      <div><dt>Left index misses target by</dt><dd>9.1 mm</dd></div>
+      <div><dt>Left middle finger overlap</dt><dd>5.8 mm</dd></div>
+      <div><dt>Right palm overlap</dt><dd>8.6 mm</dd></div>
     </dl>
     <div class="inline">
-      <a class="button main" href="#palm">Cut through the palm ↓</a>
+      <a class="button main" href="#palm">Inspect the palm overlap ↓</a>
       <button id="save">Save case view as GLB</button>
     </div>
-    <p class="note">One fitted pose. The first two readings use <a href="../objects/myosim-license.txt">MyoSim 0.2.3</a> contact shapes. The last uses the continuous <a href="../objects/webxr-license.txt">WebXR surface</a> fitted to the same joints.</p>
+    <p class="note">One modelled pose. No one tried a physical print. The first two readings use <a href="../objects/myosim-license.txt">MyoSim 0.2.3</a> contact shapes. The last uses the continuous <a href="../objects/webxr-license.txt">WebXR surface</a> fitted to the same joints.</p>
   </div>
 </section>
 <section id="palm">
-  <span class="eyebrow">Right hand · Section at the back rim</span>
-  <h2>Where the corner meets the palm</h2>
+  <span class="eyebrow">Rejected toothbrush drawer · Right hand</span>
+  <h2>The back rim intersects the palm</h2>
   <div class="study">
     <figure class="diagram">
       <svg viewBox="37 -101 116 92" id="slice" role="img" aria-label="Section of the right palm intersecting the back rim. Red marks the shared area."></svg>
@@ -102,17 +102,17 @@
       <div class="choices"><button id="before">Before</button><button id="inside">At palm</button><button id="after">Beyond</button></div>
       <div class="result" id="reading" role="status">
         <h3 id="distance"></h3>
-        <p>Shared vertical length at the dashed line through the middle of the rear wall.</p>
+        <p>The dashed line measures how far the hand and rear wall overlap vertically.</p>
       </div>
-      <p>The edge catches the fleshy side of the palm. Even the thick part of the grip has to pass through plastic for this posture to work. A different finger position would change the numbers.</p>
+      <p>The simplified shape under the little finger clears the rim by about 0.1 mm. At the same pose, the continuous palm surface overlaps the wall by 8.6 mm at the marked section. Move the cut to see how quickly the overlap disappears on either side.</p>
       <p class="note">Each slice uses the 3D meshes above. The section measures a rigid overlap. It does not predict how much skin would compress.</p>
     </div>
   </div>
 </section>
 <section id="operate">
-  <span class="eyebrow">The discarded test</span>
-  <h2>Two round pads can give the wrong answer.</h2>
-  <p>Select “Full push” to see the release calculation succeed. It puts two pairs of pads exactly where the parts need them. There’s no palm to get in the way, no wrist to bend and no other finger to scrape the cut edge.</p>
+  <span class="eyebrow">Toothbrush drawer · Simplified calculation</span>
+  <h2>Why the simplified test predicted the tray would open</h2>
+  <p>The calculation places two pairs of fingertip pads exactly on the latch and push surfaces. Select “Full push” to see the tray move. The calculation omits the palms, wrists and neighbouring fingers that need room to reach those positions.</p>
   <div class="study trial">
     <div>
       <div class="choices cuts"><button id="cut-left" aria-pressed="true">1 · Pinch</button><button id="cut-back" aria-pressed="false">2 · Push</button></div>
@@ -157,12 +157,12 @@
   </div>
   <div class="article">
     <div>
-      <h3>A third grip</h3>
+      <h3>Changing grip to pull the tray out</h3>
       <p>The drawing also assumes a change of grip at 28 mm. That would ask the hand to hook another thin edge and support the tray. The next design should give each hand a broad, continuous surface and keep the brush upright.</p>
       <p><a href="#model" id="lip">See the change of grip ↑</a></p>
     </div>
     <div>
-      <h3>Why move the push?</h3>
+      <h3>Why pushing near the middle helps</h3>
       <p>The first version had a hook at one corner. A pull there twists the long tray into the sides. Moving the drive point during the design comparison changed the result.</p>
       <table>
         <thead><tr><th>Push from left</th><th>Binding cases</th><th>Over 7 N or bound</th></tr></thead>
@@ -176,7 +176,7 @@
     </div>
   </div>
   <details style="margin-top:24px">
-    <summary>What drives the figures?</summary>
+    <summary>Force and friction assumptions</summary>
     <p>Each change starts a fresh attempt. A planar beam calculation solves the squeeze force and tooth position with a 2.1 GPa modulus. A 0.6 mm allowance reduces the indicated sideways clearance. A negative value means the catch still obstructs travel.</p>
     <p>The push is compared with sliding resistance and the forces at diagonal guide contacts every 0.25 mm. The assumed weight is 3.7 N at 142 mm from the left. The calculation releases the pinch at 14 mm. Hand transfer and unloading are shown as separate poses. The model treats the cover and post as rigid and assumes the tray is supported level.</p>
     <p><a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/sink_kit">Geometry, tests and references ↗</a></p>
