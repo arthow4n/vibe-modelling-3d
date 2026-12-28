@@ -1,0 +1,37 @@
+# A detachable grip for the Pixel 11 Pro XL
+
+**Form study · no print files yet.** Keep the working hinge and covered keys.
+The first change is to move the release out from under the ring. Even with
+more room for the pads, pinching the release can put the other three fingers
+right through the hand holding the phone.
+
+[Compare six shapes and see the obstruction](form.md) · [Earlier builds and physical observations](../pixel_11_pro_xl_case/README.md#verification-and-print-status) · [Phone measurements](../pixel_11_pro_xl/README.md)
+
+![Six sketches on the same handset, from a simple strap to a bare hinge](choices.webp)
+
+The grip needs to stay put under a pull, swivel completely around with
+one finger inside, and fold to go into a pocket. The whole grip should
+come off from the back with the phone still in the case. Leave a flat
+contact face. Charging is a secondary goal. A flat face alone tells us
+little about magnet strength or heat through several millimetres of plastic.
+
+## What to preserve
+
+- The [phone](../pixel_11_pro_xl/README.md) is 76.5 × 162.7 × 8.5 mm and
+  [226 g](https://support.google.com/pixelphone/answer/7158570?hl=en-GB).
+  Treat the camera, openings and key positions as estimates. The reference
+  missed openings at **both** ends before correction. One end gauge
+  subsequently fit. Which one is unknown.
+- The [printed shell and hinge](../pixel_11_pro_xl_case/notes/captive.md)
+  had usable buttons and a working captive hoop. Preserve those advantages,
+  tighten the camera opening carefully and protect the screen. All three
+  temporary port supports were too difficult to remove.
+- The earlier [V6 test](../pixel_11_pro_xl_case/README.md#earlier-print-evidence)
+  could fall apart even with nominal bump interference. The [V9 test](../pixel_11_pro_xl_case/README.md#v9-petg-trial--2026-12-19)
+  felt strong with **both pieces in PETG**. Neither report qualifies a
+  flexible socket. Aim for broad rigid bearing faces, a covered joint,
+  positive stops and an independent rotary release. Avoid relying on spring
+  force, friction, a tool or a second catch.
+
+OpenAI Codex Cloud · GPT-6 · reasoning effort unknown. Earlier attribution
+and physical reports stay with the [original case](../pixel_11_pro_xl_case/README.md).
