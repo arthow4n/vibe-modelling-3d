@@ -5,6 +5,7 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
+
 from physical_analysis.statics import PointContact, PointLoad, equilibrium
 
 ROOT = Path(__file__).parent
@@ -56,7 +57,7 @@ if __name__ == "__main__":
     pinch()
     for gap in (0.65, 0.90, 1.20):
         for deg in (0, -30, 30):
-            trial("cup", gap, (2, 0, 84), 4.1, deg)
+            trial("cup", gap, (2, 1, 100), 4.2, deg)
         trial("hood", gap, (0, 0, 177), 1.6)
         trial("handle", gap, (20.4, 5.6, 95), 1.35)
-        trial("paste", gap, (-18, -1.6, 95), 4.0)
+        trial("paste", gap, (-18.3, -1.65, 148), 4.0)

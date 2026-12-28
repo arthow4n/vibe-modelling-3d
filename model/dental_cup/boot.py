@@ -1,14 +1,14 @@
-"""One lift-out handle guide with soft cap seat, plus one crown pad."""
+"""Lift-out handle and tube guides, plus one crown pad."""
 
 from functools import cache
 from math import cos, radians, sin
 
 import cadquery as cq
-from model.tpu_damping_box.l20_standard import CORE, PITCH, SKIN, TIE, TOTAL, floor_void
-
 from cup import D, R, W, box, rounded_wire
 
-TOOTH = (-18.0, -1.6)
+from model.tpu_damping_box.l20_standard import CORE, PITCH, SKIN, TIE, TOTAL, floor_void
+
+TOOTH = (-18.3, -1.65)
 ORIGIN = (22.0, 7.3)
 DX, DY = -1.50, -1.7
 BORE = 15.85
@@ -16,11 +16,25 @@ TOP = 94.0
 OUT = BORE + TOTAL
 EDGE = 5.52
 FLARE = 0.91
-LIFT = 34.0
+LIFT = 70.0
 SPLIT = 66.0
 # z above root, bore radius, outer radius. Same sections as seat.py.
 HANDLE = [(0, BORE, OUT), (22, 13.9, 15.8), (23.8, 13.9, 15.8), (28, 16.0, 17.55)]
-CAP = [(0, 16.85, 18.55), (10.8, 14.45, 16.15), (11.8, 14.45, 16.15), (16.6, 18.4, 20.1)]
+# First 2.4 mm guide the bottom edge down to the annular landing.
+SILL = 2.4
+TUBE = [
+    (0, 17.55, 19.92),
+    (4, 17.76, 20.52),
+    (10.6, 19.23, 22.13),
+    (19.6, 18.55, 21.45),
+    (25.6, 17.30, 19.70),
+    (27.5, 16.98, 19.32),
+    (28, 16.94, 19.3),
+    (28.6, 17.04, 19.39),
+    (31.5, 18.75, 20.45),
+]
+ARC = 32
+CENTERS = (57, 125, 237, 305)
 
 
 def centre(z):
@@ -145,44 +159,54 @@ def sleeve():
     return part.cut(socket).cut(wall_air()).union(guides())
 
 
-def stand():
+def stand(count=3, half_width=8.0, peak=33.0):
     """Open under the cap so a rinsed insert can empty on either side."""
     x, y = TOOTH
     z = TOTAL + LIFT
     profile = [
         (14.2, TOTAL - 0.2),
         (16.0, TOTAL - 0.2),
-        (16.0, z - 5.8),
-        (18.65, z - 2.0),
-        (18.65, z),
+        (16.0, z - 7.5),
+        (19.2, z - 1.65),
+        (20, z + SILL),
+        (17.55, z + SILL),
+        (14.1, z),
         (11.2, z),
         (11.2, z - 1.6),
-        (14.2, z - 5.8),
+        (14.2, z - 7.5),
     ]
     bell = cq.Workplane("XZ", origin=(x, y, 0)).polyline(profile).close().revolve()
+    r = half_width
+    h = peak - 1.25 * r
     window = (
         cq.Workplane("XZ", origin=(x, y + 21, 0))
-        .polyline([(-9, 0), (9, 0), (9, 16), (0, 26), (-9, 16)])
+        .polyline([(-r, 0), (r, 0), (r, h), (0, peak), (-r, h)])
         .close()
-        .extrude(42)
+        .extrude(21)
     )
-    return bell.cut(window.edges("|Y").fillet(2.5))
+    # Shorten the unsupported span at the top of each window. A 3.2 mm
+    # round there attracted supports inside the post.
+    window = window.edges("|Y").filter(lambda e: e.Center().z < h + 1).fillet(3.2)
+    window = window.edges("|Y").filter(lambda e: e.Center().z > peak - 0.01).fillet(1.05)
+    for i in range(count):
+        bell = bell.cut(window.rotate((x, y, 0), (x, y, 1), i * 360 / count))
+    return bell
 
 
 def seat():
+    """Relieve the lid and hinge. Guide the tube above the closure."""
     x, y = TOOTH
-    profile = (
-        [(a, TOTAL + z) for z, a, b in CAP[:1]]
-        + [(a, TOTAL + z - 0.15) for z, a, b in CAP[:1]]
-        + [(b, TOTAL + z - 0.15) for z, a, b in CAP[:1]]
-        + [(b, TOTAL + z) for z, a, b in CAP]
-        + [(a, TOTAL + z) for z, a, b in CAP[:0:-1]]
-    )
-    tooth = cq.Workplane("XZ", origin=(x, y, 0)).polyline(profile).close().revolve(45)
-    tooth = tooth.edges(">Z").fillet(0.48).translate((0, 0, LIFT))
+    base = TOTAL + LIFT + SILL
+    _, lo, hi = TUBE[0]
+    profile = [(lo, base), (lo, base - 0.16), (hi, base - 0.16)]
+    profile.extend((outer, base + z) for z, _, outer in TUBE)
+    profile.extend((inner, base + z) for z, inner, _ in TUBE[:0:-1])
+    # In the XZ workplane positive revolve goes clockwise from +X.
+    tooth = cq.Workplane("XZ", origin=(x, y, 0)).polyline(profile).close().revolve(ARC)
+    tooth = tooth.edges(">Z").fillet(0.61).val()
     return cq.Workplane(
         obj=cq.Compound.makeCompound(
-            [tooth.val().rotate((x, y, 0), (x, y, 1), i * 60 + 7.5) for i in range(6)]
+            [tooth.rotate((x, y, 0), (x, y, 1), a + ARC / 2) for a in CENTERS]
         )
     )
 

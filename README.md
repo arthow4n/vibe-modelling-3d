@@ -13,7 +13,7 @@ design, tests it and brings back the views, files and recommendation.
 [Press and lift](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#open) ·
 [Take the tube](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#reach&at=2) ·
 [Why the catch can bind](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#release) ·
-[10 g grip trial and kit files](model/dental_cup/print.md)
+[13 g grip trial and kit files](model/dental_cup/print.md)
 
 **Sunglasses.** Keep the same liner space and trim nearly 10 mm off the packed depth. Keep using the printed box for now.
 [Open the lid](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open&at=39) ·

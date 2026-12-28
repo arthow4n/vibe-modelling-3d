@@ -1,4 +1,4 @@
-"""One curved TPU finger under a rigid cap. Linear sensitivity, mm/N/MPa."""
+"""One curved TPU finger under a rigid surface. Linear sensitivity, mm/N/MPa."""
 
 import subprocess
 import tempfile
@@ -7,10 +7,9 @@ from math import ceil, radians
 from pathlib import Path
 
 import numpy as np
-from scipy.optimize import nnls
-
-from boot import CAP, HANDLE
+from boot import ARC, HANDLE, SILL, TUBE
 from lap import prepare, step
+from scipy.optimize import nnls
 
 
 def petal(section, degrees, h):
@@ -81,17 +80,18 @@ def flexibility(nodes, elements, surface, radii=(14.75, 15, 15.5, 16), count=6):
         assert np.max(abs(C - C.T)) < 1e-7
         responses = []
         extra = set()
+        L = np.linalg.cholesky(C)
         for radius in radii:
-            if radius >= r[z == 0].min():
+            profile = radius(z) if callable(radius) else np.full_like(r, radius)
+            if np.any(profile[z == 0] >= r[z == 0]):
                 responses.append([np.nan, np.nan])  # cannot enter at root
                 continue
-            if radius <= r.min():
+            if np.all(profile <= r):
                 responses.append([0.0, 0.0])
                 continue
-            rhs = radius - r[selected]
+            rhs = profile[selected] - r[selected]
             # Unilateral radial contact. Cholesky turns the convex
             # complementary energy minimum into nonnegative least squares.
-            L = np.linalg.cholesky(C)
             f, _ = nnls(L.T, np.linalg.solve(L, rhs))
             assert np.max(np.abs(np.minimum(C @ f - rhs, f))) < 1e-5
             shift = np.zeros(len(W))
@@ -99,7 +99,7 @@ def flexibility(nodes, elements, surface, radii=(14.75, 15, 15.5, 16), count=6):
             delta = np.sum(
                 (shift.reshape(-1, 3)[n.astype(int), :2] * np.stack([c, s], axis=1)), axis=1
             )
-            extra.update(np.where((r + delta < radius - 1e-4) & (z > 0))[0])
+            extra.update(np.where((r + delta < profile - 1e-4) & (z > 0))[0])
             responses.append([sum(f) * count, max(delta)])
 
         if not extra:
@@ -108,12 +108,67 @@ def flexibility(nodes, elements, surface, radii=(14.75, 15, 15.5, 16), count=6):
     raise ValueError("Contact unresolved")
 
 
+def tube(width, cap, height, lift):
+    """Rigid round envelope. Shift the shoulder up as the tube comes out."""
+    r, top = cap / 2, width / 2
+
+    def profile(z):
+        return np.interp(
+            z + SILL - lift,
+            [
+                -50,
+                -0.01,
+                0,
+                0.6,
+                1.5,
+                height - 2,
+                height - 1,
+                height,
+                height + 1,
+                height + 4,
+                height + 7,
+                80,
+            ],
+            [0, 0, r - 1.6, r - 0.3, r, r, r - 0.4, r - 1.6, r - 1, top - 1.1, top, top],
+        )
+
+    return profile
+
+
+def shoulder_grip():
+    sizes = [
+        (40, 30, 21),
+        (35, 30, 21),
+        (37, 30, 21),
+        (40, 30, 16),
+        (40, 30, 24),
+        (40, 32, 21),
+        (41, 32, 16),
+    ]
+    lifts = np.arange(0, 35, 0.5)
+    radii = [tube(*item, d) for item in sizes for d in lifts]
+    for h in [1.12, 0.88]:
+        result = flexibility(*petal(TUBE, ARC, h), radii, 4)
+        print(
+            "Shoulder",
+            h,
+            "tube width, cap diameter and height mm, peak N, tip mm, last loaded lift mm",
+        )
+        for item, case in zip(sizes, result.reshape(len(sizes), -1, 2)):
+            assert np.isfinite(case).all()
+            print(item, np.max(case, axis=0).round(3), np.max(lifts[case[:, 0] > 0.01], initial=0))
+        print("Full tube at whole mm lifts 0–10, force N, tip mm")
+        print(result[:21:2].round(3), flush=True)
+
+
 if __name__ == "__main__":
+    shoulder_grip()
+    previous = [(0, 16.85, 18.55), (10.8, 14.45, 16.15), (11.8, 14.45, 16.15), (16.6, 18.4, 20.1)]
     initial = [(0, 15.77, 17.87), (8.5, 14.55, 16.65), (10, 14.55, 16.65), (15, 19, 21)]
     short = [(0, 15.85, 17.85), (16, 13.55, 15.45), (17.8, 13.55, 15.45), (21.8, 15.95, 17.55)]
     for name, p, angle, count in [
         ("initial cap", initial, 45, 6),
-        ("cap", CAP, 45, 6),
+        ("previous cap", previous, 45, 6),
         ("four wide", short, 80, 4),
         ("handle", HANDLE, 50, 6),
     ]:

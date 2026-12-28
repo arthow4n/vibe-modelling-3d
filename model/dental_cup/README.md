@@ -8,14 +8,15 @@ with the other hand. Keep the cup upright or tilted. At the sink, stand the
 hood on its closed end. Both items stay within reach.
 
 **Start with [the two grips](print.md).** See how the real cap and handle fit
-before making the whole kit. Try the full-length shells empty before committing
-to the lining. One colour per plate.
+before making the whole kit. Try the full-length shells empty before investing
+in the lining. One colour per plate. About 197 g and 12 hours for the kit,
+excluding the sample.
 
 | Print order | STEP | STL | Orca estimate |
 | --- | --- | --- | --- |
-| 1 · TPU 95A sample | [Trial](seat_trial.step) | [Trial](seat_trial.stl) | 10 g · 1 h 29 |
+| 1 · TPU 95A sample | [Trial](seat_trial.step) | [Trial](seat_trial.stl) | 13 g · 1 h 52 |
 | 2 · PETG shells | [Cup and hood](dental_cup.step) | [Cup and hood](dental_cup.stl) | 141 g · 3 h 56 |
-| 3 · TPU 95A lining | [Insert and pad](cushions.step) | [Insert and pad](cushions.stl) | 46 g · 6 h 47 |
+| 3 · TPU 95A lining | [Insert and pad](cushions.step) | [Insert and pad](cushions.stl) | 56 g · 8 h 05 |
 
 [Print settings and checks](print.md#print-settings-and-actual-paths) · [Install and clean](print.md#install-remove-and-dry) · [Force and retention](release.md) · [Files and hashes](beds.json)
 
@@ -26,26 +27,24 @@ to the lining. One colour per plate.
 | ![Lower thumb on the pad](../../docs/images/dental/press.webp) | ![Index finger bracing opposite the pad](../../docs/images/dental/back.webp) | ![The light hood lifted clear](../../docs/images/dental/lift.webp) |
 
 This is a longer lift than the old tall cup. The reward is **50 mm of handle
-and 79 mm of full tube above the rim**. Let the bristles face the front, toward the
+and 115 mm of full tube above the rim**. Let the bristles face the front, toward the
 release. Take the handle above the switch. Try the tube **cap down** with its
 flat end diagonal. No need to fish for the cap at the bottom of a long shell.
 
 | Soft insert | Both items in place | Reach above the rim |
 | --- | --- | --- |
-| ![Six short fingers around the cap seat and a higher handle sleeve](../../docs/images/dental/insert.webp) | ![The cap in its seat with the handle next to the tube](../../docs/images/dental/inside.webp) | ![Tube seal and handle just above the cup](../../docs/images/dental/reach.webp) |
-
-[Compare three ways to hold the tube](packing.md). Turning the brush
-exposed a collision with one of the proposed roof stops. The study also
-looks at how a flip lid would leave the seat. The files above still use
-the first cap grip.
+| ![Four wide fingers around the tube and a round handle sleeve](../../docs/images/dental/insert.webp) | ![The cap in its seat with the handle next to the tube](../../docs/images/dental/inside.webp) | ![Tube seal and handle just above the cup](../../docs/images/dental/reach.webp) |
 
 The old [packed print](../dental_travel_case/notes/m1.md#full-box-print-feedback--2026-10-15)
 was loaded with the flat seal down. A [caddy in use](https://www.hsw.com.au/joseph-joseph-easystore-toothbrush-caddy-ecru/)
-shows a hand picking up the tube by the broad end. The important change for
-travel is that the six flexible fingers now have a firm cap to bear against.
-An unrestrained 160 mm tube could slide over 60 mm in a bag. A soft pad
-backs up the far end. How well the seat grips a real cap, especially with a
-hinge or a tapered edge, remains open.
+shows a hand picking up the tube by the broad end. Here you can align the
+seal while you can still see it. Four fingers guide the shoulder, leaving
+space around the flip lid.
+
+[Compare three seats](packing.md). Raising the tube limits a straight
+slide in a bag to about 28 mm for the measured length. The earlier seat
+allowed 64 mm. Roof stops could hit a turned brush. A [shorter tube](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#inside&at=3)
+can still come loose.
 
 ### Take something out
 
@@ -56,7 +55,7 @@ hinge or a tapered edge, remains open.
 [Extending the guide](lap.md) by 5 mm and reducing the play cut predicted
 rocking from 2.8° to 1.6° in one lift calculation. That left just 45 mm
 of soft tube sticking out. The first hand reached the narrow seal. A
-34 mm rise under the cap lets the fingers grip just below the seal. Keep the
+70 mm rise gives a choice of where to grip below the seal. Keep the
 cup raised for that pull. The lower wrist extends below the base. For the
 brush alone, set the cup down.
 
@@ -72,7 +71,7 @@ and sampled motion. They leave pressure, wet grip and variation open.
 [Try the shoulder close-up](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#release).
 A 6 N press can clear the lock or leave it hooked, depending on when
 you pull. [The force comparison](pickup.md) changed the brush grip and
-the flexible fingers on both seats. Wet, slippery toothpaste remains the
+the flexible guides on both seats. Wet, slippery toothpaste remains the
 harder pickup.
 
 ## What the model shows so far
@@ -84,7 +83,7 @@ harder pickup.
   The [printed M1](../dental_travel_case/notes/m1.md) also passed a rigid
   check and pulled apart by hand. The new [release and retention study](release.md)
   includes bending, early pull and the backstop.
-- The [four solids](review.py) total about 157 cm³. The prior [covered
+- The [four solids](review.py) total about 165 cm³. The prior [covered
   case](../dental_travel_case/rotary_covered_case.stl) and [uniform liner](../dental_travel_case_liner/rotary_l20_uniform_liner.stl)
   alone total about 265 cm³ by mesh volume. This saves material by
   concentrating the soft lining at the boot and end. The sides of the tube
@@ -95,7 +94,7 @@ harder pickup.
   separate deposition paths on the 50 mm layer from 26 to four and the
   slicer estimate from 6 h 10 min to 5 h 42 min. The skins are still 0.8 mm
   each around 0.4 mm air. The flexible fingers are solid. The final split sleeve and raised seat
-  bring the pair to an estimated 45.86 g and 6 h 47 min.
+  bring the pair to an estimated 55.77 g and 8 h 05 min.
 
 The images use the CAD exterior,
 approximate contents and [posed hands](form.md). They illustrate the action.

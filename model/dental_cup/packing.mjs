@@ -1,10 +1,11 @@
 // Sweep the full projection of the closed hood opening over the loaded kit.
 // The contents and illustrated seat shapes are approximate, in millimetres.
 import fs from 'node:fs'
-import {contents, jaws, scenes, unpack} from '../../docs/objects/dental-cup.mjs'
-import {crossings} from '../../examples/fit/hand-clearance.mjs'
+import {contents, jaws, scenes, seat, unpack} from '../../docs/objects/dental-cup.mjs'
+import {inspectSurface} from '../../examples/fit/hand-clearance.mjs'
 const file=new URL('../../docs/objects/dental-cup.json',import.meta.url)
-const show=scenes(unpack(JSON.parse(fs.readFileSync(file))))
+const meshes=unpack(JSON.parse(fs.readFileSync(file)))
+const show=scenes(meshes)
 const {abs,cos,sin,hypot,min,max}=Math
 const round=x=>+x.toFixed(3)
 
@@ -58,24 +59,53 @@ function world({mesh:m,shift}){
   if(!shift||shift.every(x=>x===0))return m
   return {points:m.points.map(p=>p.map((v,i)=>v+shift[i])),faces:m.faces}
 }
+const surfaces=new WeakMap()
 function check(a,b,d,plane){
-  const hits=crossings(world(a),world(b))
+  // Reuse the fixed shell on every frame. Build a fresh tree on the
+  // smaller part when both the contents and the lining have moved.
+  let fixed=world(b), moving=world(a)
+  if(surfaces.has(moving)||!surfaces.has(fixed)&&fixed!==meshes.base&&
+     fixed.faces.length>moving.faces.length)[fixed,moving]=[moving,fixed]
+  if(!surfaces.has(fixed))surfaces.set(fixed,inspectSurface(fixed))
+  const hits=surfaces.get(fixed).against(moving)
   if(hits.some(h=>plane===undefined||abs(h.point[2]-plane)>.01))
     throw Error([a.name,b.name,d,hits.length].join(' '))
 }
 
 for(const id of [1,2]){
   const travel=id===1?[0,2,15,40,65,84,86,86.6,87,87.6,88,92,102,125]:
-    [1,6,9,10,11,11.4,11.7,11.95,12,12.25,12.7,13,16,19,25,40,56,70,88,115,125]
+    [...Array.from({length:41},(_,i)=>i/4),11,15,20,24,27.8,29,30.4,31,33.9,37,43.8,46,56,70,88,115,125]
   for(const d of travel){
     const [base,boot,...p]=show('reach',id,d).parts.filter(p=>!['fibres','joint'].includes(p.name)&&!p.name.includes('hand'))
     for(const a of p){
       if(d!==0&&brush(a)!==(id===1))continue
-      check(a,boot,d,a.name==='cap'&&d===0?37.6:undefined)
+      check(a,boot,d,a.name==='cap'&&d===0?seat.z:undefined)
       check(a,base,d)
       for(const b of p)if(brush(b)!==brush(a))check(a,b,d)
     }
-    if([0,10,87.6,12.25].includes(d))check(boot,base,d,1.6)
+    if([0,1,6,10,87.6,27.8].includes(d))check(boot,base,d,1.6)
   }
   console.log(id===1?'brush':'tube',travel.length,'sampled positions clear apart from seating planes')
+}
+
+// Check the free-slip limit shown in both inverted views against the
+// hidden rigid shells too. Work in the same inverted coordinates.
+const invert=m=>({mesh:{faces:m.faces,points:m.points.map(([x,y,z])=>[x,-y,265-z])}})
+for(const id of [2,3]){
+  const [pad,boot,...items]=show('inside',id).parts
+  for(const a of items){
+    check(a,pad,id,265-seat.roof)
+    check(a,boot,id)
+    for(const b of items)if(!brush(a)&&brush(b))check(a,b,id)
+  }
+  for(const name of ['base','lid']){
+    const shell={name,...invert(meshes[name])}
+    for(const a of items)check(a,shell,id)
+  }
+  const cap=items.find(a=>a.name==='cap')
+  const lowest=max(...cap.mesh.points.map(p=>p[2]))
+  const highest=min(...boot.mesh.points.filter(p=>p[0]<2).map(p=>p[2]))
+  const overlap=round(lowest-highest)
+  if(id===2?overlap<6:overlap>=0)throw Error('Check inverted guidance')
+  console.log(id===2?'Full':'Short','tube at roof, cap overlap mm',overlap)
 }

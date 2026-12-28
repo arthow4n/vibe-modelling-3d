@@ -2,7 +2,7 @@
 
 [**Travel kit and print status**](README.md) · [Try packing the tube](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#fit)
 
-**Design study.** I'd move the tube up and put the soft fingers on the
+**Decision.** Move the tube up and put the soft fingers on the
 shoulder above its cap. All three sketches below use the same shell and
 160 mm tube. The distances show straight travel if the tube slips when
 you turn the case upside down. They assume a rigid, unfolded seal.
@@ -50,9 +50,46 @@ start. After a straight 27.8 mm slide the cap would still sit about 6 mm
 inside the guide. A shorter or folded tube can come free. A lid tab
 can still touch on a crooked pull.
 
-The slender legs in this sketch need a load check. A taller stand also
-raises the centre of mass and puts more of the tube next to the handle.
-Check both pickups again and compare the weight before committing to it.
+## Turn it upside down
+
+| [Full · 160 mm](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#inside&at=2) | [Short · 145 mm](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#inside&at=3) |
+| --- | --- |
+| <img src="../../docs/images/dental/inverted.webp" width="270" alt="The cap sits partly inside the four fingers"> | <img src="../../docs/images/dental/short.webp" width="270" alt="The cap can clear the seat by 9 mm"> |
+| 6.1 mm still inside | 8.9 mm clear of the seat |
+
+The [two views](packing.mjs) use the delivered contours with the hard shell
+hidden. Slide both items straight to the end pad with the seal at 127°.
+The slide is prescribed. A turned or leaning seal can hit the hard corner
+first. Keep the tube closed, and check its position on opening after travel.
+The four fingers leave about 1.9 mm around a centred 30 mm cap on the way out.
+A 1 mm tab leaves less than a millimetre. Try the [two samples](print.md)
+with the real contents before trusting a damp or crooked pull.
+
+## A firmer seat for 10 g more TPU
+
+[Stand comparison](riser.py) with the top edge pushed sideways in X or Y.
+The vertical comparison loads the annulus under the cap. A few newtons of
+downward pressure while loading are plausible. The narrow legs in the sketch
+could fold under that much.
+
+| Openings under the seat | Stand cm³ | Sideways mm/N, X and Y | Ideal axial buckling load |
+| --- | ---: | ---: | ---: |
+| Four tall | 8.87 | 8.31, 8.31 | 3.7 N |
+| Two low | 13.88 | 0.64, 1.02 | 50 N |
+| **Three low** | **13.41** | **0.86, 0.86** | **36 N** |
+
+Three low arches leave access for rinsing in more directions and similar
+support on both axes. With a 2.4 mm mesh target instead of 3.29 mm,
+both deflections changed by less than 1% and the first instability by 1%.
+CalculiX uses the [stand solid](boot.py), 26 MPa TPU, a clamped root and
+evenly shared nodal loads. Large motion, the air layer under the feet,
+print defects and impacts can all change the result. These are comparison
+values, not safe loads.
+
+The complete revision adds 9.91 g and about 78 minutes to the Orca
+estimate. Estimated loaded tipping angle drops from 15° to 13°.
+The gain is easier access, less free travel and a route for the lid.
+[Both pickup checks](pickup.md) still leave room for the other item.
 
 Original CAD studies and posed hands, OpenAI GPT-6 in Codex Cloud.
 [Hand model credits](form.md). No physical tests of these arrangements.

@@ -2,20 +2,20 @@
 
 [**Return to the kit**](README.md) · [See the parts in use](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#open) · [Reopened layouts and slicing record](beds.json)
 
-**Unprinted prototype.** Start with the two seats. A round 30 mm cap is
-a guess about the shape near the hinge. A 27 mm handle and a 30 mm handle
-can behave very differently in the same sleeve. This check costs about
-5% of the filament for the complete kit.
+**Unprinted prototype.** Try the two guides first. The shoulder above
+the cap may be narrow or tapered, and the lid can have a hinge. A 27 mm
+handle and a 30 mm handle will feel very different in the same sleeve.
+The trial uses about 7% of the filament for the kit.
 
-<img src="../../docs/images/dental/trial.webp" width="490" alt="The short cap seat on the left has a stop underneath. The taller brush sample on the right is open at both ends.">
+<img src="../../docs/images/dental/trial.webp" width="490" alt="The tube sample on the left has four wide fingers and an annular stop. The brush sample on the right has six fingers and a through hole.">
 
 | QIDI Q2C · one material per job | Primary | Matching mesh | Source | Orca 2.4.2 estimate |
 | --- | --- | --- | --- | --- |
-| 1 · Seat trial · TPU 95A | [STEP](seat_trial.step) | [STL](seat_trial.stl) | [Contact sections](seat_trial.py) | 10.03 g · 1 h 29 |
+| 1 · Seat trial · TPU 95A | [STEP](seat_trial.step) | [STL](seat_trial.stl) | [Contact sections](seat_trial.py) | 13.21 g · 1 h 52 |
 | 2 · Cup and hood · PETG | [STEP](dental_cup.step) | [STL](dental_cup.stl) | [Layout](dental_cup.py) · [Shells](cup.py) | 141.23 g · 3 h 56 |
-| 3 · Insert and end pad · TPU 95A | [STEP](cushions.step) | [STL](cushions.stl) | [Layout](cushions.py) · [Lining](boot.py) | 45.86 g · 6 h 47 |
+| 3 · Insert and end pad · TPU 95A | [STEP](cushions.step) | [STL](cushions.stl) | [Layout](cushions.py) · [Lining](boot.py) | 55.77 g · 8 h 05 |
 
-The full kit uses **jobs 2 and 3**. Together about 187 g and 10 h 43.
+The full kit uses **jobs 2 and 3**. Together about 197 g and 12 h 01.
 The estimated time often runs long on this printer. There is no measured
 correction here. All three are single plates. Centre each layout as a unit,
 in mm, with the supplied spacing and orientation. No purchased parts,
@@ -24,19 +24,22 @@ parts. Both hard halves print together in one colour.
 
 ## Which result changes the decision?
 
-1. **Before printing**, check the cap is round for the first 12 mm from
-   its closed face. A prominent hinge, wider skirt or shorter landing could
-   jam. The handle end must pass a 31.7 mm bore. Check for a flare.
-2. **Fit the two trial pieces.** Hold the solid bases. Press the closed
-   cap into the short one. Slide the tall one, fingers pointing toward
-   the head, up the handle from the butt. Put the narrowest part of the
-   grip roughly 85 mm from the butt. Try each over a towel, dry and
-   damp. Change tubes. A light sideways shake should leave both guided,
-   and each should come out with a straight pull on its ordinary grip.
-   If a cap catches or a finger folds, adjust the seat diameter or clear the
-   hinge before job 3. If an item slides freely, reduce the throat for its
-   actual diameter. Never force it past the switch or pull on the bristles.
-   These shortened supports have different compliance from the complete boot.
+1. **Before printing**, allow for any tab or hinge. The cap needs to pass
+   a 33.88 mm opening. The outside of a flat 30 mm lid can sit a little
+   higher on the tapered floor than the rounded one in the model. The
+   handle end must pass a 31.7 mm bore. Check for a flare.
+2. **Fit the two samples over a towel.** Put the closed tube into the
+   four wide fingers on the left. The cap should sit on the annulus. Pull
+   the tube out by its flats. Try straight and a little off centre.
+   The guide can be loose on a narrow shoulder. Reject it if it catches the
+   hinge, opens the lid, dents the tube or folds under it. Adjust the opening
+   for the actual closure if needed. Slide the six fingers on the right
+   up the handle from the butt, pointing toward the head. Put the narrowest
+   part of the grip about 85 mm from the butt. A gentle sideways shake
+   should leave the handle guided and a straight pull should free it.
+   Change the throat if it jams or rattles. Never force it past the switch
+   or pull on the bristles. Try both dry and damp. The shortened supports
+   have different compliance from the complete boot.
 3. **Try the empty shells.** Remove strings and any brim. Check both spring
    slots, the rounded ramp and both pairs of catches for burrs. Press the
    ridges and lower the hood, level either way round. Let go. Check the
@@ -108,13 +111,16 @@ See the **vertical sections** through the [root](notes/root.svg),
 [shoulder](notes/tooth.svg), [keeper](notes/keeper.svg) and [oval](notes/slot.svg).
 Check the stepped undersides even if the automatic support probe stays quiet.
 
-![Twin handle walls and both sets of separate fingers](notes/liner.svg)
+![Tops of the three openings, twin handle walls and four shoulder fingers](notes/liner.svg)
 
-Compare [the trial layer](notes/trial.svg), [short seat](notes/seat.svg)
-and [taller sample](notes/cuff.svg) with the full [cap](notes/cap.svg) and
+Compare [the trial layer](notes/trial.svg), [tube](notes/seat.svg)
+and [handle](notes/cuff.svg) with the full [shoulder](notes/cap.svg) and
 [handle](notes/finger.svg) cuts. The [upright barrel](notes/shell.svg)
 has two skins and intermittent ties. The [end pad](notes/floor.svg)
 bridges its core and turns solid at the [oval](notes/landing.svg).
+A 3.2 mm round at the top of each window under the tube drew tree supports
+inside the stand. Reducing the radius at just the [peaks](notes/arch.svg)
+to 1.05 mm removed the support request. Check for sag there.
 These are centreline and nominal width reconstructions. The red contour
 in a section is the delivered STL. Bonding, sag, local swelling and real
 surface texture remain open.
@@ -124,7 +130,7 @@ surface texture remain open.
 [Each bed](beds.json) records the source, profiles, STEP, STL and sliced
 plate hashes. Both solids on each STEP reopen as valid. Every edge in
 each binary STL has two opposite uses. Individual skin bounds and centres
-agree within 0.003 mm, signed volumes within 0.061%, including 15 enclosed
+agree within 0.003 mm, signed volumes within 0.062%, including 15 enclosed
 air pockets in the liner pair. This screens gross mismatch. The corresponding
 STLs were sliced in Orca. All three support probes were clear, with no
 reported notices.
@@ -133,27 +139,29 @@ reported notices.
 All three opened as single layouts in Linux OrcaSlicer 2.4.2 on Q2C 0.4,
 linear 0.003 mm and angular 0.50 with splitting off. The saved meshes
 retained paired edges and all 15 air spaces. The largest differences
-from STEP for a single surface were 0.0021 mm and 0.061% by volume.
+from STEP for a single surface were 0.0021 mm and 0.062% by volume.
 Other settings can give different triangles. If Orca reports a seam or
 tries to repair a piece, use the matching STL on a fresh plate.
 
 The [assembled beds](service.py) seat both ways. With assumed 140 g brush
-and 135 g tube at heights 98 and 112 mm, uniform 1.27 and 1.21 g/cm³ plastic
-and 5 mm allowed for the bevel, the loaded cup would tip at about 15° on
+and 135 g tube at heights 98 and 148 mm, uniform 1.27 and 1.21 g/cm³ plastic
+and 5 mm allowed for the bevel, the loaded cup would tip at about 13° on
 a non-slipping surface. For the hood on its crown, about 19°. Keep both away
 from the counter edge. A lateral tug, slick surface or a tight brush that
 lifts the base calls for the other hand.
 
 [Packed projections](packing.mjs) leave 2.42 mm at the tip of a 255 mm brush
 and over 6 mm sideways around the brush on a centred vertical lift. The
-modelled tube leaves about 3.5 mm to the hood. A 2 mm rectangular crimp
-gives 3.38 mm in the [packing view](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#fit).
-At 160 mm above the cap just 1.3° of lean can consume that room. Guide the
+modelled tube leaves about 3.3 mm to the hood. A 2 mm rectangular crimp
+gives 3.17 mm in the [packing view](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#fit).
+At 160 mm above the cap just 1.2° of lean can consume that room. Guide the
 hood the last part of the way. A folded seal, turned brush, wider tube or
 different cap can change the result. The illustrated seat recovery and
-35 withdrawal samples show no unexpected triangle crossings on the tested
+72 withdrawal samples show no unexpected triangle crossings on the tested
 skins. They exclude individual bristles and the joint ring during pickup,
-and allow contact at the seat and cup floors.
+and allow contact at the seat and cup floors. [Turn the case over](packing.md)
+for the full and short tube checks. The end pad is 27.8 mm above the full
+tube. With a turned seal the hard roof round can be closer.
 
 ### Reproduce from the root
 
@@ -173,6 +181,7 @@ for job in seat_trial cushions; do
 done
 uv run --locked python -m cad_inspection.exchange --mm .04 --fraction .002 "$d"/*.step
 ./execute.py --isolated "$d/service.py"
+./execute.py --isolated "$d/riser.py"  # CalculiX
 ./execute.py --isolated "$d/review.py"
 node "$d/packing.mjs"
 node "$d/hands.mjs"

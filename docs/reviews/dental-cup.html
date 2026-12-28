@@ -35,12 +35,12 @@
           <rect x="-43" y="-30" width="86" height="60" rx="19" fill="#146067"/>
           <rect x="-41.72" y="-28.72" width="83.44" height="57.44" rx="17.72" fill="#fffdf8"/>
           <g id="jaws"></g>
-          <circle cx="18.87" cy="3.76" r="5.5" fill="#d7e6df" stroke="#146067" stroke-width=".32"/>
-          <circle cx="-18" cy="-1.6" r="15" fill="none" stroke="#a28564" stroke-width=".3" stroke-dasharray="1 1"/>
+          <circle cx="18.3" cy="3.1" r="7.5" fill="#d7e6df" stroke="#146067" stroke-width=".32"/>
+          <circle cx="-18.3" cy="-1.65" r="15" fill="none" stroke="#a28564" stroke-width=".3" stroke-dasharray="1 1"/>
           <polygon id="seal" stroke-width=".45" stroke-linejoin="round"/>
           <circle id="near" r="2" fill="#fff" stroke-width=".95"/>
         </g>
-        <text x="18.87" y="7" text-anchor="middle">Neck</text>
+        <text x="18.3" y="8" text-anchor="middle">Neck</text>
         <text y="41" text-anchor="middle" class="plan-label">BUTTON SIDE</text>
       </svg>
       <div id="tools" class="tools" hidden>
@@ -93,7 +93,8 @@
           </div>
         </div>
         <div class="actions" id="liner" hidden>
-          <button data-item="0">Loaded</button><button data-item="1">Insert alone</button>
+          <button data-item="0">Loaded</button><button data-item="1">Insert</button>
+          <button data-item="2">Upside down</button><button data-item="3">Short tube</button>
         </div>
       </div>
       <p class="note" id="note">265 × 86 × 60 mm, plus 0.49 mm at the button. Approximate contents. Colours distinguish the two shells.</p>
@@ -146,23 +147,33 @@
     </div>
   </div>
   <div class="split">
-    <img loading="lazy" src="../images/dental/inside.webp" alt="The cap sits inside a soft collar. A tall soft sleeve holds the handle.">
+    <img loading="lazy" src="../images/dental/inside.webp" alt="Four fingers surround the shoulder above the cap. A sleeve holds the brush.">
     <div>
-      <small>In the bag</small>
+      <small>Pack it</small>
       <h2>Give each item its own seat</h2>
-      <p>Place the closed cap in the raised seat. Turn the flat end diagonally. Six soft fingers steady the cap. With a loose fit the tube could still slide when inverted. The hood has a soft pad at the far end.</p>
+      <p>Place the closed cap in the raised seat. Turn the flat end <a href="#fit">diagonally</a>, with its back corner toward the left. Four soft fingers guide the shoulder above the cap.</p>
       <p>Face the bristles toward the button. To close, lower the hood over the brush and guide the seal past the catches. Press the ridges if needed. Let go and check the joint sits level. Rinse the brush and <a href="https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes">let it dry upright</a> before closing the case.</p>
     </div>
   </div>
   <div class="compare">
     <div><small>Within reach</small>
       <h2>Lift the tube, leave the switch alone</h2>
-      <p>Raising the cap by 34 mm lets your fingers reach the flat sides below the seal. Keep the cup raised in your other hand as you pull. To take the brush, stand the cup on its base and grip the handle above the switch. Brace the cup if it lifts.</p>
+      <p>With the cap raised 70 mm you can reach the flats below the seal. Keep the cup raised in your other hand as you pull. To take the brush, stand the cup on its base and grip the handle above the switch. Brace the cup if it lifts.</p>
     </div>
     <div class="pickers">
       <figure><img loading="lazy" src="../images/dental/tube.webp" alt="One hand steadies the cup as the other takes the tube above the rim"><figcaption><a href="#reach&amp;at=2">Try taking the tube ↑</a></figcaption></figure>
       <figure><img loading="lazy" src="../images/dental/brush.webp" alt="Fingers reaching around the handle above the power button"><figcaption><a href="#reach&amp;at=1">Try taking the brush ↑</a></figcaption></figure>
     </div>
+  </div>
+  <div class="compare" id="bag">
+    <small>In the bag</small>
+    <h2>What if it slides?</h2>
+    <p>Turn the closed case upside down. Raising the seat cuts the space above a full tube from 64 to 28 mm. A shorter or rolled tube can still slip out of the guide. The pictures show both items resting against the hood pad, with the hard shell hidden.</p>
+    <div class="pickers">
+      <figure><img loading="lazy" src="../images/dental/inverted.webp" alt="The cap still sits between the fingers at the top of the upside-down kit"><figcaption><a href="#inside&amp;at=2">160 mm · still guided ↑</a></figcaption></figure>
+      <figure><img loading="lazy" src="../images/dental/short.webp" alt="A small gap separates the cap of a shorter tube from the fingers"><figcaption><a href="#inside&amp;at=3">145 mm · can drift ↑</a></figcaption></figure>
+    </div>
+    <p>I tried adding stops inside the hood. A turned brush could hit them. <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/packing.md">See the collision and compare three seats.</a></p>
   </div>
   <div class="findings">
     <small>Design decision</small>
@@ -170,7 +181,7 @@
     <div class="columns">
       <div><h3>Less to coordinate</h3><p>The old <a href="sink-kit.html#palm">side tray</a> needed a counter and a change of grip. The new cup keeps both items together through the lift. The tradeoff is finding a place for the separate hood.</p></div>
       <div><h3>Fewer ways to get it wrong</h3><p>A <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/form.md">narrower crown</a> can hit the brush if reversed. The straight hood keeps its width in either orientation and saves 24 mm of bag depth over the round sketch.</p></div>
-      <div><h3>Less lining to carry</h3><p>The four solids use about 157 cm³ of modelled material. The old shells and full lining alone used about 265 cm³. There is less cushioning around the tube. Neither number is a measured weight.</p></div>
+      <div><h3>Less lining to carry</h3><p>The four solids use about 165 cm³ of modelled material. The old shells and full lining alone used about 265 cm³. There is less cushioning around the tube. Neither number is a measured weight.</p></div>
     </div>
   </div>
   <div id="service" class="compare">
@@ -188,17 +199,17 @@
     <div class="trial">
       <img loading="lazy" src="../images/dental/trial.webp" alt="Two short TPU samples, one for the closed tube cap, the other for the brush handle">
       <div>
-        <h2>Start with 10 g of TPU</h2>
-        <p>Try the closed cap in the short piece and the brush handle in the taller one. Check both damp and dry. If either slips freely or sticks, adjust the seat before printing the kit.</p>
+        <h2>Start with 13 g of TPU</h2>
+        <p>Put the closed tube in the four wide fingers on the left. Try the handle in the six on the right. Check both dry and damp. Stop if the lid catches, the tube dents or the handle jams.</p>
         <a class="record" href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/print.md">Print settings and test sequence</a>
       </div>
     </div>
     <div class="jobs">
-      <div><h3>1 · Trial grips</h3><span>TPU 95A · 10 g · 1 h 29</span><div><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/seat_trial.step">STEP</a> <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/seat_trial.stl">STL</a></div></div>
+      <div><h3>1 · Trial grips</h3><span>TPU 95A · 13 g · 1 h 52</span><div><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/seat_trial.step">STEP</a> <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/seat_trial.stl">STL</a></div></div>
       <div><h3>2 · Both shells</h3><span>PETG · 141 g · 3 h 56</span><div><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/dental_cup.step">STEP</a> <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/dental_cup.stl">STL</a></div></div>
-      <div><h3>3 · Insert and pad</h3><span>TPU 95A · 46 g · 6 h 47</span><div><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/cushions.step">STEP</a> <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/cushions.stl">STL</a></div></div>
+      <div><h3>3 · Insert and pad</h3><span>TPU 95A · 56 g · 8 h 05</span><div><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/cushions.step">STEP</a> <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/cushions.stl">STL</a></div></div>
     </div>
-    <p>For the full kit, use plates 2 and 3. Try opening the empty shells first. The <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/lap.md">longer guide</a> cuts estimated rocking from 2.8° to 1.6° in one lift calculation. The printed joint could still spread. Grip, opening force, bag retention and noise remain untested.</p>
+    <p>For the full kit, use plates 2 and 3, about 197 g and 12 hours. Try opening the empty shells first. The <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_cup/lap.md">longer guide</a> cuts estimated rocking from 2.8° to 1.6° in one lift calculation. The printed joint could still spread. Grip, opening force, bag retention and noise remain untested.</p>
     <p class="note">OrcaSlicer estimates at 0.20 mm. Real time varies. The parts on each plate share one material and one colour. The pictures use two shell colours so you can follow the lift.</p>
     <a class="record" href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/dental_cup">CAD source and verification on GitHub</a>
   </div>

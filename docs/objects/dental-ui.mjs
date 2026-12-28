@@ -6,7 +6,7 @@ const canvas=document.querySelector('canvas'),poster=$('poster')
 const links=Array.from($('steps').querySelectorAll('a'))
 const keys=links.map(a=>a.hash.slice(1))
 const defaults={case:0,open:0,reach:0,fit:127,inside:0}
-const limits={case:0,open:100,reach:3,fit:180,inside:1}
+const limits={case:0,open:100,reach:3,fit:180,inside:3}
 const descriptions={
   case:[$('heading').textContent,$('description').textContent,$('note').textContent],
   open:['Press first, then lift',
@@ -19,8 +19,8 @@ const descriptions={
     'Look down through the hood. The dot marks the closest point on the flat seal. Turn it to miss the wall and the four catches.',
     'The dashed circle shows the cap below. This checks a 2 mm thick seal passing the hood mouth with both items centred. Other sections can have less room.'],
   inside:['Soft where the load lands',
-    'The high sleeve supports the handle. Six flexible fingers cup the closed cap so it has less room to slide toward the head.',
-    'The shell is hidden. The loaded view illustrates flex for two 30 mm diameters. Radial interference is 0.55 mm at the cap and 1.1 mm at the handle. Real grip is unknown.']
+    'The round sleeve steadies the brush. Four soft fingers guide the tube just above the cap so the lid can pass between them.',
+    'Shells hidden. Estimated flex around a 40 mm shoulder and a 30 mm brush. Turn the case over to see where each item can go if it slips.']
 }
 
 let view,build,key='case',value=0,travel=0,wide=false,marker=null,rear=false,down=null
@@ -89,15 +89,24 @@ function draw({keep=false,angle=null}={}) {
     return
   }
   const scene=build(key,value,travel)
+  if(key==='inside') {
+    $('heading').textContent=[descriptions.inside[0],'The insert lifts out','Still in the guide','Clear of the guide'][value]
+    $('description').textContent=[descriptions.inside[1],
+      'The brush sleeve is on the right. Three openings under the raised tube seat let rinse water out.',
+      'Upside down, a 160 mm tube can slide 28 mm to the soft pad. About 6 mm of the cap is still inside the fingers.',
+      'With a 145 mm tube, the cap could end up 9 mm clear of the fingers. It can tip sideways or come back down crooked.'][value]
+    $('note').textContent=value>=2?'Both items shown at the end of a straight slide. The outer case is hidden. Real slip, tilt and impact depend on the fit.':
+      value===1?'The insert is one flexible print. Its foot tucks under three small clips in the cup.':descriptions.inside[2]
+  }
   if(key==='reach') {
     const take=value===1||value===2
     $('removal').hidden=!take
     $('heading').textContent=[descriptions.reach[0],'Above the switch','Steady the cup','Two separate seats'][value]
     $('description').textContent=[descriptions.reach[1],
-      'Rest the cup on the counter. Take the exposed handle and lift along the sleeve.',
+      'Rest the cup on the counter. Lift the handle along the sleeve. Brace the cup if it starts to move.',
       'Keep the cup raised in one hand. Grip the tube just below the flat seal and pull up to free the cap.',
-      'The sleeve guides the brush. The six soft fingers guide the cap. Pull up on the sleeve to remove the insert for cleaning.'][value]
-    $('note').textContent=take?'Posed reach and lift. The tube, switch and brush are approximate. Real grip and extraction forces are unknown.':descriptions.reach[2]
+      'Put the closed cap on the left and the handle on the right. To clean, empty the cup and pull up on the round sleeve.'][value]
+    $('note').textContent=take?'Posed reach and lift. The tube, switch and brush are approximate. Effort depends on grip, fit and moisture.':descriptions.reach[2]
     $('pickup').value=travel
     $('taken').textContent=travel<0?'Reaching':travel===0?'At grip':travel+' mm lift'
     document.querySelectorAll('[data-take]').forEach(n=>highlight(n,+n.dataset.take===travel))
@@ -207,7 +216,7 @@ function start(data) {
   for(const n of document.querySelectorAll('[data-take]'))n.onclick=()=>take(+n.dataset.take)
   $('pickup').oninput=e=>take(+e.target.value)
   $('wide').onchange=e=>{wide=e.target.checked;change(value)}
-  for(const link of document.querySelectorAll('.pickers a')){
+  for(const link of document.querySelectorAll('.pickers a,.split a[href="#fit"]')){
     link.onclick=()=>document.querySelector('.product').scrollIntoView()
   }
   $('stroke').oninput=e=>change(+e.target.value)

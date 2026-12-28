@@ -77,7 +77,7 @@ def main():
 
     base = [plastic(cup, 1.27), plastic(boot, 1.21)]
     brush = (140, (21, 6, 98))
-    tube = (135, (-18, -1.6, 112))
+    tube = (135, (-18.3, -1.65, 148))
     stand(
         {
             "hood": [plastic(lid, 1.27), plastic(pad, 1.21)],
