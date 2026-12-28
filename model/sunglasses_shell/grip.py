@@ -6,6 +6,7 @@ Rigid, ideal axles. No opening resistance except the stated catch force.
 
 import json
 import subprocess
+from functools import cache
 from math import cos, radians, sin
 from pathlib import Path
 
@@ -13,7 +14,6 @@ import numpy as np
 
 from physical_analysis.statics import PointContact, PointLoad, equilibrium
 
-SITES = json.loads(subprocess.check_output(["node", Path(__file__).with_suffix(".mjs")]))
 AXIS = np.array([0, 45.8, 34.5])
 # STEP volumes with 1.22 PETG, 1.2 TPU, rounded up. Contents are hypothetical.
 BASE = [-1, -1.4, 11.9]
@@ -26,9 +26,7 @@ def direction(a=0, b=0):
     return v / np.linalg.norm(v)
 
 
-def effort(
-    deg=0, gap=0.9, mu=0.4, catch=0, lower="lower", end=False, one=False, weight=0.4, tilt=(0, 0)
-):
+def loading(deg, catch, one=False, weight=0.4, tilt=(0, 0)):
     # The arm supplies no moment about the free hinge axis. At the stop the
     # two halves are treated as one rigid body to isolate support in one hand.
     c, s = cos(radians(deg)), sin(radians(deg))
@@ -41,24 +39,40 @@ def effort(
         PointLoad(parts[0], FRAME, weight * gravity),
         PointLoad(parts[1], axis + turn @ (LID - AXIS), 1.43 * gravity),
     ]
+    if not one and catch:
+        for body, sign in zip(parts, [1, -1], strict=True):
+            loads.append(PointLoad(body, [0, -42.75, 30.6], [0, 0, catch * sign]))
+    return turn, axis, loads
+
+
+def bearings():
+    for x in (-49, 49):
+        for normal in np.vstack((np.eye(3), -np.eye(3))):
+            if x < 0 or normal[0] == 0:
+                yield PointContact("base", AXIS + [x, 0, 0], normal, 0, other="lid")
+
+
+@cache
+def sites():
+    return json.loads(subprocess.check_output(["node", Path(__file__).with_suffix(".mjs")]))
+
+
+def effort(
+    deg=0, gap=0.9, mu=0.4, catch=0, lower="lower", end=False, one=False, weight=0.4, tilt=(0, 0)
+):
+    turn, axis, loads = loading(deg, catch, one, weight, tilt)
     groups = []
     contacts = []
-    for p, n, d, thumb in SITES[lower]:
+    for p, n, d, thumb in sites()[lower]:
         if d <= gap:
             groups.append(thumb)
             contacts.append(PointContact("base", p, n, mu))
     if not one:
-        if catch:
-            for body, sign in zip(parts, [1, -1], strict=True):
-                loads.append(PointLoad(body, [0, -42.75, 30.6], [0, 0, catch * sign]))
-        for p, n, d, thumb in SITES["end"] if end else SITES["guide"][str(deg)]:
+        for p, n, d, thumb in sites()["end"] if end else sites()["guide"][str(deg)]:
             if d <= gap:
                 groups.append(2 + thumb)
                 contacts.append(PointContact("lid", axis + turn @ (p - AXIS), turn @ n, mu))
-        for x in (-49, 49):
-            for normal in np.vstack((np.eye(3), -np.eye(3))):
-                if x < 0 or normal[0] == 0:
-                    contacts.append(PointContact("base", AXIS + [x, 0, 0], normal, 0, other="lid"))
+        contacts.extend(bearings())
 
     balance = equilibrium(loads, contacts, sides=12)
     if balance.status != "possible":
@@ -72,7 +86,7 @@ def effort(
 
 def lift(where, gap, mu):
     load = PointLoad("frame", FRAME, [0, 0, -0.4])
-    contacts = [PointContact("frame", p, n, mu) for p, n, d in SITES[where] if d <= gap]
+    contacts = [PointContact("frame", p, n, mu) for p, n, d in sites()[where] if d <= gap]
     result = equilibrium([load], contacts, sides=12)
     if result.status != "possible":
         return result.status
@@ -83,7 +97,7 @@ def lift(where, gap, mu):
 if __name__ == "__main__":
     for gap, mu in [(0.55, 0.4), (0.9, 0.25), (0.9, 0.4), (0.9, 0.6), (1.25, 0.4)]:
         print("End and over lid", gap, mu, *(effort(0, gap, mu, 9, end=e) for e in [True, False]))
-    for deg in sorted(map(float, SITES["guide"])):
+    for deg in sorted(map(float, sites()["guide"])):
         angle = deg if deg % 1 else int(deg)
         peak = 9 if deg < 2 else 0
         print("Guide", angle, *(effort(angle, mu=f, catch=peak) for f in [0.25, 0.4, 0.6]))

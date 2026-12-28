@@ -8,7 +8,6 @@ import pytest
 
 from physical_analysis.statics import PointContact, PointLoad, equilibrium
 
-
 UP = (0, 0, 1)
 ORIGIN = (0, 0, 0)
 WEIGHT = PointLoad('base', ORIGIN, (0, 0, -10))
@@ -80,3 +79,31 @@ def test_poor_scaling_and_solver_errors_cannot_supply_a_verdict(monkeypatch):
 def test_bad_inputs_do_not_become_physical_observations(bad):
     with pytest.raises(ValueError):
         equilibrium([WEIGHT], [replace(FOOT, **bad)])
+
+
+def test_pressure_shares_load_by_area_and_respects_force_limits():
+    # 10 N on 40 mm². The same plane cut into different triangles.
+    feet = [FOOT, replace(FOOT, normal=(0, 0, 7))]
+    result = equilibrium([WEIGHT], feet, areas_mm2=[10, 30])
+    assert result.status == 'possible'
+    assert result.peak_MPa == pytest.approx(.25)
+    assert np.asarray(result.forces_N)[:, 2] == pytest.approx((2.5, 7.5))
+    feet[1] = replace(feet[1], normal_limit_N=5)
+    assert equilibrium([WEIGHT], feet, areas_mm2=[10, 30]).peak_MPa == pytest.approx(.5)
+    assert equilibrium([WEIGHT], feet).peak_MPa is None
+
+
+def test_pressure_excludes_bearings_but_includes_their_moments():
+    contacts = [replace(FOOT, point_mm=(x, 0, 0), friction=mu) for x, mu in [(-1, .0), (1, .2)]]
+    load = replace(WEIGHT, point_mm=(-.5, 0, 0))
+    assert equilibrium([load], contacts, areas_mm2=[None, 5]).peak_MPa == pytest.approx(.5)
+    assert equilibrium([load], contacts, areas_mm2=[5, None]).peak_MPa == pytest.approx(1.5)
+    off = replace(load, point_mm=(2, 0, 0))
+    answer = equilibrium([off], contacts, areas_mm2=[None, 5])
+    assert answer.status == 'impossible' and answer.peak_MPa is None
+
+
+@pytest.mark.parametrize('bad', [[], [None], [1, 2], [True], [-1], [0], [np.nan], [np.inf]])
+def test_require_distinct_positive_patch_areas(bad):
+    with pytest.raises(ValueError):
+        equilibrium([WEIGHT], [FOOT], areas_mm2=bad)

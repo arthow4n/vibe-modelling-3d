@@ -1,10 +1,11 @@
 """Static equilibrium of a specified set of touching rigid bodies, in mm and N."""
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 from typing import Literal
 
 import numpy as np
 from scipy.optimize import linprog
+from scipy.sparse import csr_matrix, vstack
 
 Vector = tuple[float, float, float]
 
@@ -33,6 +34,7 @@ class Balance:
     status: Literal['possible', 'impossible', 'unresolved']
     forces_N: tuple[Vector, ...] | None
     detail: str
+    peak_MPa: float | None = None
 
 
 def _vector(v):
@@ -45,6 +47,12 @@ def _vector(v):
 def _coefficient(x):
     if np.asarray(x).dtype.kind not in 'iuf' or np.ndim(x) or not math.isfinite(x) or x < 0:
         raise ValueError('Friction and force limits must be finite and nonnegative')
+    return float(x)
+
+
+def _area(x):
+    if np.asarray(x).dtype.kind not in 'iuf' or np.ndim(x) or not math.isfinite(x) or x <= 0:
+        raise ValueError('Use positive finite patch areas in square millimetres')
     return float(x)
 
 
@@ -100,7 +108,7 @@ def _rays(n, mu, sides, outer):
 
 
 # Dimensionless numerical controls, independent of manufacturing tolerances.
-_OPTIONS = dict(primal_feasibility_tolerance=1e-9, dual_feasibility_tolerance=1e-9)
+_OPTIONS = {'primal_feasibility_tolerance': 1e-9, 'dual_feasibility_tolerance': 1e-9}
 
 
 def _separate(target, blocks, cones, limits, bounds, sides):
@@ -138,13 +146,17 @@ def _separate(target, blocks, cones, limits, bounds, sides):
     return Balance('unresolved', None, ambiguous)
 
 
-def equilibrium(loads, contacts, *, sides=32) -> Balance:
+def equilibrium(loads, contacts, *, sides=32, areas_mm2=None) -> Balance:
     """Can these closed point contacts balance every body's forces AND moments?
 
     Supply weight explicitly. All inputs in one world frame. Friction is static
     Coulomb friction. No adhesion, contact moments or automatic contact detection.
     The returned forces act on contact.body, in input order. They are ONE
     distribution of least total normal load for an inscribed friction polygon.
+    Alternatively pass one area per contact (None for e.g. a pivot) to
+    minimise the largest normal load per area. Each area must represent a
+    distinct patch that can actually carry load. This is ideal redistribution,
+    with no elasticity or penalty for squeezing or sliding to make contact.
     A possible balance need not be stable, attainable or robust.
     """
     loads, contacts = tuple(loads), tuple(contacts)
@@ -170,21 +182,56 @@ def equilibrium(loads, contacts, *, sides=32) -> Balance:
     for row, i in enumerate(limited):
         limits[row, ends[i]:ends[i+1]] = 1.
     bounds = np.array([cones[i][2] for i in limited])
-    result = linprog(np.ones(a.shape[1]), A_eq=a, b_eq=target,
-                     A_ub=limits, b_ub=bounds, method='highs-ipm', options=_OPTIONS)
+    count = a.shape[1]
+    objective = np.ones(count)
+    matrix, rhs = limits, bounds
+    if areas_mm2 is not None:
+        areas = np.array([0. if x is None else _area(x) for x in areas_mm2])
+        if len(areas) != len(contacts) or not np.any(areas):
+            raise ValueError('Supply one area or None per contact and at least one patch')
+        # One sparse row per patch. The sum of the ray coefficients is
+        # compression. With thousands of patches a dense matrix won't fit.
+        indices = np.flatnonzero(areas)
+        row = np.repeat(np.arange(len(indices)), np.diff(ends)[indices])
+        col = np.flatnonzero(np.repeat(areas > 0, np.diff(ends)))
+        pressure = csr_matrix((np.r_[np.ones(len(row)), -areas[indices]],
+                              (np.r_[row, np.arange(len(indices))],
+                               np.r_[col, np.full(len(indices), count)])),
+                              shape=(len(indices), count+1))
+        matrix = vstack((np.column_stack((limits, np.zeros(len(bounds)))), pressure))
+        rhs = np.r_[bounds, np.zeros(len(indices))]
+        a = np.column_stack((a, np.zeros(len(target))))
+        objective = np.r_[np.zeros(count), 1.]
+    result = linprog(objective, A_eq=a, b_eq=target, A_ub=matrix,
+                     b_ub=rhs, method='highs-ipm', options=_OPTIONS)
+    if areas_mm2 is not None and result.status == 4:
+        # HiGHS IPM can report a solve error on a plainly infeasible
+        # pressure problem (e.g. the centre of load outside two feet).
+        result = linprog(objective, A_eq=a, b_eq=target, A_ub=matrix,
+                         b_ub=rhs, method='highs-ds', options=_OPTIONS)
     if result.status == 2:
         return _separate(target, blocks, cones, limits, bounds, sides)
     if not result.success:
         return Balance('unresolved', None, result.message)
 
-    weights = np.maximum(0., result.x)
+    x = np.maximum(0., result.x)
+    weights = x[:count]
     forces = [weights[ends[i]:ends[i+1]] @ r for i, r in enumerate(rays)]
     residual = sum(block @ f for block, f in zip(blocks, forces))-target
     error = np.max(abs(residual.reshape(-1, 6)), axis=1)
     demand = np.max(abs(target.reshape(-1, 6)), axis=1)
+    peak = None
+    if areas_mm2 is not None:
+        # Check the forces on the actual patches, including any clipping
+        # of tiny negative coefficients and the rescaling of the loads.
+        peaks = [np.dot(cones[i][0], forces[i])/areas[i] for i in indices]
+        peak = float(max(peaks)*scale)
+        if not math.isfinite(peak) or max(peaks) > x[-1]*(1+1e-7)+1e-10:
+            return Balance('unresolved', None, 'Pressure check failed.')
     if (np.all(error <= 1e-8*np.where(demand, demand, 1.))
             and np.all(limits @ weights <= bounds*(1+1e-8))
             and np.isfinite(np.array(forces)*scale).all()):
         return Balance('possible', tuple(tuple(map(float, f*scale)) for f in forces),
-                       'One possible static balance. Check required preload, play and stability separately.')
+                       'One possible static balance. Check required preload, play and stability separately.',
+                       peak)
     return Balance('unresolved', None, 'Reaction check failed.')
