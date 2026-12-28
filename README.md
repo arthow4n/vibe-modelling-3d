@@ -29,7 +29,8 @@ reviews let you turn the parts and follow a mechanism through its motion.
 [Thread the hinge](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#inside&at=2) ·
 [Try a flat accessory](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#face) ·
 [29.5 g PETG trial and case files](model/pixel_pocket/README.md#print-these-plates) ·
-[Compare the folded profiles](model/pixel_pocket/README.md#what-changes-in-the-pocket)
+[Compare the folded profiles](model/pixel_pocket/README.md#what-changes-in-the-pocket) ·
+[Which swivel angles catch the finger?](model/pixel_three/notes/start.md)
 
 ### Open 3D reviews from a link
 
@@ -84,6 +85,7 @@ whole object separately. “No report” means the print outcome is unknown.
 
 | Model and instructions | Test piece | Full design | Result or next step | Files and evidence |
 | --- | --- | --- | --- | --- |
+| [Pixel 11 Pro XL grip comparison](model/pixel_three/README.md) | No sample yet | Design study | The fixed shoulder meets the finger first in 29 of 36 sampled directions on the existing ring. | [First contact and effort](model/pixel_three/notes/start.md) |
 | [Anti-rattle ring for a Biltema U-lock](model/biltema_lock_ring/README.md) | 8.5 mm fit seemed adequate | 8.3 mm untested | Check full engagement and release off the bicycle. The 8.8 mm grip made release difficult. | [8.5 STEP](model/biltema_lock_ring/grip_85.step) [STL](model/biltema_lock_ring/grip_85.stl) · [8.3 STEP](model/biltema_lock_ring/grip_83.step) [STL](model/biltema_lock_ring/grip_83.stl) · [Credits](model/biltema_lock_ring/README.md#attribution) |
 | [Screw-lock connector for a cord and key ring](model/double_ended_connector/README.md) | No separate trial | No print report | Each end is designed to open with four turns of a threaded sleeve. Assembly, effort and load capacity are unverified. | [STEP](model/double_ended_connector/d_barrel_gate.step) [STL](model/double_ended_connector/d_barrel_gate.stl) · [Credits](model/double_ended_connector/README.md#attribution) |
 | [Flexible coiled cord with recessed corners](model/tpu_coil_cord/README.md) | Short coil printed (R9) | Full length deferred | The corners felt less prominent when stretched. Recovery force and fatigue life remain unmeasured. | [STEP](model/tpu_coil_cord/coil_r9_corner_recess.step) [STL](model/tpu_coil_cord/coil_r9_corner_recess.stl) · [Credits](model/tpu_coil_cord/README.md#attribution-and-reproduction) |
