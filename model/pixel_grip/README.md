@@ -1,6 +1,6 @@
 # A detachable grip for the Pixel 11 Pro XL
 
-**Unprinted prototype · [Print and assembly](print.md) · [What the slice exposed](paths.md)**
+**Unprinted prototype · [Interactive review](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html) · [Print and assembly](print.md) · [What the slice exposed](paths.md)**
 
 Start off the phone with the [22 g PETG mechanism](grip_trial.step)
 and then the [9 g TPU seat](seat_trial.step). The [complete case](pixel_case.step)
@@ -10,12 +10,12 @@ working case.
 
 Scoop up the end of the folded loop near the charging port. Turn the loop to suit either hand. To remove the
 grip, keep the phone in the other palm, press into the notch, sweep right
-and lift the grip off by the loop. For [ultrawide photos](camera.md),
+and lift the grip off by the loop. For [ultrawide photos](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#camera),
 fold the loop down toward USB or remove the grip.
 
 ![On the XL. Folded toward USB, raised and just above the keyed socket.](guard.webp)
 
-[Under a sideways pull](pull.md) · [The new guard and key](guard.md) · [Can both hands use this grip?](handling.md) · [The new case and lower edge](case.md) · [First mount and its limits](mount.md) · [Compare six shapes and see the two hands](form.md) · [Earlier builds and physical observations](../pixel_11_pro_xl_case/README.md#verification-and-print-status) · [Phone measurements](../pixel_11_pro_xl/README.md)
+[Check the two camera fields](camera.md) · [Under a sideways pull](pull.md) · [The new guard and key](guard.md) · [Can both hands use this grip?](handling.md) · [The new case and lower edge](case.md) · [First mount and its limits](mount.md) · [Compare six shapes and see the two hands](form.md) · [Earlier builds and physical observations](../pixel_11_pro_xl_case/README.md#verification-and-print-status) · [Phone measurements](../pixel_11_pro_xl/README.md)
 
 The grip needs to stay put under a pull, swivel completely around with
 one finger inside, and fold to go into a pocket. The whole grip should

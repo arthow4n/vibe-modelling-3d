@@ -44,6 +44,7 @@ figure label:only-of-type{grid-column:1/-1}
 .still{display:none;grid-row:1;grid-column:1/-1;aspect-ratio:1.62;overflow:hidden;border-radius:9px}
 figure input:checked+label+.still{display:block}
 img{display:block;width:100%;height:100%;object-fit:contain}
+.still img:is([src$="pixel/right.webp"],[src$="pixel/press.webp"],[src$="pixel/lift.webp"]){transform:scale(1.625)}
 .title{padding-bottom:10px}
 #filter{width:min(100%,21rem);padding:12px 15px;border-radius:12px;border:1px solid #9aada9;background:white;color:var(--ink);font:inherit}
 #total{font-weight:500;letter-spacing:-.025em;color:var(--sub)}

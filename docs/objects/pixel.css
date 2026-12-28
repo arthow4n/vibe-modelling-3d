@@ -1,0 +1,74 @@
+:root{--accent:#175954;--panel:#efeee8}
+.guide nav a{padding-inline:7px}
+.guide-links{margin-top:16px}
+.scene{display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:1fr}
+#object{min-width:0;position:relative;overflow:hidden}
+.scene:has(#finder:not([hidden])){grid-template-columns:1.04fr 1fr;grid-template-rows:1fr}
+#finder{align-self:center;max-height:100%;margin-right:5%;font-weight:670;text-align:center;min-width:0}
+.photo{position:relative;aspect-ratio:3/4;max-height:48svh;margin:auto;border-radius:12px;overflow:hidden}
+.photo img,.photo svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+#loop{fill:#213537}
+#clipped{color:var(--accent);font-size:.91rem;margin:10px 0}
+#clipped.warn{color:#934322}
+#section{padding:0 12px 12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#section figure{max-width:100%;margin:auto;width:min(31svh,100%);min-width:0}
+#section svg{display:block;width:100%;border-radius:8px;background:#dfe3dd}
+#section path{fill:#367c76;fill-rule:evenodd}
+#section path:nth-child(2){fill:#e9a458}
+#section path:last-child{fill:#b5ab98}
+#section figcaption{font-size:.86rem;text-align:center;padding:0 0 7px}
+.switches{display:flex;flex-flow:row wrap;gap:6px 21px;align-items:center;margin-top:12px;font-size:.93rem;font-weight:625}
+.switches button{min-height:34px;background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:2px 0;color:var(--accent);font-size:inherit}
+.switches a{display:inline-block;padding-block:6px}
+#variants{margin:0 0 14px}
+.actions button{flex-grow:1;padding-inline:9px}
+.sequence img{aspect-ratio:1.08}
+/* The hand and notch stills include 31.25% extra on each side so the
+   arm continues to the edge of a taller or wider viewing area. */
+#object[data-view]:not([data-view="case"]) #poster,.sequence img{transform:scale(1.625)}
+.sequence a{display:block;overflow:hidden}
+.split img{height:auto;max-height:430px}
+.more{margin-top:54px}
+@media(min-width:851px){
+  .scene{height:clamp(422px,67svh,680px)}
+  .scene:has(#finder:not([hidden])) .tools{left:10px;right:auto}
+}
+@media(max-width:850px){
+  .product:has(#controls:not([hidden])) .scene{height:clamp(265px,39svh,455px)}
+  .more{margin-top:34px}
+  .actions button{min-height:40px;padding-inline:7px}
+  .guide nav a{padding-inline:5px}
+  .switches{font-size:.89rem;margin-top:8px}
+  .switches button{font-size:.89rem}
+  #clipped{font-size:.82rem}
+  #section{padding:0 9px 9px;gap:8px}
+  #section figcaption{font-size:.75rem;padding:0 0 4px}
+  #section figure{width:min(17svh,100%)}
+  .copy{margin-top:6px}
+  #controls:not([hidden]){margin-top:10px}
+  #variants{margin-bottom:8px}
+}
+@media(max-width:560px){
+  #steps{gap:4px}
+  #steps a{padding-inline:4px}
+  .sequence img{aspect-ratio:1}
+  .sequence figcaption{padding:7px 8px 11px}
+  .actions{gap:4px}
+  .actions button{padding-inline:6px}
+  .scene:has(#finder:not([hidden])) .tools{left:8px;right:auto}
+  .scene:has(#finder:not([hidden])) .tools button{padding-inline:8px;font-size:.8rem}
+  .scene:has(#finder:not([hidden])) .tools :is(#plus,#minus){font-size:1.05rem}
+  .scene:has(#section:not([hidden])) .tools{flex-direction:column;right:9px;bottom:15px}
+  .scene:has(#section:not([hidden])) .tools button{font-size:.85rem;padding-inline:7px}
+  .scene:has(#section:not([hidden])) .tools :is(#plus,#minus){font-size:1.1rem}
+}
+@media(max-width:560px){
+  #object[data-view="case"] .tools{right:7px;top:7px;bottom:auto;flex-direction:column}
+  #object[data-view="case"] .tools button{padding-inline:7px}
+}
+@media(max-width:359px){
+  header{font-size:.8rem}
+  .status{font-size:.66rem;letter-spacing:0;text-align:center}
+  #steps a{font-size:.755rem}
+  .actions button{font-size:.77rem}
+}

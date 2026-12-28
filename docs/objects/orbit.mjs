@@ -1,16 +1,40 @@
-import {unit,cross,dot,normal,subtract} from './solids.mjs'
+import {unit,cross,dot,subtract} from './solids.mjs'
 
 // A small orthographic viewer for the editable concepts. No WebGL, CDN or
 // network fetch is needed after the modules load. Depth is in millimetres.
 const prepared = new WeakMap()
 
+// A slider can replace a posed mesh on every input. Keep the three
+// coordinates and the three vertex indices together without flattening
+// a second large JS array or allocating vectors for every triangle.
+const topology = new WeakMap()
+function pack(rows,Type) {
+  const values = new Type(rows.length*3)
+  for (let i=0,k=0; i<rows.length; ++i) {
+    const row=rows[i]
+    values[k++]=row[0]
+    values[k++]=row[1]
+    values[k++]=row[2]
+  }
+  return values
+}
+
 function prepare(mesh) {
   if (prepared.has(mesh)) return prepared.get(mesh)
-  const xyz = new Float32Array(mesh.points.flat())
-  const indices = new Uint32Array(mesh.faces.flat())
-  const normals = new Float32Array(indices.length)
-  mesh.faces.forEach(([a,b,c],i) =>
-    normals.set(unit(normal(mesh.points[a],mesh.points[b],mesh.points[c])),3*i))
+  const xyz=pack(mesh.points,Float32Array)
+  if (!topology.has(mesh.faces)) topology.set(mesh.faces,pack(mesh.faces,Uint32Array))
+  const indices=topology.get(mesh.faces)
+  const normals=new Float32Array(indices.length)
+  for (let i=0; i<indices.length; i+=3) {
+    const a=mesh.points[indices[i]], b=mesh.points[indices[i+1]], c=mesh.points[indices[i+2]]
+    const x=b[0]-a[0], y=b[1]-a[1], z=b[2]-a[2]
+    const u=c[0]-a[0], v=c[1]-a[1], w=c[2]-a[2]
+    const nx=y*w-z*v, ny=z*u-x*w, nz=x*v-y*u
+    const length=Math.hypot(nx,ny,nz)||1
+    normals[i]=nx/length
+    normals[i+1]=ny/length
+    normals[i+2]=nz/length
+  }
   const result = {xyz,indices,normals,screen:new Float32Array(xyz.length)}
   prepared.set(mesh,result)
   return result
@@ -75,9 +99,24 @@ function raster(parts,width,height,eye,{target,span},hit) {
       const diffuse=Math.sqrt(.52+.56*nl+.065*nz), spec=20*nh**22
       const red=col[0]*diffuse+spec, green=col[1]*diffuse+spec, blue=col[2]*diffuse+spec
       const dz=(p[b+2]-z)/area, dw=(p[c+2]-z)/area
+      // Large flat surfaces often contain long, very thin triangles.
+      // Clip each wide row to the three inside half-planes before doing
+      // any per-pixel work. Keep one extra pixel at the rounded ends.
       for (let j=y0; j<=y1; ++j) {
         let u=(j-y)*cx-(x0-x)*cy, v=(x0-x)*by-(j-y)*bx
-        for (let i=x0; i<=x1; ++i,u-=cy,v+=by) {
+        let first=x0,last=x1
+        if (x1-x0>18) {
+          const lo=(u+1e-5)/cy, hi=-(v+1e-5)/by, edge=(area+1e-5-u-v)/(by-cy)
+          if (cy>0) last=min(last,x0+ceil(lo))
+          if (cy<0) first=max(first,x0+floor(lo))
+          if (by<0) last=min(last,x0+ceil(hi))
+          if (by>0) first=max(first,x0+floor(hi))
+          if (by>cy) last=min(last,x0+ceil(edge))
+          if (by<cy) first=max(first,x0+floor(edge))
+          u-=(first-x0)*cy
+          v+=(first-x0)*by
+        }
+        for (let i=first; i<=last; ++i,u-=cy,v+=by) {
           if (u < -1e-5 || v < -1e-5 || u+v > area+1e-5) continue
           const d=z+u*dz+v*dw, id=j*width+i
           if (d<=depth[id]) continue

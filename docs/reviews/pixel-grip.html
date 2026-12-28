@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self'">
+<title>Pixel 11 Pro XL · A grip that comes off</title>
+<meta name="description" content="Try the swivelling loop in either hand. Take it off while the phone stays in the case. See when the raised grip gets into an ultrawide photo.">
+<link rel="stylesheet" href="../objects/product.css">
+<link rel="stylesheet" href="../objects/pixel.css">
+<script type="module" src="../objects/pixel-ui.mjs"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">← Workshop</a>
+  <span class="status">Unprinted prototype</span>
+  <a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/pixel_grip">GitHub</a>
+</header>
+<main>
+<section class="product" aria-label="Explore the phone case">
+  <div class="intro">
+    <small>Pixel 11 Pro XL · 24 mm finger opening</small>
+    <h1>A grip that comes off</h1>
+    <p>Turn the loop to suit either hand. Fold it toward the charging port for a photo. Take it off from the back while the phone stays in its case.</p>
+  </div>
+  <div class="stage">
+    <div class="scene">
+      <div id="object">
+        <canvas tabindex="0" aria-label="Turn the phone with the arrow keys or by dragging. Tap to mark a change." hidden></canvas>
+        <img id="poster" src="../images/pixel/up.webp" alt="Soft grey-green case and raised ivory loop on a Pixel 11 Pro XL">
+        <div id="pin" hidden></div>
+        <div id="tools" class="tools" hidden>
+          <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset</button>
+        </div>
+      </div>
+      <div id="finder" hidden>
+        <div class="photo">
+          <img src="../images/pixel/target.svg" alt="" width="300" height="400">
+          <svg id="image" viewBox="0 0 1 1" preserveAspectRatio="none" role="img" aria-label="Simulated obstruction"><path id="loop"/></svg>
+        </div>
+        <div id="clipped"></div>
+      </div>
+      <div id="section" hidden>
+        <figure>
+          <figcaption>Square stop</figcaption>
+          <svg viewBox="-4.2 -.1 8 4.2" role="img" aria-label="Cut along the direction of travel at the square stop">
+            <path id="fixed0"/><path id="lug0"/><path d="M-5 3.6h10V4H-5Z"/>
+          </svg>
+        </figure>
+        <figure>
+          <figcaption>Opposite ramp</figcaption>
+          <svg viewBox="-4.2 -.1 8 4.2" role="img" aria-label="Same cut at the opposite lug">
+            <path id="fixed1"/><path id="lug1"/><path d="M-5 3.6h10V4H-5Z"/>
+          </svg>
+        </figure>
+      </div>
+    </div>
+    <div class="under">
+      <span id="hint">Raised on the XL</span>
+      <button id="share" hidden>Copy view for chat</button>
+    </div>
+    <div id="message" role="status"></div>
+    <input id="manual" hidden readonly aria-label="Copy this view link manually">
+  </div>
+  <div class="guide">
+    <nav id="steps" aria-label="Phone views" hidden>
+      <a href="#case">Case</a><a href="#hold">Hold</a><a href="#remove">Remove</a><a href="#camera">Photos</a><a href="#lock">Lock</a>
+    </nav>
+    <div class="copy">
+      <h2 id="heading">Turn the loop, leave the lock alone</h2>
+      <p id="description">Scoop up the folded end. Slip your middle finger through. The cover under the next finger stays still.</p>
+      <div id="controls" hidden>
+        <div id="variants" class="actions"></div>
+        <div id="motion">
+          <label for="travel"><span id="label">Turn</span><output id="readout" for="travel"></output></label>
+          <input id="travel" type="range" min="0" max="40" value="0">
+        </div>
+        <div class="actions" id="actions"></div>
+        <div class="switches">
+          <button id="detail" hidden>See the edge</button>
+          <a id="follow" href="#hold" hidden>Hold the phone</a>
+        </div>
+      </div>
+      <p class="note" id="note">Start with the off-phone trial. The hold, release and fit still need testing on a print. Keep the phone supported.</p>
+      <div class="guide-links">
+        <a href="#evidence">How it works</a><a href="#print">Print files</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/README.md">Design record</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="evidence">
+  <div class="lead">
+    <small>Using the loop</small>
+    <h2>Lift at the charging end</h2>
+    <p>The folded loop sticks about 4 mm beyond its base. Slide a fingertip along the back to catch that edge. When raised, the whole band can turn. The orange part in these views is a separate control.</p>
+  </div>
+  <div class="sequence">
+    <figure><a href="#scoop"><img src="../images/pixel/start.webp" loading="lazy" alt="Index finger at the end of the folded loop. The other hand supports the phone."></a><figcaption>1 · Scoop up</figcaption></figure>
+    <figure><a href="#hold"><img src="../images/pixel/right.webp" loading="lazy" alt="Right middle finger through the raised loop"></a><figcaption>2 · Turn to fit</figcaption></figure>
+    <figure><a href="#hold&amp;detail=1"><img src="../images/pixel/screen.webp" loading="lazy" alt="Same grip from the front with the thumb across the screen"></a><figcaption>3 · Reach across</figcaption></figure>
+  </div>
+  <div class="split">
+    <img src="../images/pixel/guard.webp" alt="Looking from the camera end, the index finger rests over a teal cover above the orange rim" loading="lazy">
+    <div>
+      <small>Under the index finger</small>
+      <h2>Give it somewhere to rest</h2>
+      <p>The first dial ran right under that finger. A fixed cover moves the contact away from the release. In the illustrated grip, the gap to a turning part of the dial grew from 0.23 to 1.63 mm.</p>
+      <p>The cover made the dial bottom-heavy. While pressed, it could start turning under its own weight. A thin rim <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/guard.md#try-turning-the-phone">balances it better</a>. Test for drift in a pocket.</p>
+      <a class="record" href="#hold&amp;at=1">Try the left hand</a>
+    </div>
+  </div>
+  <div class="lead more">
+    <small>Taking it off</small>
+    <h2>Press, sweep right, lift</h2>
+    <p>Rest the screen on your other palm. Keep the camera end up in the views below. Press the side of the notch toward the phone and sweep it toward the open padlock. Let go before putting your finger through the loop.</p>
+  </div>
+  <div class="sequence">
+    <figure><a href="#remove"><img src="../images/pixel/press.webp" alt="Press inside the notch at the bottom of the orange control" loading="lazy"></a><figcaption>1 · Press in</figcaption></figure>
+    <figure><a href="#remove&amp;at=40"><img src="../images/pixel/swept.webp" alt="Notch has moved right to the open padlock. The camera end of the cover has stayed still." loading="lazy"></a><figcaption>2 · Sweep right</figcaption></figure>
+    <figure><a href="#lift&amp;at=18"><img src="../images/pixel/lift.webp" alt="Side view of the grip lifted off the back with one finger through the loop" loading="lazy"></a><figcaption>3 · Lift away</figcaption></figure>
+  </div>
+  <p class="note">To put it back, <a href="#refit">match the lines</a>, lower it with the notch at the open padlock and sweep left. Give the loop a gentle pull. There is no spring or click. The <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/handling.md">hand study</a> checks space and balance for proposed grips. You may need to change your hold between steps. Comfort and effort are open questions.</p>
+  <div class="split">
+    <img src="../images/pixel/side.webp" loading="lazy" alt="End view showing the folded height, open cable edge and raised corners">
+    <div>
+      <small>Carrying it</small>
+      <h2>The cost of a folding joint</h2>
+      <p>The raised base and folded loop still add about 10 mm at the back when pressed flat. A strap packs smaller. The loop gives a broad rounded surface between two fingers and swivels without twisting the release.</p>
+      <p>The previous buttons and hinge worked. Three temporary supports at the ports were too hard to remove. A <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/case.md">low rounded sill</a> clears a cable and leaves the corners proud. It exposes more of the phone in between.</p>
+      <a class="record" href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/form.md">Compare the other shapes and real grips</a>
+    </div>
+  </div>
+  <div class="findings">
+    <small>What the checks changed</small>
+    <h2>Three things to try before relying on it</h2>
+    <div class="columns">
+      <div><h3><a href="#camera">Look at the photo</a></h3>
+        <p>At 0.5× the raised band can reach 9% of the way up the frame. Even folding it toward the camera can leave it in shot. Fold toward USB or remove the grip. <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/camera.md">Lens assumptions</a></p></div>
+      <div><h3><a href="#lock">Pull at an angle</a></h3>
+        <p>A tilted loop can unload the square stop on one side. The opposite lug still meets a ramp. Check for <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/pull.md">drift, cracking and peeling</a> with the grip mounted off the phone.</p></div>
+      <div><h3><a href="#remove&amp;detail=1">Use just one pad</a></h3>
+        <p>The pinch put two fingers in each other’s way. The new notch frees one hand to support the screen. A broad fingertip can still slip if the dial drags. <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/handling.md#can-one-finger-actually-turn-it">Purchase and friction</a></p></div>
+    </div>
+  </div>
+  <div class="print" id="print">
+    <small>QIDI Q2C · PETG and TPU 95A · Unprinted</small>
+    <div class="trial">
+      <div>
+        <h2>First try the 22 g grip</h2>
+        <p>Free the hinge. Try the bare socket on a flat table. Then fit it inside the small TPU square and hold a flat backing behind it. Reject an easy accidental release, a jam or a socket that peels through.</p>
+        <a class="record" href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/print.md">See where to cut and how to fit the parts</a>
+      </div>
+      <img src="../images/pixel/trial.webp" loading="lazy" alt="The grip, orange release and socket shown above the square of soft material">
+    </div>
+    <div class="jobs">
+      <div><h3>1 · PETG grip and socket</h3><span>21.80 g · 1 h 09 min</span><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/grip_trial.step">STEP</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/grip_trial.stl">STL</a></div>
+      <div><h3>2 · TPU seat trial</h3><span>8.87 g · 1 h 05 min</span><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/seat_trial.step">STEP</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/seat_trial.stl">STL</a></div>
+      <div><h3>3 · TPU case and trim</h3><span>35.46 g · 4 h 17 min</span><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/pixel_case.step">STEP</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/pixel_case.stl">STL</a></div>
+    </div>
+    <p>Use 1 and 3 together for the full phone case. Keep each plate together as supplied. The grip prints in one colour with <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/paths.md">removable webs and pads</a>. Leave generated supports off. Use four bottom layers on the TPU. Times and weights are <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/beds.json">Orca estimates</a>.</p>
+    <p class="note">No new parts have been printed. Keep the <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_11_pro_xl_case/README.md#verification-and-print-status">earlier working parts</a>. Check the tighter camera trim, keys and real cable. Charging through the empty socket, dust protection and drop resistance remain unverified.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <a href="../">← Workshop</a>
+  <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_grip/handling.md">How the grips were checked</a>
+  <a href="../objects/myosim-license.txt">MyoSim licence</a>
+  <a href="../objects/webxr-license.txt">WebXR licence</a>
+</footer>
+</body>
+</html>
