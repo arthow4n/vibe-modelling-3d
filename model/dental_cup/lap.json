@@ -1,0 +1,822 @@
+[
+  {
+    "mesh_mm": 3.0,
+    "overlap_mm": 25,
+    "band_mm": 0.0,
+    "play_mm": 0.32,
+    "centre": {
+      "rock_deg": 2.777,
+      "wall_change_mm": [
+        -0.039,
+        -0.044
+      ],
+      "reaction_N": 15.64,
+      "shoulders_N": [
+        2.29,
+        1.81
+      ]
+    },
+    "edge": {
+      "rock_deg": 3.454,
+      "wall_change_mm": [
+        -0.016,
+        -0.041
+      ],
+      "reaction_N": 63.37,
+      "shoulders_N": [
+        4.43,
+        3.57
+      ]
+    },
+    "pull": {
+      "rock_deg": 3.502,
+      "wall_change_mm": [
+        0.055,
+        0.043
+      ],
+      "reaction_N": 68.39,
+      "shoulders_N": [
+        8.32,
+        7.68
+      ]
+    },
+    "peel": {
+      "rock_deg": 3.201,
+      "wall_change_mm": [
+        -0.092,
+        -0.071
+      ],
+      "reaction_N": 57.23,
+      "shoulders_N": [
+        2.21,
+        1.89
+      ]
+    },
+    "grip": {
+      "rock_deg": 2.797,
+      "wall_change_mm": [
+        0.067,
+        0.006
+      ],
+      "reaction_N": 14.43,
+      "shoulders_N": [
+        2.58,
+        1.52
+      ]
+    },
+    "soft": {
+      "rock_deg": 3.496,
+      "wall_change_mm": [
+        -0.074,
+        -0.058
+      ],
+      "reaction_N": 58.59,
+      "shoulders_N": [
+        2.14,
+        1.96
+      ]
+    },
+    "grip_alone_mm": [
+      0.466,
+      0.308
+    ]
+  },
+  {
+    "mesh_mm": 3.0,
+    "overlap_mm": 25,
+    "band_mm": 0.0,
+    "play_mm": 0.22,
+    "centre": {
+      "rock_deg": 2.006,
+      "wall_change_mm": [
+        -0.019,
+        -0.024
+      ],
+      "reaction_N": 16.08,
+      "shoulders_N": [
+        2.22,
+        1.88
+      ]
+    },
+    "edge": {
+      "rock_deg": 2.581,
+      "wall_change_mm": [
+        0.01,
+        -0.007
+      ],
+      "reaction_N": 65.8,
+      "shoulders_N": [
+        4.35,
+        3.65
+      ]
+    },
+    "pull": {
+      "rock_deg": 2.629,
+      "wall_change_mm": [
+        0.081,
+        0.077
+      ],
+      "reaction_N": 70.8,
+      "shoulders_N": [
+        8.23,
+        7.77
+      ]
+    },
+    "peel": {
+      "rock_deg": 2.339,
+      "wall_change_mm": [
+        -0.055,
+        -0.043
+      ],
+      "reaction_N": 58.29,
+      "shoulders_N": [
+        2.15,
+        1.95
+      ]
+    },
+    "grip": {
+      "rock_deg": 2.043,
+      "wall_change_mm": [
+        0.084,
+        0.025
+      ],
+      "reaction_N": 15.11,
+      "shoulders_N": [
+        2.51,
+        1.59
+      ]
+    },
+    "soft": {
+      "rock_deg": 2.637,
+      "wall_change_mm": [
+        -0.038,
+        -0.029
+      ],
+      "reaction_N": 59.23,
+      "shoulders_N": [
+        2.1,
+        2.0
+      ]
+    },
+    "grip_alone_mm": [
+      0.466,
+      0.308
+    ]
+  },
+  {
+    "mesh_mm": 3.0,
+    "overlap_mm": 25,
+    "band_mm": 0.8,
+    "play_mm": 0.32,
+    "centre": {
+      "rock_deg": 2.691,
+      "wall_change_mm": [
+        -0.046,
+        -0.059
+      ],
+      "reaction_N": 14.83,
+      "shoulders_N": [
+        2.53,
+        1.57
+      ]
+    },
+    "edge": {
+      "rock_deg": 3.278,
+      "wall_change_mm": [
+        -0.037,
+        -0.081
+      ],
+      "reaction_N": 59.51,
+      "shoulders_N": [
+        4.92,
+        3.08
+      ]
+    },
+    "pull": {
+      "rock_deg": 3.297,
+      "wall_change_mm": [
+        0.016,
+        -0.022
+      ],
+      "reaction_N": 64.86,
+      "shoulders_N": [
+        8.8,
+        7.2
+      ]
+    },
+    "peel": {
+      "rock_deg": 3.101,
+      "wall_change_mm": [
+        -0.095,
+        -0.082
+      ],
+      "reaction_N": 55.28,
+      "shoulders_N": [
+        2.37,
+        1.73
+      ]
+    },
+    "grip": {
+      "rock_deg": 2.654,
+      "wall_change_mm": [
+        0.026,
+        -0.028
+      ],
+      "reaction_N": 14.03,
+      "shoulders_N": [
+        2.78,
+        1.32
+      ]
+    },
+    "soft": {
+      "rock_deg": 3.325,
+      "wall_change_mm": [
+        -0.088,
+        -0.08
+      ],
+      "reaction_N": 57.45,
+      "shoulders_N": [
+        2.25,
+        1.85
+      ]
+    },
+    "grip_alone_mm": [
+      0.222,
+      0.14
+    ]
+  },
+  {
+    "mesh_mm": 3.0,
+    "overlap_mm": 30,
+    "band_mm": 0.0,
+    "play_mm": 0.32,
+    "centre": {
+      "rock_deg": 2.185,
+      "wall_change_mm": [
+        0.045,
+        0.045
+      ],
+      "reaction_N": 12.29,
+      "shoulders_N": [
+        2.06,
+        2.04
+      ]
+    },
+    "edge": {
+      "rock_deg": 2.714,
+      "wall_change_mm": [
+        0.079,
+        0.062
+      ],
+      "reaction_N": 49.51,
+      "shoulders_N": [
+        4.02,
+        3.98
+      ]
+    },
+    "pull": {
+      "rock_deg": 2.745,
+      "wall_change_mm": [
+        0.152,
+        0.148
+      ],
+      "reaction_N": 53.46,
+      "shoulders_N": [
+        7.91,
+        8.09
+      ]
+    },
+    "peel": {
+      "rock_deg": 2.51,
+      "wall_change_mm": [
+        -0.001,
+        0.022
+      ],
+      "reaction_N": 44.47,
+      "shoulders_N": [
+        2.09,
+        2.01
+      ]
+    },
+    "grip": {
+      "rock_deg": 2.2,
+      "wall_change_mm": [
+        0.163,
+        0.104
+      ],
+      "reaction_N": 11.3,
+      "shoulders_N": [
+        2.27,
+        1.83
+      ]
+    },
+    "soft": {
+      "rock_deg": 2.709,
+      "wall_change_mm": [
+        0.023,
+        0.043
+      ],
+      "reaction_N": 45.89,
+      "shoulders_N": [
+        2.03,
+        2.07
+      ]
+    },
+    "grip_alone_mm": [
+      0.466,
+      0.308
+    ]
+  },
+  {
+    "mesh_mm": 3.0,
+    "overlap_mm": 30,
+    "band_mm": 0.0,
+    "play_mm": 0.22,
+    "centre": {
+      "rock_deg": 1.57,
+      "wall_change_mm": [
+        0.041,
+        0.041
+      ],
+      "reaction_N": 12.7,
+      "shoulders_N": [
+        2.05,
+        2.05
+      ]
+    },
+    "edge": {
+      "rock_deg": 2.013,
+      "wall_change_mm": [
+        0.079,
+        0.067
+      ],
+      "reaction_N": 51.89,
+      "shoulders_N": [
+        3.99,
+        4.01
+      ]
+    },
+    "pull": {
+      "rock_deg": 2.043,
+      "wall_change_mm": [
+        0.153,
+        0.153
+      ],
+      "reaction_N": 55.86,
+      "shoulders_N": [
+        7.89,
+        8.11
+      ]
+    },
+    "peel": {
+      "rock_deg": 1.819,
+      "wall_change_mm": [
+        0.01,
+        0.025
+      ],
+      "reaction_N": 45.58,
+      "shoulders_N": [
+        2.05,
+        2.05
+      ]
+    },
+    "grip": {
+      "rock_deg": 1.627,
+      "wall_change_mm": [
+        0.143,
+        0.088
+      ],
+      "reaction_N": 11.76,
+      "shoulders_N": [
+        2.23,
+        1.87
+      ]
+    },
+    "soft": {
+      "rock_deg": 2.019,
+      "wall_change_mm": [
+        0.034,
+        0.046
+      ],
+      "reaction_N": 46.55,
+      "shoulders_N": [
+        2.01,
+        2.09
+      ]
+    },
+    "grip_alone_mm": [
+      0.466,
+      0.308
+    ]
+  },
+  {
+    "mesh_mm": 2.0,
+    "overlap_mm": 25,
+    "band_mm": 0.0,
+    "play_mm": 0.32,
+    "centre": {
+      "rock_deg": 2.786,
+      "wall_change_mm": [
+        -0.03,
+        -0.041
+      ],
+      "reaction_N": 15.54,
+      "shoulders_N": [
+        2.29,
+        1.81
+      ]
+    },
+    "edge": {
+      "rock_deg": 3.454,
+      "wall_change_mm": [
+        0.003,
+        -0.031
+      ],
+      "reaction_N": 63.47,
+      "shoulders_N": [
+        4.43,
+        3.57
+      ]
+    },
+    "pull": {
+      "rock_deg": 3.498,
+      "wall_change_mm": [
+        0.086,
+        0.054
+      ],
+      "reaction_N": 68.51,
+      "shoulders_N": [
+        8.33,
+        7.67
+      ]
+    },
+    "peel": {
+      "rock_deg": 3.198,
+      "wall_change_mm": [
+        -0.079,
+        -0.062
+      ],
+      "reaction_N": 57.1,
+      "shoulders_N": [
+        2.24,
+        1.86
+      ]
+    },
+    "grip": {
+      "rock_deg": 2.794,
+      "wall_change_mm": [
+        0.077,
+        0.012
+      ],
+      "reaction_N": 14.36,
+      "shoulders_N": [
+        2.57,
+        1.53
+      ]
+    },
+    "soft": {
+      "rock_deg": 3.49,
+      "wall_change_mm": [
+        -0.057,
+        -0.046
+      ],
+      "reaction_N": 58.52,
+      "shoulders_N": [
+        2.16,
+        1.94
+      ]
+    },
+    "grip_alone_mm": [
+      0.457,
+      0.305
+    ]
+  },
+  {
+    "mesh_mm": 2.0,
+    "overlap_mm": 25,
+    "band_mm": 0.0,
+    "play_mm": 0.22,
+    "centre": {
+      "rock_deg": 2.016,
+      "wall_change_mm": [
+        -0.012,
+        -0.022
+      ],
+      "reaction_N": 16.01,
+      "shoulders_N": [
+        2.22,
+        1.88
+      ]
+    },
+    "edge": {
+      "rock_deg": 2.578,
+      "wall_change_mm": [
+        0.03,
+        0.002
+      ],
+      "reaction_N": 65.96,
+      "shoulders_N": [
+        4.35,
+        3.65
+      ]
+    },
+    "pull": {
+      "rock_deg": 2.622,
+      "wall_change_mm": [
+        0.112,
+        0.088
+      ],
+      "reaction_N": 70.98,
+      "shoulders_N": [
+        8.24,
+        7.76
+      ]
+    },
+    "peel": {
+      "rock_deg": 2.335,
+      "wall_change_mm": [
+        -0.044,
+        -0.035
+      ],
+      "reaction_N": 58.21,
+      "shoulders_N": [
+        2.17,
+        1.93
+      ]
+    },
+    "grip": {
+      "rock_deg": 2.042,
+      "wall_change_mm": [
+        0.093,
+        0.03
+      ],
+      "reaction_N": 15.04,
+      "shoulders_N": [
+        2.5,
+        1.6
+      ]
+    },
+    "soft": {
+      "rock_deg": 2.63,
+      "wall_change_mm": [
+        -0.022,
+        -0.019
+      ],
+      "reaction_N": 59.19,
+      "shoulders_N": [
+        2.12,
+        1.98
+      ]
+    },
+    "grip_alone_mm": [
+      0.457,
+      0.305
+    ]
+  },
+  {
+    "mesh_mm": 2.0,
+    "overlap_mm": 25,
+    "band_mm": 0.8,
+    "play_mm": 0.32,
+    "centre": {
+      "rock_deg": 2.689,
+      "wall_change_mm": [
+        -0.042,
+        -0.058
+      ],
+      "reaction_N": 14.8,
+      "shoulders_N": [
+        2.51,
+        1.59
+      ]
+    },
+    "edge": {
+      "rock_deg": 3.284,
+      "wall_change_mm": [
+        -0.024,
+        -0.071
+      ],
+      "reaction_N": 59.55,
+      "shoulders_N": [
+        4.91,
+        3.09
+      ]
+    },
+    "pull": {
+      "rock_deg": 3.298,
+      "wall_change_mm": [
+        0.034,
+        -0.01
+      ],
+      "reaction_N": 65.01,
+      "shoulders_N": [
+        8.8,
+        7.2
+      ]
+    },
+    "peel": {
+      "rock_deg": 3.101,
+      "wall_change_mm": [
+        -0.086,
+        -0.075
+      ],
+      "reaction_N": 55.17,
+      "shoulders_N": [
+        2.4,
+        1.7
+      ]
+    },
+    "grip": {
+      "rock_deg": 2.653,
+      "wall_change_mm": [
+        0.03,
+        -0.025
+      ],
+      "reaction_N": 13.99,
+      "shoulders_N": [
+        2.76,
+        1.34
+      ]
+    },
+    "soft": {
+      "rock_deg": 3.323,
+      "wall_change_mm": [
+        -0.078,
+        -0.071
+      ],
+      "reaction_N": 57.39,
+      "shoulders_N": [
+        2.26,
+        1.84
+      ]
+    },
+    "grip_alone_mm": [
+      0.217,
+      0.137
+    ]
+  },
+  {
+    "mesh_mm": 2.0,
+    "overlap_mm": 30,
+    "band_mm": 0.0,
+    "play_mm": 0.32,
+    "centre": {
+      "rock_deg": 2.19,
+      "wall_change_mm": [
+        0.054,
+        0.048
+      ],
+      "reaction_N": 12.2,
+      "shoulders_N": [
+        2.06,
+        2.04
+      ]
+    },
+    "edge": {
+      "rock_deg": 2.718,
+      "wall_change_mm": [
+        0.095,
+        0.068
+      ],
+      "reaction_N": 49.52,
+      "shoulders_N": [
+        4.01,
+        3.99
+      ]
+    },
+    "pull": {
+      "rock_deg": 2.747,
+      "wall_change_mm": [
+        0.18,
+        0.155
+      ],
+      "reaction_N": 53.51,
+      "shoulders_N": [
+        7.92,
+        8.08
+      ]
+    },
+    "peel": {
+      "rock_deg": 2.51,
+      "wall_change_mm": [
+        0.01,
+        0.029
+      ],
+      "reaction_N": 44.34,
+      "shoulders_N": [
+        2.12,
+        1.98
+      ]
+    },
+    "grip": {
+      "rock_deg": 2.198,
+      "wall_change_mm": [
+        0.17,
+        0.107
+      ],
+      "reaction_N": 11.23,
+      "shoulders_N": [
+        2.27,
+        1.83
+      ]
+    },
+    "soft": {
+      "rock_deg": 2.708,
+      "wall_change_mm": [
+        0.038,
+        0.052
+      ],
+      "reaction_N": 45.82,
+      "shoulders_N": [
+        2.06,
+        2.04
+      ]
+    },
+    "grip_alone_mm": [
+      0.457,
+      0.305
+    ]
+  },
+  {
+    "mesh_mm": 2.0,
+    "overlap_mm": 30,
+    "band_mm": 0.0,
+    "play_mm": 0.22,
+    "centre": {
+      "rock_deg": 1.575,
+      "wall_change_mm": [
+        0.049,
+        0.043
+      ],
+      "reaction_N": 12.64,
+      "shoulders_N": [
+        2.05,
+        2.05
+      ]
+    },
+    "edge": {
+      "rock_deg": 2.014,
+      "wall_change_mm": [
+        0.096,
+        0.073
+      ],
+      "reaction_N": 51.99,
+      "shoulders_N": [
+        3.99,
+        4.01
+      ]
+    },
+    "pull": {
+      "rock_deg": 2.041,
+      "wall_change_mm": [
+        0.181,
+        0.16
+      ],
+      "reaction_N": 55.98,
+      "shoulders_N": [
+        7.9,
+        8.1
+      ]
+    },
+    "peel": {
+      "rock_deg": 1.818,
+      "wall_change_mm": [
+        0.02,
+        0.03
+      ],
+      "reaction_N": 45.5,
+      "shoulders_N": [
+        2.07,
+        2.03
+      ]
+    },
+    "grip": {
+      "rock_deg": 1.626,
+      "wall_change_mm": [
+        0.15,
+        0.092
+      ],
+      "reaction_N": 11.7,
+      "shoulders_N": [
+        2.23,
+        1.87
+      ]
+    },
+    "soft": {
+      "rock_deg": 2.018,
+      "wall_change_mm": [
+        0.048,
+        0.054
+      ],
+      "reaction_N": 46.51,
+      "shoulders_N": [
+        2.03,
+        2.07
+      ]
+    },
+    "grip_alone_mm": [
+      0.457,
+      0.305
+    ]
+  }
+]

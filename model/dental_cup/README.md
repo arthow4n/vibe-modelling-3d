@@ -30,6 +30,12 @@ An unrestrained 160 mm tube can slide nearly 100 mm in a bag. A soft pad
 backs up the far end. How well the seat grips a real cap, especially with a
 hinge or a tapered edge, remains open.
 
+### Next revision
+
+[Compare the loaded joints](lap.md). A 5 mm longer guide with 0.22 mm
+play per side cuts predicted rocking from 2.8° to 1.6° in a centred lift.
+Check the effect on access before adopting the higher rim.
+
 ## What the model shows so far
 
 - The [shells](cup.py) and [inserts](boot.py) seat in either hood orientation.
