@@ -1,0 +1,36 @@
+:root{--accent:#175954;--panel:#efeee8}
+.guide nav a,.actions button{flex-grow:1;padding-inline:8px}
+.guide nav{margin-block:18px}
+.guide-links{margin-top:16px}
+#variants:not(:empty){margin-bottom:13px}
+.switches{display:flex;flex-flow:row wrap;gap:6px 19px;align-items:center;margin-top:10px;font-size:.92rem;font-weight:625}
+.switches button{min-height:36px;background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:2px 0;color:var(--accent);font-size:inherit}
+#cuts{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;height:100%;padding:12px}
+#cuts figure{width:100%;min-height:0;display:flex;flex-flow:column}
+#cuts svg{min-height:0;display:block;width:100%;stroke:#2b4849;stroke-width:.078;stroke-linejoin:round;fill-rule:evenodd}
+#cuts figcaption{font-size:.92rem;text-align:center;padding:6px 0 11px;color:var(--accent)}
+.sequence img{aspect-ratio:1}
+.sequence a{display:block}
+.pair{display:flex;gap:8px}
+.pair img{border-radius:16px;width:calc(50% - 4px);height:auto}
+.split>img{height:auto;max-height:430px}
+.jobs a{min-height:40px}
+@media(max-width:850px){
+  .guide nav{margin:0 0 8px;gap:4px}
+  .guide nav a{padding:5px 4px}
+  .switches{font-size:.88rem;margin-top:7px}
+  #variants:not(:empty){margin-bottom:9px}
+  #cuts{gap:9px;padding:8px}
+  #cuts figcaption{font-size:.82rem;padding:3px 0 7px}
+  .actions button{font-size:.83rem;padding:6px 8px}
+  #controls:not([hidden]){margin-top:10px}
+  .copy{margin-top:6px}
+}
+@media(max-width:480px){
+  #steps a{padding-inline:3px;font-size:.79rem}
+  .actions{gap:4px}
+  .actions button{padding-inline:5px}
+  .pair img{border-radius:8px}
+  #controls output{font-size:.86rem}
+}
+@media(max-width:360px){#steps a{flex-basis:30%}}

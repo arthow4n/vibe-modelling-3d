@@ -70,7 +70,7 @@ done
 ./execute.py "$d/paths.py" .execution/pocket-swivel.json .execution/pocket-trial.json .execution/pocket-case.json
 ./execute.py "$d/fit.py"
 ./execute.py "$d/review.py"
-for check in bulk access hands; do
+for check in bulk access hands sheets; do
     node "$d/$check.mjs"
 done
 ```
@@ -80,3 +80,5 @@ gauges, three intended pad interferences, assembly strokes, stops and
 intermediate positions. [review.py](../review.py) generates the assembly
 meshes. The [bulk comparison](../bulk.mjs), [finger and accessory sweeps](../access.mjs)
 and [hand checks](../hands.mjs) use those same surfaces.
+[sheets.mjs](../sheets.mjs) exports the sections and checks the progress
+of each pad at 0.1 mm travel intervals.

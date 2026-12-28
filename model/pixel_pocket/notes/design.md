@@ -71,7 +71,20 @@ and finger primitives clear the assembly at the samples. These are
 prescribed movements. A print has to show if they happen naturally,
 particularly without another hand holding the phone.
 
+The WebXR skin can sit several millimetres above the contact model at
+the tip. For the [sliding pad](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pad) below, use a round,
+horizontal end at 0.04 mm above the back. At each position solve for
+the lowest clear opening angle against the centre section of the loop.
+The 14 mm pad first touches after 10.54 mm and the ring opens to 17.73°.
+For 18 mm the corresponding values are 8.18 mm and 25.55°. Travel starts
+40 mm short of the pivot, with the arc towards the USB end. This 2D
+calculation omits off-centre contact and uses the centred lower stop.
+
+<img src="../entry.svg" width="510" alt="The rounded pad slides from the left towards the camera, catches the curved underside and slides beneath it.">
+
 ## What carries the phone
+
+<img src="../joint.svg" width="570" alt="Top cut through the green bearing, cream axle and orange key. Bottom cut through the loop resting on a rigid foot. At the left, the flange overlaps the dark TPU ledge.">
 
 The load goes through the two hoop legs, shaft ends, bearing roofs and
 carrier to a **65.2 mm diameter flange** behind the flexible case. The

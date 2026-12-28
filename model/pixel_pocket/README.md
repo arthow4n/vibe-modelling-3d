@@ -1,5 +1,7 @@
 # Pixel 11 Pro XL case with a rotating finger ring
 
+[Turn the case](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html) · [Reach into the pocket](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pickup) · [Slide a fingertip](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pad) · [See the joint](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#joint)
+
 The ring stays open just far enough to catch with the pad of a middle
 finger. Two rigid feet under the legs keep pocket pressure from folding
 it flush. Hook the curved end, or follow the hinge over into the opening
@@ -50,6 +52,8 @@ assume High Temp Plate. Time and mass are estimates from the STLs.
   and brim at the ports, three narrow slots and trim.
 
 ## Assemble from inside
+
+[Step through assembly](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#inside) · [Look through the bearings](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#joint)
 
 ![Underside of the empty carrier, with the cream hoop inserted, then with the orange PETG key closing the groove](inside.webp)
 

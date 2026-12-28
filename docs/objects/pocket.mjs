@@ -61,7 +61,9 @@ export function scenes(meshes){
       if(picking){
         if(!side)parts.push(...fabric)
         const eye=side?[-1,.12,.19]:[.12,.8,1.46]
-        return frame(parts,eye,[0,-30,10],side?260:246,.94)
+        const view=frame(parts,eye,[0,-30,10],side?260:246,.94)
+        view.fold=state.fold
+        return view
       }
       const sign=variant===0?1:-1
       return frame(parts,side?[-.15*sign,1,-2.62]:[-.13*sign,-.44,1.24],
@@ -77,7 +79,9 @@ export function scenes(meshes){
         for(const p of mesh.points)if(under(p))top=Math.max(top,p[2])
       }
       parts.push(...device(variant,top+at))
-      return frame(parts,side?[1,.02,.1]:[.62,-.54,.59],[0,0,4],176)
+      const view=frame(parts,side?[1,.02,.1]:[.62,-.54,.59],[0,0,4],176)
+      view.standoff=top
+      return view
     }
     return frame(assembled({angle,fold:at},plain),side?[1,.015,.11]:[.44,-.67,1],
       [0,0,2],side?185:175,.97)

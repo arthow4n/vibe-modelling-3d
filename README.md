@@ -22,9 +22,12 @@ reviews let you turn the parts and follow a mechanism through its motion.
 [30 g hinge trial and case files](model/sunglasses_shell/README.md#making-the-smaller-hinges)
 
 **Pixel 11 Pro XL case with a rotating finger ring.** Two feet under the ring keep a finger gap when a pocket presses on it. The base is smaller, but a flat charger cannot sit against it.
-[Compare the folded profiles](model/pixel_pocket/README.md#what-changes-in-the-pocket) ·
+[Reach from the USB end](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pickup&variant=1&at=12) ·
+[Try the hinge first](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pickup&variant=3&at=19) ·
+[Fit the key](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#inside&at=2) ·
+[Slide a fingertip along the back](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pad) ·
 [23 g trial and case files](model/pixel_pocket/README.md#print-these-plates) ·
-[How the joint fits together](model/pixel_pocket/README.md#assemble-from-inside)
+[Compare the folded profiles](model/pixel_pocket/README.md#what-changes-in-the-pocket)
 
 ### Open 3D reviews from a link
 
@@ -35,6 +38,7 @@ The views show digital models, including reconstructions of printed designs.
 
 | Review | Evidence | What to look for | Views |
 | --- | --- | --- | --- |
+| [Pixel 11 Pro XL pocket grip](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html) | Unprinted · 24.7 mm opening | Try picking up from the USB end with the hinge near or far. | [Ring at the lower stop](docs/images/pocket/ready.webp) · [Diagonal pickup](docs/images/pocket/oblique.webp#pickup&variant=1&at=12) · [Hinge first](docs/images/pocket/hook.webp#pickup&variant=3&at=19) · [PETG key](docs/images/pocket/shoe.webp#inside&at=2) |
 | [Toothbrush travel case](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html) | Unprinted · 265 mm tall | Compare lifting the cover before and after pressing the button. Pulling early can trap the latch in the calculation. | [Case and stand](docs/images/dental/pair.webp) · [Thumb on release](docs/images/dental/press.webp#open) · [Gripping the tube](docs/images/dental/tube.webp#reach&at=2) |
 | [Slimmer sunglasses case hinges](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html) | Unprinted revision · 98.75 mm deep | Switch between the printed and proposed hinges at the same scale. The lid still opens flat in CAD. | [Proposed hinges](docs/images/sunglasses/e-new.webp) · [Original hinges](docs/images/sunglasses/e-old.webp#printed) · [Lined interior](docs/images/sunglasses/e-inside.webp#open) |
 | [Sunglasses case with a two-thumb latch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html) | Alternative prototype · Unprinted | Pushing two tabs apart releases the lid. A tilted pair of glasses can fit inside the closed case yet catch on the lid as it swings shut. | [Interior](docs/images/sunglasses/inside.webp) · [Opening](docs/images/sunglasses/two.webp#open&at=39) · [Pickup](docs/images/sunglasses/four.webp#take) |
