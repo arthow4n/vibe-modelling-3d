@@ -1,6 +1,8 @@
 # V10 • Stationary cover and radial TPU lip
 
-[Print sequence](../README.md) · [Assembled and removed](../renders/v10/assembled.png) · [Section](../renders/v10/section.png) · [Support removal](../renders/v10/guide.png) · [Geometry](../covered.py) · [STEP checks](../check_covered.py) · [Toolpath checks](../covered_paths.py)
+**Earlier Pixel 11 Pro XL grip, no print report.** [Current detachable ring](../../pixel_grip/README.md).
+
+[V10 layouts and assembly](../README.md#v10-layouts) · [Assembled and removed](../renders/v10/assembled.png) · [Section](../renders/v10/section.png) · [Support removal](../renders/v10/guide.png) · [Geometry](../covered.py) · [STEP checks](../check_covered.py) · [Toolpath checks](../covered_paths.py)
 
 ## Why change the interface?
 
@@ -37,7 +39,7 @@ The 96° fixed hood covers the interrupted part of the collar. Along the high pa
 
 ## Physical trial and digital limits
 
-The [print guide](../README.md) separates the sample trial from fitting a phone. Use fresh, dry material. Print the 68 × 68 × 3.4 socket in **TPU 95A** and the lock in PETG. A rigid PETG socket would change both pull-through and the lip deflection. No material hardness was measured. The STEP group includes every necessary temporary support. Do not add automatic supports inside the bearings, grooves or hinge.
+The [V10 print guide](../README.md#v10-layouts) separates the sample trial from fitting a phone. Use fresh, dry material. Print the 68 × 68 × 3.4 socket in **TPU 95A** and the lock in PETG. A rigid PETG socket would change both pull-through and the lip deflection. No material hardness was measured. The STEP group includes every necessary temporary support. Do not add automatic supports inside the bearings, grooves or hinge.
 
 ### Registration and motion
 

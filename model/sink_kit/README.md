@@ -1,5 +1,7 @@
 # Rejected slide-out travel case for a toothbrush and toothpaste
 
+<a id="rejected--sink-tray"></a>
+
 **Rejected before printing.** The proposed drawer needs one hand to pinch
 a release strip against a post while the other pushes the tray out of its
 cover. A calculation with fingertip pads suggested the tray could slide.

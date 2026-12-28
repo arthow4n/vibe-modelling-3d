@@ -1,4 +1,4 @@
-> **Detailed Agent & Engineering Log:** This file preserves the complete phase-by-phase engineering logs, slice diagnostics, and historical notes for `dental_travel_case_liner`. For the human overview of what works now and what to print next, see **[`../README.md`](../README.md)**.
+> **Rejected M1 toothbrush case liner.** This print tore. [Later rotary liner](../README.md) · [Current upright kit](../../dental_cup/README.md).
 
 # S16 liner for the printed slim dental travel box
 

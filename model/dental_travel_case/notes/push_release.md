@@ -1,6 +1,6 @@
 # Push-to-release alternatives
 
-The user has selected **B for a physical mechanism trial**. Print the [new three-piece B1 sample](slider_b.md) to understand and test the operation; the full case has not been redesigned. The printed PLA C2 sample was too tight both to open and to close, so unchanged C2 prints remain on hold. The [SVG comparison](../renders/concepts/push_release_options.svg) ([PNG](../renders/concepts/push_release_options.png)) below records the earlier proposal phase; no CAD was changed during that drawing-only phase.
+The owner selected B for a trial and then rejected the [three-piece B1 sample](slider_b.md) for its bulk. No physical result was reported. See the [current upright case](../../dental_cup/README.md). The printed PLA C2 sample was too tight both to open and to close, so unchanged C2 prints remain on hold. The [SVG comparison](../renders/concepts/push_release_options.svg) ([PNG](../renders/concepts/push_release_options.png)) below records the earlier proposal phase; no CAD was changed during that drawing-only phase.
 
 ## What the print changes
 

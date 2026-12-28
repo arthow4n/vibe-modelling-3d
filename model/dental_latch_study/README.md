@@ -1,9 +1,16 @@
-# One-sided dental latch study — A / B
+# Earlier toothbrush case latch trials with upright and flat springs
 
-Two small **cantilever snap-fit** experiments requested on 2026-10-15: compare
-the latest slim M1 catch in PLA with a concept that asks less of the flexure and
-prints its length in the bed plane. **The dental case is unchanged.** This is a
-samples-only study, not a case revision or a material qualification.
+<a id="one-sided-dental-latch-study--a--b"></a>
+
+The [printed M1 case](../dental_travel_case/notes/m1.md#full-box-print-feedback--2026-10-15)
+could pull apart without pressing its buttons. These two **unprinted PLA
+samples** compare a single upright M1 catch (A) with a longer, thinner
+spring printed flat (B). Both bend to let a catch pass a ledge. The
+calculation below estimates strain. It cannot establish release effort
+or how well a complete case stays shut.
+
+These tests were requested on 15 October 2026. Neither part belongs in
+the [current upright case](../dental_cup/README.md).
 
 ## Print files
 
@@ -88,8 +95,8 @@ testing and inspect the shoulder and slot for residue or damage. A's original
 local geometry is intentionally preserved. Support adhesion/removal in PLA is
 unmeasured. Do not use this diagnostic PETG G-code as a PLA print job.
 
-1. **Print B first** for the gentler flex experiment, then A to compare the existing
-   arrangement. Remove any brim/support and confirm the leaf is free. Hold the
+1. The proposed comparison starts with B for lower predicted strain, then A
+   for the original arrangement. Remove any brim/support and confirm the leaf is free. Hold the
    rigid root/rail, not the moving leaf. Stop if it whitens, cracks or stays bent.
 2. A: press its recessed pad inward, slide the keeper down the sleeve to the seam
    seat, then let go. B: turn the keeper backplate up, place the leaf fixture
@@ -151,17 +158,15 @@ datums, retaining shoulders and broad flat bed faces deliberately remain square.
 Deburr any sharp printed grip edges without rounding the tooth or thinning the
 leaf. Actual PLA layer bonding, force, recovery, removal quality and life are unknown.
 
-Handoff reflection: cropping preserves the intended local test but changes
-support and stiffness context. These limits are already covered by the shared
-experiment guidance; no shared workflow change or case redesign is justified
-before the physical comparison.
+The cropped samples change the support and stiffness around the joint.
+Transfer to the complete case is uncertain.
 
 ## Print status
 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
-| Test piece(s) | No — newly modelled | `a_original.step` / `.stl`; `b_flat_pla.step` / `.stl` | PLA flex, snap effort, pull release, recovery, dwell and visible damage untested |
-| Final printable object(s) | N/A — samples only | None | Case unchanged; its reported inadequate retention remains authoritative |
+| Test piece(s) | No print reported | `a_original.step` / `.stl`; `b_flat_pla.step` / `.stl` | PLA flex, snap effort, pull release, recovery, dwell and visible damage untested |
+| Final printable object(s) | No full case in this study | None | Case unchanged; its reported inadequate retention remains authoritative |
 
 ## Attribution
 

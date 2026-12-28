@@ -1,5 +1,7 @@
 # Why the toothbrush case can jam if you pull before pressing
 
+<a id="what-holds-the-hood"></a>
+
 [**Try the side cut**](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#release) · [Watch the hands](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#open) · [Back to the kit](README.md)
 
 Two catches inside the cover (hood) hook under ledges on the cup.

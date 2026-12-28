@@ -1,50 +1,68 @@
-# Filament Swatch Storage — Display Bases & 15-Card Archive Box
+# Desk storage for filament sample cards
 
+<a id="filament-swatch-storage--display-bases--15-card-archive-box"></a>
 <a id="quiet-tpu-revision--svg-proposals-2026-10-05"></a>
 <a id="filament-swatch-box--display-and-compact-archive"></a>
+<a id="at-a-glance-what-works-what-to-print--what-to-ignore"></a>
 
-The [source swatches](../filament_archive_swatch/filament_archive_swatch.scad)
-stand notch-up, **50 mm wide, 80 mm tall and 2 mm thick**. The PETG bases
-share a `64 × 44.8 mm` footprint and the lift-off G hood. To join modules,
-seat key **3** from above. The closed hood keeps it captive.
+Use the **15-card box** to store loose [filament samples](../filament_archive_swatch/filament_archive_swatch.scad).
+Its continuous walls hold the cards together even when only one remains.
+For viewing five cards separately, the [slotted display](#display) shares
+the same cover and connector, but the cards can still tilt.
 
-![CAD view of Archive R2 A, C and D with three cards](renders/archive_corner_proposals/inspect_archive_corner_proposals_isometric.png)
-
----
-
-## At a Glance: What Works, What to Print & What to Ignore
-
-| Workstream | Status | What to Print / Action |
-| --- | --- | --- |
-| **1. Compact 15-Card Archive Box (`Archive R2 A`)** | **PRINTED & ACCEPTED** (2026-10-04) | **Ready to print & use:**<br>• **Base:** [`archive_r2_walled_15.step`](archive_r2_walled_15.step) ([`.stl`](archive_r2_walled_15.stl))<br>• **Hood (`G`):** [`cap_g_hood_5.step`](cap_g_hood_5.step) ([`.stl`](cap_g_hood_5.stl))<br>• **Joiner Key (`I3`):** [`cap_i_grip_keys.step`](cap_i_grip_keys.step) ([`.stl`](cap_i_grip_keys.stl) — use **Key 3**)<br>Holds 1–15 cards cleanly on a desk, joins `J4`, and lifts a full 15-card stack by the hood without dropping the base. |
-| **2. Five-Card Display Base (`J4` / `K4`)** | **PARTIAL — FIXES DEFERRED** (2026-10-04) | **Preferred display base:** [`cap_j4_base_5.step`](cap_j4_base_5.step) ([`.stl`](cap_j4_base_5.stl)) with the same `G` hood and `I3` key.<br>Upward-facing side grip recesses and `J4` key joining work well, but seated cards still tilt slightly (and `K4`'s key stop only catches at one end). **User deferred further display-base edits.** |
-| **3. TPU Quiet-Closure Prototypes (`Q1`, `Q1F`, `G-TPU`)** | **DISCONTINUED** (2026-10-06) | **Do NOT print.** `Q1F` joining worked, but TPU sliding noise, upper fit, and contrasting appearance were unsatisfactory. **Damping work for this box is permanently closed.** |
-
----
-
-## 1. Accepted 15-Card Archive Box (`Archive R2 A`)
-
+<a id="1-accepted-15-card-archive-box-archive-r2-a"></a>
 <a id="archive-r2--four-printable-15-card-trials"></a>
+<a id="physical-history-and-print-status"></a>
 
-The 15-card archive module replaces individual card slots with a shared `50.4 × 30.3 mm` pocket inside the standard `64 × 44.8 mm` base footprint, so it shares the exact **`G` hood** and **`I3` joiner key** with the 5-card display bases.
-- After rejecting `Archive R1`'s deep side scoops before printing, we built four `Archive R2` retaining geometries (`A`–`D`).
-- The user printed and accepted **Variant `A` (continuous `40 mm` walls)**: even a single loose card stays contained during desk browsing, and when loaded with all 15 cards, lifting the closed `G` hood lifts the entire loaded base securely ([full A print report](notes/cap_comparison.md#archive-r2-a-print-report--2026-10-04)).
+## What to print for the 15-card box
+
+| Part | Files | How to use it |
+| --- | --- | --- |
+| Walled base (R2 A) | [STEP](archive_r2_walled_15.step) · [STL](archive_r2_walled_15.stl) · [Source](archive_r2_walled_15.py) | Print floor down. The 40 mm walls leave the top half of each card exposed. |
+| Lift-off cover (G) | [STEP](cap_g_hood_5.step) · [STL](cap_g_hood_5.stl) | Print roof down. Use clear or translucent PETG to see the cards. |
+| Optional joining key (I3) | [STEP](cap_i_grip_keys.step) · [STL](cap_i_grip_keys.stl) | Print flat. Use key 3 from the set to connect two bases. |
+
+Use PETG, a 0.4 mm nozzle, 0.2 mm layers, two walls, 7% adaptive cubic
+infill and no supports. Stand the 50 × 80 × 2 mm cards notch up in the
+50.4 × 30.3 mm pocket. To join modules, put the ends of two bases together
+on the desk and press the key in from above. The closed cover traps it.
+
+**What the owner tried.** A single card stayed in place during browsing.
+The box joined the five-card display (J4). With all 15 cards inside, the
+base stayed attached when lifted by the cover. The [4 October 2026 report](notes/cap_comparison.md#archive-r2-a-print-report--2026-10-04)
+covers that single box. It gives no load rating for a joined row or worn
+parts. The actual settings, file hashes and key number were not reconfirmed.
+
+![CAD comparison of the walled base, corner supports and side guides with three cards](renders/archive_corner_proposals/inspect_archive_corner_proposals_isometric.png)
+
+<details>
+<summary>Three unprinted alternatives to the walled base</summary>
+
+The owner rejected the first design’s deep side cutouts before printing.
+The four replacements share the 64 × 44.8 mm footprint. Only A was printed.
 
 | Variant | Retaining Geometry | Status | Files (`.py` / `.step` / `.stl`) |
 | --- | --- | --- | --- |
-| **`A` — Walled (Recommended)** | **Continuous `40 mm` high walls**, `40 mm` of card exposed | **Printed & Accepted** | [`archive_r2_walled_15.py`](archive_r2_walled_15.py) · [`archive_r2_walled_15.step`](archive_r2_walled_15.step) · [`archive_r2_walled_15.stl`](archive_r2_walled_15.stl) |
+| A — Walled | Continuous 40 mm walls | Printed | See the walled base above |
 | `B` — Slim | Four L-corners (`4 × 3 mm` returns) | Unprinted alternative | [`archive_r2_slim_15.py`](archive_r2_slim_15.py) · [`archive_r2_slim_15.step`](archive_r2_slim_15.step) · [`archive_r2_slim_15.stl`](archive_r2_slim_15.stl) |
 | `C` — Corner | Four L-corners (`8 × 6 mm` returns) | Unprinted alternative | [`archive_r2_corner_15.py`](archive_r2_corner_15.py) · [`archive_r2_corner_15.step`](archive_r2_corner_15.step) · [`archive_r2_corner_15.stl`](archive_r2_corner_15.stl) |
 | `D` — Side guides | Two side cheeks (`8 mm` returns) | Unprinted alternative | [`archive_r2_side_guides_15.py`](archive_r2_side_guides_15.py) · [`archive_r2_side_guides_15.step`](archive_r2_side_guides_15.step) · [`archive_r2_side_guides_15.stl`](archive_r2_side_guides_15.stl) |
 
-- **Print settings:** Floor down on the bed, PETG, `0.4 mm` nozzle, `0.2 mm` layers, 2 walls, `7%` adaptive cubic infill, no supports. Pair with [`cap_g_hood_5.step`](cap_g_hood_5.step) (printed roof-down in clear/translucent PETG) and Key 3 from [`cap_i_grip_keys.step`](cap_i_grip_keys.step).
 - **Visuals & receipts:** [Comparison SVG](renders/concepts/archive_structure_options.svg) ([PNG](renders/concepts/archive_structure_options.png)) · [CAD checks](notes/archive_r2_checks.json) · [Corner support study](notes/archive_corner_support.json) · [Slice receipt A](notes/archive_r2_walled_review.json) ([B](notes/archive_r2_slim_review.json), [C](notes/archive_r2_corner_review.json), [D](notes/archive_r2_side_guides_review.json)).
 
----
+</details>
 
-## 2. Five-Card Display Bases (`J4` & `K4`)
-
+<a id="2-five-card-display-bases-j4--k4"></a>
 <a id="j4k4-recessed-upward-facing-grips--current-base-trials"></a>
+<a id="display"></a>
+
+## Five-card display with separate slots
+
+The owner preferred **J4** for its firmer grip. Both printed bases have
+useful finger recesses. The joining key works at both ends of J4, but
+seated cards still tilt slightly. Extra space at the bottom is a possible
+cause. K4 holds the cards more loosely and stops the key at only one end.
+The owner [deferred both fixes](notes/cap_comparison.md#j4k4-print-report--2026-10-04).
 
 ![Closed appearance of J4/K4 with upward-facing side grip recesses](renders/recessed_grip_assembled/inspect_recessed_grip_isometric.png)
 
@@ -52,9 +70,6 @@ The 15-card archive module replaces individual card slots with a shared `50.4 ×
   - **`J4` (Preferred — broad spring follower):** [`cap_j4_base_5.step`](cap_j4_base_5.step) · [`cap_j4_base_5.stl`](cap_j4_base_5.stl) · [`cap_j4_base_5.py`](cap_j4_base_5.py)
   - **`K4` (Domed shoulder follower):** [`cap_k4_base_5.step`](cap_k4_base_5.step) · [`cap_k4_base_5.stl`](cap_k4_base_5.stl) · [`cap_k4_base_5.py`](cap_k4_base_5.py)
 - **How the recessed grip works:** Two `18 mm` long × `2.2 mm` deep side recesses sit inside the `64 × 44.8 mm` footprint above a `2 mm` floor. Reach a fingertip edge into the `3 mm` side gap below the closed `G` hood to hold the base down while lifting the hood ([access cross-section](renders/recessed_grip_section/inspect_recessed_grip_section_front.png)).
-- **Printed result (2026-10-04, [detailed report](notes/cap_comparison.md#j4k4-print-report--2026-10-04)):**
-  - Both `J4` and `K4` were printed. The upward-facing side grips work well, and `J4`'s `I3` key slot works at both ends.
-  - **Remaining issues (deferred by user):** Seated cards in `J4` still tilt slightly (suspected bottom clearance); `K4` holds cards more loosely and its key stop only blocks the key at one end.
 
 <a id="requirements-to-preserve"></a>
 
@@ -63,21 +78,30 @@ The 15-card archive module replaces individual card slots with a shared `50.4 ×
 - Keep seated display cards upright and aligned even when only 1–3 slots are occupied; funnel card insertion from both X and Y so thin cards do not catch on narrow slot edges.
 - Maintain `64 × 44.8 mm` base compatibility with the accepted `G` hood and `I3` joiner key.
 
----
+<a id="print-status-verification--attribution"></a>
+<a id="damped-prototype-print-feedback-and-svg-exploration-2026-10-06"></a>
+<a id="tpu-damping-discontinued-2026-10-06"></a>
 
-## Print Status, Verification & Attribution
+## Why the other keys and covers were retired
 
-| Workstream / Item | Print status | Artifact(s) | User result or remaining physical checks |
-| --- | --- | --- | --- |
-| **Test pieces** | Yes (early `D`/`H`/`I` samples); N/A for full bases | `cap_i_grip_keys.step/.stl` (`I3` accepted) | `H` key rejected as too loose; `I` key 3 accepted; full bases tested directly. |
-| **15-Card Archive (`R2 A`)** | **Yes — Printed & Accepted** (2026-10-04) | `archive_r2_walled_15.step/.stl` + `cap_g_hood_5.step/.stl` + `I3` key | Single/sparse card browsing, `J4` joining, and lifting a full 15-card load by the `G` hood all work as intended. (`B`/`C`/`D` unprinted; `R1` rejected before print.) |
-| **5-Card Display (`J4` / `K4`)** | **Partial — Printed, fixes deferred** (2026-10-04) | `cap_j4_base_5.step/.stl`, `cap_k4_base_5.step/.stl` | Upward grips liked; `J4` preferred and joins cleanly, but seated card tilt remains; `K4` looser with one-ended key stop. (`J3`/`K3` & `V1` rejected.) |
-| **TPU Quiet Prototypes (`Q1F` / `G-TPU`)** | **Discontinued** (2026-10-06) | Historical files in [`notes/development_record.md`](notes/development_record.md) | `Q1F` and full-TPU `G` hood printed; joining worked, but sliding noise and upper fit failed user expectations. |
+- The early D, H and I trials included small test pieces. The H key was
+  too loose. The owner chose [key 3 from set I](notes/development_record.md#i--printed-replacement-key-result).
+  The full display bases and archive box were tried directly.
+- The [single-wall vase print (V1)](notes/cap_comparison.md#v1-print-and-recessed-grip-feedback)
+  held the base, but squeezing one side made another bulge and the cover
+  popped and crackled. Keep the standard PETG cover.
+- The [noise reduction trials](notes/development_record.md#tpu-damping-discontinued-2026-10-06)
+  ended on 6 October 2026. The printed Q1F insert joined successfully
+  but still made too much sliding noise. The top felt loose and the
+  contrasting bands were visible. A full TPU cover was quieter but still
+  too loud and distorted near the top. The owner ended this work.
 
 <a id="product-verification"></a>
 
 ### Automated Product Verification
-Run `./execute.py --threads 2 model/filament_swatch_box_study/verification.py --variant q1f` (or `q1`, `q1f-tpu-hood`, `replacement-fixture`). The verification plan preserves user requirement IDs (`swatch.storage`, `swatch.open`, `swatch.join`, `swatch.quiet`, `swatch.appearance`, `swatch.upper-fit`) and recorded physical outcomes (`PASS` on `A`/`G`/`I3` storage and `Q1F` joining; `FAIL` on `Q1F` noise/appearance/upper-fit) while keeping the discontinuation directive explicit ([`notes/verification_sources.json`](notes/verification_sources.json)).
+To reproduce the discontinued TPU trials, run
+`./execute.py --threads 2 model/filament_swatch_box_study/verification.py --variant q1f`
+(or `q1`, `q1f-tpu-hood`, `replacement-fixture`). The verification plan preserves user requirement IDs (`swatch.storage`, `swatch.open`, `swatch.join`, `swatch.quiet`, `swatch.appearance`, `swatch.upper-fit`) and recorded physical outcomes (`PASS` on `A`/`G`/`I3` storage and `Q1F` joining; `FAIL` on `Q1F` noise/appearance/upper-fit) while keeping the discontinuation directive explicit ([`notes/verification_sources.json`](notes/verification_sources.json)).
 
 <a id="attribution"></a>
 
@@ -93,9 +117,7 @@ Run `./execute.py --threads 2 model/filament_swatch_box_study/verification.py --
 All historical phases, print reports, and retired prototypes live in [`notes/cap_comparison.md`](notes/cap_comparison.md) and [`notes/development_record.md`](notes/development_record.md) (anchors below are preserved for automated verification provenance):
 
 <a id="three-directions-for-discussion"></a>
-<a id="tpu-damping-discontinued-2026-10-06"></a>
 <a id="three-directions-for-discussion--retained-concept-history"></a>
-<a id="damped-prototype-print-feedback-and-svg-exploration-2026-10-06"></a>
 <a id="named-assembly-engineering-2026-10-06"></a>
 <a id="quiet-tpu-revision--q1f-with-the-accepted-exterior-2026-10-05"></a>
 <a id="quiet-tpu-revision--q1-prototype-2026-10-05"></a>
@@ -118,7 +140,6 @@ All historical phases, print reports, and retired prototypes live in [`notes/cap
 <a id="seating-and-handling"></a>
 <a id="print-and-test"></a>
 <a id="decisions-and-evidence"></a>
-<a id="physical-history-and-print-status"></a>
 
 - **Archive & Display Comparisons ([`notes/cap_comparison.md`](notes/cap_comparison.md)):**
   - [Archive R2 A print report (2026-10-04)](notes/cap_comparison.md#archive-r2-a-print-report--2026-10-04) & [Four retaining forms (`A`–`D`)](notes/cap_comparison.md#archive-r2--four-retaining-forms)

@@ -1,8 +1,15 @@
 # Short open-ended rotary test piece
 
-**Printed successfully in PLA; retained as the tested mechanism baseline.** The user reports the complete idea works, the closed assembly stays together, and the corrected-temperature fit is slightly loose. They request a modest tightening and a wider cap keeper, then adoption in the full box. The revised [full-size model](rotary_case.md) is ready for its first print. A subsequent complaint about the wheel’s face-down overhang finish is addressed by a matching conical wheel/screw replacement; the functional success does not imply perfect print finish. This sample’s exact printed artifact/settings were not supplied; attribution to the latest delivered quick trial is conversational.
+The 50 mm PLA test box stayed shut, though the fit was slightly loose at
+the corrected temperature. The owner requested a tighter guide and wider
+keeper for the [full-size case](rotary_case.md). A conical wheel and matching
+screw addressed poor finish on the downward-facing overhang. Exact files
+and settings were not supplied. The trial is identified by context.
 
-Historical print files: [shells + spring wheel STEP](../rotary_quick_test.step) · [STL](../rotary_quick_test.stl) · [Python](../rotary_quick_test.py). Add the unchanged [custom screw + printed nut STEP](../rotary_printed_fasteners.step) / [STL](../rotary_printed_fasteners.stl). Five printed parts total; no metal hardware. The body has rounded corner stops. If the previous quick trial is already printed, only its body needs replacement: [body-only STEP](../rotary_quick_body.step) / [STL](../rotary_quick_body.stl) / [Python](../rotary_quick_body.py). The cap, wheel and fasteners are unchanged. **Do not print the older hollow M6 screw or repeat the larger 70 mm sample for this trial.** The revised full rotary case now has its own [print files and instructions](rotary_case.md).
+**Historical trial.** The [covered lock later broke](matte_rotary.md).
+The [current upright case](../../dental_cup/README.md) uses a push button.
+
+Historical print files: [shells + spring wheel STEP](../rotary_quick_test.step) · [STL](../rotary_quick_test.stl) · [Python](../rotary_quick_test.py). Add the unchanged [custom screw + printed nut STEP](../rotary_printed_fasteners.step) / [STL](../rotary_printed_fasteners.stl). Five printed parts total; no metal hardware. The body has rounded corner stops. Only the body changed from the earlier quick trial. [Body-only STEP](../rotary_quick_body.step) / [STL](../rotary_quick_body.stl) / [Python](../rotary_quick_body.py). The cap, wheel and fasteners are unchanged. **Do not print the older hollow M6 screw or repeat the larger 70 mm sample for this trial.**
 
 The sample is **50 mm closed**, reduced from 70 mm, with **50 × 30 mm rounded rectangular holes through both end panels**. The continuous end frames give fingers a place to pull; the hole edges have 0.4 mm chamfers. The body is 42 mm high and cap 23 mm in their separate print placements. The plan outline remains 75.8 × 52.8 mm.
 

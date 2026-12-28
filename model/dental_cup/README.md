@@ -1,5 +1,7 @@
 # Travel case and stand for an electric toothbrush and toothpaste
 
+<a id="a-travel-case-that-becomes-a-brush-stand"></a>
+
 [**Open in 3D**](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html) · [Open the case](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#open) · [Check the toothpaste angle](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#fit)
 
 **Unprinted prototype.** Pack an electric toothbrush without removing the head.

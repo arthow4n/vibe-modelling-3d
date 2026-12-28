@@ -1,6 +1,6 @@
 # Smooth C travel case
 
-The PLA C2 joint sample has now been printed and was **too tight to open and close**. Pause unchanged C2 print recommendations and review the [push-to-release proposals](push_release.md). The user requests SVG exploration only; CAD and exports remain unchanged. Existing files and predictions below are retained as historical design evidence, not an accepted operation result.
+The PLA C2 joint sample has now been printed and was **too tight to open and close**. This ended the repeat-print recommendation and led to [push-to-release proposals](push_release.md), initially limited to drawings. See the [current upright case](../../dental_cup/README.md). Existing files and predictions below are retained as historical design evidence, not an accepted operation result.
 
 The final reinforced C has smooth aligned sides, a `3 mm` exposed overlap collar, and no wrap bands or local exterior backing bumps. Exterior: **75.8 × 52.8 × 264 mm**. Ordinary main wall flats and sleeve are **2.0 mm**; floor/roof and catch-pocket backing remain **1.2 mm**. The bite is **0.75 mm**, with the original ramp construction. The main cavity and outside guide dimensions are retained; the sleeve bore is **67.6 × 44.6 mm**. Rounded R4 handled ends remain.
 

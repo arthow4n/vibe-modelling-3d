@@ -1,5 +1,7 @@
 # Pixel 11 Pro XL case with a detachable rotating finger ring
 
+<a id="a-detachable-grip-for-the-pixel-11-pro-xl"></a>
+
 **Unprinted prototype** · [Interactive review](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html) · [Print and assembly](print.md) · [Slicer checks](paths.md)
 
 Slip a finger through the ring to hold the phone in either hand. The ring

@@ -6,13 +6,20 @@ lock addressed earlier complaints, yet the overall design still gave them
 no reason to make it. No specific mechanical cause or print failure was
 reported. The engineering work below is historical. No revision is planned.
 
-A compact `105 × 140 mm` fully 3D-printed pedestal phone stand (`4` core PETG parts assembled with a single printed split-tail pin, plus optional TPU feet) featuring an open fork cradle and a concealed three-angle (`45°`, `60°`, `75°`) spring-returned dog lock.
+The last version aimed to hold a phone in portrait or landscape while
+leaving room behind it for a ring or camera. A rear button was meant to
+release the cradle so it could tilt to 45°, 60° or 75°. The 105 × 140 mm
+base, sliding lock and cradle used four PETG parts in total, including
+a split-tail pin. The TPU feet were optional.
 
 ![Portrait view of Phone Stand V3](renders/assembled/v3/inspect_v3_isometric.png)
 
 ---
 
 <a id="at-a-glance-current-status--what-to-do-next"></a>
+
+<details>
+<summary>Retired stand · V3 files, assumed print settings and intended assembly</summary>
 
 ## Archived V3 files and assumptions
 
@@ -41,6 +48,8 @@ A compact `105 × 140 mm` fully 3D-printed pedestal phone stand (`4` core PETG p
   - Support the phone/cradle with one hand to unload the lock tooth, press the rear button forward (`3 mm` stroke), tilt to the desired angle, and release so the folded PETG springs return the dog into the pocket.
 
 ---
+
+</details>
 
 <a id="summary-of-engineering-improvements-in-v3"></a>
 

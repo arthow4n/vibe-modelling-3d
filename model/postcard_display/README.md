@@ -1,23 +1,23 @@
-# Minimal single-postcard display
+# Desktop stand for a single postcard
 
-Print **[postcard_display.step](postcard_display.step)**, or the matching
-[STL](postcard_display.stl). One piece, no assembly or hardware. Source:
-[postcard_display.py](postcard_display.py). The two low stops face the viewer;
-the long feet run behind the card. Lower the card onto both feet, centre it,
-and lean it against the two rear ribs. Lift it out to change orientation.
+<a id="minimal-single-postcard-display"></a>
+
+**Use Wave** ([STEP](postcard_wave.step) · [STL](postcard_wave.stl) · [Printing](#printing)).
+The owner printed it and reported that it works well. Place the card behind
+the two low front stops and lean it against the curved arms. Lift it out
+to switch between portrait and landscape.
+
+The stand is designed for stiff, flat A6 or 100 × 150 mm postcards on a
+level shelf. Wave supports the card near the top of each arm, so it
+won’t straighten curled paper. It prints in one piece without hardware.
 
 ## Current choices and physical evidence
 
-Seven complete holders are retained. **Wave is the only reported printed variant**:
-the user says it works well. [Wave STEP](postcard_wave.step) · [STL](postcard_wave.stl).
-The original, Outline, Prism, Orbit, Bolt and Pebble have no print reports; their
-CAD/reference-slice evidence does not establish the same physical result.
-
-Read [Outline/Wave/Prism](#three-aesthetic-alternatives) for the first silhouette
-comparison, [Orbit/Bolt/Pebble](#three-further-sculptural-alternatives) for the
-later families, [printing](#printing) for setup and [status](#print-status) for
-variant-specific limits. No further design change is requested; a new variant's
-first use would need its own card seating, stability and finish observations.
+Only Wave has a [print report](#print-status). Compare [Outline, Wave and Prism](#three-aesthetic-alternatives)
+for different amounts of backing or [Orbit, Bolt and Pebble](#three-further-sculptural-alternatives)
+for different footprints and heights. The [original stand](#design-and-use)
+and the five other alternatives have CAD and slicer checks. Card seating,
+stability and finish still need physical checks on each.
 
 ## Three further sculptural alternatives
 
@@ -201,6 +201,12 @@ physical success is recorded from the separate print report below; CAD approval
 alone is not treated as print evidence for the other designs.
 
 ## Design and use
+
+The original straight-rib stand ([STEP](postcard_display.step) ·
+[STL](postcard_display.stl) · [Source](postcard_display.py)) has two low
+front stops and long feet that extend behind the card. Centre the card
+on both feet and lean it against the rear ribs. The dimensions below
+describe this original version.
 
 Designed for stiff, flat 100 × 150 mm and A6 (105 × 148 mm) postcards in either
 portrait or landscape, assuming 0.2–0.8 mm card thickness. A6 is offered by

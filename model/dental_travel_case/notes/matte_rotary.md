@@ -1,6 +1,15 @@
 # Two-part repair for the prior rotary box
 
-The previous repair supplied a matching **wheel facecap and screw**: [STEP](../rotary_matte_repair.step) · [STL](../rotary_matte_repair.stl) · [Python](../rotary_matte_repair.py). Keep the already printed body and lid, existing keyed wheel and printed nut. No metal hardware or shell reprint is needed. The repair initially worked. The user later reported that the rotary lock teeth broke during a lid lift. The lighter case uses a [sliding-bolt closure](light_slide.md).
+**The rotary lock teeth broke while the owner lifted the lid.** This repair
+had fixed earlier print defects in the wheel cover and screw. It cannot
+establish that the lock can withstand repeated use. The [exposed sliding
+bolt](light_slide.md) that followed was rejected for appearance. The
+[current upright toothbrush case](../../dental_cup/README.md) uses a push button.
+
+The following setup documents the matching **wheel facecap and screw**
+([STEP](../rotary_matte_repair.step) · [STL](../rotary_matte_repair.stl) ·
+[Python](../rotary_matte_repair.py)). The repair reused the existing body,
+lid, keyed wheel and printed nut without metal hardware.
 
 ![Replacement cap and screw, print orientation](../renders/print/matte/rotary_matte_repair_isometric.png)
 

@@ -1,5 +1,7 @@
 # Sunglasses case with slimmer hinges
 
+<a id="e-with-smaller-hinges"></a>
+
 [**Compare the original and slimmer hinges**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html) · [**Look along the hinge**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html#back&side=1) · [**See the lined interior**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html#open)
 
 **Keep using the [printed case (revision E)](../sunglasses_case/notes/printing_and_design.md).**

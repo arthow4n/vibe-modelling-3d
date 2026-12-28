@@ -1,17 +1,26 @@
 # Biltema U-lock anti-rattle rings
 
-## At a Glance
+<a id="at-a-glance"></a>
 
-**New shorter trial:** [8.3 mm STEP](grip_83.step) · [STL](grip_83.stl) · [CadQuery](grip_83.py).
-The 8.3 mm version keeps the 8.5 mm ring’s radial grip, both ramps and body-side recess. It removes another 0.20 mm from the straight middle and is engraved “8.3”. The 8.5 mm ring is still the only short size with a positive fit report. The 8.3 mm trial is not yet physically tested.
+A flexible ring fits over one leg of the [Biltema 19.5 cm U-lock (27-0643)](https://www.biltema.se/cykel-elcykel/cykeltillbehor/cykellas/bygellas-195-cm-2000044596)
+to take up play between the shackle and lock body. Three flexible strips
+grip the shaft. If the ring is too tall, the lock may be hard to release
+or fail to engage fully.
 
-For the [Biltema 19.5 cm U-lock (Bygellås), article 27-0643](https://www.biltema.se/cykel-elcykel/cykeltillbehor/cykellas/bygellas-195-cm-2000044596).
+**Start with the engraved 8.5 mm ring** ([STEP](grip_85.step) · [STL](grip_85.stl)).
+The owner said this height seemed to work well enough. Both short rings
+were printed, but the 8.6 mm ring has no separate fit verdict. The 8.8 mm
+grip made release difficult. Do not repeat that trial.
 
-**For the 1 cm thickness test**, print the [flat pair STEP](flat_coupons.step) or [STL](flat_coupons.stl). The square-corner piece is 0.20 mm thick and the clipped one is 0.30 mm. [Dimensioned preview](renders/print/flat_coupons.png) · [Source](flat_coupons.py). Keep both off the lock.
+**[Check both legs off the bicycle](#one-ring-at-a-time-off-the-bicycle).**
+Fit just one ring on the previously tested free leg. Leave the opposite leg
+bare. Remove the ring if either leg takes extra effort to seat, engagement
+is uncertain or release changes. Keep TPU out of the lock opening.
 
-**Ø16.00 mm is the ring reference.** The [revised plain ring](biltema_lock_ring.step) and circular off-lock samples have true Ø16.00 circular bores. The grips already used a Ø16.00 shaft reference. Their three flexible strips still touch a centred Ø15.30 circle before fitting.
-
-**Preferred trial: the engraved [8.5 mm grip ring](grip_85.step).** The owner printed both short rings and reported that 8.5 mm seemed to work well enough. No separate fit verdict was given for 8.6 mm. Check normal full engagement and release off the bicycle before relying on either ring. For a plain-bore comparison, print the revised plain ring alone. Its 8.8 mm height could still hinder release. Do not repeat the unchanged 8.8 grip or install anything on the opposite leg.
+The [8.3 mm version](grip_83.step) is an **unprinted comparison**. It
+shortens the straight middle by 0.20 mm and retains both ramps, the
+body-side recess and the same radial grip. The revised 8.8 mm plain
+ring has a different bore and could still hinder release.
 
 | Bench trials | STEP | Sliced STL | Source |
 | --- | --- | --- | --- |
@@ -31,12 +40,16 @@ The 8.3 mm CAD was checked in locked CadQuery 2.8.0 for the 8.30 mm height, 24.8
 
 ## Fit dimensions
 
+The revised plain ring and circular off-lock samples have a true Ø16.00 mm bore.
+The grips use that same shaft reference, with the three strips touching a
+centred Ø15.30 mm circle before fitting.
+
 The shaft was reported as approximately Ø16 mm. Its exact diameter, free-end envelope and cooled print dimensions are unknown. The [shared dimensions](ring_dimensions.py) keep the outside of the main rings fixed at Ø24.8 mm independently of the inner reference.
 
 | Part | Free CAD geometry | Change from revision `c883f33` |
 | --- | --- | --- |
 | Plain and left part of the 8.8 comparison | Ø16.00 bore, 4.40 mm radial wall | Removed 0.40 mm diametral clearance. No intended clearance or interference at exactly Ø16.00. |
-| Grip at 8.8, 8.6 and 8.5 mm, including both plates | Ø15.30 centred contact circle, Ø16.50 ramp mouth, Ø20.30 inner surface of outer seat | Grip geometry unchanged. Each strip projects 0.35 mm into the nominal radius with 1.35 mm central relief behind it. |
+| Grip at 8.8, 8.6, 8.5 and 8.3 mm, including both plates | Ø15.30 centred contact circle, Ø16.50 ramp mouth, Ø20.30 inner surface of outer seat | Grip geometry unchanged. Each strip projects 0.35 mm into the nominal radius with 1.35 mm central relief behind it. |
 | Off-lock samples | Ø16.00 bore, Ø18 outside, 1.00 mm radial band | Bore reduced by 0.40 mm. Heights remain 0.20 and 0.30 mm. |
 
 A larger grip opening at the ramp and the spaces behind the strips allow insertion and flexing. Subtracting another 0.40 mm from the contact circle would increase the nominal strip deflection from 0.35 to 0.55 mm. The plain-bore change does not require that extra preload.
@@ -50,6 +63,10 @@ A larger grip opening at the ramp and the spaces behind the strips allow inserti
 5. Only after those checks, compare movement and sound on each leg. If 8.5 already works, keep the extra clearance. If 8.5 binds, stop the comparison. Never stack the rings or use a loose coupon to fill remaining play.
 
 ## Flat thickness test • off the lock
+
+For the 1 cm thickness test use the [flat pair STEP](flat_coupons.step)
+or [STL](flat_coupons.stl). The square-corner piece is 0.20 mm thick
+and the clipped one is 0.30 mm. [Source](flat_coupons.py).
 
 Both pieces measure 10.00 × 6.00 mm in plan. The 6 mm width gives room to pick them up and measure away from the edges. A 2 × 2 mm corner cut distinguishes the thicker piece without changing its thickness. The preview colours and lettering are annotations only. Print flat at 100% in one TPU, supports off, with a 0.20 mm first layer and 0.10 mm subsequent layers.
 

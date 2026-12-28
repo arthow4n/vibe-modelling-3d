@@ -1,4 +1,4 @@
-> **Detailed Agent & Engineering Log:** This file preserves the complete phase-by-phase engineering logs, slice diagnostics, and historical notes for `sunglasses_case_liner`. For the human overview of what works now and what to print next, see **[`../README.md`](../README.md)**.
+> [Printed sunglasses liner and settings](../README.md) · This record preserves earlier corner designs, slice diagnostics and print observations.
 
 # S16 damping liner for the printed sunglasses case
 

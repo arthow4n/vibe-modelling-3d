@@ -1,8 +1,8 @@
 # Dental travel containers — user measurements and historical clamshell baseline
 
-> **Historical measurements and tests.** [Current status](../README.md) · [New upright study](../../dental_cup/README.md). Print directions and file lists below describe past proposals.
+> **Historical measurements and tests.** [Earlier case results](../README.md) · [Current upright case](../../dental_cup/README.md). Print directions and file lists below describe past proposals.
 
-The historical M1 slim sleeve box (`264 × 74.2 × 51.2 mm`, [m1.md](m1.md)) was printed on 2026-10-15 and is usable as a shell, but its joint pulled apart too easily ([full-box feedback](m1.md#full-box-print-feedback--2026-10-15)). On 2026-10-19 the user discarded the hinged alternatives (`C6`–`C8`) and authorized the current [30 mm short-lap wall-snap architecture](short_lap.md), followed by the [1.2 mm three-line wall comparison](wall_comparison.md) and the [wraparound grip bands](grip_human.md). Earlier clamshell/cylinder test layouts remain in [current_design.md](current_design.md).
+The historical M1 slim sleeve box (`264 × 74.2 × 51.2 mm`, [m1.md](m1.md)) was printed on 2026-10-15 and is usable as a shell, but its joint pulled apart too easily ([full-box feedback](m1.md#full-box-print-feedback--2026-10-15)). On 2026-10-19 the user discarded the hinged alternatives (`C6`–`C8`) and moved on to the [30 mm short-lap wall-snap architecture](short_lap.md), followed by the [1.2 mm three-line wall comparison](wall_comparison.md) and the [wraparound grip bands](grip_human.md). Earlier clamshell/cylinder test layouts remain in [current_design.md](current_design.md).
 
 ![Closed M1](../renders/assembled/m1/m1_closed_isometric.png)
 

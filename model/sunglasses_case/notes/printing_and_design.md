@@ -1,5 +1,7 @@
 # Printed sunglasses case with a pull-loop latch (revision E)
 
+<a id="sunglasses-case--reduced-interior-and-accepted-e-closure"></a>
+
 The lid opens flat. Pull the front loop away from the latch insert (keeper)
 to release it. The owner reports that this case works well, including the
 optional [flexible liners](../../sunglasses_case_liner/README.md), but finds

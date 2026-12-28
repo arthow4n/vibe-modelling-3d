@@ -1,6 +1,8 @@
 # V6 • Flush back and keyed release
 
-[Print and use](../README.md) · [Sequence](../renders/v6/release.png) · [Section](../renders/v6/section.png) · [Dimensions in source](../keyway.py)
+**Earlier Pixel 11 Pro XL case.** Both samples were printed in PETG and the base could drop out. [Current grip and case](../../pixel_grip/README.md).
+
+[V6 instructions at the time](https://github.com/arthow4n/vibe-modelling-3d/blob/1395ce068f05c6f11a0a690a7cd548a82f7f2f6a/model/pixel_11_pro_xl_case/README.md) · [Sequence](../renders/v6/release.png) · [Section](../renders/v6/section.png) · [Dimensions in source](../keyway.py)
 
 The complete PETG grip now carries its own flat-sided selector. A turn aligns two buried ears with a passage in the TPU. Only the final diagonal opening allows them to lift clear. The shell prints exterior down so the inside pocket can widen above the shelf without bridging. There is no fixed receiver, separate key, pinch catch or plug. The trade is a larger exposed patch of phone and a smaller bearing area.
 

@@ -1,5 +1,7 @@
 # Alternative sunglasses case with a two-thumb latch
 
+<a id="alternate-case-with-two-thumb-shelves"></a>
+
 [**Turn the case over**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html) · [**Guide the lid**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open) · [**Lift the glasses**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#take) · [**Compare with the printed case**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#compare)
 
 **Unprinted alternative.** Push the front tabs apart with both thumbs and

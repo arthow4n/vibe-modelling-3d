@@ -1,6 +1,15 @@
 # Uniform L20 liner for the printed rotary dental box
 
-Print the revised two-cup [STEP](../rotary_l20_uniform_liner.step) / [STL](../rotary_l20_uniform_liner.stl) / [Python](../rotary_l20_uniform_liner.py). **Both walls and floors now use 0.8 / 0.4 air / 0.8 mm, totaling 2 mm.** Keep the printed hard box, wheel, cap and screw. The user reselects this updated L20 recipe after printing G08/G16: G16 has a modest perceptible damping benefit, but L20 is sufficient for most uses. The liner is now reported printed, usable and installed, with an uneven interior bottom; the earlier thin-floor print was canceled.
+**Earlier travel case only.** The owner installed these cups and found
+the lining usable, with an uneven inside floor. The [rotary lock later
+broke](../../dental_travel_case/notes/matte_rotary.md). The [upright case](../../dental_cup/print.md)
+has its own insert and pad.
+
+The revised two-cup [STEP](../rotary_l20_uniform_liner.step) /
+[STL](../rotary_l20_uniform_liner.stl) / [Python](../rotary_l20_uniform_liner.py)
+pair used the existing hard box, wheel, cap and screw. Both walls and
+floors have two 0.8 mm skins around a 0.4 mm air gap, totalling 2 mm.
+The earlier thin-floor print was cancelled.
 
 Use the same [L20 standard and process as the experiment](../../tpu_damping_box/notes/l20_standard.md). The long body cup and short lid cup are the complete liner: no new inserts, adhesive or fasteners. Keep both closed ends down and openings up, at supplied centres (60,60) and (142,60).
 

@@ -1,5 +1,7 @@
 # Print and test the detachable Pixel 11 Pro XL grip off the phone
 
+<a id="try-the-grip-without-the-phone"></a>
+
 **Unprinted prototype · QIDI Q2C** · [The design](README.md) · [Why the ribs matter](paths.md) · [What the hand can reach](guard.md) · [Files and slice checks](beds.json)
 
 Start with **one PETG plate**. It has the whole grip, the socket and

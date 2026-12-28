@@ -1,6 +1,8 @@
 # V7 • A smaller base with two deliberate release steps
 
-[Print first and fit](../README.md) · [Comparison](../renders/v7/compare.png) · [Contact sections](../renders/v7/contact.png) · [Removal](../renders/v7/release.png) · [PETG trial record](https://github.com/arthow4n/vibe-modelling-3d/commit/1395ce068f05c6f11a0a690a7cd548a82f7f2f6a)
+**Earlier Pixel 11 Pro XL case.** This version used a turning base and detents in the TPU track. [Current grip and case](../../pixel_grip/README.md).
+
+[V7 instructions at the time](https://github.com/arthow4n/vibe-modelling-3d/blob/69acabc2daf46ac634bc008626d1f6105c7bedbe/model/pixel_11_pro_xl_case/README.md) · [Comparison](../renders/v7/compare.png) · [Contact sections](../renders/v7/contact.png) · [Removal](../renders/v7/release.png) · [PETG trial record](https://github.com/arthow4n/vibe-modelling-3d/commit/1395ce068f05c6f11a0a690a7cd548a82f7f2f6a)
 
 Sheng-Han reported almost no contact and possible drop-out with both trial pieces in PETG. The cause and forces are unknown. The V6 nominal interferences were small enough to disappear in a 0.40 mm local clearance-loss scenario. This comparison motivates a larger obstacle in each step. It cannot diagnose the earlier print.
 
@@ -54,7 +56,7 @@ Each grouped STEP opened individually in Orca at 0.003 linear and 0.50 angular d
 | PETG grip | 6.96 g | 35m 25s | Hinge and crown flagged |
 | TPU shell and guard | 33.88 g | 4h 06m 04s | None |
 
-Use the [print settings](../README.md#at-a-glance), TPU 230 °C and PETG 245 °C first then 250 °C. TPU prints exterior down with the broad guard foot down. The pocket widens above the shelf. PETG prints on the paddle and rotor together with the hoop upright. Keep the nested components grouped. Generated supports could jam the bearing.
+Use the [print settings](https://github.com/arthow4n/vibe-modelling-3d/blob/69acabc2daf46ac634bc008626d1f6105c7bedbe/model/pixel_11_pro_xl_case/README.md#at-a-glance), TPU 230 °C and PETG 245 °C first then 250 °C. TPU prints exterior down with the broad guard foot down. The pocket widens above the shelf. PETG prints on the paddle and rotor together with the hoop upright. Keep the nested components grouped. Generated supports could jam the bearing.
 
 [Measured toolpaths](../indexed_paths.py) place both TPU slide edges at |X| 14.151–14.156 and the angular contacts at 27.829–27.838 mm in the sampled sections. Both ear centre lines carry material from radius 14 to 29 through six layers with individual inter-line gaps up to 0.083 mm. The original single uninterrupted stroke-coverage check flagged a 0.029 mm gap at Z 0.60. The revised check measures all gaps across each ear and flags any at least 0.10 mm wide. This does not establish bonding.
 

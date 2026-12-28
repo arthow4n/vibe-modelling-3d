@@ -1,11 +1,10 @@
 # Physical-analysis phone stand
 
-**Current status (2026-10-04): rejected as a product before printing.** The user
-confirms that this stand has not been printed and does not want to print the
-existing design. Its useful everyday task and functionality were not adequately
-discussed with them. A new revision is being discussed; preserving the project's
-purpose as a useful exercise of physical analysis is an explicit requirement.
-No replacement architecture or printable revision has been agreed yet.
+**First design, rejected before printing on 4 October 2026.** The owner
+wanted the project to remain a useful exercise in physical analysis but
+had no everyday use for the exposed-gear stand. The [open easel](HISTORY_V2.md)
+and [later three-angle stand](README.md) were also rejected. No print or
+replacement is planned.
 
 The retained CAD, exports, slice reviews and local numerical studies are historical
 engineering evidence, not a recommendation to print this product. They establish

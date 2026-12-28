@@ -3,12 +3,11 @@
 The user selects **T08 and T16**, then selects **M1 compact full-name markings**
 and requests the actual boxes for printing in the existing experiment shell.
 This supersedes the earlier SVG-only marking phase and T12/T16 research shortlist.
-**Latest physical report:** both pairs have now been printed. **T08 became the
-golden standard at that stage**: the user finds its damping effectively equivalent to earlier
+**Both pairs were printed.** The owner preferred T08 at this stage. Its damping felt equivalent to earlier
 approved models and its appearance substantially better than B/S. **T16 is
 rejected**: it feels too firm and produces somewhat more sound. Do not recommend
 T16 as a damping improvement merely because its extra perimeter paths look clean.
-B/S remain historical approved references. The subsequent [thinner-gap print report](../thin_gap/README.md#physical-feedback--2026-10-21) selects L20 as the current preferred baseline; T08 remains an approved control.
+B/S remain historical approved references. The subsequent [thinner-gap print report](../thin_gap/README.md#physical-feedback--2026-10-21) led to L20. The [uniform L20 design](../l20_standard.md) also updates the floor.
 See [reported feedback](#physical-feedback--2026-10-21).
 
 | Pair | Primary STEP / matching STL / source | Upright construction | Contents width | Pad width |

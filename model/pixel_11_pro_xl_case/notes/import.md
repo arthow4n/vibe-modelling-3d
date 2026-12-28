@@ -1,6 +1,8 @@
 # V4S full case • Orca import and export
 
-**Download the [corrected STEP](../supported_case.step) into a fresh Orca project.** Choose Qidi Q2C 0.4, confirm the actual TPU preset and use the [case settings and orientation](../README.md). Keep the guard beside the shell at 100%. If STEP still shows invalid edges, import the [model-only 3MF](../supported_case.3mf) on a fresh plate. This contains the same triangles as the corrected STL and no machine settings or toolpaths.
+**Earlier Pixel 11 Pro XL case.** This import fix applies to the older full case with three hard-to-remove port supports. [Current grip and case](../../pixel_grip/README.md).
+
+**Download the [corrected STEP](../supported_case.step) into a fresh Orca project.** Choose Qidi Q2C 0.4, confirm the actual TPU preset and use the [V4S case settings and orientation](https://github.com/arthow4n/vibe-modelling-3d/blob/afd08e4571ffdf0262840dd88c3d3c86913abe04/model/pixel_11_pro_xl_case/README.md). Keep the guard beside the shell at 100%. If STEP still shows invalid edges, import the [model-only 3MF](../supported_case.3mf) on a fresh plate. This contains the same triangles as the corrected STL and no machine settings or toolpaths.
 
 Check Preview for both parts, three lower inserts and a clear gap under each roof. Export a new sliced plate. Keep the earlier slice out of this test. If the printer rejects the export, stop and capture the exact message, whether it appeared at import, export, transfer or printer selection, the slicer version and the transfer method. For a compatibility comparison, re-slice the corrected model with the matching Q2C preset in [QIDI Studio](https://wiki.qidi3d.com/en/software/qidi-studio/quick-guide). Do not rename extensions, patch printer IDs or bypass a warning.
 

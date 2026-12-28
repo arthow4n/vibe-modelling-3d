@@ -1,23 +1,23 @@
-# Circular vent enclosure — V3 fastener access
+# Vent cover discontinued after it made the noise louder
 
-## At a glance
+<a id="circular-vent-enclosure--v3-fastener-access"></a>
+<a id="at-a-glance"></a>
 
-A PETG hood and adjustable rim clamp intended to reduce perceived vent noise.
-**Discontinued after physical trial (2026-10-24). Do not print or continue this
-noise-damping design.** The user reports it made the sound louder even with the
-clamp removed. They identified the relevant noise source elsewhere, and the
-original problem is now resolved by another means; no replacement is requested.
+**Do not print or continue this design.** A PETG hood clamped to the rim
+of a circular vent was meant to quiet it. In the 24 October 2026 trial,
+the owner heard more noise even with the clamp removed. They traced the
+noise to another source and resolved the problem separately.
 
 The attempted fit also failed to cover the vent as intended. The user attributes
 that mismatch to their supplied measurements, separately from the acoustic
 failure. A chamber effect is their hypothesis, not a measured diagnosis.
 [Final physical report and lessons](notes/development_record.md#fit-and-sound-trial--discontinued-2026-10-24).
 
-Source, exports, illustrations and earlier print issues are retained for history.
-The V3 assembly, print settings and test instructions below describe the retired
-design, **not recommended next work**. Earlier skirt/nut-feed issues remain in
-[the initial print report](notes/development_record.md#print-report-and-deferred-design-issues--2026-10-24);
-they are no longer a planned revision backlog.
+The [earlier print report](notes/development_record.md#print-report-and-deferred-design-issues--2026-10-24)
+describes the skirt and nut-feed problems. Those issues are closed.
+
+<details>
+<summary>Retired V3 hood and clamp · files, fastener access, assembly and print settings</summary>
 
 | Part | Printable files | Selected slice estimate |
 | --- | --- | --- |
@@ -105,6 +105,8 @@ Clean or lightly deburr loading entries rather than forcing a nut past a poor ro
 
 [Hood roof toolpaths](renders/print/hood_support_paths.svg) ·
 [Clamp exterior support toolpaths](renders/print/clamp_support_paths.svg).
+
+</details>
 
 ## Airflow and retained geometry
 

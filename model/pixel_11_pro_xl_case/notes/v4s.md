@@ -1,6 +1,8 @@
 # V4S print and fit evidence
 
-[Print and removal sequence](../README.md) · [Three inserts and top relief](../port_support.py) · [Port diagram](../renders/v4s/ports.png) · [Swivel and controls](../renders/v4s/section.png)
+**Earlier Pixel 11 Pro XL case.** The owner found all three lower port supports too hard to remove. [Current grip and case](../../pixel_grip/README.md).
+
+[V4S instructions at the time](https://github.com/arthow4n/vibe-modelling-3d/blob/afd08e4571ffdf0262840dd88c3d3c86913abe04/model/pixel_11_pro_xl_case/README.md) · [Three inserts and top relief](../port_support.py) · [Port diagram](../renders/v4s/ports.png) · [Swivel and controls](../renders/v4s/section.png)
 
 The owner reported problems with **all three lower openings and the top mic**. The V4 support probe had flagged only USB. This mismatch makes each opening a separate physical check, including openings the automatic probe ignores. See the [report](../README.md#verification-and-print-status) for revision uncertainty. Sag, bonding and controls that resist bending are possible explanations.
 

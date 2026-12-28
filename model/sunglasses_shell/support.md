@@ -1,5 +1,7 @@
 # Lid stops and tipping in the two-thumb sunglasses case
 
+<a id="where-the-lid-comes-to-rest"></a>
+
 [See the hands](handling.md) · [Fold the test piece](print.md) · [Return to the case](alternate.md)
 
 **Open gently and let the stops take the lid.** Overthrow matters. With

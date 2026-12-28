@@ -1,5 +1,7 @@
 # Keeping the index finger off the Pixel grip release dial
 
+<a id="let-the-finger-rest-on-the-cover"></a>
+
 [Pixel case](README.md) · [Earlier hand study](handling.md) · [Why the band needs a stop](case.md)
 
 While holding the phone by its rotating ring, the index finger could

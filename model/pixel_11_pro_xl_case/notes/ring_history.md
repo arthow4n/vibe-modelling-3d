@@ -1,6 +1,6 @@
 # Standalone ring retired
 
-[Current TPU case](../README.md) · [Owner feedback and attribution](p5.md#p5-print-report) · [Test history and limits](checks.md#what-the-p5-print-changed)
+[Current TPU case](../../pixel_grip/README.md) · [Owner feedback and attribution](p5.md#p5-print-report) · [Test history and limits](checks.md#what-the-p5-print-changed)
 
 The owner asked to start with the actual case and design both products together. These fixtures did not include a phone. Do not print them or use their gaps as defaults. The old geometry, drawings, plans and sources remain recoverable at the following revisions.
 

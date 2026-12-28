@@ -1,5 +1,7 @@
 # Printing the electric toothbrush travel case and stand
 
+<a id="from-the-two-seats-to-a-complete-dental-kit"></a>
+
 [**Return to the kit**](README.md) · [See the parts in use](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#open) · [Reopened layouts and slicing record](beds.json)
 
 **Unprinted prototype.** The lower cup holds the toothbrush and toothpaste

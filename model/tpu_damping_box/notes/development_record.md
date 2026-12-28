@@ -1,15 +1,15 @@
-> **Detailed Agent & Engineering Log:** This file preserves the complete phase-by-phase engineering logs, slice diagnostics, and historical notes for `tpu_damping_box`. For the human overview of what works now and what to print next, see **[`../README.md`](../README.md)**.
+> **Historical liner trials.** See the [current box and comparison results](../README.md) and [uniform L20 section](l20_standard.md). The plans below belong to their original trials.
 
 # Flat-faced TPU damping box experiment
 
-**Current physical decision — 2026-10-21:** **T08 M1 is the new golden standard.**
+**Earlier choice on 21 October 2026.** The owner preferred T08 M1 at this stage.
 The user has printed T08/T16: T08's damping feels equivalent to earlier approved
 models and its appearance is substantially better than B/S. **T16 is rejected**
 for being too firm and somewhat noisier. [Physical report](t_skin/README.md#physical-feedback--2026-10-21).
 B08/B16 and S16 remain historical approved references; tall application-liner
 transfer, long-term integrity and exact print settings remain unqualified.
 
-**Authorized next work:** one or two full T08-derived pairs that are thinner,
+The [following study](thin_gap/README.md) explored thinner T08-derived pairs,
 retaining ordinary Classic slicing, both skins, solid corners and compact M1 IDs.
 The approved 34 mm T08 cup/pad files remain unchanged.
 

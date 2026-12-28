@@ -1,6 +1,8 @@
 # V9 • A four-lug axial socket
 
-[Print sequence](../README.md) · [Assembly](../renders/v9/assembled.png) · [Sections](../renders/v9/lock.png) · [Parametric geometry](../bayonet.py) · [STEP checks](../check_bayonet.py) · [Toolpaths](../bayonet_paths.py)
+**Earlier Pixel 11 Pro XL case.** The owner tried the two samples in PETG. The intended TPU socket remains unverified. [Current grip and case](../../pixel_grip/README.md).
+
+[V9 instructions at the time](https://github.com/arthow4n/vibe-modelling-3d/blob/4df2cf8785cb4a4f2eeb063fdb1c144a93e3c025/model/pixel_11_pro_xl_case/README.md) · [Assembly](../renders/v9/assembled.png) · [Sections](../renders/v9/lock.png) · [Parametric geometry](../bayonet.py) · [STEP checks](../check_bayonet.py) · [Toolpaths](../bayonet_paths.py)
 
 ## What changed after the V8 review
 

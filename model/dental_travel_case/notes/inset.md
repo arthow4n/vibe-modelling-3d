@@ -4,6 +4,7 @@
 [printed short box](inset_mini.md#physical-feedback) by hand. This design
 has the same control and travel. No full-size result has been reported.
 The files and build procedure below are retained for diagnosis.
+The [current toothbrush case](../../dental_cup/README.md) uses a push button.
 
 [PLA set STEP](../inset_case.step) · [matching STL](../inset_case.stl) ·
 [print source](../inset_case.py) · [dimensions and components](../inset_design.py) ·

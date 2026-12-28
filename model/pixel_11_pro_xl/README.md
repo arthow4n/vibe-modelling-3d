@@ -1,8 +1,18 @@
-# Google Pixel 11 Pro XL · exterior reference
+# Pixel 11 Pro XL dummy phone for checking case openings
 
-## At a Glance
+<a id="google-pixel-11-pro-xl--exterior-reference"></a>
+<a id="at-a-glance"></a>
 
-**Revision 2 · Print the two end coupons first.** The earlier full print seemed to seat in the owner's case, but the top hole and all bottom openings missed. The owner printed one revision 2 coupon and confirmed its openings lined up with the case. The tested end was not specified, so this does not verify both ends or the revised full print. Body, camera and key geometry are unchanged. Do not repeat the earlier print for port alignment.
+Use this model to compare the estimated phone shape and port positions
+with an empty case. For the case itself, see the [detachable rotating
+grip](../pixel_grip/README.md).
+
+**Check both ends separately with the two short gauges (revision 2).**
+The first full dummy seemed to fit the owner’s case, but its top hole
+and all three bottom openings missed. One revised end lined up on a
+print. The report does not say which end. Neither the other end nor
+the revised full dummy is confirmed. The body, camera and button shapes
+are unchanged. Skip the first version for port checks.
 
 | Part | Primary file | Matching mesh | Orientation guide |
 | --- | --- | --- | --- |

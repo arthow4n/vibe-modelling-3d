@@ -1,8 +1,32 @@
 <a id="at-a-glance"></a>
 
-# Pixel 11 Pro XL • V10 covered lift-off grip
+# Earlier Pixel 11 Pro XL cases and removable ring mechanisms
 
-**Print the TPU socket and PETG sample first.** The wide blue cover stays still while the orange lock turns underneath it. The grip lifts out in one piece. The soft lip stays flush with the case. Only the earlier V9 sample pair was tested, both in PETG. Keep the phone supported.
+<a id="pixel-11-pro-xl--v10-covered-lift-off-grip"></a>
+
+**For the current design, see the [case with a detachable rotating ring](../pixel_grip/README.md)
+and [off-phone print trials](../pixel_grip/print.md).** It uses a PETG socket
+in a TPU surround. The parts, release angles and hinge cleanup below belong
+to older designs. Keep each mechanism with its matching case and instructions.
+
+- On the [earlier full case](#verification-and-print-status) (V4S with the
+  V4C ring), the buttons and ring worked. The owner could not remove the
+  three lower port supports.
+- Both [V9 trial pieces](#v9-petg-trial--2026-12-19) were PETG. The joint
+  felt strong enough to the owner, but this test left the intended TPU
+  socket and full assembly unverified.
+- The [covered design](notes/covered.md) (V10) used a wider stationary
+  flange to keep lint out and larger locking tabs to resist pull-through.
+  There is no physical result for V10.
+
+<details>
+<summary>V10 only · print layouts, support removal and 38° collar test</summary>
+
+<a id="v10-layouts"></a>
+
+The blue cover stays still while the orange collar turns underneath it.
+The grip lifts out in one piece. The soft lip is designed to sit flush
+with the case. The first two plates form the sample. Keep the phone supported.
 
 | Order • QIDI Q2C 0.4 mm | STEP | Mesh | Estimate |
 |---|---|---|---|
@@ -39,6 +63,8 @@ Use four separate centred plates at 100%, grouped as supplied. Print TPU outside
 - Clear brim from all three lower ports. Install the guard from inside one curved end first and seat its foot evenly. Fit the phone button side first without the grip. Check corners, lip, buttons and rocker return, cable, microphones, audio, widest lens and flash. Repeat the lock sequence with the phone supported. Check for pressure marks. Park the hoop toward USB for photos.
 - The bare back has no runners or raised socket, but the opening exposes the handset. Keep grit out. Small accessories can rock. Charging, sealing and retention are unverified.
 
+</details>
+
 ## Earlier designs and trials
 
 V9 remains available. The owner tested its [socket](bayonet_trial.step) and [hub](bayonet_pair.step) in PETG. [V9 case](bayonet_case.step) · [V9 ring](bayonet_ring.step) · [Measurements](notes/bayonet.md) · [Instructions](https://github.com/arthow4n/vibe-modelling-3d/blob/4df2cf8785cb4a4f2eeb063fdb1c144a93e3c025/model/pixel_11_pro_xl_case/README.md). Keep the revisions separate.
@@ -54,6 +80,9 @@ V5 remains available as a separate pair with a fixed receiver and pinch catches.
 Keep [V4S case](supported_case.step) and [V4C grip](captive_ring.step) available for comparison. The buttons and ring worked in the owner trial. Avoid repeating the trapped TPU supports. The [full previous release](https://github.com/arthow4n/vibe-modelling-3d/blob/e3cd1bf42d9dc3dd5a1663776533075afae1e019/model/pixel_11_pro_xl_case/README.md) preserves its pairing, coupons and assembly steps. The older [spread-arm design](compact_ring.step) was questioned on visual review. These modules do not fit V5.
 
 ## Owner brief
+
+These requests applied to the individual revisions below. See the [current
+requirements](../pixel_grip/README.md#what-to-preserve) before changing the grip.
 
 V10 follows the PETG trial. Cover the opening with a wider stationary removable flange and keep lint out while increasing lug engagement.
 
@@ -103,7 +132,7 @@ Port feedback recorded 2026-12-17. The owner clarified “All 3 have problems no
 
 Full-case report recorded 2026-12-18. The owner reported “orca says abnormal file can't print although slice success go fix” and confirmed the whole case. Exact file, Orca version, point of rejection, transfer method and firmware are unknown. The earlier V4S STEP produced a reproducible four-edge warning in Orca 2.4.2. The corrected STEP imported cleanly and exported a local sliced plate. Printer acceptance remains unknown. [Import fix, verification and troubleshooting](notes/import.md)
 
-V4C ring printability observation, 2026-12-18 (design baseline `cc99f5a`): the owner reports too much bridging at the top of the ring. Reduce the amount of unsupported bridging at the top of the hoop in the next revision, and check that area in the sliced layer preview. The exact spans, settings and effect on the finished part have not been established. The ring and case had not yet been tested at the time of this observation; see the subsequent trial below.
+V4C ring printability observation, 2026-12-18 (design baseline `cc99f5a`): the owner reports too much bridging at the top of the ring. This prompted a request to reduce unsupported spans at the top of the hoop and inspect that area in the layer preview. The exact spans, settings and effect on the finished part have not been established. The ring and case had not yet been tested at the time of this observation; see the subsequent trial below.
 
 Corrected V4S case and V4C grip trial, 2026-12-18 (design baseline `cc99f5a`): the owner printed the full case and tried the ring. The buttons and ring worked in this trial. The built-in supports looked fine after printing, but a subsequent removal attempt was unsuccessful: the owner found them too hard to remove. The later owner handoff identifies all three lower inserts. The attempted method and settings were not specified. Improve access and reduce release effort for the lower port supports without risking the port roofs. The gap between the camera module and the printed surround was larger than desired. Tighten this fit in the next revision without sacrificing installation or obstructing optics; the exact clearance and test settings were not reported. This is not a strength or durability qualification.
 

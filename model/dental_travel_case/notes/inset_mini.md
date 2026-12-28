@@ -13,7 +13,8 @@ The description matches the 55 mm demonstrator introduced in
 by context. Exact files, material and settings were not identified.
 The tests below explore possible contributors to poor hand operation.
 The owner did not isolate one. The full case shares the control.
-Its use has not been tested by this print.
+Its use has not been tested by this print. The [current upright case](../../dental_cup/README.md)
+uses a different release. [See the failed lock in 3D](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-lock.html#view=drive-06).
 
 The files and intended sequence below identify the trial for comparison.
 

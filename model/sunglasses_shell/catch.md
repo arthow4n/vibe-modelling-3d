@@ -1,5 +1,7 @@
 # How the two-thumb sunglasses case stays shut
 
+<a id="what-keeps-it-shut"></a>
+
 [Hold the case](handling.md) · [See the shell](alternate.md) · [CAD](shell.py)
 
 **Spread the two lips to open. Squeeze the broad panels to close.**

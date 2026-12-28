@@ -1,8 +1,8 @@
 # Rotary closure with a solid custom printed screw and nut
 
-**The complete quick PLA trial is now reported successful.** Its idea works and stays together, with slightly loose fit at the corrected temperature. The user authorizes modest tightening, a wheel-width cap keeper and full-size adoption. [Current full-box print files and instructions](rotary_case.md).
+The closed PLA test box stayed together with a slightly loose fit at the corrected temperature. A [full-size revision](rotary_case.md) tightened the fit and widened the keeper. The [later covered lock broke](matte_rotary.md). See the [current upright case](../../dental_cup/README.md).
 
-This record preserves the mechanism, hollow-thread correction and earlier binding investigation. Those observations preceded the successful [50 mm quick trial](quick_rotary.md). The suspected overheating cause remains unconfirmed; the revised full box has its own first-print status.
+This record preserves the mechanism, hollow-thread correction and earlier binding investigation. Those observations preceded the successful [50 mm quick trial](quick_rotary.md). The suspected overheating cause remains unconfirmed; the trial cannot establish the durability of a full box.
 
 
 ![Replacement screw and keyed printed nut](../renders/tests/printed_fasteners/rotary_printed_fasteners_isometric.png)
@@ -37,9 +37,11 @@ The initial diagnosis proposed more guide clearance, a lead-in and relieved bear
 
 [Prusa's tolerance guidance](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135#tolerances) treats nominal clearance as a starting choice dependent on geometry, orientation, settings and material. Its generic 0.3 mm starting point is not qualification of this long rectangular PLA joint. Prior rigid-clearance checks answered geometric obstruction, not printed friction or comfortable operation.
 
-## Assemble using the current sample
+<a id="assemble-using-the-current-sample"></a>
 
-These are preserved assembly steps for the compatible fastener pair. Use the current [short sample instructions](quick_rotary.md) for the next print; the tight earlier shell remains a historical result.
+## Assembly of the earlier sample
+
+These are preserved assembly steps for the compatible fastener pair. The [short sample instructions](quick_rotary.md) describe the later fit trial. The earlier shell bound.
 
 1. Retain the existing body, cap and wheel for reference. Set aside the old fine-thread screw and metal M6 nut; neither mates with this new pair. Remove the pair's brim and any first-layer burrs without sanding away thread flanks.
 2. Try the new screw and nut **loose in your hands first**. Start square, back-turn until the lead finds its start, then turn gently. They should engage for about two turns without forcing, whitening or cracking. The nut is shallow to preserve compatibility; fit, stripping and durability remain untested.

@@ -1,19 +1,31 @@
-# TPU Liners for the Dental Travel Case
+# Flexible liners for the earlier rotary toothbrush case
 
-Two preformed **L20 TPU 95A cups** developed for the [wraparound-wheel rotary box](../dental_travel_case/notes/matte_rotary.md). The [lightweight case redesign](../dental_travel_case/README.md#closure-redesign) is on hold after a failed hand trial of its lock. Keep these cups for reference. The long cup lines the body and sleeve, the short cup lines the lid above the sleeve.
+<a id="tpu-liners-for-the-dental-travel-case"></a>
+
+**For the upright kit, use its [separate insert and lid pad](../dental_cup/print.md).**
+The two TPU cups on this page fit the [earlier case with a rotary lock](../dental_travel_case/notes/matte_rotary.md).
+The long cup lines the body and sleeve. The short cup lines the lid.
+The owner installed the pair with difficulty and reported an uneven
+inside floor. The lock teeth later broke. A proposed replacement case
+kept the cups, but the owner could not operate its [recessed slider](../dental_travel_case/README.md#closure-redesign)
+on a short test box.
 
 <a id="what-to-print-now"></a>
+<a id="current-uniform-l20-print"></a>
 
-## Current uniform L20 print
+## Identify the printed pair (uniform L20)
 
-- **Selected after the G08/G16 comparison:** [Updated L20 two-cup STEP](rotary_l20_uniform_liner.step) · [STL](rotary_l20_uniform_liner.stl) · [Python](rotary_l20_uniform_liner.py). The body and lid liner are both included, closed ends down. These are the liner cups for the current case redesign.
+- [Both cups STEP](rotary_l20_uniform_liner.step) · [STL](rotary_l20_uniform_liner.stl) · [Python](rotary_l20_uniform_liner.py). Both closed ends face down.
 - **One section everywhere:** **0.8 mm skin / 0.4 mm air / 0.8 mm skin = 2.0 mm**, in walls and both floors. Both this liner and the experiment import the same [standard source](../tpu_damping_box/l20_standard.py).
 - **Setup:** TPU 95A, 0.4 mm nozzle / 0.2 mm layers, Classic, thin-wall detection off, two walls, 100% rectilinear fill, **four top and bottom layers**, supports off, 9 mm³/s. Use the shared [uniform process](../tpu_damping_box/profiles/l20-uniform-process.json). Ironing remains 50% / 30 mm/s / 0.15 mm. [Printing and installation](notes/uniform_l20.md).
-- **Status:** User selects updated L20 as sufficient for this application despite G16's modest damping benefit. **Printed and usable (2026-10-24):** walls/overall appearance fine; pinching and pushing into the existing case was difficult but doable. Interior bottom still uneven; ironing was off, with unknown effect. [Full report and future considerations](notes/uniform_l20.md#physical-print-report--2026-10-24). No model changes requested. The old print was canceled for broken/cracking interior floor while early walls looked okay. Do not repeat the old `rotary_l20_liner` or rejected M1 S16 files as the corrected standard.
+- The [24 October 2026 report](notes/uniform_l20.md#physical-print-report--2026-10-24) records intact walls and a usable liner. Ironing was off. Its effect on the uneven floor is unknown. The owner chose the 0.4 mm air gap despite slightly better damping in a larger-gap test cup.
+- Avoid the older `rotary_l20_liner` files. The print was stopped when its thinner floor cracked. The much earlier M1 liner also broke.
 
-![Current two-cup liner](renders/uniform_l20/rotary_l20_uniform_liner_isometric.png)
+![Two liner cups for the rotary case](renders/uniform_l20/rotary_l20_uniform_liner_isometric.png)
 
-## Fit and current standard
+<a id="fit-and-current-standard"></a>
+
+## Fit in the rotary case
 
 The floors grow from 1.6 to 2.0 mm while upright panels keep the selected uniform section. Post/tie footprint remains 0.8 × 0.8 mm on 4.4 mm pitch. Corners, perimeter lands and short shape transitions are solid boundaries of the active sandwich.
 
@@ -36,9 +48,12 @@ Cup heights stay 201.3 / 57.3 mm, with 0.3 mm installation allowance and 0.8 mm 
 
 ## Historical M1 S16 liner — retained evidence
 
-The following dimensions, print reports and receipts describe the old M1 retrofit. The R2/T08/L20 experiments mentioned here are now complete; the current rotary adaptation is above. Historical recommendations to wait for R2 are superseded.
+The following dimensions, print reports and receipts describe the old M1 retrofit. The R2/T08/L20 experiments mentioned here are now complete; the later rotary adaptation is above. Historical recommendations to wait for R2 are superseded.
 
 That earlier liner fitted the **264 × 74.2 × 51.2 mm** M1 shell, with **183.4 mm body / 75.4 mm cap** inserts. Its [original entry point](dental_travel_case_liner.py), [design source](design.py), [process](profiles/tpu-s16-0p2-process.json) and [cutaway](renders/assembled/inspection_isometric.png) are retained for identification and historical reproduction.
+
+<details>
+<summary>Damaged M1 liner only · geometry, old setup and failure reports</summary>
 
 ## Design & Geometry Summary
 
@@ -90,16 +105,20 @@ On 2026-10-16, the user requested a sound-damping liner for the printed `M1` sli
 | **Test pieces** | N/A — see [`model/tpu_damping_box/`](../tpu_damping_box/README.md) | S16 baseline approved; R2 support coupons (`support_A16`..`B16`) ready to print | Small R2 coupons test Classic wall continuity and installation survival before revising this tall liner. |
 | **Final printable object** | **Printed — Rejected / Damaged** (2026-10-19 & 2026-10-20) | `dental_travel_case_liner.step` / `.stl` | Both inner and outer wall skins locally broken as printed; broke further during insertion into the old `M1` box. Wall and installation integrity not accepted; awaiting R2 support coupon results. |
 
-### Digital Verification, Full Agent Logs & Receipts
+</details>
+
+<a id="digital-verification-full-agent-logs--receipts"></a>
+
+### Verification records for both liners
 
 [Reusable L20 inspection recipes](inspections.py) provide installed and rim-detail
 cutaways through the [shared camera framework](../../cad_inspection/README.md).
-They use the current uniform rotary-case liner, separate from the
+They use the uniform rotary-case liner, separate from the
 damaged historical M1 liner and its physical results.
 [Inspection sheet](renders/framework/inspections_inspections/sheet.png) ·
 [Resolved view receipt](notes/camera_framework.json).
 
-- **Full Historical Agent & Engineering Log:** [`notes/development_record.md`](notes/development_record.md) (preserves the complete verbatim phase-by-phase engineering and print-feedback record; write detailed future agent logs here).
+- [M1 liner development and damage reports](notes/development_record.md)
 - **Automated Checks:** `./execute.py model/dental_travel_case_liner/verification.py --variant slim-m1-s16` checks CAD fit, catch clearance, continuous `S16` skins, and corner air cores ([`notes/verification.json`](notes/verification.json), [`notes/inspection.json`](notes/inspection.json)).
 - **Slicer & Path Receipts:** OrcaSlicer 2.4.2 smoke slice (`0.2 mm` layers, `0` notices, estimated `80.50 g` / `21 h 58 m` at the old `4 mm³/s` cap; [`notes/final_review.json`](notes/final_review.json)) and 56-region toolpath review (`≥ 0.577 mm` skin separation, `≥ 2` rib tracks; [`notes/path_review.json`](notes/path_review.json), [`renders/path_review.png`](renders/path_review.png)). Historical `0.1 mm` draft receipt before the guard-ramp fix is preserved in [`notes/initial_0p1_review.json`](notes/initial_0p1_review.json).
 - **Lesson:** Passing CAD and Arachne toolpath-presence checks did **not** guarantee physical thin-wall continuity or installation survival on a `183 mm` tall flexible print.

@@ -1,24 +1,32 @@
-# Flat-Faced TPU Damping Box Experiment
+# Test box for comparing how well flexible liners quiet a loose object
 
-A small `38.4 × 38.4 × 42.4 mm` rigid test enclosure (two M3 screws/nuts + a loose metal nut) that accepts interchangeable `34 × 34 × 34 mm` TPU 95A liner cups and lid pads. It is used to test impact quietness, upright wall durability, and object-facing surface finish before printing full-scale liners for the [sunglasses case](../sunglasses_case_liner/README.md) and [slim dental case](../dental_travel_case_liner/README.md).
+<a id="flat-faced-tpu-damping-box-experiment"></a>
 
----
+A loose metal nut rattles against a flexible cup and lid pad inside a
+rigid box. Swap the two soft parts to compare noise, surface finish and
+wall damage. The 38.4 × 38.4 × 42.4 mm box takes a 34 mm cube and closes
+with two M3 screws and nuts. Reuse the printed shell.
 
-## At a Glance: Current Status & What to Print
+<a id="at-a-glance-current-status--what-to-print"></a>
 
-| Workstream | Status | What to Do / Printable Files |
-| --- | --- | --- |
-| **0. Completed gap comparison** | **G08 / G16 printed and compared** | G16 has a perceptible, modest damping benefit over L20; G08 feels less meaningfully different. User retains **updated L20 for most uses and the dental liner**. No repeat comparison needed. [Physical report and retained files](notes/gap_comparison.md#physical-comparison-and-application-selection). |
-| **1. Current uniform L20 standard** | **Selected for routine use; revised floor finish unconfirmed** | Print [cup + matching lid pad STEP](uniform_l20.step) / [STL](uniform_l20.stl). All active walls, floor and pad are **0.8 / 0.4 air / 0.8 mm**. Reuse the rigid enclosure; replace both soft parts. [Shared standard, setup and evidence](notes/l20_standard.md). |
-| **2. Earlier L20 / L18 / T08 comparison** | **Historical wall/damping preference; floor fragile** | Earlier printed variants remain for history. Their thinner floor recipe is superseded, so do not use their files or older pad as the revised standard. [Physical comparison and floor clarification](notes/thin_gap/README.md). |
-| **3. Optional Flat Surface Coupons (`F0`–`F7`)** | **Optional / Deferred (`Unknown`)** | Eight `30 × 30 mm` flat bottom-plate coupons ([`surface_samples.step`](surface_samples.step) / [`.stl`](surface_samples.stl)) testing whether thicker skins or denser ribs reduce `50%`-ironing waviness ([setup below](#surface-finish-coupons--2026-10-17)). |
-| **4. Rejected / Superseded Variants** | **Do NOT Print** | • **`T16 M1`** (`3.8 mm` wall): Printed and **rejected** — too firm and somewhat noisier than `T08`.<br>• **R2 `A16` / `A20`** (square frames) & **Solid `C12` / `C16`**: Printed and **rejected** — insufficient damping.<br>• **R1 support pairs**: Rejected before printing (missing Classic walls).<br>• **`I10`** (`1.0 mm` open-backed): Printed and **rejected** (broken shell-side skin). |
+## Which liner to use
 
-**Current print setup:** TPU 95A, 0.4 / 0.2 mm, Classic, two walls, 100% modeled-material fill, four top and bottom layers, supports off, 9 mm³/s. [Shared process](profiles/l20-uniform-process.json); [current geometry source](l20_standard.py). The new floor is selected, not physically qualified.
+**For routine use the owner chose the uniform 2 mm liner (L20).**
+Each wall, the floor and the pad have two 0.8 mm skins around a 0.4 mm
+air gap. The owner [compared two larger gaps](notes/gap_comparison.md#physical-comparison-and-application-selection).
+The 1.6 mm gap (G16) damped impacts slightly better, while the 0.8 mm
+gap (G08) made less difference. These are impressions from printed cups.
+The exact L20 comparison print and the revised test floor finish are unconfirmed.
+
+- **Test box** · [Uniform cup and matching pad STEP](uniform_l20.step) · [STL](uniform_l20.stl) · [Shared dimensions](l20_standard.py). Replace both soft parts. Earlier L20 files and pads use a thinner, fragile floor construction.
+- **[Print setup](notes/l20_standard.md)** · TPU 95A, 0.4 mm nozzle, 0.2 mm layers, Classic, two walls, 100% fill in the modelled material, four top and bottom layers, supports off, 9 mm³/s. [Process](profiles/l20-uniform-process.json).
+- **Full-size applications** · Keep the [printed sunglasses liners](../sunglasses_case_liner/README.md) matched to their case. The [rotary toothbrush case liner](../dental_travel_case_liner/README.md) used uniform L20. The [current upright kit](../dental_cup/print.md) uses differently shaped parts.
 
 ![Uniform wall/floor standard](renders/print/uniform_l20/profile.png)
 
-> **Reuse your existing rigid test shell:** All `T08`, `L20`/`L18`, `B08`/`B16`, and `S16` liners fit the original `38.4 mm` rigid enclosure (`tpu_damping_box.step` / `.stl`). Do **not** reprint the rigid box.
+The original [shell](tpu_damping_box.step) ([STL](tpu_damping_box.stl))
+also accepts T08, L20, L18, B08, B16 and S16. The [flat surface samples](#surface-finish-coupons--2026-10-17)
+were deferred. The comparisons below explain why other constructions were retired.
 
 ---
 
@@ -41,19 +49,21 @@ Both thinner variants were printed and accepted for the earlier comparison. The 
 ---
 
 <a id="t08t16-with-m1--2026-10-21"></a>
-## 2. Earlier Golden Standard: `T08 M1` (and Rejected `T16 M1`)
+<a id="2-earlier-golden-standard-t08-m1-and-rejected-t16-m1"></a>
+
+## 2. Earlier test of thicker skins (T08 and T16)
 
 Following the B-series print approval and the [14-probe Classic tie/skin toolpath study](notes/tie_surface_study/README.md) (which showed that `B08`'s `0.5 mm` skin places two `0.42 mm` passes only `0.08 mm` apart where tie joints disturb the outer perimeter), two full `34 mm` cup/pad pairs were built with thicker skins, solid `4 mm` corner lands, and compact `M1` corner markings ([full delivery & physical report](notes/t_skin/README.md)):
 
 | Variant | Status | Upright Wall (Outer / Gap / Inner) | Total Wall | Deliverables (1 Cup + 1 Pad) | Physical Result (2026-10-21) |
 | --- | --- | --- | --- | --- | --- |
-| **`T08 M1`** | **APPROVED (Retained Control)** | `0.8 / 0.6 / 0.8 mm` (`0.8 mm` ties) | **`2.2 mm`** | [`t_skin_T08_m1.step`](t_skin_T08_m1.step) · [`.stl`](t_skin_T08_m1.stl) · [`.py`](t_skin_T08_m1.py) | **Approved:** Damping feels equivalent to earlier approved `B08`/`S16`, and visual appearance is substantially better. |
+| **`T08 M1`** | **Earlier comparison** | `0.8 / 0.6 / 0.8 mm` (`0.8 mm` ties) | **`2.2 mm`** | [`t_skin_T08_m1.step`](t_skin_T08_m1.step) · [`.stl`](t_skin_T08_m1.stl) · [`.py`](t_skin_T08_m1.py) | **Approved:** Damping feels equivalent to earlier approved `B08`/`S16`, and visual appearance is substantially better. |
 | **`T16 M1`** | **REJECTED** | `1.6 / 0.6 / 1.6 mm` (`0.8 mm` ties) | **`3.8 mm`** | [`t_skin_T16_m1.step`](t_skin_T16_m1.step) · [`.stl`](t_skin_T16_m1.stl) · [`.py`](t_skin_T16_m1.py) | **Rejected:** Too firm and somewhat noisier than `T08`. |
 
-- **Supporting design notes & full agent logs:**
-  - **[Complete Historical Development & Agent Log (`notes/development_record.md`)](notes/development_record.md)** — preserves the full 1,280-line phase-by-phase engineering log (`R1`/`R2`, `C12`/`C16`, `F0`–`F7`, `S16`/`S12`, `I22`/`I30`/`I10`, `A`–`I`). Append detailed future agent logs here or in dedicated `notes/<topic>/` folders rather than cluttering this `README.md`.
-  - [Thinner `T08` air-gap study (`L20` & `L18`)](notes/thin_gap/README.md) — full setup, path review and physical feedback for the preferred baseline.
-  - [`T08` / `T16` with `M1` delivery & physical report](notes/t_skin/README.md) — full record of the earlier golden standard.
+- **Supporting design notes**
+  - [Earlier alternatives, print failures and slice diagnostics](notes/development_record.md)
+  - [Thinner `T08` air-gap study (`L20` & `L18`)](notes/thin_gap/README.md) — earlier thin-floor setup, paths and print feedback.
+  - [`T08` / `T16` with `M1` delivery & physical report](notes/t_skin/README.md) — earlier skin comparison.
   - [Compact bottom-label comparison (`M1` selected)](notes/marking_options.md) — moves the ID to a `10 × 6.5 mm` solid corner land (`0.2 mm` recess) so the central floor skin is never thinned.
   - [B-derived tie/curve/skin toolpath study](notes/tie_surface_study/README.md) — compares 14 wall probes under Classic slicing.
   - [Gyroid infill path study (`G20`/`G30`/`X20`)](notes/infill_study/README.md) and [N1–N3 preformed surface concepts](notes/preformed_surface_concepts.md) — retained as a separate candidate branch at the user's request.
@@ -139,13 +149,17 @@ Informed by [corrugated/chevron TPU energy-absorption literature](https://doi.or
 <a id="verification-and-physical-status"></a>
 ## 6. Verification, Limitations & Print Status
 
-### Standard Print Status Block
+<a id="standard-print-status-block"></a>
+
+### Which parts were printed
 
 | Category | Status | Summary |
 | --- | --- | --- |
-| **Test pieces (`L20` preferred, `L18`, `T08 M1`, `B08`/`B16`, `S16`/`S12`, `I22`/`I30`, `A`/`E`/`H`/`I`)** | **Yes — Printed & Evaluated** | **`L20` (`2.0 mm` wall) is preferred** after the 2026-10-21 print report: `L18`, `L20` and `T08` all damp similarly well; `L20` balances thinner walls with finish close to `T08`. `B08`/`B16` and `S16` remain earlier approved references. `T16`, `A16`/`A20`, `C12`/`C16`, and `I10` were printed and rejected. |
+| Larger-gap cups (G08 and G16) | Both printed | Owner noticed slightly better damping with G16. Matching pad use was not reported. |
+| Uniform L20 test pair | Selected, print identity uncertain | The earlier L20 floor was fragile. The updated floor finish still needs checking. |
+| **Earlier test pieces (`L20` preferred, `L18`, `T08 M1`, `B08`/`B16`, `S16`/`S12`, `I22`/`I30`, `A`/`E`/`H`/`I`)** | **Yes — Printed & Evaluated** | **`L20` (`2.0 mm` wall) is preferred** after the 2026-10-21 print report: `L18`, `L20` and `T08` all damp similarly well; `L20` balances thinner walls with finish close to `T08`. `B08`/`B16` and `S16` remain earlier approved references. `T16`, `A16`/`A20`, `C12`/`C16`, and `I10` were printed and rejected. |
 | **Test pieces (`F0`–`F7` surface coupons)** | **Unknown** | `surface_samples.step` passes retained CAD, toolpath and OrcaSlicer `2.4.2` checks; no physical print report. |
-| **Final object** | **N/A — Experimental Study** | Comparative test coupons only; application liners are tracked in [`sunglasses_case_liner`](../sunglasses_case_liner/README.md) (accepted) and [`dental_travel_case_liner`](../dental_travel_case_liner/README.md) (new rotary L20 application unprinted; old S16 damaged/on hold). |
+| **Final object** | **Separate application prints** | Comparative test coupons only; application liners are tracked in [`sunglasses_case_liner`](../sunglasses_case_liner/README.md) (accepted) and [`dental_travel_case_liner`](../dental_travel_case_liner/README.md) (uniform rotary L20 installed with an uneven floor, old S16 damaged). |
 
 ### Scope Limits & Reproduction Commands
 - **What digital checks prove vs. physical unknowns:** CAD and toolpath checks (`notes/thin_gap/*_verification.json`, `notes/t_skin/*_verification.json`, `notes/support_verification_*.json`, `notes/solid_verification_*.json`, `notes/surface_verification_*.json`) verify clearance, continuous skins, open core channels, solid corners, and every upright 0.2 mm sliced layer under Classic. They do **not** calibrate TPU 95A hardness, bridge sag, tall-wall buckling in the `264 mm` dental case, or acoustic decibels, and CLI STL slicing does not test Orca's GUI STEP importer.

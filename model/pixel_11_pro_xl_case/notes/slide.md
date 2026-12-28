@@ -1,6 +1,8 @@
 # V5 • Outside release and fit changes
 
-[Pairing and physical checks](../README.md) · [Release sequence](../renders/v5/release.png) · [Sections](../renders/v5/section.png) · [Owner trial baseline](https://github.com/arthow4n/vibe-modelling-3d/tree/e3cd1bf42d9dc3dd5a1663776533075afae1e019/model/pixel_11_pro_xl_case)
+**Earlier Pixel 11 Pro XL case.** This case used a separate sliding receiver and pinch catches. [Current grip and case](../../pixel_grip/README.md).
+
+[V5 instructions at the time](https://github.com/arthow4n/vibe-modelling-3d/blob/14ae0d1287aa1a583d28c14a0db2edb22142f238/model/pixel_11_pro_xl_case/README.md) · [Release sequence](../renders/v5/release.png) · [Sections](../renders/v5/section.png) · [Owner trial baseline](https://github.com/arthow4n/vibe-modelling-3d/tree/e3cd1bf42d9dc3dd5a1663776533075afae1e019/model/pixel_11_pro_xl_case)
 
 The owner tried the V4S case with the V4C ring. The controls and ring worked in that trial. All three lower TPU inserts proved too difficult to remove, camera clearance looked excessive and the PETG crown had too much bridging. The owner did not quantify the camera gap or sag. V5 dimensions are design choices. No V5 physical result yet.
 
@@ -45,7 +47,7 @@ The [V5 verification plan](../verification.py) returned seven passing CAD checks
 
 ## Q2C print review
 
-OrcaSlicer 2.4.2, centred at 100%, nozzle 0.4 mm. Use the [paired settings](../README.md#at-a-glance) and the [repository process recipe](v4s.md). TPU 95A assumed, 230 °C, 9 mm³/s preset limit. Generic PETG 245 °C first then 250 °C. The shell back and separate guard foot lie flat. Both PETG pieces start flat, with the receiver foot and moving frame on the bed. The cartridge's nested rotor starts on the same bed. Do not print the assembly view.
+OrcaSlicer 2.4.2, centred at 100%, nozzle 0.4 mm. Use the [paired settings](https://github.com/arthow4n/vibe-modelling-3d/blob/14ae0d1287aa1a583d28c14a0db2edb22142f238/model/pixel_11_pro_xl_case/README.md#at-a-glance) and the [repository process recipe](v4s.md). TPU 95A assumed, 230 °C, 9 mm³/s preset limit. Generic PETG 245 °C first then 250 °C. The shell back and separate guard foot lie flat. Both PETG pieces start flat, with the receiver foot and moving frame on the bed. The cartridge's nested rotor starts on the same bed. Do not print the assembly view.
 
 | Matched STL | Estimate | Primary slice | Separate 30° support probe |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 **Superseded trial recommendation — 2026-10-19:** the user rejects the wall-only
 latch crop as an integrated operation test and requests hidden hinges and complete
-mini boxes. See [current C7 hinge exploration and complete mini-box trials](internal_hinge.md).
+mini boxes. See [later C7 hinge exploration and complete mini-box trials](internal_hinge.md).
 C6 is preserved as an unprinted historical prototype; print suggestions below
 describe that earlier phase.
 

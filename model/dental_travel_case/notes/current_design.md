@@ -2,7 +2,8 @@
 
 **Form reconsideration:** after viewing these implementations, the user finds them
 bulky and is unsure about printing them. The [slim SVG exploration](slim_exploration.md)
-led to the newly selected [M1](m1.md), which now takes priority.
+led to [M1](m1.md), whose printed halves pulled apart too easily.
+See the [current upright case](../../dental_cup/README.md).
 The earlier CAD/slice results remain scoped evidence, not approval of their bulk.
 Floss can be carried elsewhere and contributes no required storage volume.
 

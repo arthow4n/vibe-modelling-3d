@@ -1,6 +1,8 @@
 # V8 • Straight rails with one captive quarter-turn lug
 
-[Print order and trial](../README.md) · [Assembly](../renders/v8/assembled.png) · [Lock detail](../renders/v8/lock.png) · [Release](../renders/v8/release.png) · [Parametric geometry](../quarter.py)
+**Earlier Pixel 11 Pro XL case.** The owner declined to print this single-tab lock. [Current grip and case](../../pixel_grip/README.md).
+
+[V8 instructions at the time](https://github.com/arthow4n/vibe-modelling-3d/blob/702adf7ca8496a21e3f66184efcdebbc5176932f/model/pixel_11_pro_xl_case/README.md) · [Assembly](../renders/v8/assembled.png) · [Lock detail](../renders/v8/lock.png) · [Release](../renders/v8/release.png) · [Parametric geometry](../quarter.py)
 
 The owner selected a single rotating lock. V7's turning base and both detent pairs are retired. The proposed 3B spring and sliding bolt were discarded. No V7 physical trial is inferred from the earlier [V6 PETG report](../README.md#verification-and-print-status).
 

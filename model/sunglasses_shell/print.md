@@ -1,9 +1,11 @@
 # Printing the sunglasses case with a two-thumb latch
 
+<a id="alternate-catch--print-the-mechanism-before-the-box"></a>
+
 **Unprinted prototype · QIDI Q2C** · [**See the fold**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#trial) · [The design](alternate.md) · [The grip](handling.md) · [Loads and limits](support.md) · [File checks](beds.json)
 
-These files are for the unprinted alternative that opens by pushing two
-front tabs apart. For the original pull-loop latch, use the
+These files are for the unprinted alternative that opens by pressing
+the lower tab down and lifting the upper tab. For the original pull-loop latch, use the
 [printed case](../sunglasses_case/notes/printing_and_design.md) or the
 [slimmer hinge prototype](README.md#making-the-smaller-hinges).
 

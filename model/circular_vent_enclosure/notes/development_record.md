@@ -1,10 +1,9 @@
 # Vent enclosure development record
 
-The original sections below describe historical V1 at `19ca15f`. The V2 revision
-is recorded at the end; the object README owns current print instructions.
-
-The [object README](../README.md) owns current print/use instructions and readiness.
-This record retains the decisions and discarded local geometry, not extra print variants.
+The [final physical trial](#fit-and-sound-trial--discontinued-2026-10-24)
+ended this project. The hood made the noise louder. See the [discontinued
+vent cover](../README.md) for the outcome. The original sections below
+describe V1 at `19ca15f`. V2 appears later. The files are retained for engineering history.
 
 ## Method and finish line
 

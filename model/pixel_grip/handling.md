@@ -1,5 +1,7 @@
 # Pixel grip hand study before the release dial had a guard
 
+<a id="the-other-hand-has-a-job"></a>
+
 [Pixel case](README.md) · [The first mount](mount.md) · [The revised stop and rim](case.md)
 
 **Earlier hand study · [See the new fixed cover](guard.md).** In the model, one finger could reach a single notch more easily than

@@ -1,20 +1,20 @@
 # Flexible liners for the printed sunglasses case (S16)
 
+<a id="s16-tpu-damping-liner-for-the-printed-sunglasses-case"></a>
+
 The owner reported that the two cups fit the printed case, damped rattling
 and had no wall breakage. Fit in the [slimmer prototype](../sunglasses_shell/README.md)
 has only been checked in CAD.
 
-Two identical flexible TPU 95A cups (`157.6 × 77.6 × 30.8 mm` each) that line both halves of the printed [Variant E sunglasses case](../sunglasses_case/notes/printing_and_design.md) using the `1.6 mm` **`S16`** ribbed air-core damping profile across the floor, straight walls, and all four rounded corners.
+The two identical TPU 95A cups measure 157.6 × 77.6 × 30.8 mm each.
+One lines each half of the [printed case (E)](../sunglasses_case/notes/printing_and_design.md).
+Ribs separate air pockets in the 1.6 mm floor, walls and rounded corners.
 
-![Retained solid corner left; current revised corner right](renders/corner_study/corner_study_top.png)
+<a id="at-a-glance-current-status--what-to-print"></a>
 
----
+## Files and settings for the printed liners
 
-## At a Glance: Current Status & What to Print
-
-- **Current Status:** **PRINTED, WORKING & ACCEPTED (2026-10-17 / 2026-10-19)**
-  - **User result:** Fits cleanly inside the printed Variant E sunglasses case, damps rattling well, and has **no wall breakage** (unlike the much taller dental liner). No further geometry changes are needed.
-- **Files to Print:**
+- **Print layouts**
   - **Full two-cup liner:** [`sunglasses_case_liner.step`](sunglasses_case_liner.step) · [`sunglasses_case_liner.stl`](sunglasses_case_liner.stl) · [Python source](sunglasses_case_liner.py)
   - **Optional `18.5 × 18.5 mm` ironing test coupon:** [`bottom_sample_18p5mm.step`](bottom_sample_18p5mm.step) · [`bottom_sample_18p5mm.stl`](bottom_sample_18p5mm.stl) · [Python source](bottom_sample_18p5mm.py) (printed and used to select `50%` ironing flow; no need to reprint unless testing a new TPU spool).
 - **Recommended Slicer Setup:**
@@ -25,6 +25,8 @@ Two identical flexible TPU 95A cups (`157.6 × 77.6 × 30.8 mm` each) that line 
 ---
 
 ## Design & Geometry Summary
+
+![Earlier solid corner on the left and revised corner with air pockets on the right](renders/corner_study/corner_study_top.png)
 
 <a id="intent"></a>
 
@@ -88,7 +90,7 @@ The user printed the sample at **`0.2 mm` layer height** across four **top-surfa
 | **Final printable object (Full liner)** | **Yes — Printed & Accepted** (2026-10-17 / 2026-10-19) | `sunglasses_case_liner.step` / `.stl` | Fits cleanly inside Variant E case and damps well; confirmed free of the wall tears seen on the tall dental liner. Long-term wear and tape adhesion not separately rated. |
 
 ### Digital Verification, Full Agent Logs & Historical Receipts
-- **Full Historical Agent & Engineering Log:** [`notes/development_record.md`](notes/development_record.md) (preserves the complete verbatim phase-by-phase engineering, corner-coverage, and print-feedback record; write detailed future agent logs here).
+- [Development record, corner coverage and print feedback](notes/development_record.md)
 - **Automated Verification (`s16-retrofit`):**
   ```sh
   ./execute.py --threads 1 model/sunglasses_case_liner/verification.py --variant s16-retrofit

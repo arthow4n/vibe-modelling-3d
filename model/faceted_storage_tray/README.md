@@ -1,14 +1,25 @@
-# Faceted tray: eight narrower patterns
+# Square storage tray with faceted sides
 
-The previous six-panel pattern was nearly square (27.3 × 27 mm). This exploration keeps the 27 mm decorative wall height and narrows the panels, producing tall rectangular proportions. The approved [original tray](../storage_tray/README.md) is untouched. The earlier six-panel decorative version remains in Git history at `67526b0`.
+<a id="faceted-tray-eight-narrower-patterns"></a>
 
-[Open the full comparison sheet](renders/print/comparison.png). Each option includes the same shaded camera view plus a straight-on wall view, under identical lighting. These are renders of the exported meshes, not photos or physical tests.
+**For the tray the owner printed, use H Soft** ([STEP](variants/h_soft/h_soft.step) · [STL](variants/h_soft/h_soft.stl)).
+It has a smooth interior 220 mm across and 34 mm deep, rounded corners
+and 12 shallow facets along each side. The owner reported that it works
+well. No other finish has a print report.
 
-![Eight patterns](renders/print/comparison.png)
+The files named `faceted_storage_tray` at the top level contain **C Slender**,
+the visual reference. Its facets project 2.4 mm, twice the 1.2 mm relief
+of H Soft. Both [print open side up](#shared-dimensions-and-print-plan).
 
 ## Options and files
 
-**To repeat the successful print**, use H Soft ([STEP](variants/h_soft/h_soft.step) · [STL](variants/h_soft/h_soft.stl)). The user reported it works well. The root files remain **C Slender**, the original visual default, with twice the relief. The report does not rank the other patterns.
+The [plain tray](../storage_tray/README.md) is unchanged. The earlier
+six-panel design in commit `67526b0` had nearly square panels (27.3 × 27 mm).
+All eight patterns below keep the 27 mm height and narrow the panels.
+The [comparison sheet](renders/print/comparison.png) shows shaded and
+front views of the exported meshes under the same lighting.
+
+![Eight rendered wall patterns at the same scale](renders/print/comparison.png)
 
 To compare finishes start with the sheet above. H and C isolate relief depth. C and F compare a pointed peak with a long ridge at the same spacing and relief. A–E vary spacing. For unresolved questions about reflected light or feel, use the relevant [full-scale exterior samples](#full-scale-exterior-test-pieces). All eight patterns remain available as samples and complete trays.
 
@@ -16,16 +27,16 @@ To compare finishes start with the sheet above. H and C isolate relief depth. C 
 | --- | --- | --- | --- | --- | --- |
 | A Airy | 8 | 20.5 × 27 | 2.4 | More open spacing | [STL](variants/a_airy/a_airy.stl) · [STEP](variants/a_airy/a_airy.step) · [Preview](variants/a_airy/iso.png) |
 | B Narrow | 10 | 16.4 × 27 | 2.4 | Gentle narrowing | [STL](variants/b_narrow/b_narrow.stl) · [STEP](variants/b_narrow/b_narrow.step) · [Preview](variants/b_narrow/iso.png) |
-| C Slender | 12 | 13.7 × 27 | 2.4 | Balanced tall facets; default | [STL](variants/c_slender/c_slender.stl) · [STEP](variants/c_slender/c_slender.step) · [Preview](variants/c_slender/iso.png) |
+| C Slender | 12 | 13.7 × 27 | 2.4 | Tall facets, root export | [STL](variants/c_slender/c_slender.stl) · [STEP](variants/c_slender/c_slender.step) · [Preview](variants/c_slender/iso.png) |
 | D Fine | 16 | 10.2 × 27 | 2.4 | Fine vertical rhythm | [STL](variants/d_fine/d_fine.stl) · [STEP](variants/d_fine/d_fine.step) · [Preview](variants/d_fine/iso.png) |
 | E Dense | 20 | 8.2 × 27 | 2.4 | Densest triangular texture | [STL](variants/e_dense/e_dense.stl) · [STEP](variants/e_dense/e_dense.step) · [Preview](variants/e_dense/iso.png) |
 | F Long Ridge | 12 | 13.7 × 27 | 2.4 | Long crystal-like ridges | [STL](variants/f_long_ridge/f_long_ridge.stl) · [STEP](variants/f_long_ridge/f_long_ridge.step) · [Preview](variants/f_long_ridge/iso.png) |
 | G Fine Ridge | 16 | 10.2 × 27 | 2.4 | Fine elongated ridges | [STL](variants/g_fine_ridge/g_fine_ridge.stl) · [STEP](variants/g_fine_ridge/g_fine_ridge.step) · [Preview](variants/g_fine_ridge/iso.png) |
-| H Soft | 12 | 13.7 × 27 | 1.2 | Shallower, quieter relief | [STL](variants/h_soft/h_soft.stl) · [STEP](variants/h_soft/h_soft.step) · [Preview](variants/h_soft/iso.png) |
+| H Soft | 12 | 13.7 × 27 | 1.2 | Shallower facets, printed | [STL](variants/h_soft/h_soft.stl) · [STEP](variants/h_soft/h_soft.step) · [Preview](variants/h_soft/iso.png) |
 
 Every variant has its own small `.py` entry point beside its exports. They call the shared [parametric builder](faceted_storage_tray.py). `build_tray(wall_panels=..., facet_relief=..., ridge_fraction=...)` controls pattern density, depth and peak form. F/G extend the peak into a 12.15 mm vertical ridge; their side faces and triangular ends give the elongated appearance. All other options have point peaks. The ridges remain shallow surface relief.
 
-The root [STL](faceted_storage_tray.stl) and [STEP](faceted_storage_tray.step) are byte-identical copies of C, for convenient printing. [Default preview](renders/print/shaded_preview.png) and [CAD edge view](renders/print/view_tray_isometric.png) show C. No mixed layouts or multi-tray print jobs are supplied.
+The root [STL](faceted_storage_tray.stl) and [STEP](faceted_storage_tray.step) are byte-identical copies of C. [Default preview](renders/print/shaded_preview.png) and [CAD edge view](renders/print/view_tray_isometric.png) show C. No mixed layouts or multi-tray print jobs are supplied.
 
 ## Shared dimensions and print plan
 
