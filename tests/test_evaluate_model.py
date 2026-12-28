@@ -141,14 +141,16 @@ def test_slice_setup_is_complete_and_its_origin_is_visible(tmp_path, monkeypatch
     existing = tmp_path/'piece.stl'
     existing.write_text('mock slice input')
     calls = []
-    def reviewed(model, printer, process, filament, *, placement, **kwargs):
+    def reviewed(model, printer, process, filament, *, placement, bed, **kwargs):
+        assert bed == ("Textured PEI Plate" if supplied else None)
         calls.append((printer, process, filament, placement))
         return {'review_required': False}
     monkeypatch.setattr(evaluate_model, 'review', reviewed)
     arguments = ['--slice-existing', str(existing)]
     if supplied:
         arguments += ['--slice-printer', 'printer.json', '--slice-process', 'process.json',
-                      '--slice-filament', 'filament.json', '--slice-placement', 'preserve']
+                      '--slice-filament', 'filament.json', '--slice-placement', 'preserve',
+                      '--slice-bed', 'Textured PEI Plate']
     assert evaluate_model.main(arguments) == 0
     selection = json.loads(capsys.readouterr().out)['slice']['setup_selection']
     assert selection['profiles'] == ('supplied' if supplied else 'diagnostic_reference')

@@ -10,7 +10,7 @@ description: Run an OrcaSlicer smoke slice with an automatic-support probe and r
 Start with [CAD/print planning](../cadquery-3d-design/references/print-planning.md).
 Use CAD geometry to check support at bridge ends, projections, walls, gaps and
 orientation. A reference slice says Orca completed a plate under the selected
-profiles. It does not establish temperatures, flow, dimensional accuracy,
+profiles. It does not establish measured temperatures, flow, dimensional accuracy,
 bridge quality, physical clearance, strength or tactile behavior.
 
 This skill covers final-mesh smoke reviews and a narrow automatic-support probe
@@ -97,6 +97,24 @@ Flatpak OrcaSlicer. Native runs use the system temporary directory or `TMPDIR`.
 Flatpak uses the home directory to keep the files visible to the app. Slicing and
 the support probe run without an automatic runtime deadline, following the
 [repository deadline rule](../../../AGENTS.md#shared-engineering-execution).
+
+### Which bed temperature?
+
+Read `slice.temperatures` in `--summary`. Select the surface actually fitted.
+If unknown, state the assumption. On OrcaSlicer 2.4.2 a fresh Q2C desktop
+project here selected **High Temp Plate**. Without a plate setting, the
+CLI selected **Cool Plate** despite exporting hot-plate values too. With
+these presets that changes PETG from 80 to 60 °C and TPU from 35 to 30 °C.
+Add `--slice-bed "High Temp Plate"` or `--slice-bed "Textured PEI Plate"`
+to match the intended setup. This selects a filament table for both slices.
+It does not change the bed size. Check material compatibility, release and
+adhesion for that surface.
+
+For the single-material Q2C profile the evaluator checks one `PRINT_START`
+per primary plate against the selected first-layer bed and nozzle fields.
+A missing, ambiguous or different macro, or an ignored plate override,
+requests review. This checks the command, not the firmware, subsequent
+commands or measured heat.
 
 ### Placement
 

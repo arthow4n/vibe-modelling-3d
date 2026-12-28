@@ -335,6 +335,68 @@ def _resolve_profile(value):
     return path.resolve(strict=True)
 
 
+# Orca 2.4.2 uses separate temperature tables, even for one filament.
+BED_FIELDS = {
+    "Cool Plate": "cool_plate_temp",
+    "High Temp Plate": "hot_plate_temp",
+    "Textured PEI Plate": "textured_plate_temp",
+    "Engineering Plate": "eng_plate_temp",
+    "Textured Cool Plate": "textured_cool_plate_temp",
+    "Supertack Plate": "supertack_plate_temp",
+}
+
+
+def _q2c_start(run_dir, plate_id):
+    """Read the Q2C start macro in the primary job. Never interpret firmware."""
+    if not re.fullmatch(r"[0-9]+", str(plate_id)):
+        return None
+    try:
+        with (run_dir / f"plate_{plate_id}.gcode").open("rb") as stream:
+            lines = stream.read(128 * 1024).decode("ascii", "replace").splitlines()
+        begin = lines.index("; EXECUTABLE_BLOCK_START")
+        end = lines.index(";LAYER_CHANGE", begin)
+    except (OSError, ValueError):
+        return None
+    commands = [line.partition(";")[0].strip() for line in lines[begin+1:end]]
+    starts = [line for line in commands if line.startswith("PRINT_START")]
+    if len(starts) != 1:
+        return None
+    match = re.fullmatch(r"PRINT_START\s+BED=([0-9]{1,3})\s+HOTEND=([0-9]{1,3})\s+EXTRUDER=0", starts[0])
+    if not match:
+        return None
+    bed, nozzle = map(int, match.groups())
+    return {"bed_c": bed, "hotend_c": nozzle}
+
+
+def _temperatures(settings, run_dir, plates, requested):
+    """Retain the actual table and check the single-material Q2C start against it."""
+    bed = settings.get("curr_bed_type")
+    field = BED_FIELDS.get(bed)
+    evidence = {
+        "requested": requested,
+        "bed_type": bed,
+        "bed_initial_c": settings.get(field + "_initial_layer") if field else None,
+        "bed_c": settings.get(field) if field else None,
+        "nozzle_initial_c": settings.get("nozzle_temperature_initial_layer"),
+        "nozzle_c": settings.get("nozzle_temperature"),
+    }
+    notices = []
+    if requested and bed != requested:
+        notices.append(f"Requested {requested}, Orca selected {bed!r}")
+    if settings.get("printer_model") == "Qidi Q2C":
+        starts = []
+        for plate in plates:
+            start = _q2c_start(run_dir, plate)
+            agrees = (start is not None
+                      and evidence["bed_initial_c"] == [str(start["bed_c"])]
+                      and evidence["nozzle_initial_c"] == [str(start["hotend_c"])])
+            starts.append({"plate": plate, "print_start": start, "verified": agrees})
+            if not agrees:
+                notices.append(f"Plate {plate}: check Q2C PRINT_START against first-layer temperatures")
+        evidence["q2c_starts"] = starts
+    return evidence, notices
+
+
 def _settings_summary(settings):
     keys = ("printer_model", "printer_variant", "nozzle_diameter", "printable_area",
             "printable_height", "bed_exclude_area", "filament_type", "filament_settings_id",
@@ -345,6 +407,10 @@ def _settings_summary(settings):
             "enable_support", "support_type", "support_threshold_angle",
             "bridge_no_support", "max_bridge_length", "filament_flow_ratio", "enable_arc_fitting",
             "sparse_infill_density", "sparse_infill_pattern")
+    field = BED_FIELDS.get(settings.get("curr_bed_type"))
+    keys += ("curr_bed_type",)
+    if field:
+        keys += (field, field + "_initial_layer")
     return {key: settings[key] for key in keys if key in settings}
 
 
@@ -469,7 +535,7 @@ def _auto_support_probe(command, run_dir, effective, primary_result, prepared=Fa
     }
 
 
-def _review_in_directory(model, profiles, run_dir, placement, threads, prefix):
+def _review_in_directory(model, profiles, run_dir, placement, threads, prefix, bed):
     placement_args = {
         "preserve": ["--arrange", "0", "--orient", "0"],
         "center": ["--arrange", "1", "--orient", "0", "--allow-rotations=0"],
@@ -492,6 +558,8 @@ def _review_in_directory(model, profiles, run_dir, placement, threads, prefix):
         "--load-filaments", str(profiles["filament"]),
         *placement_args[placement], "--slice", "0",
         "--outputdir", str(run_dir), "--export-settings", str(effective_path)]
+    if bed:
+        command.extend(["--curr-bed-type", bed])
     (run_dir / "command.json").write_text(json.dumps(command, indent=2) + "\n")
     from concurrent.futures import ThreadPoolExecutor
     from execution.telemetry import child_environment
@@ -541,7 +609,9 @@ def _review_in_directory(model, profiles, run_dir, placement, threads, prefix):
     if not effective_path.is_file():
         raise RuntimeError("OrcaSlicer did not export effective printer settings")
     effective = json.loads(effective_path.read_text())
-    notices = _log_notices(log_text)
+    plates = [plate.get("id") for plate in result["sliced_plates"]]
+    temperatures, warnings = _temperatures(effective, run_dir, plates, bed)
+    notices = _log_notices(log_text) + warnings
     for plate in result["sliced_plates"]:
         warning = plate.get("warning_message", "").strip()
         if warning:
@@ -562,8 +632,9 @@ def _review_in_directory(model, profiles, run_dir, placement, threads, prefix):
         "slicer_version": slicer_version,
         "placement": placement,
         "effective_settings": _settings_summary(effective),
-        "sliced_plates": [plate.get("id") for plate in result["sliced_plates"]],
-        "plate_estimates": [_plate_estimate(run_dir, plate.get("id")) for plate in result["sliced_plates"]],
+        "temperatures": temperatures,
+        "sliced_plates": plates,
+        "plate_estimates": [_plate_estimate(run_dir, plate) for plate in plates],
         "support_probe": support_probe,
         "log_notices": notices,
         "review_required": bool(notices) or not support_probe["ok"] or support_probe.get("generated", False),
@@ -572,7 +643,9 @@ def _review_in_directory(model, profiles, run_dir, placement, threads, prefix):
 
 
 @operation("orca.review")
-def review(model, printer, process, filament, *, placement, keep_run=False, reuse=True, threads=None):
+def review(model, printer, process, filament, *, placement, bed=None, keep_run=False, reuse=True, threads=None):
+    if bed is not None and bed not in BED_FIELDS:
+        raise ValueError(f"Unknown Orca plate type: {bed!r}")
     model = Path(model).expanduser().resolve(strict=True)
     profiles = {key: _resolve_profile(value) for key, value in {
         "printer": printer, "process": process, "filament": filament}.items()}
@@ -584,7 +657,7 @@ def review(model, printer, process, filament, *, placement, keep_run=False, reus
     prefix = slicer_prefix()
     identity=tool_identity(prefix) if reuse and not keep_run else None
     key={"model":digest(model),"profiles":{k:digest(p) for k,p in profiles.items()},
-         "placement":placement,"tool":identity,"threads":threads,"implementation":digest(__file__)}
+         "placement":placement,"bed":bed,"tool":identity,"threads":threads,"implementation":digest(__file__)}
     ownership=destinations([cache.folder/fingerprint(key)]) if identity else contextlib.nullcontext()
     with ownership:
         if identity:
@@ -605,7 +678,7 @@ def review(model, printer, process, filament, *, placement, keep_run=False, reus
             snapshot_key={**key,'model':digest(snapshot),'profiles':{k:digest(p) for k,p in snapshot_profiles.items()}}
             if snapshot_key!=key:raise RuntimeError('Slice inputs changed during snapshot; retry current inputs')
             with lease(threads) as budget:
-                report = _review_in_directory(snapshot, snapshot_profiles, run_dir, placement, budget, prefix)
+                report = _review_in_directory(snapshot, snapshot_profiles, run_dir, placement, budget, prefix, bed)
             report.update(model=str(model),profiles={k:str(p) for k,p in profiles.items()})
             report.update(reused=False,identity=fingerprint(key),input_sha256=key['model'])
             if identity and report["support_probe"]["ok"] and tool_identity(slicer_prefix())==identity:
@@ -645,7 +718,7 @@ def add_slice_review(report, model, args):
                         printer=args.slice_printer or DEFAULTS["printer"],
                         process=args.slice_process or DEFAULTS["process"],
                         filament=args.slice_filament or DEFAULTS["filament"],
-                        placement=args.slice_placement or 'center',
+                        placement=args.slice_placement or 'center', bed=args.slice_bed,
                         keep_run=args.slice_keep_run,reuse=not args.fresh,threads=args.threads)
         report["slice"] = {"ok": True, **sliced,
             "setup_selection": {
@@ -704,7 +777,7 @@ def emit_report(report, args):
         if "slice" in report:
             output["slice"] = {key: report["slice"][key] for key in
                                ("ok", "message", "review_required", "support_probe", "log_notices",
-                                "plate_estimates", "reused", "identity", "setup_selection", "kept_run_directory")
+                                "plate_estimates", "temperatures", "reused", "identity", "setup_selection", "kept_run_directory")
                                if key in report["slice"]}
         if args.report and not any(error.get("stage") == "report" for error in report.get("errors", [])):
             output["report_path"] = str(args.report)
@@ -777,6 +850,8 @@ def main(argv=None):
                         help=f"Orca process profile (default: {DEFAULTS['process']})")
     parser.add_argument("--slice-filament", type=Path,
                         help=f"Orca filament profile (default: {DEFAULTS['filament']})")
+    parser.add_argument("--slice-bed", choices=BED_FIELDS,
+                        help="Override the Orca plate type, e.g. 'High Temp Plate'. Default keeps Orca's selection")
     parser.add_argument("--slice-placement", choices=("preserve", "center", "assembly"),
                         help="Orca placement for --slice or --slice-existing (diagnostic default: center)")
     parser.add_argument("--slice-keep-run", action="store_true",
@@ -855,7 +930,7 @@ def main(argv=None):
     if not args.slice_existing and not args.file_path:
         parser.error("Provide a CadQuery source or --slice-existing STL_OR_3MF")
     if not (args.slice or args.slice_existing) and any((args.slice_printer, args.slice_process,
-                                                       args.slice_filament, args.slice_keep_run,
+                                                       args.slice_filament, args.slice_keep_run, args.slice_bed,
                                                        args.slice_placement is not None)):
         parser.error("Slice settings require --slice or --slice-existing")
     if args.slice_existing:

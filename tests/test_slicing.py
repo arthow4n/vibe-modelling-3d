@@ -152,19 +152,23 @@ class ReviewTests(unittest.TestCase):
                 if command[-1] == "--help":
                     return SimpleNamespace(returncode=0, stdout="OrcaSlicer 2.4.2", stderr="")
                 output = Path(command[command.index("--outputdir") + 1])
-                (output / "plate_1.gcode").write_text(";TYPE:Inner wall\nG1 X1 E.1\n")
+                self.assertEqual(command[command.index("--curr-bed-type")+1], "High Temp Plate")
+                (output / "plate_1.gcode").write_text(
+                    "; EXECUTABLE_BLOCK_START\nPRINT_START BED=80 HOTEND=245 EXTRUDER=0\n"
+                    ";LAYER_CHANGE\n;TYPE:Inner wall\nG1 X1 E.1\n")
                 (output / "result.json").write_text(json.dumps({
                     "return_code": 0, "sliced_plates": [{"id": 1, "warning_message": ""}],
                 }))
                 (output / "effective-settings.json").write_text(json.dumps({
-                    **EFFECTIVE_SETTINGS,
+                    **EFFECTIVE_SETTINGS, "curr_bed_type": "High Temp Plate",
+                    "nozzle_temperature_initial_layer": ["245"], "hot_plate_temp_initial_layer": ["80"],
                     "enable_support": "1" if "--enable-support=1" in command else "0",
                 }))
                 return SimpleNamespace(returncode=0)
 
             with patch("evaluate_model.slicer_prefix", return_value=["fake"]), \
                     patch("evaluate_model.run_command", side_effect=fake):
-                result = self._review(files, keep_run=True)
+                result = self._review(files, keep_run=True, bed="High Temp Plate")
             kept = Path(result["kept_run_directory"])
             try:
                 self.assertTrue((kept / "plate_1.gcode").is_file())
@@ -175,6 +179,7 @@ class ReviewTests(unittest.TestCase):
                 self.assertEqual(result["primary_gcode_sha256"], {"plate_1.gcode": digest(kept / "plate_1.gcode")})
                 self.assertFalse(result["support_probe"]["generated"])
                 self.assertFalse(result["review_required"])
+                self.assertTrue(result["temperatures"]["q2c_starts"][0]["verified"])
             finally:
                 shutil.rmtree(kept)
 
@@ -267,7 +272,7 @@ def test_only_flatpak_needs_home_for_the_snapshot(tmp_path, monkeypatch):
     monkeypatch.setenv('HOME', str(home))
     monkeypatch.setenv('ENGINEERING_DATA', str(tmp_path / 'records'))
     parents = []
-    def inspect(model, profiles, run_dir, placement, threads, prefix):
+    def inspect(model, profiles, run_dir, placement, threads, prefix, bed):
         parents.append(model.parent.parent)
         assert model.parent == run_dir and model.read_text() == 'test input'
         return {}
@@ -316,3 +321,34 @@ def test_independent_probe_overlaps_primary_and_failure_preserves_primary(tmp_pa
     monkeypatch.setattr(evaluate_model,'run_command',fake)
     result=review(files['model'],files['printer'],files['process'],files['filament'],placement='center',threads=2)
     assert result['sliced_plates']==[1] and not result['support_probe']['ok'] and result['review_required']
+
+
+def test_temperatures_check_the_selected_table_and_each_primary_plate(tmp_path, capsys):
+    from evaluate_model import _temperatures, _settings_summary
+
+    # Both presets are present in Q2C PETG, even when the CLI chose Cool Plate.
+    settings = dict(EFFECTIVE_SETTINGS, curr_bed_type="Cool Plate",
+                    cool_plate_temp_initial_layer=["60"], cool_plate_temp=["60"],
+                    hot_plate_temp_initial_layer=["80"], hot_plate_temp=["80"],
+                    nozzle_temperature_initial_layer=["245"], nozzle_temperature=["250"])
+    assert _settings_summary(settings)["cool_plate_temp"] == ["60"]
+    command = "PRINT_START BED=60 HOTEND=245 EXTRUDER=0\n"
+    for index, macro in enumerate((command, command.replace("60", "80"), command*2, ""), 1):
+        (tmp_path / f"plate_{index}.gcode").write_text(
+            command + "; EXECUTABLE_BLOCK_START\n;" + command + macro + ";LAYER_CHANGE\n" + command)
+    data, notices = _temperatures(settings, tmp_path, [1, 2, 3, 4, 5], "High Temp Plate")
+    assert data["bed_type"] == "Cool Plate" and data["bed_initial_c"] == ["60"]
+    assert data["nozzle_c"] == ["250"] and data["nozzle_initial_c"] == ["245"]
+    assert [s["verified"] for s in data["q2c_starts"]] == [True, False, False, False, False]
+    assert len(notices) == 5 and "Requested" in notices[0]
+    emit_report({"slice": {"temperatures": data}}, SimpleNamespace(summary=True, report=None))
+    assert json.loads(capsys.readouterr().out)["slice"]["temperatures"] == data
+
+
+def test_unknown_bed_is_never_the_hot_plate(tmp_path):
+    from evaluate_model import _temperatures
+
+    settings = dict(printer_model="Other", curr_bed_type="Other", hot_plate_temp=["80"])
+    data, notices = _temperatures(settings, tmp_path, [1], None)
+    assert data["bed_c"] is None and data["bed_type"] == "Other"
+    assert "q2c_starts" not in data and not notices
