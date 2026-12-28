@@ -96,7 +96,7 @@ the plate catches up. The flat examples need no initial tilt.
   The ring opens 28.64°.
 - **During transfer** the hand touches both parts for 10 straight or
   11 diagonal frames. [Independent checks](../hands.mjs) measure
-  distances from the posed skin edges to the printed surfaces, check
+  distances between the visible skin and the printed surfaces, check
   the direction of the contact moments and reject intersections with
   the whole hand. All four 38-frame examples keep the active contact
   gaps below 0.001 mm in the meshes. That's solver precision. The
@@ -109,8 +109,8 @@ the plate catches up. The flat examples need no initial tilt.
   hit the fixed shoulder. The other way hit a ring leg. With a straight
   approach 0.4 mm off the back the pad could still drive the plate.
   At 0.6 mm the finger met the band before full depression. These are
-  examples on one hand at one pitch, not measured tolerances. The
-  hinge side has no lifting edge. Try blind starts with a loose swivel.
+  examples on one hand at one pitch. The hinge side has no lifting
+  edge. Try blind starts with a loose swivel.
 
 At first contact a 1 N normal on the pad has about 8.0 N mm of moment
 straight on, 6.4 N mm on the diagonal. The output edge lies 21.8 mm
@@ -134,6 +134,16 @@ end still engages by 10.58 mm. A soft case can give under peel. Check
 for pin drift. Tabs on the plate and flat support fit into separate
 slots under the carrier rim. The shield and phone back them from
 inside. The rocking edge is PETG against PETG.
+
+**How much lift can play take away?** Allow the bearing and ring bore
+each to take up 0.235 mm in opposite directions. A 0.47 mm rise at the
+hinge reduces the calculated lift from 28.64° to **24.20°** at the
+plate stop. With that opening held fixed, the [transfer check](../hands.mjs)
+advances the same hand to first contact with the ring. The contact
+normal still tends to open the ring straight on and at ±22°. This tests
+one direction of play. A bent pin, tilting support or soft backing can
+change the result. If the plate moves but the ring barely lifts, watch
+for the hinge rising before the free end.
 
 With the pin centred, the [CAD checks](../fit.py) find contact at the
 plate at 0°, clearance through 105° and contact with the wall by

@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import {unpack,subtract,dot,unit} from '../../docs/objects/solids.mjs'
 import {forearm,flesh,landmarks} from '../../docs/objects/palm.mjs'
 import {lenses,frame} from '../../docs/objects/pixel-lens.mjs'
-import {solve,travel} from './motion.mjs'
+import {drivenFold,solve,travel} from './motion.mjs'
 import {map,pickup,hinge,pivot,reading,locate,reach} from '../../docs/objects/pocket-use.mjs'
 import {inspectSurface,selfClear,encloses,crossings} from '../../examples/fit/hand-clearance.mjs'
 import {paths} from '../../docs/objects/pocket-motion.mjs'
@@ -67,6 +67,13 @@ function contact(state,name){
       if(hit.gap<best.gap)best=hit
     }
   }
+  // The closest CAD vertex can lie inside a hand triangle, especially
+  // on the rounded leading edge as the hand takes over from the plate.
+  const hand=inspectSurface({points:v,faces:skin.faces})
+  for(const a of meshes[name].points){
+    const hit=hand.near({a,b:a,r:0},best.gap)
+    if(hit.gap<best.gap)best={u:hit.v,v:a,gap:hit.gap}
+  }
   assert(best.v,name+' lacks a contact within 0.02 mm')
   const rocker=name==='rocker'
   const [,y,z]=subtract(best.v,rocker?pivot:hinge)
@@ -116,10 +123,34 @@ function validate(label,path,touch,makePose,raised=false,anatomy=false){
 for(const [i,path] of paths.entries()){
   validate('Pickup '+i,path,path[6][0],row=>pickup(row,i),i>=2,i===0)
 }
+// Pin clearance can let the hinge end rise, reducing the opening angle.
+// Hold the plate at its stop and use the same sliding hand. Find the first
+// contact with the ring at this lower angle, before any direct lifting.
+function transfer(turn,steps,rise){
+  const fold=drivenFold(solve(steps[14],turn)[2],rise)
+  // Only the band is displaced in this sensitivity check.
+  const pose=y=>({angle:180+turn,fold,lift:rise,grip:reach(y,solve(y,turn)[1])})
+  const touches=y=>{
+    const state=pose(y)
+    const {point}=local(locate(state,'band'))
+    return objects.band.against(map(flesh(state.grip),point)).length>0
+  }
+  let lo=20.25,hi=steps[14]
+  assert(touches(lo)&&!touches(hi))
+  for(let i=0;i<16;++i){
+    const y=(lo+hi)/2
+    if(touches(y))lo=y
+    else hi=y
+  }
+  const {gap,arm}=contact(pose(hi+.002),'band')
+  assert(gap<.004&&arm>0,'wrong side of ring at transfer')
+  console.log('Transfer',turn,'° · pin rise',rise,'mm · fold',short(fold),'° · arm',short(arm),'mm')
+}
 // Re-solve from closed in both directions. Check the spaces between the
 // displayed poses too. A skew start must work without steering the wrist.
 for(const turn of [-22,0,22]){
   const steps=travel(turn)
+  for(const rise of [0,2*(1.11-.875)])transfer(turn,steps,rise)
   const ys=steps.flatMap((y,i)=>i?[(steps[i-1]+y)/2,y]:[y])
   const path=ys.map(y=>solve(y,turn))
   validate('Flat '+turn+'°',path,path[12][0],([y,z,press,fold,plateX,bandX])=>

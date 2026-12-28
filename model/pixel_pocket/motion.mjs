@@ -16,10 +16,14 @@ const round=x=>+x.toFixed(7)
 
 // Height of the upper toe relative to the underside of a ring leg.
 // The CAD booleans in fit.py also check where the plate bottoms out.
-function drive(fold){
+function drive(fold,riseAtPin){
   const k=fold*rad,L=pivot[1]+2,h=2-pivot[2]
-  const rise=(pivot[1]-hinge[1])*Math.sin(k)+(hinge[2]-pivot[2])*Math.cos(k)
+  const rise=(pivot[1]-hinge[1])*Math.sin(k)+(hinge[2]+riseAtPin-pivot[2])*Math.cos(k)
   return (Math.asin((rise+2-hinge[2])/Math.hypot(L,h))-Math.atan2(h,L))/rad-fold
+}
+
+export function drivenFold(press,riseAtPin=0){
+  return press>drive(0,riseAtPin)?root(a=>press-drive(a,riseAtPin),0,36):0
 }
 
 // Index the tray top and underside of the arch in their own frames.
@@ -152,7 +156,7 @@ export function solve(y,turn,raised=false,options={}){
   // meaningful. Curl only after the finger is already under the loop.
   const z=Math.max(base,level(press))+.0005+Math.max(0,15-y)*.34
   const pts=lift(z)
-  const driven=press>0?root(a=>press-drive(a),0,36):0
+  const driven=drivenFold(press)
   let fold=Math.max(raised?28:0,driven)
   // Until the stop is reached, the plate alone must supply all lift.
   // If the hand runs into the rim on that stroke, reject the path in

@@ -7,7 +7,7 @@
   "geometry_files": {
     "model/pixel_pocket/swivel.py": "0d3cafe2efcbd836252973464ba833d293f081adfc92512920d5ca5ac45bf4b8",
     "model/pixel_pocket/case.py": "b561efd4b5f2622dd0ac889318b3fe88d7d4aba7d994df5f30f83b0f388c85db",
-    "model/pixel_pocket/trial.py": "6753c4dd909e0feea9a82359520f848804319e56e101a36ee3ad169ba63815b0",
+    "model/pixel_pocket/trial.py": "d644fe062214b852442277e2c20221108d6365a4fe8495ec44e8fdd918c22c69",
     "model/pixel_pocket/cover.py": "f1061e259824545fd9b801e8e880f16e3a23cd9262e78dd7a66e7e1584bdfe2c",
     "model/pixel_pocket/pivot.py": "69397f3fd0fbe61814d19b31054987cf38fda6e0fb4b26b3738688b26a0bc122",
     "model/pixel_grip/jacket.py": "5e3ead48390b64353d05f13e65e3cc00a6626288075370c966203c0ff9b969fb",
