@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1098" height="523" viewBox="0 0 1098 523" font-family="system-ui,sans-serif" fill="#204345"><rect width="100%" height="100%" fill="#f3f5f2"/>
 <text x="12" y="24" font-size="16" font-weight="600">dental_cup.stl  ·  Orca 2.4.2  ·  paths at 91% width for visibility</text>
-<text x="12" y="49" font-size="14">STL e6c9e1946c0a · G-code 7852cfccd7f2 · Top view in print orientation</text>
+<text x="12" y="49" font-size="14">STL e6c9e1946c0a · G-code 0246bddfbaa2 · Top view in print orientation</text>
 <g transform="translate(10 89)"><text x="0" y="-13" font-size="16" font-weight="600">Spring root · Z 27 mm</text><clipPath id="c0"><rect width="346" height="346"/></clipPath><rect width="346" height="346" fill="#fff"/><g clip-path="url(#c0)"><g transform="translate(173.0 173.0) scale(10.48485 -10.48485)" stroke-linecap="round" fill="none">
 <path d="M11.594 -3.259L11.594 0.574" stroke="#1d6779" stroke-width="0.410"/>
 <path d="M11.594 0.574L11.585 0.696" stroke="#1d6779" stroke-width="0.410"/>

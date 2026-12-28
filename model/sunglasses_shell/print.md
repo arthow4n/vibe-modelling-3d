@@ -28,7 +28,11 @@ It cannot check one-handed support, lid balance, bag protection or full-length w
    [0.4 mm printer and Generic PETG](../../.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/)
    with [this process](profiles/solid.json). 0.20 mm layers, four
    **Arachne** walls, 100% rectilinear infill, by layer. Allow for the
-   5 mm auto brim. The estimates are for the sliced STLs, not measured times.
+   5 mm auto brim. These are slicer estimates. Both jobs use
+   **High Temp Plate** in Orca (`--slice-bed "High Temp Plate"`), as on a
+   fresh Q2C desktop project here. Bed 80 °C, nozzle 245 then 250 °C.
+   Select the actual surface and use the appropriate release layer.
+   Leaving the CLI bed setting out gave 60 °C on this setup.
 2. **Fold once from flat.** Let it cool. Remove any brim and strings,
    especially inside the spring pocket and between the ears. Hold the
    two ends evenly. Start closing like a book. Expect some resistance

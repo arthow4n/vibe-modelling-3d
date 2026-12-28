@@ -113,6 +113,13 @@ bounds, centre and volume cannot detect every shape change. A separate
 slice of the desktop grip triangles also started the axle over its web.
 Use the paired STL on a fresh plate if the import changes or splits.
 
+The [three- and four-layer processes](pull.md#what-holds-the-socket-in-the-soft-case)
+used the same TPU case STL. A mesh hash by itself accepted both slices.
+The [profile check](../../cad_inspection/README.md#check-an-exported-bed)
+refused the earlier slice against today's four-layer process. All three
+current plates passed, including the Q2C start command. The grip still
+needs the bridge and support review above.
+
 ```sh
 d=model/pixel_grip
 p=.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg

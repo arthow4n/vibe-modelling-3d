@@ -80,6 +80,13 @@ Both use 0.20 mm, Classic walls, 100% rectilinear infill, by layer,
 supports off. Keep the 0.4 mm **modelled voids**. They serve a different
 purpose from slicer infill.
 
+For the reported slices I selected **High Temp Plate** to match a fresh
+Q2C desktop project. The PETG job starts at 80 °C bed and 245 °C nozzle,
+then 250 °C nozzle. TPU uses 35 °C bed and 230 °C nozzle. Select the
+surface actually fitted and check adhesion and release for that pairing.
+Orca's command line otherwise picked Cool Plate here, 60 and 30 °C.
+The changed bed commands left the trial and kit estimates unchanged.
+
 - PETG uses [four walls](profiles/process.json) with Generic PETG from the
   Q2C setup. Stand both halves on their closed ends. The 175.8 mm hood fits
   below the 256 mm height limit. Inspect the first layers on both curved
@@ -154,11 +161,13 @@ and allow contact at the seat and cup floors.
 q=.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg
 t=model/tpu_damping_box/profiles
 d=model/dental_cup
-./evaluate_model.py "$d/dental_cup.py" --isolated --slice --slice-keep-run \
+./evaluate_model.py --slice-existing "$d/dental_cup.stl" --isolated --slice-keep-run \
+  --slice-placement center --slice-bed "High Temp Plate" \
   --slice-printer "$q/qidi-q2c-0.4-nozzle.json" --slice-process "$d/profiles/process.json" \
   --slice-filament "$q/generic-petg-qidi-q2c-0.4.json"
 for job in seat_trial cushions; do
-  ./evaluate_model.py "$d/$job.py" --isolated --slice --slice-keep-run \
+  ./evaluate_model.py --slice-existing "$d/$job.stl" --isolated --slice-keep-run \
+    --slice-placement center --slice-bed "High Temp Plate" \
     --slice-printer "$q/qidi-q2c-0.4-nozzle.json" --slice-process "$t/l20-uniform-process.json" \
     --slice-filament "$t/tpu95a.json"
 done

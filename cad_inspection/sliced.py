@@ -1,12 +1,12 @@
 """A matched section of one retained STL and its primary Orca toolpath."""
 import json
 import math
-from pathlib import Path
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 import numpy as np
 
-from .render import node, text, NS
+from .render import NS, node, text
 
 
 def _outline(stl, start, end):
@@ -38,10 +38,10 @@ def _outline(stl, start, end):
     return coords[lines].reshape(-1, 2, 2), np.reshape(shape.GetBounds(), (3, 2))
 
 
-def _placement(folder, gcode, bounds):
+def _placement(gcode, bounds):
     # The evaluator disables rotations and orientation changes for a centred STL.
     # Check the emitted footprint, including its position on this particular bed.
-    settings = json.loads((folder/'effective-settings.json').read_text())
+    settings = json.loads((gcode.parent/'effective-settings.json').read_text())
     if (int(settings['raft_layers']) or float(settings['z_offset']) or
             any(settings[k] != ['100%'] for k in ('filament_shrink', 'filament_shrinkage_compensation_z'))):
         raise ValueError('Use one unscaled material with no raft or Z offset')
@@ -63,10 +63,9 @@ def _placement(folder, gcode, bounds):
     return (*map(float, delta.mean(1)), float(-bounds[2, 0]))
 
 
-def slice_section(run, *, start_mm, end_mm, z_mm):
-    """Return SVG bytes and section data in STL coordinates. Use --slice-keep-run."""
+def retained_plate(run):
+    """Match the snapshot, summary and primary toolpath before using any of them."""
     from execution.identity import digest
-    from physical_analysis.manufacturing import path_section
 
     folder = Path(run)
     report = json.loads((folder/'summary.json').read_text())
@@ -77,18 +76,29 @@ def slice_section(run, *, start_mm, end_mm, z_mm):
     hashes = (report['input_sha256'], report.get('primary_gcode_sha256', {}).get(gcode.name))
     if (digest(stl), digest(gcode)) != hashes:
         raise ValueError('Unmatched snapshot or G-code. Repeat the slice with --slice-keep-run')
+    return report, stl, gcode
+
+
+def slice_section(run, *, start_mm, end_mm, z_mm):
+    """Return SVG bytes and section data in STL coordinates. Use --slice-keep-run."""
+    from physical_analysis.manufacturing import path_section
+
+    report, stl, gcode = retained_plate(run)
     start, end, (lo, hi) = (tuple(map(float, s)) for s in (start_mm, end_mm, z_mm))
     if (len(start) != 2 or len(end) != 2 or start == end or lo >= hi or
             not all(map(math.isfinite, (*start, *end, lo, hi)))):
         raise ValueError('Use a finite nonzero XY cut and increasing Z limits')
     edges, bounds = _outline(stl, start, end)
-    dx, dy, dz = _placement(folder, gcode, bounds)
+    dx, dy, dz = _placement(gcode, bounds)
     rows = path_section(gcode, start_mm=(start[0]+dx, start[1]+dy),
                         end_mm=(end[0]+dx, end[1]+dy), z_mm=(lo+dz, hi+dz))
     for row in rows:
         row['z_mm'] = tuple(z-dz for z in row['z_mm'])
-    data = dict(start_mm=start, end_mm=end, z_mm=(lo, hi), bed_translation_mm=(dx, dy, dz),
-                stl_sha256=hashes[0], gcode_sha256=hashes[1], bands=rows)
+    data = {
+        'start_mm': start, 'end_mm': end, 'z_mm': (lo, hi), 'bed_translation_mm': (dx, dy, dz),
+        'stl_sha256': report['input_sha256'], 'gcode_sha256': report['primary_gcode_sha256'][gcode.name],
+        'bands': rows,
+    }
     return _draw(edges, data, Path(report['model']).name), data
 
 
@@ -98,7 +108,7 @@ def _draw(edges, data, name):
     scale = min(824/length, 490/(hi-lo))
     w, h = length*scale, (hi-lo)*scale
     x0, y0 = (904-w)/2, 100
-    colors = dict(part='#3b887e', bridge='#5675ae', auxiliary='#b1a3b7')
+    colors = {'part': '#3b887e', 'bridge': '#5675ae', 'auxiliary': '#b1a3b7'}
     height = math.ceil(157+h)
     root = ET.Element('{'+NS+'}svg', width='904', height=str(height), viewBox=f'0 0 904 {height}')
     node(root, 'rect', width='100%', height='100%', fill='#f8faf9')

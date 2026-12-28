@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1098" height="523" viewBox="0 0 1098 523" font-family="system-ui,sans-serif" fill="#204345"><rect width="100%" height="100%" fill="#f3f5f2"/>
 <text x="12" y="24" font-size="16" font-weight="600">cushions.stl  ·  Orca 2.4.2  ·  paths at 91% width for visibility</text>
-<text x="12" y="49" font-size="14">STL fba84d038636 · G-code 78ddac457777 · Top view in print orientation</text>
+<text x="12" y="49" font-size="14">STL fba84d038636 · G-code 72448cbe619e · Top view in print orientation</text>
 <g transform="translate(10 89)"><text x="0" y="-13" font-size="16" font-weight="600">Cap grip · Z 50 mm</text><clipPath id="c0"><rect width="346" height="346"/></clipPath><rect width="346" height="346" fill="#fff"/><g clip-path="url(#c0)"><g transform="translate(173.0 173.0) scale(7.68889 -7.68889)" stroke-linecap="round" fill="none">
 <path d="M22.452 3.862L22.608 3.255" stroke="#159788" stroke-width="0.382"/>
 <path d="M22.608 3.255L22.883 2.382" stroke="#159788" stroke-width="0.382"/>

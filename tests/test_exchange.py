@@ -1,6 +1,7 @@
 """Use the actual ribbed sunglasses sample. Avoid rewriting the source files."""
 
 import hashlib
+import json
 import shutil
 import struct
 from pathlib import Path
@@ -120,3 +121,59 @@ def test_imported_trial(plate):
 def test_bad_import(plate, fault, reason):
     with pytest.raises(ValueError, match=reason):
         compare(plate, mm=0.04, fraction=0.002, orca_project=_write_import(plate, fault))
+
+
+def test_unchanged_mesh_cannot_hide_a_changed_process(plate, tmp_path, monkeypatch):
+    from execution import identity
+
+    monkeypatch.setattr(identity, "ROOT", tmp_path)
+    run = tmp_path / "run"
+    run.mkdir()
+    stl = plate.with_suffix(".stl")
+    shutil.copyfile(stl, run / "input.stl")
+    gcode = run / "plate_1.gcode"
+    gcode.write_text("; primary slice\n")
+    profiles = {}
+    for key in ("printer", "process", "filament"):
+        profile = tmp_path / (key + ".json")
+        profile.write_text('{"bottom_shell_layers": "3"}' if key == "process" else "{}")
+        profiles[key] = str(profile)
+        shutil.copyfile(profile, run / profile.name)
+    summary = {
+        "model": str(stl),
+        "input_sha256": identity.digest(stl),
+        "primary_gcode_sha256": {gcode.name: identity.digest(gcode)},
+        "placement": "center",
+        "sliced_plates": [1],
+        "profiles": profiles,
+        "review_required": True,
+        "log_notices": [str(tmp_path)],
+        "support_probe": {"ok": False, "message": str(tmp_path)},
+    }
+    (run / "summary.json").write_text(json.dumps(summary))
+    result = compare(plate, mm=0.04, fraction=0.002, slice_run=run)
+    assert str(tmp_path) not in json.dumps(result)
+    assert result["orca"]["notice_count"] == 1 and result["orca"]["review_required"]
+    assert result["orca"]["profiles"]["process"]["file"] == "process.json"
+    Path(profiles["process"]).write_text('{"bottom_shell_layers": "4"}')
+    with pytest.raises(ValueError, match="sliced process profile"):
+        compare(plate, mm=0.04, fraction=0.002, slice_run=run)
+
+
+@pytest.mark.parametrize("name", ["dental_cup", "sunglasses_shell", "pixel_grip"])
+def test_print_records_still_match_the_files(name):
+    """A settings-only change can invalidate a path review with identical CAD."""
+    from execution.identity import ROOT, digest
+
+    folder = ROOT / "model" / name
+    record = json.loads((folder / "beds.json").read_text())
+    for source, sha in record["geometry_files"].items():
+        assert digest(ROOT / source) == sha, source
+    for plate in record["plates"]:
+        for extension in ("step", "stl"):
+            path = folder / (plate["name"] + "." + extension)
+            assert digest(path) == plate[extension + "_sha256"], path
+        profiles = plate["orca"]["profiles"]
+        assert set(profiles) == {"printer", "process", "filament"}
+        for item in profiles.values():
+            assert digest(ROOT / item["file"]) == item["sha256"], item["file"]

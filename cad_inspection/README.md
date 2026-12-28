@@ -471,6 +471,25 @@ Two parts there have 276 enclosed air pockets. [The comparison](exchange.py)
 matches each separately, checks oriented triangle edges and reports both
 hashes. With evaluator JSON in hand, call `compare(step, mm=.04, fraction=.002,
 sliced_sha256=report["slice"]["input_sha256"])` to reject a stale slice.
+
+For a print record, add `--slice-run` with the folder from
+`--slice-existing … --slice-placement center --slice-keep-run`. Use one STEP,
+one matching STL and presets inside the repository. This compares the
+retained mesh, G-code and three preset copies to their hashes or source
+files. Try this after the [Pixel slices](../model/pixel_grip/paths.md#reproduce-from-the-root).
+
+```sh
+run=$(python -c 'import json; print(json.load(open(".execution/pixel_case.json"))["slice"]["kept_run_directory"])')
+./execute.py cad_inspection/exchange.py model/pixel_grip/pixel_case.step \
+  --mm .005 --fraction .0006 --slice-run "$run"
+```
+
+The [result](../model/pixel_grip/beds.json) includes the selected bed,
+estimates, relative profile paths and review flags. Check notices locally
+and explain consequential ones in the record. Raw logs can contain private
+paths. G-code hashes identify **that run**, including timestamps. In a
+repeat slice even the order of paths can change.
+
 The checks can catch a shifted bed at identical total volume. They cannot
 certify surface identity, self-intersection, CAD source freshness or printability.
 Keep checking the actual features that matter.

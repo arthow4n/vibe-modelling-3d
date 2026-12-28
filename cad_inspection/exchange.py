@@ -172,7 +172,45 @@ def _imported(project, name, cad):
     return count, np.vstack(records)
 
 
-def compare(step, *, mm, fraction, sliced_sha256=None, orca_project=None):
+def _slice_record(run, sha):
+    """Match the current repository presets to the actual retained copies."""
+    from cad_inspection.sliced import retained_plate
+    from execution.identity import ROOT, digest
+
+    report, _, _ = retained_plate(run)
+    if report["input_sha256"] != sha:
+        raise ValueError("STL differs from the sliced file")
+    profiles = {}
+    for role in ("printer", "process", "filament"):
+        current = Path(report["profiles"][role]).resolve()
+        name = current.relative_to(ROOT).as_posix()
+        snapshot = digest(Path(run) / (role + ".json"))
+        if digest(current) != snapshot:
+            raise ValueError(f"{name} differs from the sliced {role} profile")
+        profiles[role] = {"file": name, "sha256": snapshot}
+
+    # Keep workstation paths, raw logs and error messages out of the excerpt.
+    record = {
+        key: report[key]
+        for key in (
+            "slicer_version",
+            "placement",
+            "temperatures",
+            "plate_estimates",
+            "review_required",
+            "primary_gcode_sha256",
+        )
+        if key in report
+    }
+    record["notice_count"] = len(report["log_notices"])
+    record["support_probe"] = {
+        key: value for key, value in report["support_probe"].items() if key != "message"
+    }
+    record["profiles"] = profiles
+    return record
+
+
+def compare(step, *, mm, fraction, sliced_sha256=None, orca_project=None, slice_run=None):
     """Match bounds, centroids and signed volumes within explicit mesh budgets."""
     step = Path(step)
     if step.suffix != ".step" or not 0 < mm < np.inf or not 0 < fraction < 1:
@@ -181,6 +219,8 @@ def compare(step, *, mm, fraction, sliced_sha256=None, orca_project=None):
     sha = hashlib.sha256(data).hexdigest()
     if sliced_sha256 is not None and sha != sliced_sha256:
         raise ValueError(f"{step.stem} STL differs from the sliced file")
+    if slice_run is not None:
+        record = _slice_record(slice_run, sha)
     solids, cad = _step(step)
     # When diagnosing the STEP importer, check its own triangles first.
     # A separate fault in the STL can otherwise mask a split in the project.
@@ -207,6 +247,8 @@ def compare(step, *, mm, fraction, sliced_sha256=None, orca_project=None):
             "max_coordinate_error_mm": round(imported_error, 6),
             "max_relative_volume_error": round(imported_change, 8),
         }
+    if slice_run is not None:
+        result["orca"] = record
     return result
 
 
@@ -222,13 +264,22 @@ if __name__ == "__main__":
     p.add_argument(
         "--orca-project", type=Path, help="Local 3MF saved immediately after one Q2C STEP import"
     )
+    p.add_argument(
+        "--slice-run", type=Path, help="Local --slice-keep-run folder with repository profiles"
+    )
     args = p.parse_args()
-    if args.orca_project and len(args.step) != 1:
-        p.error("Check one STEP per Orca project")
+    if (args.orca_project or args.slice_run) and len(args.step) != 1:
+        p.error("Check one STEP per Orca project or retained slice")
     print(
         json.dumps(
             [
-                compare(step, mm=args.mm, fraction=args.fraction, orca_project=args.orca_project)
+                compare(
+                    step,
+                    mm=args.mm,
+                    fraction=args.fraction,
+                    orca_project=args.orca_project,
+                    slice_run=args.slice_run,
+                )
                 for step in args.step
             ],
             indent=2,
