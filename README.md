@@ -25,6 +25,7 @@ design, tests it and brings back the views, files and recommendation.
 [Hold the phone](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#hold) ·
 [Release the grip](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#remove) ·
 [Try the ultrawide](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#camera) ·
+[See the release in one colour](model/pixel_grip/finish.md) ·
 [22 g grip, 9 g seat and case files](model/pixel_grip/print.md)
 
 ### Open 3D reviews from a link
