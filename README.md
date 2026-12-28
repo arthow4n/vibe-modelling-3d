@@ -13,7 +13,9 @@ design, tests it and brings back the views, files and recommendation.
 [Try the opening](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#open) ·
 [See why timing matters](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#release) ·
 [10 g grip trial and unprinted kit](model/dental_cup/print.md).
-Sunglasses and phone case next.
+
+**Sunglasses box.** Keep the printed case. [Compare the smaller hinges and thumb ledges](model/sunglasses_shell/README.md)
+at the same scale. The liners and interior stay the same.
 
 ### Open 3D reviews from a link
 
@@ -55,6 +57,7 @@ no separate trial applies. [Status definitions](.agents/skills/cadquery-3d-desig
 | Model and instructions | Sample | Finished object | Decision | Files |
 | --- | --- | --- | --- | --- |
 | [Upright dental kit](model/dental_cup/README.md) | Unprinted | Unprinted prototype | Check the two grips before making the kit. | [Trial STEP](model/dental_cup/seat_trial.step) · [Trial STL](model/dental_cup/seat_trial.stl) · [Both plates and settings](model/dental_cup/print.md) |
+| [Shallower sunglasses box](model/sunglasses_shell/README.md) | No | Design study | Aiming to save 11 mm of packed depth. Keep using E. | [Shape and grasp](model/sunglasses_shell/form.md) |
 | [Sink tray](model/sink_kit/README.md) | No | Rejected | Do not print. Fingers cross the rim and grip post. Needs a counter to open. | [Hands](model/sink_kit/hand-check.mjs) · [Decision](model/sink_kit/README.md#where-the-hands-run-out-of-room) |
 | [Dental travel case](model/dental_travel_case/README.md) | Failed hand trial | On hold | Do not print the inset design. The slider was unusable. The older rotary teeth broke. | [Failure](model/dental_travel_case/notes/inset_mini.md#physical-feedback) · [Credits](model/dental_travel_case/notes/provenance.md) |
 | [Pixel 11 Pro XL case V10](model/pixel_11_pro_xl_case/README.md) | V9 PETG tested | V10 unknown | Check the TPU socket and PETG lock together first. | [Socket STEP](model/pixel_11_pro_xl_case/covered_trial.step) [STL](model/pixel_11_pro_xl_case/covered_trial.stl) · [Lock STEP](model/pixel_11_pro_xl_case/covered_pair.step) [STL](model/pixel_11_pro_xl_case/covered_pair.stl) · [Credits](model/pixel_11_pro_xl_case/README.md#attribution) |
