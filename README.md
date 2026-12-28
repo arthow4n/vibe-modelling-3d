@@ -9,10 +9,10 @@ design, tests it and brings back the views, files and recommendation.
 
 ## On the bench
 
-**Dental travel kit.** [Compare the grips](model/dental_cup/form.md).
-The short cup exposes both items. A straight hood can go back on either way
-without bringing a narrow shoulder down on the bristles. Next check the
-loaded fit and thumb release. The [sink tray](model/sink_kit/README.md) is
+**Dental travel kit.** [See the loaded case](model/dental_cup/README.md)
+and [compare the grips](model/dental_cup/form.md). Hold the short cup.
+Press and lift. A removable insert holds the handle and cups the toothpaste
+cap. This is a fit study. The [sink tray](model/sink_kit/README.md) is
 rejected. The sunglasses box and phone case follow.
 
 ### Open 3D reviews from a link
@@ -53,7 +53,7 @@ no separate trial applies. [Status definitions](.agents/skills/cadquery-3d-desig
 
 | Model and instructions | Sample | Finished object | Decision | Files |
 | --- | --- | --- | --- | --- |
-| [Upright dental kit](model/dental_cup/README.md) | N/A | Study | Compare how much of each item is within reach. | [Opening sketch](model/dental_cup/opening.svg) |
+| [Upright dental kit](model/dental_cup/README.md) | N/A | Unprinted study | Try a short stand with cap-down toothpaste. | [Shells](model/dental_cup/cup.py) · [Lining](model/dental_cup/boot.py) |
 | [Sink tray](model/sink_kit/README.md) | No | Rejected | Do not print. Fingers cross the rim and grip post. Needs a counter to open. | [Hands](model/sink_kit/hand-check.mjs) · [Decision](model/sink_kit/README.md#where-the-hands-run-out-of-room) |
 | [Dental travel case](model/dental_travel_case/README.md) | Failed hand trial | On hold | Do not print the inset design. The slider was unusable. The older rotary teeth broke. | [Failure](model/dental_travel_case/notes/inset_mini.md#physical-feedback) · [Credits](model/dental_travel_case/notes/provenance.md) |
 | [Pixel 11 Pro XL case V10](model/pixel_11_pro_xl_case/README.md) | V9 PETG tested | V10 unknown | Check the TPU socket and PETG lock together first. | [Socket STEP](model/pixel_11_pro_xl_case/covered_trial.step) [STL](model/pixel_11_pro_xl_case/covered_trial.stl) · [Lock STEP](model/pixel_11_pro_xl_case/covered_pair.step) [STL](model/pixel_11_pro_xl_case/covered_pair.stl) · [Credits](model/pixel_11_pro_xl_case/README.md#attribution) |

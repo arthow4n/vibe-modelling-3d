@@ -1,11 +1,58 @@
 # A travel case that becomes a brush stand
 
-**Opening study · no print files yet.** Hold the short cup upright or tilted,
-lift the hood and pick up the brush by its handle. Leave the toothpaste
-standing. In reverse, put the tube in tail first and lower the hood over
-the brush. At the sink the open cup should let the brush stand and air dry.
-The lid still needs somewhere to go once it's off. No counter should be
-needed to release it or keep the contents in place.
+**Digital fit study · unprinted.** Keep the head attached. Wrap one hand
+around the dark cup, press the three lines with the thumb and lift the hood
+with the other hand. Keep the cup upright or tilted. At the sink, stand the
+hood on its closed end. Both items stay within reach.
+
+<img src="../../docs/images/dental/pair.webp" width="510" alt="The same 265 mm case closed and open. A full-size electric brush and the end of the toothpaste stick out of the short cup.">
+
+| Press the face | Brace the back | Clear the brush |
+| --- | --- | --- |
+| ![Lower thumb on the pad](../../docs/images/dental/press.webp) | ![Index finger bracing opposite the pad](../../docs/images/dental/back.webp) | ![The light hood lifted clear](../../docs/images/dental/lift.webp) |
+
+This is a longer lift than the old tall cup. The reward is **about 50 mm
+of each item above the rim**. Let the bristles face the front, toward the
+release. Take the handle above the switch. Try the tube **cap down** with its
+flat end diagonal. No need to fish for the cap at the bottom of a long shell.
+
+| Soft insert | Both items in place | Reach above the rim |
+| --- | --- | --- |
+| ![Six short fingers around the cap seat and a higher handle sleeve](../../docs/images/dental/insert.webp) | ![The cap in its seat with the handle next to the tube](../../docs/images/dental/inside.webp) | ![Tube seal and handle just above the cup](../../docs/images/dental/reach.webp) |
+
+The old [packed print](../dental_travel_case/notes/m1.md#full-box-print-feedback--2026-10-15)
+was loaded with the flat seal down. A [caddy in use](https://www.hsw.com.au/joseph-joseph-easystore-toothbrush-caddy-ecru/)
+shows a hand picking up the tube by the broad end. The important change for
+travel is that the six flexible fingers now have a firm cap to bear against.
+An unrestrained 160 mm tube can slide nearly 100 mm in a bag. A soft pad
+backs up the far end. How well the seat grips a real cap, especially with a
+hinge or a tapered edge, remains open.
+
+## What the model shows so far
+
+- The [shells](cup.py) and [inserts](boot.py) seat in either hood orientation.
+  The outside measures 265 × 86 × 60 mm plus 0.49 mm tactile lines. The
+  25 mm overlap guides the halves. The spring has two wide shoulders. With
+  it at rest, a straight 2 mm lift drives the catches into solid material.
+  The [printed M1](../dental_travel_case/notes/m1.md) also passed a rigid
+  check and pulled apart by hand. Check bending and the actual grip too.
+- The [four solids](review.py) total about 149 cm³. The prior [covered
+  case](../dental_travel_case/rotary_covered_case.stl) and [uniform liner](../dental_travel_case_liner/rotary_l20_uniform_liner.stl)
+  alone total about 265 cm³ by mesh volume. This saves material by
+  concentrating the soft lining at the boot and end. The sides of the tube
+  have less cushioning. Neither figure is a scale reading.
+- The [uniform L20](../tpu_damping_box/notes/l20_standard.md) floor section
+  stays. Around the handle the 0.8 mm ties run in rings at 4.4 mm pitch.
+  On the same Q2C TPU 95A profile, changing vertical ties to rings reduced
+  separate deposition paths on the 50 mm layer from 26 to four and the
+  slicer estimate from 6 h 10 min to 5 h 42 min. The skins are still 0.8 mm
+  each around 0.4 mm air. The flexible cap fingers are solid.
+
+No manufacturing recommendation yet. The images use the CAD exterior,
+approximate contents and [posed hands](form.md). They illustrate the action.
+They cannot establish comfort, effort or bag retention.
+
+## Opening study
 
 ![The exposed handle and tube at three different rim heights](opening.svg)
 
@@ -27,7 +74,7 @@ Aim for the top of the handle, above the switch. Try a shorter tube too.
 The cost is lifting about 160 mm to clear the brush from the seam, and
 more exposed length that could tip into a narrowing hood.
 
-## What to try before detailing a lock
+## Which familiar approach to pursue
 
 [Compare the three forms and both hands](form.md). I would pursue the flat
 reversible hood. Narrowing the top on one side puts the head at risk if
@@ -60,6 +107,6 @@ outside a closed travel container.
 
 ## Print status and credits
 
-Study only. No sample or finished case printed. Original sketch and study by
+Study only. No sample or finished case printed. Original design and illustrations by
 OpenAI GPT-6 in Codex Cloud. Reasoning effort unavailable. Measurements and
 physical history are linked above. Commercial photos are referenced only.
