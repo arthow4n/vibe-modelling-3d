@@ -8,9 +8,11 @@ const fold={range:['Fold',5.85,76,.05],at:5.85,buttons:[['Down',5.85],['Part ope
 const pages={
   case:{...fold,turn:true,follow:['pickup','Try pickup']},
   pickup:{at:2,range:['Reach',0,last,1],variants:['Straight','Diagonal','Other side','Hinge first'],
-    buttons:[['Approach',0],['Find',2],['Lift',12],['Hook',last]],follow:['pad','Pad section']},
+    buttons:[['Approach',0],['Find',2],['Lift',12],['Hook',last]],follow:['entry','Try other angles']},
+  entry:{at:0,range:['Turn from the curve',0,180,5],variants:['14 mm pad','18 mm pad'],
+    buttons:[['Curve',0],['Side',90],['Hinge',180]],follow:['pad','Slide in section']},
   pad:{at:12,range:['Slide',0,30,.1],variants:['14 mm pad','18 mm pad'],
-    buttons:[['Before',0],['Start lift',12],['Pass under',26]],follow:['pickup','Whole hand']},
+    buttons:[['Before',0],['Start lift',12],['Pass under',26]],follow:['entry','Turn under pad']},
   hold:{at:0,variants:['Right hand','Left hand'],follow:['case','Turn the ring']},
   inside:{at:0,buttons:[['Carrier',0],['Ring',1],['Key',2],['Shield',3],['Trial',4]],follow:['joint','Cut through the hinge']},
   joint:{...fold,follow:['inside&at=2','Fit the key']},
@@ -33,6 +35,16 @@ function describe({key,variant,at,side},shot){
     variant===3?'A straight slide stops at the axle. Follow the finger over it, down between the legs and under the far curve.':
       'The phone sits camera first in the pocket. The middle finger approaches the back, catches the curved end and curls through.',
     'These are posed movements with one side of the pocket cut away. The skin and rounded contact model differ. Fabric can still prevent a lift.']
+  case 'entry':{
+    const m=shot.lever
+    const heading=m==='fixed'?'The base blocks the pad':m==='axle'?'Shaft first':
+      m===0?'Almost no leverage':m<0?'The pad pushes down':'The pad pushes upwards'
+    const text=typeof m==='number'?
+      'A 1 N push perpendicular to the rim gives '+m.toFixed(2)+' N·mm of opening moment. '+
+        (m<=0?'A straight slide stalls here. Try a sideways sweep.':'A small positive value may still be too little to lift the ring.'):
+      'A straight pass cannot lift here. Try moving across the back or follow the hinge-first pickup.'
+    return [heading,text,'First touch only. The pad slides from the USB end against a pressed ring at 4.4°. Friction, fabric and finger compression can change the outcome.']
+  }
   case 'pad':return ['Can a fingertip start the lift?',
     'Slide a round pad along the back, from left to right. The section shows the lowest ring angle that clears it. The pad has no nail.',
     'This is a centre cut, 0.04 mm above the back. It leaves out friction and fabric. A broadside push can stall. The hinge-first path needs a curl.']
@@ -79,14 +91,15 @@ function numeric(params,name,lo,hi,initial,step=1){
   if(!raw||!Number.isFinite(v)||v<lo||v>hi)return initial
   return +(lo+Math.round((v-lo)/step)*step).toFixed(2)
 }
-function start(data){
-  const scene=scenes(data),pad=padMotion(scene)
+function start(data,entries){
+  const scene=scenes(data,entries),pad=padMotion(scene)
   let state,title
   const link=linkView({name:'Pixel 11 Pro XL',caption:()=>title,reset:()=>{draw();link.replace()},
     fragment:()=>{
       const {key,at,variant,angle,plain,side}=state
       const p=new URLSearchParams()
       if(variant)p.set('variant',variant)
+      if(state.track!==1)p.set('track',state.track)
       if(at!==pages[key].at)p.set('at',at)
       if(angle!==180)p.set('angle',angle)
       if(plain)p.set('plain',1)
@@ -112,10 +125,12 @@ function start(data){
     $('angle').value=angle
     $('azimuth').textContent=angle+'°'
     const [url,label]=page.follow
-    $('follow').href='#'+url+(key==='hold'?'&at=67&angle='+(variant?241:119):'')
+    $('follow').href='#'+url+(key==='hold'?'&at=67&angle='+(variant?241:119):
+      variant&&(key==='pad'||key==='entry')?'&variant=1':'')
     $('follow').textContent=label
     active('actions',at)
     active('variants',variant)
+    active('tracks',state.track)
     let read=at+'°'
     if(key==='pickup')read=(at+1)+' / '+(last+1)+' · '+shot.fold+'°'
     if(key==='pad'){
@@ -129,7 +144,7 @@ function start(data){
       drawCut('upper','topLabel','Across the shaft and bearing','-38 -12 54 17',section(v,9.31))
       drawCut('lower','bottomLabel','Across the leg and foot','-38 -12 54 17',section(v,14.96))
       $('hint').textContent='Orange key · Green carrier · Cream ring'
-    }else $('hint').textContent='Drag to turn · Tap a surface to mark it'
+    }else $('hint').textContent=key==='entry'?'From USB · 0° faces the pad':'Drag to turn · Tap a surface to mark it'
     if(page.range){
       const [name,min,max,step]=page.range
       $('label').textContent=name
@@ -137,7 +152,8 @@ function start(data){
       $('travel').setAttribute('aria-valuetext',read)
       $('readout').textContent=read
     }
-    const labelParts=[heading,page.variants?.[variant],page.range?read:null,page.turn?angle+'° turn':null]
+    const labelParts=[heading,page.variants?.[variant],page.range?read:null,page.turn?angle+'° turn':null,
+      key==='entry'?((state.track-1)*12)+' mm offset':null]
     title=labelParts.filter(Boolean).join(' · ')
     link.show(shot?{...shot,alt:title}:null,params,keep)
   }
@@ -161,12 +177,15 @@ function start(data){
       at=numeric(p,'at',min,max,at,step)
     }else if(page.buttons?.some(([,v])=>String(v)===p.get('at')))at=+p.get('at')
     const orbit=key!=='joint'&&key!=='pad'
-    state={key,at,angle,variant,plain:orbit&&p.get('plain')==='1',side:orbit&&p.get('side')==='1'}
+    const track=key==='entry'?numeric(p,'track',0,2,1):1
+    state={key,at,angle,variant,track,plain:orbit&&p.get('plain')==='1',side:orbit&&p.get('side')==='1'}
+    const parent=key==='joint'?'inside':key==='entry'?'pad':key
     for(const tab of $('steps').children){
-      if(tab.hash==='#'+(key==='joint'?'inside':key))tab.setAttribute('aria-current','page')
+      if(tab.hash==='#'+parent)tab.setAttribute('aria-current','page')
       else tab.removeAttribute('aria-current')
     }
     choices('variants',page.variants?.map((t,i)=>[t,i]),variant=>change({variant},key!=='hold'))
+    choices('tracks',key==='entry'?[['−12 mm',0],['Centre',1],['+12 mm',2]]:[],track=>change({track}))
     choices('actions',page.buttons,at=>change({at},key!=='inside'))
     $('steps').hidden=$('controls').hidden=$('share').hidden=false
     draw(p)
@@ -187,10 +206,13 @@ function start(data){
   route(true)
 }
 
-fetch(new URL('pixel-pocket.json',import.meta.url)).then(r=>{
-  if(!r.ok)throw Error('Missing viewing mesh')
+async function load(file){
+  const r=await fetch(new URL(file,import.meta.url))
+  if(!r.ok)throw Error('Missing viewing data')
   return r.json()
-}).then(data=>start(unpack(data))).catch(error=>{
+}
+Promise.all([load('pixel-pocket.json'),load('pocket-entry.json')])
+  .then(([data,entries])=>start(unpack(data),entries)).catch(error=>{
   console.warn(error)
   for(const id of ['steps','share','controls','tools','cuts'])$(id).hidden=true
   document.querySelector('canvas').hidden=true

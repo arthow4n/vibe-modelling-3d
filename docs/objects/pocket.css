@@ -2,7 +2,7 @@
 .guide nav a,.actions button{flex-grow:1;padding-inline:8px}
 .guide nav{margin-block:18px}
 .guide-links{margin-top:16px}
-#variants:not(:empty){margin-bottom:13px}
+#variants:not(:empty),#tracks:not(:empty){margin-bottom:13px}
 .switches{display:flex;flex-flow:row wrap;gap:6px 19px;align-items:center;margin-top:10px;font-size:.92rem;font-weight:625}
 .switches button{min-height:36px;background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:2px 0;color:var(--accent);font-size:inherit}
 #cuts{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;height:100%;padding:12px}
@@ -19,7 +19,7 @@
   .guide nav{margin:0 0 8px;gap:4px}
   .guide nav a{padding:5px 4px}
   .switches{font-size:.88rem;margin-top:7px}
-  #variants:not(:empty){margin-bottom:9px}
+  #variants:not(:empty),#tracks:not(:empty){margin-bottom:9px}
   #cuts{gap:9px;padding:8px}
   #cuts figcaption{font-size:.82rem;padding:3px 0 7px}
   .actions button{font-size:.83rem;padding:6px 8px}

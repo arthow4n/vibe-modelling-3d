@@ -93,6 +93,8 @@ gauges, three intended pad interferences, assembly strokes, stops and
 intermediate positions. [review.py](../review.py) generates the assembly
 meshes. The [bulk comparison](../bulk.mjs), [finger and accessory sweeps](../access.mjs)
 and [hand checks](../hands.mjs) use those same surfaces.
+The sweeps also write the first-contact distances and levers in
+[pocket-entry.json](../../../docs/objects/pocket-entry.json).
 [sheets.mjs](../sheets.mjs) exports the sections and checks the progress
 of each pad at 0.1 mm travel intervals.
 [balance.py](../balance.py) uses the right-hand grip and two estimates

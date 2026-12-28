@@ -32,7 +32,7 @@ function device(variant,z){
   return [item('flat circular face',oval(2,[[z,0,0,r-.5,r-.5],[z+.5,0,0,r,r],
     [z+4.9,0,0,r,r],[z+5.4,0,0,r-.5,r-.5]],96),'#dfcdb1')]
 }
-export function scenes(meshes){
+export function scenes(meshes,entries){
   const glass=details().map(p=>({...p,mesh:map(p.mesh,([x,y,z])=>[x,y,z+.6])}))
   const fabric=lining()
   function part(key,state,plain=false){
@@ -42,7 +42,22 @@ export function scenes(meshes){
     ...['shell','guard','sheet'].map(n=>part(n,{}))]
   const assembled=(state,plain)=>fixed.concat(['disk','shoe','band'].map(n=>part(n,state,plain)))
   const frame=(parts,eye,target,span,aspect=1)=>({parts,eye,focus:{span,target,aspect}})
-  return function scene({key,at,angle=180,variant=0,side=false,plain=false}){
+  return function scene({key,at,angle=180,variant=0,side=false,plain=false,track=1}){
+    if(key==='entry'){
+      const state={fold:4.4,pinUp:.296,angle:180+at}
+      const [y,lever]=entries[variant][track][at/5]
+      const radius=variant?9:7,x=(track-1)*12,z=radius+.04
+      const rows=[[-82,z,x,radius,radius]]
+      for(let i=0;i<=18;i++){
+        const a=i*Math.PI/36.02,w=radius*Math.cos(a)
+        rows.push([y-19+radius*Math.sin(a),z,x,w,w])
+      }
+      const parts=assembled(state,plain)
+      parts.push(item('rounded fingertip',oval(1,rows,60),'#d89770'))
+      const result=frame(parts,side?[1,.01,.14]:[1,-.28,1.08],[0,-27,4],91)
+      result.lever=lever
+      return result
+    }
     if(key==='inside'){
       const state={fold:at===1?0:5.85,angle:0}
       const parts=['disk','band','shoe','sheet','trial'].slice(0,at+1)

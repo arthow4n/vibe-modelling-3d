@@ -8,11 +8,14 @@ const yaw=a=>rotate([0,0,1],a*rad), tilt=a=>rotate([1,0,0],a*rad)
 export const hinge=[0,-12,8.8], axis=[0,-19,0]
 export const map=(m,fn)=>({points:m.points.map(fn),faces:m.faces})
 
-export function locate({angle=180,fold=5.85,lift=0},name){
+export function locate({angle=180,fold=5.85,lift=0,pinUp=0},name){
   const turn=yaw(angle), roll=tilt(fold), origin=add(axis,[0,0,-3.04+lift])
   if(name==='sheet')return p=>add(p,[0,-19,-3.4])
   if(!['disk','band','shoe'].includes(name))return p=>p
-  if(name==='band')return p=>add(origin,apply(turn,add(hinge,apply(roll,subtract(p,hinge)))))
+  if(name==='band'){
+    const axle=add(hinge,[0,0,pinUp])
+    return p=>add(origin,apply(turn,add(axle,apply(roll,subtract(p,hinge)))))
+  }
   return p=>add(origin,apply(turn,p))
 }
 

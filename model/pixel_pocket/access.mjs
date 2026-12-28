@@ -10,7 +10,11 @@ import {inspectSurface} from '../../examples/fit/hand-clearance.mjs'
 const file=new URL('../../docs/objects/pixel-pocket.json',import.meta.url)
 const meshes=unpack(JSON.parse(fs.readFileSync(file)))
 const ring=inspectSurface(meshes.band)
-const fixed=['disk','shoe'].map(k=>inspectSurface(meshes[k]))
+// The pad cannot contact triangles fully below the back plane.
+const fixed=['disk','shoe'].map(k=>{
+  const {points,faces}=meshes[k]
+  return inspectSurface({points,faces:faces.filter(f=>f.some(i=>points[i][2]>3.04))})
+})
 const rad=Math.PI/180
 const round=n=>Number(n.toFixed(2))
 
@@ -18,7 +22,7 @@ const round=n=>Number(n.toFixed(2))
 // the pad into the ring's frame. Report the moment about the shaft per N
 // of frictionless normal force at the first contact. The applied force
 // points from the centre of the pad to the point on the moving ring.
-function entry(angle,fold,x,r,rise=0){
+function advance(angle,fold,x,r,rise=0){
   const c=Math.cos(angle*rad),s=Math.sin(angle*rad)
   const u=Math.cos(fold*rad),v=Math.sin(fold*rad)
   const z=r+.04+3.04-hinge[2]-rise
@@ -26,20 +30,33 @@ function entry(angle,fold,x,r,rise=0){
     const q=-s*x+c*y-hinge[1]
     const a=[c*x+s*y,hinge[1]+u*q+v*z,hinge[2]-v*q+u*z]
     const g=ring.near({a,b:a,r},3)
-    if(g.gap<.001){
-      // A blocker in the fixed parts takes precedence over a favourable
-      // contact on the moving loop. Allow only 0.04 mm over the back.
-      const track=t=>[c*x+s*t,-s*x+c*t,r+.04+3.04]
-      if(fixed.some(part=>part.bound({a:track(-40),b:track(y),r},.1)<0))return 'fixed'
+    const pos=[c*x+s*y,-s*x+c*y,r+.04+3.04]
+    const obstacles=fixed.map(part=>part.near({a:pos,b:pos,r},3))
+    const gap=Math.min(g.gap,...obstacles.map(t=>t.gap))
+    if(gap<.001){
+      if(gap!==g.gap)return [y,'fixed']
       const [,dy,dz]=subtract(g.v,hinge)
-      if(Math.hypot(dy,dz)<1.6)return 'axle'
+      if(Math.hypot(dy,dz)<1.6)return [y,'axle']
       const [,ny,nz]=unit(subtract(g.v,g.u))
-      return round(dy*nz-dz*ny)
+      return [y,round(dy*nz-dz*ny)]
     }
-    y+=g.gap
+    y+=gap
   }
   return null
 }
+
+const entry=(...args)=>advance(...args)?.[1]
+
+// Precompute the actual first encounter. Do not prescribe a lift.
+// Positive lever opens the hoop in the frictionless normal model.
+const table=[7,9].map(r=>[-12,0,12].map(x=>
+  Array.from({length:37},(_,i)=>{
+    const hit=advance(180+5*i,4.4,x,r,.296)
+    assert(hit)
+    return [Math.floor(hit[0]*1000)/1000,hit[1]]
+  })))
+const dest=new URL('../../docs/objects/pocket-entry.json',import.meta.url)
+fs.writeFileSync(dest,JSON.stringify(table)+'\n')
 
 for(const radius of [7,9]){
   console.log('Pad radius',radius,'· lever in mm, straight passes at 0–180° in 15° steps')

@@ -40,7 +40,7 @@ curved rim lets a round pad contact it from below and start a lift
 before the full finger fits. Compliance, print variation, friction and
 the moving phone are absent from this calculation.
 
-[Slide a rounded pad](../access.mjs) along the case at 0.04 mm clearance.
+[Slide a rounded pad](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#entry) along the case at 0.04 mm clearance.
 The table gives opening moment in N·mm per newton of frictionless normal
 force on the first contact. The angle across the top is how far the
 curved end has turned away from the approaching finger.
@@ -60,6 +60,14 @@ at 90° raises the centred result from 0.41 to 4.30. At 20° of opening a
 head-on pad can pass underneath all the way to the axle. A negative lever
 pushes the ring towards the feet. **A straight slide cannot be relied on
 from every direction.**
+
+The [first-contact sweep](../access.mjs) stops at the first part the
+pad meets in 3D with the ring at 4.4°. Compare [the end of the loop](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#entry)
+with [a broad pad pushing sideways](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#entry&variant=1&at=90).
+Choose either 12 mm offset to see how the first encounter changes.
+The mirror half of the turn swaps the two paths. The illustrated
+finger shape is a round probe. This comparison stops before the finger
+curls or imparts rotation to the carrier.
 
 Raising the hinge while flattening the hoop is a poor trade for the
 broader pad. In a ring-only comparison at a similar peak height, a

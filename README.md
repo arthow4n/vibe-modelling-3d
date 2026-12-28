@@ -25,6 +25,7 @@ reviews let you turn the parts and follow a mechanism through its motion.
 [Reach from the USB end](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pickup&variant=1&at=12) ·
 [Try the hinge first](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pickup&variant=3&at=19) ·
 [Fit the key](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#inside&at=2) ·
+[Turn the pressed ring under a fingertip](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#entry) ·
 [Slide a fingertip along the back](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pad) ·
 [23 g trial and case files](model/pixel_pocket/README.md#print-these-plates) ·
 [Compare the folded profiles](model/pixel_pocket/README.md#what-changes-in-the-pocket)

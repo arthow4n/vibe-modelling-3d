@@ -1,6 +1,6 @@
 # Pixel 11 Pro XL case with a rotating finger ring
 
-[Turn the case](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html) · [Reach into the pocket](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pickup) · [Slide a fingertip](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pad) · [See the joint](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#joint)
+[Turn the case](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html) · [Reach into the pocket](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pickup) · [Try a pressed ring](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#entry) · [Slide a fingertip](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pad) · [See the joint](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#joint)
 
 The ring stays open just far enough to catch with the pad of a middle
 finger. Two rigid feet under the legs keep pocket pressure from folding
