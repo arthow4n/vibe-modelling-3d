@@ -60,16 +60,16 @@ export function hingeFirst(step){
   return {angle:0,fold,grip:hand('r',joints,R,wrist)}
 }
 
-// Adapt the earlier screen pose for the lower hinge. The phone and keys
-// stay put when the hand is mirrored.
+// Curl the middle finger around the hinge and bring the other three
+// pads to the back. The phone and keys stay put when mirroring the grip.
 const wrist=[-97.896414957,-93.605575952,-21.082210355]
 const R=[[-.375297517,.805594499,-.458442228],[-.542590727,-.591936557,-.595991959],[-.751496558,.0250722,.659260425]]
 const hold=[.203506535,.038575471,.14164875,-.205237573,-.003393944,-.293553711,-.042038497,
-  .504028967,.173520719,.259203877,.018753022,.68,-.041,.067205837,.009651654,
-  .839944484,-.147563922,.106331096,.011191826,.733501213,-.253799,.138539141,.056495637]
+  .514,.173520719,.259203877,.018753022,.64,-.041,.29,.30,
+  .8485,-.147563922,.106331096,.011191826,.747,-.253799,.138539141,.056495637]
 export function reading(mirror=false){
-  if(!mirror)return {angle:118,fold:73,grip:hand('r',hold,R,wrist)}
+  if(!mirror)return {angle:119,fold:67,grip:hand('r',hold,R,wrist)}
   const reflect=([i,j,k])=>[-i,j,k]
   const [a,b,c]=R.map(reflect)
-  return {angle:-118,fold:73,grip:hand('l',hold,[a,b,c.map(t=>-t)],reflect(wrist))}
+  return {angle:-119,fold:67,grip:hand('l',hold,[a,b,c.map(t=>-t)],reflect(wrist))}
 }

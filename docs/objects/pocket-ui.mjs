@@ -11,7 +11,7 @@ const pages={
     buttons:[['Approach',0],['Find',2],['Lift',12],['Hook',last]],follow:['pad','Pad section']},
   pad:{at:12,range:['Slide',0,30,.1],variants:['14 mm pad','18 mm pad'],
     buttons:[['Before',0],['Start lift',12],['Pass under',26]],follow:['pickup','Whole hand']},
-  hold:{at:0,variants:['Right hand','Left hand'],follow:['case&at=73','Turn the ring']},
+  hold:{at:0,variants:['Right hand','Left hand'],follow:['case','Turn the ring']},
   inside:{at:0,buttons:[['Carrier',0],['Ring',1],['Key',2],['Shield',3],['Trial',4]],follow:['joint','Cut through the hinge']},
   joint:{...fold,follow:['inside&at=2','Fit the key']},
   face:{at:0,turn:true,variants:['56 mm disc','65 × 100 mm','40 mm disc'],
@@ -39,7 +39,7 @@ function describe({key,variant,at,side},shot){
   case 'hold':return [side?'Reach across the screen':'Holding the phone',
     side?'The thumb reaches the centreline about 20 mm below mid-screen. The other hand is free.':
       'The middle finger threads through the ring. Swap hands to see the grip move around the same low pivot.',
-    'The estimated camera views stay clear in these poses. Try reach, button travel and wide photos with the real phone.']
+    'The estimated camera views stay clear. The balance check is sensitive to how firmly the fingers settle. Try turning to landscape with the thumb lifted over padding.']
   case 'inside':return [['Phone side','Thread the ring','Close the bearings','Protect the phone','Try the backed joint'][at],steps[at],
     'Green, cream and orange are all PETG. The case and shield are TPU 95A. The loose pieces can fall out until backed.']
   case 'joint':return ['Two cuts through the joint',
@@ -112,7 +112,7 @@ function start(data){
     $('angle').value=angle
     $('azimuth').textContent=angle+'°'
     const [url,label]=page.follow
-    $('follow').href='#'+url
+    $('follow').href='#'+url+(key==='hold'?'&at=67&angle='+(variant?241:119):'')
     $('follow').textContent=label
     active('actions',at)
     active('variants',variant)

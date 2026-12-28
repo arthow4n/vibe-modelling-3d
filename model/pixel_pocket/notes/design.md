@@ -114,6 +114,37 @@ of folding. A dimensional change of only 0.16 mm could remove all pad
 preload. Surface texture, compression of the shield, grit and creep can
 dominate drag. Check it again after repeated rotations and a night at rest.
 
+## Can the thumb move freely?
+
+The [right-hand reading pose](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#hold) curls the middle
+finger over the hinge, with the three other fingertips closer to the
+back than in the [first reach study](https://github.com/arthow4n/vibe-modelling-3d/blob/4acf1b5331fe241b14ae39201d101151381efab1/docs/objects/pocket-use.mjs).
+The loop settles at 67° in this pose. In one hand model the index, ring
+and little fingertips start within 0.2 mm of the back. The separate skin
+mesh has larger gaps there. Check balance with both approximations.
+
+Exclude central screen contacts to free the thumb. Apply 2.7 N near
+the centre of the phone in six directions, covering portrait, a 37°
+lean, both landscape orientations and the screen up or down. Allow
+both joints to turn freely. The [calculation](../balance.py) asks if
+some combination of forces from the [nearby hand surfaces](../balance.mjs)
+can balance forces and moments when the initial gaps can close locally.
+
+| Gap allowed to close | Skin, μ 0.25 | Skin, μ 0.50 | Contact shapes, μ 0.25 | Contact shapes, μ 0.50 |
+| --- | ---: | ---: | ---: | ---: |
+| 1 mm | 0 of 6, one unresolved | 4 of 6 | 0 of 6 | 0 of 6 |
+| 2.1 mm | 6 of 6 | 6 of 6 | 0 of 6 | 3 of 6 |
+| 2.6 mm | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 |
+
+These are counts of possible static balances. Both friction coefficients
+and all closures are assumptions. The model lumps the weight onto the
+phone and caps individual sample normals at 12 N and bearing reaction
+components at 60 N to bound the search. It allows contacts to close
+independently. The hand may be unable to make all of them at once.
+The result gives little confidence in a very loose hold. Over padding,
+try lifting the thumb away, rolling into landscape and releasing the
+side buttons without tightening the grip.
+
 ## Where the bulk went
 
 [Integrating the closed surfaces](../bulk.mjs) clips each grip mesh to
