@@ -188,6 +188,7 @@ footer code{display:block;margin-top:6px}
 'use strict';
 const $ = id => document.getElementById(id);
 const model = JSON.parse($('data').textContent), rev = 'REVIEW_ID';
+const subject=model.source.replace(/\.py$/,'').replace(/_views?$/,'').replaceAll('_',' ').replace(/^./,s=>s.toUpperCase());
 const canvas = $('canvas'), overlay = $('overlay'), pen = overlay.getContext('2d');
 const gl = canvas.getContext('webgl2', {alpha:true, antialias:true, stencil:true});
 const stencil = gl && gl.getParameter(gl.STENCIL_BITS)>0;
@@ -703,8 +704,7 @@ function selectScene(n,i,{force3D=false,playing=false}={}){
   const ev=scene.evidence;
   step=!drawing&&ev?.moving&&last?.parameter===ev.parameter&&last?.units===ev.units&&
        last?.moving===ev.moving&&ev.samples.includes(previous)?ev.samples.indexOf(previous):ev?.selected??0;
-  const title=model.source.replace(/\.py$/,'').replace(/_views?$/,'').replaceAll('_',' ');
-  $('title').textContent=scene.purpose?scene.title:title.charAt(0).toUpperCase()+title.slice(1);
+  $('title').textContent=scene.purpose?scene.title:subject;
   $('identity').textContent=model.source+' · '+rev;
   $('story').hidden=!scene.purpose;
   $('purpose').textContent=scene.purpose;
@@ -830,7 +830,8 @@ function openView(){
   $('linkWarning').hidden=!warning;
 }
 async function start(){
-  document.title=model.source+' · Model review';
+  // A published review already has a descriptive title from the catalogue.
+  if(document.title==='Model review')document.title=subject+' · Model review';
   for(const [i,[s]] of groups.entries()){
     const b=label('button','');b.append(label('span',String(i+1).padStart(2,'0')),s.series?.parameter||s.title);
     b.onclick=()=>selectScene(i);$('steps').append(b);
@@ -850,7 +851,7 @@ async function start(){
       $('drawing').hidden=false;
       $('drawing').src='data:image/png;base64,'+model.fallback;
       $('drawing').alt='Shaded views of the model';
-      $('title').textContent=model.source;
+      $('title').textContent=subject;
       $('identity').textContent=model.source+' · '+rev;
       $('guide').textContent='Static review';
       $('dimensions').textContent='3D unavailable · selected stills';

@@ -2,107 +2,114 @@
 
 [**Browse the workshop**](https://arthow4n.github.io/vibe-modelling-3d/) · [Models and print files](#models) · [Interactive reviews](#open-3d-reviews-from-a-link) · [Modelling tools](#modelling-tools)
 
-Design in chat with Codex Cloud or Antigravity for a QIDI Q2C.
-Start with what the object should make easier. The agent develops the
-design, tests it and brings back the views, files and recommendation.
-[Agent instructions](AGENTS.md) · [Specialist references](.agents/skills/)
+This collection includes everyday objects designed for a QIDI Q2C printer,
+unprinted prototypes and experiments that explain why some designs failed.
+Open a model for the evidence and matching print files. The interactive
+reviews let you turn the parts and follow a mechanism through its motion.
 
 ## On the bench
 
-**Dental kit.** Keep the head on. Lift the hood while the cup holds the brush and toothpaste upright.
-[Press and lift](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#open) ·
-[Take the tube](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#reach&at=2) ·
-[Why the catch can bind](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#release) ·
-[13 g grip trial and kit files](model/dental_cup/print.md)
+**Travel case for an electric toothbrush and toothpaste.** Pack the brush with its head attached. Press the release and lift the cover to leave both items upright in a freestanding holder. This design has yet to be printed.
+[Open the case](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#open) ·
+[Remove the toothpaste](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#reach&at=2) ·
+[Why pulling first can jam the latch](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#release) ·
+[13 g fit trial and complete kit files](model/dental_cup/print.md)
 
-**Sunglasses.** Shrink the two hinges. Keep E’s printed lock, opening motion and liner seats.
-[Compare the backs](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html#printed) ·
-[See inside](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html#open) ·
-[Alternate catch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open) ·
+**Sunglasses case with slimmer hinges.** The printed case worked well, but the owner found its hinges bulky. The proposed hinges reduce the closed depth by 7 mm in CAD, keeping the same interior and front latch. The smaller pins still need a print trial.
+[Compare the hinges](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html#printed) ·
+[See the lined interior](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html#open) ·
+[Alternative case with a two-thumb latch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open) ·
 [30 g hinge trial and case files](model/sunglasses_shell/README.md#making-the-smaller-hinges)
 
-**Pixel case.** Turn the loop to suit either hand. Press and sweep the separate dial to take the grip off the case.
+**Pixel 11 Pro XL case with a detachable finger ring.** The ring swivels for either hand without turning the release dial. A guard is meant to keep your index finger off the dial. Test the unprinted mechanism away from the phone first.
 [Hold the phone](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#hold) ·
-[Release the grip](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#remove) ·
-[Try the ultrawide](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#camera) ·
-[Find the release in one colour](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#remove&detail=1&plain=1) ·
-[22 g grip, 9 g seat and case files](model/pixel_grip/print.md)
+[Remove the ring](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#remove) ·
+[Check the ultrawide camera view](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#camera) ·
+[Find the release without colour cues](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#remove&detail=1&plain=1) ·
+[22 g grip, 9 g test mount and case files](model/pixel_grip/print.md)
 
 ### Open 3D reviews from a link
 
-Open a model and drag to turn it. In the current prototypes, tap a surface
-and choose **Copy for chat**. Paste the link with your feedback to show the
-exact view and the spot you mean. [Publishing a review](cad_inspection/README.md#share-a-review-on-github-pages)
+Drag the model to rotate it. In the current prototypes, tap a surface
+and choose **Copy for chat** to share that spot and camera angle.
+The views show digital models, including reconstructions of printed designs.
+[Publishing a review](cad_inspection/README.md#share-a-review-on-github-pages)
 
-| Review | Subject | What to look for | Views |
+| Review | Evidence | What to look for | Views |
 | --- | --- | --- | --- |
-| [Upright dental kit](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html) | Unprinted · 265 mm tall | Compare lifting before and after pressing the catch. Try the flat seal at an angle. | [Packed and open](docs/images/dental/pair.webp) · [Press and lift](docs/images/dental/press.webp) · [Take the tube](docs/images/dental/tube.webp) |
-| [E with smaller hinges](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html) | Unprinted · 98.75 mm deep | Switch between the two backs at the same scale. The front matches E. | [Smaller hinges](docs/images/sunglasses/e-new.webp) · [Compare the backs](docs/images/sunglasses/e-old.webp) · [See inside](docs/images/sunglasses/e-inside.webp) |
-| [Alternate two-thumb catch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html) | Unprinted · 96 mm deep | Guide the lid and find the frame that only fits when shut. Compare with the printed case. | [Open box](docs/images/sunglasses/inside.webp) · [Open the lid](docs/images/sunglasses/two.webp) · [Lift the glasses](docs/images/sunglasses/four.webp) |
-| [Pixel 11 Pro XL grip](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html) | Unprinted · 24 mm finger opening | Try turning under load and see when the loop gets into a photo. | [Mounted grip](docs/images/pixel/up.webp) · [Hold the phone](docs/images/pixel/right.webp) · [Release the grip](docs/images/pixel/press.webp) |
-| [Why the tray failed](https://arthow4n.github.io/vibe-modelling-3d/reviews/sink-kit.html) | Dental kit · Rejected | Slide a section through the palm. Compare the full hand with the simpler contact shapes. | [Both hands](docs/images/sink-grip.png) · [Open](docs/images/sink-open.png) · [Packed](docs/images/sink-packed.png) |
-| [The failed recessed lock](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-lock.html#view=drive-06) | Failed print trial | A 13 mm gauge meets the rim. The pink circle tests clearance. The slider positions were imposed, so this replay cannot show a hand driving it. | [Exterior](docs/images/outside.png) · [Section](docs/images/seated.png) |
-| [Lift or tip?](https://arthow4n.github.io/vibe-modelling-3d/reviews/hinge-release.html#view=fixed-02) | Sunglasses case | Two hinge assumptions change which half moves first. Compare the front edge 60 ms after release. | [Stiff hinge](docs/images/fixed.png) · [Free hinge](docs/images/free.png) |
-| [Tap or press?](https://arthow4n.github.io/vibe-modelling-3d/reviews/press-581a3afee775.html) | Contact simulation | The same 3 mm target gives two outcomes. Inspect how speed changes the rocking motion after release. | [Tap](docs/images/tap.png) · [Slow press](docs/images/press.png) |
+| [Toothbrush travel case](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html) | Unprinted · 265 mm tall | Compare lifting the cover before and after pressing the button. Pulling early can trap the latch in the calculation. | [Case and stand](docs/images/dental/pair.webp) · [Thumb on release](docs/images/dental/press.webp#open) · [Gripping the tube](docs/images/dental/tube.webp#reach&at=2) |
+| [Slimmer sunglasses case hinges](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html) | Unprinted revision · 98.75 mm deep | Switch between the printed and proposed hinges at the same scale. The lid still opens flat in CAD. | [Proposed hinges](docs/images/sunglasses/e-new.webp) · [Original hinges](docs/images/sunglasses/e-old.webp#printed) · [Lined interior](docs/images/sunglasses/e-inside.webp#open) |
+| [Sunglasses case with a two-thumb latch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html) | Alternative prototype · Unprinted | Pushing two tabs apart releases the lid. A tilted pair of glasses can fit inside the closed case yet catch on the lid as it swings shut. | [Interior](docs/images/sunglasses/inside.webp) · [Opening](docs/images/sunglasses/two.webp#open&at=39) · [Pickup](docs/images/sunglasses/four.webp#take) |
+| [Pixel 11 Pro XL finger ring](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html) | Unprinted · 24 mm finger opening | Watch the ring rotate separately from the lock. Check when the raised ring could enter an ultrawide photo. | [Mounted ring](docs/images/pixel/up.webp) · [Right hand](docs/images/pixel/right.webp#hold) · [Release dial](docs/images/pixel/press.webp#remove) |
+| [Why the slide-out dental tray was rejected](https://arthow4n.github.io/vibe-modelling-3d/reviews/sink-kit.html) | Rejected before printing | The proposed grip puts fingers through the tray rim and post before the drawer moves. Simple contact shapes missed part of the palm collision. Opening also required a counter. | [Hands](docs/images/sink-grip.png) · [Open](docs/images/sink-open.png#open) · [Packed](docs/images/sink-packed.png#packed) |
+| [Recessed sliding lock for a toothbrush case](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-lock.html#view=drive-06) | [Failed print trial](model/dental_travel_case/notes/inset_mini.md#physical-feedback) | The owner could not operate the printed lock by hand. In CAD the pink 13 mm ball hits the rim as it follows the bolt. The replay imposes the motion and cannot establish why the grip failed. | [Exterior](docs/images/outside.png#view=outside) · [Section](docs/images/seated.png#view=seated) |
+| [How a sunglasses case tips as the lid falls](https://arthow4n.github.io/vibe-modelling-3d/reviews/hinge-release.html#view=fixed-02) | [Motion simulation](physical_analysis/README.md#what-happens-when-you-let-go) | Release the empty case at 155°. With the hinge angle fixed, the front of the base lifts 4.2 mm in 60 ms. With a free hinge the lid falls while the base stays down. | [Fixed angle](docs/images/fixed.png#view=fixed-02) · [Free hinge](docs/images/free.png#view=free-02) |
+| [How a folded strip rocks under a press](https://arthow4n.github.io/vibe-modelling-3d/reviews/press-581a3afee775.html) | [Contact simulation](physical_analysis/README.md#design-backwards-from-a-press) | The strip rests on either side of its fold. A quick 3 mm tap tips it over centre. A slow press to the same target lets it rock back. Play both to compare where it settles. | [Quick tap](docs/images/tap.png#view=tap-01) · [Slow press](docs/images/press.png#view=slow-01) |
 
 ## Models
 
-Open the model name for materials, settings, assembly and print history.
-**Unknown** means there is no confirmed result for that revision. N/A means
-no separate trial applies. [Status definitions](.agents/skills/cadquery-3d-design/references/physical-experiments.md#standard-per-object-print-status-record)
+Open a model for materials, settings, assembly and print history. A test piece
+can check a single joint or surface. The **full design** column records the
+whole object separately. “No report” means the print outcome is unknown.
+“Unprinted” means the design has yet to be made. [Status definitions](.agents/skills/cadquery-3d-design/references/physical-experiments.md#standard-per-object-print-status-record)
 
 ### Printed objects
 
-| Model and instructions | Sample | Finished object | Decision | Files |
+| Model and instructions | Test piece | Full design | Result or next step | Files and evidence |
 | --- | --- | --- | --- | --- |
-| [Book reading plate](model/book_reading_plate/README.md) | L joint worked | Printed | Join the PETG halves with four printed screws. | [Left STEP](model/book_reading_plate/plate_left.step) [STL](model/book_reading_plate/plate_left.stl) · [Right STEP](model/book_reading_plate/plate_right.step) [STL](model/book_reading_plate/plate_right.stl) · [Screws STEP](model/book_reading_plate/screws.step) [STL](model/book_reading_plate/screws.stl) · [Credits](model/book_reading_plate/README.md#attribution) |
-| [Sunglasses case E](model/sunglasses_case/notes/printing_and_design.md) | D and E accepted | Printed | E works. Its hinge still looks bulky. | [STEP](model/sunglasses_case/sunglasses_case.step) [STL](model/sunglasses_case/sunglasses_case.stl) · [Credits](model/sunglasses_case/notes/provenance.md) |
-| [Sunglasses liner S16](model/sunglasses_case_liner/README.md) | Floor tested | Printed | Fit and damping worked with the E shell. | [STEP](model/sunglasses_case_liner/sunglasses_case_liner.step) [STL](model/sunglasses_case_liner/sunglasses_case_liner.stl) · [Credits](model/sunglasses_case_liner/README.md#attribution) |
-| [Charger and cable holder](model/macbook_charger_holder/notes/README.md) | Skipped | Printed | Wind the cable around the cradle. Check the remix licence. | [STEP](model/macbook_charger_holder/macbook_charger_holder.step) [STL](model/macbook_charger_holder/macbook_charger_holder.stl) · [Credits](model/macbook_charger_holder/notes/provenance.md) |
-| [50 mm jar](model/vaseline_container/README.md) | N/A | Printed | Matching jar and threaded lid. | [STEP](model/vaseline_container/vaseline_container.step) [STL](model/vaseline_container/vaseline_container.stl) · [Credits](model/vaseline_container/README.md#attribution) |
-| [Transfer spatula](model/vaseline_transfer_spatula/README.md) | N/A | Printed | Good handle fit. The full length takes storage space. | [STEP](model/vaseline_transfer_spatula/vaseline_transfer_spatula.step) [STL](model/vaseline_transfer_spatula/vaseline_transfer_spatula.stl) · [Credits](model/vaseline_transfer_spatula/README.md#attribution) |
-| [Filament swatch](model/filament_archive_swatch/README.md) | N/A | Printed | Set the label in the 80 × 50 × 2 mm source. | [OpenSCAD](model/filament_archive_swatch/filament_archive_swatch.scad) · [Credits](model/filament_archive_swatch/README.md#attribution) |
-| [Swatch storage and display](model/filament_swatch_box_study/README.md) | N/A | Archive printed | R2 A holds 15 cards. J4 display cards still tilt. Skip the vase hood. | [Base STEP](model/filament_swatch_box_study/archive_r2_walled_15.step) [STL](model/filament_swatch_box_study/archive_r2_walled_15.stl) · [Hood STEP](model/filament_swatch_box_study/cap_g_hood_5.step) [STL](model/filament_swatch_box_study/cap_g_hood_5.stl) · [Keys STEP](model/filament_swatch_box_study/cap_i_grip_keys.step) [STL](model/filament_swatch_box_study/cap_i_grip_keys.stl) · [Credits](model/filament_swatch_box_study/README.md#attribution) |
-| [Postcard display](model/postcard_display/README.md) | N/A | Wave printed | Wave works. Other forms have no reported result. | [STEP](model/postcard_display/postcard_wave.step) [STL](model/postcard_display/postcard_wave.stl) · [Credits](model/postcard_display/README.md#attribution) |
-| [Faceted tray](model/faceted_storage_tray/README.md) | Coupons unknown | H printed | H Soft worked. Other patterns have no reported result. | [STEP](model/faceted_storage_tray/variants/h_soft/h_soft.step) [STL](model/faceted_storage_tray/variants/h_soft/h_soft.stl) · [Credits](model/faceted_storage_tray/README.md#attribution) |
-| [Dental liner L20](model/dental_travel_case_liner/README.md) | G08 and G16 tested | Printed | Earlier rotary case only. Insertion was tight and the floor uneven. | [STEP](model/dental_travel_case_liner/rotary_l20_uniform_liner.step) [STL](model/dental_travel_case_liner/rotary_l20_uniform_liner.stl) · [Credits](model/dental_travel_case_liner/notes/uniform_l20.md#engineering-notes-and-attribution) |
+| [Book support for lap or table](model/book_reading_plate/README.md) | Screw fitted the L-shaped joint | Printed | Join the two PETG halves with four printed screws. The owner liked the print. Load capacity remains unmeasured. | [Left STEP](model/book_reading_plate/plate_left.step) [STL](model/book_reading_plate/plate_left.stl) · [Right STEP](model/book_reading_plate/plate_right.step) [STL](model/book_reading_plate/plate_right.stl) · [Screws STEP](model/book_reading_plate/screws.step) [STL](model/book_reading_plate/screws.stl) · [Credits](model/book_reading_plate/README.md#attribution) |
+| [Sunglasses case with a pull-loop latch (E)](model/sunglasses_case/notes/printing_and_design.md) | Owner slightly preferred the thicker loop (E) to D | Printed | Pull the front loop out to open the lid. The owner reported that the case works well but the hinges look bulky. | [STEP](model/sunglasses_case/sunglasses_case.step) [STL](model/sunglasses_case/sunglasses_case.stl) · [Credits](model/sunglasses_case/notes/provenance.md) |
+| [Flexible liners for the sunglasses case (S16)](model/sunglasses_case_liner/README.md) | Owner preferred 50% ironing flow on a small panel | Printed | The two soft cups fit the printed case and reduced rattling. The owner reported no broken walls. | [STEP](model/sunglasses_case_liner/sunglasses_case_liner.step) [STL](model/sunglasses_case_liner/sunglasses_case_liner.stl) · [Credits](model/sunglasses_case_liner/README.md#attribution) |
+| [96 W MacBook charger and cable holder](model/macbook_charger_holder/notes/README.md) | Skipped | Printed | Slide the MagSafe 3 plug into its cradle and wind the cable around the charger to secure both ends. Check the remix licence. | [STEP](model/macbook_charger_holder/macbook_charger_holder.step) [STL](model/macbook_charger_holder/macbook_charger_holder.stl) · [Credits](model/macbook_charger_holder/notes/provenance.md) |
+| [50 mm screw-top Vaseline jar](model/vaseline_container/README.md) | No separate trial | Printed | Scalloped sides give oily fingers a grip. The owner reported a good print of the jar and lid. | [STEP](model/vaseline_container/vaseline_container.step) [STL](model/vaseline_container/vaseline_container.stl) · [Credits](model/vaseline_container/README.md#attribution) |
+| [Spatula for filling the 50 mm jar](model/vaseline_transfer_spatula/README.md) | No separate trial | Printed | The 30 mm blade fits through the jar mouth. The handle felt right to the owner, though the tool takes up storage space. | [STEP](model/vaseline_transfer_spatula/vaseline_transfer_spatula.step) [STL](model/vaseline_transfer_spatula/vaseline_transfer_spatula.stl) · [Credits](model/vaseline_transfer_spatula/README.md#attribution) |
+| [Filament sample card](model/filament_archive_swatch/README.md) | No separate trial | Printed | Edit the label in OpenSCAD. Compare how much light passes through five thicknesses on the same card. | [OpenSCAD](model/filament_archive_swatch/filament_archive_swatch.scad) · [Credits](model/filament_archive_swatch/README.md#attribution) |
+| [Storage box for 15 filament sample cards](model/filament_swatch_box_study/README.md) | No separate trial | Box and display printed | The full box stayed together when lifted by its cover. Use the walled base (R2 A). Cards still tilt in the separate five-card display (J4). | [Base STEP](model/filament_swatch_box_study/archive_r2_walled_15.step) [STL](model/filament_swatch_box_study/archive_r2_walled_15.stl) · [Cover STEP](model/filament_swatch_box_study/cap_g_hood_5.step) [STL](model/filament_swatch_box_study/cap_g_hood_5.stl) · [Joiners STEP](model/filament_swatch_box_study/cap_i_grip_keys.step) [STL](model/filament_swatch_box_study/cap_i_grip_keys.stl) · [Credits](model/filament_swatch_box_study/README.md#attribution) |
+| [Single postcard stand](model/postcard_display/README.md) | No separate trial | Wave printed | Rest the postcard behind the front stops and lean it against the rear ribs. Only the Wave stand has a print report. | [STEP](model/postcard_display/postcard_wave.step) [STL](model/postcard_display/postcard_wave.stl) · [Credits](model/postcard_display/README.md#attribution) |
+| [Storage tray with faceted sides](model/faceted_storage_tray/README.md) | No sample report | H Soft printed | Use the shallow facets the owner tried and liked. The top-level files are C Slender, with twice the relief. | [STEP](model/faceted_storage_tray/variants/h_soft/h_soft.step) [STL](model/faceted_storage_tray/variants/h_soft/h_soft.stl) · [Credits](model/faceted_storage_tray/README.md#attribution) |
 
 ### Current prototypes
 
-| Model and instructions | Sample | Finished object | Decision | Files |
+| Model and instructions | Test piece | Full design | Result or next step | Files and evidence |
 | --- | --- | --- | --- | --- |
-| [Upright dental kit](model/dental_cup/README.md) | Unprinted | Unprinted prototype | Check the two grips before making the kit. | [Trial STEP](model/dental_cup/seat_trial.step) · [Trial STL](model/dental_cup/seat_trial.stl) · [Both plates and settings](model/dental_cup/print.md) |
-| [E with smaller hinges](model/sunglasses_shell/README.md) | Unprinted | Unprinted prototype | Check both smaller bearings on a short strip. The two-thumb alternate has its own files. | [Hinge STEP](model/sunglasses_shell/hinge_trial.step) [Case STEP](model/sunglasses_shell/compact_e.step) [STL](model/sunglasses_shell/compact_e.stl) [Alternate](model/sunglasses_shell/print.md) |
-| [Pixel 11 Pro XL grip](model/pixel_grip/README.md) | Unprinted | Unprinted prototype | Free the two tabs and try the guarded release off the phone. | [Grip STEP](model/pixel_grip/grip_trial.step) · [Test seat STEP](model/pixel_grip/seat_trial.step) · [Shell STEP](model/pixel_grip/pixel_case.step) · [STLs and assembly](model/pixel_grip/print.md) |
+| [Travel case and stand for an electric toothbrush and toothpaste](model/dental_cup/README.md) | Unprinted | Unprinted | Check how the flexible grips hold your brush handle and toothpaste tube before making the whole case. | [Trial STEP](model/dental_cup/seat_trial.step) · [Trial STL](model/dental_cup/seat_trial.stl) · [Both plates and settings](model/dental_cup/print.md) |
+| [Sunglasses case with slimmer hinges](model/sunglasses_shell/README.md) | Unprinted | Unprinted | Test both hinges on one strip for sticking or wobble. The full case retains the original pull-loop latch. The two-thumb design uses separate files. | [Hinge trial STEP](model/sunglasses_shell/hinge_trial.step) [STL](model/sunglasses_shell/hinge_trial.stl) · [Case STEP](model/sunglasses_shell/compact_e.step) [STL](model/sunglasses_shell/compact_e.stl) · [Two-thumb alternative](model/sunglasses_shell/print.md) |
+| [Pixel 11 Pro XL case with a detachable rotating finger ring](model/pixel_grip/README.md) | Unprinted | Unprinted | Free the hinge using the two pull tabs. Try the guarded release and mount off the phone before printing the case. | [Grip STEP](model/pixel_grip/grip_trial.step) · [Test seat STEP](model/pixel_grip/seat_trial.step) · [Shell STEP](model/pixel_grip/pixel_case.step) · [STLs and assembly](model/pixel_grip/print.md) |
 
 ### Trials and decisions
 
-| Model and instructions | Sample | Finished object | Decision | Files |
+| Model and instructions | Test piece | Full design | Result or next step | Files and evidence |
 | --- | --- | --- | --- | --- |
-| [Sink tray](model/sink_kit/README.md) | No | Rejected | Do not print. Fingers cross the rim and grip post. Needs a counter to open. | [Hands](model/sink_kit/hand-check.mjs) · [Decision](model/sink_kit/README.md#where-the-hands-run-out-of-room) |
-| [Dental travel case](model/dental_travel_case/README.md) | Failed hand trial | On hold | Do not print the inset design. The slider was unusable. The older rotary teeth broke. | [Failure](model/dental_travel_case/notes/inset_mini.md#physical-feedback) · [Credits](model/dental_travel_case/notes/provenance.md) |
-| [Pixel 11 Pro XL case V10](model/pixel_11_pro_xl_case/README.md) | V9 PETG tested | V10 unknown | Earlier socket study. See the current Pixel grip for the guarded dial. | [Socket STEP](model/pixel_11_pro_xl_case/covered_trial.step) [STL](model/pixel_11_pro_xl_case/covered_trial.stl) · [Lock STEP](model/pixel_11_pro_xl_case/covered_pair.step) [STL](model/pixel_11_pro_xl_case/covered_pair.stl) · [Credits](model/pixel_11_pro_xl_case/README.md#attribution) |
-| [U-lock rings](model/biltema_lock_ring/README.md) | 8.5 mm worked | 8.3 mm unknown | Preserve full lock travel. Avoid the tight 8.8 mm grip. | [8.5 STEP](model/biltema_lock_ring/grip_85.step) [STL](model/biltema_lock_ring/grip_85.stl) · [8.3 STEP](model/biltema_lock_ring/grip_83.step) [STL](model/biltema_lock_ring/grip_83.stl) · [Credits](model/biltema_lock_ring/README.md#attribution) |
-| [Cord and key-ring connector](model/double_ended_connector/README.md) | D unknown | Study | Eight parts and four turns per gate. No load rating. | [STEP](model/double_ended_connector/d_barrel_gate.step) [STL](model/double_ended_connector/d_barrel_gate.stl) · [Credits](model/double_ended_connector/README.md#attribution) |
-| [TPU coil cord R9](model/tpu_coil_cord/README.md) | R9 printed | Short trial | Relieved corners felt less prominent. Full length deferred. | [STEP](model/tpu_coil_cord/coil_r9_corner_recess.step) [STL](model/tpu_coil_cord/coil_r9_corner_recess.stl) · [Credits](model/tpu_coil_cord/README.md#attribution-and-reproduction) |
-| [TPU damping panels](model/tpu_damping_box/README.md) | G08 and G16 printed | Study | G16 helped modestly. L20 remains the usual choice. | [Credits](model/tpu_damping_box/README.md#attribution) |
+| [Anti-rattle ring for a Biltema U-lock](model/biltema_lock_ring/README.md) | 8.5 mm fit seemed adequate | 8.3 mm untested | Check full engagement and release off the bicycle. The 8.8 mm grip made release difficult. | [8.5 STEP](model/biltema_lock_ring/grip_85.step) [STL](model/biltema_lock_ring/grip_85.stl) · [8.3 STEP](model/biltema_lock_ring/grip_83.step) [STL](model/biltema_lock_ring/grip_83.stl) · [Credits](model/biltema_lock_ring/README.md#attribution) |
+| [Screw-lock connector for a cord and key ring](model/double_ended_connector/README.md) | No separate trial | No print report | Each end is designed to open with four turns of a threaded sleeve. Assembly, effort and load capacity are unverified. | [STEP](model/double_ended_connector/d_barrel_gate.step) [STL](model/double_ended_connector/d_barrel_gate.stl) · [Credits](model/double_ended_connector/README.md#attribution) |
+| [Flexible coiled cord with recessed corners](model/tpu_coil_cord/README.md) | Short coil printed (R9) | Full length deferred | The corners felt less prominent when stretched. Recovery force and fatigue life remain unmeasured. | [STEP](model/tpu_coil_cord/coil_r9_corner_recess.step) [STL](model/tpu_coil_cord/coil_r9_corner_recess.stl) · [Credits](model/tpu_coil_cord/README.md#attribution-and-reproduction) |
+| [Test box for comparing flexible liners](model/tpu_damping_box/README.md) | Two gap sizes printed | Comparison fixture | The owner noticed slightly better damping with a 1.6 mm air gap (G16) but still prefers the 0.4 mm gap (L20) for most uses. | [Credits](model/tpu_damping_box/README.md#attribution) |
+
+### Earlier designs and rejected trials
+
+| Model and instructions | Test piece | Full design | Result or next step | Files and evidence |
+| --- | --- | --- | --- | --- |
+| [Slide-out travel tray for a toothbrush and toothpaste](model/sink_kit/README.md) | Unprinted | Rejected before printing | The modelled fingers intersect the rim and grip post. The drawer also needs a counter. Use the upright case design for further trials. | [Current case](model/dental_cup/README.md) · [Failed grip](model/sink_kit/README.md#where-the-hands-run-out-of-room) · [Hand checks](model/sink_kit/hand-check.mjs) |
+| [Earlier toothbrush cases with rotary and sliding locks](model/dental_travel_case/README.md) | Printed slider unusable | Rotary teeth broke | Do not print the recessed lock or either case that uses it. The current upright case uses a push release. | [Current case](model/dental_cup/README.md) · [Failure report](model/dental_travel_case/notes/inset_mini.md#physical-feedback) · [Credits](model/dental_travel_case/notes/provenance.md) |
+| [Flexible liners for the earlier rotary dental case (L20)](model/dental_travel_case_liner/README.md) | Two air gaps compared | Printed with an uneven floor | The owner could insert these cups with difficulty. The upright kit uses a different insert. | [Current insert](model/dental_cup/print.md) · [Earlier files and feedback](model/dental_travel_case_liner/README.md#print-status-and-evidence) · [Credits](model/dental_travel_case_liner/notes/uniform_l20.md#engineering-notes-and-attribution) |
+| [Earlier Pixel 11 Pro XL case and covered socket (V10)](model/pixel_11_pro_xl_case/README.md) | Earlier PETG pair felt strong (V9) | No V10 print report | The trial used rigid plastic for both parts. It does not establish a secure fit in a flexible case. See the newer guarded release. | [Current grip](model/pixel_grip/README.md) · [Earlier trials](model/pixel_11_pro_xl_case/README.md#verification-and-print-status) · [Credits](model/pixel_11_pro_xl_case/README.md#attribution) |
+| [Early toothbrush case latch samples](model/dental_latch_study/README.md) | No print report | Samples only | These compare an upright catch with a flat spring. Neither belongs in the current travel case. | [Credits](model/dental_latch_study/README.md#attribution) |
 
 ### Tools and references
 
-| Model and instructions | Sample | Finished object | Decision | Files |
+| Model and instructions | Test piece | Full design | Result or next step | Files and evidence |
 | --- | --- | --- | --- | --- |
-| [Pixel 11 Pro XL reference](model/pixel_11_pro_xl/README.md) | One end fitted | Reference | Use the end gauges first. The tested end is unspecified. | [Top STEP](model/pixel_11_pro_xl/top_coupon.step) [STL](model/pixel_11_pro_xl/top_coupon.stl) · [Bottom STEP](model/pixel_11_pro_xl/bottom_coupon.step) [STL](model/pixel_11_pro_xl/bottom_coupon.stl) · [Credits](model/pixel_11_pro_xl/README.md#attribution) |
-| [Rounded storage tray](model/storage_tray/README.md) | N/A | Unknown | 220 mm square inside. Also used for CAD checks. | [STEP](model/storage_tray/storage_tray.step) [STL](model/storage_tray/storage_tray.stl) · [Credits](model/storage_tray/README.md#attribution) |
-| [Corner flow test](model/corner_flow_test/README.md) | N/A | Unknown | Use spiral vase mode for this calibration shell. | [STEP](model/corner_flow_test/CornerFlowTest.step) [STL](model/corner_flow_test/CornerFlowTest.stl) · [Credits](model/corner_flow_test/README.md#attribution) |
-| [Glove drying insert](model/glove_drying_insert/README.md) | Unknown | Unknown | Open lattice for airing a glove. | [STEP](model/glove_drying_insert/glove_drying_insert.step) [STL](model/glove_drying_insert/glove_drying_insert.stl) · [Credits](model/glove_drying_insert/README.md#attribution) |
-| [Latch coupons](model/dental_latch_study/README.md) | Unknown | Study | Historical comparison of two catch orientations. | [Credits](model/dental_latch_study/README.md#attribution) |
+| [Pixel 11 Pro XL phone mock-up and fit gauges](model/pixel_11_pro_xl/README.md) | One end aligned | No revised print report | Check both ends against the case. The first mock-up missed openings at both ends. The report did not identify which revised gauge fitted. | [Top STEP](model/pixel_11_pro_xl/top_coupon.step) [STL](model/pixel_11_pro_xl/top_coupon.stl) · [Bottom STEP](model/pixel_11_pro_xl/bottom_coupon.step) [STL](model/pixel_11_pro_xl/bottom_coupon.stl) · [Credits](model/pixel_11_pro_xl/README.md#attribution) |
+| [Rounded square storage tray](model/storage_tray/README.md) | No separate trial | No print report | The tray is 220 mm wide inside and 34 mm deep. Rounded corners reduce the space for square items. | [STEP](model/storage_tray/storage_tray.step) [STL](model/storage_tray/storage_tray.stl) · [Credits](model/storage_tray/README.md#attribution) |
+| [Single-wall print test for corners](model/corner_flow_test/README.md) | No separate trial | No print report | Use spiral vase mode in OrcaSlicer to compare extrusion on straight runs, tight turns and sharp corners. | [STEP](model/corner_flow_test/CornerFlowTest.step) [STL](model/corner_flow_test/CornerFlowTest.stl) · [Credits](model/corner_flow_test/README.md#attribution) |
+| [Folding insert for drying a glove](model/glove_drying_insert/README.md) | No sample report | No print report | Slide the folded panels into the glove and brace them apart to leave an air gap along each finger. | [STEP](model/glove_drying_insert/glove_drying_insert.step) [STL](model/glove_drying_insert/glove_drying_insert.stl) · [Credits](model/glove_drying_insert/README.md#attribution) |
 
 ### Stopped projects
 
-| Model and instructions | Sample | Finished object | Decision | Files |
+| Model and instructions | Test piece | Full design | Result or next step | Files and evidence |
 | --- | --- | --- | --- | --- |
-| [Phone stand V1–V3](model/analysis_phone_stand/README.md) | N/A | Declined | The stand did not justify the space. Do not print. | [Credits](model/analysis_phone_stand/README.md#attribution) |
-| [Circular vent enclosure](model/circular_vent_enclosure/README.md) | N/A | Discontinued | Printed and rejected for damping. Do not print. | [Credits](model/circular_vent_enclosure/README.md#engineering-record-and-attribution) |
+| [Adjustable pedestal phone stand](model/analysis_phone_stand/README.md) | No separate trial | Declined before printing | The smaller base and hidden lock still did not make the stand useful to the owner. Do not print any version. | [Credits](model/analysis_phone_stand/README.md#attribution) |
+| [Noise-reduction hood for a circular vent](model/circular_vent_enclosure/README.md) | No separate trial | Printed and rejected | The owner heard more noise even with the clamp removed. The problem was resolved elsewhere. Do not print. | [Credits](model/circular_vent_enclosure/README.md#engineering-record-and-attribution) |
 
 ### How to interpret the records
 
@@ -111,6 +118,10 @@ no separate trial applies. [Status definitions](.agents/skills/cadquery-3d-desig
 - Three early swatch-storage concepts (sliding, lift-off, upright) were removed after user feedback exposed [problems with the underlying designs](.agents/skills/cadquery-3d-design/references/design-decisions.md#whole-object-form-and-handling). They remain in Git through `d37763c`, with a minimal solver fixture in [`rounded_snap`](physical_analysis/experiments/ipc/fixtures/rounded_snap/README.md).
 
 ## Modelling tools
+
+Describe the need in Codex Cloud or Antigravity. The agent develops the
+design, checks it and returns views, files and a recommendation.
+[Agent instructions](AGENTS.md) · [Specialist references](.agents/skills/)
 
 The cloud [setup script](.agents/setup.sh) provisions missing system tools on
 supported Ubuntu images and syncs [locked dependencies](uv.lock).

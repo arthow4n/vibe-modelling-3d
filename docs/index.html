@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'">
 <link rel="icon" href="workshop.svg">
-<title>Vibe modelling · Designs, trials and 3D reviews</title>
-<meta name="description" content="Explore physical designs, interactive tests and actual print results. Find the current files and see which ideas were retired.">
+<title>3D printing projects · Models, print results and interactive reviews</title>
+<meta name="description" content="Explore 3D models, compare prototypes with reported prints and find matching STEP and STL files, assembly instructions and test results.">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#172e32;--teal:#075e53;--sub:#4c6163;--line:#cdd8d3;--paper:#fbfaf7;--stone:#eeede7}
@@ -32,7 +32,7 @@ section,article>div[id]{scroll-margin-block:18px}
 section{margin:3.2rem 0}
 #reviews{margin-top:1.75rem}
 .intro{display:flex;align-items:end;justify-content:space-between;margin-bottom:1.4rem;gap:12px}
-.intro p{max-width:39ch;line-height:1.35}
+.intro p{max-width:51ch;line-height:1.35}
 #jump{display:none}
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px clamp(14px,2.1vw,30px)}
 #archive .board{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px}
@@ -78,7 +78,8 @@ li{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:22px;padding:18px 0;bor
 li:target{background:#fff1d9;outline:6px solid #fff1d9}
 h4{font-size:1.1rem;letter-spacing:-.02em;margin-bottom:4px}
 li p,dl,.files{font-size:.92rem}
-dl div{display:grid;grid-template-columns:5em 1fr}
+dl div{display:grid;grid-template-columns:6em 1fr;gap:6px}
+dl div+div{margin-top:5px}
 dt{color:var(--sub)}
 dd{font-weight:540}
 .files a{display:inline-block;padding:6px 0}
@@ -92,7 +93,7 @@ footer{border-top:1px solid var(--line);margin:40px 0}
 @media(max-width:910px){
   .board{grid-template-columns:1fr}
   #jump{display:flex;gap:15px;margin-bottom:16px;font-size:.92rem}
-  #jump a{line-height:2.4;text-decoration:underline}
+  #jump a{line-height:1.35;padding:6px 0;text-decoration:underline}
   #reviews article{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr auto;gap:6px 20px}
   article>div[id]{grid-row:1/5}
   .hero{height:100%;aspect-ratio:auto}
@@ -121,20 +122,20 @@ footer{border-top:1px solid var(--line);margin:40px 0}
 <body>
 <header>
   <strong><img src="workshop.svg" width="25" height="27" alt="">Vibe modelling</strong>
-  <nav><a href="#models">Models &amp; files</a><a href="#archive">Past reviews</a><a href="https://github.com/arthow4n/vibe-modelling-3d">GitHub</a></nav>
+  <nav><a href="#models">Models &amp; files</a><a href="#archive">More reviews</a><a href="https://github.com/arthow4n/vibe-modelling-3d">GitHub</a></nav>
 </header>
 <main>
 <section id="reviews">
   <div class="intro">
-    <h1>On the bench</h1>
-    <p>Open a model and tap a surface. Choose <strong>Copy for chat</strong> to share that spot and angle.</p>
+    <h1>3D printing projects</h1>
+    <p>Explore unprinted prototypes. Rotate a model or tap a surface and choose <strong>Copy for chat</strong> to share your view.</p>
   </div>
-  <nav id="jump" aria-label="On the bench"><!-- shortcuts --><!-- /shortcuts --></nav>
+  <nav id="jump" aria-label="Current prototypes"><!-- shortcuts --><!-- /shortcuts --></nav>
   <div id="notes"><!-- bench --><!-- /bench --></div>
   <div class="board"><!-- reviews --><a href="https://github.com/arthow4n/vibe-modelling-3d#on-the-bench">Current work and 3D reviews</a><!-- /reviews --></div>
 </section>
 <section id="archive">
-  <h2>Past reviews</h2>
+  <h2>Alternative designs, failures and simulations</h2>
   <div class="board"><!-- archive --><!-- /archive --></div>
 </section>
 <section id="models">
@@ -144,7 +145,7 @@ footer{border-top:1px solid var(--line);margin:40px 0}
       <input id="filter" type="search" aria-label="Find a model or print result" placeholder="Find a model or print result">
     </div>
   </div>
-  <p>Open a model for settings and assembly. Sample and finished print results are listed separately.</p>
+  <p>Open a model for settings, assembly and print history. A test piece checks part of a design. “No report” means the print outcome is unknown. “Unprinted” means the design has yet to be made.</p>
   <p id="empty" hidden>No matches. Try a shorter search.</p>
   <!-- models --><a href="https://github.com/arthow4n/vibe-modelling-3d#models">Find models and files</a><!-- /models -->
 </section>

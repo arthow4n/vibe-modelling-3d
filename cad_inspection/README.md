@@ -99,10 +99,18 @@ before using colour to explain the joint.
    Link the page from the object's current record. Update its [model
    row](../README.md#models) and [current work](../README.md#on-the-bench).
    A paragraph under **On the bench** promotes the first review it links.
-   Start with a short bold name and the decision. End with links separated
-   by `·`, including a useful trial or print record. The first review image
-   opens the model. Match other image captions to the link text to send
-   readers straight to those poses. A plain progress note also works.
+   Give that paragraph a bold descriptive title followed by the explanation
+   you want on the homepage. End with links separated by `·`, including
+   the print record. The review row supplies the short navigation label
+   and status. For portable exports it also supplies the published title,
+   evidence link and introduction above the changing scene. Keep the
+   original HTML and revision in Git. The build adds that context in Pages.
+
+   The first image is the cover. For each additional thumbnail on a
+   promoted review, append the matching view fragment to the image link,
+   e.g. `docs/images/dental/tube.webp#reach&at=2` for `dental-cup.html#reach&at=2`.
+   Captions can change independently. On other reviews a fragment opens
+   that pose directly from the still. Leave it off to open the review link.
    For a replacement, retire stale entries and images together. Preserve
    valuable comparisons and give archived links an immutable commit.
 4. Stage the files, then run `node docs/build-index.mjs --check`. The Pages

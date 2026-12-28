@@ -9,11 +9,11 @@ const repo = 'https://github.com/arthow4n/vibe-modelling-3d/blob/master/'
 // when another round of edits is already in the working tree.
 const check = process.argv.includes('--check')
 const read = file => check
-  ? execFileSync('git', ['show', ':'+file], {encoding:'utf8'})
+  ? execFileSync('git', ['show', ':'+file], {encoding:'utf8', maxBuffer:32 * 1024 * 1024})
   : readFileSync(file, 'utf8')
 const source = read('README.md')
 const template = read('docs/index.html')
-const paths = new Set(execFileSync('git', ['ls-files', '-z', 'docs', 'model'],
+const paths = new Set(execFileSync('git', ['ls-files', '-z', 'docs', 'model', 'physical_analysis/README.md'],
   {encoding: 'utf8', maxBuffer: 8 * 1024 * 1024}).split('\0').filter(Boolean))
 const html = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const linkPattern = /\[([^\]]+)\]\(([^)]+)\)/g
@@ -33,7 +33,7 @@ function reviewPath(url) {
 }
 
 function link(label,url,image) {
-  const model = url.startsWith('model/')
+  const model = url.startsWith('model/') || url.startsWith('physical_analysis/README.md')
   if (model) local(url.split('#')[0])
   const href = model ? repo+url : reviewPath(url)
   const thumb = image ? '<span><img loading="lazy" src="'+image.src+'" alt=""></span>' : ''
@@ -59,7 +59,7 @@ function rows(block, n) {
 }
 
 // A plain paragraph works by itself. A final list of links separated by
-// dots becomes shortcuts. Matching a picture by caption is optional.
+// dots becomes shortcuts. The same review URL and pose identify a thumbnail.
 function details(text, label, views) {
   const start = text.indexOf('[')
   const list = text.slice(start)
@@ -68,9 +68,9 @@ function details(text, label, views) {
   for (const action of links(list)) {
     // Keep the print record distinct even when a comparison follows it.
     const record = action.url.startsWith('model/')
-    const image = !record && views.find(v => v.label === action.label)
+    const image = !record && views.find(v => v.pose === action.url)
     const a = link(action.label,action.url,image)
-    if (image) tiles.push(a)
+    if (image) { image.used = true; tiles.push(a) }
     else if (record) records.push(a)
     else more.push(a)
   }
@@ -83,6 +83,34 @@ const notes = sections('## On the bench','### Open 3D reviews from a link')
   .split(/\n\s*\n/).filter(Boolean).map(text => ({
     text, review:links(text).find(link => link.url.startsWith(site+'reviews/'))?.url.split('#')[0]
   }))
+// Portable reviews carry their own scene captions and immutable display data.
+// Add the public introduction to the Pages copy only, above the changing pose.
+const published = new Map()
+function prepareReview(file, label, tag, description, targets) {
+  let page = read(file)
+  const data = page.match(/<script type="application\/json" id="data">(.*?)<\/script>/s)
+  if (data) {
+    const scenes = new Set(JSON.parse(data[1]).scenes.map(scene => scene.name))
+    for (const url of targets) {
+      const view = new URL(url).hash.slice(1)
+      const scene = new URLSearchParams(view).get('view')
+      if (scene && !scenes.has(scene)) throw Error('Missing scene ' + url)
+    }
+    const intro = '<!-- catalog --><h1>'+html(label)+'</h1><p>'+format(tag)+
+      ' · <a href="../">Workshop</a></p><p style="margin:8px 0">'+html(description)+
+      '</p><strong id="title"></strong><!-- /catalog -->'
+    page = page.replace(/<title>.*?<\/title>/, () => '<title>'+html(label)+'</title>')
+      .replace(/<h1 id="title"><\/h1>|<!-- catalog -->[\s\S]*?<!-- \/catalog -->/, () => intro)
+      // Older standalone exports reset the browser title on startup.
+      .replace("document.title=model.source+' · Model review';", '')
+      .replace("$('title').textContent=model.source;", "$('title').textContent='Selected views';")
+    if (!page.includes(intro)) throw Error('Missing review header in ' + file)
+    published.set(file,page)
+  }
+  if (!/<title>[^<]+<\/title>/.test(page) || !/<h1\b[^>]*>[^<]+/.test(page))
+    throw Error('Missing public title or heading in ' + file)
+}
+
 const seenReviews = new Set()
 const active = []
 const older = []
@@ -93,30 +121,39 @@ function review([name,tag,description,pictures]) {
   const file = 'docs/'+target.split(/[?#]/)[0]
   if (seenReviews.has(file)) throw Error('Duplicate review ' + file)
   seenReviews.add(file)
+  if (!label || !tag || !description) throw Error('Missing review context in ' + file)
+  const base = url.split('#')[0]
   const views = links(pictures).map(({label,url}) => {
     if (!url.startsWith('docs/images/')) throw Error('Review image must be in docs/images')
-    return {label,src:html(local(url).slice(5))}
+    const [image,fragment] = url.split('#')
+    return {label,src:html(local(image).slice(5)),pose:fragment && base+'#'+fragment}
   })
-  const note = notes.find(n => n.review === url.split('#')[0])
-  const title = '<h3><a href="'+html(target)+'">'+html(label)+'</a></h3>'
-  const subject = '<small>'+html(tag)+'</small>'
+  const poses = views.map(v => v.pose).filter(Boolean)
+  if (new Set(poses).size !== poses.length) throw Error('Duplicate image pose in ' + file)
+  const note = notes.find(n => n.review === base)
+  prepareReview(file,label,tag,description,[url,...poses])
+  const heading = note?.text.match(/^\*\*([^*]+?)\.?\*\*\s*/)
+  const title = '<h3><a href="'+html(target)+'">'+html(heading?.[1] || label)+'</a></h3>'
+  const subject = '<small>'+format(tag)+'</small>'
   if (note) {
     note.used = true
     const id = 'review-'+html(file.slice('docs/reviews/'.length,-5))
     const photo = views[0]
-    const heading = note.text.match(/^\*\*([^*]+?)\.?\*\*\s*/)
-    jumps.push('<a href="#'+id+'">'+html(heading?.[1] || label)+'</a>')
+    jumps.push('<a href="#'+id+'">'+html(label)+'</a>')
     const detail = details(note.text.slice(heading?.[0].length || 0),label,views)
+    for (const view of views.slice(1)) {
+      if (!view.used) throw Error('Missing On the bench link for ' + view.src + ' in ' + file)
+    }
     const hero = photo ? '<a href="'+html(target)+'" class="hero" aria-label="Explore '+html(label)+
       ' in 3D"><img src="'+photo.src+'" alt="'+html(photo.label)+'"></a>' : ''
     active.push('<article><div id="'+id+'">'+hero+'</div>'+subject+title+detail+'</article>')
     return
   }
   const id = 'view-' + seenReviews.size
-  const media = views.map(({label,src},i) =>
+  const media = views.map(({label,src,pose},i) =>
     '<input type="radio" name="'+id+'" id="'+id+'-'+i+'" '+(i?'':'checked')+'>'+
     '<label for="'+id+'-'+i+'">'+html(label)+'</label>'+
-    '<a class="still" href="'+html(target)+'"><img loading="lazy" src="'+src+'" alt="'+html(label)+'"></a>'
+    '<a class="still" href="'+html(pose ? reviewPath(pose) : target)+'"><img loading="lazy" src="'+src+'" alt="'+html(label)+'"></a>'
   ).join('')
   const figure = views.length ? '<figure aria-label="'+html(label)+'">'+media+'</figure>' : ''
   older.push('<article>'+figure+subject+title+'<p>'+html(description)+'</p>'+
@@ -129,7 +166,7 @@ function model([name,sample,status,decision,files]) {
   if (!/^[a-zA-Z0-9_-]+$/.test(slug) || seenModels.has(slug)) throw Error('Model ID ' + slug)
   seenModels.add(slug)
   return '<li id="'+slug+'"><div><h4>'+format(name)+'</h4><p>'+html(decision)+'</p></div>'+
-    '<dl><div><dt>Sample</dt><dd>'+html(sample)+'</dd></div><div><dt>Object</dt><dd>'+
+    '<dl><div><dt>Test piece</dt><dd>'+html(sample)+'</dd></div><div><dt>Full design</dt><dd>'+
     html(status)+'</dd></div></dl><div class="files">'+format(files)+'</div></li>'
 }
 
@@ -159,5 +196,8 @@ for (const [key,value] of Object.entries({bench,shortcuts,reviews,archive,models
   page = page.replace(pattern, () => '<!-- '+key+' -->'+value+'<!-- /'+key+' -->')
 }
 if (page.includes('](')) throw Error('Unrendered Markdown link in workshop')
-if (!check) writeFileSync('docs/index.html',page)
+if (!check) {
+  writeFileSync('docs/index.html',page)
+  for (const [file,review] of published) writeFileSync(file,review)
+}
 console.log(seenModels.size,'models,',seenReviews.size,'interactive reviews')
