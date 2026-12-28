@@ -90,7 +90,7 @@
   "inherits": "0.20mm Standard @Qidi X3",
   "max_travel_detour_distance": "0",
   "bottom_surface_pattern": "monotonic",
-  "bottom_shell_layers": "3",
+  "bottom_shell_layers": "4",
   "bottom_shell_thickness": "0",
   "brim_object_gap": "0.1",
   "compatible_printers_condition": "",

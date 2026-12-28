@@ -1,6 +1,6 @@
 # Make room for the tool and the first strand
 
-[Print and assembly](print.md) · [Installed grip](README.md) · [File checks](beds.json)
+[Print and assembly](print.md) · [Installed grip](README.md) · [File checks](beds.json) · [Filling the TPU shoulder](pull.md#what-holds-the-socket-in-the-soft-case)
 
 The old case printed cleanly around the ports. The temporary supports
 still [proved too hard to remove](case.md). The new case leaves the
@@ -117,11 +117,12 @@ Use the paired STL on a fresh plate if the import changes or splits.
 d=model/pixel_grip
 p=.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg
 # PETG returns 2 for the support review. Inspect the result above.
-./evaluate_model.py "$d/grip_trial.py" --views none --slice --slice-placement center --slice-keep-run --report .execution/grip.json --summary --slice-printer "$p/qidi-q2c-0.4-nozzle.json" --slice-process "$d/profiles/petg.json" --slice-filament "$p/generic-petg-qidi-q2c-0.4.json"
+./evaluate_model.py --slice-existing "$d/grip_trial.stl" --slice-placement center --slice-keep-run --report .execution/grip.json --summary --slice-printer "$p/qidi-q2c-0.4-nozzle.json" --slice-process "$d/profiles/petg.json" --slice-filament "$p/generic-petg-qidi-q2c-0.4.json"
 ./execute.py "$d/paths.py" .execution/grip.json
 for item in seat_trial pixel_case; do
-    ./evaluate_model.py "$d/$item.py" --views none --slice --slice-placement center --slice-keep-run --report ".execution/$item.json" --summary --slice-printer "$p/qidi-q2c-0.4-nozzle.json" --slice-process "$d/profiles/tpu.json" --slice-filament model/tpu_damping_box/profiles/tpu95a.json
+    ./evaluate_model.py --slice-existing "$d/$item.stl" --slice-placement center --slice-keep-run --report ".execution/$item.json" --summary --slice-printer "$p/qidi-q2c-0.4-nozzle.json" --slice-process "$d/profiles/tpu.json" --slice-filament model/tpu_damping_box/profiles/tpu95a.json
 done
+./execute.py "$d/paths.py" .execution/seat_trial.json .execution/pixel_case.json
 ./execute.py cad_inspection/exchange.py "$d"/*.step --mm .005 --fraction .0006
 ./execute.py "$d/check.py"
 node "$d/clip.mjs"

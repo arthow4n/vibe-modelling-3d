@@ -3,7 +3,7 @@
 **Unprinted prototype · [Print and assembly](print.md) · [What the slice exposed](paths.md)**
 
 Start off the phone with the [22 g PETG mechanism](grip_trial.step)
-and then the [8 g TPU seat](seat_trial.step). The [complete case](pixel_case.step)
+and then the [9 g TPU seat](seat_trial.step). The [complete case](pixel_case.step)
 uses the same PETG parts. Check the [revised control](guard.md#try-turning-the-phone)
 for ease of opening, play, strength and drift when unloaded. Keep the
 working case.
@@ -15,7 +15,7 @@ fold the loop down toward USB or remove the grip.
 
 ![On the XL. Folded toward USB, raised and just above the keyed socket.](guard.webp)
 
-[The new guard and key](guard.md) · [Can both hands use this grip?](handling.md) · [The new case and lower edge](case.md) · [First mount and its limits](mount.md) · [Compare six shapes and see the two hands](form.md) · [Earlier builds and physical observations](../pixel_11_pro_xl_case/README.md#verification-and-print-status) · [Phone measurements](../pixel_11_pro_xl/README.md)
+[Under a sideways pull](pull.md) · [The new guard and key](guard.md) · [Can both hands use this grip?](handling.md) · [The new case and lower edge](case.md) · [First mount and its limits](mount.md) · [Compare six shapes and see the two hands](form.md) · [Earlier builds and physical observations](../pixel_11_pro_xl_case/README.md#verification-and-print-status) · [Phone measurements](../pixel_11_pro_xl/README.md)
 
 The grip needs to stay put under a pull, swivel completely around with
 one finger inside, and fold to go into a pocket. The whole grip should

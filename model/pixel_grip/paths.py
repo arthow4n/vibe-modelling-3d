@@ -1,4 +1,4 @@
-"""Stroke witnesses in a retained, centred grip_trial slice. Millimetres.
+"""Stroke witnesses in retained, centred Pixel slices. Millimetres.
 
 One stroke is one extrusion command. Neither width metadata nor a strand
 over a support shoe establishes how hot PETG will actually bridge.
@@ -16,7 +16,7 @@ import numpy as np
 from physical_analysis.manufacturing import orca_linear_paths, section_coverage
 
 
-def collect(run):
+def origin(run):
     plate = run / "input.stl"
     faces = np.fromfile(
         plate, dtype=[("normal", "<3f4"), ("points", "<9f4"), ("tag", "<u2")], offset=84
@@ -24,6 +24,11 @@ def collect(run):
     vertices = faces["points"].reshape((-1, 3)).astype(float)[:, :2]
     x, y = 135 - (vertices.min(axis=0) + vertices.max(axis=0)) / 2
     print("Print origin", x, y)
+    return x, y
+
+
+def collect(run):
+    x, y = origin(run)
     layers = defaultdict(list)
     for a, b, c, d, z, w, t in orca_linear_paths(run / "plate_1.gcode"):
         assert not t.startswith(("Support", "Brim"))
@@ -145,11 +150,11 @@ def bridges(layers):
         )
 
 
-def check(report):
+def retained(report, stem):
     result = json.loads(Path(report).read_text())["slice"]
     assert result["ok"] and result["placement"] == "center"
     root = Path(result["kept_run_directory"])
-    stl = Path(__file__).with_name("grip_trial.stl").read_bytes()
+    stl = Path(__file__).with_name(stem + ".stl").read_bytes()
     assert (root / "input.stl").read_bytes() == stl and sha256(stl).hexdigest() == result[
         "input_sha256"
     ]
@@ -157,6 +162,62 @@ def check(report):
         sha256((root / "plate_1.gcode").read_bytes()).hexdigest()
         == result["primary_gcode_sha256"]["plate_1.gcode"]
     )
+    return root
+
+
+def soft_seat(report, stem):
+    # A common annulus even at the flats. Sample installed X and Y in
+    # rear view (the case was turned about Y to put it on the plate).
+    run = retained(report, stem)
+    x, y = origin(run)
+    a, b, c, d, z, w = np.array(
+        [
+            (x - a, b - y, x - c, d - y, z, w)
+            for a, b, c, d, z, w, t in orca_linear_paths(run / "plate_1.gcode")
+            if z <= 1.8001 and not t.startswith(("Support", "Brim", "Skirt"))
+        ]
+    ).T
+    levels = np.unique(z)
+    assert np.allclose(levels, 0.2 + np.arange(11) * 0.16)
+    filled = []
+    longest = 0.0
+    for deg in range(0, 360, 2):
+        u, v = np.cos(np.deg2rad(deg)), np.sin(np.deg2rad(deg))
+        x0, y0 = -a * v + b * u, a * u + b * v
+        x1, y1 = -c * v + d * u, c * u + d * v
+        near = (np.minimum(x0, x1) < w * 0.5) & (np.maximum(x0, x1) > -w * 0.5)
+        near &= (np.minimum(y0, y1) < 36) & (np.maximum(y0, y1) > 26)
+        line = [(*p, "body") for p in np.array([x0, y0, x1, y1, z, w])[:, near].T]
+        row = []
+        for n, h in enumerate(levels):
+            layer = section_coverage(line, x_mm=0, z_mm=h, span_mm=(27.55, 30.50))
+            row.append(layer["filled_width_mm"])
+            if n >= 3:
+                edge = 27.55
+                for lo, hi in layer["intervals_mm"]:
+                    longest = max(longest, lo - edge)
+                    edge = hi
+                longest = max(longest, 30.50 - edge)
+        filled.append(row)
+    area = np.asarray(filled)
+    equivalent = area @ np.diff(levels, prepend=0) / 2.95
+    print(
+        stem,
+        "mean width at layer 4, minimum width from 4, thinnest angle, least and median equivalent thickness",
+        area[:, 3].mean(),
+        area[:, 3:].min(),
+        np.argmin(equivalent) * 2,
+        equivalent.min(),
+        np.median(equivalent),
+    )
+    print("Largest individual gap from layer 4", longest)
+    # A sparse fourth layer can hide under the top skin. Watch the
+    # largest single void and the mean of each layer independently.
+    assert longest < 0.50 and np.min(area[:, 3:].mean(0)) > 0.95 * 2.95
+
+
+def check(report):
+    root = retained(report, "grip_trial")
     layers, x, y = collect(root)
     axle(layers)
     skirts(layers)
@@ -170,4 +231,8 @@ def check(report):
 
 
 if __name__ == "__main__":
-    check(sys.argv[1])
+    if len(sys.argv) == 3:
+        soft_seat(sys.argv[1], "seat_trial")
+        soft_seat(sys.argv[2], "pixel_case")
+    else:
+        check(sys.argv[1])

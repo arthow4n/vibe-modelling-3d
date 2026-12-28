@@ -13,10 +13,10 @@ file**. The [new balance](guard.md#try-turning-the-phone) changes the key positi
 | One plate per row | Primary | Matching mesh | Source | Orca 2.4.2 estimate |
 | --- | --- | --- | --- | --- |
 | 1 · Grip and socket · PETG | [STEP](grip_trial.step) | [STL](grip_trial.stl) | [Bed](grip_trial.py) · [Joint](joint.py) | 21.80 g · 1 h 09 |
-| 2 · Seat trial · TPU 95A | [STEP](seat_trial.step) | [STL](seat_trial.stl) | [Surround](seat_trial.py) | 8.35 g · 1 h 01 |
-| 3 · Shell and camera trim · TPU 95A | [STEP](pixel_case.step) | [STL](pixel_case.stl) | [Bed](pixel_case.py) · [Shell](jacket.py) | 33.93 g · 4 h 06 |
+| 2 · Seat trial · TPU 95A | [STEP](seat_trial.step) | [STL](seat_trial.stl) | [Surround](seat_trial.py) | 8.87 g · 1 h 05 |
+| 3 · Shell and camera trim · TPU 95A | [STEP](pixel_case.step) | [STL](pixel_case.stl) | [Bed](pixel_case.py) · [Shell](jacket.py) | 35.46 g · 4 h 17 |
 
-Allow about **30 g and 2 h 10** to try both materials. These are slicer
+Allow about **31 g and 2 h 14** to try both materials. These are slicer
 estimates from the supplied STLs. No measured times are available. The
 full assembly uses plates 1 and 3. The square is only a test.
 
@@ -34,6 +34,7 @@ parts of a single-material print.
   Generated support can trap the joint.
 - **[TPU process](profiles/tpu.json)** · [95A](../tpu_damping_box/profiles/tpu95a.json)
   at 230 °C, 0.20 mm first layer then 0.16, Classic, two walls,
+  [four bottom layers](pull.md#what-holds-the-socket-in-the-soft-case),
   7% adaptive cubic, wall speeds 30 mm/s, auto brim. Print the case and
   square exterior down. There are no temporary bridges to cut out of the ports.
 - These slices use Orca's **High Temp Plate** setting, PETG 80 °C and
@@ -86,8 +87,10 @@ Turn the TPU square over. Seat the socket from the inside with its flat
 end towards the line on the case. Its front should sit flush. Set the disc
 in the shallow recess and hold it in with a flat backing while turning
 the sample over. The disc is loose until backed. Match the two lines.
-Repeat the sweep between the padlocks. Pull straight and then obliquely
-over padding. Fold, swivel and brush the dial. Press and release without turning.
+Repeat the sweep between the padlocks. Pull straight and then
+[obliquely in both directions](pull.md) over padding. Swivel under a light
+pull. Inspect the lug roots and eyes. Fold the loop and brush the dial.
+Press and release without turning.
 With a hand underneath, turn the square briskly sideways in both
 directions. Hold the camera mark pointing right. Carry it loose, then
 look for a change at the closed padlock before trying a pull again.

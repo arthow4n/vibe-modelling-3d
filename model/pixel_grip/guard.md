@@ -105,8 +105,8 @@ that adjustment. Keep the webs beside the key and trim the lugs.
 Another combined shift leaves only **0.05 mm** during lift. Rough edges
 matter. The V9 PETG pair that felt strong had [336 mm²](../pixel_11_pro_xl_case/notes/covered.md).
 This more compact grip gives up area. It has a shorter reach from
-the roots of the lugs and a rigid socket in the soft case. Test the
-whole load path before relying on it.
+the roots of the lugs and a rigid socket in the soft case. [Test the
+whole load path](pull.md) before relying on it.
 
 The **third flat** in the pocket faces the camera. Two flats let the
 socket go in backwards, putting the symbols at the wrong end. In the
