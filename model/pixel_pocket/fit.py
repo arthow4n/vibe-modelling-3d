@@ -4,7 +4,7 @@ These are kinematic checks. The TPU deformations, contact force, wear
 and creep have to be tested separately. The reference phone is nominal.
 """
 
-from math import asin, atan2, degrees, hypot, radians, sin
+from math import asin, atan2, cos, degrees, hypot, radians, sin
 
 from model.pixel_grip.openings import openings
 from model.pixel_pocket import cover as c, pivot as p
@@ -16,35 +16,55 @@ def install(obj, depth=0):
 
 
 def drive(fold):
-    # Rotate the upper end of each arm into the ring frame. It bears on
-    # the flat underside, 0.30 below the hinge. Only use before handoff.
-    drop = p.HEIGHT - (p.DECK-p.WALL)
-    arm = p.FULCRUM-p.TOE
-    lift = (p.FULCRUM-p.HINGE)*sin(radians(fold))-drop
-    return degrees(asin(lift/hypot(arm,drop)) + atan2(drop,arm))-fold
+    # The low edge of the rectangular support carries the entire plate.
+    # Rotate its upper toe into the ring frame and put it on the underside.
+    angle = radians(fold)
+    toe = p.DECK - p.WALL
+    arm, height = p.FULCRUM - p.TOE, toe - p.FLOOR
+    reach = (p.FULCRUM-p.HINGE)*sin(angle) + (p.HEIGHT-p.FLOOR)*cos(angle)
+    return degrees(asin((reach + toe - p.HEIGHT)/hypot(arm, height))
+                   - atan2(height, arm)) - fold
 
 
 def lever(objects):
-    body, rod, arms = (objects[n] for n in ("disk", "axle", "rocker"))
-    for up in (10, 4, .5, .15):
-        assert p.shift(arms, up).val().distance(body.val()) > 0
-    for start in (40, 29, 15, 7, 0):
-        slide = rod.val().translate((start, 0, 0))
-        assert min(slide.distance(part.val()) for part in (body, arms)) > .2
-    for angle in (0, 1, 2.5, 5, 10, 15, 20, 25, 27, 30, 35, 40):
+    body, foot, plate = (objects[n].val() for n in ("disk", "foot", "rocker"))
+    # Install from the phone side with the ring and pin already in place.
+    for depth in (6, 2, 1, .2, 0):
+        for part in (plate, foot):
+            slide = part.translate((0, 0, -depth))
+            assert slide.distance(body) > .2
+            if depth:
+                assert slide.distance(objects["band"].val()) > .05
+        if depth:
+            assert foot.translate((0, 0, -depth)).distance(plate) > 0
+    # The lower edge of the 45 degree nose lands on the backed shield.
+    limit = degrees(asin(p.FLOOR / (p.STOP-p.FULCRUM)))
+    lo, hi = 0, 40
+    for _ in range(40):
+        mid = (lo+hi)/2
+        if drive(mid) < limit:
+            lo = mid
+        else:
+            hi = mid
+    for angle in (0, 1, 5, 10, 15, 20, 25, 28, lo):
         tilt = drive(angle)
-        part = p.depress(arms, tilt).val()
+        part = p.depress(objects["rocker"], tilt).val()
         ring = p.roll(objects["band"], angle).val()
-        # Check both active contact and absence of interpenetration.
-        assert part.distance(ring) < .001
+        assert part.distance(ring) < .001 and part.distance(foot) < .001
         assert part.intersect(ring).Volume() < 1e-5
-        assert part.intersect(body.val()).Volume() < 1e-5
-        assert part.distance(rod.val()) > .2
-        assert part.BoundingBox().zmin > 0
-        print(f"Drive {tilt:.3f}° · loop {angle:g}° · back gap {part.BoundingBox().zmin:.3f}", flush=True)
-    # The upper contact line can drift as a loose pin settles.
-    tip = ((p.LAND+p.FIT)**2-(p.FULCRUM+p.PIN)**2)**.5
-    print("Rocker drift, opposite engagement", tip-p.SHORT/2, p.SHORT-tip-p.SPAN-p.GAP)
+        assert part.intersect(foot).Volume() < 1e-5
+        assert part.distance(body) > .15
+        z = part.BoundingBox().zmin
+        assert z > -.0001
+        print(f"Drive {tilt:.4f}° · loop {angle:.4f}° · clearance to shield {z:.4f}", flush=True)
+    assert abs(z) < .0001
+    # Each ear must be trapped behind the rim, even when the ring is up.
+    for part in (foot, plate):
+        assert part.translate((0, 0, 1)).intersect(body).Volume() > 0
+        for sign in (-1, 1):
+            assert part.translate((0, .20*sign, 0)).distance(body) > 0
+            assert part.translate((0, .65*sign, 0)).intersect(body).Volume() > 0
+    print("Both sets of ears located", flush=True)
 
 
 def fold(objects):
@@ -56,7 +76,7 @@ def fold(objects):
         rod = pin.translate((start, 0, 0))
         assert min(rod.distance(part) for part in (band.val(), carrier)) > .2
     print("Fold · gap to carrier · bottom over shield · top over case")
-    for degrees in (0, 1, 5, 10, 20, 35, 45, 60, 75, 85, 90, 95, 100, 103, 105, 110):
+    for degrees in (0, 1, 5, 10, 20, 35, 45, 60, 75, 85, 90, 95, 100, 103, 105, 110, 112):
         loop = p.roll(band, degrees).val()
         base = carrier.distance(loop)
         bounds = loop.BoundingBox()
@@ -65,9 +85,12 @@ def fold(objects):
         print(f"{degrees:g}° · {base:.3f} · {bounds.zmin:.3f} · {z:.3f} · {cut:.5f} mm³", flush=True)
         assert bounds.zmin > 0
         assert loop.distance(pin) > .2
+        assert loop.distance(objects["foot"].val()) > .2
+        if degrees:
+            assert loop.distance(objects["rocker"].val()) > 0
         if degrees <= 105:
             assert cut < 1e-5
-    for angle in (-2, 110):
+    for angle in (-2, 112):
         stop = carrier if angle > 0 else objects['rocker'].val()
         contacts = p.roll(band, angle).val().intersect(stop).Solids()
         print(f"{angle}° · stops at", [tuple(round(c, 2) for c in h.Center().toTuple()) for h in contacts])

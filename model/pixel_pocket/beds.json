@@ -1,15 +1,15 @@
 {
-  "scope": "No print report. Q2C PETG swivel and rigid PETG bench trial. Full case exported for TPU without a new slice. Cut two filament pins per README.",
+  "scope": "Unprinted. Q2C PETG swivel with one 58 mm filament pin. PETG trial and TPU case geometry unchanged. No new TPU slice.",
   "mesh_limits": {
     "position_mm": 0.005,
     "volume_fraction": 0.001
   },
   "geometry_files": {
-    "model/pixel_pocket/swivel.py": "7dacab8c98a086f9f106b30c5c6949731422a31e61914446f955f4d1616615a0",
+    "model/pixel_pocket/swivel.py": "0d3cafe2efcbd836252973464ba833d293f081adfc92512920d5ca5ac45bf4b8",
     "model/pixel_pocket/case.py": "b561efd4b5f2622dd0ac889318b3fe88d7d4aba7d994df5f30f83b0f388c85db",
     "model/pixel_pocket/trial.py": "6753c4dd909e0feea9a82359520f848804319e56e101a36ee3ad169ba63815b0",
     "model/pixel_pocket/cover.py": "f1061e259824545fd9b801e8e880f16e3a23cd9262e78dd7a66e7e1584bdfe2c",
-    "model/pixel_pocket/pivot.py": "1f95e64f1cc2bb3960dfd5be8b969e32b48727d13f0a2e13ad83bc4df2576c10",
+    "model/pixel_pocket/pivot.py": "69397f3fd0fbe61814d19b31054987cf38fda6e0fb4b26b3738688b26a0bc122",
     "model/pixel_grip/jacket.py": "5e3ead48390b64353d05f13e65e3cc00a6626288075370c966203c0ff9b969fb",
     "model/pixel_grip/joint.py": "e11076a2e5b87925de5bbb42c3c251202e39dc4a5ab593bc55eaad43fb489f03",
     "model/pixel_11_pro_xl_case/bayonet.py": "5933aad610f9c86d5c721a12cec773d35bb66777306bb00f606fc68556bcee01",
@@ -26,15 +26,15 @@
   "plates": [
     {
       "name": "swivel",
-      "step_sha256": "42c2a71ea3cb5c1126c2bc2156d6b344b2dc8858cf82c7d350af824f52a4e2e6",
-      "stl_sha256": "85d9d04241d60c8ca70133b8b6ca8205f208dc901490f35ca504d7117c36fc77",
-      "solids": 3,
+      "step_sha256": "ac00e8525a80a03f71fb32d929cb5541ad6bccf686a04e961b7d749abc4059b1",
+      "stl_sha256": "00c888649067bd54c95824aa3e8ac79315a9f81d3590334afe9d3ec0ceaa13fe",
+      "solids": 4,
       "enclosed_voids": 0,
-      "triangles": 49852,
-      "step_mm3": 11085.0486,
-      "stl_mm3": 11084.0621,
-      "max_coordinate_error_mm": 0.004406,
-      "max_relative_volume_error": 0.00024312,
+      "triangles": 55334,
+      "step_mm3": 12788.4394,
+      "stl_mm3": 12787.1675,
+      "max_coordinate_error_mm": 0.003605,
+      "max_relative_volume_error": 0.00016024,
       "orca": {
         "slicer_version": "2.4.2",
         "placement": "center",
@@ -67,13 +67,13 @@
         "plate_estimates": [
           {
             "plate": 1,
-            "filament_g": 13.46,
-            "normal_time": "25m 14s"
+            "filament_g": 15.57,
+            "normal_time": "29m 33s"
           }
         ],
         "review_required": false,
         "primary_gcode_sha256": {
-          "plate_1.gcode": "b997288649c56f80a6b83e2ca6c67977e919b51278dd752bdd36eab0c5c6fe60"
+          "plate_1.gcode": "468d98db737f36c466c1e4c3b353179cebc746bd92bbddb2767ac74b8e8c7607"
         },
         "notice_count": 0,
         "support_probe": {

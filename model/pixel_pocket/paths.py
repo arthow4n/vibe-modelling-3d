@@ -62,12 +62,10 @@ def bridge(layers, top):
 
 
 def petg(layers):
-    # Each pin crosses two carrier bearings and a moving part.
+    # The single pin crosses two carrier bearings and the ring.
     long = [(x, p.HINGE, p.HEIGHT if x < 20 else p.DECK-p.HEIGHT)
             for x in (-48, -40, 0, 8, 23, 38, 53)]
-    short = [(x, p.FULCRUM, p.HEIGHT) for x in (-34, -6)]
-    short += [(x, p.FULCRUM-44, p.HEIGHT-p.FLOOR) for x in (29, 38, 47)]
-    for x, y, axis in long + short:
+    for x, y, axis in long:
         clear = []
         layers_at_pin = {}
         for z, rows in sorted(layers.items()):

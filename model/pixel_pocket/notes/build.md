@@ -4,12 +4,17 @@
 
 ## Keep the pin bore open
 
-The PETG ring prints on its broad flat outside face. At the middle of
-the straight tube, the first layer runs 2.81 mm across. Through one
-leg, the widths are 3.73 mm at Z 0.20 and 4.27 mm at Z 1.20. The flange
-and crossbar also start on the bed. The loop can take tension along
-the paths around the opening. The tops of the bearings and the loop
-near the hinge are more vulnerable to prying across layers.
+The ring prints on its broad flat outside face. At the middle of
+the straight tube, the first layer runs 2.79 mm across. Through one
+leg, the widths are 3.73 mm at Z 0.20 and 4.31 mm at Z 1.20. Paths
+around the opening take the pull along layers. Prying across layers
+can still break the bearing roofs or split the loop near the hinge.
+
+The carrier starts on its flange. The lifting plate starts flat on its
+underside, including both tabs. A 45° slope supports the rounded end
+and gives it room to swing down. The separate 1 mm support builds in
+five flat layers. Its long straight edge is the pivot. Clear any burr
+there without rounding off the edge.
 
 The first circular bore looked easy to bridge. Just under its roof, the
 sliced gap was 0.96 mm. But a line ran **along** that gap for 31.75 mm
@@ -17,17 +22,22 @@ without a preceding footprint underneath its centre. One run also
 started about 0.09 mm outside the previous footprints. That was a
 risk in a proposed slice. It does not explain the earlier tangled print.
 
-Both long horizontal passages now taper near the top. On the first
-rocker slice the last opening was 0.67 mm. Orca ran **19.29 mm** of a
-single command along that opening with no preceding footprint under
-its centre. One chain even started 0.14 mm outside the previous paths.
-Narrowing the top to a point brought the final opening down to
-0.27 mm on this plate. The longest uncovered interval on that layer
-at Z 3.40 fell to 0.45 mm. At Z 3.60 on the carrier it was 1.85 mm.
-All affected chains start over existing lines with at least 0.04 mm
-margin. A suspended strand can still span several commands.
+The [two-pin version](https://github.com/arthow4n/vibe-modelling-3d/tree/b0c1d5b/model/pixel_pocket)
+also had a 19.29 mm unsupported run during development. The current
+ring retains a tapered roof over its one long passage. Two new pairs
+of slots hold the lifting plate and support. Flat ceilings over those
+slots gave 4.49 and 5.07 mm unsupported intervals and the automatic
+support probe put material inside them. The finished slots close on
+45° slopes from three sides.
 
-Twelve sections of the nominal paths leave at least 0.14 mm radially
+In the final Q2C PETG slice, the longest intervals on individual
+commands without a preceding footprint below their centre are 0.70,
+0.98 and 1.00 mm at Z 3.40, 3.60 and 3.80 respectively. The narrowest
+margin at a chain start is just 0.027 mm. A strand can span several
+commands. Check the ceilings for sag and both pairs of slots for
+strings before fitting the plate.
+
+Seven sections of the nominal paths leave at least 0.14 mm radially
 around a straight 1.75 mm pin. The check subtracts the pin radius from
 the distance to the nearest layer rectangle. Sag, shrinkage, seams and
 filament curl can consume that margin. Dry the PETG as its maker advises.
@@ -38,8 +48,8 @@ forcing a bent pin into the thin roof.
 The [previous plate](../../pixel_grip/paths.md) used temporary supports
 with long spans and gaps. One of four supports on the owner's last
 print tangled. Which file, feature and layer failed remain
-[unknown](../../pixel_grip/feedback.md). The two new PETG slices use no supports. The automatic probes
-requested none either.
+[unknown](../../pixel_grip/feedback.md). The final PETG jobs have supports off. Automatic probes
+also requested none.
 
 ## Flexible case
 
@@ -93,7 +103,7 @@ done
 ./execute.py "$d/paths.py" .execution/pocket-swivel.json
 ./execute.py "$d/fit.py"
 ./execute.py "$d/review.py"
-for check in bulk access hands sheets; do
+for check in motion bulk access hands sheets; do
     node "$d/$check.mjs"
 done
 ./execute.py --isolated "$d/balance.py"
@@ -102,8 +112,11 @@ done
 [fit.py](../fit.py) checks the nominal reference phone, plug and microphone
 gauges, three intended pad interferences, assembly strokes, stops and
 intermediate positions. [review.py](../review.py) generates the assembly
-meshes. The [bulk comparison](../bulk.mjs), [opening, camera and accessory checks](../access.mjs)
-and [hand checks](../hands.mjs) use those same surfaces.
+meshes. [motion.mjs](../motion.mjs) then solves contact from the visible hand
+and writes the same poses used in the review. The [bulk comparison](../bulk.mjs), [opening, camera and accessory checks](../access.mjs)
+and [hand checks](../hands.mjs) use those same surfaces. The latter also
+repeats the pickup from flat between the illustrated steps and measures
+the contact moments in both directions.
 [sheets.mjs](../sheets.mjs) exports cuts through the pin, shelf and posed fingertip.
 [balance.py](../balance.py) uses the right-hand grip and two estimates
 of the contact surfaces for a static balance sensitivity check.

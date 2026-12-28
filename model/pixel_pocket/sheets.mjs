@@ -22,12 +22,12 @@ function sheet(file,w,h,title,frames){
   fs.writeFileSync(new URL(file,import.meta.url),content)
 }
 const core=scene({key:'case',at:0,angle:180})
-sheet('joint.svg',1000,454,'Along the PETG filament pin, then through the rocker arm and hinge',[
+sheet('joint.svg',1000,454,'Along the PETG filament pin, then through the lifting plate and hinge',[
   frame(section(core,0,true),'-42 -3.2 84',0,1000,190),
   frame(section(core,14.45),'-42 -5.3 84',200,1000,254)])
-sheet('entry.svg',824,2200,'USB on the left. The round pad depresses the rocker. Its two arms lift the ring before the finger passes under.',
-  [6,12,18,30].flatMap((at,i)=>{
-    const view=scene({key:'pickup',at})
-    return [frame(fingertip(view),at===30?'-59 -26 87':'-53 -18 68',550*i,824,275),
-      frame(linkage(view),at===30?'-63 -25 87':'-39 -14 55',550*i+277,824,263)]
+sheet('entry.svg',824,2200,'USB on the left. The middle finger depresses the plate. Its opposite edge lifts the ring before the finger passes underneath.',
+  [6,15,19,30].flatMap((at,i)=>{
+    const view=scene({key:'pickup',at,variant:1})
+    return [frame(fingertip(view),at===30?'-49 -22 84':'-46 -17 66',550*i,824,275),
+      frame(linkage(view),at===30?'-39 -21 82':'-38 -17.5 72',550*i+277,824,263)]
   }))

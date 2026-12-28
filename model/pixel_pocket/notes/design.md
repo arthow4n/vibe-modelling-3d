@@ -1,4 +1,4 @@
-# The rocker starts the lift
+# How the fingertip starts the lift
 
 [Print and assemble](../README.md) · [Rebuild the checks](build.md) · [Print history](../../pixel_grip/feedback.md)
 
@@ -25,13 +25,15 @@ still left a round finger pushing on the top edge. A pointed probe
 could push it open, but required a shape the finger did not have.
 Both approaches were discarded.
 
-The rocker fits inside the same round carrier by shifting the hinge
+The lifting plate fits inside the round carrier by shifting the hinge
 **6.7 mm** from the turn axis. That means 13.4 mm of travel between
 opposite directions. The axis now sits 58.4 mm above the USB end.
 The hinge sits 65.1 mm up when the free end faces USB, 51.7 mm up
-after a half turn. The opening remains 24.7 by 23.84 mm. The outside
-stays level with no exposed ribs. Fold the ring down to reset the
-rocker. Wipe the open well and check for lint along the seams.
+after a half turn. The opening measures 24.7 by 23.18 mm at its widest
+and longest. The new end is 1.06 mm shorter to make room for the plate.
+Its outside rim sits level with the carrier and folded ring. The smooth
+centre sits 0.5 mm lower. Fold the ring down to reset the plate. Lift
+the ring to wipe the centre and clear lint from the seams.
 
 ## What the alternatives cost
 
@@ -41,7 +43,8 @@ rocker. Wipe the open well and check for lint along the seams.
 | Recessed tab or textile loop | A deliberate edge lift or slide works better with the other hand available | Thin when closed. A simple strap fixes the grip direction. See [Snap Grip's opening gesture](https://ohsnap.com/pages/how-to-use-snap-grip-tutorial) and [Peak Design's loop instructions](https://manuals.plus/m/280be83039c3dcd5d1a6e4faf26672a297160dc3f8b9e4b17bc965b0cd126d8c). |
 | [Inset hoop with a TPU spring](https://github.com/arthow4n/vibe-modelling-3d/tree/31582d02047809b909b62b858898ccf498ed7d8c/model/pixel_pocket) | Opens in the free pose. A pocket can hold it shut just like an accessory. | 4 mm back, flush under pressure, loop 16.85 mm proud when free. Do not mix parts. |
 | [Tilted ring with rigid feet](https://github.com/arthow4n/vibe-modelling-3d/tree/59e79b1a7a6909e0ed53e76e6ecb2277b7b20b29/model/pixel_pocket) | Room for a straight slide, still vulnerable to a bad approach | The owner rejected the fixed tilt and exposed U-shaped key. Even at rest it blocked a flat face. |
-| Level ring with a rocker | Slide onto the outside paddle. A reversed start can miss it. | A second filament pin and a 6.7 mm offset buy positive lift with no added height. |
+| [Two-pin rocker](https://github.com/arthow4n/vibe-modelling-3d/tree/b0c1d5b/model/pixel_pocket) | The visible fingertip missed the paddle in the model. | A second pin with clearance in two bearings and only about half a millimetre of input travel. |
+| Broad rocking plate | Slide over the outer edge. A reversed start can still miss. | One ring pin. A flat support carries the lift. The folded grip grows by 0.20 mm over the two-pin model. |
 
 For a sense of scale, approximate the two old spring arms as cantilevers
 11.2 × 3.4 × 1.2 mm, deflected 3.3 mm. At 34 MPa, twice 3EIδ/L³ acting
@@ -52,71 +55,96 @@ as a scale only. No spring force or pocket pressure has been measured.
 
 ## Where a finger can get in
 
-<img src="../entry.svg" width="424" alt="The middle finger slides from USB on the left. Below each section, the side view shows the two arms raising the ring.">
+![The previous diagonal view on the left shows air beneath the fingertip. On the right the fingertip presses the new plate.](contact.webp)
 
-The [profile view](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pad)
-uses the existing 14 mm round distal contact pad on the same bones as
-the hand. The scan-based skin and round contact surfaces differ. The
-darker pad is visible in the edge view. All other fingers and the nail
-ellipsoids stay in the clearance check.
+[Same camera, frame 16 of 38](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pickup&variant=1&at=15&eye=2.00616%2C0.09384%2C3) · [Cut through the contact](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pad&variant=1&at=15)
 
-Start at the **outside** of the flat ring. The middle finger passes
-along the back with its pad centre 7.46 mm above it. At first contact
-the pad bears on the rounded rim of a paddle. Both its arms lift the
-legs of the ring. As the finger advances the paddle rolls down, the
-ring swings away and the fingertip passes under the arch.
+**Left, previous rocker.** The 14 mm round contact shape came within
+0.003 mm of the paddle. The visible finger was **2.80 mm away**. At the
+supposed first touch the gap was 3.29 mm. That invalidated the lift.
 
-- **Touch to Lift.** In [the motion model](../../../docs/objects/pocket-use.mjs)
-  the two pins are 32 mm apart. A 26.5 mm arm touches the underside
-  of each leg, 0.30 mm below the pin when closed. Solving this contact
-  puts the rocker at 6.12° for 27° of ring lift. The [CAD check](../fit.py)
-  confirms contact without overlap. The shield gap is still 0.17 mm.
-- **Finger contact.** The [surface check](../access.mjs) measures the
-  pad against the moving rocker. Through the initial press the gap is
-  within 0.02 mm and the normal force has an opening moment. A separate
-  horizontal approach with 14 and 18 mm round ends took about 1.4 and
-  1.6 mm of forward travel respectively from first touch to 27°.
-- **Handoff.** The finger then rises about 0.7 mm, rides over the short
-  pin and takes over under the curve. The remaining poses illustrate
-  a clearance path. Nothing latches the ring up. Loose pins, bending
-  arms or pocket pressure can let it close early. At a standstill the
-  free rocker can also move under its own weight.
-- **Direction.** The [hand study](../hands.mjs) includes straight and
-  22° diagonal approaches to the flat loop and two starts at 28° open.
-  The diagonal examples turn the rocker with the hand. These are
-  favourable alignments. From the hinge side the finger misses the
-  paddle. The trial should include random orientation and fabric drag.
+**Right, new plate.** The finger approaches from USB along the back.
+The green edge meets the underside of the finger while the ring is
+fully flat. The plate rocks over a straight edge underneath, lifting
+both legs near the hinge. Only then can the back of the finger get
+under the ring. As the finger passes the support it tips the plate
+back and keeps lifting the ring.
 
-The leverage trades force for motion. At first contact a 1 N pad
-normal has about 3.65 N mm of moment. Dividing by 26.5 mm gives
-about 0.14 N across both arms. Applying that 5.5 mm from the ring pin
-gives about 0.026 N at the far end. This ideal estimate omits friction
-and play. Even gentle fabric load could defeat it. Check for paddle
-motion without lift and for the frame sliding away. None of the
-illustrations establish reliability, required effort or comfort.
+<img src="../entry.svg" width="424" alt="Four stages of the 22 degree diagonal approach. Each upper cut follows the fingertip, each lower cut passes through a ring leg and the plate that lifts it.">
+
+### What moves the ring
+
+The [contact calculation](../motion.mjs) uses the [same hand](../../../docs/objects/palm.mjs)
+shown in 3D. This is the repository's generic WebXR surface on the
+MyoSim skeleton. It has no new fingertip shape or change of scale.
+The owner's finger dimensions, skin compliance and joint motion
+remain unknown. The phone stays put. The hand slides from the USB
+end with the pad brushing the back. The finger starts to curl once
+it is under the arch.
+
+At each position, intersect the projected skin and plate triangles to
+find the required depression. Use the plate's far edge against the two
+ring legs to calculate the opening angle. The [solid model](../fit.py)
+checks those contacts at intermediate angles. After the plate bottoms
+out, follow its surface and let the back of the finger push the ring up.
+The partly open examples assume the ring starts and stays at 28° until
+the plate catches up. The flat examples need no initial tilt.
+
+- **From touch to lift** the hand advances 4.97 mm straight or 3.76 mm
+  with the swivel skewed 22°. The plate tips 7.09° until its underside
+  touches the backed shield. Its outside lip travels about 1.3 mm.
+  The ring opens 28.64°.
+- **During transfer** the hand touches both parts for 10 straight or
+  11 diagonal frames. [Independent checks](../hands.mjs) measure
+  distances from the posed skin edges to the printed surfaces, check
+  the direction of the contact moments and reject intersections with
+  the whole hand. All four 38-frame examples keep the active contact
+  gaps below 0.001 mm in the meshes. That's solver precision. The
+  printed fit will be much looser.
+- **From fully flat** the straight and both 22° starts also pass at
+  75 positions each, including intermediate steps. Narrower 24.5 and
+  26.6 mm edges caught the hand on the fixed shoulder near 20°. The
+  30.5 mm edge trades some fixed support for a wider approach.
+- **Where it fails** in a separate approach study, a 28° skew one way
+  hit the fixed shoulder. The other way hit a ring leg. With a straight
+  approach 0.4 mm off the back the pad could still drive the plate.
+  At 0.6 mm the finger met the band before full depression. These are
+  examples on one hand at one pitch, not measured tolerances. The
+  hinge side has no lifting edge. Try blind starts with a loose swivel.
+
+At first contact a 1 N normal on the pad has about 8.0 N mm of moment
+straight on, 6.4 N mm on the diagonal. The output edge lies 21.8 mm
+from the support and 4.7 mm from the hinge. At the free end 28.3 mm
+from the hinge that gives about **0.061 N straight or 0.049 N diagonal**
+per newton at the pad, assuming rigid parts and no friction. The old
+round-pad calculation gave 0.026 N. Neither calculation predicts the
+required hand effort. The plate can twist under an off-centre press.
+Pin play, flex, fabric load or the phone moving away can defeat the lift.
 
 ## What carries the phone
 
-<img src="../joint.svg" width="600" alt="Along the hinge pin, then through a leg and rocker arm. The green flange extends behind the dark TPU ledge.">
+<img src="../joint.svg" width="600" alt="Along the hinge pin, then through a leg and lifting plate. The green flange extends behind the dark TPU ledge.">
 
 The printed ring transfers pull to a continuous 1.75 mm PETG filament
 pin. The pin bears in PETG at both ends. The 2.22 mm bores give 0.235 mm
 nominal radial clearance at the round sections. The leg ends have 0.46 mm
-lateral room. The 58 mm hinge pin carries the hanging load. The 33 mm
-rocker pin is for pickup. At the limit of travel against an ideal round
-case mouth their opposite ends still engage by 10.58 and 4.19 mm
-respectively. A soft case can give under peel. Check both pins for drift.
+lateral room. The single 58 mm hinge pin carries the hanging load.
+At the limit of travel against an ideal round case mouth the opposite
+end still engages by 10.58 mm. A soft case can give under peel. Check
+for pin drift. Tabs on the plate and flat support fit into separate
+slots under the carrier rim. The shield and phone back them from
+inside. The rocking edge is PETG against PETG.
 
 With the pin centred, the [CAD checks](../fit.py) find contact at the
-rocker arms at 0°, clearance through 105° and contact with the wall by
+plate at 0°, clearance through 105° and contact with the wall by
 110°. The heel comes within 0.23 mm of the shield early in the stroke.
 Play can bring them together. Check the replaceable shield for scuffing.
 An upright or over-centre ring can need a nudge before a flat face seats.
 
 The 3.40 mm back contains a 0.36 mm shield, 1.40 mm flange, 0.16 mm
 axial play and 1.48 mm continuous TPU ledge. The hidden flange is
-72.8 mm across. Radial overlap is 5.16 mm before edge rounds. The two local reliefs under the moving
-parts reduce it. The outer flange stays continuous. A phone or a rigid trial
+72.8 mm across. Radial overlap is 5.16 mm before edge rounds. The outer flange
+stays continuous. A phone or a rigid trial
 backer limits inward motion. Pull outwards loads the flexible lip.
 Three pads rub on the buried rim with 0.10 mm nominal radial overlap.
 The 1.15 mm relief slots behind them start above the continuous ledge.
@@ -157,7 +185,7 @@ can balance forces and moments when the initial gaps can close locally.
 | 2.6 mm | 6 of 6 | 6 of 6 | 3 of 6 | 6 of 6 |
 
 These are counts of possible static balances. Both friction coefficients
-and all closures are assumptions. The calculation ignores the free rocker as a source of support. It lumps the weight onto the
+and all closures are assumptions. The calculation ignores the rocking plate as a source of support. It lumps the weight onto the
 phone and caps individual sample normals at 12 N and bearing reaction
 components at 60 N to bound the search. It allows contacts to close
 independently. The hand may be unable to make all of them at once.
@@ -177,7 +205,8 @@ infill corrections.
 | --- | ---: | ---: | ---: | ---: |
 | [Guarded dial](../../pixel_grip/case.md), lowest pose | 5.11 cm³ | 1.98 | 1.39 | 24.1 mm |
 | [Tilted version](https://github.com/arthow4n/vibe-modelling-3d/tree/59e79b1a7a6909e0ed53e76e6ecb2277b7b20b29/model/pixel_pocket) | 2.78 cm³ | 1.94 | 1.21 | 23.9 mm |
-| Covered rocker, folded flat | 2.68 cm³ | 0 | 0 | 14.56 mm |
+| Two-pin rocker, folded | 2.68 cm³ | 0 | 0 | 14.56 mm |
+| Broad plate, folded | 3.39 cm³ | 0 | 0 | 14.76 mm |
 
 The carrier is broader than the [old dial](../../pixel_grip/case.md),
 but the moving parts now sit almost entirely inside the case back.
@@ -200,19 +229,23 @@ cables, both ends, button release and corner retention.
 
 A [56 mm flat charger face](https://store.google.com/gb/product/pixelsnap_charger?hl=en-GB)
 is a useful scale. The exact coil centre is unknown. The [contact study](../access.mjs)
-places flat gauges on the upper plane of the folded assembly, 1.16 mm above
-the case back. Sample the flat triangles at their vertices and on a
-1 mm grid. Only points inside each footprint count. Across 72 swivel
-angles the least distance of the load line from the boundary of the
-support polygon is about 5.22 mm for the centred 56 mm disc, 0.22 mm in
-the worst of four 5 mm offsets, 5.22 mm for a centred 40 mm disc and
-20.22 mm for a 65 × 100 mm rectangle centred 15 mm towards USB. These
-are sampled, coplanar points on all three parts, with each face loaded at
-its own centre. A narrow margin means an accessory can rock easily.
+places flat gauges 1.36 mm above the case back, 4.76 mm from the rear
+glass. Sample the flat triangles at their vertices and on a 1 mm grid.
+Keep only points within each footprint. The table gives the least
+distance from the centre of each face to the edge of its support
+polygon across 72 swivel angles. A negative margin places the load
+outside that polygon at some angles.
 
-On the carrier alone the centred 56 mm disc still has at least 2.95 mm
-of support margin in these samples. Shift it 5 mm towards the camera
-and its centre falls 2.05 mm outside the fixed support polygon. A centred 40 mm face needs the folded band
-at some turns. Warping, hinge slack or a raised band can change seating.
-The wider plate can also hit the camera if placed higher. None of these
-checks establish magnetic hold, charging, heat or performance in a car.
+| Flat face | All parts | Exclude lifting plate | Fixed carrier alone |
+| --- | ---: | ---: | ---: |
+| 56 mm disc, phone centre | 5.34 mm | 0.77 mm | −3.52 mm |
+| Same, 5 mm towards camera | 0.34 mm | −4.23 mm | −4.23 mm |
+| Same, 5 mm towards USB | 10.34 mm | 5.77 mm | 1.02 mm |
+| 40 mm disc, phone centre | 5.34 mm | −1.26 mm | −11.68 mm |
+| 65 × 100 mm, 15 mm towards USB | 20.34 mm | 15.77 mm | 15.77 mm |
+
+A centred 56 mm disc can land on the carrier and fully folded ring
+together. The carrier alone can let it rock. The smaller disc can
+press the moving plate directly. Warping, hinge slack, a raised band
+or interference with the camera guard can change seating. Magnetic
+hold, charging, heat and stability on a moving car mount need real tests.

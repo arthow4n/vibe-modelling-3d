@@ -13,23 +13,23 @@ FIT = .24
 POCKET = RIM + .30
 FLOAT = BACK - LEDGE - FLANGE - SHEET
 HINGE = -6.70
-FULCRUM = 25.30
-PRESS = 23.35
-TOE = -1.20
-TIP = 29.36
-SPAN = 11.30
-SHORT = 33.0
+FULCRUM = 19.80
+PRESS = 22.65
+STOP = 27.90
+TOE = -2.0
+TIP = 28.30
+EAR = 19.30
 HEIGHT = 2.30
-DECK = 4.20
+DECK = 4.40
 BORE = 1.11
 PIN = .875
 LENGTH = 58.
 INNER = 12.35
 OUTER = 16.65
-ARC = 13.81
-WALL = 2.20
+ARC = 13.15
+WALL = 2.40
 GAP = .46
-FLOOR = .40
+FLOOR = 1.00
 
 
 def shift(part, z):
@@ -85,7 +85,7 @@ def ring():
     # Round both sides underneath except where the arms merge with the barrel.
     path = legs.cut(hole)
     path = path.faces("<Z").edges().filter(
-        lambda e: e.Center().y > HINGE).fillet(1.32)
+        lambda e: e.Center().y > HINGE).fillet(1.12)
     shape = path.union(barrel)
     shape = shape.faces(">Z").edges().fillet(.40)
     # Taper the last 0.6 mm of the horizontal bore on the bed.
@@ -97,64 +97,65 @@ def ring():
     return shape
 
 
-def pivot_rod(r, length):
-    return rod(r, length).translate((0, FULCRUM-HINGE, 0))
-
-
-def drive_pin():
-    return pivot_rod(PIN, SHORT)
-
-
 def depress(part, angle):
-    return part.rotate((0, FULCRUM, HEIGHT), (1, FULCRUM, HEIGHT), -angle)
+    return part.rotate((0, FULCRUM, FLOOR), (1, FULCRUM, FLOOR), -angle)
 
 
-def outline(gap, z, t):
-    # The long sides turn in before the two front pin bearings.
-    outside = OUTER+gap
-    neck = SPAN+gap
-    side = [(outside, HINGE-2.45), (outside, 15+gap*.35),
-            (neck, 22+gap*.35), (neck, 34)]
+def outline(gap, start, z, t):
+    # Keep two fixed shoulders beside the paddle for a flat accessory.
+    side = [(OUTER+gap, start), (OUTER+gap, 19.60+gap*.40),
+            (15.25+gap, 21.00+gap*.40), (15.25+gap, 34)]
     return (cq.Workplane("XY", origin=(0, 0, z))
             .polyline(side+[(-x,y) for x,y in reversed(side)]).close().extrude(t-z))
 
 
 def rocker():
-    # A single flat print. The ends lift the legs close to the hinge.
-    plan = outline(0, FLOOR, DECK).intersect(disc(LAND-.52, -1, DECK+1))
-    plan = plan.cut(block(-24,24,-15,TOE,-1,6))
-    plan = plan.cut(arch(INNER-.1, HINGE-4, -1, 6))
-    plan = plan.edges("|Z").fillet(.48)
+    """The plate drops in from behind. Its front rim receives the finger.
+    Its opposite edge bears on both legs. Nothing protrudes when closed.
+    """
+    plan = outline(0, TOE, FLOOR, DECK).intersect(disc(LAND-.35, -1, DECK+1))
+    plan = plan.edges("|Z").fillet(.78)
     shape = plan.cut(block(-25,25,-20,PRESS,DECK-WALL,7))
     shape = shape.edges("|X").filter(
-        lambda e: abs(e.Center().y-PRESS)<.01 and abs(e.Center().z-(DECK-WALL))<.01).fillet(.36)
-    shape = shape.edges(">Z").fillet(.28)
-    # Free the descending end. The cut is 45 degrees from the plate.
+        lambda e: abs(e.Center().y-PRESS)<.01 and abs(e.Center().z-(DECK-WALL))<.01).fillet(.30)
+    shape = shape.edges(">Z").fillet(.34)
+    # At full press the line at STOP reaches the backed shield.
+    # A printable 45 degree chamfer lets the rest of the nose swing past.
     cut = (cq.Workplane("YZ", origin=(-24, 0, 0))
-           .polyline([(27.55,FLOOR),(32,4.85),(32,-1),(27.55,-1)])
+           .polyline([(STOP,FLOOR),(32,FLOOR+32-STOP),(32,-1),(STOP,-1)])
            .close().extrude(48))
-    # Close the top of the bore progressively, as on the loop.
-    roof = (cq.Workplane("YZ", origin=(-40, FULCRUM, HEIGHT))
-            .polyline([(-.85, .72), (0, 1.29), (.85, .72)])
-            .close().extrude(80))
-    return shape.cut(cut).cut(pivot_rod(BORE,80)).cut(roof)
+    shape = shape.cut(cut)
+    # Stiffen the span with a single pad inside the ring.
+    spine = arch(10.9, TOE, FLOOR, 3.9).edges("|Z").fillet(2.4)
+    spine = spine.faces(">Z").edges().fillet(1.05)
+    tabs = block(-EAR,EAR,18.1,21.3,FLOOR,2.0).edges("|Z").fillet(.52)
+    return shape.union(spine).union(tabs)
+
+
+def foot():
+    """Flat PETG fulcrum. The edge at +Y carries the press across its width."""
+    surface = block(-OUTER, OUTER, -3.40, FULCRUM, 0, FLOOR)
+    wings = block(-EAR, EAR, 10.60, 14.40, 0, FLOOR)
+    return surface.union(wings).edges("|Z").fillet(.50)
 
 
 def rotor():
     flange = disc(RIM, 0, FLANGE).edges("<Z").chamfer(.23).edges(">Z").fillet(.24)
     crown = disc(LAND, FLANGE-.2, DECK)
     blank = flange.union(crown)
-    well = outline(GAP, FLOOR, DECK+1).edges("|Z").fillet(.70)
-    heel = block(-OUTER-GAP, OUTER+GAP, HINGE-2.45, HINGE+2.90, -1, FLOOR+.5)
-    heel = heel.edges("|Z").fillet(.70)
-    # The shield closes the underside of both barrel clearances.
-    front = block(-SPAN-GAP, SPAN+GAP, FULCRUM-.3, 32, -1, FLOOR+.5)
-    front = front.edges("|Z").fillet(.7)
-    shape = blank.cut(well.union(heel).union(front))
+    well = outline(GAP, HINGE-2.90, -1, DECK+1).edges("|Z").fillet(.70)
+    through = disc(LAND+.08, -1, FLANGE+.1).union(disc(RIM, FLANGE, DECK+2))
+    shape = blank.cut(well.intersect(through))
     shape = shape.edges("|Z").filter(
-        lambda e: e.Center().y > 24 and e.Length() < DECK-1).fillet(.80)
-    shape = shape.faces(">Z").edges().fillet(.36)
-    return shape.cut(rod(BORE,84)).cut(pivot_rod(BORE,84))
+        lambda e: e.Center().y > 26 and e.Center().z>2 and e.Length() < DECK-1).fillet(.8)
+    shape = shape.edges(">Z").fillet(.36)
+    # Separate pockets trap the moving and fixed ears under the rim.
+    stop = block(-EAR-.38, EAR+.38, 17.75, 21.85, -1, 3.6)
+    bed = block(-EAR-.38, EAR+.38, 10.25, 14.75, -1, 3.2)
+    # Rise at 45 degrees from three sides to finish the roofs.
+    stop = stop.edges(">Z").chamfer(1.02).edges("|Z").fillet(.45)
+    bed = bed.edges(">Z").chamfer(1.80).edges("|Z").fillet(.45)
+    return shape.cut(stop.union(bed)).cut(rod(BORE,84))
 
 
 def rocker_on_bed():

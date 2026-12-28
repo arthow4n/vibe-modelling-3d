@@ -24,7 +24,7 @@ def parts():
         "sheet": c.sheet(),
         "disk": p.rotor(),
         "rocker": p.rocker(),
-        "axle": p.drive_pin(),
+        "foot": p.foot(),
         "band": p.ring(),
         "pin": p.pin(),
     }
