@@ -21,6 +21,16 @@ reviews let you turn the parts and follow a mechanism through its motion.
 [Alternative case with a two-thumb latch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open) ·
 [30 g hinge trial and case files](model/sunglasses_shell/README.md#making-the-smaller-hinges)
 
+**Three pocket grips for the Pixel 11 Pro XL.** Reach from the USB end. Bow lifts directly, Glide slides up two ramps and Span opens from either end. Compare them with the broad plate, including where the visible hand gets stuck. All three rigid trials fit on one Q2C plate.
+[Compare four grips](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare) ·
+[Bow](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=bow) ·
+[Glide](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=glide) ·
+[Span](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=span) ·
+[Folded thickness](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare&look=side) ·
+[Try pickup](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=glide) ·
+[93 g PETG plate](model/pixel_three/compare.step) ·
+[Print record, assembly and full cases](model/pixel_three/README.md)
+
 **Pixel 11 Pro XL case with a flat folding ring.** Slide a finger from the USB end onto a wide plate. The plate tips on a flat support and lifts both legs of the ring. See where the fingertip touches in the cutaway.
 [Fold and turn](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html) ·
 [Reach from the USB end](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pickup&variant=1&at=23) ·
@@ -29,7 +39,8 @@ reviews let you turn the parts and follow a mechanism through its motion.
 [Thread the hinge](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#inside&at=2) ·
 [Try a flat accessory](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#face) ·
 [29.5 g PETG trial and case files](model/pixel_pocket/README.md#print-these-plates) ·
-[Compare the folded profiles](model/pixel_pocket/README.md#what-changes-in-the-pocket)
+[Compare the folded profiles](model/pixel_pocket/README.md#what-changes-in-the-pocket) ·
+[Which swivel angles catch the finger?](model/pixel_three/notes/start.md)
 
 ### Open 3D reviews from a link
 
@@ -45,6 +56,7 @@ The views show digital models, including reconstructions of printed designs.
 
 | Review | Evidence | What to look for | Views |
 | --- | --- | --- | --- |
+| [Pixel 11 Pro XL · Three grips](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare) | Unprinted · One comparison plate | Compare the folded profiles, step through a blind pickup and check the finger contact in section. | [Four folded cases](docs/images/three/closed.webp) · [Bow](docs/images/three/bow-case.webp#case&v=bow) · [Glide](docs/images/three/glide.webp#case&v=glide) · [Span](docs/images/three/arch.webp#case&v=span) · [Thickness](docs/images/three/profile.webp#compare&look=side) |
 | [Pixel 11 Pro XL pocket grip](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html) | Unprinted · 24.7 mm opening | Push from outside with the free end facing USB. The same hand surface drives the plate and ring. | [Folded flat](docs/images/pocket/ready.webp) · [Diagonal pickup](docs/images/pocket/oblique.webp#pickup&variant=1&at=23) · [Turning the phone](docs/images/pocket/photo.webp#hold&at=10) · [Thread the pin](docs/images/pocket/pin.webp#inside&at=2) |
 | [Toothbrush travel case](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html) | Unprinted · 265 mm tall | Compare lifting the cover before and after pressing the button. Pulling early can trap the latch in the calculation. | [Case and stand](docs/images/dental/pair.webp) · [Thumb on release](docs/images/dental/press.webp#open) · [Gripping the tube](docs/images/dental/tube.webp#reach&at=2) |
 | [Slimmer sunglasses case hinges](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html) | Unprinted revision · 98.75 mm deep | Switch between the printed and proposed hinges at the same scale. The lid still opens flat in CAD. | [Proposed hinges](docs/images/sunglasses/e-new.webp) · [Original hinges](docs/images/sunglasses/e-old.webp#printed) · [Lined interior](docs/images/sunglasses/e-inside.webp#open) |
@@ -89,6 +101,7 @@ whole object separately. “No report” means the print outcome is unknown.
 
 | Model and instructions | Test piece | Full design | Result or next step | Files and evidence |
 | --- | --- | --- | --- | --- |
+| [Pixel 11 Pro XL grip comparison](model/pixel_three/README.md) | No print reported | No print reported | Bow, Glide and Span share a comparison plate. Each has a matching TPU case. | [Plate](model/pixel_three/compare.step) · [Assembly](model/pixel_three/README.md#assemble-the-three-samples) · [Reviews](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare) · [Comparison](model/pixel_three/notes/design.md) |
 | [Anti-rattle ring for a Biltema U-lock](model/biltema_lock_ring/README.md) | 8.5 mm fit seemed adequate | 8.3 mm untested | Check full engagement and release off the bicycle. The 8.8 mm grip made release difficult. | [8.5 STEP](model/biltema_lock_ring/grip_85.step) [STL](model/biltema_lock_ring/grip_85.stl) · [8.3 STEP](model/biltema_lock_ring/grip_83.step) [STL](model/biltema_lock_ring/grip_83.stl) · [Credits](model/biltema_lock_ring/README.md#attribution) |
 | [Screw-lock connector for a cord and key ring](model/double_ended_connector/README.md) | No separate trial | No print report | Each end is designed to open with four turns of a threaded sleeve. Assembly, effort and load capacity are unverified. | [STEP](model/double_ended_connector/d_barrel_gate.step) [STL](model/double_ended_connector/d_barrel_gate.stl) · [Credits](model/double_ended_connector/README.md#attribution) |
 | [Flexible coiled cord with recessed corners](model/tpu_coil_cord/README.md) | Short coil printed (R9) | Full length deferred | The corners felt less prominent when stretched. Recovery force and fatigue life remain unmeasured. | [STEP](model/tpu_coil_cord/coil_r9_corner_recess.step) [STL](model/tpu_coil_cord/coil_r9_corner_recess.stl) · [Credits](model/tpu_coil_cord/README.md#attribution-and-reproduction) |
