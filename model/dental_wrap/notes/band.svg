@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="510" viewBox="0 0 1000 510" role="img" aria-labelledby="t d">
+<title id="t">How the sliding band holds the front in place</title>
+<desc id="d">A vertical section shows the stops on the hard face above and below the band. A cut along the side shows the continuous overlapping edges inside the band.</desc>
+<defs>
+ <marker id="end" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#bc4d24" d="M0 0 8 4 0 8Z"/></marker>
+ <style>text{font-family:Arial,sans-serif;fill:#143f39;font-size:19px} .head{font-size:23px;font-weight:bold}.hint{font-size:16px;fill:#405f56}.dim{font-size:17px;font-weight:bold}.lead{stroke:#264b45;stroke-width:1.55;fill:none} .arrow{stroke:#bc4d24;stroke-width:3.2;marker-end:url(#end);fill:none}</style>
+</defs>
+<rect width="100%" height="100%" rx="14" fill="#f3f6f5"/>
+<text class="head" x="30" y="43">Push up under the wide edge</text>
+<text class="head" x="524" y="43">Clear the rim before lifting</text>
+<text class="hint" x="30" y="72">Vertical cut through one side of the front.</text>
+<text class="hint" x="524" y="72">Looking down the side with the band on.</text>
+<path stroke="#b3c7c7" d="M494 26V465"/>
+<!-- 9 mm per unit, z=150 at 268. Orange section at the front side flat. -->
+<g transform="translate(-268 1618) scale(9 -9)">
+ <path d="M50.88 131V169H52V166.928A2.6 2.6 0 0 0 52 162.572V137.428A2.6 2.6 0 0 0 52 133.072V131Z" fill="#487866"/>
+ <path d="M52.22 138H53.38V158.85H54.77Q55.73 158.85 55.73 159.81V162H52.22Z" fill="#e69a42"/>
+</g>
+<path d="M220 125V412" stroke="#bc4d24" stroke-dasharray="6 6" stroke-width="1.8"/>
+<path class="arrow" d="M231 250V197"/>
+<path class="arrow" d="M207 282H262"/>
+<text x="279" y="276" class="dim">Ease out</text>
+<text x="279" y="298" class="dim">on both sides</text>
+<text x="273" y="128">Upper stop</text><path class="lead" d="M265 124L238 124L211 135"/>
+<text x="253" y="210">Ledge</text><path class="lead" d="M274 192L247 175L232 175"/>
+<text x="30" y="244" class="dim">Hard wall</text><path class="lead" d="M135 240H191"/>
+<text x="30" y="323" class="dim">24 mm band</text><path class="lead" d="M145 318H207"/>
+<text x="267" y="405">Lower stop</text><path class="lead" d="M259 400H209"/>
+<text x="30" y="467">The bump stands 1.18 mm proud.</text>
+<text x="30" y="491" class="hint">With 0.22 mm clearance, each side needs 0.96 mm.</text>
+<!-- Plan cut. +Y along the side to the right, +X outwards (up). -->
+<g transform="translate(685 1260) scale(20 -20)">
+ <path fill="#79ac99" d="M-7 52H4V50.88H-7Z"/>
+ <path fill="#315e50" d="M4 52H14V50.88H8.8L6.4 49.44H-1.4V50.6H4Z"/>
+ <path fill="#e69a42" d="M-7 52.22H14V53.38H-7Z"/>
+</g>
+<text x="559" y="135">Soft band around both halves</text>
+<path class="lead" d="M698 150V197"/>
+<path class="lead" d="M657 280V316M765 280V316M657 303H765"/>
+<text class="dim" x="650" y="342">5.4 mm overlap</text>
+<text x="550" y="280" class="dim">Front</text><path class="lead" d="M609 272L631 234"/>
+<text x="892" y="280" class="dim">Back</text><path class="lead" d="M884 272L864 234"/>
+<path class="arrow" d="M687 379H570"/>
+<text x="705" y="385">Pull the front towards you.</text>
+<text x="524" y="445">Take the band off first. Keep the back tilted.</text>
+<text x="524" y="477" class="hint">Schematic sections in mm. Edge rounds simplified.</text>
+</svg>

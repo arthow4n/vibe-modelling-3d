@@ -4,6 +4,8 @@
 the brush or slide the two cases together. The tall lid keeps them paired.
 The head stays on the brush. The tube stays covered when you take the brush out.
 
+<img src="../../docs/images/dental-pods/family.webp" width="800" alt="The pair closed, the full brush and toothpaste above the rims with the lids off, and the empty pair.">
+
 **Keep hold of the narrow base.** With the tall lid off, lifting the pair by
 the short pod can drop the brush case. Hold them upright and turn either lid
 counterclockwise in short strokes. Regrip as needed. Lift the lid straight
