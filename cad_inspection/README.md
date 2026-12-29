@@ -32,7 +32,7 @@ in a separate process. If EGL fails, check `review.warning` and use the drawings
 No browser, server or additional service is needed to generate the review.
 
 * Open the local HTML in a current browser with WebGL 2. It contains the
-  display meshes and any drawings, requires no network and saves no state.
+  display meshes, drawings and sketch editor and requires no network.
   If 3D is unavailable it can still show embedded images. GitHub may show raw HTML.
 * Drag to orbit, pan with Shift-drag or two fingers, pinch or scroll to zoom.
   **Only** isolates and frames a part. **Show all** fits all parts.
@@ -49,6 +49,9 @@ No browser, server or additional service is needed to generate the review.
   this review, view, part, sampled position and approximate world coordinates.
   Recheck on native geometry before editing. A point on a section can be
   inside the original solid. Distances are straight chords on a display mesh.
+* Choose **Draw** to [share a sketch](#share-a-sketch) of this pose.
+  The snapshot includes your measurement and any cutaway. A saved HTML
+  file copies a fragment you can reopen with the same file.
 * Try **Open by hand**. Drag through the actual CAD sections to follow the
   pink gauge and the spring. Each position has its own check against the
   uncut body. The last positions deliberately show an impossible grip.
@@ -77,7 +80,7 @@ Drawing freezes the view. Circle a detail, trace a new edge or draw a curved
 **Arrow** to show movement. Use two fingers to move or zoom the paper.
 On a computer use Shift-drag and the wheel.
 
-**Explain these marks** gives everything you just drew one numbered note.
+**Explain marks** gives everything you just drew one numbered note.
 Your keyboard's dictation works here. Choose **New note** for a separate
 request, such as a feature to keep. Tap a number to add to that group.
 **Erase** removes whole strokes. **Undo** also restores a deleted note.
@@ -104,6 +107,12 @@ Chromium (`CHROMIUM_PATH` can select an installed browser). It loads the
 review and assets from this checkout, ignoring the pasted host.
 With just Node, `--ink` writes an SVG of the numbered strokes alone.
 If the link was truncated or the view has changed, ask for the PNG.
+
+For a trusted standalone file, use
+`node cad_inspection/read-sketch.mjs --review path/to/review.html < paste.txt`.
+Use the revision in the message to find the matching file. The editor is
+embedded in new reviews. Pages adds it to the displayed copies of older
+exports. Previously downloaded files stay as they were.
 
 Use the numbers to match the notes. On a mesh, a tap or a stationary hold
 and drag places a point. The text may also report the surface under a loop

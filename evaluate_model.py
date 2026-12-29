@@ -978,7 +978,9 @@ def main(argv=None):
             exports.append({"path": str(path), "format": name})
     destinations = {output_dir / f"{source.stem}_{view}.png" for view in views}
     if args.review:
-        args.dependency.append(REPO_ROOT / 'cad_inspection/review.html')
+        editor = REPO_ROOT / 'docs/sketch/portable.txt'
+        args.dependency.extend([REPO_ROOT / 'cad_inspection/review.html', editor])
+        args.dependency.extend(editor.parent / name for name in editor.read_text().splitlines())
         destinations.update(output_dir / f'{source.stem}_review.{ext}' for ext in ('html', 'png'))
     if source in destinations or paths & destinations:
         parser.error("Source, view and export paths must be distinct")

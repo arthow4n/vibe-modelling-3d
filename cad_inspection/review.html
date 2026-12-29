@@ -491,7 +491,7 @@ function draw(){
 }
 
 // Orthographic pick. Test the same transformed, visible triangles as the GPU.
-function pick(x,y){
+function surfaceAt({w,h,pan,scale,axes,center,items,hidden,clip},x,y){
   let depth=-Infinity, hit;
   const origin=add(add(center,axes[0],(x-w/2-pan[0])/scale),axes[1],(h/2+pan[1]-y)/scale);
   for(const {name,mesh,m} of items){
@@ -519,6 +519,10 @@ function pick(x,y){
       depth=z;hit={name,point};
     }
   }
+  return hit
+}
+function pick(x,y){
+  const hit=surfaceAt({w,h,pan,scale,axes,center,items,hidden,clip},x,y)
   if(hit){
     if(!measuring||marks.length===2)marks=[];
     marks.push(hit);
@@ -864,6 +868,9 @@ async function start(){
   if(glProgram||model.scenes.every(s=>s.drawing))window.addEventListener('hashchange',openView);
 }
 start();
+</script>
+<script type="module" id="sketch-editor">
+REVIEW_SKETCH
 </script>
 </body>
 </html>

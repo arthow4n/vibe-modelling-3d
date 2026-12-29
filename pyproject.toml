@@ -29,5 +29,8 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["physical_analysis", "execution", "assembly_geometry", "product_verification", "cad_inspection"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"docs/sketch" = "cad_inspection/sketch"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

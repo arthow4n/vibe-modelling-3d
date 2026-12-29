@@ -8,6 +8,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url'
 import {arrowHead, badges, colour} from '../docs/sketch/ink.mjs'
 import {boxFor} from '../docs/sketch/sheet.mjs'
 import {decodeSketch, sketchCode} from '../docs/sketch/transfer.mjs'
+import {withSketch} from '../docs/portable-review.mjs'
 
 const docs=new URL('../docs/',import.meta.url)
 
@@ -59,29 +60,39 @@ export function inkOnly({frame,notes,page}) {
 const mime={html:'text/html',mjs:'text/javascript',json:'application/json',css:'text/css',
   png:'image/png',webp:'image/webp',svg:'image/svg+xml',jpg:'image/jpeg'}
 
-export async function renderPaste({hash,page},file) {
+export async function openReview(tab,{hash,page},file) {
   if (!page && !file) throw Error('Specify --review FILE for a trusted standalone review.')
+  if (!file && !/^(?:sketch|reviews\/[a-zA-Z0-9_-]+)\.html$/.test(page)) throw Error('Unknown review')
   const path=file?'review.html':page
-  const html=readFileSync(file || new URL(path,docs),'utf8')
+  const html=withSketch(readFileSync(file || new URL(path,docs),'utf8'),
+    name=>readFileSync(new URL('../'+name,docs),'utf8'))
+  const origin='https://sketch.invalid'
+  await tab.route('**/*',route=>{
+    const url=new URL(route.request().url())
+    if (url.origin!==origin) return route.abort()
+    const name=url.pathname.slice(1)
+    if (name===path) return route.fulfill({contentType:mime.html,body:html})
+    if (!file && /^(?:objects|sketch|images)\/[a-zA-Z0-9_/-]+\.(mjs|css|json|svg|png|webp|jpg)$/.test(name)) {
+      return route.fulfill({path:fileURLToPath(new URL(name,docs)),contentType:mime[name.split('.').at(-1)]})
+    }
+    return route.abort()
+  })
+  await tab.goto(origin+'/'+path+hash)
+}
+
+export async function launchBrowser() {
   let chromium
   try { ({chromium}=createRequire(import.meta.url)('playwright')) }
   catch { throw Error('Playwright unavailable. Use --ink for a model-free SVG.') }
   const executablePath=process.env.CHROMIUM_PATH || ['/usr/bin/chromium','/usr/bin/google-chrome'].find(p=>existsSync(p))
-  const browser=await chromium.launch({executablePath,args:['--enable-unsafe-swiftshader']})
+  return chromium.launch({executablePath,args:['--enable-unsafe-swiftshader']})
+}
+
+export async function renderPaste(sketch,file) {
+  const browser=await launchBrowser()
   try {
     const tab=await browser.newPage({serviceWorkers:'block'})
-    const origin='https://sketch.invalid'
-    await tab.route('**/*',route=>{
-      const url=new URL(route.request().url())
-      if (url.origin!==origin) return route.abort()
-      const name=url.pathname.slice(1)
-      if (name===path) return route.fulfill({contentType:mime.html,body:html})
-      if (!file && /^(?:objects|sketch|images)\/[a-zA-Z0-9_/-]+\.(mjs|css|json|svg|png|webp|jpg)$/.test(name)) {
-        return route.fulfill({path:fileURLToPath(new URL(name,docs)),contentType:mime[name.split('.').at(-1)]})
-      }
-      return route.abort()
-    })
-    await tab.goto(origin+'/'+path+hash)
+    await openReview(tab,sketch,file)
     const result=tab.locator('#preview canvas, [data-sketch-error]').first()
     await result.waitFor()
     const png=await result.evaluate(el=>{

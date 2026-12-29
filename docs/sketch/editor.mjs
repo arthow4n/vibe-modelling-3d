@@ -58,8 +58,8 @@ export function openSketch(source, {notes=[newNote()],onChange,onExit,linked=fal
     const hex=colour(index).hex
     $s('app').style.setProperty('--colour',hex)
     $s('number').textContent=$s('editNumber').textContent=index+1
-    $s('noteText').textContent=note.text.trim() || 'Explain these marks'
-    $s('explain').setAttribute('aria-label','Edit note '+(index+1)+' · '+$s('noteText').textContent)
+    $s('noteText').textContent=note.text.trim()
+    $s('explain').setAttribute('aria-label','Edit note '+(index+1)+' · '+(note.text.trim() || 'Explain marks'))
     $s('undo').disabled=!history.canUndo
     $s('redo').disabled=!history.canRedo
     $s('new').disabled=!used(note) || (notes.length>=maxNotes && notes.every(used))
@@ -247,8 +247,8 @@ export function openSketch(source, {notes=[newNote()],onChange,onExit,linked=fal
   const viewport=window.visualViewport
   function adjust() {
     if (viewport?.scale!==1) return
-    host.style.height=viewport.height+'px'
-    host.style.top=viewport.offsetTop+'px'
+    panel.style.height=viewport.height+'px'
+    panel.style.top=viewport.offsetTop+'px'
   }
   viewport?.addEventListener('resize',adjust)
   viewport?.addEventListener('scroll',adjust)

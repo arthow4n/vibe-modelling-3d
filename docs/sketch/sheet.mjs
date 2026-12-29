@@ -36,7 +36,7 @@ function probes({tool,points}) {
   return [['Line',points[i].map((n,j)=>n*t+points[i+1][j]*(1-t))]]
 }
 
-function motion({points}) {
+function arrowDirection({points}) {
   const [x,y]=points[0], [u,v]=points.at(-1)
   const directions=['right','down and right','down','down and left','left','up and left','up','up and right']
   return 'Arrow '+directions[(Math.round(Math.atan2(v-y,u-x)*4/Math.PI)+8)%8]
@@ -51,6 +51,7 @@ export function hitLabel(hit) {
 export function describeNote(note, index, box, sample) {
   const {name}=colour(index)
   const details=[], hints=[]
+  let sampled=false
   if (note.strokes.length) {
     const b=bounds(note.strokes.flatMap(s=>s.points))
     const loc=where([(b.left+b.right)/2,(b.top+b.bottom)/2],box)
@@ -58,12 +59,15 @@ export function describeNote(note, index, box, sample) {
     hints.push((count===1?'1 mark':count+' marks')+' · '+loc)
   }
   for (const stroke of note.strokes.slice(0,4)) {
-    if (stroke.tool==='arrow') hints.push(motion(stroke))
+    if (stroke.tool==='arrow') hints.push(arrowDirection(stroke))
     if (!sample) continue
     const parts=probes(stroke).map(([label,point])=>{
       const hit=sample(...point)
       let text=label+' · '+where(point,box)
-      if (hit) text+=' over '+hitLabel(hit)
+      if (hit) {
+        sampled=true
+        text+=' over '+hitLabel(hit)
+      }
       return text
     })
     const line=parts.join(' → ')
@@ -71,7 +75,7 @@ export function describeNote(note, index, box, sample) {
   }
   if (sample && note.strokes.length>4) details.push('+'+(note.strokes.length-4)+' more marks')
   const label=(index+1)+'. '+name
-  return {index,label,text:note.text.trim(),details:details.join(' / '),hint:hints.join(' · ')}
+  return {index,label,text:note.text.trim(),details:details.join(' / '),hint:hints.join(' · '),sampled}
 }
 
 export function captions(source, notes) {
@@ -81,12 +85,13 @@ export function captions(source, notes) {
 
 export function plainText(source, notes) {
   const lines=[source.image?'Sketch on '+source.title:'New idea · Rough sketch, no scale', ...source.context]
-  for (const {label,text,details,hint} of captions(source,notes)) {
+  const rows=captions(source,notes)
+  for (const {label,text,details,hint} of rows) {
     lines.push(label+(!details && hint?' ('+hint+')':'')+(text?' — '+text:''))
     if (details) lines.push('   '+details)
   }
-  if (source.sample) lines.push('XYZ under the ink is approximate. Verify on the visible parts in CAD.')
-  else if (source.image) lines.push('2D drawing. Locations refer to the image.')
+  if (rows.some(row=>row.sampled)) lines.push('XYZ under the ink is approximate. Verify on the visible parts in CAD.')
+  else if (source.image && !source.sample) lines.push('2D drawing. Locations refer to the image.')
   return lines.join('\n')
 }
 
@@ -161,14 +166,15 @@ export function picture(source, notes) {
     ctx.restore()
   })
   y+=height+18
-  captions(source,notes).forEach(({text,details,index:i})=>{
+  const rows=captions(source,notes)
+  rows.forEach(({text,details,index:i})=>{
     const row=y
     paint.push(()=>drawBadge(ctx,[37,row+10],i,12))
     paragraph(text || colour(i).name+' marks','600 18px',24,61)
     if (details) paragraph(details,'400 14px',20,61,'#455e61')
     y+=14
   })
-  if (source.sample) paragraph('Approximate mesh XYZ under the ink · Check in CAD','500 14px',19,24,'#455e61')
+  if (rows.some(row=>row.sampled)) paragraph('Approximate mesh XYZ under the ink · Check in CAD','500 14px',19,24,'#455e61')
   y+=8
   const resolution=Math.min(2.5,12000/y,Math.sqrt(15000000/(w*y)))
   if (resolution<1) throw Error('Too much text for one image. Use Copy for chat.')

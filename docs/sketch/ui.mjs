@@ -34,6 +34,7 @@ export function editorUI() {
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 #app{height:100%;display:flex;flex-direction:column;isolation:isolate}
+#app:focus,#sheet:focus{outline:none}
 button,textarea{font:inherit;color:inherit}
 button{border:none;background:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
   font-weight:630;line-height:1.2;font-size:.92rem;min-height:48px;min-width:44px;
@@ -67,6 +68,7 @@ button.plain{border:1px solid var(--rule);background:white}
 .compose{padding-bottom:7px;border-bottom:1px solid #e6ece9}
 #explain{min-width:0;flex:1;background:#f1f5f3;justify-content:flex-start;padding:7px 10px;gap:11px;text-align:left}
 #noteText{font-weight:550;color:#335355}
+#noteText:empty:after{content:"Explain marks"}
 .number{display:grid;place-items:center;min-width:27px;height:27px;background:var(--colour);color:white;border-radius:50%;font-weight:710;font-size:.92rem}
 #new{color:var(--teal)}
 #tabs{position:relative;overflow:auto;gap:3px;padding-bottom:5px;scrollbar-width:thin}
@@ -108,21 +110,38 @@ button.plain{border:1px solid var(--rule);background:white}
   #new{padding-inline:7px}
 }
 @media(max-height:520px) and (min-width:560px) {
-  #app{display:grid;grid-template-columns:1fr minmax(262px,32%);grid-template-rows:auto minmax(0,1fr)}
+  #app{display:grid;grid-template-columns:1fr minmax(268px,32%);grid-template-rows:auto minmax(0,1fr)}
   #board{grid-column:1;grid-row:1/3}
   #bar,#dock{grid-column:2;padding:6px 8px;border-left:1px solid var(--rule)}
-  #bar{grid-row:1}
-  #bar strong{font-size:.94rem}
+  #bar{grid-row:1;gap:2px}
+  #bar strong{font-size:.89rem}
   #bar small,#copy svg,.tools i{display:none}
   #copy{padding:0 9px;font-size:.86rem}
   #dock{overflow:auto;border-top:none;grid-row:2}
+  #new{padding:0 6px}
+  #explain{gap:7px;padding:7px}
+  #noteText:empty:after{content:"Explain"}
+  #tabs button{padding-inline:3px;justify-content:center}
+  #tabs span+span{display:none}
   .tools{display:grid;grid-template-columns:repeat(3,1fr)}
   #sheet{max-height:100%}
+  #sheet:has(#export:not([hidden])){
+    display:grid;grid-template-columns:minmax(0,1fr) 184px;gap:5px 15px;align-items:center;
+    padding:10px 15px;width:min(760px,100%);height:100%;border-radius:0
+  }
+  #sheet:has(#export:not([hidden]))>*{grid-column:2}
+  #export{display:contents}
+  #preview{grid-column:1;grid-row:1/6;max-height:calc(100dvh - 22px);margin:0}
+  #preview canvas{max-height:calc(100dvh - 24px)}
+  #export .row{grid-column:2;flex-direction:column;align-items:stretch}
+  #back,#answer{grid-column:2;margin:0}
+  #export small{display:none}
+  #dialogTitle{font-size:1rem}
 }
 </style>
-<div id="app">
+<div id="app" tabindex="-1" autofocus>
   <div id="bar">
-    <button id="leave" aria-label="Close sketch" title="Close sketch">${icon('close')}</button>
+      <button id="leave" aria-label="Close sketch" title="Close sketch">${icon('close')}</button>
     <div><strong id="title"></strong><small id="subtitle"></small></div>
     <button id="copy" class="primary">${icon('copy')} Copy for chat</button>
   </div>

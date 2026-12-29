@@ -2,6 +2,7 @@
 // subset used in the tables. Keep arbitrary HTML and scripts out of the input.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
+import { withSketch } from './portable-review.mjs'
 
 const site = 'https://arthow4n.github.io/vibe-modelling-3d/'
 const repo = 'https://github.com/arthow4n/vibe-modelling-3d/blob/master/'
@@ -105,7 +106,7 @@ function prepareReview(file, label, tag, description, targets) {
       .replace("document.title=model.source+' · Model review';", '')
       .replace("$('title').textContent=model.source;", "$('title').textContent='Selected views';")
     if (!page.includes(intro)) throw Error('Missing review header in ' + file)
-    published.set(file,page)
+    published.set(file,withSketch(page,read))
   }
   if (!/<title>[^<]+<\/title>/.test(page) || !/<h1\b[^>]*>[^<]+/.test(page))
     throw Error('Missing public title or heading in ' + file)

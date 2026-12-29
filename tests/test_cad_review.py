@@ -43,6 +43,9 @@ def test_legacy_named_scene_escaping_and_egl_failure(monkeypatch):
     html, image, report = review.build(Path('legacy.py'), box, [(box, name, '#12ab34')], [], {})
     assert image is None and 'graphics unavailable' in report['warning']
     assert name.encode() not in html and b'<script src=' not in html
+    editor = html.split(b'id="sketch-editor">', 1)[1].split(b'</script>', 1)[0]
+    assert b'function portableCapture(' in editor and b'function openSketch(' in editor
+    assert b'\nimport ' not in editor and b'REVIEW_SKETCH' not in html
     assert payload(html)['scenes'][0]['parts'] == [dict(name=name, mesh=0, color='#12ab34')]
 
 

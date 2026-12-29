@@ -18,7 +18,21 @@ from .render import paths, shape_digest, subject_parts, world_point
 from .spec import Arrow, Camera
 
 TEMPLATE = Path(__file__).with_name('review.html')
+SKETCH = TEMPLATE.with_name('sketch')
+if not SKETCH.is_dir():  # In a checkout the same source also serves Pages.
+    SKETCH = TEMPLATE.parents[1] / 'docs/sketch'
 DEFAULT = '#73958f'
+
+
+def review_template():
+    """Inline the shared editor so a saved review still works on file://."""
+    names = (SKETCH / 'portable.txt').read_text().splitlines()
+    scripts = '\n'.join((SKETCH / name).read_text() for name in names)
+    # The manifest orders the dependencies of this single ES module.
+    scripts = re.sub(r"^import \{[^}]+\} from '\./[\w-]+\.mjs'$", '', scripts, flags=re.M)
+    if '</script' in scripts.lower() or re.search(r'^import\b', scripts, re.M):
+        raise ValueError('Cannot inline the sketch editor')
+    return TEMPLATE.read_text().replace('REVIEW_SKETCH', scripts)
 
 
 def compact_surface(part, *, tolerance=.044, angular=.155):
@@ -213,7 +227,7 @@ def build(source, subject, shown, inspections, retained):
     payload = json.dumps(data, ensure_ascii=True, allow_nan=False, separators=(',', ':'))
     # Never parse model names, part labels, or commentary as markup or code.
     # A revision identifies both the recorded poses and how they are shown.
-    template = TEMPLATE.read_text()
+    template = review_template()
     revision = hashlib.sha256((template+'\0'+payload).encode()).hexdigest()[:12]
     contents = template.replace('REVIEW_ID', revision).replace(
         'REVIEW_DATA', payload.replace('<', r'\u003c'))

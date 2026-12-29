@@ -5,6 +5,20 @@ import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:
 import {tmpdir} from 'node:os'
 import {dirname, join} from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {withSketch} from '../docs/portable-review.mjs'
+
+test('the published copy of an archived review has one offline editor and the same scene data',()=>{
+  const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8')
+  const source=read('docs/reviews/hinge-release.html')
+  const page=withSketch(source,read)
+  const data=s=>s.split('id="data">')[1].split('</script>')[0]
+  assert.equal(data(page),data(source))
+  assert.match(page,/function surfaceAt\(/)
+  assert.match(page,/function portableCapture\(/)
+  assert.doesNotMatch(page,/\nimport |<script src=/)
+  assert.equal(withSketch(page,read),page)
+  assert.equal(withSketch(read('docs/reviews/pixel-grip.html'),read),read('docs/reviews/pixel-grip.html'))
+})
 
 const builder = fileURLToPath(new URL('../docs/build-index.mjs', import.meta.url))
 const url = 'https://arthow4n.github.io/vibe-modelling-3d/reviews/bracket.html'
