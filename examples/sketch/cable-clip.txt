@@ -1,0 +1,7 @@
+New idea · Rough sketch, no scale
+1. Red (2 marks · bottom) — Cable clip in cross-section. Hinge on the left.
+2. Blue (1 mark · top) — Spring lid. Catch the hook under the lip on the right.
+3. Purple (1 mark · top right · Arrow down) — Press here to snap it shut with one thumb.
+4. Green (1 mark · bottom) — 6 mm cable. Leave it free to slide.
+View the sketch locally with node cad_inspection/read-sketch.mjs (paste this text on stdin)
+https://arthow4n.github.io/vibe-modelling-3d/sketch.html#sketch=1zeJw9U8tu2zAQ_BVC56XBh_jKNZceeijQo-GDYzORUFsKJLk5FP33zlBpDFl8LWdnZ1bHP93HeN2G7qn3Trqhjm_D1j3F0v-V47F7Pr_cqrrcxnc1TuqyzOuq13rZxnk6qG_j9FbVPKltqOpWX7dDJ0cjrpfUW3GuZNE2STFJLJ8sSBGDJC-9ER97yZIcg6LYnLDKVjSO8OjAtfYZU4zBM1gzytm2BRAXxIi1HkvLrEQzDc0bjNwpwCuM1YzrAeFCIVIoZQculuRwCak94kia8eTAOxh8AL-IcFOQHXHl9L9OnDjLLDZIDxjQ9IjElEyC4XXuc0V0n1oo92Kj5jg4gV4aSuCCLnwjCyVqSXoQl76ckLT7-b5AdHUbrwf1fN4uQ9N-mOdf6jFd67JbAbc-XVlo55ctMWEwHj6UQE5RArl7Su6pGNi4RtHvojXJEO9MEB9YZnFisdCUC4ZGBCVMc2BdrXLUxB0fIVqhn5E7PdCR1AbX6vix1HVVQ12q2ma1Tmf016bW4bGpj3EbQB8Hw-P-Qu7NXJdhBq6jg7AAF7jvqBdbLaZmmPW5oUd1v6sLW_egvtfz70rw16XuySBe_ZLEloSaE9qMLQqDoX8r0BUpqaEXOmklo4ToJLE_oqA6XSAPBmt2t1sntnVhm-EcfwipIQkBNMVC--vgIBjQerYb9W-X-XL7bQJZs38HyM472Qk_BWSmY9j5bG0qjFwFmghaF1Nr0E6O5JEntw8OZmV-cFLCCb9_SFfkdg

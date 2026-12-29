@@ -78,7 +78,8 @@ show different assemblies entirely. Review files are never manufacturing inputs.
 Start with **Sketch an idea** in the workshop or **Draw** beside a model.
 Drawing freezes the view. Circle a detail, trace a new edge or draw a curved
 **Arrow** to show movement. Use two fingers to move or zoom the paper.
-On a computer use Shift-drag and the wheel.
+To aim at a surface, hold your finger still until the magnifier appears,
+then slide and lift. On a computer use Shift-drag and the wheel to navigate.
 
 **Explain marks** gives everything you just drew one numbered note.
 Your keyboard's dictation works here. Choose **New note** for a separate
@@ -91,7 +92,8 @@ this tab when session storage is available.
 link, including the part after `#`. Anyone with the link can read your notes.
 For chats that take pictures, **Image** puts the design and numbered notes
 in a single PNG. Share it directly when available or save it and attach
-it from Downloads. The image preserves the original even after a model changes.
+it from Downloads. For small, tightly grouped marks, the image includes
+an enlarged detail. It preserves the original even after a model changes.
 
 ### Receive a sketch
 
@@ -107,6 +109,16 @@ Chromium (`CHROMIUM_PATH` can select an installed browser). It loads the
 review and assets from this checkout, ignoring the pasted host.
 With just Node, `--ink` writes an SVG of the numbered strokes alone.
 If the link was truncated or the view has changed, ask for the PNG.
+
+Try two example pastes from the editor. The [cable clip](../examples/sketch/cable-clip.txt)
+starts on a blank sheet. The [Pixel ring](../examples/sketch/pixel-ring.txt)
+shows which edge could shrink and which opening to keep. The detachable grip
+remains retired.
+
+```sh
+node cad_inspection/read-sketch.mjs < examples/sketch/cable-clip.txt
+node cad_inspection/read-sketch.mjs < examples/sketch/pixel-ring.txt
+```
 
 For a trusted standalone file, use
 `node cad_inspection/read-sketch.mjs --review path/to/review.html < paste.txt`.

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import test from 'node:test'
 import {deflateSync} from 'node:zlib'
 import {arrowHead,badges,completeStroke,historyFor,nearStroke,newNote,onPaper,simplify,transformView} from '../docs/sketch/ink.mjs'
@@ -94,6 +95,18 @@ test('only the final sketch is read and the pasted domain is discarded',async()=
   assert.equal((await readPaste('#view=clip&sketch='+code)).page,undefined)
   await assert.rejects(readPaste('Dropped the fragment'))
   await assert.rejects(readPaste(link.slice(0,-5)))
+})
+
+test('pastes from a previous editor stay readable without a browser',async()=>{
+  const example=name=>readPaste(readFileSync(new URL('../examples/sketch/'+name+'.txt',import.meta.url),'utf8'))
+  const clip=await example('cable-clip')
+  assert.equal(clip.page,'sketch.html')
+  assert.equal(clip.notes[2].strokes[0].tool,'arrow')
+  assert.match(clip.notes[3].text,/6 mm/)
+  const ring=await example('pixel-ring')
+  assert.equal(ring.page,'reviews/pixel-grip.html')
+  assert.deepEqual(ring.notes.map(n=>n.strokes.map(s=>s.tool)),[['pen','pen'],['dot'],['arrow']])
+  assert.match(ring.notes[1].text,/Keep the ring/)
 })
 
 test('visible mesh hits distinguish loop centre, arrow endpoints, line midpoint and misses',()=>{
