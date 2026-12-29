@@ -109,11 +109,14 @@ button.plain{border:1px solid var(--rule);background:white}
 #remaining.limit{color:#aa2d24}
 #edit .row,#export .row{justify-content:space-between;flex-wrap:wrap}
 #edit .row button{flex-grow:0}
-#preview{display:block;width:100%;padding:0;max-height:64dvh;overflow:auto;background:#edf1ef;
+#preview{display:block;width:100%;padding:0;max-height:64dvh;min-height:110px;overflow:auto;overscroll-behavior:contain;background:#edf1ef;
   border:1px solid var(--rule);border-radius:12px;margin:6px auto 12px;cursor:zoom-in}
-#preview canvas{max-width:100%;max-height:63dvh;width:auto;height:auto;display:block;margin:auto}
+#preview canvas{width:100%;height:auto;display:block}
 #preview[aria-pressed=true]{cursor:zoom-out}
-#preview[aria-pressed=true] canvas{max-width:none;max-height:none;width:155%}
+#preview[aria-pressed=true] canvas{width:165%}
+#sheet:has(#export:not([hidden])){display:flex;flex-direction:column}
+#export{display:flex;flex-direction:column;min-height:0}
+#sheet>.row,#export>:not(#preview),#answer{flex-shrink:0}
 #export .row button{flex:1}
 @media(max-width:470px){
   #clearAll svg,#copy svg{display:none}
@@ -180,7 +183,6 @@ button.plain{border:1px solid var(--rule);background:white}
   #sheet:has(#export:not([hidden]))>*{grid-column:2}
   #export{display:contents}
   #preview{grid-column:1;grid-row:1/6;max-height:calc(100dvh - 22px);margin:0}
-  #preview canvas{max-height:calc(100dvh - 24px)}
   #export .row{grid-column:2;flex-direction:column;align-items:stretch}
   #back,#answer{grid-column:2;margin:0}
   #export small{display:none}
@@ -234,7 +236,7 @@ button.plain{border:1px solid var(--rule);background:white}
           <button id="save" class="plain">${icon('download')} Save PNG</button>
           <button id="png" class="plain" hidden>${icon('copy')} Copy image</button>
         </div>
-        <small>Tap the picture to zoom. Attach it in chat with all the notes included.</small>
+        <small>Scroll to read the notes. Tap a detail to zoom.</small>
         <button id="back" hidden>${icon('pen')} Continue drawing</button>
       </div>
       <p id="answer" role="status"></p>

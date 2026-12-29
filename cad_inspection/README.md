@@ -84,9 +84,10 @@ or choose **Pan** to move it with one finger. Choose **Pen** to draw again.
 To aim at a surface, hold your finger still until the magnifier appears,
 then slide and lift. On a computer use Shift-drag and the wheel to navigate.
 
-**Explain marks** gives everything you just drew one numbered note.
-Your keyboard's dictation works here. Choose **New note** for a separate
-request, such as a feature to keep. Tap a number to add to that group.
+Tap **Explain marks** to type or dictate a note for the lines you just drew.
+For example, circle the guard and say “Trim towards this arc so it sits
+flatter in my pocket.” Choose **New note**, tap the hinge and add “Keep
+this pin and the ring opening.” Tap a number to add to that group.
 When the drawing gets crowded, tap the note count to find an explanation
 in the list. The selected number has a ring around it.
 
@@ -110,8 +111,10 @@ an enlarged detail. It preserves the original even after a model changes.
 
 ### Receive a sketch
 
-Read the notes, then **look at the marks**. Open the link in a browser,
-or save the paste locally and run this from a matching checkout.
+Read the numbered requests, then **look at the marks**. The first example
+below is a new idea. The second shows a change to an existing model.
+Open a shared link in a browser or save the paste locally and run this
+from a matching checkout.
 
 ```sh
 node cad_inspection/read-sketch.mjs < paste.txt
@@ -141,11 +144,17 @@ Use the revision in the message to find the matching file. The editor is
 embedded in new reviews. Pages adds it to the displayed copies of older
 exports. Previously downloaded files stay as they were.
 
-Use the numbers to match the notes. On a mesh, a tap or a stationary hold
-and drag places a point. The text may also report the surface under a loop
-centre, a line midpoint or an arrow end. These are approximate world XYZ
-in millimetres. A proposed outline can run over unrelated parts or empty
-space. Verify dimensions in CAD. A freehand idea has no implied scale.
+**Which part should change?** In the Pixel example the red outline crosses
+the socket. The author asks to trim the guard and keep the opening. The
+socket appears under the line because of the camera angle. Check the guard
+in section before changing its profile.
+
+The location key samples the visible surface at a dot, loop centre, line
+midpoint or arrow end. Coordinates are approximate XYZ in millimetres in
+the displayed assembly. Poses and comparison layouts can move the parts.
+Use the named part and view to find the native geometry and verify dimensions.
+In a section drawing the key names the panel. A freehand idea has no
+implied scale.
 
 ### Keep sketches working in new reviews
 
@@ -159,8 +168,9 @@ canvas. Check the pose, the marks and the part names on a second screen.
 
 Single-file reviews use [the same sources](../docs/sketch/portable.txt)
 in dependency order. The Python exporter and Pages builder combine them
-into one module, so keep imports local and names distinct across those
-files. Run `node --test tests/sketch*.test.mjs tests/pages.test.mjs` with
+into one module and embed the same [point controls](../docs/sketch/selection.js)
+beside the CAD picker. Keep imports local and names distinct across the
+module files. Run `node --test tests/sketch*.test.mjs tests/pages.test.mjs` with
 Playwright and Chromium for the touch, clipboard and replay checks.
 
 ## Share a review on GitHub Pages

@@ -161,7 +161,7 @@ function start(meshes){
     $('follow').hidden=false
     $('follow').href='#'+copy.next[0]
     $('follow').textContent=copy.next[1]
-    const viewName=detail?{case:'edge',hold:'screen',scoop:'both hands',remove:'control',refit:'control',lift:'socket'}[key]:''
+    const viewName=detail?{case:'edge',hold:'screen',scoop:'both hands',remove:'release dial',refit:'release dial',lift:'socket'}[key]:''
     title=[copy.heading,copy.action,view.variants?.[variant],viewName,state.plain?'one colour':''].filter(Boolean).join(' · ')
     shot.alt=copy.heading+'. '+copy.text
     link.show(shot,params,keep)

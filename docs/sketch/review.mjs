@@ -135,7 +135,9 @@ async function freeze(stage,view,marker,saved) {
       ctx.textAlign='center'
       ctx.textBaseline='middle'
       ctx.fillText(node.textContent,x+w/2,y+h/2,w)
-      extra.push(node.textContent)
+      // Section names are already on the picture. Include the relevant
+      // section with each mark, instead of listing every pane twice.
+      if (node.id==='clipped') extra.push(node.textContent)
     }
   }
   const region=regions.length?(u,v)=>regions.find(({x,y,w,h})=>u>=x && u<x+w && v>=y && v<y+h)?.label:null
@@ -165,7 +167,7 @@ export function reviewSketch({view,fragment,caption,marker,ready}) {
     const result=await freeze(stage,view,marker?.(),saved)
     const url=sourceURL(fragment())
     const file=location.pathname.split('/').filter(Boolean).pop().replace(/\.html$/,'')+'.html'
-    const context=[pose,file+' · '+decodeURIComponent(url.split('#')[1].replace(/&(?:eye|mark)=[^&]*/g,'')).replaceAll('&',' · '),...result.extra]
-    return {...result,title,context,url}
+    const reference=file+'#'+url.split('#')[1].replace(/&(?:eye|mark)=[^&]*/g,'')
+    return {...result,title,context:[pose,...result.extra],reference,url}
   }})
 }

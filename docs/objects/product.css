@@ -130,7 +130,7 @@ figcaption{padding:12px 16px 16px;color:var(--ink);font-weight:640;font-size:.95
   .copy p{font-size:.94rem}
 }
 @media(max-width:365px){
-  .stage:has(canvas:not([hidden])) .under #hint{display:none}
+  .product .stage:has(canvas:not([hidden])) .under #hint{display:none}
   .under #sketch{padding-inline:9px}
 }
 .release{scroll-margin:32px}

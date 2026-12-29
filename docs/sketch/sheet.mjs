@@ -48,7 +48,7 @@ function probes({tool,points}) {
   const lengths=points.slice(1).map((p,i)=>length+=distance(p,points[i]))
   const i=lengths.findIndex(n=>n>=length/2)
   const t=(lengths[i]-length/2)/(distance(points[i],points[i+1])||1)
-  return [['Line',points[i].map((n,j)=>n*t+points[i+1][j]*(1-t))]]
+  return [['Line midpoint',points[i].map((n,j)=>n*t+points[i+1][j]*(1-t))]]
 }
 
 function arrowDirection({points}) {
@@ -106,15 +106,26 @@ export function captions(source, notes) {
   return notes.flatMap((n,i)=>used(n)?[describeNote(n,i,box,source.sample,source.region)]:[])
 }
 
+// A proposed silhouette can cross several unrelated parts. Keep the
+// author's words together and give the sampled geometry its own key.
+function locationHeading(rows) {
+  return rows.some(row=>row.sampled)?'Under the marks · approximate surface XYZ':'Where the marks fall in the view'
+}
+
 export function plainText(source, notes) {
   const lines=[source.image?'Sketch on '+source.title:'New idea · Rough sketch, no scale', ...source.context]
   const rows=captions(source,notes)
-  for (const {label,text,details,hint} of rows) {
-    lines.push(label+(!details && hint?' ('+hint+')':'')+(text?' — '+text:''))
-    if (details) lines.push('   '+details)
+  for (const {label,text,hint} of rows) {
+    lines.push(label+(hint?' ('+hint+')':'')+(text?' — '+text:''))
   }
-  if (rows.some(row=>row.sampled)) lines.push('XYZ under the ink is approximate. Verify on the visible parts in CAD.')
+  const locations=rows.filter(row=>row.details)
+  if (locations.length) {
+    lines.push('',locationHeading(rows))
+    for (const {index,details} of locations) lines.push((index+1)+'. '+details)
+  }
+  if (rows.some(row=>row.sampled)) lines.push('Use the notes to decide what to change. Check dimensions in CAD.')
   else if (source.image && !source.sample) lines.push('2D drawing. Locations refer to the image.')
+  if (source.reference) lines.push('View · '+source.reference)
   return lines.join('\n')
 }
 
@@ -199,14 +210,25 @@ export function picture(source, notes) {
     illustration(detail,inner/detail.width)
   }
   const rows=captions(source,notes)
-  rows.forEach(({text,details,index:i})=>{
+  rows.forEach(({text,index:i})=>{
     const row=y
     paint.push(()=>drawBadge(ctx,[37,row+10],i,12))
     paragraph(text || colour(i).name+' marks','600 18px',24,61)
-    if (details) paragraph(details,'400 14px',20,61,'#455e61')
-    y+=14
+    y+=12
   })
-  if (rows.some(row=>row.sampled)) paragraph('Approximate mesh XYZ under the ink · Check in CAD','500 14px',19,24,'#455e61')
+  const locations=rows.filter(row=>row.details)
+  if (locations.length) {
+    y+=6
+    paragraph(locationHeading(rows),'650 16px',25)
+    for (const {index,details} of locations) {
+      paragraph((index+1)+'. '+details,'400 14px',19,24,'#455e61')
+      y+=4
+    }
+  }
+  if (source.reference) {
+    y+=8
+    paragraph('View · '+source.reference,'500 14px',19,24,'#455e61')
+  }
   y+=8
   const resolution=Math.min(2.5,12000/y,Math.sqrt(15000000/(w*y)))
   if (resolution<1) throw Error('Too much text for one image. Use Copy for chat.')

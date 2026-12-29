@@ -103,8 +103,13 @@ async function portableCapture(saved) {
   if (name) params.set('view',name)
   if (at!==null) params.set('at',at)
   const url=sourceURL(params.size?'#'+params:'')
-  const title=fallback?'Shaded views':scene?.title && scene.title!=='Model'?scene.title:model.source
-  const context=[[model.source,rev,name].filter(Boolean).join(' · ')]
+  // Pages gives each older review a descriptive catalogue heading. A
+  // standalone file can still identify the model separately from its pose.
+  const title=document.querySelector('header h1:not(#title)')?.textContent ||
+    (typeof subject==='string'?subject:model.source.replace(/\.py$/,'').replaceAll('_',' '))
+  const reference=[model.source,rev,name].filter(Boolean).join(' · ')
+  const context=[]
+  if (!fallback && scene.title && scene.title!=='Model') context.push(scene.title)
   if (!fallback && scene?.series) context.push(option('position').textContent)
   if (at!==null) context.push(option('sample').textContent)
   if (fixed || fallback) {
@@ -115,13 +120,13 @@ async function portableCapture(saved) {
     await image.decode()
     const frame={rev,name,at,kind:fallback?'fallback':'drawing',width:image.naturalWidth,height:image.naturalHeight}
     context.push(fallback?'Shaded views':'Original drawing')
-    return {frame,image,title,url,context}
+    return {frame,image,title,url,context,reference}
   }
   if (!glProgram || gl.isContextLost()) throw Error('This sketch needs WebGL 2. Ask for the PNG.')
   const frame=saved || {rev,name,at,kind:'3d',...cameraState()}
   if (frame.kind!=='3d' || !validView(frame)) throw Error(wrong)
   context.push(...viewDetails(frame))
-  return {frame,title,url,context,...renderFrame(frame)}
+  return {frame,title,url,context,reference,...renderFrame(frame)}
 }
 
 function installPortable() {

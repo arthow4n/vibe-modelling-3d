@@ -58,7 +58,9 @@ the finished object in one colour. Can someone find the control unaided?
 For [sketch feedback](cad_inspection/README.md#receive-a-sketch), view the
 image or pass the paste to `node cad_inspection/read-sketch.mjs` on stdin.
 Read each numbered note with its marks, including what should stay unchanged.
-Check any sampled surface against the model before editing.
+Treat the surfaces under a proposed outline as location clues. Check the
+named part in the matching pose before editing. A sketch can suggest a
+change without establishing how a print performed.
 
 Use `uv sync --locked` or `uv run --locked` for direct package work. Commit
 `pyproject.toml` and `uv.lock` together for dependency changes. Keep OrcaSlicer

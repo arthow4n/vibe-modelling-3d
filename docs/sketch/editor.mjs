@@ -258,6 +258,7 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
     $s('preview').setAttribute('aria-pressed','false')
     preview.setAttribute('aria-label',plainText(source,history.value.notes))
     $s('preview').scrollTop=0
+    $s('preview').scrollLeft=0
     native.hidden=png.hidden=true
     save.disabled=true
     const blob=await new Promise(resolve=>preview.toBlob(resolve))
@@ -290,9 +291,16 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
       }
     }
   }
-  $s('preview').onclick=()=>{
+  $s('preview').onclick=e=>{
     const frame=$s('preview')
+    const sheet=frame.firstElementChild
+    const before=sheet.getBoundingClientRect()
+    const x=e.detail?e.clientX-before.x:frame.scrollLeft+frame.clientWidth/2
+    const y=e.detail?e.clientY-before.y:frame.scrollTop+frame.clientHeight/2
     frame.setAttribute('aria-pressed',String(frame.getAttribute('aria-pressed')!=='true'))
+    // Keep the detail under the finger when enlarging a long note sheet.
+    const scale=sheet.getBoundingClientRect().width/before.width
+    frame.scrollBy(x*(scale-1),y*(scale-1))
   }
   $s('back').onclick=dismiss
   $s('image').onclick=()=>showImage()

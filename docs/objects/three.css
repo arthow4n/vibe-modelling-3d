@@ -87,6 +87,8 @@ thead{background:#e8efeb}
 }
 @media(max-width:600px){
   body{padding-inline:14px}
+  .bench .under{flex-wrap:wrap;gap:4px}
+  .bench .under #hint{flex:1 0 100%;text-align:center;white-space:pre-line;text-wrap:balance;padding-top:4px}
   header{gap:5px;font-size:.79rem}
   .status{font-size:.74rem;letter-spacing:0;padding:4px 6px}
   .mast p{font-size:.89rem}

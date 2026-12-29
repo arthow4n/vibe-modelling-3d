@@ -38,9 +38,10 @@ accept that direction directly. [Compare the starts and load paths](notes/design
 | Glide | [Turn and fold](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=glide) | [Diagonal](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=glide&path=diagonal) | [Turn and retry](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=glide&path=sweep&at=37&look=rear) | [Assemble](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#build&v=glide) | [Hold for a photo](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#hold&v=glide&at=20&look=landscape) |
 | Span | [Turn and fold](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=span) | [Reversed](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=span&path=reverse) | [Turn against a shoulder](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=span&path=skew&at=20) | [Assemble](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#build&v=span) | [Studs and rails](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#joint&v=span) |
 
-Choose **Contact** at any pickup step to see the same visible finger in
-section. Tap a surface in 3D and choose **Copy for chat** to share a view.
+Choose **Contact** at any pickup step to see the finger in section.
 The movement is calculated for a chosen path with the phone stationary.
+Use **Draw** to circle where the finger catches. In 3D you can also
+choose **Mark** and tap a surface. **Copy for chat** shares that view.
 
 ## Start with one plate
 
