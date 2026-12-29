@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="510" viewBox="0 0 1000 510" role="img" aria-labelledby="t d">
+<title id="t">What keeps the short pod on the brush case?</title>
+<desc id="d">At mid-height the T is wider than the slot opening. In the side section, the slot roof sits on the rail and the tall lid leaves only half a millimetre of upward travel.</desc>
+<defs>
+ <marker id="end" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#cb5729" d="M0 0 8 4 0 8Z"/></marker>
+ <style>text{font-family:Arial,sans-serif;fill:#173c48;font-size:19px} .head{font-size:23px;font-weight:bold}.hint{font-size:16px;fill:#48646c}.dim{font-size:17px;font-weight:bold}.lead{stroke:#254650;stroke-width:1.55;fill:none} .arrow{stroke:#cb5729;stroke-width:3.2;marker-end:url(#end);fill:none}</style>
+</defs>
+<rect width="100%" height="100%" rx="14" fill="#f3f6f5"/>
+<text class="head" x="30" y="43">Looking down the rail</text><text class="head" x="529" y="43">Side cut at the stop</text>
+<text class="hint" x="30" y="72">The slot is open at the bottom.</text><text class="hint" x="529" y="72">The short pod slides down from above.</text>
+<path stroke="#b3c7c7" d="M494 26V465"/>
+<!-- Mid-height cross-section. 26 pixels per mm. Rounded edges simplified. -->
+<g transform="translate(-381 257) scale(26 -26)">
+ <path d="M16 1.9H26.4V4.25H28.5V-4.25H26.4V-1.9H16Z" fill="#1e5d75"/>
+ <path d="M32.4 6.3H24.7V2.16H26.14V4.51H28.76V-4.51H26.14V-2.16H24.7V-6.3H32.4Z" fill="#7ab3bc"/>
+</g>
+<text x="35" y="125" class="dim">8.50 mm head</text>
+<path class="lead" d="M174 122H231L315 160"/>
+<text x="36" y="161">Brush case</text><path class="lead" d="M102 172V206"/>
+<text x="39" y="357" class="dim">4.32 mm opening</text><path class="lead" d="M220 352H242L273 312"/>
+<path class="arrow" d="M401 257H472"/>
+<text x="32" y="391">The lips stop a side pull.</text>
+<text x="32" y="454">Allow 0.26 mm per side for the slide.</text>
+<!-- Side cut, x=24.3 to 28.5, 28 px per mm horizontally and vertically. -->
+<g transform="translate(-39 3040) scale(28 -28)">
+ <path fill="#1e5d75" d="M20.5 105.2H23.2V103H24.3V98H28.5V94H20.5Z"/>
+ <path fill="#7ab3bc" d="M24.7 98H28.76V94H34V102.5H24.7Z"/>
+ <path fill="#478c9c" d="M23.5 105.2H26.4V103.3L26.1 103H24.1L23.5 103.6Z"/>
+</g>
+<g fill="none" stroke="#173c48" stroke-width="1.1"><path d="M689 156H827M689 170H827"/></g>
+<text x="741" y="117" class="dim">Tall lid</text><path class="lead" d="M729 111H702L678 123"/>
+<text x="838" y="146" class="dim">0.50 mm play</text>
+<path class="arrow" d="M821 264V180"/>
+<text x="715" y="287" class="dim">Short pod</text>
+<text x="804" y="371" class="dim">Slot roof</text><path class="lead" d="M796 365L742 319L713 297"/>
+<text x="529" y="448">Unscrew the tall lid before lifting the short pod.</text>
+<text x="529" y="474" class="hint">Keep hold of the narrow base as the lid comes off.</text>
+<text x="30" y="484" class="hint">Schematic sections in mm. Corner rounds omitted.</text>
+</svg>
