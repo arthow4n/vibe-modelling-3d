@@ -5,7 +5,7 @@ import {fixedSurface} from '../../examples/fit/hand-clearance.mjs'
 import {follow,materialPoint,pad,witness} from '../../examples/fit/action.mjs'
 import {world} from '../../examples/fit/trace.mjs'
 import {prepare,travel} from '../../docs/objects/sunglasses-motion.mjs'
-import {actions,position,product} from '../../docs/objects/sunglasses-use.mjs'
+import {actions,position,product,range} from '../../docs/objects/sunglasses-use.mjs'
 import {support} from '../../docs/objects/sunglasses-grips.mjs'
 import {rested} from '../../docs/objects/shades.mjs'
 import {interfaces} from './interfaces.mjs'
@@ -33,12 +33,13 @@ const contact=(digit,region,palmar=2,alignment=.55,gap=.20)=>({digit,region,palm
 export function rules(kind,step,m){
   const slide=kind==='slide',opening=step==='open'
   const hold={
-    actor:'Support',object:slide?'well':'cradle',opposition:-.9,
-    pads:[contact('thumb',([x,y,z],n)=>x<0&&y<=(slide?-51:-41)&&z<32&&n[1]>.9,1,.4,.26),
+    actor:'Support',object:slide?'well':'cradle',opposition:-.9,travelError:.01,
+    pads:[contact('thumb',([x,y,z],n)=>x<0&&n[1]>.9&&
+            (slide?y<=-41.9&&z>4&&z<14:y<=-41&&z<32),slide?2:1,slide?.5:.4,.26),
           contact('index',([,y],n)=>y>41&&n[1]<-.9,3,.8,.26)]
   }
   const spec={label:kind+' '+step,route:'#'+kind+'&view='+step,
-    actor:'Right hand',start:0,end:100,neighbourGap:.26,support:hold}
+    actor:'Right hand',...range(kind,step),neighbourGap:.26,support:hold}
   if(step==='take'||step==='return')return {...spec,
     acquire:step==='take'?40:0,release:step==='take'?100:60,
     object:'rim',reference:world(rested(),'rim'),travelError:.01,opposition:-.9,
@@ -66,7 +67,7 @@ export function rules(kind,step,m){
 // The index joins the left flank as a lateral guide during the turn.
 // It cannot do the thumb's work. Test both separately in the same scene.
 function guide(){
-  let last
+  let last,tick
   return (pose,reference,at)=>{
     if(at<43||at>77)return
     const label='guide at '+at,{h,skin}=pose.actor('Right hand')
@@ -78,6 +79,10 @@ function guide(){
     }})
     const now={skin,object,hit}
     if(last)follow(label,last,now,{travelError:.35})
+    if(Number.isInteger(at)){
+      if(tick&&tick!==last)follow(label,tick,now,{travelError:.35})
+      tick=now
+    }
     last=now
   }
 }
@@ -88,17 +93,25 @@ export function exercise(action,kinds=['wrap','slide']){
     const check=interfaces(m,kind),flank=guide()
     const seq=Object.keys(actions)
     for(const step of seq){
-      const spec=rules(kind,step,m),tick=action(spec)
-      for(let at=0;at<=100;at++){
+      const spec=rules(kind,step,m)
+      function frame(at){
         const {parts}=product(m,kind,step,at)
-        const {right,t,lift}=position(kind,step,at)
+        const {right}=position(kind,step,at)
+        return {at,parts,hands:{'Support':left,'Right hand':right}}
+      }
+      function inspect(pose,at){
+        if(kind==='wrap'&&step==='open')flank(pose,m.face,at)
+        const {t,lift}=position(kind,step,at)
+        check(pose,t,lift)
+      }
+      const tick=action({...spec,frame,inspect})
+      for(let at=spec.start;at<=spec.end;at++){
+        const {t}=position(kind,step,at)
         if(step==='open'&&(kind==='wrap'||at<=45||at>=87))
           assert.equal(position(kind,'close',100-at).t,t)
-        if(step==='return')assert.deepEqual(position(kind,'take',100-at),position(kind,step,at))
+        if(step==='return'&&at<=100)assert.deepEqual(position(kind,'take',100-at),position(kind,step,at))
         if(step==='open'&&at===100)assert.equal(t,kind==='slide'?travel:1)
-        const {pose}=tick({at,parts,hands:{'Support':left,'Right hand':right}})
-        if(kind==='wrap'&&step==='open')flank(pose,m.face,at)
-        check(pose,t,lift)
+        tick(frame(at))
       }
     }
   }
@@ -106,7 +119,20 @@ export function exercise(action,kinds=['wrap','slide']){
 
 export const review={
   page:'docs/reviews/sunglasses-carry.html',
-  assets:[asset('wrap'),asset('slide'),'model/sunglasses_wrap/observe.py',
-          'model/sunglasses_wrap/notes/recordings/sources.json'],
-  step:{degrees:12,mm:26},comparisons,exercise
+  tasks:['wrap','slide'].map(kind=>({
+    actions:Object.keys(actions).map(step=>kind+' '+step),
+    record:'model/sunglasses_wrap/notes/comparison.md',
+    chosen:kind==='wrap'?'Guide and lift clear':'Low brace and two pushes',
+    alternative:kind==='wrap'?'Direct reach across the shield':'High brace and two pushes'
+  })),
+  assets:[asset('wrap'),asset('slide'),'model/sunglasses_wrap/observe.py','examples/fit/recordings.py',
+          'model/sunglasses_slide/effort.py','model/sunglasses_slide/sites.mjs',
+          'model/sunglasses_slide/notes/handling.md','physical_analysis/statics.py',
+          'model/sunglasses_slide/beds.json','model/sunglasses_wrap/beds.json',
+          ...['high-grip','high-under','low-grip','low-under'].map(
+            file=>'model/sunglasses_slide/notes/'+file+'.webp'),
+          'docs/objects/webxr-license.txt','docs/objects/myosim-license.txt',
+          ...['sources.json','ATTRIBUTION.md','LICENSE'].map(
+            file=>'model/sunglasses_wrap/notes/recordings/'+file)],
+  step:{degrees:5,mm:6,surface:4},comparisons,exercise
 }

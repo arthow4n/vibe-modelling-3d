@@ -87,9 +87,9 @@ function detachable() {
   ],'Retired for bulk · Posed hands')
 }
 
-function carry(page) {
+function carry(page,range) {
   const slide=page==='slide'
-  const move=(id,title,cues)=>action(id,title,{page,view:id},0,cues)
+  const move=(id,title,cues)=>action(id,title,{page,view:id},range(page,id).start,cues)
   return use('Sunglasses · '+(slide?'Sliding roof':'Wraparound'),[
     move('open',slide?'Slide the roof back':'Peel the front open',slide?[
       [45,4,'Cradle the base in your left hand. Push the far slope of the near groove with your right thumb.'],
@@ -103,12 +103,16 @@ function carry(page) {
       [100,4,'Let your index finger clear first. Follow the bar up with your thumb. Check that the cover stays up on its own.']
     ]),
     move('take','Lift out the glasses',[
-      [40,3.5,'Hold the base level. Pinch the upper rim near the bridge, clear of the lenses.'],
+      [0,2,slide?'Release the edge. Bring your open hand towards the upper rim.':
+        'Leave the loop upright. Lift your fingers over the shield and reach towards the rim.'],
+      [40,1.5,'Hold the base level. Pinch the upper rim near the bridge, clear of the lenses.'],
       [100,3.5,'Lift straight up until both folded arms clear the sides.']
     ]),
     move('return','Put the glasses back',[
       [60,4,'Lower the frame with the folded arms at the back. Let the rims rest on the lining.'],
-      [100,3,'Release the rim. Check that the arms sit below the lip.']
+      [100,1.5,'Release the rim. Check that the arms sit below the lip.'],
+      [range(page,'return').end,1.5,slide?'Open your fingers and reach across to the far edge.':
+        'Lift your fingers clear of the upright shield before reaching for the loop.']
     ]),
     move('close',slide?'Slide the roof shut':'Fasten the loop',slide?[
       [60,3.5,'Push the far edge towards you with your middle finger. Keep the pressure level.'],
@@ -144,6 +148,7 @@ function pods(brush) {
     [560,9,'Relax your fingers and reach back between strokes. Six turns of 60° free the thread.'],
     [660,3.5,'Lift the lid straight up. Keep hold of the base.']
   ])
+  if(!brush)turn.notice='Part inspection only · The short-lid regrip fails the shoulder check'
   return use('Screw-top pods · '+(brush?'Toothbrush':'Toothpaste'),[
     turn,
     action(item,brush?'Take the brush':'Take the tube',{page:'pods',do:item},-40,[
@@ -236,7 +241,7 @@ export function guides(source,page,params,options=params) {
     case 'pixel-pocket':return [withPhotoHand(broadPlate(source.last),
       left||page==='hold'&&params.get('variant')==='1',{variant:1})]
     case 'pixel-grip':return [detachable()]
-    case 'sunglasses-carry':return page==='printed'?[]:[carry(page)]
+    case 'sunglasses-carry':return page==='printed'?[]:[carry(page,source.range)]
     case 'sunglasses-shell':return [twoThumb()]
     case 'dental-pods':return [pods(true),pods(false)]
     case 'dental-wrap':return [frontOpening()]

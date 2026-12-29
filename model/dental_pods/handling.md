@@ -14,6 +14,11 @@ finished case. For separate access, start with the 27 g thread and slide.
 
 ## Two pods
 
+**Do not copy the short-lid regrip in the older viewer.** The local
+clearance check below passed. Connecting the forearms to one person
+failed. [See the recorded turns, the failed step and alternatives
+with both arms attached](notes/turn.md).
+
 Brace the **narrow** body, even to undo the wider lid. Its lid stops the
 other body sliding up the rail. With the tall lid off, either support the
 narrow body or separate the two. Put each loose cover somewhere dry.

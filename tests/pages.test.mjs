@@ -116,19 +116,44 @@ test('Pages requires a fresh staged report for a new hand review, even in a spar
   const report='docs/checks/bracket.json', mesh='docs/objects/frame.json'
   const proof='model/bracket/proof.md', image='model/bracket/trial.webp'
   const records=[proof,image,'model/bracket/frame.jpg']
-  for(const f of [adapter,mesh,...records])write(f,f)
-  for(const f of ['arm.py','check.py','review.mjs','comparison.py','coordination.py','coordination.json'])
+  const balance='physical_analysis/statics.py'
+  for(const f of [adapter,mesh,balance,...records])write(f,f)
+  for(const f of ['arm.py','check.py','trajectory.py','review.mjs','comparison.py','coordination.py','coordination.json'])
     write('examples/fit/'+f,f)
   run('git','add','.')
   const blobs=Object.fromEntries(run('git','ls-files','-s').toString().trim().split('\n')
     .map(line=>line.split(/[\t ]/)).map(([,id,,file])=>[file,id]))
-  const results={fold:{poses:12,moves:5,native:{poses:24,bodyGap:14},views:[{file:image}]}}
-  const proofData={page,adapter,assets:[mesh],records,results,blobs}
+  const measure={joint:'deviation',degrees:1,at:4,stop:'high'}
+  const nearest={arm:measure,wrist:measure,index:measure,thumb:measure}
+  const results={fold:{poses:28,moves:10,side:'r',digits:['index'],
+    support:{actor:'bracing',side:'l',digits:['thumb','index'],maxSlip:.001,travelError:.01},
+    native:{poses:56,bodyGap:14,loadedWrist:[{nearest}],supportLimits:nearest,
+    coordination:{r:{flagged:0}}},views:[{file:image,record:proof}],
+    refinement:{extra:16,maxSurfaceStep:2}}}
+  const tasks=[{actions:['fold'],record:proof,chosen:'Palm',alternative:'Thumb',posture:{r:{wristMM:42}}}]
+  const proofData={page,adapter,assets:[mesh,balance],records,results,blobs,step:{surface:3},tasks}
   const fold={route:'#fold',start:-2,end:9,digest:'f'.repeat(64)}
   for(const controls of [undefined,{fold:{...fold,end:8}},{missing:fold}]){
     write(report,JSON.stringify({...proofData,controls}))
     run('git','add',report)
     assert.throws(()=>build('--check'),/public control coverage/)
+  }
+  for(const bad of [[],[...tasks,...tasks],[{...tasks[0],posture:{}}]]){
+    write(report,JSON.stringify({...proofData,controls:{fold},tasks:bad}))
+    run('git','add',report)
+    assert.throws(()=>build('--check'),/Incomplete task comparison/)
+  }
+  const native=results.fold.native
+  for(const maxSlip of [undefined,-.1,.1]){
+    const support={...results.fold.support,maxSlip}
+    write(report,JSON.stringify({...proofData,controls:{fold},results:{fold:{...results.fold,support}}}))
+    run('git','add',report)
+    assert.throws(()=>build('--check'),/Incomplete task comparison/)
+  }
+  for(const bad of [{...native,supportLimits:undefined},{...native,loadedWrist:[{nearest:{wrist:measure}}]}]){
+    write(report,JSON.stringify({...proofData,controls:{fold},results:{fold:{...results.fold,native:bad}}}))
+    run('git','add',report)
+    assert.throws(()=>build('--check'),/Incomplete task comparison/)
   }
   write(report,JSON.stringify({...proofData,controls:{fold}}))
   run('git','add',report)
@@ -139,7 +164,7 @@ test('Pages requires a fresh staged report for a new hand review, even in a spar
   assert.throws(()=>build('--check'),/Missing guided control coverage/)
   write(page,manual)
   run('git','add',page)
-  for(const file of [grip,mesh,adapter,proof,image,records[2],'examples/fit/arm.py']){
+  for(const file of [grip,mesh,adapter,proof,image,records[2],balance,'examples/fit/arm.py','examples/fit/trajectory.py']){
     const old=readFileSync(join(cwd,file),'utf8')
     write(file,old+'\n')
     build('--check')

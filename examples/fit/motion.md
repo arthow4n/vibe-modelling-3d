@@ -6,6 +6,7 @@ each moving piece. If you have to read the intended answer to see it,
 open the palm side and the view along the joint. Then measure it.
 
 [How an opening survived the old checks](../../model/sunglasses_wrap/notes/grip.md) ·
+[Four ways to turn a screw cap](../../model/dental_pods/notes/turn.md) ·
 [A press and three lifts](../../model/dental_cup/action.mjs) ·
 [Tests that break the grip](../../tests/action.test.mjs) ·
 [The same release with and without gravity](../../tests/test_hinge_release.py)
@@ -87,6 +88,46 @@ grasp location and end posture interacted differently for familiar
 objects. These observations guide comparisons. None supplies a universal
 cutoff for the owner's grip.
 
+### Change one thing at a time
+
+In the [short-lid trial](../../model/dental_pods/notes/turn.md), local
+pad contact survived a motion that required impossible shoulder spacing
+on the model. Attaching the arms fixed that problem but left a large
+excursion each time the fingers came off the cap. To find out whether
+the excursion helped, keep the same work and compare the resets.
+
+1. Choose matching events from **recorded** views. Reserve a repetition
+   or a different technique for comparison. [Verify the source files](recordings.py)
+   and decode the camera data separately from any hand estimate.
+   [describe](regrip.py) measures hand rotation, tip gap and reset
+   displacement at the first grip, end of turn, release and new grip.
+   Track the base too. Compare the palm frames relative to each other.
+   Equal turns can add or cancel. Pick the same event in each trial,
+   such as fingers open halfway round the return. Counting samples
+   gives a different answer if one part of the path needed finer steps.
+2. Hold the object, motion under load and support fixed. Compare the
+   complete path with a local reset. [same_purchases](regrip.py)
+   checks that the two runs retain both sets of loaded landmarks. Check
+   the part states separately. Try a shorter stroke as a further option,
+   this time counting the extra grips.
+3. Compare the [whole trajectories](trajectory.py). Which wrist works
+   near a stop when precision is needed? Which hand carries the reaction
+   while the other moves? What would justify a longer path, such as
+   clearance or visibility? Keep feasible alternatives when the answer
+   depends on unknown loads. [Moving the slide support](../../model/sunglasses_slide/notes/handling.md#which-slide-grip-costs-less-to-hold)
+   helped the last push but cost more wrist bend and more effort on
+   closure in the calculation.
+4. Try [sharing a turn](../../model/dental_pods/notes/turn.md#what-if-both-hands-turn)
+   if the object can move. For a separate study of a vertical turn held
+   in air, [sharedTurn](carried.mjs) checks the mechanism in the moving
+   base frame. The same distal skin of both supporting digits must stay
+   with the base, including during resets. Supply all carried solids,
+   world joint tracks, a vertical pivot, step limit in radians and
+   allowed movement in mm. [Replay](check.py) both arms in the fixed
+   world setup and inspect the rendered turn. A counter, nearby wall,
+   rolling grip or changed support needs its own treatment. This study
+   alone cannot certify a public review.
+
 ## Generate a candidate under constraints
 
 1. Define one [Setup](arm.py) for the action, in mm and radians. Locate
@@ -112,8 +153,12 @@ cutoff for the owner's grip.
    while solving for the arm. To compare work heights, pass a different
    `new_setup`, an explicit `clearance` in mm and a zero translation.
    Refit both arms and test the approach and finish as well as the grip.
-   For rolling or regripping, solve the new
-   targets. `jointPath` interpolates uniformly spaced angles. Break it
+   For a turn, use `fit_wrist` with the target wrist position and basis.
+   For a legacy pose with a known forearm orientation, [separation](shoulders.py)
+   can rule out incompatible shoulders before fitting. A positive
+   reach still needs a complete replay. For unoccupied fingers, try a
+   [conditional flexion seed](coordination.md#propose-a-shape-before-testing-it).
+   `jointPath` interpolates uniformly spaced angles. Break it
    at mechanism changes, inspect its extrema and test the actual in-between
    frames. Reaching the end from an arbitrary pose says nothing about
    getting in from the side.
@@ -145,18 +190,33 @@ as the interactive view. Keep the test outside the viewer.
 
 - Set `page` to the repository path of the HTML. List fetched meshes,
   motion files and any other non-imported inputs in `assets`. List
-  `step.mm` and `step.degrees`, the maximum travel of the elbow or a
-  hand origin and the largest independent joint change allowed between
-  **adjacent samples**. Choose these for the scale of the action. Subdivide
-  near narrow clearances. These limits say nothing about speed.
+  `step.mm`, `step.degrees` and `step.surface`. These bound, respectively,
+  the largest movement of an elbow or hand joint origin, the largest
+  independent joint change and the largest movement of a displayed vertex
+  in mm between **adjacent samples**. Choose these for the scale of the
+  action. They say nothing about speed.
 - Give each motion a local navigation link in `nav` or `.product`.
   Use its fragment as `spec.route`, e.g. `#wrap&view=open`. Match
   `start` and `end` to the visible integer slider. In `exercise(action)`
   call `const tick = action(spec)` once per route. Describe changes of
-  ownership within the route. Call `tick({at,parts,hands})` through its
-  entire range. For `support` use `{object,level}` on a counter or
-  `{object,actor,pads,opposition}` for a bracing hand. Both the stationary
-  base and the reaction contacts are tested afresh. Set `followers` to
+  ownership within the route. Provide `spec.frame(at)` returning
+  `{at,parts,hands}` from the same pose function as the page. Call
+  `tick(spec.frame(at))` at every integer. The [runner](refine.mjs)
+  also calls it at halves, quarters near changes of grip and finer
+  subdivisions where motion exceeds the chosen limits. Put additional
+  joint and obstacle checks in `spec.inspect(pose, at)` so they run on
+  those poses too. Preserve the order of corresponding vertices.
+  Check relative travel over both the original slider interval and
+  each subdivision. Splitting a step should never buy more slip.
+  Apply that rule to any extra guide contact in `inspect` too.
+  For `support` use `{object,level}` on a counter or
+  `{object,actor,pads,opposition,travelError}` for a bracing hand. For
+  this fixed grip, specify allowable drift since **first contact** in
+  mm. Check the same skin and object material as well as the current
+  gap. A hand sliding along a straight wall can keep the same gap.
+  A deliberate rolling or sliding support needs its own motion and
+  force check. Both the stationary base and the reaction contacts
+  are tested afresh. Set `followers` to
   the names of pieces that move with the driver. Unexpected motion or
   motion when the driver stops fails. Verify the actual joints, stops,
   coupled travel and any [passive handoff](../../tests/test_hinge_release.py)
@@ -183,6 +243,15 @@ as the interactive view. Keep the test outside the viewer.
   Identify the held-out comparison, disagreement, strategy decision
   and unresolved phases in the text. Do not imply an exact match when
   the person operated a different object.
+- Declare `tasks` as an array of `{actions, record, chosen, alternative}`.
+  List action labels in actual playback order. Put the two strategy
+  names in the first column of a table in the same record as the
+  recordings (rows begin with `| Name |`). Show the evidence, tradeoff
+  and decision for each. Include a paired view with the hand free when
+  moving between purchases. Follow the [case example](../../model/sunglasses_slide/action.mjs).
+  Use one task for each whole playback, or one per independent action
+  when there is no connected sequence. Splitting the tabs of an actual
+  sequence to omit its hand changes is a failed review.
 
 Use Node with Playwright and Chromium as for the sketch checks. Set
 `CHROMIUM_PATH` for a custom executable. Run from the root, replacing
@@ -197,15 +266,46 @@ The [browser check](controls.mjs) walks the local review in Chromium.
 It operates each slider, compares the parts actually painted by the
 viewer at **every** setting with the offline parts (including shifts,
 faces and points rounded to 0.0001 mm) and tests the view switches,
-jumps and start of playback. For a guided review it also seeks through
-each timeline at the sharing interval of 0.01 seconds. Every guided
-action must visit the same poses in order as the manual control. A
-missing action, shortened range or substituted grip fails. For a different control or viewer, extend
-the walk and [test the failure](../../tests/controls.test.mjs) first.
+jumps and every pose during an individual Replay. For a sequence, use a
+`#sequence` button with `aria-pressed` during play and a current
+`nav a[aria-current="step"]`. The check follows every actual canvas
+paint during that run. Skipping a pose, a hand appearing at a join or
+changing the declared order fails. When there is a separate guided
+player (`#playUse`), the walk also seeks its `#useTime` slider at
+0.01 s intervals. Each new shared route and step must paint the
+corresponding parts. Both sequences must include the free reach
+and withdrawal. The check then plays the guide and compares every
+paint with the pose at the displayed time. A slow device can skip
+timestamps, but a different grip or a missing endpoint fails.
+Check exported video, captions and device timing separately.
+For a different control or viewer,
+extend the walk and [test the failure](../../tests/controls.test.mjs) first.
 
 The [runner](review.mjs) renders those steps from the checked parts. The
-[replay](check.py) runs the native arm and reports coordination flags for
-review. Inspect the paired views yourself, including the other side and
+[replay](check.py) joins the native tracks and requires the same body
+and joint angles at each boundary. Each `loadedWrist` lists forearm
+rotation, wrist deviation and flexion in degrees at acquisition and
+release. Its three peak angles can occur at different settings. Inspect
+the listed `at` positions under the expected load.
+
+`nearest` reports the smallest remaining angle in degrees to a native
+stop within each purchase. It separates the shoulder and elbow, the
+forearm and wrist, and each credited digit. `supportLimits` checks the
+other hand for the whole action, **including the interval between
+pushes**. The imported model has asymmetric limits and coupled angles.
+The largest absolute angle may have more room left than a smaller
+one in the other direction. A straight finger can have zero room left
+in extension. A wrist can have room in isolation but no way to use
+it without breaking contact. Try an alternative at the decisive load
+and check the neighbors, force balance and next action again. These
+angles cannot establish pain, dexterity or a safe effort.
+
+Whole-task paths
+include the free motion. A coordination flag pauses publication for
+review. Refit or record the exact flagged action, side, peak setting
+and count printed by the check with the reason for retaining it.
+This cannot waive a physical failure. Inspect the paired views yourself,
+including the other side and
 the release. A valid link cannot tell you if a frame shows a real person,
 if the camera hides a finger or if the posture makes sense for the next
 operation. Record what you actually saw. Re-run after edits.
@@ -277,6 +377,20 @@ Declare which movements are prescribed, including any spring or gravity
 phase. Refine near a small margin. Report the sample spacing and a known
 miss. A distance check at isolated frames cannot establish continuous
 contact, real grip strength, comfort or dynamic stability.
+
+### When a secure grip might pinch
+
+Keep the same acting load and compare the reactions on two different
+grips. After checking the directions and total squeeze, give each
+eligible [object patch](contact.mjs) to one pad only. Pass its area to
+[`equilibrium`](../../physical_analysis/statics.py) in `areas_mm2` to
+minimise peak normal pressure while balancing moments. Vary allowable
+closure, friction, sampling and load. Test the direction of a hook or
+push independently. The [controls](../../tests/test_grip_pressure.py)
+include a load outside two pads and a hook that needs the slope beside
+its nearest contact. On the [sliding roof](../../model/sunglasses_slide/notes/handling.md#could-the-load-spread-out)
+the grip requiring less force on closure gave a **higher** ideal peak.
+Keep both questions open until someone tests the contact under load.
 
 ## Why combine these checks?
 

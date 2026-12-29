@@ -165,6 +165,7 @@ function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
   const hit = onDraw ? {} : null
   const context = canvas.getContext('2d')
   function render(moving=false) {
+    request=undefined
     if (!parts.length || canvas.hidden) return
     const scale = moving ? .72 : Math.min(1.7,window.devicePixelRatio || 1)
     const width = Math.min(1550,Math.round((canvas.clientWidth||660)*scale))
@@ -175,6 +176,7 @@ function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
     paints.set(canvas,{parts,angle:[azimuth,tilt,zoom]})
     poster.hidden=true
     onDraw?.()
+    canvas.dispatchEvent(new Event('orbitpaint'))
   }
   function draw() {
     awaitingStill=false
@@ -284,7 +286,12 @@ function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
   function pick(clientX,clientY) {
     if (!hit) return
     awaitingStill=false
-    if (!poster.hidden) render()
+    // A tap can follow a turn or slider move before the next paint.
+    // Read the depth and part IDs for the pose the link will share.
+    if (!poster.hidden||request!==undefined) {
+      cancelAnimationFrame(request)
+      render()
+    }
     const box=canvas.getBoundingClientRect()
     return sample(hit,parts,(clientX-box.left)/box.width,(clientY-box.top)/box.height)
   }

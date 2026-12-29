@@ -56,6 +56,83 @@ test('product walkthroughs',{skip},async t=>{
     }
   })
 
+  await t.test('both ends of a sunglasses handoff stay on the same surface through Inspect and sharing',async t=>{
+    for(const [kind,take,back] of [['wrap',-30,120],['slide',-11,118]]){
+      const tab=await visit(t,'sunglasses-carry','#'+kind+'&play=use',phone)
+      const pose=async()=>{
+        await settle(tab)
+        return tab.evaluate(async()=>{
+          const {lastPaint}=await import(new URL('../objects/orbit.mjs',location.href))
+          const {angle,parts}=lastPaint(document.querySelector('canvas'))
+          return {angle:angle.map(v=>+v.toFixed(5)),parts:parts.map(({name,mesh,shift})=>[name,shift,mesh.points[0],mesh.points.at(-1)])}
+        })
+      }
+      for(const [view,time,at,value] of [['take','14.97',take,'To the rim'],['return','27.23',back,'To the cover']]){
+        await tab.locator('#useTime').fill(time)
+        const guided=await pose()
+        assert.equal(await tab.innerText('#useReading'),value)
+        await tab.tap('#mark')
+        await tab.locator('#useScreen canvas').tap()
+        await tab.locator('#pin').waitFor()
+        await tab.tap('#share')
+        await tab.getByText('View copied.',{exact:false}).waitFor()
+        const text=await tab.evaluate(()=>navigator.clipboard.readText())
+        const hash=new URL(text.split('\n').at(-1)).hash
+        assert.ok(hash.startsWith('#'+kind+'&view='+view+'&at='+at+'&play=use&time='+time+'&eye='))
+        assert.match(hash,/&mark=/)
+        await tab.reload()
+        await tab.locator('#useScreen #pin').waitFor()
+        assert.deepEqual(await pose(),guided)
+        await tab.tap('#inspectUse')
+        await tab.locator('#stroke').waitFor()
+        assert.equal(await tab.inputValue('#stroke'),String(at))
+        assert.equal(await tab.innerText('#amount'),value)
+        assert.deepEqual(await pose(),guided)
+        await tab.tap('#playUse')
+        await tab.locator('#useScreen #pin').waitFor()
+        assert.equal(await tab.inputValue('#useTime'),time)
+        await tab.tap('#mark')
+      }
+    }
+  })
+
+  await t.test('a camera link shared before the reach was added still opens on its saved pose',async t=>{
+    const hash='#wrap&view=take&at=0&play=use&time=14&eye=-0.26429%2C0.26287%2C0.6'
+    const tab=await visit(t,'sunglasses-carry',hash)
+    assert.equal(await tab.innerText('#useReading'),'Reach')
+    await tab.click('#inspectUse')
+    await tab.locator('#stroke').waitFor()
+    assert.equal(await tab.inputValue('#stroke'),'0')
+    assert.match(tab.url(),/eye=-0.26429%2C0.26287%2C0.6/)
+  })
+
+  await t.test('a tap during a queued turn uses the new camera for both inspection and the guide',async t=>{
+    for(const [kind,at,eye,time] of [
+      ['slide',45,'-0.56828%2C0.49758%2C1.16228',3.99],
+      ['wrap',46,'-0.26429%2C0.26287%2C0.6',6.99]
+    ])for(const guide of ['', '&play=use&time='+time]){
+      const hash='#'+kind+'&view=open&at='+at+'&eye='+eye+guide
+      const tab=await visit(t,'sunglasses-carry',hash,phone)
+      const canvas=tab.locator('canvas:visible').first()
+      await canvas.press('ArrowRight')
+      await settle(tab)
+      await tab.tap('#mark')
+      await canvas.tap()
+      const expected=await tab.innerText('#message')
+      assert.match(expected,/Marked /)
+      await tab.tap('#mark')
+      await canvas.press('ArrowLeft')
+      await settle(tab)
+      await tab.tap('#mark')
+      // Queue the identical turn just before the pick handler, in the same event.
+      await canvas.evaluate(el=>el.addEventListener('pointerup',()=>{
+        el.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}))
+      },{capture:true,once:true}))
+      await canvas.tap()
+      assert.equal(await tab.innerText('#message'),expected)
+    }
+  })
+
   await t.test('a slow playback tick shows the pose on the slider immediately',async t=>{
     for(const [name,hash,run,slider] of [
       ['sunglasses-carry','#slide&view=open&at=45','run','stroke'],

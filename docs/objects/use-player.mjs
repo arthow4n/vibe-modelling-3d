@@ -125,7 +125,8 @@ export function usePlayer({source,view,link,keepAngle}) {
     time=Math.max(0,Math.min(plan.duration,value))
     // Sample at the precision we can share, without rounding away part
     // of each animation tick at slower playback speeds.
-    const shot=plan.sample(+time.toFixed(2))
+    const sampleTime=+time.toFixed(2)
+    const shot=plan.sample(sampleTime)
     const changed=frame?.cue!==shot.cue
     if(changed||shot.at!==frame.at){
       if(!initial)view.setMark(null)
@@ -151,7 +152,7 @@ export function usePlayer({source,view,link,keepAngle}) {
       }
       frame=shot
     }
-    slider.value=time
+    slider.value=sampleTime
     readTime()
     state()
   }
@@ -206,6 +207,21 @@ export function usePlayer({source,view,link,keepAngle}) {
     // The ordered list can extend below the model on a phone.
     if($('useScreen').getBoundingClientRect().top<0)window.scrollTo(0,0)
   }
+  function savedTime(params){
+    const t=Number(params.get('time'))
+    if(!Number.isFinite(t))return 0
+    // Older shared poses used the whole chapter for the lift or drop.
+    // Keep an explicit camera and mark on the saved frame after adding the reaches.
+    if(model.id!=='sunglasses-carry'||!params.has('time')||!params.has('eye')||!params.has('at'))return t
+    const view=params.get('view'),at=Number(params.get('at'))
+    const shot=plan.sample(t)
+    if(!['take','return'].includes(view)||shot.step.id!==view||shot.at===at)return t
+    const start=plan.chapters[shot.index],end=plan.chapters[shot.index+1]??plan.duration
+    for(let i=Math.round(start*100);i<Math.round(end*100);i++){
+      if(plan.sample(i/100).at===at)return i/100
+    }
+    return t
+  }
   function enter(params,camera){
     only=guide.steps.find(s=>s.id===params.get('action'))?.id
     plan=sequence(guide,only)
@@ -241,8 +257,7 @@ export function usePlayer({source,view,link,keepAngle}) {
       mark.style.left=t/plan.duration*100+'%'
       return mark
     }))
-    const at=Number(params.get('time'))
-    paint(Number.isFinite(at)?at:0,{camera,initial:true})
+    paint(savedTime(params),{camera,initial:true})
     window.scrollTo(0,0)
     toggle.focus({preventScroll:true})
     if(!params.has('time')&&!params.has('sketch')&&!params.has('mark')&&

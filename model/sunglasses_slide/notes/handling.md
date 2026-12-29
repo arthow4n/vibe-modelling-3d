@@ -116,8 +116,10 @@ the thumb rode the near edge of the moving roof. It missed the intended
 groove by about 17 mm. [Open the same view at 36.2 mm](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=open&at=45&eye=-0.56828%2C0.49758%2C1.16228)
 and [compare the new contact sequence with recorded hands](../../sunglasses_wrap/notes/comparison.md).
 
-The [hand check](../action.mjs) follows all 101 displayed positions per
-action. The left thumb and index oppose one another on the base. The
+The [hand check](../action.mjs) follows the whole sequence, including
+the reach from one grip to the next. The left thumb and index oppose
+one another on the base. On the slide the thumb now braces the straight
+front wall, about 7 mm up, instead of the high lip. The
 right thumb opens the cover. An index guides the wrap on steps 43–77.
 On the slide the thumb lifts off between 64 and 75. For closure the
 index pushes the wrap and the middle finger pushes the slide. Both
@@ -131,18 +133,25 @@ The [surface test](../../../examples/fit/trace.mjs) follows the same
 material on each side between poses. Allow up to 0.01 mm of relative
 travel per step for pickup, 0.025 for the opening thumb and slide
 return, 0.35 for the side guide and 1.6 for the rolling index during
-wrap closure. The nearest sampled lens gap at the pinch is now
+wrap closure. For the fixed support, compare each pad with its **first**
+purchase throughout, allowing 0.01 mm drift. In a [trial](../../../tests/refine.test.mjs)
+at the 72 mm pause, moving the left wrist 5 mm along the wall still
+passed the pad, posture and clearance checks. The gap stayed at about
+0.20 mm. Following the pad against the wall catches the slide.
+
+The nearest sampled lens gap at the pinch is now
 **0.88 mm** in both. Even the 0.90 mm force calculation below could
 involve some lens contact under load. Keep that uncertainty in mind.
 
 The [eight replays](../../../docs/checks/sunglasses-carry.json) cover
-808 displayed states. The smallest gap between a native hand or arm
-shape and the product is only **0.006 mm** during wrap closure. Steps
-on the wrap reach 9.23° at a joint and 22.98 mm at a tracked point.
-Positive samples give little assurance between them. The right fingers
-also trip the [coordination screen](../../../examples/fit/coordination.md)
-at 28 of 101 steps opening the wrap and 22 closing it. Watch the free
-fingers and the high reach when trying the strip.
+966 displayed states and 1,244 intermediate poses. The largest movement
+of a displayed vertex between samples is under 4 mm. The smallest gap
+between a native hand or arm shape and the product is only **0.028 mm**
+during wrap closure. The [old path](../../sunglasses_wrap/notes/grip.md#between-the-slider-settings)
+passed every slider setting and still crossed the loop between them.
+The revised path stays below the [finger review threshold](../../../examples/fit/coordination.md)
+at these samples. Watch the free fingers and high reach on a real strip.
+Even these closer samples can miss contact changes.
 
 The [contact balance](../effort.py) uses [nearby points](../sites.mjs) on
 the displayed surfaces and balances forces and moments. Assume that skin
@@ -156,9 +165,9 @@ can choose different forces and points for different scenarios.
 
 | Example hold | Slide | Wrap |
 | --- | ---: | ---: |
-| Loaded, closed | 3.89 N | 9.05 N |
-| Loaded, open | 6.68 N | 6.66 N |
-| Empty, open | 6.54 N | 5.47 N |
+| Loaded, closed | 6.62 N | 8.98 N |
+| Loaded, open | 5.74 N | 6.62 N |
+| Empty, open | 5.40 N | 5.43 N |
 | Rim squeeze during pickup | 2.52 N | 2.52 N |
 
 At 0.65 mm reach and friction 0.25 the estimated squeeze rises to
@@ -166,16 +175,94 @@ At 0.65 mm reach and friction 0.25 the estimated squeeze rises to
 friction of at least 0.345 at the sampled thumb. The selected point
 on the slope requires **0.76 mm** of closure. The nearer bottom contact
 alone does not demonstrate that purchase. At friction 0.40 the support
-needs about 15 N. Increasing the lift to 5 N takes it to 31 N.
+needs about 15 N. Increasing the lift to 5 N takes it to 29 N.
 
-On the slide a 10 N forward push with 8 N down at the groove asks about
-15 N of support at friction 0.40. At the open end a 5 N push with
-1.75 N down asks about **41 N** for the selected contact. That is a
-warning even after changing grip. At 0.25 the calculated total exceeds
-490 N. Treat the latter as a near failure of this restricted support
-model. It neither predicts a person will exert such a load nor
-establishes that a palm underneath cannot help. Test with both hands
-and no glasses. Stop if the case tips or needs a hard squeeze.
+### Which slide grip costs less to hold?
+
+Keep the same roof, loaded case and right-hand forces. Only the left
+hand changes. These views show the last push at [full travel](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=open&at=87).
+Look at the front wall and the space between the palm and the floor.
+Both simulated grips passed the surface checks at the three tested
+loads. Only the low grip went through the new full sequence.
+
+| High thumb on the flare | Low thumb on the wall |
+| --- | --- |
+| ![Thumb against the higher lip](high-grip.webp) | ![Thumb down near the floor](low-grip.webp) |
+| ![High hold seen from below](high-under.webp) | ![Low hold seen from below](low-under.webp) |
+
+Each number below sums the supporting normal forces in N. These are
+point contacts. Pressure would need a loaded contact area.
+
+| Assumed push, friction 0.40 | High thumb on flare | Low thumb on straight wall |
+| --- | ---: | ---: |
+| Groove, 10 N forward and 8 N down | 15.06 | 16.25 |
+| Exposed edge, 5 N forward and 1.75 N down | 40.68 | 20.42 |
+| Far edge, 5 N back and 0.25 N down | 10.35 | 15.35 |
+
+The low grip reduces the largest supporting load in these scenarios.
+It also leaves the wrist more bent, makes closure more demanding and
+increases the squeeze when holding the closed case. [Compare the wrist
+angles and complete sequence](../../sunglasses_wrap/notes/comparison.md#choosing-a-strategy-for-the-whole-action).
+If closing takes more force than opening, the choice may change.
+
+The table uses 3 mm support sample spacing. At 0.75 mm, the high and low
+edge estimates are 40.20 and 20.40 N. Allow just 0.26 mm of support pad
+closure at that spacing and they rise to 69.39 and 24.44 N. The right
+thumb still needs 0.39 mm in this calculation. At friction 0.25 and
+0.90 mm closure, changing the spacing takes the high estimate from
+495 to 311 N. Treat that as near loss of support in the restricted model.
+The low estimate remains around 28 N. A broader palm underneath, real
+friction or a different roof load could change the result. Try both
+hands without glasses. Stop if the case tips or needs a hard squeeze.
+
+### Could the load spread out?
+
+**The low brace needs more force to close but could spread that load
+better.** On the straight wall, 53 mm² lie within 0.90 mm of the thumb
+pad. At the flare it is just 17 mm². To see why this matters, change
+the calculation. Give the fingers the best possible distribution of
+pressure on those areas while balancing the same forces and moments.
+Allow friction of 0.40. Values are the **smallest peak normal pressure**
+found in this model, in MPa. These are neither skin measurements nor
+comfort limits.
+
+| Support and assumed closure | Groove | Edge | Closing |
+| --- | ---: | ---: | ---: |
+| High, 0.90 mm | 0.76 | 1.99 | 0.51 |
+| Low, 0.90 mm | 0.40 | 0.42 | 0.23 |
+| High, 0.65 mm | 1.58 | 3.47 | 0.90 |
+| Low, 0.65 mm | 0.93 | 0.79 | 0.42 |
+
+At 0.26 mm the high thumb has less than 1 mm² available. Even on the
+low grip the edge result rises above 9 MPa. Read that as a warning
+that the tiny rigid contact is inadequate evidence for the proposed
+load. Skin could deform, the case could shift or the person could
+support the floor with the palm.
+
+There is a similar risk under the **wrap bar**. Require 5 N outward
+and 2.5 N up from the thumb alone. Let any of the nearby slope carry
+load, ignoring the moment about the thumb. Even this favourable test
+needs about 1.72 MPa at 0.90 mm and 3.55 MPa at 0.65 mm. At friction
+0.25 the sampled faces cannot deliver that direction at 0.90 mm.
+The nearest point and the small slope beside it offer very different
+directions. Try the narrow strip first. Check for a slip or concentrated
+load on the edge before trusting the full cover.
+
+The [area check](../sites.mjs) subdivides the object faces to edges of
+at most 0.30 mm. Give each centroid to the nearest eligible distal pad
+once. Keep the actual inward face normal. [Combine](../effort.py) cells
+of the same pad and normal on a 0.75 mm grid by area, then use
+[20-sided friction cones](../../../physical_analysis/statics.py).
+Repeating at 0.60 mm, a 1.5 mm grid and 12 sides gave edge results
+of 1.94 and 0.42 MPa at 0.90 mm. For the tiny wrap contact at 0.26 mm
+the estimated area changed from 0.17 to 0.27 mm² with refinement.
+Do not trust a precise peak there.
+
+Actual skin deforms as the load changes. [Fingerpad imaging during
+slip](https://pmc.ncbi.nlm.nih.gov/articles/PMC4191101/)
+showed a shrinking contact against glass during tangential loading.
+That experiment used a supported index finger. The hard case walls,
+soft loop and the owner's hand still need their own test.
 
 ## Repeat the checks
 
@@ -184,6 +271,9 @@ Run the two fit scripts first. Then run `node model/sunglasses_slide/hands.mjs`
 and `node model/sunglasses_slide/sections.mjs` for both objects. The
 [sections](../sections.mjs) use the same surfaces as the handling page.
 Run `effort.py` and `controls.py` through the same managed launcher.
+Use `./execute.py model/sunglasses_slide/effort.py --areas` for the
+pressure study. It checks the four grip views too. Use `--write` to
+regenerate them after changing a pose.
 For the full [scene and native arm replay](../../../examples/fit/motion.md)
 run `./execute.py examples/fit/check.py model/sunglasses_slide/action.mjs`.
 To repeat one stiffness case use

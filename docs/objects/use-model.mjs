@@ -58,12 +58,12 @@ export async function loadModel(id,read=readModel) {
       }}
     }
     case 'sunglasses-carry':{
-      const [{carryView},{prepare},slide,wrap,printed]=await Promise.all([
-        import('./carry-view.mjs'),import('./sunglasses-motion.mjs'),
+      const [{carryView},{prepare},{range},slide,wrap,printed]=await Promise.all([
+        import('./carry-view.mjs'),import('./sunglasses-motion.mjs'),import('./sunglasses-use.mjs'),
         read('sunglasses-slide'),read('sunglasses-wrap'),read('sunglasses-e')])
       const models={slide:prepare(slide),wrap:prepare(wrap),printed:prepare(printed)}
       const build=(...args)=>carryView(models,...args)
-      return {id,build,pose:({page,view,at})=>build(page,view,at)}
+      return {id,build,range,pose:({page,view,at})=>build(page,view,at)}
     }
     case 'dental-pods':
     case 'dental-wrap':{

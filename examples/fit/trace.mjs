@@ -82,24 +82,39 @@ export function counter(label,base,level,skins){
 
 // A stationary base needs a new witness at every sample too. A positive
 // result from frame zero cannot follow a hand that wanders off the case.
-export function reaction(label,{object,actor,pads,opposition,level}={}){
+export function reaction(label,{object,actor,pads,opposition,level,travelError}={}){
   if(!object||!(actor?pads?.length===2&&level===undefined:Number.isFinite(level)))
     throw Error(label+' needs a braced base or a counter')
-  let base,maxGap=0,cosine=-1
+  if(actor&&!(Number.isFinite(travelError)&&travelError>=0))
+    throw Error(label+' specify allowed drift of each supporting pad in mm')
+  let base,side,first,maxGap=0,maxSlip=0,cosine=-1
   function sample(name,pose,hands,at){
     const {mesh,target}=pose.object(object)
     if(base&&moved(name,base,mesh))throw Error(name+' base moved')
-    base=mesh
+    base??=mesh
     if(!actor)return counter(name,mesh,level,Object.keys(hands).map(k=>pose.actor(k).skin))
     const {h,skin}=pose.actor(actor)
-    const hits=pads.map(rule=>contact(name,h,skin,target,rule,at,mesh,base))
-    const result=brace(name,...hits,opposition)
+    side??=h.side
+    if(h.side!==side)throw Error(name+' changed supporting hand')
+    const where=name+' support '+actor
+    const hits=pads.map(rule=>contact(where,h,skin,target,rule,at,mesh,base))
+    const result=brace(where,...hits,opposition)
+    // The closest point on a straight wall follows a sliding finger.
+    // Compare the material on both sides with the first purchase. Many
+    // small steps cannot add up to an undeclared change of grip.
+    const current=hits.map(hit=>({hit,object:mesh,skin}))
+    if(first)for(const [i,p] of current.entries()){
+      const {error}=follow(where+' '+pads[i].digit,first[i],p,{travelError})
+      maxSlip=Math.max(maxSlip,error)
+    }
+    first??=current
     maxGap=Math.max(maxGap,...hits.map(hit=>hit.gap))
     cosine=Math.max(cosine,result.opposition)
     return result
   }
   function finish(){
-    return actor?{actor,object,digits:pads.map(p=>p.digit),maxGap,maxOpposition:cosine}:{object,level}
+    return actor?{actor,side,object,digits:pads.map(p=>p.digit),maxGap,maxOpposition:cosine,
+      maxSlip,travelError}:{object,level}
   }
   return {sample,finish}
 }
@@ -118,15 +133,32 @@ export function windows(spec){
   return holds.map((hold,i)=>({...hold,label,reference,start:cuts[i-1]??start,end:cuts[i]??end}))
 }
 
+// Public ticks must appear exactly once in order. A refined interval may
+// insert samples inside a tick, never jump over the next public setting.
+function sequence(label,start,end){
+  let next=start,previous=-Infinity,poses=0
+  function step(at){
+    if(!(at>=start&&at>previous&&at<=next&&at<=end))throw Error(label+' expected step '+next)
+    if(at===next)next++
+    previous=at
+    poses++
+  }
+  function count(){
+    if(next!==end+1)throw Error(label+' incomplete action')
+    return poses
+  }
+  return {step,count}
+}
+
 export function trace(spec){
   const spans=windows(spec)
   const checks=spans.map(interval)
   if(checks.length===1)return checks[0]
   const {label,start,end}=spec
-  let next=start
+  const order=sequence(label,start,end)
   function sample(frame){
     const {at,skin,object}=frame
-    if(at!==next||at>end)throw Error(label+' expected step '+next)
+    order.step(at)
     const target=surfaceFor(object,frame.target)
     let hits=null
     for(const [i,span] of spans.entries()){
@@ -137,7 +169,6 @@ export function trace(spec){
       }
       hits=checks[i].sample({...frame,target})
     }
-    next++
     return hits
   }
   function finish(){
@@ -145,7 +176,7 @@ export function trace(spec){
       const {acquire,release,pads}=spans[i]
       return {acquire,release,digits:pads.map(p=>p.digit),...check.finish()}
     })
-    return {poses:next-start,moves:holds.reduce((n,h)=>n+h.moves,0),
+    return {poses:order.count(),moves:holds.reduce((n,h)=>n+h.moves,0),
       maxGap:Math.max(...holds.map(h=>h.maxGap)),slip:Math.max(...holds.map(h=>h.slip)),holds}
   }
   return {sample,finish}
@@ -163,10 +194,11 @@ function interval({label,start,end,acquire,release,pads,travelError,drive,opposi
      !(push?drive>0&&drive<=1&&opposition===undefined:
        pads.length===2&&opposition>=-1&&opposition<0&&drive===undefined))
     throw Error(label+' needs a complete press or carry interval')
-  let next=start,previous,steps=0,maxGap=0,slip=0,minDrive=1,maxOpposition=-1
+  const order=sequence(label,start,end)
+  let previous,tick,steps=0,maxGap=0,slip=0,minDrive=1,maxOpposition=-1
   function sample({at,h,skin,object,support,target:index}){
     const name=label+' at '+at
-    if(at!==next||at>end)throw Error(name+' expected step '+next)
+    order.step(at)
     if(!support?.[accepted])throw Error(name+' missing support')
     const target=surfaceFor(object,index)
     corresponding(name,reference,object)
@@ -180,11 +212,17 @@ function interval({label,start,end,acquire,release,pads,travelError,drive,opposi
       maxGap=Math.max(maxGap,...hits.map(hit=>hit.gap))
       if(!push)maxOpposition=Math.max(maxOpposition,oppose(name,...hits,opposition))
       if(previous?.hits){
-        for(const [j,hit] of hits.entries()){
-          const a={...previous,hit:previous.hits[j]}
-          const motion=follow(name,a,{hit,skin,object},{travelError,drive:moving?drive:undefined})
-          slip=Math.max(slip,motion.error)
-          if(moving&&push)minDrive=Math.min(minDrive,motion.advance)
+        // Subdivision must not multiply the allowed slip. Keep the
+        // original public interval as well as each smaller one.
+        const full=Number.isInteger(at)&&tick!==previous
+        for(const prior of full?[previous,tick]:[previous]){
+          const advancing=prior===previous?moving:moved(name,prior.object,object)
+          for(const [j,hit] of hits.entries()){
+            const a={...prior,hit:prior.hits[j]}
+            const motion=follow(name,a,{hit,skin,object},{travelError,drive:advancing?drive:undefined})
+            slip=Math.max(slip,motion.error)
+            if(advancing&&push)minDrive=Math.min(minDrive,motion.advance)
+          }
         }
         if(moving)steps++
       }
@@ -195,12 +233,12 @@ function interval({label,start,end,acquire,release,pads,travelError,drive,opposi
       }
     }
     previous={object,skin,hits}
-    next++
+    if(Number.isInteger(at))tick=previous
     return hits
   }
   function finish(){
-    if(next!==end+1||!steps)throw Error(label+' incomplete action or no travel')
-    return {poses:next-start,moves:steps,maxGap,slip,...(push?{minDrive}:{maxOpposition})}
+    if(!steps)throw Error(label+' incomplete action or no travel')
+    return {acquire,release,poses:order.count(),moves:steps,maxGap,slip,...(push?{minDrive}:{maxOpposition})}
   }
   return {sample,finish}
 }

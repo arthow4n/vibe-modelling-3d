@@ -16,6 +16,11 @@ short strokes. Regrip as needed. Lift straight up once it turns freely.
 [Play all seven assembly steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-pods-a99443e82ae5.html#play=all) ·
 [Inspect the short lid](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-pods-a99443e82ae5.html#view=short&sample=22)
 
+**The old short-lid animation shows a faulty regrip.** The two forearms
+cannot reach one pair of shoulders on the test body. Use it to inspect
+the parts. [Compare four ways of turning the lid](notes/turn.md),
+including one where both hands turn.
+
 ## Try the joint
 
 The sample and full pair are unprinted. Start with one PETG plate for

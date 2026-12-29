@@ -94,7 +94,8 @@ mesh fails the [feature test](../../sunglasses_slide/action.mjs).
 ## Take the glasses, return them and close
 
 Open the [PIXTA preview](https://pixta.jp/footage/135821674) and pause
-the linked 24 fps watermarked preview at 3, 18.625 and 19.5 seconds.
+the 24 fps watermarked video. Step forward from 2.5 to 3 seconds and
+again from 18.625 to 19.5 seconds to see the change of grip.
 These are zero-based frame numbers. The commercial stills stay with
 their publisher. Use this sequence for the order of operations. Its
 provenance and the hidden finger surfaces are less certain than in the
@@ -102,38 +103,111 @@ multi-camera study.
 
 | Recording | Simulation | What to compare |
 | --- | --- | --- |
+| [F64](https://t.pimg.jp/mp4/135/821/674/1/135821674.mp4#t=2.6666666666666665) | ![wrap take -30](views/wrap-approach.webp)<br>[wrap take -30](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=take&at=-30) | The fingers have curled clear of the hinged lid by F64. Here the right wrist must go around a much taller shield before reaching down. |
 | [F72](https://t.pimg.jp/mp4/135/821/674/1/135821674.mp4#t=3) | ![wrap take 40](views/wrap-pinch.webp)<br>[wrap take 40](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=take&at=40) | The taking fingers obscure the frame. Check the right index behind the rim and thumb on the outside here. |
 | [F447](https://t.pimg.jp/mp4/135/821/674/1/135821674.mp4#t=18.625) | ![wrap return 60](views/wrap-seat.webp)<br>[wrap return 60](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=return&at=60) | The other hand steadies the case. In the model the liner takes the weight before release. |
+| [F450](https://t.pimg.jp/mp4/135/821/674/1/135821674.mp4#t=18.75) | ![wrap return 120](views/wrap-withdraw.webp)<br>[wrap return 120](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=return&at=120) | The fingers spread towards the outside of the hinged lid. Our index must come up to the top of the loop. This side view shows the space in front of the shield. |
 | [F468](https://t.pimg.jp/mp4/135/821/674/1/135821674.mp4#t=19.5) | ![wrap close 70](views/wrap-press.webp)<br>[wrap close 70](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=close&at=70) | Closing the hinged case uses broad contact. A single index pad on the narrow wrap bar is a hypothesis specific to this geometry. |
+| [F64](https://t.pimg.jp/mp4/135/821/674/1/135821674.mp4#t=2.6666666666666665) | ![slide take -11](views/slide-approach.webp)<br>[slide take -11](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=take&at=-11) | A short curved reach in the recording. There is also room for a direct reach over the well here. |
 | [F72](https://t.pimg.jp/mp4/135/821/674/1/135821674.mp4#t=3) | ![slide take 40](views/slide-pinch.webp)<br>[slide take 40](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=take&at=40) | The same obscured lift. The deep well limits how far the thumb can open. |
 | [F447](https://t.pimg.jp/mp4/135/821/674/1/135821674.mp4#t=18.625) | ![slide return 60](views/slide-seat.webp)<br>[slide return 60](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=return&at=60) | The frame goes back first. The model maintains the pinch until the rims and one folded arm are seated. |
+| [F450](https://t.pimg.jp/mp4/135/821/674/1/135821674.mp4#t=18.75) | ![slide return 118](views/slide-withdraw.webp)<br>[slide return 118](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=return&at=118) | The palm partly hides the glasses at F450. The slide calls for a longer reach across the well and the middle finger has to pass clear of its neighbour. |
 
-## Where the comparison stops
+## Choosing a strategy for the whole action
 
-- The left hand supports the case throughout each action. Changing
-  hands would also change access to the asymmetrically folded temples.
-  No dominant hand is known. The illustrated right-hand choice keeps
-  one hand free for the contents after operating the lid.
-- Both arms start from a common shoulder reference facing +Y. In mm
-  from the case origin it is (70, −407, 200) for wrap and
-  (105, −429, 162) for slide. Holding the slide nearer chest height
-  reduced left wrist deviation from 25° to about 14°. The same
-  placement put the upright wrap out of reach in a trial. The left
-  thumb is still near its model abduction limit on both.
-- A pinch farther along the rim lets the wrist stay less flexed during
-  the wrap lift (about 26° at the top versus 39° nearer the bridge).
-  The longer offset increases the moment of the glasses about the grip.
-  The well can block a more open thumb during approach.
-- The eight actions are separate. The empty and loaded stills omit the
-  hands. The re-positioning between tabs, gravity stability of the
-  upright cover, rail friction and effort on real parts remain unverified.
-  The prescribed bends and spring spread do not predict material behaviour.
-- [Every displayed step](../../../docs/checks/sunglasses-carry.json)
-  includes both arms, surface crossings, support and a motion owner.
-  Look at the [coordination flags](../../../examples/fit/coordination.md)
-  on the wrap turn and closure. They indicate unusual free fingers in
-  a sample of other tasks. They cannot establish comfort. Contact gaps
-  assume local skin closure. See [fit and effort](../../sunglasses_slide/notes/handling.md).
+Use **Play all** in either opening view. The left hand starts with the
+loaded case already supported in air, clear of a table. It keeps that
+grip until the right fingers have left the closed cover. A counter would
+help with weight but prevent the approach under the wrap. A left-handed
+operator might reverse roles. The asymmetric folded temples and the
+operator's reach would then need another fit. No dominant hand is assumed.
+
+| Strategy | Consequence for the next action | Decision |
+| --- | --- | --- |
+| Guide and lift clear | Keep the thumb hooked while the index steadies the bar. Leave the cover upright, move forward and lower the hand. On return, clear the shield before turning to press. | Use this route for wrap. It leaves the right hand available for the glasses. Check the high reach, prolonged left grip and whether the open cover stands on a print. |
+| Direct reach across the shield | Join the same free poses by the shortest changes in joint angles. Halfway to the rim the hand cuts through the front bend. Halfway back the little finger hits the visor. | Reject for wrap. The direct reach to the glasses works on the slide. [Repeat both trials](../../../tests/refine.test.mjs). |
+| Low brace and two pushes | Left thumb on the straight front wall, index at the back. The other thumb leaves the groove at 72 mm and finishes on the exposed edge. This reduces the worst estimated supporting load here and costs more wrist bend throughout. | Try on the slide first, with no glasses. Pause on level rails. Check for binding and a hard squeeze. |
+| High brace and two pushes | Moving only the left grip to the flared lip reduces wrist flexion from 25° to 11° and deviation from 19° to 14°. It takes less estimated force to hold the case shut and to push it closed, but much more to finish opening it. | Keep as an alternative if the real parking resistance is small. [Compare the loading assumptions](../../sunglasses_slide/notes/handling.md#where-the-hands-go). |
+
+A single push in the groove is a separate risk. At full opening, downward
+pressure there can increase track drag faster than forward force. The edge
+changes the lever arm. A regrip only works if the roof stays still during
+the pause. The recording of the tin shows a second hand available to take
+its lid. That hand is busy supporting our case.
+
+## What still looks demanding
+
+These are signed model coordinates in degrees, rounded to the nearest
+degree. Each triple gives **forearm rotation, wrist deviation, wrist
+flexion** in the [imported convention](../../../docs/objects/myohand.mjs).
+Compare corresponding events under the same setup. They do not measure
+pain, effort, preferred posture or time under load.
+
+| Right hand | At first purchase | Last loaded pose | What to try |
+| --- | ---: | ---: | --- |
+| Wrap, lift bar | 82, −6, −28 | −29, −3, 28 | Can the thumb stay on the bar as the forearm turns through 111°? At the owner's view the triple is 79, 0, −9. |
+| Wrap, take frame | 30, −2, 17 | 25, −6, 26 | A trial nearer the bridge required about 39° flexion at the top. The present pinch increases the moment about the fingers. |
+| Wrap, press home | 80, −6, 8 | 79, −1, −28 | Check precision at the button. The elbow moves in to leave more room at the wrist. |
+| Slide, groove | 48, −2, 4 | 29, 8, −13 | Can the thumb leave cleanly and reacquire the edge? |
+| Slide, edge | 27, 11, −10 | 25, 16, −13 | A short final stroke still adds wrist deviation. Test the parking bump. |
+| Slide, take frame | 22, −4, 15 | 14, −7, 21 | Check access between rim and wall without pressing the lens. |
+| Slide, close | 29, 1, −2 | 60, −8, 20 | Keep the push level at the far edge. Watch the wrist when seating. |
+
+Return of the glasses reverses each pinch. The loaded case stays at one
+height. In mm from the case origin the neutral shoulder midpoint is
+(70, −407, 200) for wrap and (105, −429, 162) for slide, facing +Y.
+A common placement trial put the upright wrap out of reach. Through
+opening, pickup, replacement and closure the simulated right wrist
+travels about 1.55 m for wrap and 0.81 m for slide. The left wrist stays
+fixed. This is a cost of the tall cover in these trials, with no credit
+for natural turning of the case or shoulders as seen in the recordings.
+
+### Could the same hand work farther from a stop?
+
+I compared the [previous proposals](https://github.com/arthow4n/vibe-modelling-3d/blob/8f9c3fcf7b6309990b7aaa9fb4edc3d541424565/docs/objects/sunglasses-reaches.mjs)
+with three small changes. These are **model limits**. Even an ordinary
+straight finger can be at one. The comparisons suggest what to try on a
+physical part. None ranks comfort for a person.
+
+* **Sustain the wrap.** The left thumb used its full abduction. Moving
+  its purchase about 2 mm across the front and 1 mm down leaves 3° at
+  that joint. I kept the other fingers close to their earlier curl.
+  Letting all of them move freely had allowed the middle and ring fingers
+  to cross. Wrist deviation rises from 20° to 22° with 2.75° remaining.
+  In the [same illustrative pull](../../sunglasses_slide/notes/handling.md#where-the-hands-go)
+  of 5 N out and 2.5 N up, the supporting normals total 14.54 N versus
+  15.40 N. I would try this small change, but still check the sustained
+  wrist bend and whether rotating the case helps.
+* **Press the wrap home.** I kept the finger angles and wrist frame at
+  each loaded knot and tried a different elbow path. Sampling every
+  quarter step from 8 to 88, the elbow moved up to 15.54 mm from its old
+  path. The wrist and hand joint centres changed by less than 0.001 mm.
+  The smallest margin to the −10° deviation stop increased from 0.04°
+  to 3.28°. Peak forearm rotation went from 79.4° to 80.8°. Check the
+  turn from the side with the elbow in view.
+* **Close the slide.** Turning the middle finger 2° about the rear edge
+  gave the wrist more room at the closed stop. The right pad was still
+  0.10 mm away and the visible hand cleared. The [native finger
+  check](../../../tests/refine.test.mjs) rejected it with a −0.134 mm
+  clearance bound. With 0.7° and an extra 0.035 mm outward, the full
+  path leaves 1.65° at the wrist versus 0.23° before. The middle finger
+  needs up to 0.158 mm of local closure. Test that it can actually
+  control the far edge.
+
+The shared pinch still puts the thumb and index end joints about 0.30°
+and 0.26° from their respective stops. The index straightens even farther
+on the wrap bar. Check whether the pad can roll and release without the
+nail taking over. A different frame or hand size could change all three
+choices.
+
+The [checked paths](../../../docs/checks/sunglasses-carry.json) include
+both hands between actions and extra samples near changes of contact.
+The loaded and empty stills omit the hands. [Free finger suggestions](../../../examples/fit/coordination.md)
+helped with the previously unusual combinations during wrap opening and
+closure. Even a combination common in the glove data can strike the
+cover. See [the missed crossings](grip.md#between-the-slider-settings).
+These remain single-size proposals. No test here proves that the user
+would choose either grip or could comfortably sustain the required forces.
 
 Design study, measurements and renders by OpenAI GPT-6 in Codex Cloud.
 Reasoning effort unavailable.

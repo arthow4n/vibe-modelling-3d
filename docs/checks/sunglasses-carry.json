@@ -5,8 +5,19 @@
     "docs/objects/sunglasses-e.json",
     "docs/objects/sunglasses-slide.json",
     "docs/objects/sunglasses-wrap.json",
+    "examples/fit/recordings.py",
+    "model/sunglasses_slide/beds.json",
+    "model/sunglasses_slide/effort.py",
+    "model/sunglasses_slide/notes/handling.md",
+    "model/sunglasses_slide/notes/high-grip.webp",
+    "model/sunglasses_slide/notes/high-under.webp",
+    "model/sunglasses_slide/notes/low-grip.webp",
+    "model/sunglasses_slide/notes/low-under.webp",
+    "model/sunglasses_slide/sites.mjs",
+    "model/sunglasses_wrap/beds.json",
     "model/sunglasses_wrap/notes/recordings/sources.json",
-    "model/sunglasses_wrap/observe.py"
+    "model/sunglasses_wrap/observe.py",
+    "physical_analysis/statics.py"
   ],
   "records": [
     "model/sunglasses_wrap/notes/comparison.md",
@@ -43,107 +54,226 @@
     "model/sunglasses_wrap/notes/views/return.webp",
     "model/sunglasses_wrap/notes/views/rise.webp",
     "model/sunglasses_wrap/notes/views/shift.webp",
+    "model/sunglasses_wrap/notes/views/slide-approach.webp",
     "model/sunglasses_wrap/notes/views/slide-pinch.webp",
     "model/sunglasses_wrap/notes/views/slide-seat.webp",
+    "model/sunglasses_wrap/notes/views/slide-withdraw.webp",
     "model/sunglasses_wrap/notes/views/support.webp",
+    "model/sunglasses_wrap/notes/views/wrap-approach.webp",
     "model/sunglasses_wrap/notes/views/wrap-pinch.webp",
     "model/sunglasses_wrap/notes/views/wrap-press.webp",
-    "model/sunglasses_wrap/notes/views/wrap-seat.webp"
+    "model/sunglasses_wrap/notes/views/wrap-seat.webp",
+    "model/sunglasses_wrap/notes/views/wrap-withdraw.webp"
   ],
   "step": {
-    "degrees": 12,
-    "mm": 26
+    "degrees": 5,
+    "mm": 6,
+    "surface": 4
   },
   "controls": {
     "wrap open": {
       "route": "#wrap&view=open",
       "start": 0,
       "end": 100,
-      "guide": "#wrap&view=open&at=0&play=use",
-      "digest": "cfe63b71288bfe958d813d6e94230907cc59460c2ab7673afbcb5bb2c2a5af92"
+      "digest": "d386cfb8b726ab6bce331edb4a14d901c3c6f0312fc5e50078f909a77950d4c9"
     },
     "wrap take": {
       "route": "#wrap&view=take",
-      "start": 0,
+      "start": -60,
       "end": 100,
-      "guide": "#wrap&view=open&at=0&play=use",
-      "digest": "78b3668bc392de58ae2eb5dc084bfacb85e6f61741e799f5bada5df35851433a"
+      "digest": "150984ba300fa80168d5763049a3395a1ee4243c2694f75b7e3af5bd77585167"
     },
     "wrap return": {
       "route": "#wrap&view=return",
       "start": 0,
-      "end": 100,
-      "guide": "#wrap&view=open&at=0&play=use",
-      "digest": "d0404ddedc6803352383db5744812d39f520e6fb576736ef1f7b20c84648a4b3"
+      "end": 140,
+      "digest": "29cd90c608048f361c1bc95de4e223f90f96d4a6d1a05b47a252fd339a99e325"
     },
     "wrap close": {
       "route": "#wrap&view=close",
       "start": 0,
       "end": 100,
-      "guide": "#wrap&view=open&at=0&play=use",
-      "digest": "484982ea2ddd1dcfa444ecdbac84bbde663e83fe9d8843c2e5b01b68d341d3b7"
+      "digest": "4b79c042103029b49014aab4e6d4e9a2f691de24ff557f51a783119867a607d8"
     },
     "slide open": {
       "route": "#slide&view=open",
       "start": 0,
       "end": 100,
-      "guide": "#slide&view=open&at=0&play=use",
-      "digest": "34c96ec230d289969b7676dc6e43257f01ddbfa8a8975ad9305f3d36f4964a6f"
+      "digest": "c4493ebae451964e3791d778659c921cde37b53440fbaf8601ce216ba7105b68"
     },
     "slide take": {
       "route": "#slide&view=take",
-      "start": 0,
+      "start": -22,
       "end": 100,
-      "guide": "#slide&view=open&at=0&play=use",
-      "digest": "799a3c634cfa33b24b0ce5d2534a6d301d7def6ecf9922e62d8e22290b11f625"
+      "digest": "a1835b6ee560c7641f20225627c60b3b294559622965337d6075c8f618b6b3ab"
     },
     "slide return": {
       "route": "#slide&view=return",
       "start": 0,
-      "end": 100,
-      "guide": "#slide&view=open&at=0&play=use",
-      "digest": "23d210d775a472525a16ac8952dce783b3c9c1993280e8e2d82e1e17634183d3"
+      "end": 136,
+      "digest": "3f0ac3188be45f9d47c354f3d9ccc4e5e8c14b94af39818e7a22fa11cbca7a6e"
     },
     "slide close": {
       "route": "#slide&view=close",
       "start": 0,
       "end": 100,
-      "guide": "#slide&view=open&at=0&play=use",
-      "digest": "0e228585e1fbfa6e6e70d503eba9a3c6b23f7572bd6ada33403a85272922c425"
+      "digest": "45c2f8e9a8fa950be448cd98f182a6d48cac560386d6135a3fd450af82230bdd"
     }
   },
+  "tasks": [
+    {
+      "actions": [
+        "slide open",
+        "slide take",
+        "slide return",
+        "slide close"
+      ],
+      "record": "model/sunglasses_wrap/notes/comparison.md",
+      "chosen": "Low brace and two pushes",
+      "alternative": "High brace and two pushes",
+      "posture": {
+        "l": {
+          "wristMM": 0.0,
+          "elbowMM": 0.0,
+          "pronation": [
+            -62.63,
+            -62.63
+          ],
+          "deviation": [
+            18.69,
+            18.69
+          ],
+          "flexion": [
+            25.12,
+            25.12
+          ],
+          "finalWrist": [
+            -62.63,
+            18.69,
+            25.12
+          ]
+        },
+        "r": {
+          "wristMM": 811.52,
+          "elbowMM": 688.84,
+          "pronation": [
+            14.37,
+            60.25
+          ],
+          "deviation": [
+            -8.35,
+            15.74
+          ],
+          "flexion": [
+            -13.03,
+            21.11
+          ],
+          "finalWrist": [
+            58.05,
+            -8.12,
+            20.07
+          ]
+        }
+      }
+    },
+    {
+      "actions": [
+        "wrap open",
+        "wrap take",
+        "wrap return",
+        "wrap close"
+      ],
+      "record": "model/sunglasses_wrap/notes/comparison.md",
+      "chosen": "Guide and lift clear",
+      "alternative": "Direct reach across the shield",
+      "posture": {
+        "l": {
+          "wristMM": 0.0,
+          "elbowMM": 0.0,
+          "pronation": [
+            -58.7,
+            -58.7
+          ],
+          "deviation": [
+            22.25,
+            22.25
+          ],
+          "flexion": [
+            24.72,
+            24.72
+          ],
+          "finalWrist": [
+            -58.7,
+            22.25,
+            24.72
+          ]
+        },
+        "r": {
+          "wristMM": 1549.48,
+          "elbowMM": 1406.28,
+          "pronation": [
+            -35.47,
+            86.19
+          ],
+          "deviation": [
+            -9.71,
+            10.69
+          ],
+          "flexion": [
+            -28.38,
+            29.02
+          ],
+          "finalWrist": [
+            79.62,
+            -3.7,
+            -24.77
+          ]
+        }
+      }
+    }
+  ],
   "results": {
     "wrap open": {
-      "poses": 101,
-      "moves": 68,
+      "acquire": 12,
+      "release": 92,
+      "poses": 281,
+      "moves": 212,
       "maxGap": 0.08864507277729546,
       "slip": 0.011081398503110152,
       "minDrive": 0.27617018383037006,
       "actor": "Right hand",
+      "side": "r",
       "object": "loop",
       "digits": [
         "thumb"
       ],
       "followers": {
-        "rear bend": 25,
-        "pad": 25,
-        "roof": 25,
-        "front bend": 68,
-        "visor": 68
+        "rear bend": 124,
+        "pad": 124,
+        "roof": 124,
+        "front bend": 212,
+        "visor": 212
+      },
+      "refinement": {
+        "extra": 180,
+        "maxSurfaceStep": 3.9930713029613982
       },
       "support": {
         "actor": "Support",
+        "side": "l",
         "object": "cradle",
         "digits": [
           "thumb",
           "index"
         ],
-        "maxGap": 0.18307172751160294,
-        "maxOpposition": -1
+        "maxGap": 0.18593137231955126,
+        "maxOpposition": -1,
+        "maxSlip": 0,
+        "travelError": 0.01
       },
-      "self": 0.4458370082593106,
-      "other": 6.140118187957842,
-      "clearance": 0.03010672643193768,
+      "self": 0.44401193757311574,
+      "other": 2.942854463493923,
+      "clearance": 0.029050523680912654,
       "views": [
         {
           "record": "model/sunglasses_wrap/notes/comparison.md",
@@ -231,57 +361,139 @@
         }
       ],
       "native": {
-        "poses": 202,
-        "bodyGap": 3.2897718663732407,
-        "degrees": 9.232048447396373,
-        "mm": 22.978034559575836,
+        "poses": 562,
+        "bodyGap": 2.7000002424987164,
+        "degrees": 2.0603352442287197,
+        "mm": 3.7478545477384455,
         "coordination": {
           "l": {
-            "peak": 3.3965252048319003,
+            "peak": 3.5850534688001163,
             "at": 0,
             "flagged": 0
           },
           "r": {
-            "peak": 7.387130714062599,
-            "at": 15,
-            "flagged": 28
+            "peak": 6.160569447784681,
+            "at": 41,
+            "flagged": 0
+          }
+        },
+        "loadedWrist": [
+          {
+            "acquire": 12,
+            "release": 92,
+            "first": [
+              82.35,
+              -5.51,
+              -27.83
+            ],
+            "last": [
+              -29.06,
+              -2.5,
+              28.15
+            ],
+            "peak": [
+              82.35,
+              10.69,
+              29.02
+            ],
+            "at": [
+              12,
+              79.25,
+              91
+            ],
+            "nearest": {
+              "arm": {
+                "joint": "elbow_flexion",
+                "at": 69,
+                "stop": "high",
+                "degrees": 25.797
+              },
+              "wrist": {
+                "joint": "deviation",
+                "at": 13.5,
+                "stop": "low",
+                "degrees": 4.449
+              },
+              "thumb": {
+                "joint": "cmc_abduction",
+                "at": 15,
+                "stop": "high",
+                "degrees": 8.297
+              }
+            }
+          }
+        ],
+        "supportLimits": {
+          "arm": {
+            "joint": "shoulder_elv",
+            "at": 0,
+            "stop": "low",
+            "degrees": 17.804
+          },
+          "wrist": {
+            "joint": "deviation",
+            "at": 0,
+            "stop": "high",
+            "degrees": 2.748
+          },
+          "thumb": {
+            "joint": "cmc_abduction",
+            "at": 0,
+            "stop": "high",
+            "degrees": 3.0
+          },
+          "index": {
+            "joint": "mcp2_flexion",
+            "at": 0,
+            "stop": "low",
+            "degrees": 2.736
           }
         }
       }
     },
     "wrap take": {
-      "poses": 101,
-      "moves": 60,
-      "maxGap": 0.16454398987686106,
+      "acquire": 40,
+      "release": 100,
+      "poses": 349,
+      "moves": 124,
+      "maxGap": 0.16454426822378268,
       "slip": 3.528819300845447e-05,
-      "maxOpposition": -0.9995735594357934,
+      "maxOpposition": -0.9995735593915096,
       "actor": "Right hand",
+      "side": "r",
       "object": "rim",
       "digits": [
         "thumb",
         "index"
       ],
       "followers": {
-        "bridge": 60,
-        "lens": 60,
-        "nose pad": 60,
-        "corner": 60,
-        "pin": 60,
-        "stud": 60,
-        "arm": 60
+        "bridge": 124,
+        "lens": 124,
+        "nose pad": 124,
+        "corner": 124,
+        "pin": 124,
+        "stud": 124,
+        "arm": 124
+      },
+      "refinement": {
+        "extra": 188,
+        "maxSurfaceStep": 3.9681312677338063
       },
       "support": {
         "actor": "Support",
+        "side": "l",
         "object": "cradle",
         "digits": [
           "thumb",
           "index"
         ],
-        "maxGap": 0.18307172751160294,
-        "maxOpposition": -1
+        "maxGap": 0.18593137231955126,
+        "maxOpposition": -1,
+        "maxSlip": 0,
+        "travelError": 0.01
       },
-      "self": 0.3642428514573055,
-      "other": 39.9093630335042,
+      "self": 0.36424285145730195,
+      "other": 39.745503996886264,
       "clearance": 0.06588568072262824,
       "views": [
         {
@@ -307,6 +519,13 @@
         },
         {
           "record": "model/sunglasses_wrap/notes/comparison.md",
+          "at": -30,
+          "file": "model/sunglasses_wrap/notes/views/wrap-approach.webp",
+          "reference": "https://t.pimg.jp/mp4/135/821/674/1/135821674.mp4#t=2.6666666666666665",
+          "frame": "F64"
+        },
+        {
+          "record": "model/sunglasses_wrap/notes/comparison.md",
           "at": 40,
           "file": "model/sunglasses_wrap/notes/views/wrap-pinch.webp",
           "reference": "https://t.pimg.jp/mp4/135/821/674/1/135821674.mp4#t=3",
@@ -314,14 +533,14 @@
         }
       ],
       "native": {
-        "poses": 202,
-        "bodyGap": 3.2897718663732407,
-        "degrees": 0.38732242979038056,
-        "mm": 1.8571573101277232,
+        "poses": 698,
+        "bodyGap": 2.7000002424987164,
+        "degrees": 1.2039254692979455,
+        "mm": 3.692968804665423,
         "coordination": {
           "l": {
-            "peak": 3.3965252048319003,
-            "at": 0,
+            "peak": 3.5850534688001163,
+            "at": -60,
             "flagged": 0
           },
           "r": {
@@ -329,42 +548,130 @@
             "at": 40,
             "flagged": 0
           }
+        },
+        "loadedWrist": [
+          {
+            "acquire": 40,
+            "release": 100,
+            "first": [
+              29.51,
+              -2.15,
+              16.56
+            ],
+            "last": [
+              24.95,
+              -6.15,
+              26.4
+            ],
+            "peak": [
+              29.51,
+              -6.15,
+              26.4
+            ],
+            "at": [
+              40,
+              100,
+              100
+            ],
+            "nearest": {
+              "arm": {
+                "joint": "elbow_flexion",
+                "at": 100,
+                "stop": "high",
+                "degrees": 45.436
+              },
+              "wrist": {
+                "joint": "deviation",
+                "at": 100,
+                "stop": "low",
+                "degrees": 3.849
+              },
+              "thumb": {
+                "joint": "ip_flexion",
+                "at": 40,
+                "stop": "high",
+                "degrees": 0.301
+              },
+              "index": {
+                "joint": "md2_flexion",
+                "at": 40,
+                "stop": "low",
+                "degrees": 0.259
+              }
+            }
+          }
+        ],
+        "supportLimits": {
+          "arm": {
+            "joint": "shoulder_elv",
+            "at": -60,
+            "stop": "low",
+            "degrees": 17.804
+          },
+          "wrist": {
+            "joint": "deviation",
+            "at": -60,
+            "stop": "high",
+            "degrees": 2.748
+          },
+          "thumb": {
+            "joint": "cmc_abduction",
+            "at": -60,
+            "stop": "high",
+            "degrees": 3.0
+          },
+          "index": {
+            "joint": "mcp2_flexion",
+            "at": -60,
+            "stop": "low",
+            "degrees": 2.736
+          }
         }
       }
     },
     "wrap return": {
-      "poses": 101,
-      "moves": 60,
-      "maxGap": 0.16454398987686106,
+      "acquire": 0,
+      "release": 60,
+      "poses": 305,
+      "moves": 124,
+      "maxGap": 0.16454426822378268,
       "slip": 3.528819300845447e-05,
-      "maxOpposition": -0.9995735594357934,
+      "maxOpposition": -0.9995735593915096,
       "actor": "Right hand",
+      "side": "r",
       "object": "rim",
       "digits": [
         "thumb",
         "index"
       ],
       "followers": {
-        "bridge": 60,
-        "lens": 60,
-        "nose pad": 60,
-        "corner": 60,
-        "pin": 60,
-        "stud": 60,
-        "arm": 60
+        "bridge": 124,
+        "lens": 124,
+        "nose pad": 124,
+        "corner": 124,
+        "pin": 124,
+        "stud": 124,
+        "arm": 124
+      },
+      "refinement": {
+        "extra": 164,
+        "maxSurfaceStep": 3.9771014402373295
       },
       "support": {
         "actor": "Support",
+        "side": "l",
         "object": "cradle",
         "digits": [
           "thumb",
           "index"
         ],
-        "maxGap": 0.18307172751160294,
-        "maxOpposition": -1
+        "maxGap": 0.18593137231955126,
+        "maxOpposition": -1,
+        "maxSlip": 0,
+        "travelError": 0.01
       },
-      "self": 0.3642428514573055,
-      "other": 39.9093630335042,
+      "self": 0.36424285145730195,
+      "other": 39.745503996886264,
       "clearance": 0.06588568072262824,
       "views": [
         {
@@ -373,16 +680,23 @@
           "file": "model/sunglasses_wrap/notes/views/wrap-seat.webp",
           "reference": "https://t.pimg.jp/mp4/135/821/674/1/135821674.mp4#t=18.625",
           "frame": "F447"
+        },
+        {
+          "record": "model/sunglasses_wrap/notes/comparison.md",
+          "at": 120,
+          "file": "model/sunglasses_wrap/notes/views/wrap-withdraw.webp",
+          "reference": "https://t.pimg.jp/mp4/135/821/674/1/135821674.mp4#t=18.75",
+          "frame": "F450"
         }
       ],
       "native": {
-        "poses": 202,
-        "bodyGap": 3.2897718663732407,
-        "degrees": 0.38732242979038056,
-        "mm": 1.8571573101277232,
+        "poses": 610,
+        "bodyGap": 2.7000002424987164,
+        "degrees": 1.1138269584790925,
+        "mm": 3.871091588903805,
         "coordination": {
           "l": {
-            "peak": 3.3965252048319003,
+            "peak": 3.5850534688001163,
             "at": 0,
             "flagged": 0
           },
@@ -391,40 +705,128 @@
             "at": 0,
             "flagged": 0
           }
+        },
+        "loadedWrist": [
+          {
+            "acquire": 0,
+            "release": 60,
+            "first": [
+              24.95,
+              -6.15,
+              26.4
+            ],
+            "last": [
+              29.51,
+              -2.15,
+              16.56
+            ],
+            "peak": [
+              29.51,
+              -6.15,
+              26.4
+            ],
+            "at": [
+              60,
+              0,
+              0
+            ],
+            "nearest": {
+              "arm": {
+                "joint": "elbow_flexion",
+                "at": 0,
+                "stop": "high",
+                "degrees": 45.436
+              },
+              "wrist": {
+                "joint": "deviation",
+                "at": 0,
+                "stop": "low",
+                "degrees": 3.849
+              },
+              "thumb": {
+                "joint": "ip_flexion",
+                "at": 0,
+                "stop": "high",
+                "degrees": 0.301
+              },
+              "index": {
+                "joint": "md2_flexion",
+                "at": 0,
+                "stop": "low",
+                "degrees": 0.259
+              }
+            }
+          }
+        ],
+        "supportLimits": {
+          "arm": {
+            "joint": "shoulder_elv",
+            "at": 0,
+            "stop": "low",
+            "degrees": 17.804
+          },
+          "wrist": {
+            "joint": "deviation",
+            "at": 0,
+            "stop": "high",
+            "degrees": 2.748
+          },
+          "thumb": {
+            "joint": "cmc_abduction",
+            "at": 0,
+            "stop": "high",
+            "degrees": 3.0
+          },
+          "index": {
+            "joint": "mcp2_flexion",
+            "at": 0,
+            "stop": "low",
+            "degrees": 2.736
+          }
         }
       }
     },
     "wrap close": {
-      "poses": 101,
-      "moves": 68,
-      "maxGap": 0.1568835047361531,
-      "slip": 1.5471312686989525,
-      "minDrive": 0.8466542745155937,
+      "acquire": 8,
+      "release": 88,
+      "poses": 309,
+      "moves": 240,
+      "maxGap": 0.15827655349652936,
+      "slip": 1.5490703758362834,
+      "minDrive": 0.846658711305869,
       "actor": "Right hand",
+      "side": "r",
       "object": "loop",
       "digits": [
         "index"
       ],
       "followers": {
-        "rear bend": 25,
-        "pad": 25,
-        "roof": 25,
-        "front bend": 68,
-        "visor": 68
+        "rear bend": 124,
+        "pad": 124,
+        "roof": 124,
+        "front bend": 240,
+        "visor": 240
+      },
+      "refinement": {
+        "extra": 208,
+        "maxSurfaceStep": 3.9873634076429854
       },
       "support": {
         "actor": "Support",
+        "side": "l",
         "object": "cradle",
         "digits": [
           "thumb",
           "index"
         ],
-        "maxGap": 0.18307172751160294,
-        "maxOpposition": -1
+        "maxGap": 0.18593137231955126,
+        "maxOpposition": -1,
+        "maxSlip": 0,
+        "travelError": 0.01
       },
-      "self": 0.4242917229719687,
-      "other": 13.325543855340914,
-      "clearance": 0.005519309325243249,
+      "self": 0.29546094089299046,
+      "other": 11.156086864970963,
+      "clearance": 0.027875514094040987,
       "views": [
         {
           "record": "model/sunglasses_wrap/notes/comparison.md",
@@ -435,27 +837,99 @@
         }
       ],
       "native": {
-        "poses": 202,
-        "bodyGap": 3.2897718663732407,
-        "degrees": 8.340726540911218,
-        "mm": 22.934098322103132,
+        "poses": 618,
+        "bodyGap": 2.7000002424987164,
+        "degrees": 2.1711504403625956,
+        "mm": 3.926136909544375,
         "coordination": {
           "l": {
-            "peak": 3.3965252048319003,
+            "peak": 3.5850534688001163,
             "at": 0,
             "flagged": 0
           },
           "r": {
-            "peak": 7.562460201581659,
-            "at": 88,
-            "flagged": 22
+            "peak": 6.621346958302418,
+            "at": 28.875,
+            "flagged": 0
+          }
+        },
+        "loadedWrist": [
+          {
+            "acquire": 8,
+            "release": 88,
+            "first": [
+              80.27,
+              -6.41,
+              8.19
+            ],
+            "last": [
+              79.42,
+              -0.83,
+              -28.38
+            ],
+            "peak": [
+              80.8,
+              9.64,
+              -28.38
+            ],
+            "at": [
+              9,
+              54.5,
+              88
+            ],
+            "nearest": {
+              "arm": {
+                "joint": "shoulder_elv",
+                "at": 32,
+                "stop": "low",
+                "degrees": 7.978
+              },
+              "wrist": {
+                "joint": "deviation",
+                "at": 12.5,
+                "stop": "low",
+                "degrees": 3.284
+              },
+              "index": {
+                "joint": "md2_flexion",
+                "at": 65.5,
+                "stop": "low",
+                "degrees": 0.054
+              }
+            }
+          }
+        ],
+        "supportLimits": {
+          "arm": {
+            "joint": "shoulder_elv",
+            "at": 0,
+            "stop": "low",
+            "degrees": 17.804
+          },
+          "wrist": {
+            "joint": "deviation",
+            "at": 0,
+            "stop": "high",
+            "degrees": 2.748
+          },
+          "thumb": {
+            "joint": "cmc_abduction",
+            "at": 0,
+            "stop": "high",
+            "degrees": 3.0
+          },
+          "index": {
+            "joint": "mcp2_flexion",
+            "at": 0,
+            "stop": "low",
+            "degrees": 2.736
           }
         }
       }
     },
     "slide open": {
-      "poses": 101,
-      "moves": 64,
+      "poses": 217,
+      "moves": 136,
       "maxGap": 0.15368316905164664,
       "slip": 0.0034623678649062756,
       "holds": [
@@ -465,11 +939,11 @@
           "digits": [
             "thumb"
           ],
-          "poses": 70,
-          "moves": 52,
+          "poses": 147,
+          "moves": 108,
           "maxGap": 0.15368316905164664,
           "slip": 0.0017867070958684564,
-          "minDrive": 0.5277971299618579
+          "minDrive": 0.5277965569691946
         },
         {
           "acquire": 75,
@@ -477,33 +951,41 @@
           "digits": [
             "thumb"
           ],
-          "poses": 32,
-          "moves": 12,
-          "maxGap": 0.07313600625694622,
+          "poses": 71,
+          "moves": 28,
+          "maxGap": 0.07314983167390353,
           "slip": 0.0034623678649062756,
-          "minDrive": 0.8172883297894286
+          "minDrive": 0.8172829810148964
         }
       ],
       "actor": "Right hand",
+      "side": "r",
       "object": "roof",
       "digits": [
         "thumb"
       ],
       "followers": {
-        "pad": 64
+        "pad": 136
+      },
+      "refinement": {
+        "extra": 116,
+        "maxSurfaceStep": 2.9724640508339957
       },
       "support": {
         "actor": "Support",
+        "side": "l",
         "object": "well",
         "digits": [
           "thumb",
           "index"
         ],
-        "maxGap": 0.2049712917489046,
-        "maxOpposition": -0.9959501396744015
+        "maxGap": 0.19919009803864504,
+        "maxOpposition": -0.9999054408034366,
+        "maxSlip": 0,
+        "travelError": 0.01
       },
-      "self": 0.5082171778878255,
-      "other": 28.919949365363934,
+      "self": 0.4662483438976217,
+      "other": 42.16799029944567,
       "clearance": 0.0329534342025255,
       "views": [
         {
@@ -536,13 +1018,13 @@
         }
       ],
       "native": {
-        "poses": 202,
-        "bodyGap": 3.0000001692853937,
-        "degrees": 1.6658472873687027,
-        "mm": 6.136359329547853,
+        "poses": 434,
+        "bodyGap": 4.443727609290085,
+        "degrees": 0.8329236764515456,
+        "mm": 2.8238911956974886,
         "coordination": {
           "l": {
-            "peak": 6.10116686958544,
+            "peak": 3.165031563082986,
             "at": 0,
             "flagged": 0
           },
@@ -551,44 +1033,177 @@
             "at": 75,
             "flagged": 0
           }
+        },
+        "loadedWrist": [
+          {
+            "acquire": 12,
+            "release": 64,
+            "first": [
+              47.59,
+              -1.78,
+              3.57
+            ],
+            "last": [
+              28.99,
+              7.69,
+              -12.81
+            ],
+            "peak": [
+              47.59,
+              7.69,
+              -12.81
+            ],
+            "at": [
+              12,
+              64,
+              64
+            ],
+            "nearest": {
+              "arm": {
+                "joint": "elv_angle",
+                "at": 64,
+                "stop": "high",
+                "degrees": 43.516
+              },
+              "wrist": {
+                "joint": "deviation",
+                "at": 12,
+                "stop": "low",
+                "degrees": 8.222
+              },
+              "thumb": {
+                "joint": "ip_flexion",
+                "at": 12,
+                "stop": "high",
+                "degrees": 6.726
+              }
+            }
+          },
+          {
+            "acquire": 75,
+            "release": 87,
+            "first": [
+              27.39,
+              11.23,
+              -10.03
+            ],
+            "last": [
+              24.8,
+              15.74,
+              -13.03
+            ],
+            "peak": [
+              27.39,
+              15.74,
+              -13.03
+            ],
+            "at": [
+              75,
+              87,
+              87
+            ],
+            "nearest": {
+              "arm": {
+                "joint": "elbow_flexion",
+                "at": 87,
+                "stop": "low",
+                "degrees": 41.488
+              },
+              "wrist": {
+                "joint": "deviation",
+                "at": 87,
+                "stop": "high",
+                "degrees": 9.265
+              },
+              "thumb": {
+                "joint": "ip_flexion",
+                "at": 75,
+                "stop": "high",
+                "degrees": 3.287
+              }
+            }
+          }
+        ],
+        "supportLimits": {
+          "arm": {
+            "joint": "shoulder_elv",
+            "at": 0,
+            "stop": "low",
+            "degrees": 23.535
+          },
+          "wrist": {
+            "joint": "deviation",
+            "at": 0,
+            "stop": "high",
+            "degrees": 6.313
+          },
+          "thumb": {
+            "joint": "cmc_abduction",
+            "at": 0,
+            "stop": "high",
+            "degrees": 3.691
+          },
+          "index": {
+            "joint": "mcp2_flexion",
+            "at": 0,
+            "stop": "low",
+            "degrees": 8.766
+          }
         }
       }
     },
     "slide take": {
-      "poses": 101,
-      "moves": 60,
+      "acquire": 40,
+      "release": 100,
+      "poses": 261,
+      "moves": 124,
       "maxGap": 0.1645733909390312,
       "slip": 0.00018431625132171286,
       "maxOpposition": -0.9995735536187043,
       "actor": "Right hand",
+      "side": "r",
       "object": "rim",
       "digits": [
         "thumb",
         "index"
       ],
       "followers": {
-        "bridge": 60,
-        "lens": 60,
-        "nose pad": 60,
-        "corner": 60,
-        "pin": 60,
-        "stud": 60,
-        "arm": 60
+        "bridge": 124,
+        "lens": 124,
+        "nose pad": 124,
+        "corner": 124,
+        "pin": 124,
+        "stud": 124,
+        "arm": 124
+      },
+      "refinement": {
+        "extra": 138,
+        "maxSurfaceStep": 3.948366273895989
       },
       "support": {
         "actor": "Support",
+        "side": "l",
         "object": "well",
         "digits": [
           "thumb",
           "index"
         ],
-        "maxGap": 0.2049712917489046,
-        "maxOpposition": -0.9959501396744015
+        "maxGap": 0.19919009803864504,
+        "maxOpposition": -0.9999054408034366,
+        "maxSlip": 0,
+        "travelError": 0.01
       },
       "self": 0.36960262417323975,
-      "other": 31.059706890766833,
-      "clearance": 0.06584081465443337,
+      "other": 30.64372483498272,
+      "clearance": 0.035272193697324816,
       "views": [
+        {
+          "record": "model/sunglasses_wrap/notes/comparison.md",
+          "at": -11,
+          "file": "model/sunglasses_wrap/notes/views/slide-approach.webp",
+          "reference": "https://t.pimg.jp/mp4/135/821/674/1/135821674.mp4#t=2.6666666666666665",
+          "frame": "F64"
+        },
         {
           "record": "model/sunglasses_wrap/notes/comparison.md",
           "at": 40,
@@ -598,14 +1213,14 @@
         }
       ],
       "native": {
-        "poses": 202,
-        "bodyGap": 3.0000001692853937,
-        "degrees": 0.24828420304052268,
-        "mm": 1.857273089472164,
+        "poses": 522,
+        "bodyGap": 4.443727609290085,
+        "degrees": 1.4634221601129127,
+        "mm": 2.9086894010777096,
         "coordination": {
           "l": {
-            "peak": 6.10116686958544,
-            "at": 0,
+            "peak": 3.165031563082986,
+            "at": -22,
             "flagged": 0
           },
           "r": {
@@ -613,43 +1228,131 @@
             "at": 40,
             "flagged": 0
           }
+        },
+        "loadedWrist": [
+          {
+            "acquire": 40,
+            "release": 100,
+            "first": [
+              22.42,
+              -3.79,
+              15.22
+            ],
+            "last": [
+              14.37,
+              -7.02,
+              21.11
+            ],
+            "peak": [
+              22.42,
+              -7.02,
+              21.11
+            ],
+            "at": [
+              40,
+              100,
+              100
+            ],
+            "nearest": {
+              "arm": {
+                "joint": "elv_angle",
+                "at": 100,
+                "stop": "high",
+                "degrees": 54.498
+              },
+              "wrist": {
+                "joint": "deviation",
+                "at": 100,
+                "stop": "low",
+                "degrees": 2.981
+              },
+              "thumb": {
+                "joint": "ip_flexion",
+                "at": 40,
+                "stop": "high",
+                "degrees": 0.301
+              },
+              "index": {
+                "joint": "md2_flexion",
+                "at": 40,
+                "stop": "low",
+                "degrees": 0.259
+              }
+            }
+          }
+        ],
+        "supportLimits": {
+          "arm": {
+            "joint": "shoulder_elv",
+            "at": -22,
+            "stop": "low",
+            "degrees": 23.535
+          },
+          "wrist": {
+            "joint": "deviation",
+            "at": -22,
+            "stop": "high",
+            "degrees": 6.313
+          },
+          "thumb": {
+            "joint": "cmc_abduction",
+            "at": -22,
+            "stop": "high",
+            "degrees": 3.691
+          },
+          "index": {
+            "joint": "mcp2_flexion",
+            "at": -22,
+            "stop": "low",
+            "degrees": 8.766
+          }
         }
       }
     },
     "slide return": {
-      "poses": 101,
-      "moves": 60,
+      "acquire": 0,
+      "release": 60,
+      "poses": 279,
+      "moves": 124,
       "maxGap": 0.1645733909390312,
       "slip": 0.00018431625132171286,
       "maxOpposition": -0.9995735536187043,
       "actor": "Right hand",
+      "side": "r",
       "object": "rim",
       "digits": [
         "thumb",
         "index"
       ],
       "followers": {
-        "bridge": 60,
-        "lens": 60,
-        "nose pad": 60,
-        "corner": 60,
-        "pin": 60,
-        "stud": 60,
-        "arm": 60
+        "bridge": 124,
+        "lens": 124,
+        "nose pad": 124,
+        "corner": 124,
+        "pin": 124,
+        "stud": 124,
+        "arm": 124
+      },
+      "refinement": {
+        "extra": 142,
+        "maxSurfaceStep": 3.8985668585746174
       },
       "support": {
         "actor": "Support",
+        "side": "l",
         "object": "well",
         "digits": [
           "thumb",
           "index"
         ],
-        "maxGap": 0.2049712917489046,
-        "maxOpposition": -0.9959501396744015
+        "maxGap": 0.19919009803864504,
+        "maxOpposition": -0.9999054408034366,
+        "maxSlip": 0,
+        "travelError": 0.01
       },
-      "self": 0.36960262417323975,
-      "other": 31.059706890766833,
-      "clearance": 0.06584081465443337,
+      "self": 0.24446674690414483,
+      "other": 30.64372483498272,
+      "clearance": 0.035272193697324816,
       "views": [
         {
           "record": "model/sunglasses_wrap/notes/comparison.md",
@@ -657,16 +1360,23 @@
           "file": "model/sunglasses_wrap/notes/views/slide-seat.webp",
           "reference": "https://t.pimg.jp/mp4/135/821/674/1/135821674.mp4#t=18.625",
           "frame": "F447"
+        },
+        {
+          "record": "model/sunglasses_wrap/notes/comparison.md",
+          "at": 118,
+          "file": "model/sunglasses_wrap/notes/views/slide-withdraw.webp",
+          "reference": "https://t.pimg.jp/mp4/135/821/674/1/135821674.mp4#t=18.75",
+          "frame": "F450"
         }
       ],
       "native": {
-        "poses": 202,
-        "bodyGap": 3.0000001692853937,
-        "degrees": 0.24828420304052268,
-        "mm": 1.857273089472164,
+        "poses": 558,
+        "bodyGap": 4.443727609290085,
+        "degrees": 1.0211503886087703,
+        "mm": 3.709602279126354,
         "coordination": {
           "l": {
-            "peak": 6.10116686958544,
+            "peak": 3.165031563082986,
             "at": 0,
             "flagged": 0
           },
@@ -675,36 +1385,124 @@
             "at": 0,
             "flagged": 0
           }
+        },
+        "loadedWrist": [
+          {
+            "acquire": 0,
+            "release": 60,
+            "first": [
+              14.37,
+              -7.02,
+              21.11
+            ],
+            "last": [
+              22.42,
+              -3.79,
+              15.22
+            ],
+            "peak": [
+              22.42,
+              -7.02,
+              21.11
+            ],
+            "at": [
+              60,
+              0,
+              0
+            ],
+            "nearest": {
+              "arm": {
+                "joint": "elv_angle",
+                "at": 0,
+                "stop": "high",
+                "degrees": 54.498
+              },
+              "wrist": {
+                "joint": "deviation",
+                "at": 0,
+                "stop": "low",
+                "degrees": 2.981
+              },
+              "thumb": {
+                "joint": "ip_flexion",
+                "at": 0,
+                "stop": "high",
+                "degrees": 0.301
+              },
+              "index": {
+                "joint": "md2_flexion",
+                "at": 0,
+                "stop": "low",
+                "degrees": 0.259
+              }
+            }
+          }
+        ],
+        "supportLimits": {
+          "arm": {
+            "joint": "shoulder_elv",
+            "at": 0,
+            "stop": "low",
+            "degrees": 23.535
+          },
+          "wrist": {
+            "joint": "deviation",
+            "at": 0,
+            "stop": "high",
+            "degrees": 6.313
+          },
+          "thumb": {
+            "joint": "cmc_abduction",
+            "at": 0,
+            "stop": "high",
+            "degrees": 3.691
+          },
+          "index": {
+            "joint": "mcp2_flexion",
+            "at": 0,
+            "stop": "low",
+            "degrees": 8.766
+          }
         }
       }
     },
     "slide close": {
-      "poses": 101,
-      "moves": 75,
-      "maxGap": 0.12227263526619943,
-      "slip": 0.019033283313046444,
-      "minDrive": 0.9828795113886651,
+      "acquire": 13,
+      "release": 88,
+      "poses": 209,
+      "moves": 154,
+      "maxGap": 0.1573711957325346,
+      "slip": 0.01905771053523315,
+      "minDrive": 0.9839093868430158,
       "actor": "Right hand",
+      "side": "r",
       "object": "roof",
       "digits": [
         "middle"
       ],
       "followers": {
-        "pad": 75
+        "pad": 154
+      },
+      "refinement": {
+        "extra": 108,
+        "maxSurfaceStep": 1.6065296366689406
       },
       "support": {
         "actor": "Support",
+        "side": "l",
         "object": "well",
         "digits": [
           "thumb",
           "index"
         ],
-        "maxGap": 0.2049712917489046,
-        "maxOpposition": -0.9959501396744015
+        "maxGap": 0.19919009803864504,
+        "maxOpposition": -0.9999054408034366,
+        "maxSlip": 0,
+        "travelError": 0.01
       },
-      "self": 0.5082171778878255,
-      "other": 30.705100741007293,
-      "clearance": 0.06951731476848,
+      "self": 0.4662483438976217,
+      "other": 29.235288029720436,
+      "clearance": 0.030599729260036845,
       "views": [
         {
           "record": "model/sunglasses_wrap/notes/comparison.md",
@@ -715,13 +1513,13 @@
         }
       ],
       "native": {
-        "poses": 202,
-        "bodyGap": 2.9999999373135284,
-        "degrees": 1.190961068370563,
-        "mm": 3.1756752378179605,
+        "poses": 418,
+        "bodyGap": 1.9999996207923227,
+        "degrees": 0.6045295511599449,
+        "mm": 1.6020401434314793,
         "coordination": {
           "l": {
-            "peak": 6.10116686958544,
+            "peak": 3.165031563082986,
             "at": 0,
             "flagged": 0
           },
@@ -730,83 +1528,140 @@
             "at": 0,
             "flagged": 0
           }
+        },
+        "loadedWrist": [
+          {
+            "acquire": 13,
+            "release": 88,
+            "first": [
+              28.61,
+              1.18,
+              -1.99
+            ],
+            "last": [
+              60.25,
+              -8.35,
+              20.03
+            ],
+            "peak": [
+              60.25,
+              -8.35,
+              20.03
+            ],
+            "at": [
+              88,
+              88,
+              88
+            ],
+            "nearest": {
+              "arm": {
+                "joint": "elv_angle",
+                "at": 86.5,
+                "stop": "high",
+                "degrees": 22.858
+              },
+              "wrist": {
+                "joint": "deviation",
+                "at": 88,
+                "stop": "low",
+                "degrees": 1.646
+              },
+              "middle": {
+                "joint": "md3_flexion",
+                "at": 13,
+                "stop": "low",
+                "degrees": 2.028
+              }
+            }
+          }
+        ],
+        "supportLimits": {
+          "arm": {
+            "joint": "shoulder_elv",
+            "at": 0,
+            "stop": "low",
+            "degrees": 23.535
+          },
+          "wrist": {
+            "joint": "deviation",
+            "at": 0,
+            "stop": "high",
+            "degrees": 6.313
+          },
+          "thumb": {
+            "joint": "cmc_abduction",
+            "at": 0,
+            "stop": "high",
+            "degrees": 3.691
+          },
+          "index": {
+            "joint": "mcp2_flexion",
+            "at": 0,
+            "stop": "low",
+            "degrees": 8.766
+          }
         }
       }
     }
   },
   "blobs": {
-    "cad_inspection/read-sketch.mjs": "c664c2eaa9c0503c3f04595c151637e1ed70fb8f",
-    "docs/interaction-proof.mjs": "82ad2a2adf23b46f6f9fac03f1e7eb27d7448013",
-    "docs/objects/carry-view.mjs": "5cc4199daf9b7ad471bdabb9ca80f6a08cfd548a",
-    "docs/objects/dental-cup.mjs": "dacfc76a944a8eaa2cc72a6f6ba943e92cf8bb76",
-    "docs/objects/dental-handling.mjs": "503700dc79a45bbfef6894cc6d4cfb0de6824fdb",
-    "docs/objects/dental-holds.mjs": "ffc7ede6ac04be44b2dd62cb7f371e770b0033f9",
-    "docs/objects/mp4.mjs": "1975b461b0cf01c95676225035fc9888905de2f9",
+    "cad_inspection/read-sketch.mjs": "8ab96762d82597d092f435ca9c1f80378a5057a2",
+    "docs/interaction-proof.mjs": "e211c008d2dbd55d7b8a5738e8e43a7110339285",
     "docs/objects/myoarm.mjs": "29889bf534af5354a1b5fdb7702f143f9e5be0fc",
     "docs/objects/myohand.mjs": "ddb4f63436bb7967a13cd120ee227d0817ca420f",
-    "docs/objects/orbit.mjs": "97ebd4add541c229958b9def83512f9bdb82a890",
-    "docs/objects/palm.mjs": "0593c3f724bc9c674661c82fd12ecf1c4a7cfade",
-    "docs/objects/pixel-lens.mjs": "25495934b2c2109b5b6fc2c9b3b3cbe27166744f",
-    "docs/objects/pixel-use.mjs": "fd0ccc1bc5f087cb2479db8511824796511e9989",
-    "docs/objects/pixel.mjs": "9f6f89b8b0202c5e761818c37902878ef6495471",
-    "docs/objects/pocket-motion.mjs": "cfa3752afe647e7c53414f2b0bd25d5d5f82dbd5",
-    "docs/objects/pocket-use.mjs": "6786281cf45cd73e16cd88d0dc67831fc7ca4476",
-    "docs/objects/pocket.mjs": "2ba4ee394d68ace870cbc7a878ae950831e582aa",
-    "docs/objects/sections.mjs": "9c70e8a152075e4628fbfdf1f3536afeb96ecf55",
+    "docs/objects/orbit.mjs": "c28285491b27751694d9b0798d84ce015fe661a2",
+    "docs/objects/palm.mjs": "d0a442bf7fba324df84238c1d89a16be321eae18",
     "docs/objects/shades.mjs": "3f7786e61705d45b2c144f1d9c6f856813fd23eb",
     "docs/objects/solids.mjs": "8346d7e8e746299ffc8b2255d9f55da78ed0eef0",
-    "docs/objects/squirrel.mjs": "7a617b7207a47b7170a9e026886f159bce3e225f",
-    "docs/objects/sunglasses-carry.mjs": "571931a636a52628447842841afb1abc63176323",
+    "docs/objects/sunglasses-carry.mjs": "8af6397fb53da20d52dd6fe017a3eef6082e81b4",
     "docs/objects/sunglasses-e.json": "17e3f61525a73f144f186f8c6a5f1ed49ed35cf2",
-    "docs/objects/sunglasses-grips.mjs": "1c776e7b506e63861f0e9f4d6b75b7b129103b4e",
-    "docs/objects/sunglasses-hands.mjs": "1e92e61508e1c6be503bff1a8860af44cc669168",
+    "docs/objects/sunglasses-grips.mjs": "b7580f17ca7ffe1039a8a95d94a430025eacc247",
     "docs/objects/sunglasses-motion.mjs": "504033690d0e1253ec4ba619348f03f995924636",
-    "docs/objects/sunglasses-reaches.mjs": "87373e570b49d044cc96303f3eab92300c55f5a2",
+    "docs/objects/sunglasses-reaches.mjs": "be536fa9e5ee301c3f1f077e14e5694218a13fe3",
     "docs/objects/sunglasses-slide.json": "215332b18d7c93261bc079d42f54f84be722da0c",
-    "docs/objects/sunglasses-use.mjs": "5faa4e0d3986ba60a8f1eaede7bcd49ab01650f6",
+    "docs/objects/sunglasses-use.mjs": "20ed12da644f4b68e0cd03d892561a8fc944ed6d",
     "docs/objects/sunglasses-wrap.json": "6305fddeaf64d83669aa10833fbd008d0a51e1b6",
-    "docs/objects/sunglasses.mjs": "66717cea97983aca2f7db4ad2c781fc0f2dbae76",
-    "docs/objects/three-build.mjs": "b7e5146497df198b81c84f4c91ffa72ded3b7a7f",
-    "docs/objects/three-hand.mjs": "d781628a9aa874d3884592f266421ee734db891d",
-    "docs/objects/three-hold.mjs": "33935d31a04c59de72ea1c83d0e5e930fbe8fa71",
-    "docs/objects/three-model.mjs": "2bc28f107f2e4e487caf67388b72baf2fa43c39f",
-    "docs/objects/three-scenes.mjs": "6fd8e174a9c62ea89ea07bcfa58e61a31136c462",
-    "docs/objects/three-seating.mjs": "b1ec46686a60e18899c81d9ab02f811e7b1291ae",
-    "docs/objects/use-guides.mjs": "ad2c2856eb03b448751c412e0b89e507131eeb6d",
-    "docs/objects/use-model.mjs": "f50a9e2a0733cc8908d4c6883fe3a785959bb683",
-    "docs/objects/use-movie.mjs": "8c32d1a87bc8afa692a3f17c877ba63544197952",
-    "docs/objects/use-player.mjs": "1a2096a6259026d16a7e2eaf0c1c591003b996b3",
-    "docs/objects/use-sequence.mjs": "7f10b57f37893be4293980d98454d2619e3bd7cd",
-    "docs/objects/use-video.mjs": "94c9a49014abad851a7664011301adf268aec99d",
-    "docs/objects/view-link.mjs": "99b65c319cc7c699461fd18cc4428480f5fcbd67",
+    "docs/objects/view-link.mjs": "c5a0bd3e03d7837753c47b35d491431a7a784173",
     "docs/objects/webxr-hand.mjs": "a82bf141942c73992397d19211de999a01033b9c",
-    "docs/portable-review.mjs": "6079fd983acc7623b46f8832dd042ff5d283f303",
-    "docs/reviews/sunglasses-carry.html": "5fe6a4c6222d6f1e25a3fb5bd20dc906c3d84e7a",
+    "docs/portable-review.mjs": "aff41372e66e1ec9f42beea86ddf15e7c3a6e548",
+    "docs/reviews/sunglasses-carry.html": "c6b23354f2c8d8b3d37bf9b0d32f982807dfb547",
     "docs/sketch/editor.mjs": "55555399e5ebc01dc417f7b836daff0681b15803",
     "docs/sketch/ink.mjs": "d8f1d08739f267b8d3444d48fc0365108d647e47",
     "docs/sketch/launch.mjs": "00c08c492e761134a89a8a4ed48b4fa716f55f98",
     "docs/sketch/paper.mjs": "95a07b07e3aecd36d677bb9a0bacc5869ec32b39",
-    "docs/sketch/review.mjs": "dc5ba65a9fbc1fefc56c03cec63975c2ce709409",
+    "docs/sketch/review.mjs": "8222f20465f06417e4dfa1773d804451c006f711",
     "docs/sketch/sheet.mjs": "633eab4c04e549487a49ca3b593e00507d053820",
     "docs/sketch/transfer.mjs": "63df08db6d674839e72156aa48b5e1e6cb34f0fc",
     "docs/sketch/ui.mjs": "37c3572e788417b58e2b601dcc3a35df10970234",
-    "examples/fit/action.mjs": "a1122ffe8f7146989beeec688dbb9381664a0c7c",
-    "examples/fit/arm.py": "d6f65349e41e93fc179f77db16400d72e6d28844",
-    "examples/fit/check.py": "bf4828167b8ae6148d9a935c54b9e369ca6c54ae",
+    "examples/fit/action.mjs": "81551a28a770740c6faa3ae944738899bf86a445",
+    "examples/fit/arm.py": "18403bd2199af5c972d97a78f7b3c130843053f2",
+    "examples/fit/check.py": "1903a57dce1f1fabe2b27199fbe1484cecd63a65",
     "examples/fit/comparison.mjs": "6b0de55eaa5b9468f61dc70c2e94ddf533ac8dcf",
     "examples/fit/comparison.py": "25ef24bece6294cbda2958f3e605afda469f0d63",
     "examples/fit/contact.mjs": "4c944875d6ccf88dee506ef962a3314b7e067f7e",
-    "examples/fit/controls.mjs": "3c2cd92fbe52b9c825cb647f053b58dbd8b35437",
+    "examples/fit/controls.mjs": "cd6e210e2386c95859277a2f6b60ecd628117841",
     "examples/fit/coordination.json": "ef73ab2c5c83b52a488bb8d21c8380508cff0d4b",
-    "examples/fit/coordination.py": "f2c132ee05b033688e8e3be5728faef345f56c7d",
+    "examples/fit/coordination.py": "9762929ba9c178fcc95a60c9456f088d2b00bc13",
     "examples/fit/hand-clearance.mjs": "76de9c48a7205ababbff146165f4869c390892b7",
-    "examples/fit/review.mjs": "c781a88604e19c07d611887ce0088038c9fa21de",
-    "examples/fit/scene.mjs": "1f32a0207d743080cfba5a6f19f77e08e8e2a330",
-    "examples/fit/trace.mjs": "4f4eea39cfc253c412940ca584963fa4acb5f213",
-    "model/sunglasses_slide/action.mjs": "35e272efe14b494dcd37f0d9bed922da54862bd5",
-    "model/sunglasses_slide/comparisons.mjs": "daa618d8bb02fd412e7960c41d2b90bbbad48e08",
+    "examples/fit/recordings.py": "54c4a91982af6e5af4794d5891c46123dd426e61",
+    "examples/fit/refine.mjs": "f50aa7c855dd4bf5c8832226a344f257bee489ae",
+    "examples/fit/review.mjs": "9086a501594d9d05619468895847e2762b0eed51",
+    "examples/fit/scene.mjs": "542622130e4958a89974ccd3dfc7f91f391cedc1",
+    "examples/fit/trace.mjs": "ac4c4225d7f66f2f05d32939d9e5022525899ed9",
+    "examples/fit/trajectory.py": "fdc81c67b085c144c08303d463a1ed6d031a3a8f",
+    "model/sunglasses_slide/action.mjs": "91f2bca466bddb0f43e388f990b00a4292bb9a16",
+    "model/sunglasses_slide/beds.json": "256fa90b8d4b756a14d3635c42a2aa5115eb7014",
+    "model/sunglasses_slide/comparisons.mjs": "9c36d0aef23b804ef639c6b5d157be46f59a5e10",
+    "model/sunglasses_slide/effort.py": "5e63e27428e8f9bd9f145eeb048b56b372f9db0d",
     "model/sunglasses_slide/interfaces.mjs": "2f9d1a42473dd92b6a49c536237f250f19672ab3",
-    "model/sunglasses_wrap/notes/comparison.md": "0d3d5dd0e5456ab9d31bb15d94f7961aec67f559",
+    "model/sunglasses_slide/notes/handling.md": "df5a4e22216d679f6c14047b34c23b1ca08da78d",
+    "model/sunglasses_slide/notes/high-grip.webp": "0bac5852ca0e5cbc2002b27a4b2cd11f533e27b1",
+    "model/sunglasses_slide/notes/high-under.webp": "aeb35077ab798fce8ea83b1117109678ec1995f8",
+    "model/sunglasses_slide/notes/low-grip.webp": "4a5979efed3593df5c489aa5ccb9f3b04f6508ba",
+    "model/sunglasses_slide/notes/low-under.webp": "7fd2fc7695a539fa672e583b9e34d522a13a90a7",
+    "model/sunglasses_slide/sites.mjs": "636b5d43388583f897d7689c030c3b2ebb210fe2",
+    "model/sunglasses_wrap/beds.json": "1ade977c10e5958a4f01d04d636f47fd9b74e347",
+    "model/sunglasses_wrap/notes/comparison.md": "ad966791aaab97c670e04b4b72545cb370fede9d",
     "model/sunglasses_wrap/notes/recordings/036-3-007_cam1-120.jpg": "141f4367f595ed92ee059bbc0ac8b0771329a61c",
     "model/sunglasses_wrap/notes/recordings/036-3-007_cam1-55.jpg": "ad0ee00d099ff81e0fc5026dbf1adc57d5bedf0f",
     "model/sunglasses_wrap/notes/recordings/036-3-007_cam1-75.jpg": "82071a38e7321be4dffd87c7db70eca87e1eca89",
@@ -822,31 +1677,36 @@
     "model/sunglasses_wrap/notes/recordings/042-6-024_cam1-150.jpg": "e47d8d98431ae906199cc50a797f7ac340a2adff",
     "model/sunglasses_wrap/notes/recordings/050-3-020_cam0-26.jpg": "0b3c2f19bf9f1c3397b30c83dd0b4cadd9afba3c",
     "model/sunglasses_wrap/notes/recordings/sources.json": "b9e9714888f3af17dc2614b7b753df4bc06ea23e",
-    "model/sunglasses_wrap/notes/views/below.webp": "b6657520f2996e2c429a6846bd19cd541142b835",
-    "model/sunglasses_wrap/notes/views/catch.webp": "0eb548f8080298e97da8fc0fc5c8be29bb21bf7e",
-    "model/sunglasses_wrap/notes/views/clear.webp": "2ae6eaed343495ab63738ae0cf2535259123dcaf",
-    "model/sunglasses_wrap/notes/views/end.webp": "b511d94c6d06df254945174725d2bb058dcb9407",
-    "model/sunglasses_wrap/notes/views/ends.webp": "bbd8c4cc9f75703b1c895bf31f0d181d501487a3",
-    "model/sunglasses_wrap/notes/views/engage.webp": "77d860fbca873b4f5449ef9fb34cf42c9ca56c69",
-    "model/sunglasses_wrap/notes/views/flank.webp": "13ef628ec1abe0b74d28c5d3c882269a2cb7c828",
-    "model/sunglasses_wrap/notes/views/groove.webp": "d4dbb4b2e9fc98fd83d9f2bdafd0a15d094f3c6e",
-    "model/sunglasses_wrap/notes/views/guide.webp": "d5e351bc4bf0225045f3686edc559f7245429f33",
-    "model/sunglasses_wrap/notes/views/hold.webp": "4034eb06cb08d004b1d14b73787aa729c2013b52",
-    "model/sunglasses_wrap/notes/views/lift.webp": "b338610e8f6b0cb19566bcd3e1e0febffa7c7684",
-    "model/sunglasses_wrap/notes/views/other.webp": "8787d191f911d58f6722f1b55d195d6d1fc3fe14",
-    "model/sunglasses_wrap/notes/views/out.webp": "18339b91988c2e5b6936806e44e4d7da1c5eb356",
-    "model/sunglasses_wrap/notes/views/park.webp": "94a828ea9a4df1882cc21d36791d52bc044a4229",
-    "model/sunglasses_wrap/notes/views/reach.webp": "0a02efa9644263fd40a82d6beba2466047003165",
-    "model/sunglasses_wrap/notes/views/release.webp": "05dee5d4865b425dcf0df6d19b3449f7b71b667c",
-    "model/sunglasses_wrap/notes/views/return.webp": "8a3fdc40cfcc5314680c0ef9b149a5d0bf718863",
-    "model/sunglasses_wrap/notes/views/rise.webp": "09f1ce81972b65c2b1e2ff3223f519d9ae655259",
-    "model/sunglasses_wrap/notes/views/shift.webp": "49316f71e991ebd8c0b889afa1154c26e8bc5eaa",
+    "model/sunglasses_wrap/notes/views/below.webp": "be3310f8a12bf90ffa0fdd6e0bdfc005147bc380",
+    "model/sunglasses_wrap/notes/views/catch.webp": "58969c73ad300441f5dd019e922786a275e7e4dc",
+    "model/sunglasses_wrap/notes/views/clear.webp": "7c9c56bdb4f878f0f814494f604ac6985033c2ea",
+    "model/sunglasses_wrap/notes/views/end.webp": "5f7e4e9d9cedfe160ed5272dfea18937b1084b2b",
+    "model/sunglasses_wrap/notes/views/ends.webp": "08382f350516677a493643fc9a69e3d482f196fa",
+    "model/sunglasses_wrap/notes/views/engage.webp": "82492823a5244af828387092ae1f4fbe5c4b7318",
+    "model/sunglasses_wrap/notes/views/flank.webp": "04c7a91433724d4f10592dd796e1135fa3ab23a4",
+    "model/sunglasses_wrap/notes/views/groove.webp": "96f879d73381c0415d27f105f6f627068c237b2a",
+    "model/sunglasses_wrap/notes/views/guide.webp": "1828eaa2ec322615de80f8239572c5e28879bdfb",
+    "model/sunglasses_wrap/notes/views/hold.webp": "cdf3e56df016051395caeed49b251a239bebcb78",
+    "model/sunglasses_wrap/notes/views/lift.webp": "43c08712abcec80aa3770699ef0e699b36bdc2d2",
+    "model/sunglasses_wrap/notes/views/other.webp": "6fbae0a83a437c424eccda5042d92c1568dd2282",
+    "model/sunglasses_wrap/notes/views/out.webp": "01bffbd2a16000bdbbf72cb11c5cbc22bcfe48c4",
+    "model/sunglasses_wrap/notes/views/park.webp": "c748e46dc765f11468b5ceb0a8b1fa2cf7a1c8bf",
+    "model/sunglasses_wrap/notes/views/reach.webp": "5b68a171a436e0736c4a4347662c0ea7d89d827a",
+    "model/sunglasses_wrap/notes/views/release.webp": "04d1d81db2e825002204b1839420b1036dc4a8da",
+    "model/sunglasses_wrap/notes/views/return.webp": "fa3cc21fd2d09a09cd41708d71e57b75fc28a96e",
+    "model/sunglasses_wrap/notes/views/rise.webp": "83c164fa14bf48fd4e4ac436498a76d1b62f405d",
+    "model/sunglasses_wrap/notes/views/shift.webp": "faf8a50383d6a6d7ddffd475863e30276282e051",
+    "model/sunglasses_wrap/notes/views/slide-approach.webp": "76575047e7829fc1031d10ba104d04d5366f092f",
     "model/sunglasses_wrap/notes/views/slide-pinch.webp": "836280e322397bd120c9f4661689674024141006",
-    "model/sunglasses_wrap/notes/views/slide-seat.webp": "984121574db96223ac322010da99111591ff6587",
-    "model/sunglasses_wrap/notes/views/support.webp": "5c5f0b0c88ab3185e2c99bac2c913186fed9ad3c",
+    "model/sunglasses_wrap/notes/views/slide-seat.webp": "05b7e5a6bb827c18fd661d169ff16ae147f57b5e",
+    "model/sunglasses_wrap/notes/views/slide-withdraw.webp": "84834c940bd3d685b32884eb95e7a24e9d51f907",
+    "model/sunglasses_wrap/notes/views/support.webp": "a972df3fc4ce47ba384bcdd022d4cdb2e80a2e2a",
+    "model/sunglasses_wrap/notes/views/wrap-approach.webp": "03fffd931cbdc25c34f034256cdf21094d75e468",
     "model/sunglasses_wrap/notes/views/wrap-pinch.webp": "c9123d45c07d528a04e08469afe8efed139dee06",
-    "model/sunglasses_wrap/notes/views/wrap-press.webp": "fd6085362cbcda6db156cddb1ee415fc2f679a84",
-    "model/sunglasses_wrap/notes/views/wrap-seat.webp": "0991eed5cf506bf73b026d13fc32fe045dbfda9a",
-    "model/sunglasses_wrap/observe.py": "cec0c3a0ab0eac3717c2d8205d0406fb24156dbe"
+    "model/sunglasses_wrap/notes/views/wrap-press.webp": "65f058847c6c2008dc08dde208b2dbda06a62d28",
+    "model/sunglasses_wrap/notes/views/wrap-seat.webp": "70bd18846ac1ed7d68cefdf462087ff8116f4716",
+    "model/sunglasses_wrap/notes/views/wrap-withdraw.webp": "9d66446065081fc172a14ce39cfd08d83ab68155",
+    "model/sunglasses_wrap/observe.py": "5124a366cfec92b7d3c08613e8611c381314724f",
+    "physical_analysis/statics.py": "49ea1f44754f5f425d6452188851b9050e3a8e8a"
   }
 }

@@ -45,6 +45,12 @@ function explain(kind,step,at) {
   if(step==='empty')return [slide?'A deep well with a flared front':'A low sill and two tall ends',
     slide?'The flare makes another 10 mm of room for the thumb above the seat. Both the floor and the underside of the roof have a soft lining.':
     'The rigid ends support the shields when closed. The soft cover bends at the two thin bands. Keep adhesive off both bends.',frameNote]
+  if(step==='take'&&at<0)return ['Move to the frame',
+    slide?'Release the edge. Move the open hand towards the upper rim.':
+    'Leave the loop upright. Bring the fingers over the shield before lowering them towards the rim.',handNote]
+  if(step==='return'&&at>100)return ['Reach for the cover',
+    slide?'Leave the glasses on the lining. Open the fingers and reach across to the far edge.':
+    'Leave the glasses on the lining. Lift the fingers clear of the upright shield before reaching for the loop.',handNote]
   if(step==='take')return ['Pinch only the rim',
     'Lower the open fingers over the rim. Close gently and lift straight up until the folded arms clear the sides.',handNote]
   if(step==='return')return ['Lower the folded glasses',
@@ -72,11 +78,28 @@ function explain(kind,step,at) {
 }
 
 function start(source) {
+  const {range}=source
   const cases=[...$('cases').querySelectorAll('a')]
   const tabs=[...$('steps').querySelectorAll('a')]
   const key=Object.keys(labels)
-  let kind,step,at,side,plain,hands,arms,value,playing=false,request
+  let kind,step,at,side,plain,hands,arms,value,playing=false,through=false,overview=false,request
+  const order=Object.keys(starting)
   const moving=()=>Object.hasOwn(starting,step)
+  const end=()=>range(kind,step).end
+  function controls(){
+    const limits=range(kind,step)
+    $('stroke').min=limits.start
+    $('stroke').max=limits.end
+    $('what').textContent=labels[step]
+    $('run').textContent=playing?'Pause':at===limits.end?'Replay':'Play'
+    $('sequence').textContent=through?'Stop all':'Play all'
+    $('sequence').setAttribute('aria-pressed',String(through))
+    tabs.forEach((a,i)=>{
+      a.href='#'+kind+(i?'&view='+key[i]:'')
+      if(key[i]===step)a.setAttribute('aria-current','step')
+      else a.removeAttribute('aria-current')
+    })
+  }
   function fragment(){
     const params=new URLSearchParams()
     if(step!=='case')params.set('view',step)
@@ -84,6 +107,7 @@ function start(source) {
       params.set('at',at)
       if(!hands)params.set('hands',0)
       if(arms)params.set('arms',1)
+      if(overview)params.set('overview',1)
     }
     if(plain&&kind!=='printed')params.set('plain',1)
     if(side)params.set('side',1)
@@ -92,10 +116,10 @@ function start(source) {
   const viewer=linkView({usePlayer,usage:()=>source,
     name:'Sunglasses case',
     caption:()=>[specs[kind].name,labels[step],value].filter(Boolean).join(' · '),
-    fragment,reset:()=>draw(),ready:()=>stop()
+    fragment,reset:()=>{overview=false;draw();viewer.replace()},ready:()=>stop()
   })
   function draw(params,keep=false) {
-    const scene=source.build(kind,step,at,{hands,side,plain,arms})
+    const scene=source.build(kind,step,at,{hands,side,plain,arms,overview})
     value=scene.value
     const [action,description,note]=explain(kind,step,at)
     $('action').textContent=action
@@ -112,8 +136,8 @@ function start(source) {
   function stop(){
     if(!playing)return
     cancelAnimationFrame(request)
-    playing=false
-    $('run').textContent=at===100?'Replay':'Play'
+    playing=through=false
+    controls()
     viewer.replace()
   }
   function route(first=false){
@@ -124,7 +148,7 @@ function start(source) {
     const previous=step
     if(playing){
       cancelAnimationFrame(request)
-      playing=false
+      playing=through=false
     }
     kind=Object.hasOwn(specs,name)?name:name==='original'?'printed':name==='wrap-files'?'wrap':'slide'
     const spec=specs[kind],old=kind==='printed'
@@ -132,25 +156,20 @@ function start(source) {
     side=params.get('side')==='1'
     hands=params.get('hands')!=='0'
     arms=moving()&&hands&&params.get('arms')==='1'
+    overview=moving()&&params.get('overview')==='1'
     plain=params.get('plain')==='1'
     at=Number(params.get('at')??starting[step]??0)
-    if(!Number.isInteger(at)||at<0||at>100)at=starting[step]??0
+    if(!Number.isInteger(at)||at<range(kind,step).start||at>end())at=starting[step]??0
     for(const a of cases){
       if(a.hash==='#'+kind)a.setAttribute('aria-current','page')
       else a.removeAttribute('aria-current')
     }
-    tabs.forEach((a,i)=>{
-      a.href='#'+kind+(i?'&view='+key[i]:'')
-      if(key[i]===step)a.setAttribute('aria-current','step')
-      else a.removeAttribute('aria-current')
-    })
+    controls()
     $('size').textContent=spec.size+' mm closed'
     $('title').textContent=spec.title
     $('lead').textContent=spec.lead
     $('steps').hidden=$('plain').hidden=old
     $('controls').hidden=$('hands').hidden=$('arms').hidden=$('compare').hidden=!moving()
-    $('what').textContent=labels[step]
-    $('run').textContent=at===100?'Replay':'Play'
     $('build').hidden=false
     $('assembly').hidden=$('inspect').hidden=old
     if(!old){
@@ -178,31 +197,44 @@ function start(source) {
   $('stroke').oninput=()=>{
     stop()
     at=Number($('stroke').value)
-    $('run').textContent=at===100?'Replay':'Play'
+    $('run').textContent=at===end()?'Replay':'Play'
     viewer.replace()
     draw(null,viewer.hasCamera())
   }
-  $('run').onclick=()=>{
+  function play(all){
     if(playing){stop();return}
-    if(at===100)at=0
+    through=all
+    // A pause stops the motion but retains the full-task framing.
+    // Preserve that framing on links, marks and sketches until Reset.
+    if(through){step=order[0];overview=true}
+    if(through||at===end())at=range(kind,step).start
     playing=true
-    $('run').textContent='Pause'
+    controls()
+    if(through)viewer.replace()
+    draw(null,viewer.hasCamera())
     let tick=performance.now()
     const next=now=>{
       if(!playing)return
       if(now-tick>=55){
-        at=Math.min(100,at+Math.min(3,Math.floor((now-tick)/55)))
+        if(at===end()){
+          step=order[order.indexOf(step)+1]
+          at=range(kind,step).start
+          controls()
+          viewer.replace()
+        }else at++
         draw(null,viewer.hasCamera())
         tick=now
       }
-      if(at>=100)stop()
+      if(at===end()&&(!through||step===order.at(-1)))stop()
       else request=requestAnimationFrame(next)
     }
     request=requestAnimationFrame(next)
   }
+  $('run').onclick=()=>play(false)
+  $('sequence').onclick=()=>play(true)
   // Stabilize the exact pose before picking a point, drawing or sharing.
-  document.addEventListener('pointerdown',e=>{if(!e.target.closest('#run'))stop()},true)
-  document.addEventListener('keydown',e=>{if(e.target!==$('run'))stop()},true)
+  document.addEventListener('pointerdown',e=>{if(!e.target.closest('#run,#sequence'))stop()},true)
+  document.addEventListener('keydown',e=>{if(!e.target.closest('#run,#sequence'))stop()},true)
   document.addEventListener('visibilitychange',stop)
   $('share').hidden=$('modes').hidden=false
   $('hint').textContent='Drag to turn'

@@ -20,18 +20,31 @@ const bind=vertices.map(([x,y,z,...pairs])=>{
 })
 const mirrorFaces=triangles.map(([a,b,c])=>[a,c,b])
 
+// WebXR's mesh ends on the forearm side of the wrist. With an attached
+// arm, that edge must stay on the radius as the hand flexes. Crossfade
+// the binding over the carpal region in the neutral mesh, from 8 mm
+// distal to 14 mm proximal. This is an illustrative skin envelope.
+// Preserve the older, hand-only studies and all distal measurements.
+const armBind=vertices.map(([x,y,z],i)=>{
+  if(y<=-8)return bind[i]
+  const t=Math.min(1,(y+8)/22),u=t*t*(3-2*t)
+  const radius={j:0,p:subtract([x,y,z],neutralHand.P[0]),w:u}
+  return u===1?[radius]:[radius,...bind[i].map(({j,p,w})=>({j,p,w:w*(1-u)}))]
+})
+
 // Describe an actual skin point to an inverse solver. Keep a separate term
 // for each contributing bone, even when the point lies between vertices.
-export function skinPoint(ids,weights){
+export function skinPoint(ids,weights,fullArm=false){
   if(!ids.length||ids.length!==weights.length||
      !ids.every(i=>Number.isInteger(i)&&bind[i])||
      !weights.every(w=>w>=-1e-6&&w<=1+1e-6)||
      Math.abs(weights.reduce((a,b)=>a+b,0)-1)>1e-6)throw Error('Skin point')
-  return ids.flatMap((id,k)=>bind[id].map(({j,p,w})=>({j,p:[...p],w:weights[k]*w})))
+  const bindings=fullArm?armBind:bind
+  return ids.flatMap((id,k)=>bindings[id].map(({j,p,w})=>({j,p:[...p],w:weights[k]*w})))
 }
 
 function flesh(h) {
-  const points=bind.map(weights=>{
+  const points=(h.arm?armBind:bind).map(weights=>{
     const v=[0,0,0]
     for(const {j,w,p} of weights) {
       const t=apply(h.M[j],p)

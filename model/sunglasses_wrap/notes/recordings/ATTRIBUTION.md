@@ -39,7 +39,7 @@ With curl and ffmpeg available, from the repository root run
 
 The first command retrieves about 143 MiB. It checks every input before
 reporting measurements. Alternatively put the files listed by
-[inputs()](../../observe.py) in a local directory and omit `--download`.
+[inputs()](../../../../examples/fit/recordings.py) in a local directory and omit `--download`.
 The second command regenerates the JPEGs in this directory. Different
 ffmpeg builds may encode different bytes. The ordinary review check
 needs neither the network nor these raw recordings.

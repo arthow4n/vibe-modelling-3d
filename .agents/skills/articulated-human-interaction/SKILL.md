@@ -28,6 +28,13 @@ when resistance is highest, the next operation, support and regrips.
 Keep hard failures separate from preferences and unknowns. Check whether
 the choice changes with object orientation, the other hand or the need
 to release. Never infer comfort from one recorded person or pose score.
+For a [controlled comparison](../../../examples/fit/motion.md#change-one-thing-at-a-time),
+keep the same loaded grip but vary how the hand gets back. Then change
+stroke length and count the extra grips. In the [short-lid study](../../../model/dental_pods/notes/turn.md)
+the support hand also turns the container. Compare relative motion at
+matched events. A shorter reach for one wrist can put more work on the
+other. Through every reset, compare a fixed bracing grip to its first
+purchase. Pads can slide along a wall with unchanged gaps.
 
 Inspect the actual shared state from several directions without relying
 on the caption or the pose author's account. [The wrap](../../../model/sunglasses_wrap/notes/grip.md)
@@ -42,9 +49,15 @@ the grip even when every numerical check is green.
 For a Pages hand review use the [publication check](../../../examples/fit/motion.md#publish-a-hand-review).
 Specify the controls before fitting. Exercise each public route in the
 browser check. Keep its painted surfaces and full slider range in
-agreement with the study, including any new controls. The runner takes the actual
-parts from each displayed step and supplies the clearance, contact, native
-replay and comparison renders. Stage the adapter, data, annotated record,
+agreement with the study, including any new controls. Include fractional
+poses and connect releases to the next approaches. Play through every
+join. Check the loaded wrist peaks and the nearest joint stops for
+each purchase and the full support interval. Try moving a constrained
+grip inward. Recheck neighboring digits and loading before choosing the
+tradeoff. Resolve free finger warnings against recorded hands and
+the actual obstacles.
+The runner requires a strategy comparison with the paired views.
+Stage the adapter, data, annotated record,
 views and report together. A changed pose or recording invalidates the
 old report. Do not copy an old exemption or weaken a threshold to clear a
 failed action. Keep the mechanism and physical trial separate.

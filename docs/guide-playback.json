@@ -73,8 +73,8 @@
     "docs/objects/dental-wrap.json": "4ccf1338197841ba24b3aa0e4835576ae20b7264",
     "docs/objects/mp4.mjs": "1975b461b0cf01c95676225035fc9888905de2f9",
     "docs/objects/myohand.mjs": "ddb4f63436bb7967a13cd120ee227d0817ca420f",
-    "docs/objects/orbit.mjs": "97ebd4add541c229958b9def83512f9bdb82a890",
-    "docs/objects/palm.mjs": "0593c3f724bc9c674661c82fd12ecf1c4a7cfade",
+    "docs/objects/orbit.mjs": "38103a670828128640cace0df4433f4615af81ac",
+    "docs/objects/palm.mjs": "d0a442bf7fba324df84238c1d89a16be321eae18",
     "docs/objects/pixel-grip.json": "c037b9a0b7ee11028a5c08825097217d5a2ef943",
     "docs/objects/pixel-lens.mjs": "25495934b2c2109b5b6fc2c9b3b3cbe27166744f",
     "docs/objects/pixel-pocket.json": "7f48d219b2bead1e91d9e709fa1f53af9a9875da",
@@ -109,11 +109,11 @@
     "docs/objects/three-seating.mjs": "b1ec46686a60e18899c81d9ab02f811e7b1291ae",
     "docs/objects/three-ui.mjs": "160b782fafb1201e6a748b79c43387835f7109a7",
     "docs/objects/three.css": "ced020b26ae25830caa947a300243e1a47f72a05",
-    "docs/objects/use-guides.mjs": "ad2c2856eb03b448751c412e0b89e507131eeb6d",
+    "docs/objects/use-guides.mjs": "5c9079cec7624342683625426b6c1a7097607a45",
     "docs/objects/use-legacy.mjs": "fff639790572dd8f6474a3a6d61f815e58cdf9cb",
-    "docs/objects/use-model.mjs": "f50a9e2a0733cc8908d4c6883fe3a785959bb683",
+    "docs/objects/use-model.mjs": "f4f73524e53cb8cdaa07b62d3e31ef138e4c3e05",
     "docs/objects/use-movie.mjs": "8c32d1a87bc8afa692a3f17c877ba63544197952",
-    "docs/objects/use-player.mjs": "1a2096a6259026d16a7e2eaf0c1c591003b996b3",
+    "docs/objects/use-player.mjs": "6e6897384e08d07fb0cee6b27fd7bdfcfd1f268d",
     "docs/objects/use-sequence.mjs": "7f10b57f37893be4293980d98454d2619e3bd7cd",
     "docs/objects/use-video.mjs": "94c9a49014abad851a7664011301adf268aec99d",
     "docs/objects/use.css": "8ddebfd565f3fcb358dd8e06e7809839e23914cc",
@@ -135,6 +135,6 @@
     "docs/sketch/transfer.mjs": "63df08db6d674839e72156aa48b5e1e6cb34f0fc",
     "docs/sketch/ui.mjs": "37c3572e788417b58e2b601dcc3a35df10970234",
     "examples/fit/check-guides.mjs": "29b0e17c6f8e163b6a5750d2ea99e1439f252168",
-    "examples/fit/controls.mjs": "3c2cd92fbe52b9c825cb647f053b58dbd8b35437"
+    "examples/fit/controls.mjs": "2f370f017a67227fbe2bea8809440665825543b4"
   }
 }

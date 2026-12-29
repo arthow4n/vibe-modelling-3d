@@ -13,7 +13,7 @@ import {flexor,euler,rotate,product,add,apply} from '../docs/objects/myohand.mjs
 import {forearm} from '../docs/objects/palm.mjs'
 import {subtract} from '../docs/objects/solids.mjs'
 import {fixedSurface,inspectSurface,surfaceFor,selfClear} from '../examples/fit/hand-clearance.mjs'
-import {witness,pad,follow,materialPoint} from '../examples/fit/action.mjs'
+import {witness,pad,follow,materialPoint,markPad} from '../examples/fit/action.mjs'
 import {grasp,scenes,stroke,unpack} from '../docs/objects/dental-cup.mjs'
 import {checkUse} from '../model/dental_cup/action.mjs'
 
@@ -85,6 +85,23 @@ function rejected(opening){
   return {h,skin,loop,part}
 }
 const rule={gap:.3,palmar:1,alignment:.3,region:()=>true}
+
+test('a palmar contact at a triangle edge produces non-negative solver weights',()=>{
+  const {h,skin,loop}=rejected(true)
+  const hit=witness(h,skin,'thumb',loop,1)
+  const [a,b,c]=hit.face.map(i=>skin.points[i])
+  // Move just outside the edge opposite c, as in the roundoff seen
+  // on the supporting middle finger. A genuine miss must still fail.
+  const edge=a.map((x,i)=>(x+b[i])/2)
+  const point=t=>edge.map((x,i)=>x+t*(x-c[i]))
+  const bind=t=>markPad(h,skin,'thumb',{...hit,u:point(t)})
+  const {terms}=bind(1e-12)
+  assert(terms.every(term=>term.w>=0))
+  near(terms.reduce((a,t)=>a+t.w,0),1)
+  const rebuilt=terms.reduce((s,{j,p,w})=>add(s,add(h.P[j],apply(h.M[j],p)).map(x=>x*w)),[0,0,0])
+  near(Math.hypot(...subtract(edge,rebuilt)),0)
+  assert.throws(()=>bind(.01),/triangle/)
+})
 
 test('old wrap clears and catches the bar but cannot demonstrate an opposed grip',()=>{
   const {h,skin,loop,part}=rejected(true)

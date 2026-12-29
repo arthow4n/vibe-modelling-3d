@@ -80,6 +80,14 @@ edge vectors preserves the webs. A final correction expands the surface
 around exposed muscle sites and distal contact points before posing. The
 registration uses no object geometry. Both sides share one rest mesh.
 
+With an attached arm, keep the edge of the hand mesh on the forearm.
+[The binding](../../docs/objects/palm.mjs) blends towards the radius
+across the wrist, from 8 mm distal to 14 mm proximal in the neutral mesh.
+These distances shape an illustrative envelope. The hand-only studies
+keep their original weights. Use `skinPoint(ids,weights,true)` for an
+attached arm when fitting a point in this region. The [wrist test](../../tests/wrist.test.mjs)
+compares the fitted and painted positions on both sides through a bend.
+
 The skin is a generic rigged model. Linear blending can narrow or crease
 bent joints. Recheck the surface for every pose. The static check on the
 tray compares opposing pad positions and directions against a recorded

@@ -96,11 +96,31 @@ for(const [id,pages,orders] of reviews)test(id+' uses the review meshes for each
     assert.deepEqual(locations(model.pose({page:'refit',at:4}).parts),
       locations(model.pose({page:'swing',at:0}).parts))
   }
+  if(id==='dental-pods'){
+    const [,paste]=guides(model,'pods')
+    assert.match(sequence(paste,'short').sample(8).notice,/Part inspection only.*shoulder/)
+  }
   if(id==='sunglasses-carry'){
     assert.deepEqual(guides(model,'printed'),[])
     const readout=at=>model.pose({page:'slide',view:'return',at}).value
     assert.deepEqual([0,62,100].map(readout),['80 mm up','Release','Withdraw'])
     for(const at of [0,60,61,72,73,100])assert.equal(model.build('slide','return',at).value,readout(at))
+    for(const [kind,first,last] of [['wrap',-60,140],['slide',-22,136]]){
+      const [guide]=guides(model,kind)
+      const full=sequence(guide)
+      const take=sequence(structuredClone(guide),'take')
+      const back=sequence(structuredClone(guide),'return')
+      assert.deepEqual(full.sample(14).state,{page:kind,view:'take',at:first})
+      assert.deepEqual(full.sample(27.99).state,{page:kind,view:'return',at:last})
+      assert.equal(take.sample(0).at,first)
+      assert.equal(back.sample(back.duration).at,last)
+      for(const [view,at,value] of [['take',first,'To the rim'],['return',last,'To the cover']]){
+        const manual=model.build(kind,view,at)
+        const movie=model.pose({page:kind,view,at})
+        assert.equal(movie.value,value)
+        assert.deepEqual(locations(manual.parts),locations(movie.parts))
+      }
+    }
     const [wrap]=guides(model,'wrap')
     assert.match(sequence(wrap,'open').sample(6.99).caption,/index finger/)
     assert.equal(sequence(wrap,'open').sample(6.99).at,46)

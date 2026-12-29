@@ -41,23 +41,50 @@ async function explore(){
     const data=window.reviewPacket(parts)
     return hex(await crypto.subtle.digest('SHA-256',data))
   }
-  const queue=new Set(['']),found=[],guides=new Set()
+  const queue=new Set(['']),found=[],runs=[],played=new Set(),guides=new Set()
   // A local fragment naming a section of the document (print files,
   // assembly notes, etc.) is not an interaction.
   function discover(){
     for(const a of visible('nav a[href^="#"], .product a[href^="#"]')){
-      if(!a.matches('#useTools #playUse')&&a.hash&&!document.getElementById(a.hash.slice(1)))queue.add(a.hash)
+      if(a.id==='playUse')continue
+      if(a.hash&&!document.getElementById(a.hash.slice(1)))queue.add(a.hash)
     }
-    for(const link of visible('#useTools a#playUse')){
-      if(!link.hash.includes('&play=use'))throw Error('Missing product guide at '+location.hash)
-      guides.add(link.hash)
+    const [tour]=visible('#playUse')
+    if(tour){
+      if(!tour.hash?.includes('&play=use'))throw Error('Unknown walkthrough '+tour.href)
+      guides.add(tour.hash)
     }
     for(const control of visible('button,select,input:not([type=range])')){
-      if(control.matches('#useTools #reviewVideo')&&visible('#playUse').length)continue
-      if(!['minus','plus','reset','mark','share','hands','arms','side','plain','run',
+      if(tour&&control.id==='reviewVideo'&&control.getAttribute('aria-haspopup')==='dialog')continue
+      if(!['minus','plus','reset','mark','share','hands','arms','side','plain','run','sequence',
            'sketch','rear'].includes(control.id)&&!control.hasAttribute('data-at'))
         throw Error('Unexamined control '+control.outerHTML.slice(0,120))
     }
+  }
+  // Pair the slider with each actual paint. In a slow frame the next
+  // slider update can be in the very same animation callback group.
+  async function observe(button,slider,route){
+    const frames=[]
+    let updated=performance.now()
+    function watch(){
+      const active=visible('nav a[aria-current="step"]')[0]?.hash??route
+      if(!active)throw Error('Missing current step during playback')
+      frames.push({route:active,at:slider.valueAsNumber,scene:capture()})
+      updated=performance.now()
+    }
+    canvas.addEventListener('orbitpaint',watch)
+    button.click()
+    const running=route?()=>frames.at(-1)?.at!==+slider.max:
+      ()=>button.getAttribute('aria-pressed')==='true'
+    while(running()){
+      if(performance.now()-updated>5000)throw Error('Playback stalled on '+location.hash)
+      if(route&&frames.length>1+Number(slider.max)-Number(slider.min))throw Error('Unexpected replay length at '+route)
+      await next()
+    }
+    await next() // The last pose can paint just after the player stops.
+    canvas.removeEventListener('orbitpaint',watch)
+    for(const row of frames)row.scene=await row.scene
+    return frames
   }
   await next()
   for(const route of queue){
@@ -114,19 +141,61 @@ async function explore(){
       if(slider.valueAsNumber!==at||await capture()!==frames[at-start])
         throw Error('Shortcut disagrees with slider at '+route+' '+at)
     }
+    found.push({route,start,end,frames})
     const [run]=visible('#run')
     if(run){
-      const before=current()
-      run.click()
-      // A play request must advance and paint the same path. Stop on
-      // the first new paint. The full slider sweep above covers every step.
-      for(let i=0;i<30&&current()===before;i++)await next()
-      if(current()===before)throw Error('Play never painted a step at '+route)
-      const at=slider.valueAsNumber
-      if(at<end)run.click()
-      if(at===end||await capture()!==frames[at-start])throw Error('Playback differs at '+route+' '+at)
+      // A shortcut can leave the slider anywhere. Replay from its end.
+      slider.value=end
+      slider.dispatchEvent(new Event('input',{bubbles:true}))
+      await next()
+      const clip=await observe(run,slider,route)
+      if(clip.length!==frames.length||clip.some((row,i)=>
+        row.route!==route||row.at!==start+i||row.scene!==frames[i]))
+        throw Error('Single-action replay differs at '+route)
     }
-    found.push({route,start,end,frames})
+    const [all]=visible('#sequence')
+    if(all&&!played.has(route)){
+      const group=await observe(all,slider)
+      for(const row of group)played.add(row.route)
+      if(!group.some(row=>row.route===route))throw Error('Missing playback for '+route)
+      runs.push(group)
+    }
+  }
+  // Play the guide at its real speed. The player can advance by several
+  // hundredths at a time, but every paint must match the corresponding seek.
+  async function followGuide(guide,seek,expected){
+    const [toggle]=visible('#useToggle'),[rate]=visible('#useRate')
+    const frames=[],time=()=>Math.round(seek.valueAsNumber*100)
+    let latest,updated=performance.now()
+    function record(frame){
+      if(frames.at(-1)?.at!==time())updated=performance.now()
+      frames.push({at:time(),frame})
+    }
+    function watch(){
+      const frame=latest=capture()
+      // The guide paints synchronously before updating its time control.
+      queueMicrotask(()=>record(frame))
+    }
+    canvas.addEventListener('orbitpaint',watch)
+    toggle.click()
+    while(toggle.textContent==='Pause'){
+      await next()
+      // A hold advances the clock without drawing a new surface.
+      if(latest&&frames.at(-1)?.at!==time())record(latest)
+      if(performance.now()-updated>5000)throw Error('Guide stalled on '+guide)
+    }
+    await next()
+    canvas.removeEventListener('orbitpaint',watch)
+    if(frames[0]?.at!==0||frames.at(-1)?.at!==expected.length-1)
+      throw Error('Incomplete guided playback at '+guide)
+    // The player limits each tick to 0.16 s before applying playback speed.
+    const limit=Math.ceil(16*Number(rate.value))+1
+    let prior=0
+    for(const {at,frame} of frames){
+      if(at<prior||at-prior>limit||await frame!==expected[at])
+        throw Error('Guided playback differs at '+guide+' '+at/100)
+      prior=at
+    }
   }
   // Read the actual shared pose after every seek. Do not call the timeline
   // or infer the pose from the instruction, duration or label on the screen.
@@ -142,10 +211,10 @@ async function explore(){
            'useToggle','useNext','useRate','inspectUse','useSingle'].includes(control.id)&&
           !control.matches('#useChapters button'))throw Error('Unexamined guide control '+control.outerHTML.slice(0,120))
     }
-    const shots=[]
+    const shots=[],expected=[]
     let previous
     const count=Math.round(+seek.max/+seek.step)
-    if(+seek.min!==0||!Number.isInteger(count)||count<=0)throw Error('Missing guide range '+guide)
+    if(+seek.min!==0||+seek.step!==.01||!Number.isInteger(count)||count<=0)throw Error('Missing guide range '+guide)
     for(let i=0;i<=count;i++){
       seek.value=i*+seek.step
       seek.dispatchEvent(new Event('input',{bubbles:true}))
@@ -156,12 +225,17 @@ async function explore(){
       const at=Number(q.get('at'))
       for(const field of ['at','time','play'])q.delete(field)
       const route=page+(q.size?'&'+q:'')
-      if(route===previous?.route&&at===previous.at)continue
+      if(route===previous?.route&&at===previous.at){
+        expected.push(previous.frame)
+        continue
+      }
       await next()
       const shot={route,at,frame:await capture()}
+      expected.push(shot.frame)
       shots.push(shot)
       previous=shot
     }
+    await followGuide(guide,seek,expected)
     tours.push({guide,shots})
     const last=shots.at(-1)
     document.getElementById('inspectUse').click()
@@ -170,7 +244,7 @@ async function explore(){
     if(visible('#useTime').length||await capture()!==last.frame)
       throw Error('Inspect step differs at '+guide)
   }
-  return {found,tours}
+  return {found,runs,tours}
 }
 
 // A guide is another public path to an existing action. Every guided
@@ -201,6 +275,33 @@ export function bindGuides(routes,tours){
   return routes
 }
 
+export function playback(routes,runs,tours=[]){
+  const byRoute=new Map(routes.map(r=>[r.route,r]))
+  function checked(run){
+    const order=[]
+    let prior,state
+    for(const {route,at,scene} of run){
+      if(route!==state?.route){
+        if(prior&&(prior.at!==state.end||prior.scene!==scene))
+          throw Error('Disconnected hand or object at '+route)
+        state=byRoute.get(route)
+        if(!state||at!==state.start||order.includes(route))throw Error('Unexpected start of '+route)
+        order.push(route)
+      }else if(at!==prior.at+1)throw Error('Skipped step at '+route+' '+at)
+      if(state.frames[at-state.start]!==scene)throw Error('Playback differs at '+route+' '+at)
+      prior={at,scene}
+    }
+    if(!prior||prior.at!==state.end)throw Error('Incomplete playback')
+    return order
+  }
+  const direct=runs.map(checked),guided=tours.map(checked)
+  if(!direct.length)return guided
+  const order=list=>JSON.stringify(list.map(group=>JSON.stringify(group)).sort())
+  if(guided.length&&order(guided)!==order(direct))
+    throw Error('Walkthrough and direct playback take different routes')
+  return direct
+}
+
 export async function browserFrames(page){
   const browser=await launchBrowser()
   try{
@@ -223,10 +324,11 @@ export async function browserFrames(page){
       window.hasHand=mesh=>mesh.points.length>=vertices.length&&
         mesh.faces.slice(0,30).filter(f=>ids.has(key(f))).length>20
     })
-    const {found,tours}=await tab.evaluate(explore)
+    const {found,runs,tours}=await tab.evaluate(explore)
     const routes=bindGuides(found,tours)
     if(errors.length)throw Error(errors.join('\n'))
-    return {routes,assets:[...assets].sort()}
+    const guided=tours.map(({shots})=>shots.map(({route,at,frame})=>({route,at,scene:frame})))
+    return {routes,sequences:playback(routes,runs,guided),assets:[...assets].sort()}
   }finally{
     await browser.close()
   }

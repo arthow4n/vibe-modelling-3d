@@ -15,6 +15,7 @@ from scipy.spatial import cKDTree
 
 # MCP and PIP of digits 2 through 5. No thumb, abduction, DIP or wrist fit.
 FLEXION = np.arange(11, 27, 2)
+DIGITS = ('index', 'middle', 'ring', 'little')
 TASKS = ('HO', 'HC', 'ReaCyl', 'ReaSph', 'Trid', 'Screw', 'EatFruit', 'Pour')
 SOURCE = 'https://doi.org/10.48557/L6OWMM'
 FIT = Path(__file__).with_suffix('.json')
@@ -38,6 +39,25 @@ class Coordination:
         if q.shape[-1] != 27 or not np.isfinite(q).all():
             raise ValueError('Expected finite 27-coordinate arm poses')
         return np.linalg.norm(self.cost(q[..., FLEXION]), axis=-1)
+
+    def suggest(self, angles, free):
+        """Propose MCP/PIP flexion of unoccupied fingers given the others.
+
+        An initial guess only. It can cross a surface or a joint limit.
+        Retest against the actual task including the approach and release.
+        """
+        names = set(free)
+        if not names or not names < set(DIGITS):
+            raise ValueError('Specify one to three free fingers by name')
+        q = np.array(angles, dtype=float, copy=True)
+        if q.ndim < 1 or q.shape[-1] != 27 or not np.isfinite(q).all():
+            raise ValueError('Expected finite 27-coordinate arm poses')
+        mask = np.repeat([d in names for d in DIGITS], 2)
+        # Minimise squared distance in whitened space by changing only
+        # the free angles. This is the conditional mean for a Gaussian.
+        residual = self.cost(q[..., FLEXION])
+        q[..., FLEXION[mask]] -= residual @ np.linalg.pinv(self.matrix[:, mask]).T
+        return q
 
 
 def files():
@@ -113,6 +133,20 @@ def calibrate(root):
         for label, x in [('familiar', same), ('unseen', novel)]:
             flags = [np.count_nonzero(metric(v) > limit) for v in controls(x)]
             print(label, 'recorded / shuffled / end angles', *flags, 'of', len(x))
+    for label, x in [('familiar', same), ('unseen', novel)]:
+        q = np.zeros((len(x), 27))
+        q[:, FLEXION] = np.deg2rad(x)
+        for i, name in enumerate(DIGITS):
+            cols = FLEXION[2*i:2*i+2]
+            hidden = q.copy()
+            hidden[:, cols] = 0
+            others = [j for j in range(4) if abs(i-j) == 1]
+            guesses = [prior.mean[2*i:2*i+2],
+                       q[:, FLEXION].reshape(-1, 4, 2)[:, others].mean(axis=1),
+                       prior.suggest(hidden, [name])[:, cols]]
+            errors = [np.mean(np.abs(np.rad2deg(g - q[:, cols]))) for g in guesses]
+            print(label, name, 'mean / adjacent / conditional MAE in degrees',
+                  np.round(errors, 2))
     return result
 
 
