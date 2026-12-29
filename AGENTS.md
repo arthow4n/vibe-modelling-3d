@@ -55,6 +55,11 @@ From the repository root, use the locked environment and managed commands.
 Open the [images](cad_inspection/README.md#review-in-chat) yourself. Look at
 the finished object in one colour. Can someone find the control unaided?
 
+For [sketch feedback](cad_inspection/README.md#receive-a-sketch), view the
+image or pass the paste to `node cad_inspection/read-sketch.mjs` on stdin.
+Read each numbered note with its marks, including what should stay unchanged.
+Check any sampled surface against the model before editing.
+
 Use `uv sync --locked` or `uv run --locked` for direct package work. Commit
 `pyproject.toml` and `uv.lock` together for dependency changes. Keep OrcaSlicer
 external. Follow [execution](execution/README.md) for admission, nested work,

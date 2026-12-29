@@ -27,7 +27,7 @@ const load=async file=>{
 
 function start(meshes) {
   let key='box',at=1,pose=1,back=false,zoom=false,action='',detail
-  let build=scenes(meshes),cut
+  let build=scenes(meshes),cut,ready
   const hash=()=>{
     const p=new URLSearchParams()
     if(at!==pages[key].at)p.set('at',at)
@@ -39,6 +39,7 @@ function start(meshes) {
     return [key,p]
   }
   const link=linkView({name:'Sunglasses case with a two-thumb latch',fragment:hash,
+    ready:()=>ready,
     caption:()=>$('heading').textContent+(action?' · '+action:''),
     reset:()=>{back=false;draw();link.replace()}})
   function change(n,keep=true) {
@@ -242,8 +243,9 @@ function start(meshes) {
       if(a.closest('#evidence'))document.querySelector('.product').scrollIntoView()
     })
   }
-  window.addEventListener('hashchange',()=>route())
-  return route(true)
+  window.addEventListener('hashchange',()=>{ready=route()})
+  ready=route(true)
+  return ready
 }
 
 load('sunglasses-shell.json').then(start).catch(()=>{

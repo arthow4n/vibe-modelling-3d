@@ -35,6 +35,11 @@ reviews let you turn the parts and follow a mechanism through its motion.
 
 Drag the model to rotate it. In the current prototypes, tap a surface
 and choose **Copy for chat** to share that spot and camera angle.
+Choose **Draw** to mark up the view, or
+[sketch an idea](https://arthow4n.github.io/vibe-modelling-3d/sketch.html)
+on a blank sheet. Give each change a number with **New note**.
+[Send the sketch to a modelling agent](cad_inspection/README.md#share-a-sketch)
+
 The views show digital models, including reconstructions of printed designs.
 [Publishing a review](cad_inspection/README.md#share-a-review-on-github-pages)
 

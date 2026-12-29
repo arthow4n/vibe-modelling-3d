@@ -29,7 +29,7 @@ const views = {
   lip:['Change grip after the push','Keep the cover steady. Put a finger behind the middle of the exposed lip and draw the tray forward while supporting it from below.',{travel:28},[.23,-1,1.7]]
 }
 let selected, parts, trial
-function select(key) {
+function select(key,camera) {
   const [title,caption,settings,eye,photo] = views[key]
   selected=key
   for (const button of buttons) button.setAttribute('aria-pressed',String(button.dataset.view===key))
@@ -42,7 +42,7 @@ function select(key) {
   if (showHands && !tissue) $('caption').textContent='Red marks simplified shapes that intersect the case. These shapes leave gaps between fingers and under the palm. Switch to Full hand to see the missed overlap at the back rim.'
   parts=scene(settings)
   const visible=showHands ? parts.concat(tissue?surface:proxies) : parts
-  display.show({parts:visible,eye,focus:focus[key],still:photo && (!showHands||tissue) && '../images/'+photo+'.png',alt:title})
+  display.show({parts:visible,eye,focus:focus[key],still:photo && (!showHands||tissue) && '../images/'+photo+'.png',alt:title},{camera})
 }
 $('surface').addEventListener('click',()=>{
   tissue=true
@@ -58,9 +58,12 @@ $('more').addEventListener('click',() => display.magnify(1.25))
 $('less').addEventListener('click',() => display.magnify(.8))
 $('save').addEventListener('click',() => saveView(parts,'sink-tray-'+selected))
 $('lip').addEventListener('click',() => select('lip'))
-$('see').addEventListener('click',() => {
+function testView() {
   views.test = ['Tray position with fingertip pads alone',$('reason').textContent,
     {travel:trial.slide,beam:trial.beam},[-.8,-1,.75]]
+}
+$('see').addEventListener('click',() => {
+  testView()
   select('test')
   $('model').scrollIntoView({block:'center'})
 })
@@ -110,9 +113,33 @@ for (const [id,stroke,force] of [['locked',0,3.5],['weak',5.75,1],['full',5.75,3
     test()
   })
 }
-const view = location.hash.slice(1)
-select(Object.hasOwn(views,view)?view:'grip')
-test()
+function route(initial=false) {
+  const [view,...args]=location.hash.slice(1).split('&')
+  if (!initial && !Object.hasOwn(views,view) && view!=='test') return
+  const p=new URLSearchParams(args.join('&'))
+  tissue=p.get('bars')!=='1'
+  if (view==='test') {
+    for (const id of ['stroke','force','mu']) if (p.has(id)) $(id).value=p.get(id)
+    test()
+    testView()
+  } else if (initial) test()
+  const eye=p.get('eye')?.split(',').map(Number)
+  const valid=eye?.length===3 && eye.every(Number.isFinite) && Math.abs(eye[1])<=1.571 && eye[2]>=.6 && eye[2]<=3
+  select(Object.hasOwn(views,view)?view:'grip',valid?eye:null)
+}
+window.addEventListener('hashchange',()=>route())
+route(true)
+import('../sketch/review.mjs').then(({reviewSketch})=>reviewSketch({
+  view:display,caption:()=>$('view-title').textContent,
+  fragment:()=>{
+    const p=new URLSearchParams()
+    if (!tissue) p.set('bars',1)
+    if (selected==='test') for (const id of ['stroke','force','mu']) p.set(id,$(id).value)
+    const angle=display.camera()
+    if (angle) p.set('eye',angle.join(','))
+    return '#'+selected+(p.size?'&'+p:'')
+  }
+}))
 
 // These dimensioned sections omit all neighbouring fingers.
 // Positive Y goes up in the first section and right in the second.

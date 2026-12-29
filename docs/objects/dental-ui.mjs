@@ -223,6 +223,10 @@ function start(data) {
   $('degrees').oninput=e=>change(+e.target.value)
   $('reverse').onclick=()=>{clear();rear=!rear;draw()}
   $('share').onclick=share
+  import('../sketch/review.mjs').then(({reviewSketch})=>reviewSketch({
+    view,fragment:()=>cameraText(),marker:()=>$('pin').hidden?null:marker,
+    caption:()=>key==='fit'?$('hint').textContent:$('heading').textContent
+  }))
   $('minus').onclick=()=>view.magnify(1/1.26)
   $('plus').onclick=()=>view.magnify(1.26)
   $('reset').onclick=()=>{clear();rear=false;draw()}

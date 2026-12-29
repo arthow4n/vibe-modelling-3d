@@ -70,6 +70,47 @@ through, surfaces are opaque. A selected `result` excludes other shown objects.
 Named inspections use the specified components, cameras and colors. They may
 show different assemblies entirely. Review files are never manufacturing inputs.
 
+## Share a sketch
+
+Start with **Sketch an idea** in the workshop or **Draw** beside a model.
+Drawing freezes the view. Circle a detail, trace a new edge or draw a curved
+**Arrow** to show movement. Use two fingers to move or zoom the paper.
+On a computer use Shift-drag and the wheel.
+
+**Explain these marks** gives everything you just drew one numbered note.
+Your keyboard's dictation works here. Choose **New note** for a separate
+request, such as a feature to keep. Tap a number to add to that group.
+**Erase** removes whole strokes. **Undo** also restores a deleted note.
+**Resume sketch** returns to the last drawing you edited on this page in
+this tab when session storage is available.
+
+**Copy for chat** puts the notes and drawing in one paste. Keep the whole
+link, including the part after `#`. Anyone with the link can read your notes.
+For chats that take pictures, **Image** puts the design and numbered notes
+in a single PNG. Share it directly when available or save it and attach
+it from Downloads. The image preserves the original even after a model changes.
+
+### Receive a sketch
+
+Read the notes, then **look at the marks**. Open the link in a browser,
+or save the paste locally and run this from a matching checkout.
+
+```sh
+node cad_inspection/read-sketch.mjs < paste.txt
+```
+
+Open the PNG at the printed path. This uses Node 22+, Playwright and
+Chromium (`CHROMIUM_PATH` can select an installed browser). It loads the
+review and assets from this checkout, ignoring the pasted host.
+With just Node, `--ink` writes an SVG of the numbered strokes alone.
+If the link was truncated or the view has changed, ask for the PNG.
+
+Use the numbers to match the notes. On a mesh, a tap or a stationary hold
+and drag places a point. The text may also report the surface under a loop
+centre, a line midpoint or an arrow end. These are approximate world XYZ
+in millimetres. A proposed outline can run over unrelated parts or empty
+space. Verify dimensions in CAD. A freehand idea has no implied scale.
+
 ## Share a review on GitHub Pages
 
 For a useful public review, give the owner an ordinary link. The

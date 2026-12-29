@@ -141,20 +141,22 @@ function viewer(canvas,poster,{onDraw}={}) {
   let awaitingStill=false
   const hit = onDraw ? {} : null
   const context = canvas.getContext('2d')
+  function pixels(width,height,[a,t,z],buffer) {
+    const eye = [Math.sin(a)*Math.cos(t),-Math.cos(a)*Math.cos(t),Math.sin(t)]
+    const camera = current.focus ?
+      {target:current.focus.target,span:current.focus.span*Math.max(1,width/height/(current.focus.aspect||1.53))} :
+      frame(parts,width,height,eye)
+    camera.span /= z
+    return new ImageData(raster(parts,width,height,eye,camera,buffer),width,height)
+  }
   function render(moving=false) {
     if (!parts.length || canvas.hidden) return
     const scale = moving ? .72 : Math.min(1.7,window.devicePixelRatio || 1)
     const width = Math.min(1550,Math.round((canvas.clientWidth||660)*scale))
     const height = Math.round(width*(canvas.clientHeight||410)/(canvas.clientWidth||660))
-    const eye = [Math.sin(azimuth)*Math.cos(tilt),-Math.cos(azimuth)*Math.cos(tilt),Math.sin(tilt)]
-    const camera = current.focus ?
-      {target:current.focus.target,span:current.focus.span*Math.max(1,width/height/(current.focus.aspect||1.53))} :
-      frame(parts,width,height,eye)
-    camera.span /= zoom
     if (canvas.width!==width) canvas.width=width
     if (canvas.height!==height) canvas.height=height
-    const data = raster(parts,width,height,eye,camera,hit)
-    context.putImageData(new ImageData(data,width,height),0,0)
+    context.putImageData(pixels(width,height,[azimuth,tilt,zoom],hit),0,0)
     poster.hidden=true
     onDraw?.()
   }
@@ -237,27 +239,54 @@ function viewer(canvas,poster,{onDraw}={}) {
     if (!hit) return
     awaitingStill=false
     if (!poster.hidden) render()
-    const {width:w,height:h,target,view,right,up,k,depth,owner}=hit
-    if (!w) return
     const box=canvas.getBoundingClientRect()
-    const x=Math.floor((clientX-box.left)*w/box.width)
-    const y=Math.floor((clientY-box.top)*h/box.height)
+    return sample(hit,parts,(clientX-box.left)/box.width,(clientY-box.top)/box.height)
+  }
+  function sample(buffer,visible,u,v) {
+    const {width:w,height:h,target,view,right,up,k,depth,owner}=buffer
+    if (!w) return
+    const x=Math.floor(u*w), y=Math.floor(v*h)
     const i=y*w+x
     if (x<0 || y<0 || x>=w || y>=h || !owner[i]) return
     const point=target.map((a,j)=>+(a+view[j]*depth[i]+
       (right[j]*(x+.5-w/2)+up[j]*(h/2-y-.5))/k).toFixed(1))
-    return {part:parts[owner[i]-1].name,point}
+    return {part:visible[owner[i]-1].name,point}
   }
   function project(p) {
     if (!hit?.width) return
-    const {width:w,height:h,target,right,up,view,k,depth}=hit
+    return screenPoint(hit,p)
+  }
+  function screenPoint(buffer,p) {
+    const {width:w,height:h,target,right,up,view,k,depth}=buffer
     const q=subtract(p,target)
     const x=w/2+dot(q,right)*k,y=h/2-dot(q,up)*k
     // Do not pin a different face after the marked surface turns away.
     if(depth[Math.floor(y)*w+Math.floor(x)]>dot(q,view)+1.5/k+.15)return
     return [x/w,y/h]
   }
-  return {show,reset,magnify,turn,camera,pick,project}
+  // Freeze geometry and the matching depth buffer at the *author's* aspect
+  // ratio. Rotating the phone or resizing the live view cannot move a mark.
+  function snapshot(width,height) {
+    const visible=parts, buffer={}
+    const angle=[azimuth,tilt,zoom].map(x=>+x.toFixed(5))
+    const image=document.createElement('canvas')
+    image.width=width
+    image.height=height
+    image.getContext('2d').putImageData(pixels(width,height,angle,buffer),0,0)
+    // Detect a review which now draws a different revision at the same URL.
+    // Round at the display precision to tolerate platform math differences.
+    let stamp=0
+    for (const char of JSON.stringify(current.focus || null)) stamp=Math.imul(31,stamp)+char.charCodeAt(0)|0
+    for (const {mesh,shift=[0,0,0],name,color} of visible) {
+      for (const char of name+color) stamp=Math.imul(31,stamp)+char.charCodeAt(0)|0
+      stamp=Math.imul(31,stamp)+mesh.faces.length|0
+      for (const p of mesh.points) for (let j=0;j<3;j++)
+        stamp=Math.imul(31,stamp)+Math.round((p[j]+shift[j])*100)|0
+    }
+    return {image, angle, stamp, sample:(u,v)=>sample(buffer,visible,u,v),
+      project:p=>screenPoint(buffer,p)}
+  }
+  return {show,reset,magnify,turn,camera,pick,project,snapshot}
 }
 
 // A named, indexed GLB mesh per visible part. Right-handed Z-up mm to Y-up m.

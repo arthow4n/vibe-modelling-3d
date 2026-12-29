@@ -11,7 +11,7 @@ function vector(value,limit=1e4) {
   if(v.every(n=>Number.isFinite(n)&&Math.abs(n)<=limit))return v
 }
 
-export function linkView({name,fragment,caption,reset}) {
+export function linkView({name,fragment,caption,reset,ready}) {
   const canvas=document.querySelector('canvas'),poster=$('poster')
   const pin=$('pin'),msg=$('message'),manual=$('manual')
   let marker=null,down=null,adjusted=false
@@ -75,6 +75,9 @@ export function linkView({name,fragment,caption,reset}) {
     }
   }
   $('share').onclick=share
+  import('../sketch/review.mjs').then(({reviewSketch})=>reviewSketch({
+    view,caption,ready,fragment:()=>hash(true),marker:()=>pin.hidden?null:marker
+  }))
   function zoom(factor){adjusted=true;view.magnify(factor)}
   $('minus').onclick=()=>zoom(1/1.26)
   $('plus').onclick=()=>zoom(1.26)
