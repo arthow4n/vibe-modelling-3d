@@ -177,7 +177,9 @@ def tongue():
     # Reach from below the floor. A high short bar only gave the
     # thumb the outside of its radius and depended heavily on friction.
     pull = round_plate(15.8, -END, 16.8-a, 0, 12.2, 5.)
-    pull = pull.intersect(yz(-17, 17, [(8.-a, -.2), (8.-a, 1.4), (.48-a, 12.2),
+    # A 0.98 rise per lateral mm gives the thumb an outward bearing
+    # while the upside of each printed layer stays under the next.
+    pull = pull.intersect(yz(-17, 17, [(11.06-a, -.2), (11.06-a, 1.4), (.48-a, 12.2),
                                         (.48-a, 13.), (18.-a, 13.), (18.-a, -.2)]))
     pull = pull.edges('>Z').fillet(1.35)
     hole = round_plate(8.05, 17.85-a, 31.45-a, -.2, 2., 1.45)

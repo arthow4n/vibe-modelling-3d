@@ -15,7 +15,9 @@ can drag. Do not force the sheet into a buckle.
 
 The first short pull bar put the thumb on the outside of its radius.
 The new bar reaches down to the base so you can hook a thumb under it.
-That costs 4.6 mm of depth. Check the grip on the narrow trial.
+That costs 4.6 mm of depth. Its underside now rises nearly 1 mm for each
+mm inwards. Pull towards you with a slight lift. Check the grip and the
+surface finish on the narrow trial.
 
 ## What to inspect
 

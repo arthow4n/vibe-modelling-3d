@@ -1,15 +1,15 @@
 # A sunglasses case that unwraps at the front
 
 Hold the case above the table. Catch the soft bar from below and peel
-it up and towards you. Guide the narrow shield up, then let the roof
-stand behind the glasses. The low
-front leaves room for your thumb under the rim. Fold the roof back down,
-turn the front over and press the loop around the button to close.
+it towards you with a slight lift. Guide the narrow shield up, then let the roof
+stand behind the glasses. The low front leaves room for your thumb under
+the rim. Fold the roof back down, turn the front over and press the loop
+around the button to close.
 
 ![The buttoned case and the same cover standing behind an example folded frame](notes/wrap.webp)
 
-[**Build it from five loose parts**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-065d9cd432ae.html#play=all)
-· [**Inspect the rear slot**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-065d9cd432ae.html#view=back&sample=9)
+[**Build it from five loose parts**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-3cdd938d2846.html#play=all)
+· [**Inspect the rear slot**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-3cdd938d2846.html#view=back&sample=9)
 
 **Start with the narrow trial if you want front access.** The soft sheet
 forms both bends and lines both shields. The rigid ends of the cradle support
@@ -30,9 +30,9 @@ fold. The shape the material takes after a day closed is unknown.
 | QIDI Q2C · one bed per row | STEP | STL | Source | OrcaSlicer estimate |
 | --- | --- | --- | --- | --- |
 | Trial cradle and shields · PETG | [STEP](button_trial.step) | [STL](button_trial.stl) | [Trial](button_trial.py) | 48.66 g · 1 h 49 |
-| Trial wrap · TPU 95A | [STEP](loop_trial.step) | [STL](loop_trial.stl) | [Trial](loop_trial.py) | 23.66 g · 3 h 33 |
+| Trial wrap · TPU 95A | [STEP](loop_trial.step) | [STL](loop_trial.stl) | [Trial](loop_trial.py) | 22.87 g · 3 h 27 |
 | Cradle and shields · PETG | [STEP](sunglasses_wrap.step) | [STL](sunglasses_wrap.stl) | [Layout](sunglasses_wrap.py) | 180.05 g · 4 h 28 |
-| Wrap and cup · TPU 95A | [STEP](wrap_lining.step) | [STL](wrap_lining.stl) | [Layout](wrap_lining.py) | 129.93 g · 19 h 59 |
+| Wrap and cup · TPU 95A | [STEP](wrap_lining.step) | [STL](wrap_lining.stl) | [Layout](wrap_lining.py) | 129.14 g · 19 h 53 |
 
 [Part geometry](wrap.py) · [Prescribed fold](roll.py) · [Assembly route](assembly_guide.py)
 · [File checks and settings](beds.json) · [Sections through the actual print paths](notes/printing.md)
@@ -63,7 +63,7 @@ and release layer.
    sheet flat and centre both plates against the stops.
 3. Hold the cradle down. Stand the cover up with the shields outside and
    the pull bar at the top. Feed the low sloping key along the rear slot.
-   The [other end is closed](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-065d9cd432ae.html#view=back-trial&sample=7).
+   The [other end is closed](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-3cdd938d2846.html#view=back-trial&sample=7).
    The trial has one continuous key per row. Each long row has three sections.
 4. Dry fit first. To keep the shields and rear strip from walking out
    sideways, tack the flat margins at the open ends with thin transfer
