@@ -2,12 +2,14 @@
 
 <a id="a-travel-case-that-becomes-a-brush-stand"></a>
 
-[**Open in 3D**](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html) · [Open the case](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#open) · [Check the toothpaste angle](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#fit)
-
 **Unprinted prototype.** Pack an electric toothbrush without removing the head.
 The short bottom cup doubles as a stand at the sink. A flexible insert
 holds the handle beside a tube of toothpaste with its cap facing down.
 The tall cover (hood) clips to the cup.
+
+[Open the case in 3D](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#open) ·
+[Check the toothpaste angle](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#fit) ·
+[Compare the stand, screw lids and front opening](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#compare)
 
 Hold the cup upright or slightly tilted. Press the three raised lines on the
 front with your thumb **before** lifting the cover with your other hand.
@@ -19,11 +21,9 @@ actual effort, wet grip and retention in a bag untested. Try the empty shells
 before making the lining. The complete kit uses plates 2 and 3, about 197 g
 and 12 hours by the slicer estimate. Use one colour per plate.
 
-| Print order | STEP | STL | Orca estimate |
-| --- | --- | --- | --- |
-| 1 · TPU 95A sample | [Trial](seat_trial.step) | [Trial](seat_trial.stl) | 13 g · 1 h 52 |
-| 2 · PETG shells | [Cup and hood](dental_cup.step) | [Cup and hood](dental_cup.stl) | 141 g · 3 h 56 |
-| 3 · TPU 95A lining | [Insert and pad](cushions.step) | [Insert and pad](cushions.stl) | 56 g · 8 h 05 |
+1. Grip samples in TPU 95A · [STEP](seat_trial.step) · [STL](seat_trial.stl) · 13 g, 1 h 52 min
+2. Cup and hood in PETG · [STEP](dental_cup.step) · [STL](dental_cup.stl) · 141 g, 3 h 56 min
+3. Insert and pad in TPU 95A · [STEP](cushions.step) · [STL](cushions.stl) · 56 g, 8 h 05 min
 
 [Print settings and checks](print.md#print-settings-and-actual-paths) · [Install and clean](print.md#install-remove-and-dry) · [Force and retention](release.md) · [Files and hashes](beds.json)
 

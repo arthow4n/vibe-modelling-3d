@@ -2,16 +2,17 @@
 
 <a id="dental-travel-case"></a>
 
-**For the current design, see the [upright case and stand](../dental_cup/README.md).**
-It holds the brush and toothpaste in a short cup and uses a push button
-to release the tall cover. Its [grip trials and lining](../dental_cup/print.md)
-are specific to that unprinted design.
-
 **Do not print the recessed lock or either box that uses it.** The
 [slider was meant to withdraw a bolt](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-lock.html#view=drive-06)
 so the lid could lift off. On 26 December 2026 the owner reported being
 unable to operate the printed test box by hand. The next day the owner
 confirmed the drawing and print were correct. The exact cause is unknown.
+
+[Compare three unprinted alternatives](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#compare).
+The [upright stand](../dental_cup/README.md) uses a push button to release
+the cover and has its own [grip trials and lining](../dental_cup/print.md).
+The [two pods](../dental_pods/README.md) open independently. The
+[banded case](../dental_wrap/README.md) opens across the front.
 
 <a id="try-the-lock-first"></a>
 <a id="closure-redesign"></a>

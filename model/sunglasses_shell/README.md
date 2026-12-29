@@ -14,6 +14,7 @@ lid. It still opens flat.
 [Try both hinges on a short strip](#making-the-smaller-hinges) before
 printing the whole case. Smaller pins may stick, wear or pull out under
 twist. The latch and liners have a print history. The new hinges do not.
+For the [two-thumb latch](print.md) use the separate fold trial and case.
 
 | Printed case (E) · 105.82 mm deep | Smaller hinges · 98.75 mm deep |
 | --- | --- |
@@ -32,10 +33,10 @@ corners. The liners leave 154.4 × 74.4 × 59.4 mm between flat surfaces.
 
 ## Making the smaller hinges
 
-| Separate plates | STEP | STL | Source | OrcaSlicer estimate |
-| --- | --- | --- | --- | --- |
-| Optional hinge trial | [STEP](hinge_trial.step) | [STL](hinge_trial.stl) | [Test](hinge_trial.py) | 29.57 g · 1 h 03 |
-| Case with slimmer hinges | [STEP](compact_e.step) | [STL](compact_e.stl) | [Plate](compact_e.py) · [Parts](short_hinge.py) | 183.84 g · 4 h 22 |
+Both plates are unprinted. OrcaSlicer estimates for the QIDI Q2C follow.
+
+- **Hinge strip** · [STEP](hinge_trial.step) · [STL](hinge_trial.stl) · [Source](hinge_trial.py) · 29.57 g, 1 h 03 min
+- **Slim case with a pull-loop latch** · [STEP](compact_e.step) · [STL](compact_e.stl) · [Plate](compact_e.py) · [Parts](short_hinge.py) · 183.84 g, 4 h 22 min
 
 ![Two short walls hold both hinges in their actual positions.](../../docs/images/sunglasses/e-hinge.webp)
 
@@ -79,5 +80,7 @@ and [fold trial](print.md). It saves another 2.7 mm and adds
 [stops to hold the lid upright](support.md).
 Its two new springs and stops add uncertainty. The printed case already has a working
 lock. The smaller hinges address the main complaint directly.
+
+## Credits
 
 Case revision and renders by OpenAI GPT-6 in Codex Cloud. Reasoning effort unavailable.

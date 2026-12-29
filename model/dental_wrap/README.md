@@ -5,36 +5,26 @@ the whole front. Keep the back tipped into your hand. Both items are
 visible, including the toothpaste cap. The brush travels with its head
 attached. There is no separate latch to press while pulling.
 
+[**Try the 39 g band and shells**](#try-the-band) · [Print the full case](#print-the-full-case) · [Pack and open](#pack-and-open)
+
 <img src="../../docs/images/dental-wrap/family.webp" width="800" alt="The same case closed, open with toothpaste cap up and brush in place, and empty with the soft heel fitted.">
 
-[Try the grips](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#wrap) ·
+[Open the case in 3D](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#wrap) ·
 [Play all five assembly steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-wrap-d2750fb0b8fb.html#play=all) ·
-[Inspect a step](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-wrap-d2750fb0b8fb.html#view=brush&sample=21)
-
-Choose **Video** in the player for a captioned MP4. Use **Inspect step** to
-pause on a position. Mark a surface or draw numbered notes and copy the
-view for chat.
-
-**Try the short section first.** The band has to stretch over two bumps.
-The [section](belt_trial.step) and [actual band](belt.step) together take
-about 39 g. If it is hard to move by hand, creeps off, or lets the halves
-peel apart, stop there. A good sample leaves the long case to check for
-warping, leverage and bag retention.
-
-| Part | Print status | Matching files | What to check |
-| --- | --- | --- | --- |
-| Trial only · PETG | Unprinted | [Short shells STEP](belt_trial.step) · [STL](belt_trial.stl) · [Source](belt_trial.py) | Do the edges meet flush? Can you push the band off without a tool? |
-| Trial and whole case · TPU 95A | Unprinted | [Band STEP](belt.step) · [STL](belt.stl) · [Source](belt.py) | Reuse the same band if it springs back and stays put. |
-| Whole case · PETG | Unprinted | [Both shells STEP](dental_wrap.step) · [STL](dental_wrap.stl) · [Source](dental_wrap.py) | Try the empty case, including a pull at the long ends. |
-| Whole case · TPU 95A | Unprinted | [Heel STEP](heel.step) · [STL](heel.stl) · [Source](heel.py) | Check the actual handle, switch and toothpaste seal. |
-
-Production uses the last three files. The estimate is 134 g and 5 h 43
-across three jobs. Follow the [plate settings](print.md). The front and
-back together occupy almost the full length of the Q2C bed.
+[Check the brush angle](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-wrap-d2750fb0b8fb.html#view=brush&sample=21)
 
 ## Try the band
 
-<img src="../../docs/images/dental-wrap/trial.webp" width="520" alt="Two short shell sections and the full band, as printed with its wide edge down.">
+The trial and complete case are unprinted. **Make both plates** below.
+The band must stretch over two bumps and spring back. The two jobs
+together take about 39 g and 2 h 35 min by OrcaSlicer's estimate.
+
+1. Short shells in PETG, flat outer faces down · [STEP](belt_trial.step) · [STL](belt_trial.stl) · [Source](belt_trial.py)
+2. Band in TPU 95A, wide edge **down to print** · [STEP](belt.step) · [STL](belt.stl) · [Source](belt.py)
+
+[Q2C settings for both plates](print.md). Turn the band wide edge **up to fit**.
+
+<img src="../../docs/images/dental-wrap/trial.webp" width="520" alt="Two short shell sections and the full band, in print orientation with its wide edge down.">
 
 1. On the two short PETG shells, find the half with two pairs of bumps.
    This is the front. Line up the small inside ribs. Press the halves
@@ -52,6 +42,22 @@ back together occupy almost the full length of the Q2C bed.
    ends. Its stiffness can differ from the complete shell.
 
 ![Vertical section through a stop and plan view of the overlapping edges](notes/band.svg)
+
+## Print the full case
+
+If the halves meet flush and the band stays put and comes off by hand,
+reuse it. The complete case uses three plates including the band, about
+134 g and 5 h 43 min by OrcaSlicer's estimate.
+
+- **Both shells in PETG** · [STEP](dental_wrap.step) · [STL](dental_wrap.stl) · [Source](dental_wrap.py).
+  The full length almost fills the Q2C bed. Use the [4 mm outer brim](print.md)
+  and check the edges before printing. Pull at both ends of the empty case.
+- **Heel in TPU 95A** · [STEP](heel.step) · [STL](heel.stl) · [Source](heel.py).
+  Check the handle, switch and toothpaste seal.
+- **Band in TPU 95A** · Use the [trial band](#try-the-band).
+
+[Play the full assembly](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-wrap-d2750fb0b8fb.html#play=all).
+Print four parts. The other two objects in the animation are the brush and tube.
 
 ## Pack and open
 
@@ -111,6 +117,8 @@ a caught switch and bristles rubbing the face. Stop if the tube needs
 squeezing to close the front. Check the empty shell for peeling at both
 ends. Try a gentle inversion with harmless substitutes over a towel
 before trusting it in a bag.
+
+## Credits and checks
 
 [Print and fit checks](print.md) · [Shell geometry](case.py) ·
 [Loose-parts guide](assembly_guide.py) · [Additional checks](review.py) ·

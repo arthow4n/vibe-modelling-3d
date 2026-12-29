@@ -30,6 +30,9 @@ h1 {font-size:clamp(2rem,4vw,3.55rem)}
 .note {font-size:.9rem;margin-top:12px}
 .build {margin-top:16px}
 .build a {font-size:.86rem}
+#bench article,#original {scroll-margin-top:1rem}
+#original {margin:20px 0;padding:16px 20px;background:#e8f0ea;border-radius:12px}
+#original a {font-weight:620}
 #bench {border-top:1px solid var(--line);padding-top:32px;margin:42px 0 34px}
 #bench h2 {max-width:22ch}
 #bench p {max-width:66ch}
@@ -78,9 +81,9 @@ figcaption {font-size:.9rem;max-width:65ch;padding-left:0}
 </head>
 <body>
 <header>
-  <a href="../">← Workshop</a>
-  <span class="status">Two unprinted designs</span>
-  <a href="#bench">Print files</a>
+  <a href="../#review-sunglasses-carry">← Workshop</a>
+  <span class="status" id="status">Unprinted trials</span>
+  <a id="files" href="#bench">Print files</a>
 </header>
 <main>
 <section class="product" aria-label="Compare sunglasses cases">
@@ -88,7 +91,7 @@ figcaption {font-size:.9rem;max-width:65ch;padding-left:0}
     <nav id="cases" aria-label="Change the case">
       <a href="#slide">Sliding roof</a><a href="#wrap">Wraparound</a><a href="#printed">Printed E</a>
     </nav>
-    <small id="size">173.6 × 100.1 × 70.4 mm closed</small>
+    <small>Sunglasses case · <span id="size">173.6 × 100.1 × 70.4 mm closed</span></small>
     <h1 id="title">Slide the roof back</h1>
     <p id="lead">Push from the front. The roof stays level above the lenses and parks behind them.</p>
   </div>
@@ -134,37 +137,42 @@ figcaption {font-size:.9rem;max-width:65ch;padding-left:0}
       <p class="note" id="note">Start with the short runner trial. Check the first release and whether the roof stays on both rails.</p>
     </div>
     <nav aria-label="Assembly" id="build" class="build" hidden>
-      <a id="assembly" href="sunglasses-slide-52f583a6fcf2.html#play=all">Play all · assembly</a>
+      <a id="assembly" href="sunglasses-slide-52f583a6fcf2.html#play=all">Play assembly</a>
       <a id="inspect" href="sunglasses-slide-52f583a6fcf2.html#view=feed&amp;sample=11&amp;inside=1">Inspect step</a>
-      <a id="record" href="#bench">Print files</a>
+      <a id="record" href="#bench">Print guide</a>
     </nav>
   </div>
 </section>
 <section id="bench">
-  <small>What to try first</small>
-  <h2>Which opening would you use?</h2>
-  <noscript><p>Turn on JavaScript to move the cases or play the assembly guides. Both sets of print files are linked below.</p></noscript>
-  <p>The printed hinged case works. Both new designs keep room for its lined interior, including the rounded corners. The example frame shows scale and access. Neither design has been printed.</p>
+  <small>Print files</small>
+  <h2>One printed case and two trials</h2>
+  <noscript><p>The picture above shows the sliding roof. Turn on JavaScript to move the cases or play the assembly guides.</p></noscript>
+  <div id="original">
+    <h3>Printed E · Hinged lid</h3>
+    <p>The owner found the case worked well but the hinges were bulky. Print the hinged halves together in PETG and slide the separate latch insert into the front slot.</p>
+    <p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_case/sunglasses_case.step">E STEP</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_case/sunglasses_case.stl">STL</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_case/notes/printing_and_design.md#printing-and-assembly">Print and fit the latch</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_case_liner/README.md">Optional S16 liners</a></p>
+  </div>
+  <p>Both alternatives keep room for the lined interior, including the rounded corners. The example frame shows scale and access. Neither alternative has been printed.</p>
   <div class="columns">
-    <article>
+    <article id="slide-files">
       <figure>
         <a href="#slide&amp;view=take&amp;at=57"><img src="../images/sunglasses-carry/lift.webp" alt="Take the upper rim through the flared front of the sliding case."></a>
         <figcaption>Slide · Press the edge, then reach down to the rim.</figcaption>
       </figure>
-      <h3>Start with the two runners</h3>
+      <h3>Sliding roof · Test both runners</h3>
       <p>One PETG bed tests both springs and stops. Check the grooves for loose bridge strands. Keep pressure off the end of the open roof.</p>
       <p><a href="sunglasses-slide-52f583a6fcf2.html#play=all">Play assembly</a> · <a href="sunglasses-slide-52f583a6fcf2.html#view=feed&amp;sample=37&amp;inside=1">Inspect the final bump</a></p>
-      <p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_slide/runner_trial.step">Trial STEP</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/sunglasses_slide">All print files and settings</a></p>
+      <p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_slide/runner_trial.step">Runner trial STEP</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_slide/README.md#which-plate-to-print">All print files and settings</a></p>
     </article>
-    <article>
+    <article id="wrap-files">
       <figure>
         <a href="#wrap&amp;view=open&amp;at=30"><img src="../images/sunglasses-carry/peel.webp" alt="A thumb reaches up underneath the front bar to ease the loop off."></a>
         <figcaption>Wrap · Peel the soft bar towards you from below.</figcaption>
       </figure>
-      <h3>Start with the narrow wrap</h3>
+      <h3>Wraparound · Test the narrow strip</h3>
       <p>Two beds test both bends, the sliding keys and the button. Leave it closed overnight. The full cover may push back harder or take a set.</p>
       <p><a href="sunglasses-wrap-3cdd938d2846.html#play=all">Play assembly</a> · <a href="sunglasses-wrap-3cdd938d2846.html#view=back&amp;sample=9&amp;inside=1">Inspect the rear slot</a></p>
-      <p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_wrap/button_trial.step">Rigid trial STEP</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_wrap/loop_trial.step">Soft trial STEP</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/sunglasses_wrap">All files</a></p>
+      <p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_wrap/button_trial.step">Rigid trial STEP</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_wrap/loop_trial.step">Soft trial STEP</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_wrap/README.md#print-one-pair-of-beds">All print files and settings</a></p>
     </article>
   </div>
   <p class="note">Use <strong>Play all</strong> in either assembly to export a captioned MP4 with Video. Pause and Draw numbered notes, or choose Inspect step and Mark a surface. Copy for chat keeps the view with the feedback.</p>

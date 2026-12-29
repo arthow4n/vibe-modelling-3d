@@ -11,7 +11,8 @@ const restraint='Keep hold of the narrow base. Without its lid the brush case co
 const support='Keep the back tipped into your hand. The heel is loose and the tube can tip out when the front is off.'
 const cases={
   pods:{
-    name:'Two pods',lead:'Give the electric brush and toothpaste separate lids. Carry just the brush or slide the two pods together.',
+    name:'Two pods',title:'Toothbrush case with two lids',lead:'Unscrew one lid at a time. Carry just the brush or slide the toothpaste pod onto the brush case.',
+    inspectLabel:'Rail jam',files:'try-the-joint',
     player:'dental-pods-a99443e82ae5.html',inspect:'rail-trial&sample=15',trial:'rail&sample=11',
     check:'Check the top entry',steps:{
       tall:['Tall lid','Turn in short strokes',
@@ -27,7 +28,7 @@ const cases={
         'About 52 mm of a full tube stands above the rim. A folded, wide or very short tube needs its own check.',pickup],
       closed:['Closed','The tall lid keeps them paired',
         'The slot on the short case runs down a T on the tall one. Seat the tall lid to cover the exit. The pair measures 264 × 121 × 65 mm.',
-        'Try Inspect step to see why a sideways push jams, even with both ends clear.'],
+        'Choose Rail jam to see why a sideways push catches, even with both ends clear.'],
       open:['Loaded','Keep the flat end above the rim',
         'The full tube sits cap down in a shallow guide. The narrow sleeve supports the brush below its switch. Both openings face up.',restraint],
       empty:['Empty','Lift the short pod to separate',
@@ -36,28 +37,29 @@ const cases={
     }
   },
   wrap:{
-    name:'Front opening',lead:'Push the broad band up and take the whole front away. Keep the toothpaste cap up and the brush head attached.',
+    name:'Front opening',title:'Front-opening toothbrush case',lead:'Slide the band up and lift off the front. Keep the toothpaste cap up and the brush head attached.',
+    inspectLabel:'Band fit',files:'try-the-band',
     player:'dental-wrap-d2750fb0b8fb.html',inspect:'band&sample=22',trial:'band-trial&sample=21',
     check:'Check the widened band',steps:{
       band:['Band','Push under the wide edge',
         'Steady both halves below the band. Grip the band under its wide edge. Push up past the bumps and slide it off over the tall end.',
-        'The band is shown widening by 1.3 mm each side. Inspect step shows where it catches without that give. The print has to tell us how hard to push.',
-        motion('Slide the band',1,[['Reach',-25],['Grip',0],['Bumps',3],['Past',32],['Off',138]])],
+        'The band widens by 1.3 mm on each side in this view. Choose Band fit to see where a rigid band catches. A print must tell us how hard to push.',
+        motion('Slide the band',1,[['Reach',-25],['Grip',0],['At stops',3],['Past stops',32],['Band off',138]])],
       front:['Front','Keep the base in your palm',
         'Rest the bottom on your thumb, fingers behind. Tip the back into your hand. Grip both sides of the tall end and pull the front straight towards you.',
         support,motion('Remove the face',26,[['Reach',-20],['Hold',0],['Clear rim',6],['Lift away',63]])],
-      tip:['Tip','Bring the cap forward first',
+      tip:['Tilt tube','Bring the cap forward first',
         'With one finger on the closed cap, draw the top of the tube slightly towards you. Leave the flat seal between the fins.',
         'A direct pinch can crowd the brush. This small tilt opens finger room. Check whether a damp finger will slide on the cap.',
         motion('Tip the tube',3,[['Reach',-20],['Touch',0],['Halfway',3],['Tip out',6]])],
-      paste:['Paste','Lift the seal out of the fins',
+      paste:['Lift tube','Lift the seal out of the fins',
         'Keep the tube tipped forward. Change grip to the sides of the closed cap. Lift just clear of the fins before drawing it out.',
         'The example assumes a secure cap. Keep hold of the tube if its lid could come off. The grip change is separate from the tilt.',
         motion('Take out the tube',0,[['Reach',-20],['Pinch',0],['Clear fins',17],['Pull free',77]])],
       brush:['Brush','Lead with the head',
         'With the paste out, take the handle above the switch. Lift a little. Tip the head towards you, raise the handle out of the socket and pull it forward.',
         'The upper edge blocks a long straight lift. The tested path starts with 1.5 mm of lift and 5° of tilt. Keep the loose heel supported.',
-        motion('Free the brush',25,[['Reach',-20],['Hold',0],['Tip',25],['Lift',53],['Pull free',113]])],
+        motion('Free the brush',25,[['Reach',-20],['Hold',0],['Tilt head',25],['Lift',53],['Pull free',113]])],
       closed:['Closed','One band around both halves',
         'The wide edge sits at the top. Check that the band rests between the bumps on both sides. The outside measures 264 × 111 × 58 mm including the band.',
         'The band is removable. Try pulling at both ends of the closed shells before trusting it in a bag.'],
@@ -147,7 +149,8 @@ function steps(spec){
 async function load(){
   const stamp=++route
   const [name,...args]=location.hash.slice(1).split('&')
-  const target=name==='compare'&&family?family:name==='wrap'?'wrap':'pods'
+  if(family&&name&&name!=='wrap'&&name!=='pods')return
+  const target=name==='wrap'||name==='band-files'?'wrap':'pods'
   const params=new URLSearchParams(args.join('&'))
   const spec=cases[target]
   const next=await model(target)
@@ -157,15 +160,23 @@ async function load(){
   build=next
   action=spec.steps[key]
   for(const id of ['pods','wrap']){
+    $('compare-'+id).href='#'+id
     if(id===family)$('select-'+id).setAttribute('aria-current','page')
     else $('select-'+id).removeAttribute('aria-current')
   }
+  $('cases').hidden=$('watch').hidden=$('trialView').hidden=false
+  $('caseName').textContent=spec.title
   $('lead').textContent=spec.lead
+  $('hint').textContent='Drag to turn'
   $('play').href=spec.player+'#play=all'
   $('inspect').href=spec.player+'#view='+spec.inspect
+  $('inspect').textContent=spec.inspectLabel
   $('trialView').href=spec.player+'#view='+spec.trial
   $('trialView').textContent=spec.check
-  $('record').href='https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/dental_'+family
+  const guide='https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_'+family+'/README.md'
+  $('record').href=guide
+  $('record').textContent='Print, pack and clean'
+  $('files').href=guide+'#'+spec.files
   $('share').hidden=false
   steps(spec)
   const n=Number(params.get('at'))
@@ -173,11 +184,17 @@ async function load(){
   if(action[4]&&params.has('at')&&Number.isInteger(n)&&n>=+$('travel').min&&n<=+$('travel').max)value=n
   reverse=params.get('back')==='1'
   show(params)
-  if(name==='compare')$('compare').scrollIntoView()
+  if(['compare','trial','band-files'].includes(name))$(name).scrollIntoView()
   else if(name===target&&!params.size)window.scrollTo(0,0)
 }
 function navigate(){
   pending=load().catch(()=>{
+    for(const id of ['cases','watch','steps','controls','trialView','share','tools'])$(id).hidden=true
+    document.querySelector('canvas').hidden=true
+    $('poster').hidden=false
+    $('hint').textContent='Still image · Screw-top pods'
+    $('record').href='#trial'
+    $('record').textContent='Trials and print settings'
     $('message').textContent='The hand view could not load. The assembly players and trial files are below.'
   })
 }

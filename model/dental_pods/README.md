@@ -4,38 +4,30 @@
 the brush or slide the two cases together. The tall lid keeps them paired.
 The head stays on the brush. The tube stays covered when you take the brush out.
 
-<img src="../../docs/images/dental-pods/family.webp" width="800" alt="The pair closed, the full brush and toothpaste above the rims with the lids off, and the empty pair.">
-
-[Try the grips](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#pods) ·
-[Play all seven assembly steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-pods-a99443e82ae5.html#play=all) ·
-[Inspect a step](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-pods-a99443e82ae5.html#view=short&sample=22)
-
-Choose **Video** in the player for a captioned MP4. Use **Inspect step** to
-pause on a position. Mark a surface or draw numbered notes and copy the
-view for chat.
+[**Try the 27 g joint**](#try-the-joint) · [Print the full pair](#print-the-full-pair) · [Pack and clean](#pack-use-and-clean)
 
 **Keep hold of the narrow base.** With the tall lid off, lifting the pair by
-the short pod can drop the brush case. Hold them upright and turn either lid
-counterclockwise in short strokes. Regrip as needed. Lift the lid straight
-off once it turns freely.
+the short pod can drop the brush case. Turn either lid counterclockwise in
+short strokes. Regrip as needed. Lift straight up once it turns freely.
 
-Try the [27 g joint sample](rail_trial.step) first. It tests the actual
-brush thread and the end of the rail. The complete pair adds two print
-jobs, about 160 g and 9 h 05 by Orca's estimate. The short lid needs a
-real hand check beside the tall one.
+<img src="../../docs/images/dental-pods/family.webp" width="800" alt="The pair closed, the full brush and toothpaste above the rims with the lids off, and the empty pair.">
 
-| Part | Print status | Matching files | What to check |
-| --- | --- | --- | --- |
-| Joint sample · PETG | Unprinted | [STEP](rail_trial.step) · [STL](rail_trial.stl) · [Source](rail_trial.py) | Does the slide stop under the ring? Can you start and undo the thread easily? |
-| Whole pair · PETG | Unprinted | [Four shells STEP](dental_pods.step) · [STL](dental_pods.stl) · [Source](dental_pods.py) | Try the long slide and both lids dry, then with damp fingers. |
-| Whole pair · TPU 95A | Unprinted | [Sleeve and pad STEP](socks.step) · [STL](socks.stl) · [Source](socks.py) | Check the actual handle, switch and tube. Can both inserts come out to dry? |
+[Try the lids in 3D](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#pods) ·
+[Play all seven assembly steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-pods-a99443e82ae5.html#play=all) ·
+[Inspect the short lid](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-pods-a99443e82ae5.html#view=short&sample=22)
 
 ## Try the joint
 
+The sample and full pair are unprinted. Start with one PETG plate for
+the brush thread and the end of the rail. OrcaSlicer estimates 26.91 g
+and 57 min. Keep both rings and the short rail section on their cut ends.
+
+[Joint STEP](rail_trial.step) · [STL](rail_trial.stl) · [Source](rail_trial.py) · [Q2C settings](print.md)
+
 <img src="../../docs/images/dental-pods/trial.webp" width="520" alt="A short threaded base, a matching ring and the sliding piece.">
 
-1. Print all three PETG pieces in [this layout](rail_trial.step). The tall
-   ring has the thread on the outside. Clear any strings and first-layer lip.
+1. Clear strings and any lip from the first layer. Find the taller ring
+   with its thread on the outside.
 2. Hold that ring thread up. Put the small curved piece above the T with
    its open slot facing down. Slide it down until the cut bottoms align.
 3. Turn the remaining ring over. Start it level. Turn clockwise from above
@@ -48,6 +40,19 @@ real hand check beside the tall one.
    finger room.
 
 ![Cross-sections of the sliding joint and its upper stop](notes/key.svg)
+
+## Print the full pair
+
+If the thread starts easily and the ring traps the slide, make both
+plates below. The Q2C estimate is 160 g and 9 h 05 min together.
+
+- **Four shells in PETG** · [STEP](dental_pods.step) · [STL](dental_pods.stl) · [Source](dental_pods.py).
+  Try the full slide and both lids dry, then with damp fingers.
+- **Sleeve and pad in TPU 95A** · [STEP](socks.step) · [STL](socks.stl) · [Source](socks.py).
+  Check the real handle, switch and tube. Both inserts should come out to dry.
+
+[Plate settings and orientation](print.md) · [Play the full assembly](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-pods-a99443e82ae5.html#play=all).
+The brush and tube in the guide show the fit. Only the six pod parts need printing.
 
 ## Pack, use and clean
 
@@ -100,6 +105,8 @@ Reject the fit if the seal folds, the cap opens, the switch presses or
 the head catches. After checking both lids by hand, try a gentle inversion
 over a towel with safe substitutes. Check for loosening and rail damage
 before packing the real kit.
+
+## Credits and checks
 
 [Q2C settings and paths](print.md) · [Shell geometry](pods.py) ·
 [Loose-parts guide](assembly_guide.py) · [Pull checks](review.py) ·

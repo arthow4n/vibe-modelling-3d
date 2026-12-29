@@ -3,7 +3,7 @@ import {prepare} from './sunglasses-motion.mjs'
 import {product,original} from './sunglasses-use.mjs'
 
 const $=id=>document.getElementById(id)
-const record='https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/'
+const record='https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/'
 const specs={
   slide:{
     name:'Sliding roof',size:'173.6 × 100.1 × 70.4',title:'Slide the roof back',
@@ -151,7 +151,7 @@ function start(models) {
       cancelAnimationFrame(request)
       playing=false
     }
-    kind=Object.hasOwn(specs,name)?name:'slide'
+    kind=Object.hasOwn(specs,name)?name:name==='original'?'printed':name==='wrap-files'?'wrap':'slide'
     const spec=specs[kind],old=kind==='printed'
     step=!old&&key.includes(landing)?landing:'case'
     side=params.get('side')==='1'
@@ -181,8 +181,10 @@ function start(models) {
       $('assembly').href=spec.file+'#play=all'
       $('inspect').href=spec.file+spec.inspect
     }
-    $('record').href=old?'sunglasses-e.html#printed':record+'sunglasses_'+kind
-    $('record').textContent=old?'See E and its revision':'Print files'
+    $('status').textContent=old?'Printed E':'Unprinted prototype'
+    $('files').href=old?'#original':'#'+kind+'-files'
+    $('record').href=record+(old?'sunglasses_case/notes/printing_and_design.md':'sunglasses_'+kind+'/README.md')
+    $('record').textContent=old?'Original E print guide':'Print guide'
     draw(params,previous==='case'&&step==='case'&&viewer.hasCamera()&&!params.has('eye'))
   }
 
@@ -239,7 +241,7 @@ async function read(id) {
 
 Promise.all(Object.keys(specs).map(read)).then(rows=>start(Object.fromEntries(rows))).catch(error=>{
   console.error(error)
-  for(const id of ['steps','share','modes','controls','tools'])$(id).hidden=true
+  for(const id of ['cases','steps','share','modes','controls','tools','build'])$(id).hidden=true
   document.querySelector('canvas').hidden=true
   $('poster').hidden=false
   $('hint').textContent='Still image · Print files below'

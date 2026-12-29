@@ -48,12 +48,20 @@ function start(m) {
   }
   let key='back',end=false
   const comparing=()=>key==='back'||key==='printed'
+  const revision={status:$('status').textContent,size:$('size').textContent,title:$('caseName').textContent,guide:$('guide').href}
   const view=linkView({name:'Sunglasses case with slimmer hinges',caption:()=>captions[key][0],
     fragment:()=>[key,new URLSearchParams(end?'side=1':'')],reset:()=>draw()})
   function draw(params,keep=false) {
     const [parts,file,eye,span,target,aspect=960/650]=end?
       [views[key][0],key==='printed'?'orig':'end',...side]:views[key]
     const [heading,text,note]=captions[key]
+    const printed=key==='printed'
+    $('status').textContent=printed?'Printed E':revision.status
+    $('size').textContent=printed?'Original size · 164 × 105.82 × 69 mm':revision.size
+    $('caseName').textContent=printed?'Sunglasses case with original hinges':revision.title
+    $('files').href=printed?'#original':'#print'
+    $('guide').href=printed?'https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_case/notes/printing_and_design.md':revision.guide
+    $('guide').textContent=printed?'Original E guide':'Slim hinge guide'
     $('heading').textContent=heading
     $('description').textContent=text
     $('note').textContent=note
@@ -72,7 +80,7 @@ function start(m) {
     const [id,...rest]=location.hash.slice(1).split('&')
     if(!first&&id&&!Object.hasOwn(views,id))return
     const params=new URLSearchParams(rest.join('&'))
-    key=Object.hasOwn(views,id)?id:'back'
+    key=Object.hasOwn(views,id)?id:id==='original'?'printed':'back'
     end=comparing()&&params.get('side')==='1'
     draw(params)
   }

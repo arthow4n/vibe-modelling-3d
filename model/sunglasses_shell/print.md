@@ -15,10 +15,10 @@ under deliberate thumb pressure and holds against a gentle pull.
 
 ![The hollow frame as printed and folded. The two rails keep the real distance between the ledges and pivots.](trial.webp)
 
-| One PETG plate per row | Primary | Matching mesh | Source | Orca 2.4.2 estimate |
-| --- | --- | --- | --- | --- |
-| 1 · Fold trial | [STEP](fold_trial.step) | [STL](fold_trial.stl) | [Frame](fold_trial.py) | 69.77 g · 2 h 25 |
-| 2 · Complete case | [STEP](sunglasses_shell.step) | [STL](sunglasses_shell.stl) | [Bed](sunglasses_shell.py) · [Geometry](shell.py) | 200.01 g · 5 h 04 |
+Use a separate PETG plate for each job. Times and weights are OrcaSlicer 2.4.2 estimates.
+
+1. Fold trial · [STEP](fold_trial.step) · [STL](fold_trial.stl) · [Frame](fold_trial.py) · 69.77 g, 2 h 25 min
+2. Two-thumb case · [STEP](sunglasses_shell.step) · [STL](sunglasses_shell.stl) · [Bed](sunglasses_shell.py) · [Geometry](shell.py) · 200.01 g, 5 h 04 min
 
 The frame is a separate experiment. It contributes no parts to the full case.
 It keeps both thumb contacts, both pivots, both stops and the actual

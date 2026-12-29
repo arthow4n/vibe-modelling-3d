@@ -12,15 +12,15 @@
 </head>
 <body>
 <header>
-  <a href="../">← Workshop</a>
-  <span class="status">Unprinted revision</span>
-  <a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/sunglasses_shell">GitHub</a>
+  <a href="../#review-sunglasses-e">← Workshop</a>
+  <span id="status" class="status">Unprinted revision</span>
+  <a id="files" href="#print">Print files</a>
 </header>
 <main>
 <section class="product" aria-label="Compare the sunglasses cases">
   <div class="intro">
-    <small>Proposed size · 164 × 98.75 × 69 mm</small>
-    <h1>Sunglasses case with slimmer hinges</h1>
+    <small id="size">Proposed size · 164 × 98.75 × 69 mm</small>
+    <h1 id="caseName">Sunglasses case with slimmer hinges</h1>
     <p>The printed case works well, but the owner finds its hinges bulky. Slimmer hinges reduce the closed depth by about 7 mm in CAD. The interior, soft liners and front latch stay the same.</p>
   </div>
   <div class="stage">
@@ -55,7 +55,7 @@
       <p class="note" id="note">Keep using the printed case. Test the slimmer pins on a short strip first. They could stick, wear sooner or pull free.</p>
     </div>
     <div class="guide-links">
-      <a href="#print">Print files</a>
+      <a id="guide" href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/README.md">Slim hinge guide</a>
       <a href="#compare">What changed</a>
       <a href="sunglasses-shell.html#open">Two-thumb alternative</a>
     </div>
@@ -65,7 +65,8 @@
   <img src="../images/sunglasses/e-old.webp" alt="Original case at the same scale, showing the two larger hinges projecting from the back.">
   <div>
     <small>Original printed case (E) · 105.82 mm deep</small>
-    <h2>The latch and lined interior are unchanged</h2>
+    <h2 id="original">Repeat the printed case</h2>
+    <p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_case/sunglasses_case.step">Original E STEP</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_case/sunglasses_case.stl">STL</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_case/notes/printing_and_design.md#printing-and-assembly">Print and fit the latch</a></p>
     <p>The front loop hooks over a small insert called the keeper. Comparing the closed STEP models shows that both halves match outside the hinge mounts, including the latch. The <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_case_liner/README.md">two flexible liners (S16)</a> still fit in CAD with 0.20 mm of nominal clearance.</p>
     <p>The <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_case/notes/printing_and_design.md">original case and latch</a> have been printed and used. The redesigned lid clears the base through 180° in the sampled CAD positions. The feel and life of the smaller hinges are unknown.</p>
   </div>
@@ -82,7 +83,8 @@
 </section>
 <section class="print" id="print">
   <small>Unprinted · PETG · QIDI Q2C</small>
-  <h2>Print a hinge test before the full case</h2>
+  <h2>Test the slimmer hinges first</h2>
+  <p>These files change the hinges. For the case the owner used, choose <a href="#original">original E</a>.</p>
   <p>The test strip has both hinges at their full spacing of 60 mm. Let it cool. Fold both ends evenly, open flat and check for binding, whitening or excessive play. Even if the strip moves freely, check the full case for warping and the pins for wear over time.</p>
   <div class="split">
     <img src="../images/sunglasses/e-hinge.webp" alt="Two back strips as printed with captive hinges between them">
@@ -97,6 +99,6 @@
   </div>
 </section>
 </main>
-<footer><a href="../">Workshop</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/verify_e.py">Assembly checks</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/beds.json">Print records</a></footer>
+<footer><a href="sunglasses-carry.html#printed">Compare the sliding and wraparound cases</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/verify_e.py">Assembly checks</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_shell/beds.json">Slice records</a></footer>
 </body>
 </html>

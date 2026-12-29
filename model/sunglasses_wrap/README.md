@@ -1,5 +1,11 @@
 # A sunglasses case that unwraps at the front
 
+**Unprinted.** A soft sheet bends around two rigid shields. It needs room
+in front and about **210 mm above the base** to stand upright.
+For the owner's working design, use the [hinged case (E)](../sunglasses_case/notes/printing_and_design.md).
+
+[Print the narrow trial](#print-one-pair-of-beds) · [Fit the shields](#assemble-it-flat-before-folding)
+
 Hold the case above the table. Catch the soft bar from below and peel
 it towards you with a slight lift. Guide the narrow shield up, then let the roof
 stand behind the glasses. The low front leaves room for your thumb under
@@ -16,13 +22,10 @@ around the button to close.
 [**Play all · Assemble the five parts**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-3cdd938d2846.html#play=all)
 · [**Inspect the rear slot**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-3cdd938d2846.html#view=back&sample=9&inside=1)
 
-**Unprinted. Try the narrow [cradle](button_trial.step) and [wrap](loop_trial.step)
-first** if you want front access. The soft sheet
-forms both bends and lines both shields. The rigid ends of the cradle support
-the shields when closed. The case measures **164 × 103.4 × 71.6 mm** closed
-and about 210 mm high with the sheet standing straight. It needs room above
-and in front as it opens. The [printed E](../sunglasses_shell/README.md)
-is still the proven choice. [What the glasses and print history require](../sunglasses_slide/notes/choice.md)
+The sheet also lines both shields. The rigid ends of the cradle support
+them when closed. The case measures **164 × 103.4 × 71.6 mm** closed.
+The [sliding roof](../sunglasses_slide/README.md) needs space behind the
+glasses instead. [What the glasses and print history require](../sunglasses_slide/notes/choice.md)
 
 The lined seat keeps 154.4 × 74.4 mm and 5.2 mm plan corners. There is
 60.2 mm between the floor and the centre of the roof. The inside of the
@@ -39,12 +42,17 @@ fold. The shape the material takes after a day closed is unknown.
 
 ## Print one pair of beds
 
-| QIDI Q2C · one bed per row | STEP | STL | Source | OrcaSlicer estimate |
-| --- | --- | --- | --- | --- |
-| Trial cradle and shields · PETG | [STEP](button_trial.step) | [STL](button_trial.stl) | [Trial](button_trial.py) | 48.66 g · 1 h 49 |
-| Trial wrap · TPU 95A | [STEP](loop_trial.step) | [STL](loop_trial.stl) | [Trial](loop_trial.py) | 22.87 g · 3 h 27 |
-| Cradle and shields · PETG | [STEP](sunglasses_wrap.step) | [STL](sunglasses_wrap.stl) | [Layout](sunglasses_wrap.py) | 180.05 g · 4 h 28 |
-| Wrap and cup · TPU 95A | [STEP](wrap_lining.step) | [STL](wrap_lining.stl) | [Layout](wrap_lining.py) | 129.14 g · 19 h 53 |
+**Trial first.** Make both plates for the 46 mm strip. [Check the loop
+and both folds](#what-changes-the-decision) after a night closed.
+All weights and times are OrcaSlicer estimates for the QIDI Q2C.
+
+- Trial cradle and shields in PETG · [STEP](button_trial.step) · [STL](button_trial.stl) · [Source](button_trial.py) · 48.66 g, 1 h 49 min
+- Trial wrap in TPU 95A · [STEP](loop_trial.step) · [STL](loop_trial.stl) · [Source](loop_trial.py) · 22.87 g, 3 h 27 min
+
+**Full case.** Make this pair only if the narrow strip works.
+
+- Cradle and shields in PETG · [STEP](sunglasses_wrap.step) · [STL](sunglasses_wrap.stl) · [Layout](sunglasses_wrap.py) · 180.05 g, 4 h 28 min
+- Wrap and cup in TPU 95A · [STEP](wrap_lining.step) · [STL](wrap_lining.stl) · [Layout](wrap_lining.py) · 129.14 g, 19 h 53 min
 
 [Part geometry](wrap.py) · [Prescribed fold](roll.py) · [Assembly route](assembly_guide.py)
 · [File checks and settings](beds.json) · [Sections through the actual print paths](notes/printing.md)
@@ -114,9 +122,9 @@ the exposed bends. Check for an imprint. Pass a folded cloth up the front
 to see if it catches the bar. Stop for contact, a loose panel or a loop
 that peels off without a deliberate pull.
 
-| Item | Print status | Files | What to check |
-| --- | --- | --- | --- |
-| Test pieces | Unprinted | [Cradle](button_trial.step) and [sheet](loop_trial.step) | Button effort, sliding fit, set and return |
-| Whole object | Unprinted | [Cradle](sunglasses_wrap.step) and [lining](wrap_lining.step) | Closed retention, hand access, wear and protection |
+Neither the strip nor the complete case has been printed. The strip
+tests fit and effort at the button. Retention and wear still need a full case.
+
+## Credits
 
 Design, checks and renders by OpenAI GPT-6 in Codex Cloud. Reasoning effort unavailable.

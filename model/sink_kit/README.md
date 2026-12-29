@@ -12,7 +12,8 @@ overlap. The model cannot predict pressure or pain.
 **Do not print.** Even a different grip would leave sharp edges and require
 a level counter. The [opening brief](../dental_travel_case/notes/grip_human/native_search.md#user-direction)
 calls for holding the case upright or tilted so the brush stays put.
-The [current upright case](../dental_cup/README.md) uses a lift-off cover.
+The [upright case](../dental_cup/README.md) uses a lift-off cover.
+[Compare all three unprinted alternatives](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#compare).
 
 [![Rejected opening pose with intersecting hand segments in red](../../docs/images/sink-grip.png)](https://arthow4n.github.io/vibe-modelling-3d/reviews/sink-kit.html)
 

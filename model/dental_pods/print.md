@@ -1,5 +1,7 @@
 # Printing the two pods
 
+**Unprinted trial and full pair.** [Fit the joint](README.md#try-the-joint) · [Assembly and use](README.md#pack-use-and-clean) · [Compare three cases](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#compare)
+
 Use the placements as supplied, in millimetres. Centre the whole layout
 as one assembly. Keep scale, spacing and orientation. Use one colour per
 plate. The two production jobs exclude the trial.

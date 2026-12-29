@@ -9,9 +9,14 @@ the hinges bulky. **Use these files to repeat the printed design.**
 The [slimmer hinges](../../sunglasses_shell/README.md) save about 7 mm of
 depth in CAD and still need a physical trial.
 
-[STEP](../sunglasses_case.step) and [STL](../sunglasses_case.stl) use the same
-open, bed-ready arrangement: body, captive hinged lid, and one separate keeper.
-Both large exterior panels lie on the bed. All dimensions below are millimetres.
+[Case STEP](../sunglasses_case.step) · [STL](../sunglasses_case.stl) ·
+[Print and fit the latch](#printing-and-assembly) ·
+[Compare the hinges in 3D](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html#printed) ·
+[Sliding and wraparound alternatives](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#printed)
+
+The layout holds the body, captive hinged lid and one separate keeper.
+Both large exterior panels lie on the bed. The files starting with A
+through E are small latch trials. All dimensions below are millimetres.
 
 ## Confirmed dimensions and physical feedback
 

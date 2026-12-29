@@ -16,6 +16,8 @@ header [aria-current],.watch a:first-child{color:white;background:var(--accent)}
 header nav a:not([aria-current]),.watch a+a{outline:1px solid var(--line);outline-offset:-1px}
 .intro h1{font-size:clamp(2rem,4vw,3.8rem)}
 .watch{margin-top:16px}
+.watch a{padding:9px 10px}
+.watch a:last-child{text-decoration:underline;outline:0}
 .guide nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-block:18px}
 .guide nav a:nth-child(5):nth-last-child(3){grid-column:span 2}
 .guide nav a{padding:8px 11px}
@@ -34,10 +36,14 @@ header nav a:not([aria-current]),.watch a+a{outline:1px solid var(--line);outlin
 @media(max-width:850px){
   header{padding:8px 0}
   header nav a,.watch a{padding:10px 9px;font-size:.83rem}
-  header .status{display:none}
+  header{gap:4px;flex-wrap:wrap}
+  header .status{order:-1}
+  header>a{order:-2}
+  header nav{width:100%;justify-content:space-between}
+  header nav a{flex:auto;text-align:center}
   .guide nav{margin:10px 0}
   .guide nav a{padding:5px 2px;min-height:40px}
-  .actions:has(:nth-child(6)){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .actions:has(:nth-child(5)){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   .actions button{flex-grow:1;padding-inline:5px}
   .intro h1{margin:0 0 6px;font-size:clamp(1.4rem,5.6vw,2.18rem)}
   .intro p{font-size:.89rem;margin-bottom:6px}
@@ -51,28 +57,30 @@ header nav a:not([aria-current]),.watch a+a{outline:1px solid var(--line);outlin
 }
 @media(max-width:370px){
   header{font-size:.8rem}
-  header nav a,.watch a{font-size:.76rem;padding-inline:7px}
+  header nav a,.watch a{font-size:.79rem;padding-inline:5px}
   .guide nav a{font-size:.76rem}
 }
 </style>
 </head>
 <body>
 <header>
-  <a href="../">← Workshop</a>
-  <nav aria-label="Choose a case">
-    <a id="select-pods" href="#pods" aria-current="page">Two pods</a>
+  <a href="../#review-dental-packing">← Workshop</a>
+  <nav id="cases" aria-label="Choose a case" hidden>
+    <a id="select-pods" href="#pods" aria-current="page">Screw lids</a>
     <a id="select-wrap" href="#wrap">Front opening</a>
+    <a href="#compare">Compare 3</a>
   </nav>
-  <span class="status">Both unprinted</span>
+  <span class="status">Unprinted prototypes</span>
 </header>
 <main>
 <section class="product" aria-label="Handling the case">
   <div class="intro">
-    <h1>Two toothbrush travel cases</h1>
-    <p id="lead">Both hold an electric toothbrush with its head attached and a full tube of toothpaste. Try the hand positions or play the assembly from loose parts.</p>
-    <div class="watch">
-      <a id="play" href="dental-pods-a99443e82ae5.html#play=all">Play all</a>
-      <a id="inspect" href="dental-pods-a99443e82ae5.html#view=rail-trial&amp;sample=15">Inspect step</a>
+    <h1 id="caseName">Toothbrush travel cases</h1>
+    <p id="lead">Keep the head on the electric toothbrush and pack a full tube of toothpaste. <a href="#compare">Compare all three cases</a> or <a href="#trial">find the sample files</a>.</p>
+    <div class="watch" id="watch" hidden>
+      <a id="play" href="dental-pods-a99443e82ae5.html#play=all">Play assembly</a>
+      <a id="inspect" href="dental-pods-a99443e82ae5.html#view=rail-trial&amp;sample=15">Inspect jam</a>
+      <a id="files" href="#trial">Print files</a>
     </div>
   </div>
   <div class="stage">
@@ -88,7 +96,7 @@ header nav a:not([aria-current]),.watch a+a{outline:1px solid var(--line);outlin
       </div>
     </div>
     <div class="under">
-      <span id="hint">Drag to turn</span>
+      <span id="hint">Still image · Screw-top pods</span>
       <button id="share" hidden>Copy for chat</button>
     </div>
     <div id="message" role="status"></div>
@@ -105,8 +113,8 @@ header nav a:not([aria-current]),.watch a+a{outline:1px solid var(--line);outlin
         <div class="actions" id="actions"></div>
       </div>
       <p class="note" id="note">These are unprinted prototypes. The hands illustrate a proposed grip.</p>
-      <div class="recordline"><a id="record" href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/dental_pods">Print files and checks</a>
-        <a id="trialView" href="dental-pods-a99443e82ae5.html#view=rail&amp;sample=11">Check the top entry</a></div>
+      <div class="recordline"><a id="record" href="#trial">Trials and print settings</a>
+        <a id="trialView" hidden href="dental-pods-a99443e82ae5.html#view=rail&amp;sample=11">Check the top entry</a></div>
     </div>
   </div>
 </section>
@@ -114,12 +122,13 @@ header nav a:not([aria-current]),.watch a+a{outline:1px solid var(--line);outlin
   <small>Before printing</small>
   <h2>Try the joint in your hands</h2>
   <p>These are digital models. A clear path for one hand shape leaves real grip, friction, flex and print tolerances open. Use harmless substitutes over a towel before packing the actual brush and tube.</p>
-  <p>In each assembly player, choose <strong>Video</strong> to export a captioned MP4. Choose <strong>Inspect step</strong> to pause at a position. Mark the surface, then use <strong>Draw</strong> to add numbered notes. Copy the sketch for chat.</p>
+  <p>The assembly includes the brush and tube as size guides. In the player, <strong>Video</strong> saves a captioned MP4 in supported browsers. Use <strong>Draw</strong> for numbered notes or <strong>Inspect step</strong> to mark a surface.</p>
   <div class="recordline"><a href="#compare">Compare three cases</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_pods/handling.md">Hand checks and limits</a></div>
 </section>
 <section class="compare" id="compare">
   <h2>Three cases at the same scale</h2>
-  <p>From left to right, the <a href="dental-cup.html">original stand</a> leaves both items upright at the sink. The <a href="#pods">two pods</a> open independently. The <a href="#wrap">front-opening case</a> keeps the tube cap up and lets you see the flat seal go into place. All three are unprinted.</p>
+  <p>From left to right, the <a href="dental-cup.html">stand with a lift-off cover</a> leaves both items upright at the sink. The <a id="compare-pods" href="#trial">two pods</a> open independently. The <a id="compare-wrap" href="#band-files">front-opening case</a> keeps the tube cap up and lets you see the flat seal go into place. All three are unprinted.</p>
+  <nav class="recordline" aria-label="Compare trial files"><a href="dental-cup.html#print">Stand · 13 g grip test</a><a href="#trial">Pods · 27 g joint</a><a href="#band-files">Front · 39 g band test</a></nav>
   <div class="pickers">
     <figure><img src="../images/dental-pods/three-closed.webp" width="1140" height="799" loading="lazy" alt="The stand with its tall cover, two unequal pods and the flat banded case"><figcaption>Closed for travel</figcaption></figure>
     <figure><img src="../images/dental-pods/three-open.webp" width="1140" height="799" loading="lazy" alt="The brush travels with the head on in all three. The tube points cap up in the case on the right."><figcaption>With the covers removed</figcaption></figure>
@@ -130,18 +139,18 @@ header nav a:not([aria-current]),.watch a+a{outline:1px solid var(--line);outlin
     <img src="../images/dental-pods/trial.webp" loading="lazy" alt="Threaded base, ring and sliding piece for the narrow pod">
     <div><h2>Does the thread start easily?</h2>
       <p>Slide the short piece onto the T from above. Turn the ring on level and check that it traps the slide. Undo it with damp fingers. The 27 g sample leaves the full rail length and clearance between lids to check.</p>
-      <nav aria-label="Pods"><a href="dental-pods-a99443e82ae5.html#play=all">Play all seven steps</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_pods/rail_trial.step">Trial STEP</a></nav>
+      <nav aria-label="Pods"><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_pods/rail_trial.step">PETG joint STEP</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_pods/README.md#try-the-joint">Print and test the joint</a><a href="dental-pods-a99443e82ae5.html#play=all">Assemble the full pair</a></nav>
     </div>
   </article>
-  <article>
+  <article id="band-files">
     <img src="../images/dental-wrap/trial.webp" loading="lazy" alt="Two cut sections and a full orange band with the broad edge down for printing">
     <div><h2>Does the band move and stay put?</h2>
-      <p>Fit the short shells together. Push the band down from the top with the wide edge up. It has to stretch over two bumps. Check both sides. The 39 g trial includes the same band you can use on the full case.</p>
-      <nav aria-label="Front opening"><a href="dental-wrap-d2750fb0b8fb.html#play=all">Play all five steps</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_wrap/belt_trial.step">Trial STEP</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_wrap/belt.step">Band STEP</a></nav>
+      <p>Print <strong>both files</strong> for the 39 g trial. Fit the short shells together. Push the band down from the top with the wide edge up. Check that it stretches over both stops and stays put. Reuse the band on the full case.</p>
+      <nav aria-label="Front opening"><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_wrap/belt_trial.step">PETG shells STEP</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_wrap/belt.step">TPU band STEP</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_wrap/README.md#try-the-band">Print and test the band</a><a href="dental-wrap-d2750fb0b8fb.html#play=all">Assemble the full case</a></nav>
     </div>
   </article>
 </section>
 </main>
-<footer><a href="../">← All models</a><span>Hand geometry from <a href="../objects/myosim-license.txt">MyoSim</a> and <a href="../objects/webxr-license.txt">WebXR</a></span></footer>
+<footer><a href="../#models">← All models</a><span>Hand geometry from <a href="../objects/myosim-license.txt">MyoSim</a> and <a href="../objects/webxr-license.txt">WebXR</a></span></footer>
 </body>
 </html>

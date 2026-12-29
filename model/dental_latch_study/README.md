@@ -3,14 +3,15 @@
 <a id="one-sided-dental-latch-study--a--b"></a>
 
 The [printed M1 case](../dental_travel_case/notes/m1.md#full-box-print-feedback--2026-10-15)
-could pull apart without pressing its buttons. These two **unprinted PLA
-samples** compare a single upright M1 catch (A) with a longer, thinner
+could pull apart without pressing its buttons. These two **PLA samples**
+have no print report. They compare a single upright M1 catch (A) with a longer, thinner
 spring printed flat (B). Both bend to let a catch pass a ledge. The
 calculation below estimates strain. It cannot establish release effort
 or how well a complete case stays shut.
 
 These tests were requested on 15 October 2026. Neither part belongs in
-the [current upright case](../dental_cup/README.md).
+the [upright stand](../dental_cup/README.md) or the
+[two newer cases](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#compare).
 
 ## Print files
 
