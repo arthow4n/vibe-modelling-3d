@@ -1,0 +1,245 @@
+{
+  "scope": "Paired STEP and binary STL, mm. Compare positions and volumes per closed surface. Orca estimates. All parts unprinted.",
+  "mesh_limits": {
+    "position_mm": 0.04,
+    "volume_fraction": 0.002
+  },
+  "geometry_files": {
+    "model/dental_pods/rail_trial.py": "67d594ecd19fb469bfd901b15716d6315bcc12d52128ca7c56ceec3b3e75ba30",
+    "model/dental_pods/dental_pods.py": "0c0b002763272c1754d3ba44f9e34caffa2dd32347d7c537d14100a57d119a35",
+    "model/dental_pods/socks.py": "3dae15fc0e0bca3abeca6ea50991db3d9d8f8c16b16c31c4c3ddc8294fca5ad5",
+    "model/dental_pods/pods.py": "03f5fe9b45745aa351640054d679d05d23b5f3d88817a102b6ad5460a681b586",
+    "model/tpu_damping_box/l20_standard.py": "0e8e67fb3613d6826387caed0e1c87fa0f0a96d3ed7089d7313f377295772750"
+  },
+  "step_import": "Open Cascade reimport only. Slice, temperatures, support probe and estimates refer to the matching STL.",
+  "plates": [
+    {
+      "name": "rail_trial",
+      "step_sha256": "dc5e24d0019f3aa33f9cfe43f3e45a6d459f4b0959972ba827655229736ba360",
+      "stl_sha256": "0b4c5870dd90ed029a50855577158a01c81d39b63ef1d9f8c0b68335e4d0b2b2",
+      "solids": 3,
+      "enclosed_voids": 0,
+      "triangles": 146408,
+      "step_mm3": 21002.7203,
+      "stl_mm3": 21002.7751,
+      "max_coordinate_error_mm": 0.000757,
+      "max_relative_volume_error": 4.987e-05,
+      "orca": {
+        "slicer_version": "2.4.2",
+        "placement": "center",
+        "temperatures": {
+          "requested": "High Temp Plate",
+          "bed_type": "High Temp Plate",
+          "bed_initial_c": [
+            "80"
+          ],
+          "bed_c": [
+            "80"
+          ],
+          "nozzle_initial_c": [
+            "245"
+          ],
+          "nozzle_c": [
+            "250"
+          ],
+          "q2c_starts": [
+            {
+              "plate": 1,
+              "print_start": {
+                "bed_c": 80,
+                "hotend_c": 245
+              },
+              "verified": true
+            }
+          ]
+        },
+        "plate_estimates": [
+          {
+            "plate": 1,
+            "filament_g": 26.91,
+            "normal_time": "57m 17s"
+          }
+        ],
+        "review_required": false,
+        "primary_gcode_sha256": {
+          "plate_1.gcode": "5e8565a542310244ab9690975baa7dd64581cc2682530ce23dcf8ae174e28ed8"
+        },
+        "notice_count": 0,
+        "support_probe": {
+          "ok": true,
+          "generated": false,
+          "supported_plates": [],
+          "effective_support_type": "tree(auto)",
+          "effective_support_threshold_angle": "30",
+          "effective_max_bridge_length_mm": "10"
+        },
+        "profiles": {
+          "printer": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json",
+            "sha256": "9c90ce4b621cbdea40fcc457361ecbab7734c6fbd2be56fdcb8e15a69a767cfd"
+          },
+          "process": {
+            "file": "model/dental_cup/profiles/process.json",
+            "sha256": "d36c414c8d645c9eb38372c100796bdaa086a6767180f83a2650d35a14650c3f"
+          },
+          "filament": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json",
+            "sha256": "186159c2b3f1e046f0004e86bdf99722da291e31cc6472be277302767113e2db"
+          }
+        }
+      }
+    },
+    {
+      "name": "dental_pods",
+      "step_sha256": "5264ebd96c7e20e96de310c6b52cd9e98e40072f5136cccf130c7733d118a4f5",
+      "stl_sha256": "ecdd1d38102d994d9b28f71affb1f877c4141a0e0ef3b310205b46bd2c936ca7",
+      "solids": 4,
+      "enclosed_voids": 0,
+      "triangles": 610822,
+      "step_mm3": 111381.2745,
+      "stl_mm3": 111376.3071,
+      "max_coordinate_error_mm": 0.00126,
+      "max_relative_volume_error": 8.876e-05,
+      "orca": {
+        "slicer_version": "2.4.2",
+        "placement": "center",
+        "temperatures": {
+          "requested": "High Temp Plate",
+          "bed_type": "High Temp Plate",
+          "bed_initial_c": [
+            "80"
+          ],
+          "bed_c": [
+            "80"
+          ],
+          "nozzle_initial_c": [
+            "245"
+          ],
+          "nozzle_c": [
+            "250"
+          ],
+          "q2c_starts": [
+            {
+              "plate": 1,
+              "print_start": {
+                "bed_c": 80,
+                "hotend_c": 245
+              },
+              "verified": true
+            }
+          ]
+        },
+        "plate_estimates": [
+          {
+            "plate": 1,
+            "filament_g": 132.69,
+            "normal_time": "5h 14m 32s"
+          }
+        ],
+        "review_required": false,
+        "primary_gcode_sha256": {
+          "plate_1.gcode": "3bd2845fa72c2c557528d6c2ecc4b9ca6fca02cb4cd809f3a4bfed49678b8322"
+        },
+        "notice_count": 0,
+        "support_probe": {
+          "ok": true,
+          "generated": false,
+          "supported_plates": [],
+          "effective_support_type": "tree(auto)",
+          "effective_support_threshold_angle": "30",
+          "effective_max_bridge_length_mm": "10"
+        },
+        "profiles": {
+          "printer": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json",
+            "sha256": "9c90ce4b621cbdea40fcc457361ecbab7734c6fbd2be56fdcb8e15a69a767cfd"
+          },
+          "process": {
+            "file": "model/dental_cup/profiles/process.json",
+            "sha256": "d36c414c8d645c9eb38372c100796bdaa086a6767180f83a2650d35a14650c3f"
+          },
+          "filament": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json",
+            "sha256": "186159c2b3f1e046f0004e86bdf99722da291e31cc6472be277302767113e2db"
+          }
+        }
+      }
+    },
+    {
+      "name": "socks",
+      "step_sha256": "5fce346ca1ed7b536a5a3f75b409e0fa1328615b781f8a7c4a5f5b7994b9074d",
+      "stl_sha256": "f4f90e7f085a6cac3faf481008f649a7b6ed78e75b4b7096e4df3a53ff1ea8df",
+      "solids": 2,
+      "enclosed_voids": 20,
+      "triangles": 68336,
+      "step_mm3": 22833.6996,
+      "stl_mm3": 22831.8766,
+      "max_coordinate_error_mm": 0.001498,
+      "max_relative_volume_error": 0.00013334,
+      "orca": {
+        "slicer_version": "2.4.2",
+        "placement": "center",
+        "temperatures": {
+          "requested": "High Temp Plate",
+          "bed_type": "High Temp Plate",
+          "bed_initial_c": [
+            "35"
+          ],
+          "bed_c": [
+            "35"
+          ],
+          "nozzle_initial_c": [
+            "230"
+          ],
+          "nozzle_c": [
+            "230"
+          ],
+          "q2c_starts": [
+            {
+              "plate": 1,
+              "print_start": {
+                "bed_c": 35,
+                "hotend_c": 230
+              },
+              "verified": true
+            }
+          ]
+        },
+        "plate_estimates": [
+          {
+            "plate": 1,
+            "filament_g": 27.35,
+            "normal_time": "3h 50m 5s"
+          }
+        ],
+        "review_required": false,
+        "primary_gcode_sha256": {
+          "plate_1.gcode": "cc48811d64a0abaebdbf5ed1fbe077ef54741a14392dbd00bfe485863995adb2"
+        },
+        "notice_count": 0,
+        "support_probe": {
+          "ok": true,
+          "generated": false,
+          "supported_plates": [],
+          "effective_support_type": "tree(auto)",
+          "effective_support_threshold_angle": "30",
+          "effective_max_bridge_length_mm": "10"
+        },
+        "profiles": {
+          "printer": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json",
+            "sha256": "9c90ce4b621cbdea40fcc457361ecbab7734c6fbd2be56fdcb8e15a69a767cfd"
+          },
+          "process": {
+            "file": "model/tpu_damping_box/profiles/l20-uniform-process.json",
+            "sha256": "2c8eaecee01e7d1be51b3ec7955fd3682512af2599f06d6bd8467dc24d47a877"
+          },
+          "filament": {
+            "file": "model/tpu_damping_box/profiles/tpu95a.json",
+            "sha256": "10e11b17e0f82efb42eef3cc6887c3a5e82b2e977f7faf72862f0c593e965ba1"
+          }
+        }
+      }
+    }
+  ]
+}

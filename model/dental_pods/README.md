@@ -1,0 +1,90 @@
+# Two travel pods for an electric toothbrush and toothpaste
+
+**Unprinted.** Give the brush and toothpaste separate screw lids. Take just
+the brush or slide the two cases together. The tall lid keeps them paired.
+The head stays on the brush. The tube stays covered when you take the brush out.
+
+**Keep hold of the narrow base.** With the tall lid off, lifting the pair by
+the short pod can drop the brush case. Hold them upright and turn either lid
+counterclockwise in short strokes. Regrip as needed. Lift the lid straight
+off once it turns freely.
+
+Try the [27 g joint sample](rail_trial.step) first. It tests the actual
+brush thread and the end of the rail. The complete pair adds two print
+jobs, about 160 g and 9 h 05 by Orca's estimate. The short lid needs a
+real hand check beside the tall one.
+
+| Part | Print status | Matching files | What to check |
+| --- | --- | --- | --- |
+| Joint sample · PETG | Unprinted | [STEP](rail_trial.step) · [STL](rail_trial.stl) · [Source](rail_trial.py) | Does the slide stop under the ring? Can you start and undo the thread easily? |
+| Whole pair · PETG | Unprinted | [Four shells STEP](dental_pods.step) · [STL](dental_pods.stl) · [Source](dental_pods.py) | Try the long slide and both lids dry, then with damp fingers. |
+| Whole pair · TPU 95A | Unprinted | [Sleeve and pad STEP](socks.step) · [STL](socks.stl) · [Source](socks.py) | Check the actual handle, switch and tube. Can both inserts come out to dry? |
+
+## Try the joint
+
+1. Print all three PETG pieces in [this layout](rail_trial.step). The tall
+   ring has the thread on the outside. Clear any strings and first-layer lip.
+2. Hold that ring thread up. Put the small curved piece above the T with
+   its open slot facing down. Slide it down until the cut bottoms align.
+3. Turn the remaining ring over. Start it level. Turn clockwise from above
+   until the two rims meet. Stop at contact. If it binds, back off and start
+   again. Avoid using the rail as a lever.
+4. Pull the slide gently up and to the side over a towel. The top ring
+   should stop it. Undo the ring by hand, lift the slide off and repeat.
+   Stop for a skipped thread, a stuck or loose slide, whitening or cracks.
+   The short sample cannot test the full rail for bow or the two lids for
+   finger room.
+
+![Cross-sections of the sliding joint and its upper stop](notes/key.svg)
+
+## Pack, use and clean
+
+- Put the shallow pad in the wider case, closed face down. Put the
+  toothpaste in cap first. Keep its broad seal straight and centre the
+  short lid over it. There is about 52 mm to grip above the rim with a
+  full 160 mm tube. Try pinching just below the seal.
+- Fit the long soft sleeve in the narrow body, closed end down. Line the
+  open end of the short pod's slot up above the rail. Slide down to level
+  the bottoms. There is no sideways snap.
+- Lower the assembled brush handle first. Centre the tall lid over the
+  bristles. Close it as in the sample. Both lids have two thread starts.
+  One full turn advances 9.6 mm. Stop when seated.
+- To separate the pods, remove the tall lid and lift the short case up.
+  To carry just the brush, refit its lid. The outside rail stays on it.
+  Each case can stand on its base. Keep hold when pulling something out.
+- Remove both loose inserts. Invert the empty bodies over a towel and
+  tap them into your palm. Clean the threads, rail and liners. Dry
+  everything separately. This is a transport cover with no seal or
+  ventilation rating. Avoid storing a wet brush inside.
+
+## Fit and limits
+
+The pair is 264 mm tall, 120.6 mm wide across the rims and 65.2 mm deep.
+The [measured contents and earlier prints](notes/choice.md) explain the
+choice of full-size controls. The width and two loose caps are the cost
+of independent access. The holder in the [upright stand](../dental_cup/README.md)
+uses less width.
+
+The [size guides](items.py) follow the earlier brush and tube profiles.
+Allow for an uncertain head offset and switch position. The 255 mm brush
+has 3.8 mm of nominal headroom. The 165 mm handle projects 56.8 mm beyond
+the rim. The 31.7 mm bore ends below the estimated switch. Radial play
+grows from 0.85 to 2.35 mm if the handle is 27 instead of 30 mm. Take
+the handle above the switch. Try the actual brush before shaking the
+kit. Rocking could put the bristles against the wall.
+
+The 30 mm cap sits inside a 33.7 mm guide. The full tube has 5.8 mm
+of axial room. Its 55 mm seal just clears the 59.4 mm lid bore. Wider
+seals, off-centre shoulders and shorter tubes need another check.
+Reject the fit if the seal folds, the cap opens, the switch presses or
+the head catches. After checking both lids by hand, try a gentle inversion
+over a towel with safe substitutes. Check for loosening and rail damage
+before packing the real kit.
+
+[Q2C settings and paths](print.md) · [Shell geometry](pods.py) ·
+[Loose-parts guide](assembly_guide.py) · [Pull checks](review.py) ·
+[File and slice records](beds.json)
+
+OpenAI GPT-6 in Codex Cloud. Reasoning setting unknown. The owner supplied
+the need, approximate measurements and earlier print feedback. The soft
+parts use the repository's [L20 construction](../tpu_damping_box/l20_standard.py).
