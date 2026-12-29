@@ -299,7 +299,12 @@ def build(source, subject, shown, inspections, retained):
     # A revision identifies both the recorded poses and how they are shown.
     template = TEMPLATE.read_text()
     if routes:
-        template = template.replace('/* ASSEMBLY_PLAYER */', TEMPLATE.with_name('walkthrough.js').read_text())
+        # Only complete walkthroughs need local video playback and a worker.
+        # Keep network sources disabled, including inside the worker.
+        template = template.replace('img-src data:', 'img-src data:; worker-src blob:; media-src blob:')
+        for marker, filename in (('PLAYER', 'walkthrough.js'), ('MOVIE', 'assembly_movie.js'),
+                                 ('EXPORT', 'export_video.js')):
+            template = template.replace(f'/* ASSEMBLY_{marker} */', TEMPLATE.with_name(filename).read_text())
     revision = hashlib.sha256((template+'\0'+payload).encode()).hexdigest()[:12]
     contents = template.replace('REVIEW_ID', revision).replace(
         'REVIEW_DATA', payload.replace('<', r'\u003c'))

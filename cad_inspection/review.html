@@ -142,6 +142,7 @@ footer code{display:block;margin-top:6px}
 #joinControls button{padding:0 9px}
 #joinControls .increment{font-size:21px;width:40px;line-height:1;flex-shrink:0}
 #playJoin{min-width:68px}
+#joinRate{padding-inline:6px;max-width:5.25rem}
 #track{flex:1;min-width:0;position:relative;margin:0 3px;height:40px}
 #scrub{height:36px;accent-color:var(--green);touch-action:pan-y}
 #checks{position:absolute;inset:auto 8px 4px;pointer-events:none}
@@ -183,6 +184,10 @@ footer code{display:block;margin-top:6px}
 }
 @media(max-width:360px){
  .assembling aside{padding:0 12px}
+ #joinControls{gap:4px}
+ #joinControls button,#joinRate{padding-inline:4px}
+ #playJoin{min-width:58px}
+ #joinControls .increment{width:34px}
  .assembling nav select,.assembling nav button{padding:6px;font-size:.75rem}
  .assembling #joinNav button{padding:6px}
 }
@@ -205,6 +210,32 @@ main.watching{position:fixed;inset:0;z-index:5;height:100dvh;display:grid;grid-t
 #tourHead{grid-area:head;display:flex;gap:14px;align-items:center;justify-content:space-between;
   padding-block:max(8px,env(safe-area-inset-top)) 8px;border-bottom:1px solid var(--line);font-size:.9rem;font-weight:650}
 #tourName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.02em}
+#tourVideo{display:flex;align-items:center;justify-content:center;gap:6px;min-width:80px;
+  margin-left:auto;flex-shrink:0;color:#155749;padding:8px;min-height:40px}
+#tourVideo[data-state=ready],#manualVideo[data-state=ready]{background:#006555;color:white}
+#manualVideo{margin-top:12px;color:#155749}
+#videoDialog{width:min(94vw,420px);max-width:100%;max-height:92dvh;overscroll-behavior:contain;
+  border:0;border-radius:16px;background:var(--paper);color:var(--ink);padding:20px;
+  box-shadow:0 12px 60px #102f3940;font-size:.95rem}
+#videoDialog::backdrop{background:#102e3680}
+#videoTitle{font-size:1.35rem;letter-spacing:-.025em;line-height:1.2;text-transform:none}
+#videoDialog p{margin:12px 0}
+#videoDialog #videoSubject{font-weight:620;color:var(--green)}
+#videoDialog button,#videoDialog select,#saveVideo{min-height:42px;font-size:.94rem}
+#videoDialog #closeVideo{font-size:.875rem;min-height:38px}
+#videoDialog .fields{display:grid;grid-template-columns:1.65fr 1fr;gap:12px;margin:18px 0 0}
+#videoDialog label{display:block;font-size:.85rem;font-weight:600}
+#videoDialog select{display:block;width:100%;padding-inline:7px;margin-top:5px}
+#movieProgress{display:block;width:100%;accent-color:var(--green)}
+#videoSettings .primary,#videoWorking .primary{width:100%}
+#videoDialog #movieDetails{font-size:.875rem;font-variant-numeric:tabular-nums}
+#videoDialog #movieError{color:#8e3617}
+#videoPreview{display:block;max-height:40dvh;width:100%;border-radius:8px;background:#142b2f}
+#videoActions{display:flex;gap:8px;margin:12px 0}
+#videoActions>*{flex:1}
+#saveVideo{display:flex;align-items:center;justify-content:center;text-decoration:none;
+  background:var(--green);color:white;border-radius:8px;font-weight:620;padding:8px}
+#newVideo{display:block;width:100%}
 #inspectStep{display:flex;align-items:center;gap:7px;flex-shrink:0;color:#155749;padding:8px 10px;min-height:40px}
 #tourPanel{grid-area:panel;border-top:1px solid var(--line);padding-block:18px max(16px,env(safe-area-inset-bottom))}
 #transport,#tourPanel>div{max-width:760px;margin-inline:auto}
@@ -247,6 +278,12 @@ main.watching{position:fixed;inset:0;z-index:5;height:100dvh;display:grid;grid-t
  #tourCopy{min-height:5.52em}
  #tourCaption{max-height:54dvh}
  #tourHead{padding-inline:24px}
+}
+@media(max-width:470px){
+ #tourHead{gap:7px;padding-inline:12px}
+ #inspectStep svg{display:none}
+ #tourName{white-space:normal;line-height:1.25}
+ #tourVideo{min-width:72px}
 }
 @media(max-width:360px),(max-height:610px){
  #tourHead,#tourPanel{padding-inline:12px}
@@ -309,6 +346,7 @@ main.watching{position:fixed;inset:0;z-index:5;height:100dvh;display:grid;grid-t
   <div id="moveInfo"><span id="phase"></span><span id="moving"></span><span id="along"></span></div>
   <div id="joinControls">
     <button id="playJoin" class="primary">Play</button>
+    <select id="joinRate" aria-label="Step playback speed"></select>
     <button id="earlierPose" class="increment" aria-label="Previous checked position">−</button>
     <div id="track">
       <input id="scrub" type="range" min="0" step="1" aria-label="Assembly position">
@@ -334,6 +372,7 @@ main.watching{position:fixed;inset:0;z-index:5;height:100dvh;display:grid;grid-t
     <input id="referenceLink" aria-label="Link to this position" readonly hidden>
   </details>
   <p id="physical"></p>
+  <button id="manualVideo" hidden aria-haspopup="dialog">Export assembly video</button>
 </section>
 <header>
   <div class="upper"><svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 1 19 6v10l-9 5-9-5V6zM1 6l9 5 9-5m-9 5v10"/></svg>Model review</div>
@@ -404,6 +443,12 @@ main.watching{position:fixed;inset:0;z-index:5;height:100dvh;display:grid;grid-t
 <section id="cinema" aria-label="Assembly walkthrough" hidden>
   <div id="tourHead">
     <span id="tourName"></span>
+    <button id="tourVideo" hidden aria-haspopup="dialog" aria-label="Export video">
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/>
+      </svg><span>Video</span>
+    </button>
     <button id="inspectStep">
       <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
         <circle cx="8" cy="8" r="6"/><path d="M12.5 12.5 18 18"/>
@@ -433,10 +478,7 @@ main.watching{position:fixed;inset:0;z-index:5;height:100dvh;display:grid;grid-t
           <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h3v14h-3zM4 5l11 7-11 7z"/></svg>
         </button>
       </div>
-      <select id="rate" aria-label="Walkthrough speed">
-        <option value="0.5">0.5×</option><option value="1" selected>1×</option>
-        <option value="1.5">1.5×</option><option value="2">2×</option>
-      </select>
+      <select id="rate" aria-label="Walkthrough speed"></select>
     </div>
   </div>
 </section>
@@ -447,6 +489,43 @@ main.watching{position:fixed;inset:0;z-index:5;height:100dvh;display:grid;grid-t
   <p id="kitNote"></p>
   <div id="contents"></div>
   <p id="kitScope"></p>
+</dialog>
+<dialog id="videoDialog" aria-labelledby="videoTitle">
+  <div class="row between">
+    <h2 id="videoTitle">Export video</h2>
+    <button id="closeVideo">Close</button>
+  </div>
+  <p id="videoSubject"></p>
+  <section id="videoSettings">
+    <p id="movieTrial" hidden>The video follows the proposed sequence and skips the alternative you’re inspecting.</p>
+    <p>Save the full walkthrough with directions and fit warnings. Your browser makes a silent MP4 on this device.</p>
+    <div class="fields">
+      <label>Layout
+        <select id="movieShape">
+          <option value="portrait">Portrait · 9∶16</option>
+          <option value="landscape">Landscape · 16∶9</option>
+        </select>
+      </label>
+      <label>Video speed<select id="movieSpeed"></select></label>
+    </div>
+    <p id="movieDetails"></p>
+    <button id="createVideo" class="primary">Create MP4</button>
+  </section>
+  <section id="videoWorking" hidden>
+    <progress id="movieProgress" value="0" max="100" aria-label="Video export"></progress>
+    <p>Keep this page open. You can keep watching while the video is being made.</p>
+    <button id="cancelVideo">Cancel export</button>
+  </section>
+  <section id="videoReady" hidden>
+    <video id="videoPreview" controls playsinline preload="metadata" aria-label="Assembly video"></video>
+    <p id="videoSize"></p>
+    <div id="videoActions">
+      <a id="saveVideo" download>Save MP4</a>
+      <button id="shareVideo" hidden>Share</button>
+    </div>
+    <button id="newVideo">Make another video</button>
+  </section>
+  <p id="movieError" role="alert" hidden></p>
 </dialog>
 <script type="application/json" id="data">REVIEW_DATA</script>
 <script id="review-math">
@@ -498,6 +577,10 @@ for(const group of groups){
 }
 let position=0;
 
+</script>
+<script id="review-renderer">
+'use strict';
+// The same mesh and arrow renderer runs in the page and in the optional video worker.
 function pipeline(){
   const program=gl.createProgram();
   function shader(type,src){
@@ -619,6 +702,52 @@ function box(points){
   }
   return [lo,hi];
 }
+function drawMesh(part,c=part.color){
+  gl.uniform3fv(u.color,c.slice(1).match(/../g).map(x=>parseInt(x,16)/255));
+  gl.uniformMatrix3fv(u.rotation,false,matrix(part.m||basis));
+  gl.uniform3fv(u.shift,part.m?part.m.map(row=>row[3]):[0,0,0]);
+  gl.bindVertexArray(part.mesh.vao);
+  gl.drawElements(gl.TRIANGLES,part.mesh.ids.length,gl.UNSIGNED_INT,0);
+}
+function directionArrow({leg,fraction},{mesh,m},axes,scale,project){
+  if(fraction===1)return;
+  const mid=transform(m,add(mesh.low,mesh.high).map(x=>x/2));
+  const path=[];
+  if(leg.turn_deg){
+    // Trace an arc about the declared world axis in the direction of rotation.
+    const axis=leg.axis,pivot=add(leg.pivot_mm,leg.shift_mm,fraction);
+    const origin=add(pivot,axis,dot(sub(mid,pivot),axis));
+    const side=cross(axis,axes[2]),right=len(side)>.1?unit(side):unit(cross(axis,axes[1]));
+    const front=cross(right,axis);
+    const r=Math.max(22/scale,len(sub(mesh.high,mesh.low))*.38);
+    const sign=Math.sign(leg.turn_deg);
+    for(let i=0;i<=24;i++){
+      const t=sign*(i/12-1);
+      path.push(project(add(add(origin,right,r*Math.sin(t)),front,r*Math.cos(t))));
+    }
+  }else{
+    const start=project(mid),end=project(add(mid,leg.shift_mm,1-fraction));
+    const length=Math.hypot(end[0]-start[0],end[1]-start[1]);
+    if(length<13)return;
+    path.push(start,add(start,sub(end,start),Math.min(1,63/length)));
+  }
+  const [x,y]=path.at(-1), [dx,dy]=sub(path.at(-1),path.at(-2)),n=Math.hypot(dx,dy);
+  if(n<.1)return;
+  const a=dx/n,b=dy/n;
+  pen.save();pen.lineCap='round';pen.lineJoin='round';
+  for(const [color,width] of [['#fffffff2',5.5],['#133d49',2.25]]){
+    pen.beginPath();
+    for(const [u,v] of path)pen.lineTo(u,v);
+    for(const side of [-5,5]){
+      pen.moveTo(x,y);pen.lineTo(x-9*a-side*b,y-9*b+side*a);
+    }
+    pen.strokeStyle=color;pen.lineWidth=width;pen.stroke();
+  }
+  pen.restore();
+}
+</script>
+<script>
+'use strict';
 const parts=()=> $('cap').checked?scene.cut:scene.parts;
 function frame(useRegion=false){
   const points=groups[index].flatMap(s=>useRegion&&s.frame||
@@ -681,14 +810,7 @@ function project(v){
   const t=sub(v,center);
   return [w/2+pan[0]+dot(t,axes[0])*scale,h/2+pan[1]-dot(t,axes[1])*scale,dot(t,axes[2])];
 }
-function render(part){
-  const c=$('finish').checked?mono:part.color;
-  gl.uniform3fv(u.color,c.slice(1).match(/../g).map(x=>parseInt(x,16)/255));
-  gl.uniformMatrix3fv(u.rotation,false,matrix(part.m||basis));
-  gl.uniform3fv(u.shift,part.m?part.m.map(row=>row[3]):[0,0,0]);
-  gl.bindVertexArray(part.mesh.vao);
-  gl.drawElements(gl.TRIANGLES,part.mesh.ids.length,gl.UNSIGNED_INT,0);
-}
+function render(part){drawMesh(part,$('finish').checked?mono:part.color)}
 function draw(){
   if(!glProgram||!w||drawing)return;
   scale=zoom*Math.min(Math.max(10,w-40)/fit[0],Math.max(10,h-(scene.assembly?108:126))/fit[1]);
@@ -970,42 +1092,6 @@ function legPosition(){
   const i=Math.min(Math.floor(at),moves.length-1);
   return {i,leg:moves[i],fraction:at-i};
 }
-function directionArrow({leg,fraction},{mesh,m},axes,scale,project){
-  if(fraction===1)return;
-  const mid=transform(m,add(mesh.low,mesh.high).map(x=>x/2));
-  const path=[];
-  if(leg.turn_deg){
-    // Trace an arc about the declared world axis in the direction of rotation.
-    const axis=leg.axis,pivot=add(leg.pivot_mm,leg.shift_mm,fraction);
-    const origin=add(pivot,axis,dot(sub(mid,pivot),axis));
-    const side=cross(axis,axes[2]),right=len(side)>.1?unit(side):unit(cross(axis,axes[1]));
-    const front=cross(right,axis);
-    const r=Math.max(22/scale,len(sub(mesh.high,mesh.low))*.38);
-    const sign=Math.sign(leg.turn_deg);
-    for(let i=0;i<=24;i++){
-      const t=sign*(i/12-1);
-      path.push(project(add(add(origin,right,r*Math.sin(t)),front,r*Math.cos(t))));
-    }
-  }else{
-    const start=project(mid),end=project(add(mid,leg.shift_mm,1-fraction));
-    const length=Math.hypot(end[0]-start[0],end[1]-start[1]);
-    if(length<13)return;
-    path.push(start,add(start,sub(end,start),Math.min(1,63/length)));
-  }
-  const [x,y]=path.at(-1), [dx,dy]=sub(path.at(-1),path.at(-2)),n=Math.hypot(dx,dy);
-  if(n<.1)return;
-  const a=dx/n,b=dy/n;
-  pen.save();pen.lineCap='round';pen.lineJoin='round';
-  for(const [color,width] of [['#fffffff2',5.5],['#133d49',2.25]]){
-    pen.beginPath();
-    for(const [u,v] of path)pen.lineTo(u,v);
-    for(const side of [-5,5]){
-      pen.moveTo(x,y);pen.lineTo(x-9*a-side*b,y-9*b+side*a);
-    }
-    pen.strokeStyle=color;pen.lineWidth=width;pen.stroke();
-  }
-  pen.restore();
-}
 $('paths').onchange=draw;
 // Thumbnails share the exact meshes of the reviewed parts. Draw into a
 // small viewport, copy the pixels, then restore the orbit view in one turn.
@@ -1131,6 +1217,7 @@ function prepareJoin(){
     moving.append(swatch,partName(name));
   }
   $('playJoin').hidden=drawing;
+  $('joinRate').hidden=drawing;
   $('playJoin').textContent='Play';
   const available=poseNumbers(a);
   $('scrub').max=drawing?available.length-1:a.frames.length-1;
@@ -1256,16 +1343,44 @@ $('shareJoin').onclick=async()=>{
     $('referenceLink').hidden=false;$('referenceLink').value=url;$('referenceLink').select();
   }
 };
+// A single validated preference across assembly pages and tabs. Other timed
+// inspections have their own physical time units and playback controls.
+function assemblyRates(){
+  const key='arthow4n/vibe-modelling-3d:assembly-speed:v1';
+  const rates=['0.5','1','1.25','1.5','2','3','4','6','8'];
+  const controls=[$('rate'),$('joinRate')];
+  function apply(value){
+    for(const select of controls)select.value=rates.includes(value)?value:'1.5';
+  }
+  for(const select of controls){
+    for(const value of rates)select.add(new Option(value+'×',value));
+    select.onchange=()=>{
+      apply(select.value);
+      try{localStorage.setItem(key,select.value)}catch{} // Storage can be disabled.
+    };
+  }
+  function restore(){
+    try{apply(localStorage.getItem(key))}catch{}
+  }
+  apply(null);
+  restore();
+  window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
+  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)restore()});
+}
+if(model.scenes.some(s=>s.assembly))assemblyRates();
 $('playJoin').onclick=()=>{
   if(playback!==null){pause();return}
   const a=scene.assembly,last=a.frames.length-1;
   if(step===last)showFrame(0);
-  const start=performance.now(),first=step;
+  const first=step;
+  let stamp=performance.now(),position=first;
   const limit=[a.first_failed,a.first_inconclusive]
     .map(r=>r&&a.poses[r.sample].frame).filter(n=>n>first);
   const stop=Math.min(last,...limit);
   function tick(now){
-    const frame=Math.min(stop,first+Math.max(0,Math.floor((now-start)*.03)));
+    position+=Math.max(0,now-stamp)*.03*Number($('joinRate').value);
+    stamp=now;
+    const frame=Math.min(stop,Math.floor(position));
     if(frame!==step)showFrame(frame,true);
     if(frame>=stop)pause();else playback=requestAnimationFrame(tick);
   }
@@ -1448,7 +1563,16 @@ canvas.onkeydown=e=>{
   if(e.key==='Home')$('reset').click();
   if(e.key==='Escape')clearMarks();
 };
+</script>
+<script id="assembly-player">
+'use strict';
 /* ASSEMBLY_PLAYER */
+</script>
+<script id="assembly-movie" type="text/plain">
+/* ASSEMBLY_MOVIE */
+</script>
+<script>
+'use strict';
 const theater=typeof assemblyPlayer==='function'?assemblyPlayer():null;
 // An agent can send a link to a named view, including a recorded pose.
 // Resolve only stored samples. Never infer a nearby pose or interpolate.
@@ -1532,6 +1656,10 @@ async function start(){
   if(glProgram||drawing)window.addEventListener('hashchange',openView);
 }
 start();
+</script>
+<script>
+'use strict';
+/* ASSEMBLY_EXPORT */
 </script>
 </body>
 </html>

@@ -300,7 +300,7 @@ function drawWalkthrough(shot,depth,guide){
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.uniform4fv(u.cut,[0,0,0,0]);
   gl.uniform4fv(u.cap,[0,0,0,1]);
-  const drawPart=p=>render({...p,mesh:model.meshes[p.mesh]});
+  const drawPart=p=>drawMesh({...p,mesh:model.meshes[p.mesh]});
   for(const {camera,parts,alpha,slide} of shot.layers){
     if(alpha<=0||!parts.length)continue;
     gl.uniformMatrix3fv(u.camera,false,matrix(camera.axes));
@@ -342,6 +342,24 @@ function drawWalkthrough(shot,depth,guide){
   }
 }
 
+// Keep the warning, step number and travel identical on screen and in a file.
+function walkthroughLabels(plan,shot){
+  const {route,firstIssue:first}=plan,s=route[shot.index],a=s.assembly;
+  const issue=shot.kind==='issue',intro=shot.kind==='kit',end=shot.kind==='finish';
+  const label=intro?'CAD preview · '+route.length+(route.length===1?' step':' steps'):
+    end?'Final view':'Step '+(shot.index+1)+' of '+route.length;
+  const warning=first>=0&&(shot.index>first||end)?'Assumes step '+(first+1)+' fits':
+    !intro&&a.status!=='passed'?(a.status==='failed'?'Rigid check failed':'Entry uncertain'):'';
+  const leg=a.moves[shot.move],left=leg?1-(shot.at-shot.move):0;
+  const motion=leg?.turn_deg?Math.round(Math.abs(leg.turn_deg)*left)+'°':
+    leg?(len(leg.shift_mm)*left).toFixed(1)+' mm':'';
+  const detail=shot.still?'CAD stills · 3 positions per step':
+    issue?(shot.hits?.length?'Red marks the overlap':'Check this fit'):
+    leg?(shot.reveal>.15?'See inside · ':'')+motion+' to go':'';
+  return {label,flag:warning||(end?'Sampled checks passed':''),clear:end&&first<0,
+    issue,detail,color:leg&&s.parts.find(p=>p.name===a.moving[0]).color};
+}
+
 function assemblyPlayer(){
   const main=document.querySelector('main'),rail=$('rail'),range=$('timeline');
   const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
@@ -361,15 +379,10 @@ function assemblyPlayer(){
   function paint(){
     if(!active)return;
     const next=plan.sample(time),s=route[next.index],a=s.assembly;
-    const issue=next.kind==='issue',intro=next.kind==='kit',end=next.kind==='finish';
-    const label=intro?'CAD preview · '+route.length+(route.length===1?' step':' steps'):
-      end?'Final view':'Step '+(next.index+1)+' of '+route.length;
-    const first=plan.firstIssue;
-    const warning=first>=0&&(next.index>first||end)?'Assumes step '+(first+1)+' fits':
-      !intro&&a.status!=='passed'?(a.status==='failed'?'Rigid check failed':'Entry uncertain'):'';
+    const {label,flag,clear,issue,detail,color}=walkthroughLabels(plan,next);
     if(shot?.index!==next.index||shot?.kind!==next.kind||shot?.caption!==next.caption){
-      set($('tourLabel'),label);set($('tourFlag'),warning||(end?'Sampled checks passed':''));
-      $('tourFlag').dataset.clear=end&&first<0;
+      set($('tourLabel'),label);set($('tourFlag'),flag);
+      $('tourFlag').dataset.clear=clear;
       set($('tourHeading'),next.title);set($('tourCopy'),next.caption);
       $('tourCaption').dataset.problem=issue;
       $('tourCaption').scrollTop=0;
@@ -384,18 +397,12 @@ function assemblyPlayer(){
         previousStill=shot.still;
       }
     }else if(changed)drawWalkthrough(shot,depth,a);
-    const leg=a.moves[shot.move],see=shot.reveal>.15;
-    lens.hidden=!drawing&&!leg&&!issue;
+    lens.hidden=!detail;
     if(!lens.hidden){
       const swatch=lens.firstElementChild;
-      swatch.hidden=!leg;
-      if(leg)swatch.style.background=s.parts.find(p=>p.name===a.moving[0]).color;
-      const left=leg?1-(shot.at-shot.move):0;
-      const motion=leg?.turn_deg?Math.round(Math.abs(leg.turn_deg)*left)+'°':
-        leg?(len(leg.shift_mm)*left).toFixed(1)+' mm':'';
-      set(lens.lastElementChild,drawing?'CAD stills · 3 positions per step':
-        issue?(shot.hits?.length?'Red marks the overlap':'Check this fit'):
-        (see?'See inside · ':'')+motion+' to go');
+      swatch.hidden=!color;
+      if(color)swatch.style.background=color;
+      set(lens.lastElementChild,detail);
     }
     range.value=time;
     rail.style.setProperty('--elapsed',100*time/plan.duration+'%');
@@ -471,6 +478,7 @@ function assemblyPlayer(){
   function offer(a){
     const ordered=orderedSteps(a,model);
     $('playAll').hidden=!ordered;
+    $('manualVideo').hidden=!ordered;
     $('playAll').textContent=ordered&&route?.[0]===ordered[0]&&time>0&&time<plan.duration?'Resume all':'Play all';
   }
   function start(link=false){
@@ -525,7 +533,7 @@ function assemblyPlayer(){
   };
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   document.addEventListener('keydown',e=>{
-    if(!active||e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='SELECT')return;
+    if(!active||$('videoDialog').open||e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='SELECT')return;
     if(e.key==='Escape')inspect();
     else if(e.code==='Space'&&e.target.tagName!=='BUTTON')toggle();
     else if(e.key==='ArrowRight'&&e.target!==range)skip(1);
@@ -533,7 +541,13 @@ function assemblyPlayer(){
     else return;
     e.preventDefault();
   });
-  return {get active(){return active},start,offer,resize:fitScreen,reset(){
+  function hold(){
+    if(request===null)return;
+    const current=route;
+    stop();
+    return ()=>{if(active&&route===current&&request===null&&!document.hidden)toggle()};
+  }
+  return {get active(){return active},start,offer,hold,resize:fitScreen,reset(){
     if(active)close();
     route=plan=null;time=0;density=Infinity;slow=0;
   }};

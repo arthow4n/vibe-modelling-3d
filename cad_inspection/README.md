@@ -122,6 +122,11 @@ inspections = assembly_inspections(locked, {'key': step}, title='Quarter-turn la
    a closer look. Playback continues **assuming that step can be made**.
    Tap to pause, change speed or scrub across the whole build. Use
    **Inspect step** to take over, then **Resume all** to return.
+   The walkthrough and single steps share a speed from 0.5× to 8×.
+   Both start at 1.5×. Choosing a speed saves just that number for
+   the other assembly pages and tabs on the same origin, under
+   `arthow4n/vibe-modelling-3d:assembly-speed:v1` in local storage.
+   The controls still work with storage blocked.
 5. Inspect the board as well. Each row shows the start, an intermediate
    check and the attempted seat. **Steps** shows the parts and the
    target. In manual review, **Play** stops at the first
@@ -133,6 +138,20 @@ inspections = assembly_inspections(locked, {'key': step}, title='Quarter-turn la
    `#view=seat-trial&sample=9`, on that revision only. Sample indices
    start at zero. With EGL and an all-assembly review, a browser without
    WebGL can play the three recorded stills per join.
+
+For a copy to watch offline, choose **Video** → **Create MP4**. Pick
+portrait or landscape and adjust the speed for this copy. The silent
+720p video follows the proposed sequence with the same directions
+and fit warnings. Keep the page open. **Hide** lets you continue
+inspecting while the browser makes the file. Choose **Save** when it
+finishes, then **Save MP4** or **Share** if available.
+
+The browser renders and encodes at 24 frames per second in a worker.
+It needs WebGL 2 on an OffscreenCanvas and a WebCodecs H.264 encoder.
+Export can take longer than playback and shares the device’s graphics
+resources. The limit is 96 MB of encoded frames. No upload or advance
+render is needed. The interactive guide works without video support.
+Use its position links for rejected routes and individual measurements.
 
 Open with what the object does. For example, give `assembly_inspections`
 an `overview` like “Two hooks join a cord to a key ring. A threaded

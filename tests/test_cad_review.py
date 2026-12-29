@@ -138,7 +138,10 @@ def test_assembly_review_publication_and_source_change(tmp_path, monkeypatch):
     assert summary['review']['scenes'] == ['key', 'key-trial']
     assert summary['review']['walkthrough'] == dict(link='#play=all', steps=['key'])
     assert data['walkthroughs'] == [['key']]
-    assert b'function assembleTimeline(' in Path(summary['review']['path']).read_bytes()
+    full_html = Path(summary['review']['path']).read_bytes()
+    player = (b'function assembleTimeline(', b'function assemblyMP4(', b'function videoControls(',
+              b'worker-src blob:', b'media-src blob:')
+    assert all(feature in full_html for feature in player)
     assert 'poses' not in summary['inspections'][1]['check']
     link = summary['inspections'][1]['check']['maximum_sampled_overlap']['link']
     good, bad = [s['assembly'] for s in data['scenes']]
@@ -167,7 +170,8 @@ def test_assembly_review_publication_and_source_change(tmp_path, monkeypatch):
             assert all(b64decode(p['still']).startswith(b'\x89PNG') for p in stills)
     partial, trial = evaluate('--compare', 'key-trial')
     assert 'walkthroughs' not in trial and 'walkthrough' not in partial['review']
-    assert b'function assembleTimeline(' not in Path(partial['review']['path']).read_bytes()
+    trial_html = Path(partial['review']['path']).read_bytes()
+    assert all(feature not in trial_html for feature in player)
     assert partial['assembly']['steps'] == {'key': 'not_evaluated'}
     assert partial['inspections'][0]['evidence_reused']
     source.write_text(source.read_text().replace('box(20, 7, 10)', 'box(20, 4, 10)'))

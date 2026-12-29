@@ -1005,8 +1005,8 @@ def main(argv=None):
             exports.append({"path": str(path), "format": name})
     destinations = {output_dir / f"{source.stem}_{view}.png" for view in views}
     if args.review:
-        args.dependency.append(REPO_ROOT / 'cad_inspection/review.html')
-        args.dependency.append(REPO_ROOT / 'cad_inspection/walkthrough.js')
+        args.dependency.extend(REPO_ROOT / 'cad_inspection' / filename for filename in
+                               ('review.html', 'walkthrough.js', 'assembly_movie.js', 'export_video.js'))
         destinations.update(output_dir / f'{source.stem}_review.{ext}' for ext in ('html', 'png'))
     if source in destinations or paths & destinations:
         parser.error("Source, view and export paths must be distinct")

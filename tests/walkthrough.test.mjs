@@ -6,8 +6,8 @@ import {runInNewContext} from 'node:vm'
 
 const read = name => readFileSync(new URL('../cad_inspection/'+name, import.meta.url),'utf8')
 const math = read('review.html').match(/<script id="review-math">([\s\S]*?)<\/script>/)[1]
-const {orderedSteps,assembleTimeline,transform} = runInNewContext(
-  math+'\n'+read('walkthrough.js')+'\n;({orderedSteps,assembleTimeline,transform})')
+const {orderedSteps,assembleTimeline,walkthroughLabels,transform} = runInNewContext(
+  math+'\n'+read('walkthrough.js')+'\n;({orderedSteps,assembleTimeline,walkthroughLabels,transform})')
 const axes = [[1,0,0],[0,1,0],[0,0,1]]
 const shift = (x,y,z) => axes.map((row,i)=>[...row,[x,y,z][i]])
 const meshes = Array.from({length:5},(_,i)=>({p:[i,0,0, i+1,1,1, i+1,0,-1]}))
@@ -116,6 +116,8 @@ test('Hold a real failed sample and keep its condition through the final view an
     assert.ok(clip.seconds>3)
     const shot=plan.sample(clip.start+clip.seconds/2)
     assert.equal(shot.at,.5)
+    assert.equal(walkthroughLabels(plan,shot).flag,'Rigid check failed')
+    assert.equal(walkthroughLabels(plan,plan.sample(plan.duration)).flag,'Assumes step 1 fits')
     assert.match(shot.caption,/0.12 mm³ overlap.*two pads/)
     if(stills)assert.equal(shot.still,'image1')
     else{
@@ -125,6 +127,40 @@ test('Hold a real failed sample and keep its condition through the final view an
     assert.equal(plan.firstIssue,0)
     assert.equal(plan.sample(plan.duration).index,2)
   }
+})
+
+test('Both assembly controls remember only a valid speed for this project and tolerate blocked storage',()=>{
+  const rates=read('review.html').match(/function assemblyRates\(\)\{[\s\S]*?\n\}/)[0]
+  const key='arthow4n/vibe-modelling-3d:assembly-speed:v1'
+  const stored=new Map([['speed','4'],[key,'NaN']])
+  const controls={joinRate:{add(){}},rate:{add(){}}},events={}
+  const context={
+    $:id=>controls[id],Option:class {},
+    window:{addEventListener:(name,f)=>events[name]=f},
+    localStorage:{getItem:k=>stored.get(k),setItem:(k,v)=>stored.set(k,v)}
+  }
+  const check=expected=>{
+    for(const input of Object.values(controls))assert.equal(input.value,expected)
+  }
+  const choose=(input,value)=>{input.value=value;input.onchange()}
+  runInNewContext(rates+'\nassemblyRates()',context)
+  check('1.5')
+  choose(controls.rate,'8')
+  check('8')
+  assert.deepEqual([...stored],[['speed','4'],[key,'8']])
+  stored.set(key,'6')
+  events.storage({key:'speed'})
+  check('8')
+  events.storage({key})
+  check('6')
+  stored.set(key,'0.5')
+  events.pageshow({persisted:true})
+  check('0.5')
+  context.localStorage=null
+  runInNewContext(rates+'\nassemblyRates()',context)
+  check('1.5')
+  choose(controls.joinRate,'4')
+  check('4')
 })
 
 test('A long approach and a swing about a distant pin stay in view between checks',()=>{
