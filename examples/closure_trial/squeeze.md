@@ -44,3 +44,50 @@ the historical 800–2200 N/mm² assumptions. No reaction threshold, friction,
 yield, permanent set or measured effort is available. The gauge only tests
 the specified contact and pressure direction. A soft fingertip or different
 aim may give another result.
+
+## Predictions before opening the two print records
+
+The criteria were saved in `50c2e24`. While the new code was running,
+the archived second verification report exposed an earlier retention
+failure. The broad-face result is a regression comparison. The end-pad
+sample's own physical outcome is still held out.
+
+| Sample | Ideal press per side | Press available at rim | Lift to hook at rim | Ideal force at full stroke |
+| --- | --- | --- | --- | --- |
+| Broad faces | 0.955 mm | 0.108 mm | 0.40 mm | 1.34–3.69 N per leaf |
+| End pads | 1.305 mm | 0.703 mm | 0.15 mm | 1.23–3.38 N per leaf |
+
+Both point-driven sequences complete twice. Both relaxed hooks catch on
+each tug. Either unpressed hook stops withdrawal on its own. This predicts
+no straight retention difference beyond the amount of play. A positive
+stop says little about how hard the joint is to pull apart.
+
+Both rigid gauges reach the leaf, then meet the port rim during the first
+pinch. At that maximum input both hooks would still block removal from a
+seated cap. The extra 0.02 mm tug at the rim limit intersects each broad
+hook by 0.098 mm³ and each end hook by 0.048 mm³. Neither path clears.
+This is a warning about the specified pinch, with no prediction of soft
+finger performance or retention under load.
+
+## Reproduce
+
+Run the [joint check](squeeze.py) in a clone with both revisions available.
+It reads the pinned objects locally with `git show`, checks each source
+and plate digest, and compares the rebuilt relaxed body to the STEP in
+both directions. The original upper ring is used throughout.
+
+```sh
+./execute.py --threads 1 examples/closure_trial/squeeze.py
+```
+
+In the two JSON lines, event positions give cap lift and local press in
+mm. The seven gauge margins are remaining travel **along the press axis**
+from the moving contact to the first fixed rim, at equal steps from rest
+through full press. The first zero locates the limiting position.
+The cap path uses a mesh approach followed by solid checks near contact
+and along the guide. Both archived `--variant slim-m1` runs reproduced
+their [first](https://github.com/arthow4n/vibe-modelling-3d/blob/733b92f88c896f90b3b43bb30fd24d60e351c1e1/model/dental_travel_case/notes/m1_verification.json)
+and [second](https://github.com/arthow4n/vibe-modelling-3d/blob/001b739103ad6678e29acc53c1e6e0cb845441fe/model/dental_travel_case/notes/m1_verification.json)
+receipts byte for byte. The temporary launchers required escaping a percent
+sign in their help text for Python 3.14.11. Both passed retention, release,
+admission and beam screens for their own CAD with physical questions open.
