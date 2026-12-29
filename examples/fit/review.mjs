@@ -5,6 +5,7 @@ import {posix as path} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {inputs} from '../../docs/interaction-proof.mjs'
 import {study} from './scene.mjs'
+import {windows} from './trace.mjs'
 import {snapshot} from './comparison.mjs'
 
 const source=file=>readFileSync(file,'utf8')
@@ -52,8 +53,12 @@ export function evaluate({page,assets,comparisons,exercise,step},adapter,read=so
   const run=study(),pictures={}
   function action(spec){
     const views=[...captures.values()].filter(c=>c.label===spec.label)
-    if(!views.some(c=>c.at>=spec.acquire&&c.at<=spec.release))
-      throw Error(spec.label+' needs a recorded comparison under load')
+    for(const [i,span] of windows(spec).entries()){
+      if(!views.some(c=>c.at>=span.acquire&&c.at<=span.release))
+        throw Error(spec.label+' needs a recorded comparison under load at '+span.acquire+'–'+span.release)
+      if(i&&!views.some(c=>c.at===span.start))
+        throw Error(spec.label+' needs a recorded comparison between grips at '+span.start)
+    }
     const tick=run.action(spec)
     return sample=>{
       const checked=tick(sample)

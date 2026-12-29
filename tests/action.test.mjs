@@ -6,7 +6,7 @@ import {angles,prepare,roll,wrapAt} from '../docs/objects/sunglasses-motion.mjs'
 import {flexor,euler,rotate,product,add,apply} from '../docs/objects/myohand.mjs'
 import {forearm} from '../docs/objects/palm.mjs'
 import {subtract} from '../docs/objects/solids.mjs'
-import {inspectSurface,selfClear} from '../examples/fit/hand-clearance.mjs'
+import {fixedSurface,inspectSurface,surfaceFor,selfClear} from '../examples/fit/hand-clearance.mjs'
 import {witness,pad,follow} from '../examples/fit/action.mjs'
 import {grasp,scenes,stroke,unpack} from '../docs/objects/dental-cup.mjs'
 import {checkUse} from '../model/dental_cup/action.mjs'
@@ -26,6 +26,10 @@ test('closest points include edges, parallel faces, crossings and a real miss',(
   near(surface.closest(shift(slab,[1,1,.273])).gap,.273)
   near(surface.closest(shift(skew,[0,0,-2.5])).gap,0)
   assert.throws(()=>surface.closest(skew,0))
+  assert.throws(()=>surfaceFor(skew,surface),/different mesh/)
+  fixedSurface(slab)
+  assert.equal(surfaceFor(slab),surfaceFor(slab))
+  assert.throws(()=>{slab.points[0][0]=42},TypeError)
 })
 
 test('coincidence along a sliding face cannot carry an object by a stationary finger',()=>{

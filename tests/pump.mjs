@@ -100,6 +100,26 @@ function evaluate(){
   const holding=load.parts.at(-1)
   assert.throws(()=>lag({...moved,hands:load.hands,parts:[...moved.parts.slice(0,-1),holding]}),
     /missing contact/)
+  // A separate control with a plunger stopped halfway. Explicitly assume
+  // a catch holds the head still. No spring or second thumb is simulated.
+  const second={acquire:5,release:8,pads:spec.pads,travelError:spec.travelError,drive:.99}
+  const twice={...simple,end:8,release:3,regrips:[second]}
+  const stop=frames.find(f=>f.at===3),up=frames.find(f=>f.at===-5)
+  function repeat(during){
+    const run=study(),tick=run.action(twice)
+    for(let i=0;i<=8;i++){
+      const current=i===4?during:frames.find(f=>f.at===(i<4?i:i-2))
+      tick({...current,at:i})
+    }
+    return run.finish().results.soap
+  }
+  const apart=frame=>({hands:up.hands,parts:[...frame.parts.slice(0,-1),up.parts.at(-1)]})
+  const regrip=repeat(apart(stop))
+  assert.deepEqual(regrip.holds.map(h=>h.moves),[3,3])
+  assert.deepEqual([regrip.poses,regrip.moves],[9,6])
+  assert.throws(()=>repeat(stop),/hand still on part/)
+  assert.throws(()=>repeat(apart(moved)),/moved without an owner/)
+  assert.throws(()=>study().action({...twice,regrips:[{...second,acquire:4}]}),/free step/)
   const spoof=structuredClone(load.parts)
   spoof[3].shift=[0,0,1]
   assert.throws(()=>first({...load,parts:spoof}),/detached/)

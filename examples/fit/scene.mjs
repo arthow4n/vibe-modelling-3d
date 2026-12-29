@@ -109,7 +109,8 @@ export function study(){
     actions.set(label,()=>{
       const result=check.finish()
       if(Object.values(changes).includes(0))throw Error(label+' missing follower motion')
-      return {...result,actor,object,digits:spec.pads.map(p=>p.digit),followers:changes,
+      const digits=[...new Set([spec,...(spec.regrips??[])].flatMap(h=>h.pads.map(p=>p.digit)))]
+      return {...result,actor,object,digits,followers:changes,
         support:rest.finish(),self,other,clearance}
     })
     return function sample({at,parts,hands}){
@@ -117,7 +118,8 @@ export function study(){
       const pose=inspectPose(where,parts,hands,neighbourGap)
       const {h,skin}=pose.actor(actor)
       const base=rest.sample(where,pose,hands,at)
-      const hits=check.sample({at,h,skin,object:pose.object(object).mesh,support:base})
+      const {mesh,target}=pose.object(object)
+      const hits=check.sample({at,h,skin,object:mesh,target,support:base})
       // Check even the pieces that the adapter expects to stay parked.
       // Co-motion is necessary but does not establish a mechanical linkage.
       const {bodies}=pose

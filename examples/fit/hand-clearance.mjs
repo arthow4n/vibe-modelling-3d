@@ -53,9 +53,34 @@ function triangle(mesh,ids,id) {
 
 function meshIndex(mesh) { return inspectSurface(mesh).near }
 
+// Reuse a tree only for geometry that can no longer be deformed in place.
+// The pose adapter opts in for stationary scenery. Never cache a hand or a
+// moving surface just because its name, connectivity or first pose matches.
+const fixed=new WeakMap(),indexed=new WeakMap()
+export function fixedSurface(mesh){
+  if(!fixed.has(mesh)){
+    for(const rows of [mesh.points,mesh.faces]){
+      for(const row of rows)Object.freeze(row)
+      Object.freeze(rows)
+    }
+    Object.freeze(mesh)
+    fixed.set(mesh,inspectSurface(mesh))
+  }
+  return mesh
+}
+
+// A caller that has just checked the whole scene can reuse the index for
+// the same mesh. Never accept a nearby proxy for the rendered target.
+export function surfaceFor(mesh,index){
+  if(index===undefined)return inspectSurface(mesh)
+  if(indexed.get(index)!==mesh)throw Error('Surface index belongs to a different mesh')
+  return index
+}
+
 // Index the stationary surface once when checking a series of hand poses.
 // Keep its points fixed. To sweep a lid, put the moving hand in lid space.
 function inspectSurface(mesh) {
+  if(fixed.has(mesh))return fixed.get(mesh)
   const boxes=mesh.faces.map((f,i)=>triangle(mesh,f,i))
   function tree(list) {
     const lo=[Infinity,Infinity,Infinity], hi=[-Infinity,-Infinity,-Infinity]
@@ -216,7 +241,9 @@ function inspectSurface(mesh) {
     }
     return count(root)%2===1
   }
-  return {near,bound,against,closest,inside}
+  const index=Object.freeze({near,bound,against,closest,inside})
+  indexed.set(index,mesh)
+  return index
 }
 
 // Same within-hand pair selection as the repository's native hand audit.

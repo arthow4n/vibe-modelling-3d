@@ -3,7 +3,7 @@
 // is a declared local closure allowance, never a measured force.
 import {dot} from '../../docs/objects/solids.mjs'
 import {flesh} from '../../docs/objects/palm.mjs'
-import {inspectSurface} from './hand-clearance.mjs'
+import {surfaceFor} from './hand-clearance.mjs'
 import {pad,witness,follow,materialPoint} from './action.mjs'
 import {join} from './contact.mjs'
 
@@ -12,7 +12,7 @@ const digits=['thumb','index','middle','ring','little']
 export function world(parts,name){
   const found=parts.filter(p=>p.name===name)
   if(!found.length)throw Error('Missing rendered part '+name)
-  const meshes=found.map(({mesh,shift})=>!shift?mesh:
+  const meshes=found.map(({mesh,shift})=>!shift||shift.every(x=>x===0)?mesh:
     {...mesh,points:mesh.points.map(p=>p.map((x,j)=>x+shift[j]))})
   return meshes.length===1?meshes[0]:join(meshes)
 }
@@ -104,11 +104,58 @@ export function reaction(label,{object,actor,pads,opposition,level}={}){
   return {sample,finish}
 }
 
+// Between purchases by the same hand, require a stationary part, support
+// and an actual frame with the entire driving hand clear. Check both sides
+// of that frame so a jump at the boundary can't fall between two tests.
+export function windows(spec){
+  const {start,end,regrips=[],label,reference}=spec
+  const holds=[spec,...regrips]
+  const cuts=regrips.map(({acquire},i)=>{
+    const {release}=holds[i]
+    if(!(acquire-release>=2))throw Error(label+' needs a free step between grips')
+    return Math.floor((acquire+release)/2)
+  })
+  return holds.map((hold,i)=>({...hold,label,reference,start:cuts[i-1]??start,end:cuts[i]??end}))
+}
+
+export function trace(spec){
+  const spans=windows(spec)
+  const checks=spans.map(interval)
+  if(checks.length===1)return checks[0]
+  const {label,start,end}=spec
+  let next=start
+  function sample(frame){
+    const {at,skin,object}=frame
+    if(at!==next||at>end)throw Error(label+' expected step '+next)
+    const target=surfaceFor(object,frame.target)
+    let hits=null
+    for(const [i,span] of spans.entries()){
+      if(at<span.start||at>span.end)continue
+      if(i+1<spans.length&&at===span.end){
+        const gap=Math.max(...[...span.pads,...spans[i+1].pads].map(p=>p.gap))
+        if(target.closest(skin,gap))throw Error(label+' at '+at+' hand still on part')
+      }
+      hits=checks[i].sample({...frame,target})
+    }
+    next++
+    return hits
+  }
+  function finish(){
+    const holds=checks.map((check,i)=>{
+      const {acquire,release,pads}=spans[i]
+      return {acquire,release,digits:pads.map(p=>p.digit),...check.finish()}
+    })
+    return {poses:next-start,moves:holds.reduce((n,h)=>n+h.moves,0),
+      maxGap:Math.max(...holds.map(h=>h.maxGap)),slip:Math.max(...holds.map(h=>h.slip)),holds}
+  }
+  return {sample,finish}
+}
+
 // Include the approach, the last loaded frame and withdrawal. Reject a
 // stationary mime, skipped frames, movement before acquisition or continued
 // motion after release. For a real post-release motion, end this trace at
 // release and call released() with an independent supported mechanism replay.
-export function trace({label,start,end,acquire,release,pads,travelError,drive,opposition,reference}){
+function interval({label,start,end,acquire,release,pads,travelError,drive,opposition,reference}){
   const push=pads.length===1
   if(!reference?.faces?.length||![start,end,acquire,release].every(Number.isInteger)||
      !(start<=acquire&&acquire<release&&release<=end)||
@@ -117,15 +164,15 @@ export function trace({label,start,end,acquire,release,pads,travelError,drive,op
        pads.length===2&&opposition>=-1&&opposition<0&&drive===undefined))
     throw Error(label+' needs a complete press or carry interval')
   let next=start,previous,steps=0,maxGap=0,slip=0,minDrive=1,maxOpposition=-1
-  function sample({at,h,skin,object,support}){
+  function sample({at,h,skin,object,support,target:index}){
     const name=label+' at '+at
     if(at!==next||at>end)throw Error(name+' expected step '+next)
     if(!support?.[accepted])throw Error(name+' missing support')
+    const target=surfaceFor(object,index)
     corresponding(name,reference,object)
     const moving=previous&&moved(name,previous.object,object)
     const active=at>=acquire&&at<=release
     if(moving&&(!active||!previous.hits))throw Error(name+' moved without an owner')
-    const target=inspectSurface(object)
     const hits=active?pads.map(rule=>contact(name,h,skin,target,rule,at,object,reference)):null
     attached(name,h,skin)
     if(target.against(skin).length)throw Error(name+' skin crosses driven part')

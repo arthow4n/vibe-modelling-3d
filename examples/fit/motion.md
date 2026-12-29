@@ -149,6 +149,17 @@ as the interactive view. Keep the test outside the viewer.
   motion when the driver stops fails. Verify the actual joints, stops,
   coupled travel and any [passive handoff](../../tests/test_hinge_release.py)
   separately. A list of names cannot establish that connection.
+- If the same hand lets go and takes a new grip, keep **one** action
+  through the pause. Give the first hold its own `acquire`, `release`,
+  `pads`, `travelError` and `drive` or `opposition`. Put each subsequent
+  set of those fields in `regrips`. The part and its followers must
+  stay still from release through reacquisition. Identify what keeps
+  them there. Show the entire driving hand clear at the midpoint
+  (round down to an integer). Include a comparison at that step and
+  under each load. The [pump control](../../tests/pump.mjs) fails
+  both a moving plunger in the gap and a hand that never lifts.
+  Deliberate [motion after release](../../tests/test_hinge_release.py)
+  needs an independent physical cause, outside this stationary pause.
 - Give each entry in `comparisons` a Markdown `record` path, the original
   recording's `source` URL and a `rights` string visible in the record.
   Each of its `views` selects an action `label`, integer `at`, camera
