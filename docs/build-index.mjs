@@ -90,10 +90,14 @@ function prepareReview(file, label, tag, description, targets) {
   let page = read(file)
   const data = page.match(/<script type="application\/json" id="data">(.*?)<\/script>/s)
   if (data) {
-    const scenes = new Map(JSON.parse(data[1]).scenes.map(scene => [scene.name,scene]))
+    const model = JSON.parse(data[1])
+    const scenes = new Map(model.scenes.map(scene => [scene.name,scene]))
     for (const url of targets) {
       const state = new URLSearchParams(new URL(url).hash.slice(1))
       const scene = state.get('view'), sample = state.get('sample')
+      if (state.has('play') && (state.get('play') !== 'all' || state.size !== 1 ||
+          !model.walkthroughs?.[0]?.length || model.walkthroughs[0].some(k => !scenes.get(k)?.assembly)))
+        throw Error('Missing assembly walkthrough ' + url)
       if (scene && !scenes.has(scene)) throw Error('Missing scene ' + url)
       if (sample !== null && (!/^\d+$/.test(sample) || !scenes.get(scene)?.assembly?.poses[Number(sample)]))
         throw Error('Missing assembly check ' + url)

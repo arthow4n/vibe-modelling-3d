@@ -40,8 +40,8 @@ immediately. A clear path alone says little about purchase or effort.
 For **separate physical parts**, work through first assembly while the
 layout can change. Start loose. What holds each part, what goes in first,
 and what could block it halfway? [Check and show the route](cad_inspection/README.md#assembly-from-loose-parts)
-with the parts already installed. Link the tricky moment and say what
-still depends on access, flex or a real print.
+with the parts already installed. Share the walkthrough and link the
+tricky moment. Say what still depends on access, flex or a real print.
 
 Before a long investigation, decide what result would change the product.
 Try the cheaper check first. Use [mechanics](physical_analysis/README.md#design-backwards-from-a-press)

@@ -114,9 +114,17 @@ inspections = assembly_inspections(locked, {'key': step}, title='Quarter-turn la
    each `check`. A successful command can report a failed path. A later
    step assumes the preceding joins can actually be made. Add
    `--report /path/to/answer.json` for every pair, pose and probe.
-4. Inspect the board and open the HTML on a narrow screen. Each row
-   shows the start, an intermediate check and the attempted seat.
-   **Steps** shows the parts and the target. **Play** stops at the first
+4. Watch **Play all** on a narrow screen before handoff. A complete
+   plan gets a continuous walkthrough in the same HTML, with the link
+   in `review.walkthrough.link` (`#play=all`). It lays out the parts,
+   follows each join in assembly order and shows the target at the end.
+   Rejected trials stay in the manual comparison. A failed check gets
+   a closer look. Playback continues **assuming that step can be made**.
+   Tap to pause, change speed or scrub across the whole build. Use
+   **Inspect step** to take over, then **Resume all** to return.
+5. Inspect the board as well. Each row shows the start, an intermediate
+   check and the attempted seat. **Steps** shows the parts and the
+   target. In manual review, **Play** stops at the first
    failed or unresolved sample. Drag through the motion, or use **−**
    and **+** for checked positions. **See inside** superimposes the two
    units. Red shows the projected CAD overlap at that check, even when
@@ -124,7 +132,25 @@ inspections = assembly_inspections(locked, {'key': step}, title='Quarter-turn la
    you copy a link. Use the reported fragment, e.g.
    `#view=seat-trial&sample=9`, on that revision only. Sample indices
    start at zero. With EGL and an all-assembly review, a browser without
-   WebGL can still step through the three recorded stills per join.
+   WebGL can play the three recorded stills per join.
+
+Open with what the object does. For example, give `assembly_inspections`
+an `overview` like “Two hooks join a cord to a key ring. A threaded
+sleeve locks each hook.” The camera follows the moving parts. If a sleeve hides
+the thread, use `fade='moving'` on its `AssemblyStep`. For a pin going
+into a bearing, use `fade='fixed'`. This changes visibility only.
+Use `cues=('Slide over the square end.', 'Turn twice.')` for one short
+caption per move. Without cues the player uses the step instruction.
+Use `fit_note` to explain a measured failure, such as a pad that must
+flex. Give `assembly_inspections` a `finish_camera` and `finish_note`
+when the last fastener faces away from the useful final view. See the
+[folding ring](../model/pixel_pocket/assembly_guide.py) for an example.
+
+The opening layout, changes of viewpoint and time spent on each move
+are for explanation. They do not model a bench layout, handling speed
+or the handoff between separate units. Verify that every turn is visible,
+that the captions say which way up and that you can spot a blocked fit.
+Send the walkthrough and a direct link to any uncertain position.
 
 The checks cover the sampled rigid placements of the two units. Refine
 near thin obstacles, turns and changes of contact. The frames in between
@@ -188,6 +214,9 @@ before using colour to explain the joint.
    Verify the current plate, cleanup steps and linked print files still
    match each other after edits.
 5. Use `https://arthow4n.github.io/vibe-modelling-3d/reviews/<filename>`.
+   Append `#play=all` for a complete assembly walkthrough. With reduced
+   motion enabled the walkthrough opens paused. Without a fragment the
+   review opens in manual mode.
    Link straight to a view in `review.scenes` with `#view=drive-06` or to an
    exact rigid motion sample with `#view=short&at=0.5` (parameter value).
    Verify the deployed revision in a browser before calling it live.

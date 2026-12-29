@@ -68,6 +68,12 @@ test('Pages keeps object names and matches thumbnails by view across caption edi
     if (sample==='1') build('--check')
     else assert.throws(() => build('--check'), /Missing assembly check/)
   }
+  write('README.md', catalog.replaceAll('view=fold','play=all'))
+  run('git', 'add', 'README.md')
+  assert.throws(() => build('--check'), /Missing assembly walkthrough/)
+  write(path, page.replace('{"source"', '{"walkthroughs":[["fold"]],"source"'))
+  run('git', 'add', path)
+  build('--check')
   write('README.md', catalog.replace('side.png#view=fold','side.png'))
   run('git', 'add', 'README.md')
   assert.throws(() => build('--check'), /Missing On the bench link/)

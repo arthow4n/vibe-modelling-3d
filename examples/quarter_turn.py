@@ -19,11 +19,16 @@ def guide(straight):
     step = AssemblyStep(Join('key', 'plate', moves), view,
                         'Crosswise entry' if straight else 'Insert and turn',
                         'The crossbar hits the plate even though it fits underneath.' if straight else
-                        'Line the crossbar up with the slot. Lower it all the way through, then turn 90°.')
+                        'Line the crossbar up with the slot. Lower it all the way through, then turn 90°.',
+                        cues=() if straight else ('Line up the crossbar and lower it through the slot.',
+                                                  'Turn 90° once the crossbar is below the plate.'),
+                        fade='fixed')
     return assembly_inspections(locked, {'key': step}, title='Quarter-turn latch',
+        overview='The crossbar catches under the plate. Leave room underneath for it to turn.',
         assumptions='Hold the plate clear of the bench. This example tests entry only.',
         requirement=PairRequirement('Allow touch at the slot', max_overlap_mm3=0),
-        trial_of='key' if straight else None)
+        trial_of='key' if straight else None, finish_camera=Camera((1, -2, -1.6)),
+        finish_note='The crossbar now spans the slot underneath the plate.')
 
 
 inspections = {**guide(False), **guide(True)}

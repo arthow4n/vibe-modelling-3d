@@ -4,7 +4,7 @@ from functools import partial
 
 import cadquery as cq
 from assembly_geometry import Configuration, Join, assembly_steps, sample_motion
-from .spec import Inspection, Arrow, View, safe_name
+from .spec import Inspection, Arrow, Camera, View, safe_name
 
 
 @dataclass(frozen=True)
@@ -22,13 +22,21 @@ class AssemblyStep:
     view: View
     title: str
     instruction: str
+    cues: tuple[str, ...] = ()  # Optional short caption for each successive Move.
+    fade: str | None = None  # Temporarily see through 'fixed' or 'moving' material.
+    fit_note: str = ''  # Physical implication shown with the failing measurement.
 
 
-def assembly_inspections(configuration, steps, *, title, assumptions, requirement, trial_of=None):
+def assembly_inspections(configuration, steps, *, title, assumptions, requirement, trial_of=None,
+                         overview='', finish_camera=None, finish_note=''):
     """Make lazy recipes. A separate single-join trial can compare a rejected approach."""
     plan = assembly_steps(configuration, {k: v.join for k, v in steps.items()}, requirement=requirement)
     if trial_of is not None and trial_of not in steps:
         raise ValueError('Select a named join to try in isolation')
+    if finish_camera is not None and not isinstance(finish_camera, Camera):
+        raise ValueError('Use a Camera for the final view')
+    if not isinstance(overview, str) or not isinstance(finish_note, str):
+        raise ValueError('Supply text for the opening and final captions')
     recipes = {}
     for key, step in steps.items():
         safe_name(key)
@@ -43,7 +51,20 @@ def assembly_inspections(configuration, steps, *, title, assumptions, requiremen
         stage = plan[key]
         parts = stage.fixed + stage.moving
         view = replace(view, components=parts, colors=tuple(c for c in view.colors if c[0] in parts))
-        guide = dict(title=title, assumptions=assumptions, steps=list(steps), trial_of=trial_of)
+        if not isinstance(step.cues, tuple) or (step.cues and (
+                len(step.cues) != len(step.join.moves) or
+                not all(isinstance(s, str) and s.strip() for s in step.cues))):
+            raise ValueError('Give one short cue per move or leave cues empty')
+        if not isinstance(step.fit_note, str):
+            raise ValueError('Supply text for the fit note')
+        if step.fade not in (None, 'fixed', 'moving'):
+            raise ValueError('Fade only the fixed or moving unit')
+        guide = dict(title=title, overview=overview, assumptions=assumptions, steps=list(steps), trial_of=trial_of,
+                     cues=step.cues, fade=step.fade, fit_note=step.fit_note)
+        if key == next(reversed(plan)):
+            guide['finish_note'] = finish_note
+            if finish_camera is not None:
+                guide['finish_axes'] = [v.toTuple() for v in finish_camera.axes]
         if trial_of is None or trial_of == key:
             name = key if trial_of is None else key+'-trial'
             recipes[name] = partial(_assembly_inspection, stage, view, step.title, step.instruction, guide)

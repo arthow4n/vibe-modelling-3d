@@ -68,6 +68,8 @@ from loose parts through the last fastener. Try the tempting wrong order
 or angle. The [connector](../../../model/double_ended_connector/notes/d_model.md#how-to-assemble)
 fits with the sleeve extended at both ends of a move, yet jams in between.
 Show the owner where to start, what to hold and when to stop.
+Watch **Play all** on a narrow screen. Link the whole build with
+`#play=all` and the difficult moment with its own checked position.
 
 ## Headless operation
 

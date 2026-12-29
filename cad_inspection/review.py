@@ -186,6 +186,22 @@ def _shading(meshes, scenes):
     return result.stdout, None
 
 
+def _walkthroughs(scenes):
+    """Only advertise complete plans. A trial or a partial selection stays inspectable."""
+    steps = {s['name']: s for s in scenes if s.get('assembly') and not s['assembly']['trial_of']}
+    routes = []
+    for name, scene in steps.items():
+        names = scene['assembly']['steps']
+        if name != names[0] or not all(k in steps and steps[k]['assembly']['steps'] == names for k in names):
+            continue
+        # A part cannot change geometry or fitted placement between pickups,
+        # even if someone combines recipes from two identically named variants.
+        final = {p['name']: p['mesh'] for p in steps[names[-1]]['parts']}
+        if all(final.get(p['name']) == p['mesh'] for k in names for p in steps[k]['parts']):
+            routes.append(names)
+    return routes
+
+
 def build(source, subject, shown, inspections, retained):
     """Make a self-contained HTML file. Drawings stay at the exact inspected pose."""
     meshes, indices, scenes = [], {}, []
@@ -271,6 +287,9 @@ def build(source, subject, shown, inspections, retained):
                  for view in ('isometric', 'top', 'front', 'right')]
     image, warning = _shading(meshes, views)
     data = dict(source=source.name, scenes=scenes, meshes=meshes)
+    routes = _walkthroughs(scenes)
+    if routes:
+        data['walkthroughs'] = routes
     if image and all(s.get('assembly') for s in scenes):
         _assembly_stills(image, scenes)
     elif image and not all(s.get('drawing') for s in scenes):
@@ -279,10 +298,14 @@ def build(source, subject, shown, inspections, retained):
     # Never parse model names, part labels, or commentary as markup or code.
     # A revision identifies both the recorded poses and how they are shown.
     template = TEMPLATE.read_text()
+    if routes:
+        template = template.replace('/* ASSEMBLY_PLAYER */', TEMPLATE.with_name('walkthrough.js').read_text())
     revision = hashlib.sha256((template+'\0'+payload).encode()).hexdigest()[:12]
     contents = template.replace('REVIEW_ID', revision).replace(
         'REVIEW_DATA', payload.replace('<', r'\u003c'))
     details = dict(revision=revision, scenes=[s['name'] for s in scenes], unique_meshes=len(meshes))
+    if routes:
+        details['walkthrough'] = dict(link='#play=all', steps=routes[0])
     if any(not row.get('series', {}).get('still', True) for row in inspections):
         details['stills'] = [row['name'] for row in inspections if row.get('series', {}).get('still', True)]
     if warning:

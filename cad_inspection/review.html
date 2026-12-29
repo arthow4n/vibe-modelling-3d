@@ -108,6 +108,9 @@ footer code{display:block;margin-top:6px}
 #assembly{font-size:1rem}
 #assembly button,#assembly select,.assembling nav button{min-height:40px;font-size:.875rem}
 #buildTitle{font-size:.875rem;color:var(--green);font-weight:620;letter-spacing:.01em}
+#playAll{display:flex;align-items:center;gap:6px;flex-shrink:0}
+#playAll:before{content:'';border-block:6px solid transparent;border-left:9px solid}
+#buildLabel{flex-wrap:nowrap}
 #joinNav{display:grid;grid-template-columns:1fr auto auto;gap:6px;margin:12px 0}
 #joinList{min-width:0;width:100%;background-color:#edf4f1;text-align:left}
 #joinList:before{content:'☰';margin-right:6px;color:var(--green)}
@@ -189,6 +192,80 @@ footer code{display:block;margin-top:6px}
  .assembling #stage{height:auto;max-height:none;min-height:0}
  .assembling nav{inset:8px 7px auto}
 }
+/* The walkthrough uses the same WebGL canvas. Keep the controls stationary
+   while the camera, step titles and directions change around it. */
+main.watching{position:fixed;inset:0;z-index:5;height:100dvh;display:grid;grid-template-columns:100%;
+  grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:'head' 'view' 'panel';background:#f9fbf9}
+.watching aside,.watching nav,.watching #hint{display:none}
+.watching #stage{grid-area:view;min-height:0;height:auto;max-height:none;position:relative;z-index:0;
+  background:radial-gradient(ellipse at 42% 42%,#fafbf9,#e5eceb);border:0}
+.watching #drawing{padding:10px 0;object-fit:contain}
+#cinema{display:contents}
+#tourHead,#tourPanel{padding-inline:clamp(16px,5vw,36px)}
+#tourHead{grid-area:head;display:flex;gap:14px;align-items:center;justify-content:space-between;
+  padding-block:max(8px,env(safe-area-inset-top)) 8px;border-bottom:1px solid var(--line);font-size:.9rem;font-weight:650}
+#tourName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.02em}
+#inspectStep{display:flex;align-items:center;gap:7px;flex-shrink:0;color:#155749;padding:8px 10px;min-height:40px}
+#tourPanel{grid-area:panel;border-top:1px solid var(--line);padding-block:18px max(16px,env(safe-area-inset-bottom))}
+#transport,#tourPanel>div{max-width:760px;margin-inline:auto}
+#tourStage{display:none}
+.watching #tourStage{display:block;position:absolute;inset:0;width:100%;height:100%;border:0;
+  cursor:pointer;background:transparent;touch-action:manipulation;outline-offset:-3px}
+#lens{display:flex;align-items:center;gap:7px;pointer-events:none;position:absolute;bottom:15px;left:50%;
+  transform:translateX(-50%);white-space:nowrap;max-width:100%;font-size:.8125rem;font-weight:560;
+  padding:6px 12px;color:#29474b;background:#ffffffeb;border-radius:20px;font-variant-numeric:tabular-nums}
+#lens i{width:9px;height:9px;border-radius:2px}
+#tourLabel{font-size:.77rem;line-height:1.55;letter-spacing:.075em;font-weight:720;text-transform:uppercase;color:var(--green)}
+#tourFlag{font-size:.8rem;color:#913913;font-weight:620}
+#tourFlag[data-clear=true]{color:#346b62}
+#tourHeading{font-size:clamp(1.38rem,5vw,1.9rem);line-height:1.22;letter-spacing:-.038em;font-weight:670;margin:5px 0 7px}
+#tourCopy{font-size:1rem;line-height:1.38;color:#344e52;min-height:4.14em}
+#tourCaption{overflow-wrap:anywhere;overflow:auto;max-height:30dvh}
+#tourCaption[data-problem=true] #tourLabel{color:#99391b}
+#timeTrack{height:36px;position:relative;display:flex;align-items:center;margin-top:8px}
+#rail{position:absolute;height:6px;left:7px;right:7px;border-radius:4px;
+  background:linear-gradient(to right,var(--green) 0 var(--elapsed),#cddbd7 var(--elapsed) 100%);pointer-events:none}
+#rail i{position:absolute;width:3px;top:-2px;bottom:-2px;background:#f9fbf9}
+#rail i[data-alert=true]{width:5px;border-radius:2px;background:#ba4721}
+#timeline{appearance:none;position:relative;z-index:1;height:36px;background:transparent;touch-action:pan-y}
+#timeline::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px #fff}
+#timeline::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--green);border:2px solid #fff}
+#transport{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px}
+#tourClock{font-size:.8125rem;color:var(--sub);font-variant-numeric:tabular-nums}
+#rate{justify-self:end;min-height:40px;font-size:.93rem;padding:6px 8px}
+#transport .row{flex-wrap:nowrap;gap:5px}
+#transport button{width:42px;height:44px;background:transparent;border:0;padding:0;display:grid;place-items:center}
+#transport #runTour{background:var(--green);border-radius:50%;width:52px;height:52px}
+#transport button:hover:enabled{background:#e5efeb}
+#transport #runTour:hover{background:#034e42}
+@media(min-width:940px),(orientation:landscape) and (max-height:560px){
+ main.watching{grid-template-columns:minmax(0,1fr) clamp(326px,31vw,440px);
+  grid-template-rows:auto minmax(0,1fr);grid-template-areas:'head head' 'view panel'}
+ #tourPanel{display:flex;flex-direction:column;justify-content:center;overflow:auto;
+  border-top:none;border-left:1px solid var(--line);padding-inline:clamp(16px,2.1vw,30px)}
+ #tourPanel>div{width:100%;flex-shrink:0}
+ #tourCopy{min-height:5.52em}
+ #tourCaption{max-height:54dvh}
+ #tourHead{padding-inline:24px}
+}
+@media(max-width:360px),(max-height:610px){
+ #tourHead,#tourPanel{padding-inline:12px}
+ #tourHead{padding-block:5px;font-size:.81rem}
+ #tourPanel{padding-block:10px}
+ #tourHeading{font-size:1.25rem}
+ #tourCopy{font-size:.89rem;min-height:4.14em}
+ #timeTrack{margin-top:0}
+ #transport button{width:38px}
+ #transport #runTour{width:46px;height:46px}
+ #tourClock{font-size:.73rem}
+ #rate{padding:5px}
+ #lens{font-size:.75rem;bottom:8px}
+}
+@media(max-height:420px) and (orientation:landscape){
+ #tourCaption{max-height:calc(100dvh - 158px)}
+ #tourPanel{padding-block:4px}
+ #tourHeading{margin-block:3px}
+}
 </style>
 </head>
 <body>
@@ -210,11 +287,16 @@ footer code{display:block;margin-top:6px}
     <button id="toggle" hidden>Drawing</button>
   </nav>
   <div id="hint"><span id="guide"></span></div>
+  <button id="tourStage" tabindex="-1" aria-label="Pause walkthrough"></button>
+  <div id="lens" hidden><i></i><span></span></div>
   <div id="notice" role="status">Preparing the model…</div>
 </div>
 <aside>
 <section id="assembly" aria-labelledby="action" hidden>
-  <div id="buildTitle"></div>
+  <div class="row between" id="buildLabel">
+    <div id="buildTitle"></div>
+    <button id="playAll" class="primary" hidden>Play all</button>
+  </div>
   <p id="assemblyWarning" role="status" hidden></p>
   <div id="joinNav">
     <button id="joinList" aria-haspopup="dialog" title="Parts and assembly steps"></button>
@@ -319,6 +401,45 @@ footer code{display:block;margin-top:6px}
 <footer>Display mesh · approximate distances in mm. A pose shows placement. Only the indicated checks were evaluated.
 <code id="identity"></code></footer>
 </aside>
+<section id="cinema" aria-label="Assembly walkthrough" hidden>
+  <div id="tourHead">
+    <span id="tourName"></span>
+    <button id="inspectStep">
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="8" cy="8" r="6"/><path d="M12.5 12.5 18 18"/>
+      </svg>Inspect step
+    </button>
+  </div>
+  <div id="tourPanel">
+    <div id="tourCaption" aria-live="polite" aria-atomic="true">
+      <div class="row between"><span id="tourLabel"></span><span id="tourFlag"></span></div>
+      <div id="tourHeading" role="heading" aria-level="1"></div>
+      <p id="tourCopy"></p>
+    </div>
+    <div id="timeTrack">
+      <div id="rail"></div>
+      <input id="timeline" type="range" min="0" step="any" value="0" aria-label="Whole assembly timeline">
+    </div>
+    <div id="transport">
+      <span id="tourClock"></span>
+      <div class="row">
+        <button id="prevStep" aria-label="Previous step">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5h3v14H5zM20 5 9 12l11 7z"/></svg>
+        </button>
+        <button id="runTour" class="primary" aria-label="Pause">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="runSymbol"/></svg>
+        </button>
+        <button id="nextStep" aria-label="Next step">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h3v14h-3zM4 5l11 7-11 7z"/></svg>
+        </button>
+      </div>
+      <select id="rate" aria-label="Walkthrough speed">
+        <option value="0.5">0.5×</option><option value="1" selected>1×</option>
+        <option value="1.5">1.5×</option><option value="2">2×</option>
+      </select>
+    </div>
+  </div>
+</section>
 </main>
 <dialog id="kit" aria-labelledby="kitTitle">
   <div class="row between heading"><h2 id="kitTitle">Parts and assembly steps</h2><button id="dismiss">Close</button></div>
@@ -328,6 +449,19 @@ footer code{display:block;margin-top:6px}
   <p id="kitScope"></p>
 </dialog>
 <script type="application/json" id="data">REVIEW_DATA</script>
+<script id="review-math">
+'use strict';
+const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const add = (a,b,k=1) => a.map((v,i)=>v+k*b[i]);
+const sub = (a,b) => add(a,b,-1);
+const len = a => Math.hypot(...a);
+const unit = a => a.map(x=>x/len(a));
+const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const basis = [[1,0,0],[0,1,0],[0,0,1]];
+const transform = (m,p) => m ? m.map(r=>dot(p,r)+r[3]) : p;
+const partName=name=>name.replaceAll('_',' ');
+const readable=v=>Number(v.toPrecision(4)).toLocaleString('en',{maximumSignificantDigits:4});
+</script>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -336,15 +470,8 @@ const subject=model.source.replace(/\.py$/,'').replace(/_views?$/,'').replaceAll
 const canvas = $('canvas'), overlay = $('overlay'), pen = overlay.getContext('2d');
 const gl = canvas.getContext('webgl2', {alpha:true, antialias:true, stencil:true});
 const stencil = gl && gl.getParameter(gl.STENCIL_BITS)>0;
-const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-const add = (a,b,k=1) => a.map((v,i)=>v+k*b[i]);
-const sub = (a,b) => add(a,b,-1);
-const len = a => Math.hypot(...a);
-const unit = a => a.map(x=>x/len(a));
-const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const xyz = p => p.map(n=>n.toFixed(2)).join(', ');
 const label = (tag, text) => {const e=document.createElement(tag);e.textContent=text;return e};
-const basis = [[1,0,0],[0,1,0],[0,0,1]];
 const presets = [null,[1,-1,1],[0,-1,0],[0,1,0],[1,0,0],[-1,0,0],[0,0,1],[0,0,-1]];
 const mono = '#97afab';
 let glProgram, u={}, scene, step, index=0, items=[], axes, center, size, scale, zoom=1, pan=[0,0];
@@ -470,7 +597,6 @@ async function unpack(mesh){
 }
 
 const matrix = rows => basis.flatMap((_,i)=>rows.map(row=>row[i]));
-const transform = (m,p) => m ? m.map(r=>dot(p,r)+r[3]) : p;
 function motion(s,part){
   if(s.assembly?.moving.includes(part.name))return s.assembly.frames;
   const e=s.evidence;
@@ -547,7 +673,9 @@ function resize(){
     c.width=width;c.height=height
   }
   pen.setTransform(dpr,0,0,dpr,0,0);
-  gl.viewport(0,0,canvas.width,canvas.height);draw();
+  gl.viewport(0,0,canvas.width,canvas.height);
+  if(theater?.active)theater.resize();
+  else draw();
 }
 function project(v){
   const t=sub(v,center);
@@ -614,7 +742,7 @@ function draw(){
   }
   pen.clearRect(0,0,w,h);
   if(scene.assembly&&!inside&&!hidden.size&&!clip&&!marks.length&&!measuring&&!hits.length&&$('paths').checked)
-    directionArrow();
+    directionArrow(legPosition(),items.find(p=>scene.assembly.moving.includes(p.name)),axes,scale,project);
   if(!clip)for(const hit of hits){
     const {low,high}=model.meshes[hit.mesh];
     const [x,y]=project(add(low,high).map(v=>v/2));
@@ -832,8 +960,6 @@ function showCurrent(){
 }
 // A step is one join. Only the indexed poses have native measurements.
 const currentCheck=()=>scene?.assembly?.poses.find(p=>p.frame===step);
-const partName=name=>name.replaceAll('_',' ');
-const readable=v=>Number(v.toPrecision(4)).toLocaleString('en',{maximumSignificantDigits:4});
 const poseNumbers=a=>a.poses.filter(p=>!drawing||typeof p.still==='string');
 function legPosition(){
   const {poses,moves}=scene.assembly;
@@ -844,11 +970,8 @@ function legPosition(){
   const i=Math.min(Math.floor(at),moves.length-1);
   return {i,leg:moves[i],fraction:at-i};
 }
-function directionArrow(){
-  const {leg,fraction}=legPosition();
+function directionArrow({leg,fraction},{mesh,m},axes,scale,project){
   if(fraction===1)return;
-  const moving=items.filter(p=>scene.assembly.moving.includes(p.name));
-  const {mesh,m}=moving[0];
   const mid=transform(m,add(mesh.low,mesh.high).map(x=>x/2));
   const path=[];
   if(leg.turn_deg){
@@ -919,7 +1042,7 @@ $('joinList').onclick=()=>{
   }
   if(!drawing)resize();
   $('kitNote').textContent=parts.size+' parts shown'+(drawing?'.':' · Each picture is sized to fit.');
-  $('kitScope').textContent=a.assumptions+' '+a.limits;
+  $('kitScope').textContent=[a.overview,a.assumptions,a.limits].filter(Boolean).join(' ');
   function button(text,n,tag,sample){
     const b=label('button',text);
     const state=label('span',tag);
@@ -961,6 +1084,7 @@ function visitJoin(n,at){
 }
 function prepareJoin(){
   const a=scene.assembly,number=a.steps.indexOf(scene.name),total=a.steps.length;
+  theater?.offer(a);
   const list=$('joinList'),progress=$('joinProgress'),checks=$('checks');
   list.textContent=a.trial_of?'Parts & steps':(number+1)+'/'+total+' · Steps';
   list.setAttribute('aria-label',(a.trial_of?'Alternative':'Step '+(number+1)+' of '+total)+'. Show parts and steps');
@@ -992,7 +1116,7 @@ function prepareJoin(){
   $('buildTitle').textContent=a.title;
   $('action').textContent=scene.title;
   $('instruction').textContent=scene.purpose;
-  $('physical').textContent=a.assumptions;
+  $('physical').textContent=[a.overview,a.assumptions].filter(Boolean).join(' ');
   $('assemblyWarning').hidden=true;
   const unresolved=a.steps.slice(0,number).find(k=>groups[groupFor(k)]?.[0].assembly?.status!=='passed');
   $('earlier').hidden=!unresolved&&!missing||!!a.trial_of;
@@ -1324,11 +1448,16 @@ canvas.onkeydown=e=>{
   if(e.key==='Home')$('reset').click();
   if(e.key==='Escape')clearMarks();
 };
+/* ASSEMBLY_PLAYER */
+const theater=typeof assemblyPlayer==='function'?assemblyPlayer():null;
 // An agent can send a link to a named view, including a recorded pose.
 // Resolve only stored samples. Never infer a nearby pose or interpolate.
 function openView(){
+  theater?.reset();
   const link=new URLSearchParams(location.hash.slice(1));
-  const name=link.get('view'),at=link.get('at'),sample=link.get('sample');
+  const at=link.get('at'),sample=link.get('sample');
+  const watch=link.get('play')==='all'&&!link.has('view')&&sample===null&&at===null;
+  const name=watch&&theater?model.walkthroughs[0][0]:link.get('view');
   const n=groups.findIndex(group=>group.some(s=>s.name===name));
   resetView();
   if(glProgram)drawing=false;
@@ -1358,6 +1487,12 @@ function openView(){
   const notice=scene.assembly?$('assemblyWarning'):$('linkWarning');
   notice.textContent=warning;
   notice.hidden=!warning;
+  if(watch){
+    if(!theater?.start(true)){
+      notice.hidden=false;
+      notice.textContent='The full assembly is unavailable in this review.';
+    }
+  }
 }
 async function start(){
   // A published review already has a descriptive title from the catalogue.
