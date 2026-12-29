@@ -42,7 +42,7 @@ players, **Draw** freezes the current pose for numbered notes.
 [Assemble the pods](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-pods-a99443e82ae5.html#play=all) ·
 [Assemble the front-opening case](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-wrap-d2750fb0b8fb.html#play=all) ·
 [27 g thread trial](model/dental_pods/README.md#try-the-joint) ·
-[41 g band trial](model/dental_wrap/README.md#try-the-band)
+[39 g band trial](model/dental_wrap/README.md#try-the-band)
 
 **Travel case for an electric toothbrush and toothpaste.** Pack the brush with its head attached. Press the release and lift the cover to leave both items upright in a freestanding holder. This design has yet to be printed.
 [Open the case](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#open) ·
@@ -213,6 +213,7 @@ This is a mixed-license repository. [MIT](LICENSE) is the default for repository
 | [Integrated MacBook charger holder](model/macbook_charger_holder/) | [CC BY-NC-SA 4.0](model/macbook_charger_holder/LICENSE) | [Original model and modifications](model/macbook_charger_holder/ATTRIBUTION.md) |
 | [TPU damping-box Orca snapshots](model/tpu_damping_box/profiles/) — profile JSONs only | [AGPL-3.0](model/tpu_damping_box/profiles/LICENSE.txt) | [Orca/Qidi sources and changes](model/tpu_damping_box/profiles/ATTRIBUTION.md); model geometry retains the default licence |
 | [Pixel grip PETG and TPU processes](model/pixel_grip/profiles/) — profile JSONs only | [AGPL-3.0](model/dental_cup/profiles/LICENSE.txt) | [Orca/Qidi sources and changes](model/pixel_grip/profiles/README.md) |
+| [Front-opening toothbrush case PETG process](model/dental_wrap/profiles/shell.json) — profile JSON only | [AGPL-3.0](model/dental_cup/profiles/LICENSE.txt) | [Orca/Qidi sources and fixed brim](model/dental_wrap/profiles/README.md) |
 | [Sunglasses case PETG process](model/sunglasses_shell/profiles/) — profile JSON only | [AGPL-3.0](model/dental_cup/profiles/LICENSE.txt) | [Orca/Qidi sources and variable wall setting](model/sunglasses_shell/profiles/README.md) |
 | [Dental stand PETG process](model/dental_cup/profiles/) — profile JSON only | [AGPL-3.0](model/dental_cup/profiles/LICENSE.txt) | [Orca/Qidi sources and solid-fill changes](model/dental_cup/profiles/ATTRIBUTION.md) |
 | [Dental TPU Orca processes](model/dental_travel_case_liner/profiles/) — profile JSON only | [AGPL-3.0](model/dental_travel_case_liner/profiles/LICENSE.txt) | [Source and layer-height changes](model/dental_travel_case_liner/profiles/ATTRIBUTION.md); liner geometry retains the default licence |
