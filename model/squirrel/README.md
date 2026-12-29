@@ -5,6 +5,12 @@ Its brush swings 40° to either side. A ledge inside the tail catches a
 lug on the body. At the left stop, lift a little and turn farther to
 take the tail off. Everything else prints in one piece.
 
+[Swing the tail in 3D](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel.html#swing) ·
+[Play all](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-f158b69e4f67.html#play=all) ·
+[Inspect step](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-f158b69e4f67.html#view=seat&sample=54) ·
+[Captioned video · 53 s](notes/tail.mp4) ·
+[Print files](#print-files)
+
 ![Single-colour CAD rendering of the squirrel eating, with its tail curled over its back](../../docs/images/squirrel/feeding.webp)
 
 **Start with the 7 g joint.** The trial and full squirrel both cleared
@@ -37,10 +43,17 @@ Keep loose pieces away from young children and pets.
 
 ## Fit and swing the tail
 
+[Take it off](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel.html#remove) ·
+[See the lift at the post](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel.html#remove&at=2&detail=1) ·
+[Put it back](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel.html#refit)
+
+The two colours identify the parts. Choose **One colour** to see how
+they look in a single filament.
+
 Read turns from above. The squirrel's left is your left when you look
 from behind it towards the nose.
 
-1. Stand the body on its feet. Hold it around the shoulders, clear
+1. Stand the body on its feet. Brace it below the shoulders, clear
    of the ears. Point the curl to the squirrel's left. Line up the wide
    slot underneath with the lug on the back of the post.
 2. Lower the tail over the post. Leave about 2.6 mm between the tail
@@ -50,12 +63,14 @@ from behind it towards the nose.
    0.6 mm. Swing the brush both ways to its stops. It can move freely
    within that arc. Pick up the squirrel by its body.
 4. To remove it, turn counterclockwise to the left stop. Pinch across
-   the brush and lift about 2.6 mm. Hold that gap and turn another 50°
-   counterclockwise until the curl points sideways. Shift your fingers
-   as needed. Lift straight off and stand the brush on its flat end.
-   To refit, repeat steps 1 and 2.
+   the middle of the brush and lift about 2.6 mm. Hold that gap and
+   turn another 50° counterclockwise until the curl points sideways.
+   Keep hold of the brush. Lift straight off and stand it on its flat
+   end. To refit, repeat steps 1 and 2.
 
 ## Try the joint
+
+[Play the trial assembly](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-f158b69e4f67.html#play=all&start=practice)
 
 Use the tab as a pointer in place of the curl. Look down at the little
 base with its lug pointing left. Point the tab away from you. Lower the
@@ -78,6 +93,7 @@ posture, back, paws and face relate to two real squirrels. Edit the
 [post and socket](lock.py) share their dimensions with the trial.
 
 [Joint choice, clearances and slice sections](notes/engineering.md) ·
+[Holding the brush through removal](notes/handling.md) ·
 [Full motion results](notes/motion.json) · [Plate checks](notes/plates.json)
 
 The full STEP pair cleared 202 sampled positions. An attempted straight

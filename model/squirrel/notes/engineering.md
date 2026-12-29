@@ -101,5 +101,29 @@ done
 ./execute.py model/squirrel/balance.py "$body_run" "$tail_run"
 ```
 
+## Check the walkthrough and the moving section
+
+The [assembly guide](../assembly_guide.py) starts with two loose pieces.
+Both paths lower the socket over the post, turn, drop, centre, swing,
+remove and refit. The full build adds a sideways approach. The samples
+cleared the zero-overlap check at 100 positions for the squirrel and
+92 for the practice handle. **Inspect step** opens at the top of the
+2.6 mm lift, check 55 of 100.
+
+The [use page data](../use_data.py) uses lighter copies of the outside
+surfaces. Its section through the catch comes from separate CAD meshes
+of the post and socket without that reduction. The [section check](../check_use.mjs)
+tests the actual display paths 6.5 mm behind the axis at 81 swing,
+401 removal and 401 refit positions. It checks the endpoints, the gap
+at centre and the clear exit. Use the full STEP check above for fit
+away from that section. The final command replays the [two hands](handling.md).
+
+```sh
+./evaluate_model.py model/squirrel/assembly_guide.py --compare all --summary
+./execute.py model/squirrel/use_data.py > docs/objects/squirrel.json
+node model/squirrel/check_use.mjs
+./execute.py model/squirrel/handling.py
+```
+
 [Print and assembly instructions](../README.md) ·
 [Photograph comparisons](photographs.md)
