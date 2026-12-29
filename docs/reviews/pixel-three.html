@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self'">
+<link rel="icon" href="../workshop.svg">
+<title>Pixel 11 Pro XL · Three pocket grips</title>
+<meta name="description" content="Compare three rotating phone grips. Follow a middle finger from the USB edge, check failed starts in section and print all three on one PETG plate.">
+<link rel="stylesheet" href="../objects/product.css">
+<link rel="stylesheet" href="../objects/three.css">
+<script type="module" src="../objects/three-ui.mjs"></script>
+</head>
+<body>
+<header>
+  <a href="../">← Workshop</a>
+  <span class="status">Unprinted prototypes</span>
+  <a href="#print">Print files ↓</a>
+</header>
+<main>
+<div class="mast">
+  <div><small>Pixel 11 Pro XL</small><h1>Three pocket grips</h1></div>
+  <p>Reach from the USB end with one finger. Can you catch a flat, freely turning grip without looking?</p>
+</div>
+<section id="work" aria-label="Interactive comparison">
+  <nav id="products" aria-label="Pick a design">
+    <a data-key="bow" href="#case&amp;v=bow"><b>1</b> Bow</a>
+    <a data-key="glide" aria-current="page" href="#case&amp;v=glide"><b>2</b> Glide</a>
+    <a data-key="span" href="#case&amp;v=span"><b>3</b> Span</a>
+    <a data-key="compare" href="#compare">Compare</a>
+  </nav>
+  <section class="bench">
+    <div class="stage">
+      <div class="scene">
+        <canvas tabindex="0" aria-label="Use arrow keys or drag to turn. Tap to mark a surface." hidden></canvas>
+        <img id="poster" src="../images/three/glide.webp" alt="The flat Glide hoop on the lower half of the phone case">
+        <div id="pin" hidden></div>
+        <div id="tools" class="tools" hidden>
+          <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset</button>
+        </div>
+        <div id="cuts" hidden></div>
+      </div>
+      <div class="under">
+        <span id="hint">Loading the three designs…</span>
+        <button id="share" hidden>Copy for chat</button>
+      </div>
+      <div id="message" role="status"></div>
+      <input id="manual" hidden readonly aria-label="Copy this view link manually">
+    </div>
+    <div class="guide">
+      <nav id="steps" aria-label="Inspect the grip">
+        <a data-key="case" href="#case">Case</a>
+        <a data-key="pickup" href="#pickup">Pickup</a>
+        <a data-key="cut" href="#cut">Contact</a>
+        <a data-key="joint" href="#joint">Joints</a>
+        <a data-key="hold" href="#hold">Hold</a>
+        <a data-key="mount" href="#mount">Mount</a>
+        <a data-key="build" href="#build">Assemble</a>
+      </nav>
+      <div id="controls" hidden>
+        <div id="scenario">
+          <label for="path" id="scenarioName">Start</label>
+          <select id="path" aria-label="Choose a test"></select>
+        </div>
+        <div id="range">
+          <label for="motion"><span id="what">Fold</span><output id="value" for="motion"></output></label>
+          <div class="move">
+            <input id="motion" type="range" min="0" value="0">
+            <div id="nudge"><button id="earlier" aria-label="Previous frame">−</button><button id="later" aria-label="Next frame">+</button></div>
+          </div>
+        </div>
+        <div id="actions" class="actions"></div>
+        <div id="turn">
+          <label for="angle">Swivel<output id="azimuth" for="angle"></output></label>
+          <input id="angle" type="range" min="0" max="360" step="1" value="0">
+        </div>
+        <div id="cameras" class="actions" role="group" aria-label="Viewing angle"></div>
+        <div class="switches"><button id="plain">One colour</button><a id="flip" href="#pickup">Try pickup</a></div>
+      </div>
+      <div class="copy">
+        <h2 id="heading">Glide · sliding hinge</h2>
+        <p id="description">Push the hoop towards the camera. Two heels ride up ramps as the axle slides 3.6 mm. The same finger continues under the hoop.</p>
+        <p id="note">These are computed poses and geometry checks. All three grips still need a pocket test.</p>
+      </div>
+    </div>
+  </section>
+</section>
+<section id="evidence">
+  <small>USB first · Camera deeper in the pocket</small>
+  <h2>Where does the finger land?</h2>
+  <p>Start fully folded. Choose <a href="#pickup&amp;v=glide&amp;path=diagonal">a diagonal approach</a> or <a href="#pickup&amp;v=span&amp;path=crosswise">a blocked one</a>. Step through first contact. The same visible skin drives the contact calculation. The examples prescribe the direction, assume the phone stays put and omit fabric pressure.</p>
+  <div class="sequence">
+    <figure>
+      <a href="#pickup&amp;v=bow&amp;at=18"><img loading="lazy" src="../images/three/bow.webp" alt="A finger meeting the raised curve on Bow"></a>
+      <figcaption><a href="#cut&amp;v=bow&amp;at=18">1 · Bow</a><p>The pad reaches below the rounded edge. Pressure on the top can hold it shut.</p></figcaption>
+    </figure>
+    <figure>
+      <a href="#cut&amp;v=glide&amp;at=21"><img loading="lazy" src="../images/three/rise.webp" alt="The sliding hoop lifted by two cams as the finger reaches underneath"></a>
+      <figcaption><a href="#cut&amp;v=glide&amp;at=21">2 · Glide</a><p>The heels climb the ramps. Check for binding when only one side is pushed.</p></figcaption>
+    </figure>
+    <figure>
+      <a href="#pickup&amp;v=span&amp;path=reverse&amp;at=36"><img loading="lazy" src="../images/three/span.webp" alt="A finger passing under the sleeve with the arch turned around"></a>
+      <figcaption><a href="#cut&amp;v=span&amp;path=reverse&amp;at=36">3 · Span</a><p>The sleeve rises from either end. The finger must lift to draw in the second pair of feet.</p></figcaption>
+    </figure>
+  </div>
+  <div class="split">
+    <a href="#hold&amp;v=glide&amp;path=brace"><img loading="lazy" src="../images/three/brace.webp" alt="The middle finger through Glide with three other fingers on the case"></a>
+    <div>
+      <small>After pickup</small>
+      <h2>Try holding it without the thumb</h2>
+      <p>Compare the <a href="#hold&amp;v=glide&amp;path=edge">index on the sloping edge</a> with <a href="#hold&amp;v=glide&amp;path=brace">four fingers braced</a>. That change made a large difference in a static balance calculation. Hand size, skin friction and the print may change the result.</p>
+      <p>Try the <a href="#hold&amp;v=span&amp;at=20&amp;look=landscape">landscape grip</a> and <a href="#hold&amp;v=bow&amp;path=left&amp;look=screen">left thumb view</a>. The adjustment examples are loose fits. The switch from retrieval to a reading grip is a separate movement.</p>
+    </div>
+  </div>
+  <div class="data">
+    <small>Screen rim to rear surface · Millimetres</small>
+    <h2>Which one fits on the back?</h2>
+    <p>Glide has the strongest combination of initial lift and fixed support for a centred 56 mm disc. The <a href="pixel-pocket.html">earlier broad plate</a> is still thinner. Look for rocking and test magnetic hold and charging separately.</p>
+    <table>
+      <thead><tr><th>Design</th><th>Folded</th><th>Above back</th><th>Face to glass</th></tr></thead>
+      <tbody>
+        <tr><th><a href="pixel-pocket.html#face">Plate</a></th><td>14.76</td><td>1.36</td><td>4.76</td></tr>
+        <tr><th><a href="#mount&amp;v=bow">Bow</a></th><td>17.70</td><td>4.30</td><td>7.70</td></tr>
+        <tr><th><a href="#mount&amp;v=glide&amp;angle=95">Glide</a></th><td>16.10</td><td>2.70</td><td>6.10</td></tr>
+        <tr><th><a href="#mount&amp;v=span&amp;angle=50">Span</a></th><td>17.75</td><td>4.35</td><td>7.75</td></tr>
+      </tbody>
+    </table>
+    <a class="record" href="#compare&amp;look=side">Compare all four profiles</a>
+  </div>
+  <section id="print" class="print split">
+    <div>
+      <small>One QIDI Q2C plate · PETG</small>
+      <h2>Print the three trials</h2>
+      <p>Keep all 17 parts together as supplied. Use a 0.4 mm nozzle, 0.20 mm layers, four walls, solid infill and supports off. The Orca estimate is 92.62 g and 2 h 49 min.</p>
+      <p>Cut straight 1.75 mm PETG filament. Use 42 mm each for <a href="#build&amp;v=bow">Bow</a> and <a href="#build&amp;v=glide">Glide</a>. Use 47 mm for <a href="#build&amp;v=span">Span</a>, then form both heads. Back each frame on a rigid dummy. Keep real phones out of the trials.</p>
+      <div class="jobs"><a href="https://raw.githubusercontent.com/arthow4n/vibe-modelling-3d/master/model/pixel_three/compare.step">Comparison STEP ↓</a><a href="https://raw.githubusercontent.com/arthow4n/vibe-modelling-3d/master/model/pixel_three/compare.stl">STL ↓</a></div>
+      <p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/README.md#individual-jobs">Individual jobs and full TPU cases</a></p>
+      <p class="note">Use a weighted dummy over padding. Stop if a pin drifts, a rail cracks or a corner lifts. No suspension or impact rating.</p>
+    </div>
+    <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/README.md#assemble-the-three-samples"><img loading="lazy" src="../images/three/plate.webp" alt="Comparison plate. Bow on the left, Glide in the middle, Span on the right."></a>
+  </section>
+</section>
+</main>
+<footer>
+  <a href="../">← Workshop</a>
+  <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/notes/design.md">Measurements and limits</a>
+  <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/notes/build.md">Q2C evidence</a>
+  <a href="../objects/myosim-license.txt">MyoSim licence</a>
+  <a href="../objects/webxr-license.txt">WebXR licence</a>
+</footer>
+</body>
+</html>

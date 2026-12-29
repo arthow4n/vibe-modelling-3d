@@ -2,6 +2,8 @@
 
 **[Print the PETG comparison plate](compare.step)** · [Same plate in STL](compare.stl) · [Assembly](#assemble-the-three-samples) · [Individual jobs](#individual-jobs) · [Q2C paths and rebuild](notes/build.md) · [Measured comparison](notes/design.md)
 
+[**Turn all four cases**](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare) · [Side profiles](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare&look=side) · [Cut through a contact](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=glide&at=16)
+
 A middle finger comes from the USB end of the phone, brushes the back and
 meets the *outside* of the folded grip. These three prototypes test different
 ways to catch it with the phone still in a pocket. Each swivels continuously.
@@ -27,6 +29,18 @@ Use the bed layouts below for printing.
 and a flat landing for a central 56 mm disc. Check for binding under
 off-centre pushes. Its biggest weakness is a backwards start. Span can
 accept that direction directly. [Compare the starts and load paths](notes/design.md).
+
+## Interactive reviews
+
+| Grip | Complete case | Reach from USB | A difficult start | Inside | More to test |
+| --- | --- | --- | --- | --- | --- |
+| Bow | [Turn and fold](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=bow) | [First contact](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=bow) | [High finger](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=bow&path=high) | [Assemble](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#build&v=bow) | [Rocking disc](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#mount&v=bow) |
+| Glide | [Turn and fold](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=glide) | [Diagonal](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=glide&path=diagonal) | [Turn and retry](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=glide&path=sweep&at=37&look=rear) | [Assemble](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#build&v=glide) | [Hold for a photo](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#hold&v=glide&at=20&look=landscape) |
+| Span | [Turn and fold](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=span) | [Reversed](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=span&path=reverse) | [Turn against a shoulder](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=span&path=skew&at=20) | [Assemble](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#build&v=span) | [Studs and rails](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#joint&v=span) |
+
+Choose **Contact** at any pickup step to see the same visible finger in
+section. Tap a surface in 3D and choose **Copy for chat** to share a view.
+The movement is calculated for a chosen path with the phone stationary.
 
 ## Start with one plate
 
@@ -114,9 +128,11 @@ wide foot goes against the board.
 Use a smooth rigid dummy about **81 × 167 × 10 mm**, or a stiff board
 with card built up to a similar thickness. Tape along the sides, clear of
 the swivel and entry. Start the straight bottom edge of the frame about
-**4 mm** above the USB end on Bow and Glide, **16 mm** on Span. Keep the
-shield flat against the board. The samples reproduce the grip and its
-immediate surroundings. The board substitutes for the installed phone.
+**4 mm** above the USB end on Bow and Glide, **16 mm** on Span. Fill the
+strip below this edge with **3.4 mm of card** level with the frame. Tape
+over the join so the finger can slide in without catching a false step.
+Keep the shield flat against the board. The samples reproduce the grip and
+its immediate surroundings. The board stands in for the installed phone.
 Test the actual weight with a weighted dummy of known mass over a cushion.
 Do not put a real phone in a rigid sample.
 
