@@ -32,10 +32,10 @@ export function approach(mesh,direction){
     cells.get(i).push(t)
   })
   let seq=0
-  return function first(part,select=()=>true){
+  return function first(part,select=()=>true,minimum=-Infinity){
     let best={travel:Infinity}
     function take(t,p,n){
-      if(t>=best.travel)return
+      if(t<minimum||t>=best.travel)return
       let force=unit(n)
       if(dot(force,w)<0)force=force.map(x=>-x)
       best={travel:t,point:p,force}

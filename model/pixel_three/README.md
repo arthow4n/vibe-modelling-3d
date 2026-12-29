@@ -1,6 +1,6 @@
 # Three pocket grips for the Pixel 11 Pro XL
 
-**[Print the PETG comparison plate](compare.step)** · [Same plate in STL](compare.stl) · [Assembly](#assemble-the-three-samples) · [Individual jobs](#individual-jobs) · [Q2C paths and rebuild](notes/build.md)
+**[Print the PETG comparison plate](compare.step)** · [Same plate in STL](compare.stl) · [Assembly](#assemble-the-three-samples) · [Individual jobs](#individual-jobs) · [Q2C paths and rebuild](notes/build.md) · [Measured comparison](notes/design.md)
 
 A middle finger comes from the USB end of the phone, brushes the back and
 meets the *outside* of the folded grip. These three prototypes test different
@@ -23,9 +23,14 @@ The [existing broad plate](../pixel_pocket/README.md) remains available.
 miss a blind reach. The three assembled STEPs above are for inspection.
 Use the bed layouts below for printing.
 
+**Try Glide first.** It has the largest initial lifting force in the model
+and a flat landing for a central 56 mm disc. Check for binding under
+off-centre pushes. Its biggest weakness is a backwards start. Span can
+accept that direction directly. [Compare the starts and load paths](notes/design.md).
+
 ## Start with one plate
 
-[compare.step](compare.step) carries **18 PETG parts** including three
+[compare.step](compare.step) carries **17 PETG parts** including three
 rigid test frames. The QIDI Q2C estimate is **92.62 g and 2 h 49 min**.
 Keep the supplied layout together as a single object with multiple parts.
 The [STL](compare.stl) carries the same layout. Use the 270 × 270 mm bed,

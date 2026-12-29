@@ -129,3 +129,21 @@ small pad overlaps are intentional. The fit checks exercise phone and trim
 clearance, plug and acoustic gauges, insertion, seating at opposite axial
 limits, both branches of the sliding joint and folding from either end of
 the tunnel. They leave out flexible deformation.
+
+## Repeat the interaction studies
+
+The same display meshes feed the browser and the checks. After rebuilding
+them with `review.py`, use Node from the repository root. The full reach
+run saves every second checked pose, with the driving contact. Use
+`node "$d/pickup.mjs" glide sweep` to inspect just the recovery without
+replacing the public data. [Interpret the tests and their limits](design.md).
+
+```sh
+d=model/pixel_three
+node "$d/starts.mjs"
+node "$d/pickup.mjs" --write
+node "$d/play.mjs"
+node "$d/access.mjs"
+node "$d/hold.mjs"
+./execute.py --isolated "$d/support.py"
+```
