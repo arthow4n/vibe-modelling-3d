@@ -157,6 +157,13 @@ function prepareReview(file, label, tag, description, targets, views) {
           #stage #resume{position:absolute;z-index:2;right:10px;bottom:40px;color:var(--green);border-color:var(--green)}
           .watching #stage #resume{bottom:auto;top:10px}
         </style></head>`)
+      // The short player label drops everything after the middle dot.
+      // Keep e.g. “Sunglasses case · sliding roof” in the export dialog,
+      // the downloaded filename and the title painted by the video worker.
+      for (const route of ['route','plan.route']) {
+        const title = 'title='+route+'[0].assembly.title'
+        page = page.replace(title+".split(' · ')[0]",title)
+      }
       // The dental guides include two objects for scale. Count the
       // printable pieces in the file link, not the contents of the case.
       const kit = scenes.get(model.walkthroughs[0].at(-1))?.parts?.map(p => p.name) ?? []

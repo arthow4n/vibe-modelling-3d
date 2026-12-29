@@ -80,10 +80,14 @@ test('stacked print records keep trial and full files separate and link back fro
 `)
   for (const part of ['trial','whole']) write('model/bracket/'+part+'.step','')
   const path = 'docs/reviews/bracket.html'
-  const data = '{"walkthroughs":[["fold"]],"scenes":[{"name":"fold","assembly":{"poses":[{}]}}]}'
+  const data = '{"walkthroughs":[["fold"]],"scenes":[{"name":"fold","assembly":{"title":"Bracket · short arm","poses":[{}]}}]}'
   write(path, `<title>Model review</title><body><h1 id="title"></h1><main id="stage">
 <span id="tourName"></span><div class="row between" id="buildLabel"></div></main>
-<script type="application/json" id="data">${data}</script></body>`)
+<script type="application/json" id="data">${data}</script>
+<script>
+function videoLabel(route){const title=route[0].assembly.title.split(' · ')[0];return title}
+function movieLabel(plan){const title=plan.route[0].assembly.title.split(' · ')[0];return title}
+</script></body>`)
   run('git', 'add', '.')
   build()
   const home = readFileSync(join(cwd, 'docs/index.html'), 'utf8')
@@ -93,6 +97,8 @@ test('stacked print records keep trial and full files separate and link back fro
   assert.match(home, /<!-- tours --><article id="review-bracket">.*?Play assembly/)
   const page = readFileSync(join(cwd, path), 'utf8')
   assert.ok(page.includes(data))
+  assert.match(page, /title=route\[0\]\.assembly\.title;/)
+  assert.match(page, /title=plan\.route\[0\]\.assembly\.title;/)
   assert.match(page, /id="reviewReturn" href="\.\.\/#assemblies"/)
   assert.match(page, /id="staticGuide"[\s\S]*?href="\.\.\/images\/open\.png"/)
   assert.equal(page.match(/README\.md#print"/g).length,3) // Header, playback and inspection
