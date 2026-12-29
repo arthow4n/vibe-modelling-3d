@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'">
+<link rel="icon" href="workshop.svg">
+<title>Sketch an idea · Vibe modelling</title>
+<style>
+body{margin:8vh auto;padding:0 20px;max-width:34em;font:1rem/1.5 system-ui,sans-serif;color:#142f32;background:#f6f8f6}
+h1{font-size:1.75rem;letter-spacing:-.04em}
+a{color:#075e53}
+button{color:white;background:#075e53;min-height:48px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;border:none;border-radius:12px}
+#sketch{background:white;border:1px solid #c1ccc8;color:#075e53}
+</style>
+<script type="module" src="sketch/blank.mjs"></script>
+</head>
+<body>
+<a href="./">Workshop</a>
+<h1>Sketch an idea</h1>
+<p>Draw a shape or a movement. Give each part a note, then copy your sketch into chat.</p>
+<p id="message" role="status"></p>
+<button id="resume" hidden>Resume sketch</button>
+<button id="sketch">New sketch</button>
+<p>Your draft stays in this tab. A new drawing replaces it.</p>
+<noscript>Turn on JavaScript to draw.</noscript>
+</body>
+</html>

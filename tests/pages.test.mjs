@@ -5,6 +5,22 @@ import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:
 import {tmpdir} from 'node:os'
 import {dirname, join} from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {withSketch} from '../docs/portable-review.mjs'
+
+test('the published copy of an archived review has one offline editor and the same scene data',()=>{
+  const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8')
+  const source=read('docs/reviews/hinge-release.html')
+  const page=withSketch(source,read)
+  const data=s=>s.split('id="data">')[1].split('</script>')[0]
+  assert.equal(data(page),data(source))
+  assert.match(page,/function surfaceAt\(/)
+  assert.ok(page.includes(read('docs/sketch/selection.js')))
+  assert.match(page,/>Mark \/ measure<\/button>/)
+  assert.match(page,/function portableCapture\(/)
+  assert.doesNotMatch(page,/\nimport |<script src=/)
+  assert.equal(withSketch(page,read),page)
+  assert.equal(withSketch(read('docs/reviews/pixel-grip.html'),read),read('docs/reviews/pixel-grip.html'))
+})
 
 const builder = fileURLToPath(new URL('../docs/build-index.mjs', import.meta.url))
 const url = 'https://arthow4n.github.io/vibe-modelling-3d/reviews/bracket.html'
@@ -45,7 +61,7 @@ test('Pages keeps object names and matches thumbnails by view across caption edi
   // Legacy portable pages assign their source filename on startup.
   const path = 'docs/reviews/bracket.html'
   write(path, `<title>Model review</title><h1 id="title"></h1>
-<script type="application/json" id="data">{"source":"frame.py","scenes":[{"name":"fold"}]}</script>
+<script type="application/json" id="data">{"source":"frame.py","scenes":[{"name":"fold","assembly":{"poses":[{},{}]}}]}</script>
 <script>document.title=model.source+' · Model review';</script>`)
   run('git', 'add', '.')
   build()
@@ -62,6 +78,24 @@ test('Pages keeps object names and matches thumbnails by view across caption edi
   build('--check')
   run('git', 'add', 'README.md')
   assert.throws(() => build('--check'), /Missing scene/)
+  for (const sample of ['1','2','-1','']) {
+    write('README.md', catalog.replaceAll('view=fold','view=fold&sample='+sample))
+    run('git', 'add', 'README.md')
+    if (sample==='1') build('--check')
+    else assert.throws(() => build('--check'), /Missing assembly check/)
+  }
+  write('README.md', catalog.replaceAll('view=fold','play=all'))
+  run('git', 'add', 'README.md')
+  assert.throws(() => build('--check'), /Missing assembly walkthrough/)
+  write(path, page.replace('{"source"', '{"walkthroughs":[["fold"]],"source"'))
+  run('git', 'add', path)
+  build('--check')
+  for (const step of ['fold','other']) {
+    write('README.md', catalog.replaceAll('view=fold','play=all&start='+step))
+    run('git', 'add', 'README.md')
+    if (step==='fold') build('--check')
+    else assert.throws(() => build('--check'), /Missing assembly walkthrough/)
+  }
   write('README.md', catalog.replace('side.png#view=fold','side.png'))
   run('git', 'add', 'README.md')
   assert.throws(() => build('--check'), /Missing On the bench link/)

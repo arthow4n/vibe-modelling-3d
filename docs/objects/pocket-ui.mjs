@@ -13,7 +13,8 @@ const pages={
   pad:{...reach,variants:['Flat','Diagonal','Part open','At an angle'],follow:['pickup','See the whole hand']},
   hold:{at:0,variants:['Right hand','Left hand'],range:['Adjust grip',0,10,1],
     buttons:[['Reading',0],['Photo',10]],follow:['case','Turn the ring']},
-  inside:{at:0,buttons:[['Carrier',0],['Ring',1],['Pin',2],['Plate',3],['Support',4],['Shield',5],['Trial',6]],follow:['joint','Cut through the hinge']},
+  // Keep the old #inside&at=3…6 links on their original parts.
+  inside:{at:0,buttons:[['Carrier',0],['Ring',1],['Pin',2],['Frame',7],['Plate',3],['Support',4],['Shield',5],['Trial',6]],follow:['joint','Cut through the hinge']},
   joint:{...fold,follow:['inside&at=2','Thread the pin']},
   face:{at:0,turn:true,variants:['56 mm disc','65 × 100 mm','40 mm disc'],
     buttons:[['At contact',0],['Lift away',16]],follow:['case&side=1','Edge profile']}
@@ -22,11 +23,13 @@ const steps=[
   'Start with the wide flange on the table. The long bearing runs across the carrier.',
   'Lay the ring between the bearings, flat face up. The curve goes towards the open end. Hold it level while threading the pin.',
   'Thread 58 mm of straight 1.75 mm PETG filament through both bearings and the ring. Centre it so neither end protrudes.',
-  'Turn the carrier face down. Drop in the plate from behind. Its flat underside faces you. Fit the small side tabs in the slots nearest the curved end.',
+  'Keep the frame and carrier face down. Drop in the plate from behind, flat underside towards you. Fit the small tabs in the slots nearest the curved end.',
   'Drop the thin support into the other pair of slots. Its longer end points towards the hinge pin. Check that the support lies flush with the flange.',
-  'Keep the assembly face down. Slide the trial frame over it and lay the round shield across the flange.',
-  'Back the shield with a smooth, rigid board before turning it over. Slide one finger along the board from the outside of the ring.'
+  'Lay the round shield across the flange. Hold a smooth, rigid board firmly against it before turning the trial over.',
+  'Keep the board against the shield. Slide a finger along the back towards the curved end of the ring.',
+  'Support the frame by its edges, large recess up. Leave space below the hole. Turn the carrier over and lower it ring first. Stop if it binds at the three brake pads.'
 ]
+const assemblySteps=['ring','ring','pin','plate','support','shield','shield&sample=10','frame']
 function contact(pose,at,variant){
   const skew=variant===1||variant===3?'22°':null
   const path=skew?'The swivel starts '+skew+' across the path of the finger.':'The free end faces the USB port.'
@@ -56,7 +59,7 @@ function describe({key,variant,at,side},shot){
     side?'The thumb reaches the lower part of the screen in this example. It lifts as the phone turns.':
       'The carrier turns 32° and the hinge follows a short arc. The middle finger stays through the ring. Try the same movement with the other hand.',
     'Both poses clear the estimated main and ultrawide views. Check the real viewfinder at 0.5×. Finger size and grip pressure can change both balance and reach.']
-  case 'inside':return [['Outside up','Seat the ring','Thread the hinge pin','Turn over and fit the plate','Add the flat support','Cover the joint','Try the backed joint'][at],steps[at],
+  case 'inside':return [['Outside up','Seat the ring','Thread the hinge pin','Fit the lifting plate','Add the flat support','Cover the joint','Try the backed joint','Fit the carrier into the frame'][at],steps[at],
     'Use one 58 mm filament pin. The plate and support are loose until the shield and backing are in place.']
   case 'joint':return ['Inside the hinge',
     'One filament pin carries the ring. The ring can swing up freely while the plate stays on its support.',
@@ -138,6 +141,9 @@ function start(data){
     }
     $('follow').href='#'+url+suffix
     $('follow').textContent=label
+    $('hint').hidden=key==='inside'
+    $('assemblyGuide').hidden=key!=='inside'
+    if(key==='inside')$('assemblyGuide').hash='view='+assemblySteps[at]
     active('actions',at)
     active('variants',variant)
     let read=at+'°'
@@ -157,7 +163,7 @@ function start(data){
       const box=at>15?'-42 -30 84 40':'-42 -11 84 22'
       drawCut('lower','bottomLabel','Through a leg and the support',box,section(v,14.45))
       $('hint').textContent='Blue pin · Green carrier · Cream ring'
-    }else $('hint').textContent='Drag to turn · Tap a surface to mark it'
+    }else $('hint').textContent='Drag to turn'
     if(page.range){
       const [name,min,max,step]=page.range
       $('label').textContent=name

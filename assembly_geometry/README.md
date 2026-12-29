@@ -287,6 +287,63 @@ these operations to retain user provenance, variant applicability and missing
 coverage. This package remains independent of that reporting layer; it still
 does not discover omitted product intent or qualify physical behavior.
 
+## From loose parts to a fitted assembly
+
+For a [working example](../examples/quarter_turn.py) and a replay
+linked to each measurement, use the [assembly review](../cad_inspection/README.md#assembly-from-loose-parts).
+The same joins work without rendering.
+
+Start with the exact `Configuration` you want to reach. Include each
+physical part once. Describe the forward moves a person would make on the
+bench. Here a key drops through a slot, then turns under the plate.
+
+```python
+from assembly_geometry import Join, Move, PairRequirement, assembly_steps
+
+steps = assembly_steps(locked, {
+    'lock': Join('key', 'plate', (
+        Move((0, 0, -18), intervals=12),
+        Move((0, 0, 0), intervals=6, turn_deg=90, axis=(0, 0, 1), pivot_mm=(0, 0, 0)),
+    )),
+}, requirement=PairRequirement('Allow touch at the slot', max_overlap_mm3=0))
+answer = steps['lock'].check()
+print(answer.summary())
+```
+
+- Each `Join` moves the **whole unit** containing the first named part
+  onto the unit containing the second. Earlier joins determine both groups.
+  At every sample, each moving member is checked against every receiving
+  member on full CAD. Other loose units are set aside. A repeat join or a
+  plan leaving loose parts is an error. Use one name for a purchased unit
+  you actually receive assembled. Include fasteners supplied separately.
+- A `Move` rotates about a fixed world line by the right-hand rule and
+  adds a world translation, both proportional to progress. A shift along
+  that line gives a helix. The start follows from undoing the declared
+  moves in reverse order. Thus the last pose is exactly the named fit.
+  Check that this is the **right** fit independently. A passing path
+  into a missing socket would say very little.
+- `intervals` sets the sampling resolution, with at least two intervals
+  per move and at most 90° per interval. Refine near thread starts,
+  narrow lips and contact changes. `at` runs from 0 to 1 on the first
+  move, 1 to 2 on the next, etc. For each straight leg, if the
+  [first mesh touch](#where-will-it-touch-first) from outside falls
+  inside that leg, try another CAD pose 0.05 mm farther in or halfway
+  to the end, whichever is nearer. Earlier touches can hide later ones.
+  A graze needn't obstruct motion. Neither this probe nor the interval
+  count bounds errors or proves continuous clearance.
+- Give a maximum overlap or a positive minimum gap. Override the
+  requirement for a particular join when needed. A positive gap
+  and a volume roundoff allowance answer different questions. Verify
+  required contact, capture and access separately. Report intersections
+  even for a snap. Explain the flex or preparation it would require.
+- Each step can run alone. Later steps **assume** earlier ones are
+  complete. Read every status and `calculation_completed`.
+  An approach lacking a clear start (separate world bounding boxes
+  on at least one axis) is inconclusive even when all pairs pass.
+  Extend the first move to open space. A failed sample takes precedence
+  over missing measurements. `answer.to_dict()` keeps all pair results,
+  probes and world deltas. `answer.require_passed()` asserts this step.
+
 ## Existing consumers and integration
 
 Executable inspection/verification entry points:

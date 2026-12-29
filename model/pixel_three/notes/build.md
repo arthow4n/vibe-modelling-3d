@@ -1,6 +1,6 @@
 # Printing the comparison
 
-[Plate and assembly order](../README.md) · [Path checks](../paths.py) · [Solid checks](../fit.py) · [Print records](../beds.json)
+[Plate and assembly order](../README.md) · [Assembly checks](#assembly-checks) · [Path checks](../paths.py) · [Solid checks](../fit.py) · [Print records](../beds.json)
 
 Keep the pieces in their supplied positions. Set the printer to a
 **QIDI Q2C with a 0.4 mm nozzle**. The combined job is already positioned
@@ -117,6 +117,61 @@ roof. These three case plates have new CAD exports. Their unchanged
 phone-facing details inherit [earlier TPU evidence](../../pixel_pocket/notes/build.md#flexible-case).
 The three new socket arrangements have no TPU slice or physical validation.
 
+## Assembly checks
+
+[Play a case or rigid trial](../README.md#play-the-assembly). Use **Inspect
+step** and **What was checked?** to see the moving and fixed parts.
+The [guide](../assembly_guide.py) takes the parts from [the installed
+assembly](../assembly.py) in rear-glass coordinates. It starts with the
+grip raised so it can go through the opening. The [fold and slide
+checks](../fit.py) cover use after assembly.
+
+| Grip | Full case | Rigid trial with dummy |
+| --- | --- | --- |
+| Bow | 5 joins, 156 poses. Guard and three pads need flex. | 5 joins, 111 poses. All sampled positions clear. |
+| Glide | 6 joins, 169 poses. Guard, two pad corners and three brakes catch. | 6 joins, 124 poses. Clear with the corners dressed. |
+| Span | 9 joins, 284 poses. Only the guard needs flex. | 9 joins, 240 poses. All sampled positions clear. |
+
+These are rigid solid checks at selected positions. Each moving unit
+includes the parts already joined to it. Each is checked against every
+part of its receiving unit. Other loose pieces are on the bench. Contact
+is allowed up to 0.00001 mm³ of numerical overlap. The pin checks instead
+require 0.18 mm of clearance and find about 0.20 mm at the closest sample.
+Printed margins can be smaller, as the layer checks above show.
+
+**Camera guard, all cases.** The wide foot clears when seated. Getting
+there requires passing the screen lip and stretching the window around
+a bead that projects 0.55 mm. Compare [starting one end at 10°](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-bow-4dfd78ae4109.html#view=trim&sample=48)
+with [both ends together](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-bow-4dfd78ae4109.html#view=trim-trial&sample=23).
+The largest sampled overlaps were 44.24 and 82.02 mm³ respectively.
+That measures intersecting material. It cannot predict how far the TPU
+will stretch or what force the installer needs.
+
+**Glide, loose carrier.** The [two original pad corners](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html#view=trial-mount-trial&sample=32&inside=1)
+hit the rigid mouth 1.25 mm short of the seat. The combined overlap is
+0.363 mm³ at this pose and disappears at the seat. Dry fit before pinning.
+The [prepared trial at the same depth](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html#view=trial-mount&sample=31&inside=1)
+assumes a file takes the two overhangs down to a radius of 21.85 mm,
+just outside the 21.80 mm boss. This removes about 0.33 mm³ per corner
+from the fixed pad. The released print files are unchanged. In the case
+the [original corners and brake pads](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html#view=mount&sample=37)
+reach 0.668 mm³ together. [Dressing the corners](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html#view=mount-trial&sample=42)
+leaves the same 0.325 mm³ brake interference as [Bow](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-bow-4dfd78ae4109.html#view=mount&sample=42).
+
+**Span, pin and rails.** Feed the four eyes [from below](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-span-329680e188e2.html#view=inner_l&sample=13&inside=1)
+one at a time. Support each foot under its rail, slide it 4.8 mm
+towards the centre and lean the eye inward. The [plain end enters](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-span-329680e188e2.html#view=pin&sample=28&inside=1)
+first. A 3.1 mm head cannot pass through a 2.15 mm eye. The [last
+pin check](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-span-329680e188e2.html#view=pin&sample=32)
+lists six additional pairs checked with both heads in place. The closing
+shot assumes the feet stay under the rails until the shield is backed.
+
+The player continues past failed checks to show the intended result.
+The gaps between samples, hand and tool access, heat forming, friction,
+deformation and retention under load remain unverified. Only the rigid
+trials have a dummy in the model. Tape and levelling card are omitted.
+No assembly or fit on a physical phone has been reported.
+
 ## Rebuild
 
 From the repository root use the [locked environment](../../../execution/README.md)
@@ -139,6 +194,9 @@ done
 ./execute.py --isolated "$d/paths.py" .execution/three-compare.json
 ./execute.py --isolated "$d/ramps.py" .execution/three-compare.json
 ./execute.py --isolated "$d/fit.py"
+for grip in bow glide span; do
+    ./evaluate_model.py "$d/${grip}_guide.py" --views none --compare all --summary --report ".execution/${grip}-assembly.json"
+done
 ./execute.py --isolated "$d/assembly.py"
 ./execute.py --isolated "$d/review.py"
 node "$d/control.mjs"

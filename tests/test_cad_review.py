@@ -43,6 +43,10 @@ def test_legacy_named_scene_escaping_and_egl_failure(monkeypatch):
     html, image, report = review.build(Path('legacy.py'), box, [(box, name, '#12ab34')], [], {})
     assert image is None and 'graphics unavailable' in report['warning']
     assert name.encode() not in html and b'<script src=' not in html
+    editor = html.split(b'id="sketch-editor">', 1)[1].split(b'</script>', 1)[0]
+    assert b'function portableCapture(' in editor and b'function openSketch(' in editor
+    assert b'\nimport ' not in editor and b'REVIEW_SKETCH' not in html
+    assert b'function setMeasuring(' in html and b'REVIEW_SELECTION' not in html
     assert payload(html)['scenes'][0]['parts'] == [dict(name=name, mesh=0, color='#12ab34')]
 
 
@@ -113,6 +117,174 @@ def test_actual_poses_and_cut_plane(moves_across, tmp_path, monkeypatch):
 def call(source, *options):
     return subprocess.run([sys.executable, str(REPO_ROOT/'evaluate_model.py'), str(source),
                            '--review', '--summary', *options], text=True, capture_output=True)
+
+
+def test_assembly_review_publication_and_source_change(tmp_path, monkeypatch):
+    """Same endpoints, different paths. Check the actual evaluator, pictures and links."""
+    monkeypatch.setenv('ENGINEERING_DATA', str(tmp_path/'execution'))
+    source = tmp_path/'latch.py'
+    source.write_text((REPO_ROOT/'examples/quarter_turn.py').read_text())
+
+    def evaluate(*options):
+        run = call(source, '--reuse', *options)
+        assert run.returncode == 0, run.stderr+run.stdout
+        summary = json.loads(run.stdout)
+        assert summary['ok']
+        return summary, payload(Path(summary['review']['path']).read_bytes())
+
+    plain, _ = evaluate()
+    assert 'quarter_turn.py' in plain['assembly']['note']
+    assert 'walkthrough' not in plain['review']
+    receipt = tmp_path/'answer.json'
+    summary, data = evaluate('--compare', 'all', '--report', str(receipt))
+    assert summary['assembly']['steps'] == {'key': 'passed'}
+    assert summary['assembly']['trials'] == {'key-trial': 'failed'}
+    assert summary['review']['scenes'] == ['key', 'key-trial']
+    assert summary['review']['walkthrough'] == dict(link='#play=all', steps=['key'])
+    assert data['walkthroughs'] == [['key']]
+    full_html = Path(summary['review']['path']).read_bytes()
+    player = (b'function assembleTimeline(', b'function assemblyMP4(', b'function videoControls(',
+              b'worker-src blob:', b'media-src blob:')
+    assert all(feature in full_html for feature in player)
+    assert 'poses' not in summary['inspections'][1]['check']
+    link = summary['inspections'][1]['check']['maximum_sampled_overlap']['link']
+    good, bad = [s['assembly'] for s in data['scenes']]
+    assert 'crossbar' in good['overview']
+    assert good['fade'] == 'fixed' and len(good['cues']) == len(good['moves']) == 2
+    assert good['finish_axes'][2][2] < 0 and 'underneath' in good['finish_note']
+    assert bad['poses'][0]['status'] == bad['poses'][-1]['status'] == 'passed'
+    assert bad['trial_of'] == 'key' and bad['moving'] == ['key'] and bad['fixed'] == ['plate']
+    peak = bad['maximum_sampled_overlap']
+    assert link == f"#view=key-trial&sample={peak['sample']}"
+    assert peak['overlap_mm3'] == pytest.approx(132)
+    hits = bad['poses'][peak['sample']]['hits']
+    assert len(hits) == 2  # both sides of the slot, at the actual obstructed pose
+    bounds = np.vstack([points(data, hit) for hit in hits])
+    assert np.abs(bounds[:, 1]).min() == pytest.approx(3.5)
+    assert np.abs(bounds[:, 2]).max() <= 2
+    assert len(good['frames']) > len(good['poses'])
+    assert good['frames'][-1] == bad['frames'][-1]
+    for guide, row in zip((good, bad), json.loads(receipt.read_text())['inspections'], strict=True):
+        for shown, recorded in zip(guide['poses'], row['evidence']['poses'], strict=True):
+            assert guide['frames'][shown['frame']] == recorded['delta']
+            assert shown['pairs'][0]['overlap_mm3'] == recorded['pairs'][0]['overlap_mm3']
+        if 'review_image' in summary:
+            stills = [p for p in guide['poses'] if p.get('still')]
+            assert len(stills) == 3 and stills[0]['frame'] == 0
+            assert all(b64decode(p['still']).startswith(b'\x89PNG') for p in stills)
+    partial, trial = evaluate('--compare', 'key-trial')
+    assert 'walkthroughs' not in trial and 'walkthrough' not in partial['review']
+    trial_html = Path(partial['review']['path']).read_bytes()
+    assert all(feature not in trial_html for feature in player)
+    assert partial['assembly']['steps'] == {'key': 'not_evaluated'}
+    assert partial['inspections'][0]['evidence_reused']
+    source.write_text(source.read_text().replace('box(20, 7, 10)', 'box(20, 4, 10)'))
+    changed, _ = evaluate('--compare', 'key')
+    assert not changed['inspections'][0]['evidence_reused']
+    assert changed['assembly']['steps'] == {'key': 'failed'}
+    assert changed['review']['revision'] != summary['review']['revision']
+    assert changed['review']['walkthrough']['steps'] == ['key']  # A failed path is still worth watching.
+
+
+def test_walkthrough_rejects_mixed_parts_and_missing_joins():
+    def step(name, meshes, trial_of=None):
+        return dict(name=name, parts=[dict(name=k, mesh=v) for k, v in meshes.items()],
+                    assembly=dict(steps=['sleeve', 'seat'], trial_of=trial_of))
+    a = step('sleeve', {'stem': 0, 'sleeve': 1})
+    b = step('seat', {'stem': 0, 'sleeve': 1, 'frame': 2})
+    other = step('seat-trial', {'stem': 0, 'sleeve': 3, 'frame': 2}, 'seat')
+    assert review._walkthroughs([a, other]) == []
+    assert review._walkthroughs([b, other, a]) == [['sleeve', 'seat']]
+    assert review._walkthroughs([step('sleeve', {'stem': 0, 'sleeve': 3}), b]) == []
+    assert review._walkthroughs([step('sleeve', {'collar': 1}), b]) == []
+
+
+def test_forming_after_insertion_requires_an_unchanged_receiver_and_a_clear_result(monkeypatch):
+    from assembly_geometry import Join, Move
+    from cad_inspection import AssemblyStep, assembly_inspections
+    from evaluate_model import _assembly_coverage
+    monkeypatch.setattr(review, '_shading', lambda *_: (None, 'unavailable'))
+
+    def kit(width, receiver=3):
+        body = cq.Assembly(name='kit')
+        body.add(cq.Workplane().box(width, 1, 1), name='pin')
+        body.add(cq.Workplane().box(1, 1, 1).translate((receiver, 0, 0)), name='ear')
+        body.add(cq.Workplane().box(1, 1, 1).translate((-5, 0, 0)), name='frame')
+        return Configuration.explicit(body, name='stock')
+
+    def steps(before, after):
+        view = View(Camera.named('top'))
+        move = Move((0, -4, 0), 2)
+        plan = dict(pin=AssemblyStep(Join('pin', 'ear', [move]), view, 'Slide', 'Insert',
+                                     as_inserted=before, forming='Form a second head.'),
+                    seat=AssemblyStep(Join('ear', 'frame', [move]), view, 'Fit', 'Fit to frame'))
+        return assembly_inspections(after, plan, title='Kit', assumptions='Heat untested.',
+                                    requirement=PairRequirement('Running fit', min_gap_mm=1))
+
+    with pytest.raises(ValueError, match='receiving parts'):
+        steps(kit(1, receiver=4), kit(2))['pin']()
+    with pytest.raises(ValueError, match='Form one loose part'):
+        steps(None, kit(2))
+    for width, status in [(2, 'passed'), (4, 'failed')]:
+        ready = kit(width)
+        checks = {k: recipe() for k, recipe in steps(kit(1), ready).items()}
+        retained = {k: (s.inspection, prepare(s.inspection), s) for k, s in checks.items()}
+        rows = [dict(name=k, guide=s.guide, evidence=s.answer.to_dict(), instruction=s.caption)
+                for k, s in checks.items()]
+        assert _assembly_coverage(rows)['steps']['pin'] == status
+        assert _inspection_summary(rows[0])['formed_fit'][0]['status'] == status
+        html, _, _ = review.build(Path('fixture.py'), ready.assembly(), [], rows, retained)
+        data = payload(html)
+        entry, result = data['scenes']
+        assert entry['assembly']['status'] == 'passed'
+        assert entry['assembly']['formed_mesh'] == next(p['mesh'] for p in result['parts'] if p['name'] == 'pin')
+        assert entry['assembly']['formed_mesh'] != next(p['mesh'] for p in entry['parts'] if p['name'] == 'pin')
+        assert ('walkthroughs' in data) == (status == 'passed')
+
+
+def test_assembly_steps_are_lazy_complete_and_keep_world_placements(monkeypatch):
+    from cad_inspection import AssemblyStep, assembly_inspections
+    from assembly_geometry import Join, Move
+    monkeypatch.setattr(review, '_shading', lambda *_: (None, 'unavailable'))
+    part = cq.Workplane().box(1, 1, 1)
+    kit = cq.Assembly(name='kit', loc=cq.Location((12, 0, 0)))
+    for i, name in enumerate(('post', 'washer', 'screw')):
+        kit.add(part, loc=cq.Location((i*3, 0, 0)), name=name)
+    config = Configuration.explicit(kit, name='ready')
+    view = View(Camera.named('top'), colors=(('post', '#123456'),))
+    def plan(v, *, assumptions='Clamped on the bench.', **options):
+        move = Move((0, -6, 0), 2)
+        steps = dict(join=AssemblyStep(Join('washer', 'screw', [move]), view, 'Slide', 'Start the washer'),
+                     fit=AssemblyStep(Join('screw', 'post', [move]), v, 'Fit', 'Bring both over', **options))
+        return assembly_inspections(config, steps, title='Kit', assumptions=assumptions,
+                                    requirement=PairRequirement('Running fit', min_gap_mm=1))
+    with pytest.raises(ValueError, match='complete'):
+        plan(View(view.camera, components=('washer',)))
+    with pytest.raises(ValueError, match='assumptions'):
+        plan(view, assumptions='')
+    with pytest.raises(ValueError, match='cue'):
+        plan(view, cues=('One', 'Two'))
+    with pytest.raises(ValueError, match='cue'):
+        plan(view, cues=(' ',))
+    with pytest.raises(ValueError, match='Fade'):
+        plan(view, fade='everything')
+    recipes = plan(view)
+    assert callable(recipes['join'])
+    step = recipes['fit']()
+    item = step.inspection
+    retained = {'fit': (item, prepare(item), step)}
+    data = payload(review.build(Path('fixture.py'), kit, [], [dict(name='fit')], retained)[0])
+    scene, = data['scenes']
+    guide = scene['assembly']
+    assert 'walkthroughs' not in data
+    assert guide['fixed'] == ['post'] and guide['moving'] == ['screw', 'washer']
+    assert guide['steps'] == ['join', 'fit'] and len(guide['poses'][0]['pairs']) == 2
+    for i, name in enumerate(('post', 'washer', 'screw')):
+        mesh = next(p for p in scene['parts'] if p['name'] == name)
+        center = points(data, mesh).mean(0)
+        assert center == pytest.approx((12+3*i, 0, 0))
+        if i:
+            assert np.asarray(guide['frames'][0]) @ [*center, 1] == pytest.approx((12+3*i, 6, 0))
 
 
 @pytest.mark.parametrize('bad', [(1,), (1, 1), (2, 1), (0, float('nan')), (False, 1), '12'])

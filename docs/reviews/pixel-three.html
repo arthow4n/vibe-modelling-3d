@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:">
 <link rel="icon" href="../workshop.svg">
 <title>Pixel 11 Pro XL · Three pocket grips</title>
 <meta name="description" content="Compare three rotating phone grips. Follow a middle finger from the USB edge, check failed starts in section and print all three on one PETG plate.">
@@ -32,7 +32,7 @@
   <section class="bench">
     <div class="stage">
       <div class="scene">
-        <canvas tabindex="0" aria-label="Use arrow keys or drag to turn. Tap to mark a surface." hidden></canvas>
+        <canvas tabindex="0" aria-label="Use arrow keys or drag to turn. Choose Mark to select a surface." hidden></canvas>
         <img id="poster" src="../images/three/glide.webp" alt="The flat Glide hoop on the lower half of the phone case">
         <div id="pin" hidden></div>
         <div id="tools" class="tools" hidden>
@@ -57,6 +57,13 @@
         <a data-key="mount" href="#mount">Mount</a>
         <a data-key="build" href="#build">Assemble</a>
       </nav>
+      <div id="walks" role="group" aria-label="Assembly walkthroughs">
+        <strong>Play assembly</strong>
+        <a data-case="bow" href="pixel-bow-4dfd78ae4109.html#play=all">Bow</a>
+        <a data-case="glide" href="pixel-glide-23c9e596ca3b.html#play=all">Glide</a>
+        <a data-case="span" href="pixel-span-329680e188e2.html#play=all">Span</a>
+        <a id="trialTour" hidden>Trial</a>
+      </div>
       <div id="controls" hidden>
         <div id="scenario">
           <label for="path" id="scenarioName">Start</label>
@@ -88,6 +95,7 @@
 <section id="evidence">
   <small>USB first · Camera deeper in the pocket</small>
   <h2>Where does the finger land?</h2>
+  <p>To suggest a change, choose <b>Mark</b> and tap a surface. Or choose <b>Draw</b>, circle the spot and add numbered notes. <b>Copy for chat</b> includes the view. In a walkthrough, <b>Draw</b> pauses on the current step.</p>
   <p>Start fully folded. Choose <a href="#pickup&amp;v=glide&amp;path=diagonal">a diagonal approach</a> or <a href="#pickup&amp;v=span&amp;path=crosswise">a blocked one</a>. Step through first contact. The same visible skin drives the contact calculation. The examples prescribe the direction, assume the phone stays put and omit fabric pressure.</p>
   <div class="sequence">
     <figure>
@@ -135,6 +143,7 @@
       <h2>Print the three trials</h2>
       <p>Keep all 17 parts together as supplied. Use a 0.4 mm nozzle, 0.20 mm layers, four walls, solid infill and supports off. The Orca estimate is 91.55 g and 2 h 48 min.</p>
       <p>Cut straight 1.75 mm PETG filament. Use 42 mm each for <a href="#build&amp;v=bow">Bow</a> and <a href="#build&amp;v=glide">Glide</a>. Use 47 mm for <a href="#build&amp;v=span">Span</a>, then form both heads. Back each frame on a rigid dummy. Keep real phones out of the trials.</p>
+      <p>Play the rigid trials for <a id="bowTrial" href="pixel-bow-4dfd78ae4109.html#play=all&amp;start=trial-hoop">Bow</a>, <a id="glideTrial" href="pixel-glide-23c9e596ca3b.html#play=all&amp;start=trial-hoop">Glide</a> or <a id="spanTrial" href="pixel-span-329680e188e2.html#play=all&amp;start=trial-inner_l">Span</a>. On Glide, dry fit the bare carrier first. Two thin pad corners can catch before the flange seats.</p>
       <div class="jobs"><a href="https://raw.githubusercontent.com/arthow4n/vibe-modelling-3d/master/model/pixel_three/compare.step">Comparison STEP ↓</a><a href="https://raw.githubusercontent.com/arthow4n/vibe-modelling-3d/master/model/pixel_three/compare.stl">STL ↓</a></div>
       <p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/README.md#individual-jobs">Individual jobs and full TPU cases</a></p>
       <p class="note">Use a weighted dummy over padding. Stop if a pin drifts, a rail cracks or a corner lifts. No suspension or impact rating.</p>

@@ -141,6 +141,14 @@ function start(mesh,baseline,data){
       else a.removeAttribute('aria-current')
     }
     $('steps').hidden=page==='compare'
+    for(const a of $('walks').querySelectorAll('a[data-case]')){
+      const key=a.dataset.case
+      a.hidden=page!=='compare'&&key!==v
+      a.textContent=label(key)+(page==='compare'?'':' case')
+    }
+    $('trialTour').hidden=page==='compare'
+    $('trialTour').href=$(v+'Trial').href
+    $('trialTour').setAttribute('aria-label','Play the '+label(v)+' rigid trial assembly')
     $('scenario').hidden=!items.length
     $('scenarioName').textContent=picking(page)?'Start':page==='mount'?'Gauge':'Posture'
     $('path').replaceChildren(...items.map(([k,text])=>new Option(text,k,false,k===path)))

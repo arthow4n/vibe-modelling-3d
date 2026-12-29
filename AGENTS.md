@@ -37,6 +37,12 @@ putting away. Who supports each piece when the hands move? A trick grip
 or an unwanted need for a countertop can [rule out a concept](model/sink_kit/README.md)
 immediately. A clear path alone says little about purchase or effort.
 
+For **separate physical parts**, work through first assembly while the
+layout can change. Start loose. What holds each part, what goes in first,
+and what could block it halfway? [Check and show the route](cad_inspection/README.md#assembly-from-loose-parts)
+with the parts already installed. Share the walkthrough and link the
+tricky moment. Say what still depends on access, flex or a real print.
+
 Before a long investigation, decide what result would change the product.
 Try the cheaper check first. Use [mechanics](physical_analysis/README.md#design-backwards-from-a-press)
 when the input and reaction matter. Act on the result. If the remaining
@@ -54,6 +60,13 @@ From the repository root, use the locked environment and managed commands.
 
 Open the [images](cad_inspection/README.md#review-in-chat) yourself. Look at
 the finished object in one colour. Can someone find the control unaided?
+
+For [sketch feedback](cad_inspection/README.md#receive-a-sketch), view the
+image or pass the paste to `node cad_inspection/read-sketch.mjs` on stdin.
+Read each numbered note with its marks, including what should stay unchanged.
+Treat the surfaces under a proposed outline as location clues. Check the
+named part in the matching pose before editing. A sketch can suggest a
+change without establishing how a print performed.
 
 Use `uv sync --locked` or `uv run --locked` for direct package work. Commit
 `pyproject.toml` and `uv.lock` together for dependency changes. Keep OrcaSlicer

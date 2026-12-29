@@ -34,6 +34,8 @@ small,.eyebrow,dt{font-weight:700;font-size:.74rem;letter-spacing:.085em;text-tr
 .viewer canvas:active{cursor:grabbing}
 .viewer{aspect-ratio:1.46}
 .tools{gap:5px;flex-wrap:nowrap}
+#sketch{display:inline-flex;align-items:center;gap:5px;background:#075e53;color:white;font-size:.9rem;min-height:44px}
+#sketch svg{width:18px;height:18px}
 .tools button{min-width:42px;padding:8px 11px;font-size:1.05rem}
 figcaption{font-size:.86rem;padding:10px 0}
 .choices,nav,.inline{justify-content:flex-start;gap:7px}

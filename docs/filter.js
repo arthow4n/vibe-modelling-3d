@@ -1,3 +1,17 @@
+// The case and trial thumbnails launch different assemblies. Keep the
+// title and Open review on the selected build, including after Back.
+for (const card of document.querySelectorAll('#archive article')) {
+  if (!card.querySelector('.still[href*="#play=all&start="]')) continue
+  const links = card.querySelectorAll('h3 a, a.open')
+  function followSelection() {
+    const chosen = card.querySelector('input:checked + label + a.still')
+    if (chosen) for (const link of links) link.href = chosen.getAttribute('href')
+  }
+  card.addEventListener('change',followSelection)
+  window.addEventListener('pageshow',followSelection)
+  followSelection()
+}
+
 const search = document.querySelector('#filter')
 const category = document.querySelector('.tools select')
 const groups = [...document.querySelectorAll('.family')]

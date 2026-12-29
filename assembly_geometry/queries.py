@@ -96,6 +96,13 @@ def check_pair(first_shape, second_shape, requirement, *, first='first', second=
     Declaration errors raise. Kernel/numerical failures return inconclusive.
     Overlap criteria require only solids on each side. Gap checks also allow faces.
     """
+    result, _ = _measure_pair(first_shape, second_shape, requirement,
+                              first=first, second=second, configuration=configuration)
+    return result
+
+
+def _measure_pair(first_shape, second_shape, requirement, *, first, second, configuration):
+    """Keep the native common solid for diagnostics without repeating the Boolean."""
     if not isinstance(requirement, PairRequirement):
         raise TypeError('Expected PairRequirement')
     a, b = geometry(first_shape), geometry(second_shape)
@@ -104,14 +111,14 @@ def check_pair(first_shape, second_shape, requirement, *, first='first', second=
     context = dict(first=first, second=second, configuration=configuration, requirement=requirement)
     if a.isNull() or b.isNull():
         return PairResult(**context, calculation_completed=False, status='inconclusive',
-                          error='Null input geometry')
+                          error='Null input geometry'), None
     left, right = tuple(members(a)), tuple(members(b))
     if need_volume and (not left or not right or any(s.ShapeType() != 'Solid' for s in left+right)):
         raise ValueError('Overlap-volume criteria require solids on both sides, without loose geometry')
     try:
         if not a.isValid() or not b.isValid():
             raise ValueError('Invalid input geometry')
-        volume, gap, witness = None, None, None
+        volume = gap = witness = common = None
         if need_volume:
             common = _material(left).intersect(_material(right))
             if not common.isValid():
@@ -126,10 +133,10 @@ def check_pair(first_shape, second_shape, requirement, *, first='first', second=
             value is None or measured >= value for measured, value in (
                 (volume, requirement.min_overlap_mm3), (gap, requirement.min_gap_mm)))
         return PairResult(**context, calculation_completed=True, status='passed' if passed else 'failed',
-                          overlap_mm3=volume, gap_mm=gap, closest_points_mm=witness)
+                          overlap_mm3=volume, gap_mm=gap, closest_points_mm=witness), common
     except Exception as exc:
         return PairResult(**context, calculation_completed=False, status='inconclusive',
-                          error=f'{type(exc).__name__}: {exc}')
+                          error=f'{type(exc).__name__}: {exc}'), None
 
 
 @dataclass(frozen=True)

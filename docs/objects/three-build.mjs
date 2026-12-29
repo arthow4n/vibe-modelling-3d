@@ -24,6 +24,7 @@ const arch=[
 export function instructions(type){
   const seq=type==='span'?[...arch]:[...loops]
   if(type==='glide'){
+    seq[0]=['Carrier','Dry fit the bare carrier first. Two thin corners of the fixed pad can catch. If needed, file just those overhangs flush with the round boss. Leave the flange, ramps and frame intact.']
     seq[1]=['Hoop','Face the ramps towards USB. Lower both little followers onto their low ends. The fixed centre pad comes through the loop.']
     seq[2]=['Axle','At the USB end of the slots, pass 42 mm of straight 1.75 mm PETG filament through the first cheek, the loop and the far cheek. Centre it.']
     seq[3]=['Slide','Push the outer curve away. Both heels should climb together. The pin can travel 3.6 mm. Check the pin returns as you close. Try a light draw towards the free end if it sticks.']

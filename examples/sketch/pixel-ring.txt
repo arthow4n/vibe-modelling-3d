@@ -1,0 +1,14 @@
+Sketch on Pixel 11 Pro XL case with a detachable rotating finger ring
+Press in and sweep right · 1.0 mm press · release dial · one colour
+1. Red (2 marks · centre) — Slim the fixed guard towards this arc. Keep the notch protected.
+2. Blue (1 mark · top) — Keep the ring opening and hinge as they are.
+3. Purple (1 mark · bottom · Arrow right) — Could the dial release with just this short thumb sweep to the right?
+
+Under the marks · approximate surface XYZ
+1. Loop centre · left over fixed cover ≈ (-18.9, 1.3, 1.8) mm / Line midpoint · bottom over socket ≈ (-2, -19.3, 0) mm
+2. Dot · top over loop ≈ (12.2, 3.2, 23.8) mm
+3. Tail · bottom over release dial ≈ (-3, -26.1, -0.7) mm → Tip · bottom right over release dial ≈ (16.2, -20.7, 0.4) mm
+Use the notes to decide what to change. Check dimensions in CAD.
+View · pixel-grip.html#remove&detail=1&plain=1
+View the sketch locally with node cad_inspection/read-sketch.mjs (paste this text on stdin)
+https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html#remove&detail=1&plain=1&sketch=1zeJxFUrGymzAQ_BWN6hNPJySE3KRImTIl4wIbxZDBiAEcnieTf88KexIKnU467e7d0vyW-9BtvTyVdSDZx-HWb0isI3lJn3GVp6bRpKms66JmKq0tvDufSY7tMz1Qqkmu2zCO8iSL4mO4t7e4fszDZxw_5rEdJtWlfSr2eJklyfQrLuu1neSJi8qAIz4jGJQu2ARTky4Cs3bEILinLgJVGa-N81aXf6hp5PdxuIutj-IHKDpxe7RLJ7a0I6w4H1bRLtdCfItxPsqmtF17MS9pi9ctdoUktGMMMfu8GE-upsqR1eQtcaBak7JUe1IGISDRVFeknCHvSFVMDnd4USLzmjgHi2oEbNm_Yom8yq-Ru3A8UBZnmKECvQp4idWSKXEYMr_yEGOP0goVjqmqARQILMpU5HNlXrkkiC8rAoHz53dHNaMhCz4oZVdl7cxHjxQ8MQCgg8uDkS1QyWhIwNW7Pfb80qVzHwx6aM8TKnMsLVxv5L_BLsN0E2mOU47t1Ikemyja7EJ8woX4f9ZBQw6_AL6mx9gdCN3QjmKJY2zXKPZh68XPx7q9TFz7tOTt434R635wpjctftAvQOYD2WGmRsMtzgOGFww7lbV5EocBDBdVMGd8fwF578CX

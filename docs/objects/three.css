@@ -17,6 +17,10 @@ h1{font-size:clamp(2rem,4vw,3.8rem);margin-block:5px 0}
 .guide nav{margin:0 0 15px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
 .guide nav a{grid-column:span 3;padding:7px 4px;min-height:38px}
 .guide nav a:nth-child(n+5){grid-column:span 4}
+#walks{display:flex;align-items:center;gap:4px;padding-inline:12px 4px;margin-bottom:12px;background:#e4efea;border-radius:10px;font-size:.92rem;color:var(--accent)}
+#walks strong{margin-right:auto;white-space:nowrap;letter-spacing:-.02em}
+#walks strong::before{content:"";display:inline-block;border:.38em solid transparent;border-left:.58em solid currentColor;vertical-align:-.03em}
+#walks a{display:grid;place-items:center;min-height:44px;padding-inline:9px;font-weight:650}
 #controls:not([hidden]){margin:0}
 #scenario,.move,.switches,#nudge{display:flex;align-items:center;gap:8px}
 #scenario{margin:12px 0}
@@ -68,6 +72,7 @@ thead{background:#e8efeb}
   .bench{display:flex;flex-direction:column;gap:0;max-width:640px;margin:auto}
   .guide{display:contents}
   .guide nav{order:-1;display:flex;margin-bottom:10px;gap:4px}
+  #walks{order:-1;margin-bottom:8px}
   .guide nav a{font-size:.83rem;padding:5px}
   #products{margin-bottom:10px}
   .stage{position:static;width:100%}
@@ -87,12 +92,16 @@ thead{background:#e8efeb}
 }
 @media(max-width:600px){
   body{padding-inline:14px}
+  .bench .under{flex-wrap:wrap;gap:4px}
+  .bench .under #hint{flex:1 0 100%;text-align:center;white-space:pre-line;text-wrap:balance;padding-top:4px}
   header{gap:5px;font-size:.79rem}
   .status{font-size:.74rem;letter-spacing:0;padding:4px 6px}
   .mast p{font-size:.89rem}
   #products{gap:6px}
   #products a{font-size:.93rem;gap:4px;padding:5px 3px 6px}
   #products b{font-size:.7rem}
+  #walks{padding-inline:8px 3px;font-size:.85rem}
+  #walks a{padding-inline:6px}
   .guide nav a{flex-basis:21%;padding-inline:3px}
   label,.actions button{font-size:.84rem}
   #path{font-size:1rem;padding:5px}

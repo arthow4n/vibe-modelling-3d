@@ -1,6 +1,6 @@
 # Three pocket grips for the Pixel 11 Pro XL
 
-**[Print the PETG comparison plate](compare.step)** · [Same plate in STL](compare.stl) · [Assembly](#assemble-the-three-samples) · [Individual jobs](#individual-jobs) · [Q2C paths and rebuild](notes/build.md) · [Measured comparison](notes/design.md)
+**[Print the PETG comparison plate](compare.step)** · [Same plate in STL](compare.stl) · [Play assembly](#play-the-assembly) · [Assembly](#assemble-the-three-samples) · [Individual jobs](#individual-jobs) · [Q2C paths and rebuild](notes/build.md) · [Measured comparison](notes/design.md)
 
 [**Turn all four cases**](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare) · [Side profiles](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare&look=side) · [Cut through a contact](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=glide&at=16)
 
@@ -39,9 +39,10 @@ accept that direction directly. [Compare the starts and load paths](notes/design
 | Glide | [Turn and fold](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=glide) | [Diagonal](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=glide&path=diagonal) | [Turn and retry](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=glide&path=sweep&at=37&look=rear) | [Assemble](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#build&v=glide) | [Hold for a photo](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#hold&v=glide&at=20&look=landscape) |
 | Span | [Turn and fold](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=span) | [Reversed](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=span&path=reverse) | [Turn against a shoulder](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=span&path=skew&at=20) | [Assemble](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#build&v=span) | [Studs and rails](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#joint&v=span) |
 
-Choose **Contact** at any pickup step to see the same visible finger in
-section. Tap a surface in 3D and choose **Copy for chat** to share a view.
+Choose **Contact** at any pickup step to see the finger in section.
 The movement is calculated for a chosen path with the phone stationary.
+Use **Draw** to circle where the finger catches. In 3D you can also
+choose **Mark** and tap a surface. **Copy for chat** shares that view.
 
 Span shows why a touch by itself is insufficient. Compare [a second
 finger catching the link](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=span&path=drift&at=40)
@@ -59,6 +60,27 @@ then [the neighbours](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel
 and [the case edges](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=glide&path=pull&at=80&look=tips).
 [The force check](notes/design.md#pulling-towards-usb) shows where this
 reach depends on backing from the leg or friction at the swivel.
+
+## Play the assembly
+
+| Grip | Full TPU case | Rigid PETG trial | Check a pose |
+| --- | --- | --- | --- |
+| Bow | [Play case](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-bow-4dfd78ae4109.html#play=all) | [Play trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-bow-4dfd78ae4109.html#play=all&start=trial-hoop) | [Inspect steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-bow-4dfd78ae4109.html) |
+| Glide | [Play case](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html#play=all) | [Play trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html#play=all&start=trial-hoop) | [Inspect steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html) |
+| Span | [Play case](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-span-329680e188e2.html#play=all) | [Play trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-span-329680e188e2.html#play=all&start=trial-inner_l) | [Inspect steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-span-329680e188e2.html) |
+
+Start with loose parts. Tap the model to pause. **Inspect step** opens
+the measurement at that stage. Choose **Compare** on the guard or Glide
+carrier to see the other approach. Switch between the case and the trial
+in the step view. **Video** makes a silent, captioned MP4 in browsers
+with a suitable encoder. **Draw** freezes a pose for notes. Use **New
+note** for the next change, then **Copy for chat**.
+
+The red patches are rigid CAD overlaps. Later steps assume the parts can
+get past them. The case needs flex at the screen lip and camera window.
+Bow and Glide also depend on give at three brake pads. Glide's rigid
+trial shows a small manual cleanup of the carrier described below.
+[Inspect the checks and limits](notes/build.md#assembly-checks).
 
 ## Start with one plate
 
@@ -89,6 +111,11 @@ offcut through each part separately. Stop if it jams. A short loose strand
 is much easier to clear before assembly. Keep heat, cutting tools and the
 test frames away from the phone.
 
+For Bow and Glide the snapshots below the **Assemble** tab show the
+hoop flat for pinning. In the walkthroughs the hoop is upright for
+pinning and entry. Either way, use the same end of the slots on Glide
+and centre both pin ends before mounting.
+
 ### 1 · Bow
 
 1. Set the carrier on its broad flange. Put the shorter end of the central
@@ -98,6 +125,15 @@ test frames away from the phone.
    both ends just inside the rim. Check that the loop swings past upright.
 
 ### 2 · Glide
+
+**Dry fit the bare carrier first.** On the USB side of the fixed pad,
+two thin corners overhang the round boss. They catch the rigid frame
+before the flange seats, even though they clear at the end. If they
+catch, remove the carrier and file only the two overhangs flush with
+the curved side of the boss. Leave the round bearing, flange, ramps
+and frame intact. Remove debris and try again. Stop if it still binds.
+The trial walkthrough assumes this cleanup. The case walkthrough shows
+the original corners. Both let you compare the other fit.
 
 1. Run the scrap filament along the full length of both slots. Clear
    strands under the roofs. Face the two ramps towards you. Place the
@@ -175,8 +211,10 @@ grip parts. Move those same parts to the complete TPU case after testing.
 
 The case jobs start on the exterior, and the separate guard starts on its
 foot. Use the [flexible case settings](../pixel_grip/profiles/tpu.json)
-as a starting point. Insert the trim from inside. Its wide foot seats in
-the camera recess. Fit the grip as above. Inspect the glass-facing side for
+as a starting point. From inside, ease the flexible screen lip aside.
+Start one curved end of the guard and roll the bead through the camera
+window. Stop if the foot will not sit flat in the recess. The model
+cannot tell how much force this takes. Fit the grip as above. Inspect the glass-facing side for
 grit, rough edges, lifted corners and proud parts. Install a dummy first.
 Fit a phone only after checking retention on the flexible print. Ease in the
 button side first and stretch the opposite corners over. To remove, peel

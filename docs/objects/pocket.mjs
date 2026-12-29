@@ -46,19 +46,20 @@ export function scenes(meshes){
   return function scene({key,at,angle=180,variant=0,side=false,plain=false}){
     if(key==='inside'){
       const state={fold:0,angle:180}
-      const count=[1,2,3,4,5,5,5][at]
+      const count=[1,2,3,4,5,5,5,3][at]
       const parts=['disk','band','pin','rocker','foot'].slice(0,count).map(n=>part(n,state,plain))
       if(at===1)parts[1].shift=[0,0,6]
-      if(at===2)parts[2].shift=[17,0,0]
+      if(at===2)parts[2].shift=[-17,0,0]
+      if(at===7)for(const p of parts)p.shift=[0,0,-14]
       if(at===3)parts[3].shift=[0,0,-12]
       if(at===4)parts[4].shift=[0,0,-10]
-      if(at>=5)parts.push(part('trial',state,plain),part('sheet',state,plain))
-      if(at>=5)parts.at(-2).shift=axis
+      if(at>=3)parts.push({...part('trial',state,plain),shift:axis})
+      if(at===5||at===6)parts.push(part('sheet',state,plain))
       if(at===5)parts.at(-1).shift=[0,0,-8]
-      const behind=at>=3&&at<=5
+      const behind=at>=3&&at!==6
       const eye=behind?(side?[.96,.28,-.38]:[.25,.78,-1])
         :side?[.96,-.3,.24]:at===2?[.3,-.67,.85]:[.34,-.56,1]
-      return frame(parts,eye,[at===2?10:0,axis[1],0],at>=5?111:93)
+      return frame(parts,eye,[at===2?-10:0,axis[1],0],at>=3?111:93)
     }
     if(key==='pickup'||key==='hold'){
       const picking=key==='pickup'

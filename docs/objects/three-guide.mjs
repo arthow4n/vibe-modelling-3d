@@ -16,6 +16,7 @@ const spanLabels={diagonal:'Hand and arch at 22°',skew:'Shoulder at +50° · tu
   opposite:'Shoulder at −50° · turns',reverse:'Reversed · opens',long:'Extra space · full travel',
   rub:'Across 90° · turn and retry',offset:'2.5 mm right · recentre',drift:'2.5 mm right · blocked'}
 const namesForHold={right:'Adjust · right hand',left:'Adjust · left hand',brace:'Four fingers braced',edge:'Index on sloping edge'}
+const comparisonPoses=[['Folded',0],['Part open',32],['Deployed',100]]
 export const blocked=(v,path)=>path==='high'||path==='crosswise'||path==='reverse'&&v!=='span'||path==='level'&&v!=='bow'
 export function menu(page,v,data){
   if(picking(page)){
@@ -52,7 +53,7 @@ export function controls(page,v,path,data){
     if(page==='pickup'&&path==='pull')views.tips='Fingertips'
     return {start:path==='pull'?poses.findIndex(p=>p.pads):path==='rub'?poses.findIndex(p=>p.shear):at,slider:'Reach',step:1,end,buttons,views}
   }
-  if(page==='compare')return {start:0,turn,buttons:[['Folded',0],['Part open',32],['Deployed',100]],views:{rear:'Rear faces',side:'Profiles'}}
+  if(page==='compare')return {start:0,turn,buttons:comparisonPoses,views:{rear:'Rear faces',side:'Profiles'}}
   if(page==='hold')return {start:0,buttons:[],...(['right','left'].includes(path)?{
     slider:'Adjust',step:1,end:20,buttons:[['Read',0],['Turn',10],['Photo',20]]}:{}),
     views:{rear:'Back',screen:'Screen',landscape:'Landscape',side:'Edge',whole:'Whole hand'}}
@@ -167,7 +168,7 @@ export function guide(s,shot,data){
   const p=shot.state
   const span=v==='span',name=label(v)
   const height=(level(v)+10).toFixed(2)
-  let title,text,note,read='',hint='Drag to turn · Tap to mark a surface'
+  let title,text,note,read='',hint='Drag to turn'
   if(picking(page)){
     const r=data[v][path]
     ;[title,text,note]=pickupText(s,p,r.at)
@@ -189,7 +190,7 @@ export function guide(s,shot,data){
     title='Four grips at one scale'
     text=(look==='side'?'Top to bottom':'Left to right')+' — broad plate, Bow, Glide, Span. Turn and fold all four together.'
     note='The broad plate is thinnest. Bow uses the least material above the case. Glide has the lowest profile of the three new designs.'
-    hint='Plate 14.76 · Bow 17.70 · Glide 16.10 · Span 17.75 mm'
+    hint='Folded thickness in mm\nPlate 14.76 · Bow 17.70 · Glide 16.10 · Span 17.75'
   }else if(page==='mount'){
     const mm=x=>Number.isFinite(x)?(x>=0?'+':'')+x.toFixed(1)+' mm':'no supporting area'
     title=shot.fit.all.margin>0?'Centre inside the supports':'The face can rock'
@@ -210,9 +211,12 @@ export function guide(s,shot,data){
     title=(at+1)+' / '+list.length+' · '+list[at][0]
     text=list[at][1]
     note=at===list.length-1?'Keep the dummy for pulling and turning. Allow '+(span?16:4)+' mm from USB to the trial frame. Fill that step with 3.4 mm of card.':
-      'Assembly snapshots for the rigid trial. Check the bores with a scrap of filament first.'
+      'Rigid trial snapshots. Check the bores with scrap first. '+(span?
+        'Play Trial to follow each stud under its rail.':'These views show the flat pinning option. Play Trial to see the pin go in with the hoop upright.')
   }
-  const caption=(page==='compare'?'Comparison':name+' · '+pages[page])+
-    (picking(page)?' · '+path:'')+' · '+(read||title)+(angle?' · '+angle+'°':'')
+  const scenario=menu(page,v,data).find(([key])=>key===path)?.[1]
+  const comparison=page==='compare' && comparisonPoses.find(([,value])=>value===at)?.[0]
+  const caption=[comparison?'Broad plate, Bow, Glide and Span':name+' · '+pages[page],
+    scenario,comparison||read||title,angle?'Swivel '+angle+'°':''].filter(Boolean).join(' · ')
   return {title,text,note,hint,caption,read}
 }

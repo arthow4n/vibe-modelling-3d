@@ -19,6 +19,8 @@ header strong{display:flex;align-items:center;gap:9px;letter-spacing:-.02em;font
 nav{gap:21px;justify-content:start}
 a{color:var(--teal);text-underline-offset:.2em}
 nav a,.open,h3 a,h4 a{text-decoration:none;font-weight:650}
+.sketch{display:inline-flex;gap:7px;align-items:center;padding:11px 15px;border-radius:12px;background:var(--teal);color:white;font-weight:650;text-decoration:none}
+.sketch:hover{color:white;background:#093f39;text-decoration:none}
 a:hover{text-decoration:underline;color:#9e3b18}
 :focus-visible,figure input:focus-visible+label{outline:3px solid #bc541a;outline-offset:3px}
 h1,h2,h3,h4,p,dl,dd,ul{margin:0}
@@ -107,7 +109,8 @@ footer{border-top:1px solid var(--line);margin:40px 0}
   #jump{gap:6px 13px}
   #reviews article{display:flex;gap:7px}
   .hero{aspect-ratio:1.34;height:auto}
-  header{padding:12px 0 6px;gap:1px}
+  header{padding:12px 0 6px;gap:4px}
+  header nav{order:1;width:100%}
   header nav{gap:17px}
   header nav a{padding:9px 0}
   #reviews{margin-top:18px}
@@ -123,19 +126,20 @@ footer{border-top:1px solid var(--line);margin:40px 0}
 <header>
   <strong><img src="workshop.svg" width="25" height="27" alt="">Vibe modelling</strong>
   <nav><a href="#models">Models &amp; files</a><a href="#archive">More reviews</a><a href="https://github.com/arthow4n/vibe-modelling-3d">GitHub</a></nav>
+  <a class="sketch" href="sketch.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l5-1L21 7l-4-4L5 15z M14 6l4 4 M5 15l4 4"/></svg>Sketch an idea</a>
 </header>
 <main>
 <section id="reviews">
   <div class="intro">
     <h1>3D printing projects</h1>
-    <p>Explore unprinted prototypes. Rotate a model or tap a surface and choose <strong>Copy for chat</strong> to share your view.</p>
+    <p>Drag to rotate a model. Choose <strong>Mark</strong> for a point or <strong>Draw</strong> to sketch on the view. Use <strong>Copy for chat</strong> to share it.</p>
   </div>
   <nav id="jump" aria-label="Current prototypes"><!-- shortcuts --><!-- /shortcuts --></nav>
   <div id="notes"><!-- bench --><!-- /bench --></div>
   <div class="board"><!-- reviews --><a href="https://github.com/arthow4n/vibe-modelling-3d#on-the-bench">Current work and 3D reviews</a><!-- /reviews --></div>
 </section>
 <section id="archive">
-  <h2>Alternative designs, failures and simulations</h2>
+  <h2>More reviews and assembly guides</h2>
   <div class="board"><!-- archive --><!-- /archive --></div>
 </section>
 <section id="models">

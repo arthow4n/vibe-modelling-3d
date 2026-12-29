@@ -32,7 +32,7 @@ in a separate process. If EGL fails, check `review.warning` and use the drawings
 No browser, server or additional service is needed to generate the review.
 
 * Open the local HTML in a current browser with WebGL 2. It contains the
-  display meshes and any drawings, requires no network and saves no state.
+  display meshes, drawings and sketch editor and requires no network.
   If 3D is unavailable it can still show embedded images. GitHub may show raw HTML.
 * Drag to orbit, pan with Shift-drag or two fingers, pinch or scroll to zoom.
   **Only** isolates and frames a part. **Show all** fits all parts.
@@ -45,10 +45,15 @@ No browser, server or additional service is needed to generate the review.
   on the visible cut faces. Try **End of stroke**. The marker needs stencil
   support, uses display triangles and can miss contact outside this plane.
   Use the reported volume for the complete parts.
-* Tap a surface or **Measure** between two points. **Copy for chat** identifies
+* Choose **Mark / measure** and tap a surface. Tap a second point for
+  distance. The viewer returns to browsing when you finish the pair or
+  copy the point. **Clear** removes the points. **Copy for chat** identifies
   this review, view, part, sampled position and approximate world coordinates.
   Recheck on native geometry before editing. A point on a section can be
   inside the original solid. Distances are straight chords on a display mesh.
+* Choose **Draw** to [share a sketch](#share-a-sketch) of this pose.
+  The snapshot includes your measurement and any cutaway. A saved HTML
+  file copies a fragment you can reopen with the same file.
 * Try **Open by hand**. Drag through the actual CAD sections to follow the
   pink gauge and the spring. Each position has its own check against the
   uncut body. The last positions deliberately show an impossible grip.
@@ -59,7 +64,7 @@ No browser, server or additional service is needed to generate the review.
   world poses. Try the same lift across the three lock positions above. A
   failed lift means the bolt obstructs the loop. There is no contact response
   or force prediction. Read `check.status` separately from image `ok`.
-  For this rigid replay **Drawing** returns to the fixed selected sample.
+  For this rigid replay **Sheet** returns to the fixed selected sample.
   For a planar section or motion across a cut plane the browser opens
   the drawing. Choose **3D model** to explore the uncut parts. A link
   to a specific motion sample opens the 3D view when available.
@@ -69,6 +74,235 @@ or legacy `show_object` calls. Use distinct names. Six-digit hex colors carry
 through, surfaces are opaque. A selected `result` excludes other shown objects.
 Named inspections use the specified components, cameras and colors. They may
 show different assemblies entirely. Review files are never manufacturing inputs.
+
+## Assembly from loose parts
+
+**Can the last part get in?** Try the [quarter-turn key](../examples/quarter_turn.py).
+It fits under the plate. Lower it crosswise and it collides with both
+sides of the slot. Align it, lower it, then turn.
+
+```sh
+./evaluate_model.py examples/quarter_turn.py --compare all --summary
+./evaluate_model.py model/double_ended_connector/assembly_guide.py --compare seat --compare seat-trial --summary
+```
+
+1. Make a [named configuration](../assembly_geometry/README.md#from-loose-parts-to-a-fitted-assembly)
+   of the intended fit. Include the pin, fasteners and parts installed
+   earlier. Keep the print layout separate. For a rough design try the
+   tightest join first. Use a simple section or sequence for a trivial
+   drop-in. Keep the same physical explanation even for a hand check.
+2. Describe each pickup and installation **forward**, starting clear of
+   the other unit. Each `Join` takes everything already attached to the
+   named part. Give the camera a view across the travel. Say which way
+   up, how to hold the work, and what signals a correct seat or a jam.
+   The [connector](../model/double_ended_connector/assembly_guide.py)
+   carries a stem and sleeve together. Its thread moves turn and advance
+   at the same time. The key uses two successive moves.
+
+```python
+# Given the key example's locked configuration, drop, turn and view
+from assembly_geometry import Join, PairRequirement
+from cad_inspection import AssemblyStep, assembly_inspections
+
+step = AssemblyStep(Join('key', 'plate', (drop, turn)), view, 'Insert and turn',
+                    'Align with the slot. Lower fully, then turn 90°.')
+inspections = assembly_inspections(locked, {'key': step}, title='Quarter-turn latch',
+    assumptions='Hold the plate clear of the bench. Retention untested.',
+    requirement=PairRequirement('Allow touch at the slot', max_overlap_mm3=0))
+```
+
+3. Use `--compare <step>` as you design. Try a different order or
+   approach with `trial_of='<step>'` on a second plan. Merge the returned
+   recipes with the main ones. Only that alternative join runs, named
+   `<step>-trial`. It assumes its own preceding placements. Finish with
+   `--compare all --summary`. Read `assembly.steps`, `assembly.trials` and
+   each `check`. A successful command can report a failed path. A later
+   step assumes the preceding joins can actually be made. Add
+   `--report /path/to/answer.json` for every pair, pose and probe.
+4. Watch **Play all** on a narrow screen before handoff. A complete
+   plan gets a continuous walkthrough in the same HTML, with the link
+   in `review.walkthrough.link` (`#play=all`). It lays out the parts,
+   follows each join in assembly order and shows the target at the end.
+   Rejected trials stay in the manual comparison. A failed check gets
+   a closer look. Playback continues **assuming that step can be made**.
+   Tap to pause, change speed or scrub across the whole build. Use
+   **Inspect step** to take over, then **Resume all** to return.
+   The walkthrough and single steps share a speed from 0.5× to 8×.
+   Both start at 1.5×. Choosing a speed saves just that number for
+   the other assembly pages and tabs on the same origin, under
+   `arthow4n/vibe-modelling-3d:assembly-speed:v1` in local storage.
+   The controls still work with storage blocked.
+5. Inspect the board as well. Each row shows the start, an intermediate
+   check and the attempted seat. **Steps** shows the parts and the
+   target. In manual review, **Play** stops at the first
+   failed or unresolved sample. Drag through the motion, or use **−**
+   and **+** for checked positions. **See inside** superimposes the two
+   units. Red shows the projected CAD overlap at that check, even when
+   buried. **What was checked?** lists the pairs and limits and lets
+   you copy a link. Use the reported fragment, e.g.
+   `#view=seat-trial&sample=9`, on that revision only. Sample indices
+   start at zero. With EGL and an all-assembly review, a browser without
+   WebGL can play the three recorded stills per join.
+
+For two complete builds on one page, combine two inspection dictionaries
+with distinct step names. See [the Pixel case and trial](../model/pixel_three/assembly_guide.py).
+The first route opens with `#play=all`. Use the first step of another route
+as its `start`, e.g. `#play=all&start=trial-hoop`. The evaluator lists
+both under `review.walkthroughs`. A separate `trial_of` comparison stays
+outside both movies.
+
+For a pin finished in place, pass an `as_inserted` configuration with
+the plain tip and a `forming` instruction to that step. Keep the receiver
+unchanged. The insertion uses the entry shape. The evaluator checks the
+finished shape against every receiver, and the next join must carry the
+finished part. The report lists these separate checks in `formed_fit`.
+The change of shape itself, heat and tool access remain untested.
+
+In the new Pixel players, **Draw** pauses the walkthrough. A copied
+sketch carries the build, step, time and view size. **Inspect step**
+also lets you **Mark** a surface or **Draw** on a measured or intermediate
+pose. Between checks the label says that only motion is shown. Use a
+PNG for a recipient without the required viewer or graphics support.
+
+For a copy to watch offline, choose **Video** → **Create MP4**. Pick
+portrait or landscape and adjust the speed for this copy. The silent
+720p video follows the proposed sequence with the same directions
+and fit warnings. Keep the page open. **Hide** lets you continue
+inspecting while the browser makes the file. Choose **Save** when it
+finishes, then **Save MP4** or **Share** if available.
+
+The browser renders and encodes at 24 frames per second in a worker.
+It needs WebGL 2 on an OffscreenCanvas and a WebCodecs H.264 encoder.
+Export can take longer than playback and shares the device’s graphics
+resources. The limit is 96 MB of encoded frames. No upload or advance
+render is needed. The interactive guide works without video support.
+Use its position links for rejected routes and individual measurements.
+
+Open with what the object does. For example, give `assembly_inspections`
+an `overview` like “Two hooks join a cord to a key ring. A threaded
+sleeve locks each hook.” The camera follows the moving parts. If a sleeve hides
+the thread, use `fade='moving'` on its `AssemblyStep`. For a pin going
+into a bearing, use `fade='fixed'`. This changes visibility only.
+Use `cues=('Slide over the square end.', 'Turn twice.')` for one short
+caption per move. Without cues the player uses the step instruction.
+Use `fit_note` to explain a measured failure, such as a pad that must
+flex. Give `assembly_inspections` a `finish_camera` and `finish_note`
+when the last fastener faces away from the useful final view. See the
+[folding ring](../model/pixel_pocket/assembly_guide.py) for an example.
+
+The opening layout, changes of viewpoint and time spent on each move
+are for explanation. They do not model a bench layout, handling speed
+or the handoff between separate units. Verify that every turn is visible,
+that the captions say which way up and that you can spot a blocked fit.
+Send the walkthrough and a direct link to any uncertain position.
+
+The checks cover the sampled rigid placements of the two units. Refine
+near thin obstacles, turns and changes of contact. The frames in between
+are for display. A known shape can justify stronger evidence, such as
+the [full cylinder swept by a straight pin](../model/pixel_pocket/fit.py).
+Test capture, tool and finger access, required flex, print variation and
+force separately. Keep any necessary interference visible. Show the
+setup, stop condition and remaining physical test in the object record.
+For moving joints within a unit or deforming parts, use
+[object-specific poses](#try-a-whole-action) with their own checks.
+
+## Share a sketch
+
+Start with **Sketch an idea** in the workshop or **Draw** beside a model.
+Drawing freezes the view. Circle a detail, trace a new edge or draw a curved
+**Arrow** to show movement. Use two fingers to move or zoom the paper,
+or choose **Pan** to move it with one finger. Choose **Pen** to draw again.
+To aim at a surface, hold your finger still until the magnifier appears,
+then slide and lift. On a computer use Shift-drag and the wheel to navigate.
+
+Tap **Explain marks** to type or dictate a note for the lines you just drew.
+For example, circle the guard and say “Trim towards this arc so it sits
+flatter in my pocket.” Choose **New note**, tap the hinge and add “Keep
+this pin and the ring opening.” Tap a number to add to that group.
+When the drawing gets crowded, tap the note count to find an explanation
+in the list. The selected number has a ring around it.
+
+Want to draw everything first? Choose **New note** then **Pick marks**.
+Tap the lines, points or arrows that belong together, then **Explain marks**.
+To move a line into an existing note, open that note and choose **Pick
+marks from other notes**. **Undo** reverses a move, an eraser sweep or a
+deleted note. The other numbers and colours stay the same.
+
+**Clear** at the top removes all the notes and ink and fits the original
+view. **Undo** brings the whole sketch back while the editor is open.
+**Resume sketch** returns to the last drawing you edited on this page in
+this tab when session storage is available.
+
+**Copy for chat** puts the notes and drawing in one paste. Keep the whole
+link, including the part after `#`. Anyone with the link can read your notes.
+For chats that take pictures, **Image** puts the design and numbered notes
+in a single PNG. Share it directly when available or save it and attach
+it from Downloads. For small, tightly grouped marks, the image includes
+an enlarged detail. It preserves the original even after a model changes.
+
+### Receive a sketch
+
+Read the numbered requests, then **look at the marks**. The first example
+below is a new idea. The second shows a change to an existing model.
+Open a shared link in a browser or save the paste locally and run this
+from a matching checkout.
+
+```sh
+node cad_inspection/read-sketch.mjs < paste.txt
+```
+
+Open the PNG at the printed path. This uses Node 22+, Playwright and
+Chromium (`CHROMIUM_PATH` can select an installed browser). It loads the
+review and assets from this checkout, ignoring the pasted host.
+If the browser is unavailable or you pass `--ink`, the reader shows just
+the numbered marks. It uses the repository's CairoSVG offline for a PNG,
+or writes SVG with Node alone. Read the corresponding notes in the paste.
+If the link was truncated or the view has changed, ask for the original PNG.
+
+Try two example pastes from the editor. The [cable clip](../examples/sketch/cable-clip.txt)
+starts on a blank sheet. The [Pixel ring](../examples/sketch/pixel-ring.txt)
+shows which edge could shrink and which opening to keep. The detachable grip
+remains retired.
+
+```sh
+node cad_inspection/read-sketch.mjs < examples/sketch/cable-clip.txt
+node cad_inspection/read-sketch.mjs < examples/sketch/pixel-ring.txt
+```
+
+For a trusted standalone file, use
+`node cad_inspection/read-sketch.mjs --review path/to/review.html < paste.txt`.
+Use the revision in the message to find the matching file. The editor is
+embedded in new reviews. Pages adds it to the displayed copies of older
+exports. Previously downloaded files stay as they were.
+
+**Which part should change?** In the Pixel example the red outline crosses
+the socket. The author asks to trim the guard and keep the opening. The
+socket appears under the line because of the camera angle. Check the guard
+in section before changing its profile.
+
+The location key samples the visible surface at a dot, loop centre, line
+midpoint or arrow end. Coordinates are approximate XYZ in millimetres in
+the displayed assembly. Poses and comparison layouts can move the parts.
+Use the named part and view to find the native geometry and verify dimensions.
+In a section drawing the key names the panel. A freehand idea has no
+implied scale.
+
+### Keep sketches working in new reviews
+
+The [workshop editor](../docs/sketch/editor.mjs) takes a picture of the
+stage, the original frame size, a view link and an optional function for
+sampling visible geometry. Custom pages using [`linkView`](../docs/objects/view-link.mjs)
+get **Draw** beside their share button. Keep the canvas and any section
+drawings together in `.scene`. For inline SVG sections allow `data:` in
+`img-src` so the [adapter](../docs/sketch/review.mjs) can draw them on a
+canvas. Check the pose, the marks and the part names on a second screen.
+
+Single-file reviews use [the same sources](../docs/sketch/portable.txt)
+in dependency order. The Python exporter and Pages builder combine them
+into one module and embed the same [point controls](../docs/sketch/selection.js)
+beside the CAD picker. Keep imports local and names distinct across the
+module files. Run `node --test tests/sketch*.test.mjs tests/pages.test.mjs` with
+Playwright and Chromium for the touch, clipboard and replay checks.
 
 ## Share a review on GitHub Pages
 
@@ -122,6 +356,9 @@ before using colour to explain the joint.
    Verify the current plate, cleanup steps and linked print files still
    match each other after edits.
 5. Use `https://arthow4n.github.io/vibe-modelling-3d/reviews/<filename>`.
+   Append `#play=all` for a complete assembly walkthrough. With reduced
+   motion enabled the walkthrough opens paused. Without a fragment the
+   review opens in manual mode.
    Link straight to a view in `review.scenes` with `#view=drive-06` or to an
    exact rigid motion sample with `#view=short&at=0.5` (parameter value).
    Verify the deployed revision in a browser before calling it live.

@@ -2,6 +2,7 @@
 // subset used in the tables. Keep arbitrary HTML and scripts out of the input.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
+import { withSketch } from './portable-review.mjs'
 
 const site = 'https://arthow4n.github.io/vibe-modelling-3d/'
 const repo = 'https://github.com/arthow4n/vibe-modelling-3d/blob/master/'
@@ -90,13 +91,21 @@ function prepareReview(file, label, tag, description, targets) {
   let page = read(file)
   const data = page.match(/<script type="application\/json" id="data">(.*?)<\/script>/s)
   if (data) {
-    const scenes = new Set(JSON.parse(data[1]).scenes.map(scene => scene.name))
+    const model = JSON.parse(data[1])
+    const scenes = new Map(model.scenes.map(scene => [scene.name,scene]))
     for (const url of targets) {
-      const view = new URL(url).hash.slice(1)
-      const scene = new URLSearchParams(view).get('view')
+      const state = new URLSearchParams(new URL(url).hash.slice(1))
+      const scene = state.get('view'), sample = state.get('sample')
+      const start = state.get('start') ?? model.walkthroughs?.[0]?.[0]
+      const route = model.walkthroughs?.find(row => row[0] === start)
+      if (state.has('play') && (state.get('play') !== 'all' || state.size !== (state.has('start')?2:1) ||
+          !route?.length || route.some(k => !scenes.get(k)?.assembly)))
+        throw Error('Missing assembly walkthrough ' + url)
       if (scene && !scenes.has(scene)) throw Error('Missing scene ' + url)
+      if (sample !== null && (!/^\d+$/.test(sample) || !scenes.get(scene)?.assembly?.poses[Number(sample)]))
+        throw Error('Missing assembly check ' + url)
     }
-    const intro = '<!-- catalog --><h1>'+html(label)+'</h1><p>'+format(tag)+
+    const intro = '<!-- catalog --><h1>'+html(label)+'</h1><p>'+format(tag).replaceAll('href="reviews/','href="../reviews/')+
       ' · <a href="../">Workshop</a></p><p style="margin:8px 0">'+html(description)+
       '</p><strong id="title"></strong><!-- /catalog -->'
     page = page.replace(/<title>.*?<\/title>/, () => '<title>'+html(label)+'</title>')
@@ -105,7 +114,15 @@ function prepareReview(file, label, tag, description, targets) {
       .replace("document.title=model.source+' · Model review';", '')
       .replace("$('title').textContent=model.source;", "$('title').textContent='Selected views';")
     if (!page.includes(intro)) throw Error('Missing review header in ' + file)
-    published.set(file,page)
+    const parent = links(tag).find(l => l.url.startsWith(site+'reviews/'))
+    if (parent && model.walkthroughs) {
+      const href = html('../'+reviewPath(parent.url))
+      const back = '<a id="reviewReturn" href="'+href+'">← '+html(parent.label)+'</a>'
+      page = page.replace('<span id="tourName"></span>','<a id="tourName" href="'+href+'"></a>')
+      if (!page.includes('id="reviewReturn"'))
+        page = page.replace('<div class="row between" id="buildLabel">',m=>back+m)
+    }
+    published.set(file,withSketch(page,read))
   }
   if (!/<title>[^<]+<\/title>/.test(page) || !/<h1\b[^>]*>[^<]+/.test(page))
     throw Error('Missing public title or heading in ' + file)
@@ -131,7 +148,8 @@ function review([name,tag,description,pictures]) {
   const poses = views.map(v => v.pose).filter(Boolean)
   if (new Set(poses).size !== poses.length) throw Error('Duplicate image pose in ' + file)
   const note = notes.find(n => n.review === base)
-  prepareReview(file,label,tag,description,[url,...poses])
+  const targets = links(source).map(l => l.url).filter(u => u.split('#')[0] === base)
+  prepareReview(file,label,tag,description,[...targets,...poses])
   const heading = note?.text.match(/^\*\*([^*]+?)\.?\*\*\s*/)
   const title = '<h3><a href="'+html(target)+'">'+html(heading?.[1] || label)+'</a></h3>'
   const subject = '<small>'+format(tag)+'</small>'

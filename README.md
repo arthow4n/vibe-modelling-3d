@@ -6,8 +6,34 @@ This collection includes everyday objects designed for a QIDI Q2C printer,
 unprinted prototypes and experiments that explain why some designs failed.
 Open a model for the evidence and matching print files. The interactive
 reviews let you turn the parts and follow a mechanism through its motion.
+Choose **Play all** to watch an assembly from loose parts. Tap the model
+to pause or choose **Inspect step** to turn the parts and check a fit.
+The assembly guides remember your speed. Choose **Video** to save a
+silent, captioned MP4 on supported devices. In the Bow, Glide and Span
+players, **Draw** freezes the current pose for numbered notes.
 
 ## On the bench
+
+**Three pocket grips for the Pixel 11 Pro XL.** Reach from the USB end. Bow lifts directly, Glide slides up two ramps and Span opens from either end. Compare them with the broad plate, including where the visible hand gets stuck. All three rigid trials fit on one Q2C plate. Play each assembly from loose parts, pause on a fit warning or draw a change to share.
+[Compare four grips](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare) ·
+[Bow](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=bow) ·
+[Glide](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=glide) ·
+[Span](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=span) ·
+[Assemble Bow](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-bow-4dfd78ae4109.html#play=all) ·
+[Assemble Glide](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html#play=all) ·
+[Assemble Span](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-span-329680e188e2.html#play=all) ·
+[Folded thickness](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare&look=side) ·
+[Try pickup](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=glide) ·
+[92 g PETG plate](model/pixel_three/compare.step) ·
+[Print record, assembly and full cases](model/pixel_three/README.md)
+
+**Screw-lock connector for a cord and a key ring.** Thread the two sleeves before closing the frame. A sleeve left extended hits the hook tip on the way in. Leave it retracted until the pair is seated. The seven steps clear at the sampled positions in CAD. Hand assembly still needs a print trial.
+[Play all seven steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-439eedb43b73.html#play=all) ·
+[Thread a sleeve](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-439eedb43b73.html#view=first) ·
+[See where it jams](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-439eedb43b73.html#view=seat-trial&sample=9) ·
+[Compare the retracted sleeve](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-439eedb43b73.html#view=seat&sample=9) ·
+[See the two open hooks](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-439eedb43b73.html#view=finish&sample=25) ·
+[Prototype files and instructions](model/double_ended_connector/README.md)
 
 **Travel case for an electric toothbrush and toothpaste.** Pack the brush with its head attached. Press the release and lift the cover to leave both items upright in a freestanding holder. This design has yet to be printed.
 [Open the case](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#open) ·
@@ -21,16 +47,6 @@ reviews let you turn the parts and follow a mechanism through its motion.
 [Alternative case with a two-thumb latch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open) ·
 [30 g hinge trial and case files](model/sunglasses_shell/README.md#making-the-smaller-hinges)
 
-**Three pocket grips for the Pixel 11 Pro XL.** Reach from the USB end. Bow lifts directly, Glide slides up two ramps and Span opens from either end. Compare them with the broad plate, including where the visible hand gets stuck. All three rigid trials fit on one Q2C plate.
-[Compare four grips](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare) ·
-[Bow](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=bow) ·
-[Glide](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=glide) ·
-[Span](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=span) ·
-[Folded thickness](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare&look=side) ·
-[Try pickup](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=glide) ·
-[92 g PETG plate](model/pixel_three/compare.step) ·
-[Print record, assembly and full cases](model/pixel_three/README.md)
-
 **Pixel 11 Pro XL case with a flat folding ring.** Slide a finger from the USB end onto a wide plate. The plate tips on a flat support and lifts both legs of the ring. See where the fingertip touches in the cutaway.
 [Fold and turn](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html) ·
 [Reach from the USB end](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pickup&variant=1&at=23) ·
@@ -42,17 +58,35 @@ reviews let you turn the parts and follow a mechanism through its motion.
 [Compare the folded profiles](model/pixel_pocket/README.md#what-changes-in-the-pocket) ·
 [Which swivel angles catch the finger?](model/pixel_three/notes/start.md)
 
+**Assemble the Pixel folding ring.** Press a plate to lift the phone grip. Fit the pin, then lower the carrier into the frame ring first. Coming from the other side jams the flange against the lip. Even with the correct approach, three brake pads overlap the carrier in CAD. Check for binding before adding the plate.
+[Play all six steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-e30c66c42c28.html#play=all) ·
+[Start with the ring](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-e30c66c42c28.html) ·
+[Follow the pin](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-e30c66c42c28.html#view=pin&sample=12&inside=1) ·
+[See the flange jam](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-e30c66c42c28.html#view=frame-trial&sample=36) ·
+[Inspect the three pads](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-e30c66c42c28.html#view=frame&sample=41) ·
+[Assembly instructions](model/pixel_pocket/README.md#assemble-the-grip)
+
 ### Open 3D reviews from a link
 
-Drag the model to rotate it. In the current prototypes, tap a surface
-and choose **Copy for chat** to share that spot and camera angle.
+Drag to rotate and pinch to zoom. To point out a spot in a prototype,
+choose **Mark**, tap a surface, then **Copy for chat**.
+Choose **Draw** to mark up the view, or
+[sketch an idea](https://arthow4n.github.io/vibe-modelling-3d/sketch.html)
+on a blank sheet. Give each change a number with **New note**.
+[Send the sketch to a modelling agent](cad_inspection/README.md#share-a-sketch)
+
 The views show digital models, including reconstructions of printed designs.
 [Publishing a review](cad_inspection/README.md#share-a-review-on-github-pages)
 
 | Review | Evidence | What to look for | Views |
 | --- | --- | --- | --- |
 | [Pixel 11 Pro XL · Three grips](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare) | Unprinted · One comparison plate | Compare the folded profiles, step through a blind pickup and check the finger contact in section. | [Four folded cases](docs/images/three/closed.webp) · [Bow](docs/images/three/bow-case.webp#case&v=bow) · [Glide](docs/images/three/glide.webp#case&v=glide) · [Span](docs/images/three/arch.webp#case&v=span) · [Thickness](docs/images/three/profile.webp#compare&look=side) |
+| [Assemble Bow · Pixel 11 Pro XL](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-bow-4dfd78ae4109.html#play=all) | [Review Bow](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=bow) · Unprinted | Fit the upright hoop and centre the 42 mm pin. Check where the flexible camera guard and three brake pads have to give. | [TPU case](docs/images/three/bow-assembly.webp#play=all) · [Rigid trial](docs/images/three/bow-backed.webp#play=all&start=trial-hoop) |
+| [Assemble Glide · Pixel 11 Pro XL](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html#play=all) | [Review Glide](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=glide) · Unprinted | Follow the slotted pin and separate rest. Compare the original fixed pad corners with a hand-filed fit in the two-dot frame. | [TPU case](docs/images/three/glide-assembly.webp#play=all) · [Rigid trial](docs/images/three/glide-backed.webp#play=all&start=trial-hoop) |
+| [Assemble Span · Pixel 11 Pro XL](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-span-329680e188e2.html#play=all) | [Review Span](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=span) · Unprinted | Feed the four links through the rails, line up the sleeve and form the second pin head in place. Keep the feet backed. | [TPU case](docs/images/three/span-assembly.webp#play=all) · [Rigid trial](docs/images/three/span-backed.webp#play=all&start=trial-inner_l) |
 | [Pixel 11 Pro XL pocket grip](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html) | Unprinted · 24.7 mm opening | Push from outside with the free end facing USB. The same hand surface drives the plate and ring. | [Folded flat](docs/images/pocket/ready.webp) · [Diagonal pickup](docs/images/pocket/oblique.webp#pickup&variant=1&at=23) · [Turning the phone](docs/images/pocket/photo.webp#hold&at=10) · [Thread the pin](docs/images/pocket/pin.webp#inside&at=2) |
+| [Assembling the screw-lock connector](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-439eedb43b73.html#play=all) | [Eight parts · No print report](model/double_ended_connector/notes/d_model.md#what-the-path-checks-cover) | Join a cord to a key ring with two independently threaded sleeves. Start each sleeve on its loose stem. Compare lowering the pair with the sleeve extended and retracted. Only the retracted pair clears the hook tip on the sampled path. | [Seat a stem and sleeve](docs/images/assembly/pair.webp) · [Thread](docs/images/assembly/sleeve.webp#view=first) · [Obstruction](docs/images/assembly/hook.webp#view=seat-trial&sample=9) · [Clear](docs/images/assembly/clear.webp#view=seat&sample=9) · [Both open](docs/images/assembly/assembled.webp#view=finish&sample=25) |
+| [Assembling the Pixel folding ring](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-e30c66c42c28.html#play=all) | [Unprinted PETG trial · 58 mm pin](model/pixel_pocket/notes/build.md#first-assembly) | This frame lets you try lifting a phone grip without the phone. Lower the carrier ring first so the flange stays behind the lip. The three brake pads overlap in rigid CAD. Stop if the ring binds. | [Ring first into the frame](docs/images/assembly/flip.webp) · [Pin](docs/images/assembly/feed.webp#view=pin&sample=12&inside=1) · [Wrong side](docs/images/assembly/flange.webp#view=frame-trial&sample=36) · [Pads](docs/images/assembly/pads.webp#view=frame&sample=41) |
 | [Toothbrush travel case](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html) | Unprinted · 265 mm tall | Compare lifting the cover before and after pressing the button. Pulling early can trap the latch in the calculation. | [Case and stand](docs/images/dental/pair.webp) · [Thumb on release](docs/images/dental/press.webp#open) · [Gripping the tube](docs/images/dental/tube.webp#reach&at=2) |
 | [Slimmer sunglasses case hinges](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html) | Unprinted revision · 98.75 mm deep | Switch between the printed and proposed hinges at the same scale. The lid still opens flat in CAD. | [Proposed hinges](docs/images/sunglasses/e-new.webp) · [Original hinges](docs/images/sunglasses/e-old.webp#printed) · [Lined interior](docs/images/sunglasses/e-inside.webp#open) |
 | [Sunglasses case with a two-thumb latch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html) | Alternative prototype · Unprinted | Pushing two tabs apart releases the lid. A tilted pair of glasses can fit inside the closed case yet catch on the lid as it swings shut. | [Interior](docs/images/sunglasses/inside.webp) · [Opening](docs/images/sunglasses/two.webp#open&at=39) · [Pickup](docs/images/sunglasses/four.webp#take) |
@@ -90,15 +124,15 @@ whole object separately. “No report” means the print outcome is unknown.
 | --- | --- | --- | --- | --- |
 | [Travel case and stand for an electric toothbrush and toothpaste](model/dental_cup/README.md) | Unprinted | Unprinted | Check how the flexible grips hold your brush handle and toothpaste tube before making the whole case. | [Trial STEP](model/dental_cup/seat_trial.step) · [Trial STL](model/dental_cup/seat_trial.stl) · [Both plates and settings](model/dental_cup/print.md) |
 | [Sunglasses case with slimmer hinges](model/sunglasses_shell/README.md) | Unprinted | Unprinted | Test both hinges on one strip for sticking or wobble. The full case retains the original pull-loop latch. The two-thumb design uses separate files. | [Hinge trial STEP](model/sunglasses_shell/hinge_trial.step) [STL](model/sunglasses_shell/hinge_trial.stl) · [Case STEP](model/sunglasses_shell/compact_e.step) [STL](model/sunglasses_shell/compact_e.stl) · [Two-thumb alternative](model/sunglasses_shell/print.md) |
-| [Pixel 11 Pro XL case with a rotating finger ring](model/pixel_pocket/README.md) | No print reported | No print reported | Try a flat start from outside the ring. Use one 58 mm PETG filament pin. | [PETG STEP](model/pixel_pocket/swivel.step) · [PETG trial STEP](model/pixel_pocket/trial.step) · [Case STEP](model/pixel_pocket/case.step) · [Meshes and assembly](model/pixel_pocket/README.md#print-these-plates) |
+| [Pixel 11 Pro XL case with a rotating finger ring](model/pixel_pocket/README.md) | No print reported | No print reported | Pin the ring, fit the carrier ring first and check the three brake pads. Try a flat start from outside the ring. | [PETG STEP](model/pixel_pocket/swivel.step) · [PETG trial STEP](model/pixel_pocket/trial.step) · [Case STEP](model/pixel_pocket/case.step) · [Watch assembly](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-e30c66c42c28.html#play=all) · [Meshes and assembly](model/pixel_pocket/README.md#print-these-plates) |
 
 ### Trials and decisions
 
 | Model and instructions | Test piece | Full design | Result or next step | Files and evidence |
 | --- | --- | --- | --- | --- |
-| [Pixel 11 Pro XL grip comparison](model/pixel_three/README.md) | No print reported | No print reported | Bow, Glide and Span share a comparison plate. Each has a matching TPU case. | [Plate](model/pixel_three/compare.step) · [Assembly](model/pixel_three/README.md#assemble-the-three-samples) · [Reviews](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare) · [Comparison](model/pixel_three/notes/design.md) |
+| [Pixel 11 Pro XL grip comparison](model/pixel_three/README.md) | No print reported | No print reported | Bow, Glide and Span have separate case and trial walkthroughs. Check Glide’s two pad corners before mounting. | [Plate](model/pixel_three/compare.step) · [Walkthroughs](model/pixel_three/README.md#play-the-assembly) · [Assembly](model/pixel_three/README.md#assemble-the-three-samples) · [Reviews](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare) · [Comparison](model/pixel_three/notes/design.md) |
 | [Anti-rattle ring for a Biltema U-lock](model/biltema_lock_ring/README.md) | 8.5 mm fit seemed adequate | 8.3 mm untested | Check full engagement and release off the bicycle. The 8.8 mm grip made release difficult. | [8.5 STEP](model/biltema_lock_ring/grip_85.step) [STL](model/biltema_lock_ring/grip_85.stl) · [8.3 STEP](model/biltema_lock_ring/grip_83.step) [STL](model/biltema_lock_ring/grip_83.stl) · [Credits](model/biltema_lock_ring/README.md#attribution) |
-| [Screw-lock connector for a cord and key ring](model/double_ended_connector/README.md) | No separate trial | No print report | Each end is designed to open with four turns of a threaded sleeve. Assembly, effort and load capacity are unverified. | [STEP](model/double_ended_connector/d_barrel_gate.step) [STL](model/double_ended_connector/d_barrel_gate.stl) · [Credits](model/double_ended_connector/README.md#attribution) |
+| [Screw-lock connector for a cord and key ring](model/double_ended_connector/README.md) | No separate trial | No print report | Retract both sleeves before fitting the frame. Each end opens in four turns. Hand fit, effort and load capacity need a trial. | [Watch assembly](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-439eedb43b73.html#play=all) · [STEP](model/double_ended_connector/d_barrel_gate.step) [STL](model/double_ended_connector/d_barrel_gate.stl) · [Credits](model/double_ended_connector/README.md#attribution) |
 | [Flexible coiled cord with recessed corners](model/tpu_coil_cord/README.md) | Short coil printed (R9) | Full length deferred | The corners felt less prominent when stretched. Recovery force and fatigue life remain unmeasured. | [STEP](model/tpu_coil_cord/coil_r9_corner_recess.step) [STL](model/tpu_coil_cord/coil_r9_corner_recess.stl) · [Credits](model/tpu_coil_cord/README.md#attribution-and-reproduction) |
 | [Test box for comparing flexible liners](model/tpu_damping_box/README.md) | Two gap sizes printed | Comparison fixture | The owner noticed slightly better damping with a 1.6 mm air gap (G16) but still prefers the 0.4 mm gap (L20) for most uses. | [Credits](model/tpu_damping_box/README.md#attribution) |
 
@@ -148,7 +182,7 @@ For the first look, try `./evaluate_model.py model/storage_tray/storage_tray.py 
 
 - **CAD build, views & exports:** `./evaluate_model.py model/<object>/<object>.py --export` (add `--slice` for a reference OrcaSlicer STL smoke check; see [CAD operation details](execution/README.md#cad-evaluation-and-exports) and [execution contracts](execution/README.md)).
 - [Physical analysis](physical_analysis/README.md) covers force and moment balance, deflection and contact. [Design backwards from a press](physical_analysis/README.md#design-backwards-from-a-press) or [release a lid](physical_analysis/README.md#what-happens-when-you-let-go) to see how a MuJoCo experiment drives the CAD review.
-- **Assembly geometry:** [assembly_geometry/README.md](assembly_geometry/README.md) for named multi-part placement, clearance, and rigid-path checks.
+- [Assembly from loose parts](cad_inspection/README.md#assembly-from-loose-parts) combines a visual guide and [rigid-path checks](assembly_geometry/README.md#from-loose-parts-to-a-fitted-assembly). Try `./evaluate_model.py examples/quarter_turn.py --compare all --summary`.
 - **Reusable inspection views:** [cad_inspection/README.md](cad_inspection/README.md) for named cameras, close-ups, sections and annotations composed with assembly/check results through the evaluator.
 - **Product verification:** [product_verification/README.md](product_verification/README.md) links user intent, variant checks, and scoped physical evidence via `model/<object>/verification.py`.
 - [Articulated human interaction](.agents/skills/articulated-human-interaction/SKILL.md) covers MuJoCo/SciPy kinematic reach and collision screening.

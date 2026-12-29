@@ -87,6 +87,37 @@ These are centred Q2C toolpaths with the [listed profiles](../README.md#print-th
 Widths use Orca's line metadata and round ends. They cannot establish
 adhesion, actual seam size, layer strength, surface finish or TPU recovery.
 
+## First assembly
+
+The [original directions](https://github.com/arthow4n/vibe-modelling-3d/blob/058946b0cf87b42a054d3d0a141205c125f70d5e/model/pixel_pocket/README.md#assemble-the-grip)
+put the lifting plate and support in before lowering the trial frame
+over the flange. The earlier fit check covered the seated pads, but
+missed the frame's approach. [Try both directions](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-e30c66c42c28.html#view=frame-trial&sample=36).
+
+| What moves into the PETG frame | Largest sampled overlap of carrier and frame |
+| --- | --- |
+| Old approach, flange through the lip | 1,403 mm³ with 1.75 mm to go |
+| Ring first into the wide recess | 0.334 mm³ at the three brake pads at the seat |
+
+Both attempts end at the same fit. Both fail a rigid limit of 0.00001 mm³
+per pair. The second keeps the flange behind the lip. The 0.10 mm
+radial interference at the pads is intentional for the TPU shell.
+Ease those high spots on the PETG trial if needed. No flex, friction
+or necessary force was calculated.
+
+[Watch all six steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-e30c66c42c28.html#play=all). The [guide](../assembly_guide.py) moves the whole pinned carrier
+14 mm in 0.35 mm intervals, with an extra pose just past estimated
+first contact. The remaining steps assume the carrier can be seated.
+All other joins met their sampled criteria. Each checks against every
+part already in that unit, with the loose pieces set aside. The board,
+hands, full shell and phone are outside this review.
+
+For the pin, [fit.py](../fit.py) also checks the entire 68 mm feed.
+The union of all positions of a straight 58 mm cylindrical pin translating
+along its own axis is one 126 mm cylinder. Minimum CAD gap to the ring
+and the carrier is **0.235 mm** each, above the 0.20 mm requirement.
+A bent filament, burrs or a sagging bore roof can still block insertion.
+
 ## Rebuild from the repository root
 
 Use the [locked environment](../../../execution/README.md) and external
@@ -102,6 +133,7 @@ done
 ./evaluate_model.py "$d/case.py" --export --summary
 ./execute.py "$d/paths.py" .execution/pocket-swivel.json
 ./execute.py "$d/fit.py"
+./evaluate_model.py "$d/assembly_guide.py" --compare all --summary
 ./execute.py "$d/review.py"
 for check in motion bulk access hands sheets; do
     node "$d/$check.mjs"
