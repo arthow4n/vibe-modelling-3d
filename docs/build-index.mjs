@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { withSketch } from './portable-review.mjs'
+import { checkActions } from './interaction-proof.mjs'
 
 const site = 'https://arthow4n.github.io/vibe-modelling-3d/'
 const repo = 'https://github.com/arthow4n/vibe-modelling-3d/blob/master/'
@@ -278,6 +279,7 @@ for (const path of paths) {
   if (name && !seenModels.has(name)) throw Error('Add model ' + name)
 }
 if (!seenReviews.size || !seenModels.size) throw Error('Empty catalog')
+checkActions(seenReviews)
 local('docs/filter.js')
 local('docs/workshop.svg')
 let page = template

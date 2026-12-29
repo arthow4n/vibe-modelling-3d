@@ -40,17 +40,27 @@ def union(*fields):
 
 
 @cache
-def bindings():
+def bindings(segments=1):
     # Use the same WebXR bindings and anatomical pairs as the browser.
+    if not isinstance(segments, int) or segments < 1:
+        raise ValueError('Specify a positive number of segments per skin edge')
     src = """
-      import {vertices} from './docs/objects/webxr-hand.mjs'
+      import {vertices,triangles} from './docs/objects/webxr-hand.mjs'
       import {skinPoint} from './docs/objects/palm.mjs'
       import {selfPairs} from './examples/fit/hand-clearance.mjs'
       const points=vertices.map((_,i)=>skinPoint([i],[1]))
+      const count=Number(process.argv[1])
+      // Sample each edge once regardless of winding. A long facet across
+      // a rounded corner can cut into it while both vertices stay clear.
+      if(count>1)for(const face of triangles)for(let j=0;j<3;j++){
+        const a=face[j],b=face[(j+1)%3]
+        if(a<b)for(let i=1;i<count;i++)points.push(skinPoint([a,b],[1-i/count,i/count]))
+      }
       console.log(JSON.stringify({points,selfPairs}))
     """
     data = json.loads(subprocess.check_output(
-        ['node', '--input-type=module', '-e', src], cwd=Path(__file__).resolve().parents[2]
+        ['node', '--input-type=module', '-e', src, str(segments)],
+        cwd=Path(__file__).resolve().parents[2]
     ))
     weights = np.zeros((len(data['points']), 28, 4))
     for row, terms in zip(weights, data['points'], strict=True):
@@ -67,11 +77,11 @@ class Obstacles:
     through the radius, ulna and upper arm. Validate the drawn cuff separately.
     """
 
-    def __init__(self, arm, field, *, gap, self_gap):
+    def __init__(self, arm, field, *, gap, self_gap, edge_segments=1):
         if not (np.isfinite([gap, self_gap]).all() and gap >= 0 and self_gap >= 0):
             raise ValueError('Specify nonnegative search clearances')
         self.arm, self.field, self.gap, self.self_gap = arm, field, gap, self_gap
-        self.points, pairs, self.weights = bindings()
+        self.points, pairs, self.weights = bindings(edge_segments)
         self.pairs = sorted(set(arm.pairs) | {(arm.shapes[i], arm.shapes[j]) for i, j in pairs})
         m = arm.model
         geoms = np.r_[arm.shapes, m.geom('ulna_coll_r').id, m.geom('humerus_coll_r').id]

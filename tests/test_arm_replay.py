@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 from examples.fit.arm import NativeArm, Setup
+from examples.fit.check import replay
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,6 +72,27 @@ def test_failed_reach_is_not_a_free_translation(native):
         native.translate(SETUP, 'r', q, [0, 2000, 0], posture=q[:7], weights=np.ones(7))
     with pytest.raises(ValueError, match='positive weights'):
         native.translate(SETUP, 'r', q, [0, 0, 0], posture=q[:7], weights=-np.ones(7))
+
+
+def test_study_checks_every_limb_and_the_transition_between_legal_poses(native):
+    q = np.r_[np.deg2rad([67, 63, 65, 71, 30, 3, -10]), np.zeros(20)]
+    held = native.translate(SETUP, 'r', q, [0, 2, 1], posture=q[:7], weights=np.ones(7))
+    jump = native.translate(SETUP, 'r', q, [0, 24, 10], posture=q[:7], weights=np.ones(7))
+    rest, a, b, late = scene([[side, values.tolist(), SETUP.centre, SETUP.yaw]
+                              for side, values in zip('lrrr', [q, q, held, jump], strict=True)])['hands']
+    rows = [dict(label='hold', at=i//2, hand=h) for i, h in enumerate([a, rest, b, rest])]
+    result = {'hold': {'poses': 2}}
+    step = {'degrees': 4, 'mm': 6}
+    replay(rows, result, step)
+    assert result['hold']['native']['poses'] == 4
+    with pytest.raises(ValueError, match='disappearing'):
+        replay(rows[:-1], result, step)
+    rows[2]['hand'] = late
+    with pytest.raises(ValueError, match='sampling jump'):
+        replay(rows, result, step)
+    rows[2]['hand'] = scene([['r', [0.] * 27, SETUP.centre, SETUP.yaw]])['hands'][0]
+    with pytest.raises(ValueError, match='gap'):
+        replay(rows, result, step)
 
 
 def test_pose_must_use_declared_torso_and_geometry(native):

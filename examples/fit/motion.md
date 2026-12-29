@@ -97,6 +97,8 @@ cutoff for the owner's grip.
    together. Use [Obstacles](obstacles.py) for nearby solids and free
    fingers. After an initial solve, search again. On a flat control
    try `leadingPad`. A neighbouring vertex or nail may arrive first.
+   Around rounded edges, increase `edge_segments` above one to include
+   intermediate skin points. Always check actual triangle crossings.
    Declare search clearances, allowed angle changes and the
    [coordination weight](coordination.md). Never display an intermediate
    solve merely because the least-squares search stopped.
@@ -109,8 +111,9 @@ cutoff for the owner's grip.
 5. In a separate [study](scene.mjs), call `action` for each driven
    phase. Give it the names of the rendered hand and target, reference
    mesh, first and last step, acquisition and last loaded frame,
-   [contact and motion criteria](trace.mjs). Pass the viewer's actual
-   parts, the hands keyed by name, and a reaction test to each sample.
+   [contact and motion criteria](trace.mjs), stationary support and
+   any connected moving parts. Pass the viewer's actual parts and
+   the hands keyed by name to each sample.
    Include every integer step and every surrounding solid. `finish()`
    rejects empty or incomplete actions. Replay its limbs with
    `NativeArm.replay` and reject negative body gaps. Keep passive
@@ -123,6 +126,68 @@ last point are in world coordinates. A material triangle must retain
 its vertex ids. Immutable mesh arrays allow reuse of the surface index.
 The [dental cup](../../model/dental_cup/action.mjs) uses this contact
 test on an older wrist-only scene. It has no shoulder replay.
+
+## Publish a hand review
+
+Put a named `review` export in `model/<object>/action.mjs`. For a small
+example see the [pump adapter and its negative controls](../../tests/pump.mjs).
+Use a real HTML entry for publication. Work from the same scene builder
+as the interactive view. Keep the test outside the viewer.
+
+- Set `page` to the repository path of the HTML. List fetched meshes,
+  motion files and any other non-imported inputs in `assets`. List
+  `step.mm` and `step.degrees`, the maximum travel of the elbow or a
+  hand origin and the largest independent joint change allowed between
+  **adjacent samples**. Choose these for the scale of the action. Subdivide
+  near narrow clearances. These limits say nothing about speed.
+- In `exercise(action)`, call `const tick = action(spec)` once per
+  ownership interval. Call `tick({at,parts,hands})` in order through its
+  entire range. For `support` use `{object,level}` on a counter or
+  `{object,actor,pads,opposition}` for a bracing hand. Both the stationary
+  base and the reaction contacts are tested afresh. Set `followers` to
+  the names of pieces that move with the driver. Unexpected motion or
+  motion when the driver stops fails. Verify the actual joints, stops,
+  coupled travel and any [passive handoff](../../tests/test_hinge_release.py)
+  separately. A list of names cannot establish that connection.
+- Give each entry in `comparisons` a Markdown `record` path, the original
+  recording's `source` URL and a `rights` string visible in the record.
+  Each of its `views` selects an action `label`, integer `at`, camera
+  `eye` direction, `target` and `span` in mm, and an `image` path ending
+  in `.webp` relative to the record. Pair that render on one Markdown
+  table row with a recorded `reference` image or a link to the original
+  and a visible `frame` identifier or timestamp. Include the loaded
+  step for every action. Compare the other consequential phases too.
+  Identify the held-out comparison, disagreement, strategy decision
+  and unresolved phases in the text. Do not imply an exact match when
+  the person operated a different object.
+
+Run from the root, replacing the example object name.
+
+```sh
+./execute.py examples/fit/check.py model/example/action.mjs --write
+./execute.py examples/fit/check.py model/example/action.mjs
+```
+
+The [runner](review.mjs) renders those steps from the checked parts. The
+[replay](check.py) runs the native arm and reports coordination flags for
+review. Inspect the paired views yourself, including the other side and
+the release. A valid link cannot tell you if a frame shows a real person,
+if the camera hides a finger or if the posture makes sense for the next
+operation. Record what you actually saw. Re-run after edits.
+
+Stage the sources, evidence and `docs/checks/<page>.json` together.
+`node docs/build-index.mjs --check` and the Pages build [verify the Git
+blob IDs](../../docs/interaction-proof.mjs). The sparse build never runs
+model code. This catches stale comparisons, including a changed pose,
+mesh, reference crop, notes or verifier. It relies on local module
+imports and the declared asset list. It cannot discover an undisclosed
+network asset, an unrelated custom renderer or a motion omitted from
+the adapter. Review those against the public controls.
+
+Older pages with unchanged hand sources have frozen entries, **no
+new validation**. Migrate a page when changing its interactions and
+remove its entry. Never refresh the old fingerprint as a substitute
+for a study.
 
 ## Follow real triangles
 

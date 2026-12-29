@@ -23,6 +23,11 @@ function corresponding(label,a,b){
     throw Error(label+' changed material ids')
 }
 
+export function moved(label,a,b){
+  corresponding(label,a,b)
+  return a.points.some((p,i)=>p.some((x,j)=>Math.abs(x-b.points[i][j])>1e-6))
+}
+
 // Check a press with a positive normal component or two opposed pads.
 // The caller's region selects the actual feature (e.g. the rib, not just
 // the slider). Missing or reversed pads cannot be promoted by tolerances.
@@ -75,6 +80,30 @@ export function counter(label,base,level,skins){
   return {[accepted]:true,level}
 }
 
+// A stationary base needs a new witness at every sample too. A positive
+// result from frame zero cannot follow a hand that wanders off the case.
+export function reaction(label,{object,actor,pads,opposition,level}={}){
+  if(!object||!(actor?pads?.length===2&&level===undefined:Number.isFinite(level)))
+    throw Error(label+' needs a braced base or a counter')
+  let base,maxGap=0,cosine=-1
+  function sample(name,pose,hands,at){
+    const {mesh,target}=pose.object(object)
+    if(base&&moved(name,base,mesh))throw Error(name+' base moved')
+    base=mesh
+    if(!actor)return counter(name,mesh,level,Object.keys(hands).map(k=>pose.actor(k).skin))
+    const {h,skin}=pose.actor(actor)
+    const hits=pads.map(rule=>contact(name,h,skin,target,rule,at,mesh,base))
+    const result=brace(name,...hits,opposition)
+    maxGap=Math.max(maxGap,...hits.map(hit=>hit.gap))
+    cosine=Math.max(cosine,result.opposition)
+    return result
+  }
+  function finish(){
+    return actor?{actor,object,digits:pads.map(p=>p.digit),maxGap,maxOpposition:cosine}:{object,level}
+  }
+  return {sample,finish}
+}
+
 // Include the approach, the last loaded frame and withdrawal. Reject a
 // stationary mime, skipped frames, movement before acquisition or continued
 // motion after release. For a real post-release motion, end this trace at
@@ -93,10 +122,9 @@ export function trace({label,start,end,acquire,release,pads,travelError,drive,op
     if(at!==next||at>end)throw Error(name+' expected step '+next)
     if(!support?.[accepted])throw Error(name+' missing support')
     corresponding(name,reference,object)
-    const moved=previous&&previous.object.points.some((p,i)=>
-      p.some((x,j)=>Math.abs(x-object.points[i][j])>1e-6))
+    const moving=previous&&moved(name,previous.object,object)
     const active=at>=acquire&&at<=release
-    if(moved&&(!active||!previous.hits))throw Error(name+' moved without an owner')
+    if(moving&&(!active||!previous.hits))throw Error(name+' moved without an owner')
     const target=inspectSurface(object)
     const hits=active?pads.map(rule=>contact(name,h,skin,target,rule,at,object,reference)):null
     attached(name,h,skin)
@@ -107,11 +135,11 @@ export function trace({label,start,end,acquire,release,pads,travelError,drive,op
       if(previous?.hits){
         for(const [j,hit] of hits.entries()){
           const a={...previous,hit:previous.hits[j]}
-          const motion=follow(name,a,{hit,skin,object},{travelError,drive:moved?drive:undefined})
+          const motion=follow(name,a,{hit,skin,object},{travelError,drive:moving?drive:undefined})
           slip=Math.max(slip,motion.error)
-          if(moved&&push)minDrive=Math.min(minDrive,motion.advance)
+          if(moving&&push)minDrive=Math.min(minDrive,motion.advance)
         }
-        if(moved)steps++
+        if(moving)steps++
       }
     }else if(at===start||at===end){
       for(const rule of pads){

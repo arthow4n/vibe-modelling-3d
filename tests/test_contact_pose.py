@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 from examples.fit.arm import NativeArm, Setup
+from examples.fit.check import replay
 from examples.fit.comparison import save_views
 from examples.fit.contact_pose import PadTarget, PalmTarget, fit_contacts, palm_axes
 from examples.fit.coordination import Coordination
@@ -121,7 +122,8 @@ def press(native, strategy, *, pictures=False):
                      digit=strategy.__name__, pictures=pictures)
     assert len(result['limbs']) == 19
     assert result['results']['soap']['moves'] == 6
-    assert min(native.replay(SETUP, s['hand'])[0] for s in result['limbs']) > 0
+    replay(result['limbs'], result['results'], {'mm': 16, 'degrees': 6})
+    assert result['results']['soap']['native']['bodyGap'] > 0
     if strategy is thumb:
         before, after = result['orientations']
         error = np.rad2deg(np.arccos(np.clip(np.array([before, after]) @ UP.T, -1, 1)))
@@ -165,7 +167,7 @@ def test_obstacle_derivative(native, side):
     def wall(p):
         return p @ normal - 10., np.tile(normal, (len(p), 1))
 
-    scene = Obstacles(native, wall, gap=.03, self_gap=.52)
+    scene = Obstacles(native, wall, gap=.03, self_gap=.52, edge_segments=2)
     rates = native.expand
 
     def residual(q):

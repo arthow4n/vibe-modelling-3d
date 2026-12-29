@@ -42,6 +42,10 @@ from a real example through the displayed motion. Name the driver and
 support of each phase. Check the right side of the finger, both arms and
 what happens on release. Deliberately break the grip and make sure the
 check fails. Keep rejected postures and the owner's physical evidence.
+For a new or changed hand review use the [checked scene and recording
+comparison](examples/fit/motion.md#publish-a-hand-review). Run
+`./execute.py examples/fit/check.py model/example/action.mjs --write`
+and inspect the paired frames before staging the report with the sources.
 
 For **every new model**, [show first assembly](cad_inspection/README.md#assembly-from-loose-parts)
 from the actual loose parts through each installation in order to the

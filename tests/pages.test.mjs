@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os'
 import {dirname, join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {withSketch} from '../docs/portable-review.mjs'
+import {compare} from '../examples/fit/review.mjs'
 
 test('the published copy of an archived review has one offline editor and the same scene data',()=>{
   const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8')
@@ -23,6 +24,17 @@ test('the published copy of an archived review has one offline editor and the sa
 })
 
 const builder = fileURLToPath(new URL('../docs/build-index.mjs', import.meta.url))
+
+test('a visual reference needs a paired observation at a specific frame',()=>{
+  const row='| F24 ![Recorded](reach.jpg) | ![Model](reach.webp) |'
+  const note='[Original](https://example.org/clip) CC BY 4.0\n'+row
+  const group={record:'model/bracket/reach.md',source:'https://example.org/clip',rights:'CC BY 4.0',
+    views:[{image:'reach.webp',reference:'reach.jpg',frame:'F24'}]}
+  assert.equal(compare(group,()=>note).size,3)
+  for(const s of ['F24','reach.jpg','reach.webp','CC BY 4.0','https://example.org/clip'])
+    assert.throws(()=>compare(group,()=>note.replace(s,'')),/Pair|rights/)
+  assert.throws(()=>compare(group,()=>note.replace(' | !',' |\n!')),/Pair/)
+})
 const url = 'https://arthow4n.github.io/vibe-modelling-3d/reviews/bracket.html'
 const catalog = `# Workshop
 
@@ -59,6 +71,47 @@ function workshop(t) {
                       'docs/images/side.png','model/bracket/README.md']) write(file, '')
   return {cwd,run,build,write}
 }
+
+test('Pages requires a fresh staged report for a new hand review, even in a sparse checkout',t=>{
+  const {run,build,write,cwd}=workshop(t)
+  write('README.md',catalog)
+  const page='docs/reviews/bracket.html',adapter='model/bracket/action.mjs'
+  write(page,'<title>Model review</title><h1 id="title"></h1>'+
+    '<script type="application/json" id="data">{"scenes":[{"name":"fold"}]}</script>'+
+    '<script type="module" src="../objects/try.mjs"></script>')
+  write('docs/objects/try.mjs',"export {carry} from './grip.mjs'")
+  const grip='docs/objects/grip.mjs'
+  write(grip,"import {hand} from './myohand.mjs'\nexport const carry=hand")
+  write('docs/objects/myohand.mjs','export const hand=1')
+  run('git','add','.')
+  assert.throws(()=>build('--check'),/needs an interaction check/)
+  // This is a staging fixture. The separate pump test exercises a real study.
+  const report='docs/checks/bracket.json', mesh='docs/objects/frame.json'
+  const proof='model/bracket/proof.md', image='model/bracket/trial.webp'
+  const records=[proof,image,'model/bracket/frame.jpg']
+  for(const f of [adapter,mesh,...records])write(f,f)
+  for(const f of ['arm.py','check.py','review.mjs','comparison.py','coordination.py','coordination.json'])
+    write('examples/fit/'+f,f)
+  run('git','add','.')
+  const blobs=Object.fromEntries(run('git','ls-files','-s').toString().trim().split('\n')
+    .map(line=>line.split(/[\t ]/)).map(([,id,,file])=>[file,id]))
+  const results={fold:{poses:12,moves:5,native:{poses:24,bodyGap:14},views:[{file:image}]}}
+  write(report,JSON.stringify({page,adapter,assets:[mesh],records,results,blobs}))
+  run('git','add',report)
+  build('--check')
+  for(const file of [grip,mesh,adapter,proof,image,records[2],'examples/fit/arm.py']){
+    const old=readFileSync(join(cwd,file),'utf8')
+    write(file,old+'\n')
+    build('--check')
+    run('git','add',file)
+    assert.throws(()=>build('--check'),/Stale interaction evidence/)
+    write(file,old)
+    run('git','add',file)
+  }
+  rmSync(join(cwd,'model'),{recursive:true})
+  rmSync(join(cwd,'examples'),{recursive:true})
+  build()
+})
 
 test('stacked print records keep trial and full files separate and link back from the player', t => {
   const {cwd,run,build,write} = workshop(t)

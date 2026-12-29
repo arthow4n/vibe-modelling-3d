@@ -3,7 +3,7 @@
 // the payload, supports and incidental furniture.
 import {flesh,landmarks} from '../../docs/objects/palm.mjs'
 import {between,crossings,inspectSurface,selfClear} from './hand-clearance.mjs'
-import {attached,checkNeighbours,trace,world} from './trace.mjs'
+import {attached,checkNeighbours,moved,reaction,trace,world} from './trace.mjs'
 
 // A small prop can fit completely inside a palm without crossing its
 // boundary. Probe one vertex of every connected component after the
@@ -53,10 +53,11 @@ export function inspectPose(label,parts,hands,neighbourGap){
       a.index.inside(b.skin.points[0])||b.index.inside(a.skin.points[0]))
       throw Error(label+' hands or arms collide')
   }
-  const surfaces=new Map()
+  const surfaces=new Map(),bodies=[]
   for(const part of parts){
     if(names.includes(part.name))continue
     const mesh=world([part],part.name),target=inspectSurface(mesh)
+    bodies.push({name:part.name,mesh})
     const points=representatives(mesh)
     for(const [i,{h,skin,shapes,index}] of actors.entries()){
       const where=label+' '+names[i]+' against '+part.name
@@ -86,7 +87,7 @@ export function inspectPose(label,parts,hands,neighbourGap){
     if(!a)throw Error(label+' unknown hand '+name)
     return a
   }
-  return {actor,object,self,other,clearance}
+  return {actor,object,self,other,clearance,bodies}
 }
 
 // A moving-hand review must go through the rendered scene and declare
@@ -94,18 +95,45 @@ export function inspectPose(label,parts,hands,neighbourGap){
 // replay in check.py. An incomplete action cannot produce a summary.
 export function study(){
   const actions=new Map(),limbs=[]
-  function action({actor,object,neighbourGap,...spec}){
+  function action({actor,object,neighbourGap,support,followers=[],...spec}){
     const {label}=spec
     if(!label||actions.has(label)||!actor||!object)throw Error('Missing or duplicate action')
     const check=trace(spec)
+    const rest=reaction(label,support)
+    if(object===support.object||new Set(followers).size!==followers.length||
+       followers.includes(object)||followers.includes(support.object))
+      throw Error(label+' ambiguous motion ownership')
+    let previous
+    const changes=Object.fromEntries(followers.map(name=>[name,0]))
     let self=Infinity,other=null,clearance=Infinity
-    actions.set(label,()=>({...check.finish(),actor,object,digits:spec.pads.map(p=>p.digit),
-      self,other,clearance}))
-    return function sample({at,parts,hands,support}){
+    actions.set(label,()=>{
+      const result=check.finish()
+      if(Object.values(changes).includes(0))throw Error(label+' missing follower motion')
+      return {...result,actor,object,digits:spec.pads.map(p=>p.digit),followers:changes,
+        support:rest.finish(),self,other,clearance}
+    })
+    return function sample({at,parts,hands}){
       const where=label+' at '+at
       const pose=inspectPose(where,parts,hands,neighbourGap)
       const {h,skin}=pose.actor(actor)
-      const hits=check.sample({at,h,skin,object:pose.object(object).mesh,support:support(pose)})
+      const base=rest.sample(where,pose,hands,at)
+      const hits=check.sample({at,h,skin,object:pose.object(object).mesh,support:base})
+      // Check even the pieces that the adapter expects to stay parked.
+      // Co-motion is necessary but does not establish a mechanical linkage.
+      const {bodies}=pose
+      if(previous){
+        if(previous.length!==bodies.length)throw Error(where+' changed part inventory')
+        const driving=bodies.some(({name,mesh},i)=>name===object&&moved(where,previous[i].mesh,mesh))
+        const changing=new Set()
+        for(const [i,{name,mesh}] of bodies.entries()){
+          if(previous[i].name!==name)throw Error(where+' unexpected part '+name)
+          if(name===object||name===support.object||!moved(where,previous[i].mesh,mesh))continue
+          if(!driving||!followers.includes(name))throw Error(where+' unowned motion of '+name)
+          changing.add(name)
+        }
+        for(const name of changing)changes[name]++
+      }
+      previous=bodies
       self=Math.min(self,pose.self)
       clearance=Math.min(clearance,pose.clearance)
       if(pose.other!==null)other=Math.min(other??Infinity,pose.other)

@@ -39,6 +39,14 @@ and force. Include a negative control that still clears, such as a
 A disagreement with a physical report or a visibly broken action reopens
 the grip even when every numerical check is green.
 
+For a Pages hand review use the [publication check](../../../examples/fit/motion.md#publish-a-hand-review).
+Specify the controls before fitting. The offline runner takes the actual
+parts from each displayed step and supplies the clearance, contact, native
+replay and comparison renders. Stage the adapter, data, annotated record,
+views and report together. A changed pose or recording invalidates the
+old report. Do not copy an old exemption or weaken a threshold to clear a
+failed action. Keep the mechanism and physical trial separate.
+
 ## Put the hands on the object before choosing a shape
 
 Start outside with the contents and surroundings. What does each hand do

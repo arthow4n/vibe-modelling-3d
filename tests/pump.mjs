@@ -8,8 +8,8 @@ import {stock,cross,unit,subtract} from '../docs/objects/solids.mjs'
 import {inspectSurface} from '../examples/fit/hand-clearance.mjs'
 import {markPad,leadingPad,witness} from '../examples/fit/action.mjs'
 import {inspectPose,study} from '../examples/fit/scene.mjs'
-import {counter} from '../examples/fit/trace.mjs'
 import {snapshot} from '../examples/fit/comparison.mjs'
+import {evaluate as review} from '../examples/fit/review.mjs'
 
 const input=JSON.parse(readFileSync(0,'utf8'))
 const {digit}=input
@@ -25,8 +25,7 @@ function pose(at,q){
   const h=arm(q),d=Math.max(0,at)
   const parts=[block('bottle',-32,32,-32,32,0,79),block('stem',-7,7,-7,7,79,105-d),
     block('plunger',-18,18,-15,15,105-d,110-d),{name:'hand',mesh:forearm(h,220),color:'#eaba90'}]
-  return {at,parts,hands:{hand:h},support:p=>counter('pump',p.object('bottle').mesh,0,
-    [p.actor('hand').skin])}
+  return {at,parts,hands:{hand:h}}
 }
 
 function evaluate(){
@@ -41,23 +40,39 @@ function evaluate(){
     assert.throws(()=>inspectPose('low',low.parts,low.hands,.2),/against bottle.*bound/)
   }
   const frames=input.poses.map(([at,q])=>pose(at,q))
-  const run=study()
   const spec={label:'soap',actor:'hand',object:'plunger',start:-12,end:6,acquire:0,release:6,
+    support:{object:'bottle',level:0},followers:['stem'],
     reference:parts[2].mesh,
     pads:[{digit,gap:.10,palmar:3,alignment:.7,
       region:([x,y,z],n)=>Math.abs(x)<4&&Math.abs(y)<4&&Math.abs(z-110)<.01&&n[2]<-.99}],
     travelError:.001,drive:.99,neighbourGap:.2}
-  const tick=run.action(spec)
   let free=Infinity
-  for(const frame of frames){
-    const {pose:p}=tick(frame)
-    const {h,skin}=p.actor('hand')
-    const others=['thumb','index','middle','ring','little'].filter(d=>d!==digit)
-    for(const name of ['plunger','stem','bottle'])for(const d of others){
-      const hit=witness(h,skin,d,p.object(name).target,Infinity)
-      if(hit)free=Math.min(free,hit.gap)
+  function exercise(action){
+    const tick=action(spec)
+    for(const frame of frames){
+      const {pose:p}=tick(frame)
+      const {h,skin}=p.actor('hand')
+      const others=['thumb','index','middle','ring','little'].filter(d=>d!==digit)
+      for(const name of ['plunger','stem','bottle'])for(const d of others){
+        const hit=witness(h,skin,d,p.object(name).target,Infinity)
+        if(hit)free=Math.min(free,hit.gap)
+      }
     }
   }
+  // Exercise the same offline runner as a published study. Only the HTML
+  // entry is virtual. Read the actual paired record and capture the load.
+  const page='docs/reviews/pump.html'
+  const [episode,image]=digit==='thumb'?[0,144]:[100,231]
+  const view={label:'soap',at:6,eye:[.21,-1,1.5],target:[36,9,92],span:330,
+    image:'pump/'+digit+'.webp',reference:'pump/recorded-'+episode+'-'+image+'.jpg',
+    frame:'Episode '+episode+', image '+image}
+  const comparisons=[{record:'examples/fit/pump.md',rights:'CC BY 4.0',views:[view],
+    source:'https://huggingface.co/datasets/BrainCoTech/BrainCo-CoMaR-RevoHuman'}]
+  const {report,pictures:captures,limbs}=review({page,assets:[],exercise,comparisons,
+    step:{mm:16,degrees:6}},'tests/pump.mjs',
+    file=>file===page?'':readFileSync(new URL('../'+file,import.meta.url),'utf8'))
+  assert(report.records.includes('examples/fit/'+view.reference))
+  assert(report.results.soap.followers.stem===6)
   assert(Number.isFinite(free)&&free>1)
   const load=frames.find(f=>f.at===0)
   const simple={...spec,start:0,end:6}
@@ -67,14 +82,21 @@ function evaluate(){
   const offCentre=structuredClone(load.parts)
   offCentre[2].shift=[-6,0,0]
   assert.throws(()=>first({...load,parts:offCentre}),/wrong contact/)
-  assert.throws(()=>first({...load,support:()=>null}),/missing support/)
-  assert.throws(()=>first({...load,support:p=>counter('pump',p.object('bottle').mesh,
-    -5,[p.actor('hand').skin])}),/counter support/)
+  assert.throws(()=>first(load,{support:{}}),/braced base/)
+  assert.throws(()=>first(load,{support:{object:'bottle',level:-5}}),/counter support/)
   assert.throws(()=>first(load,{pads:[{...spec.pads[0],digit:'middle'}]}),/missing contact/)
   assert.throws(()=>first(load,{start:-1}),/expected step/)
   const lag=study().action(simple)
   lag(load)
   const moved=frames.find(f=>f.at===1)
+  const drift=study().action(simple)
+  drift(load)
+  const shifted=structuredClone(moved.parts)
+  shifted[0].shift=[1,0,0]
+  assert.throws(()=>drift({...moved,parts:shifted}),/base moved/)
+  const missing=study().action({...simple,followers:[]})
+  missing(load)
+  assert.throws(()=>missing(moved),/unowned motion of stem/)
   const holding=load.parts.at(-1)
   assert.throws(()=>lag({...moved,hands:load.hands,parts:[...moved.parts.slice(0,-1),holding]}),
     /missing contact/)
@@ -105,10 +127,10 @@ function evaluate(){
       view('unobserved',control)
       view('approach',frames[0])
     }
-    view(digit,frames.at(-1))
+    pictures[digit+'.webp']=captures['examples/fit/pump/'+digit+'.webp']
     view(digit+'-side',frames.at(-1),[-1,-1,.25],[0,0,100],178)
   }
-  return {collisions,free,orientations,pictures,...run.finish()}
+  return {collisions,free,orientations,pictures,results:report.results,limbs}
 }
 
 if(input.poses)console.log(JSON.stringify(evaluate()))
