@@ -31,7 +31,7 @@ above the preview. On a phone, open **…** next to **Blame** and choose
 | [Filament sample card](model/filament_archive_swatch/README.md)<br>**Printed** · No separate trial<br>Edit the label in OpenSCAD. Compare how much light passes through five thicknesses on the same card.<br>[OpenSCAD](model/filament_archive_swatch/filament_archive_swatch.scad) · [Credits](model/filament_archive_swatch/README.md#attribution) |
 | [Storage box for 15 filament sample cards](model/filament_swatch_box_study/README.md)<br>**Box and display printed** · The owner preferred joining key 3.<br>Use the walled base (R2 A) and cover. The box stayed together when lifted by its cover. Cards still tilt in the separate five-card display (J4).<br>[Base STEP](model/filament_swatch_box_study/archive_r2_walled_15.step) [Base STL](model/filament_swatch_box_study/archive_r2_walled_15.stl) · [Cover STEP](model/filament_swatch_box_study/cap_g_hood_5.step) [Cover STL](model/filament_swatch_box_study/cap_g_hood_5.stl) · [Optional keys STEP](model/filament_swatch_box_study/cap_i_grip_keys.step) [Keys STL](model/filament_swatch_box_study/cap_i_grip_keys.stl) · [Five-card display](model/filament_swatch_box_study/README.md#display) · [Credits](model/filament_swatch_box_study/README.md#attribution) |
 | [Single postcard stand](model/postcard_display/README.md)<br>**Wave printed** · No separate trial<br>Rest the postcard behind the front stops and lean it against the rear ribs. Only the Wave stand has a print report.<br>[Wave STEP](model/postcard_display/postcard_wave.step) [Wave STL](model/postcard_display/postcard_wave.stl) · [Credits](model/postcard_display/README.md#attribution) |
-| [Faceted storage tray · H Soft](model/faceted_storage_tray/README.md)<br>**H Soft printed** · No sample report<br>The owner liked the 1.2 mm relief. Use H Soft below. The top-level files contain C Slender with twice the relief.<br>[H Soft STEP](model/faceted_storage_tray/variants/h_soft/h_soft.step) · [H Soft STL](model/faceted_storage_tray/variants/h_soft/h_soft.stl) · [Credits](model/faceted_storage_tray/README.md#attribution) |
+| [Faceted storage tray · H Soft](model/faceted_storage_tray/README.md)<br>**H Soft printed** · No sample report<br>The owner reports that H Soft works well. Its facets project 1.2 mm. The top-level files contain C Slender with 2.4 mm relief.<br>[H Soft STEP](model/faceted_storage_tray/variants/h_soft/h_soft.step) · [H Soft STL](model/faceted_storage_tray/variants/h_soft/h_soft.stl) · [Credits](model/faceted_storage_tray/README.md#attribution) |
 
 ### Current prototypes
 
@@ -199,21 +199,35 @@ For the first look, try `./evaluate_model.py model/storage_tray/storage_tray.py 
 
 ## Licensing
 
-This is a mixed-license repository. [MIT](LICENSE) is the default for repository-owned material; object-specific licences and third-party notices take precedence for their stated files.
+[MIT](LICENSE) is the default for repository-owned material. Object-specific
+licences and third-party notices take precedence for the files they cover.
+Check the terms for each object before sharing a model or printable export.
+For a new remix, include an object-level `LICENSE` and `ATTRIBUTION.md`
+and add an entry here.
 
-| Object | Licence | Attribution |
-| --- | --- | --- |
-| [Continuous outer hand](docs/objects/webxr-hand.mjs) | [MIT](docs/objects/webxr-license.txt) | [WebXR Input Profiles](https://github.com/immersive-web/webxr-input-profiles/blob/f4992299601614adbfefd398dc8e281556bb7444/packages/assets/profiles/generic-hand/right.glb) · Seams welded and registered to the MyoArm wrist |
-| [MyoSim hand coordinates](docs/objects/myohand.mjs) | [Apache 2.0](docs/objects/myosim-license.txt) | [MyoArm 0.2.3](https://github.com/MyoHub/myo_sim/blob/0a3e0814f68d01be9bd0700054d759236e1ea951/myo_sim/models/arm/assets/myoarm_r_chain.xml) · Wrist frame, millimetres and reflection for the opposite side |
-| [Integrated MacBook charger holder](model/macbook_charger_holder/) | [CC BY-NC-SA 4.0](model/macbook_charger_holder/LICENSE) | [Original model and modifications](model/macbook_charger_holder/ATTRIBUTION.md) |
-| [TPU damping-box Orca snapshots](model/tpu_damping_box/profiles/) — profile JSONs only | [AGPL-3.0](model/tpu_damping_box/profiles/LICENSE.txt) | [Orca/Qidi sources and changes](model/tpu_damping_box/profiles/ATTRIBUTION.md); model geometry retains the default licence |
-| [Pixel grip PETG and TPU processes](model/pixel_grip/profiles/) — profile JSONs only | [AGPL-3.0](model/dental_cup/profiles/LICENSE.txt) | [Orca/Qidi sources and changes](model/pixel_grip/profiles/README.md) |
-| [Front-opening toothbrush case PETG process](model/dental_wrap/profiles/shell.json) — profile JSON only | [AGPL-3.0](model/dental_cup/profiles/LICENSE.txt) | [Orca/Qidi sources and fixed brim](model/dental_wrap/profiles/README.md) |
-| [Sunglasses case PETG process](model/sunglasses_shell/profiles/) — profile JSON only | [AGPL-3.0](model/dental_cup/profiles/LICENSE.txt) | [Orca/Qidi sources and variable wall setting](model/sunglasses_shell/profiles/README.md) |
-| [Dental stand PETG process](model/dental_cup/profiles/) — profile JSON only | [AGPL-3.0](model/dental_cup/profiles/LICENSE.txt) | [Orca/Qidi sources and solid-fill changes](model/dental_cup/profiles/ATTRIBUTION.md) |
-| [Dental TPU Orca processes](model/dental_travel_case_liner/profiles/) — profile JSON only | [AGPL-3.0](model/dental_travel_case_liner/profiles/LICENSE.txt) | [Source and layer-height changes](model/dental_travel_case_liner/profiles/ATTRIBUTION.md); liner geometry retains the default licence |
-| [Dental short-lap Orca process](model/dental_travel_case/notes/short_lap/profiles/) — profile JSON only | [AGPL-3.0](model/dental_travel_case/notes/short_lap/profiles/LICENSE.txt) | [Source and three-wall change](model/dental_travel_case/notes/short_lap/profiles/ATTRIBUTION.md); geometry retains the default licence |
-| [Rotary indexed-trial](model/dental_travel_case/notes/rotary_refinement/profiles/) / [solid printed-fastener](model/dental_travel_case/notes/printed_fasteners/profiles/) Orca processes — profile JSONs only | [AGPL-3.0](model/dental_travel_case/notes/rotary_refinement/profiles/LICENSE.txt) | [Original support change](model/dental_travel_case/notes/rotary_refinement/profiles/ATTRIBUTION.md), [solid fastener change](model/dental_travel_case/notes/printed_fasteners/profiles/ATTRIBUTION.md) |
-| [Swatch Q1 Orca profile snapshots](model/filament_swatch_box_study/notes/quiet_q1_profiles/) — profile JSONs only | [AGPL-3.0](model/filament_swatch_box_study/notes/quiet_q1_profiles/LICENSE.txt) | [Orca/Qidi source and snapshot changes](model/filament_swatch_box_study/notes/quiet_q1_profiles/ATTRIBUTION.md); Q1 model geometry retains the default licence |
+### MacBook charger holder
 
-Remixing is welcome under each object's applicable terms. For the charger holder, sharing requires attribution, commercial use is not permitted by the licence, and shared adaptations must use CC BY-NC-SA 4.0. Do not assume that every model or printable export is MIT-licensed. New remixes should include an object-level `LICENSE` and `ATTRIBUTION.md`, and an entry in this table.
+[Integrated MacBook charger holder](model/macbook_charger_holder/) · [CC BY-NC-SA 4.0](model/macbook_charger_holder/LICENSE) · [Original model and modifications](model/macbook_charger_holder/ATTRIBUTION.md)
+
+Sharing requires attribution. The licence prohibits commercial use and
+requires shared adaptations to use CC BY-NC-SA 4.0.
+
+### Hand models in interactive reviews
+
+- [Continuous outer hand](docs/objects/webxr-hand.mjs) · [MIT](docs/objects/webxr-license.txt) · [WebXR Input Profiles](https://github.com/immersive-web/webxr-input-profiles/blob/f4992299601614adbfefd398dc8e281556bb7444/packages/assets/profiles/generic-hand/right.glb) · Seams welded and registered to the MyoArm wrist
+- [MyoSim hand coordinates](docs/objects/myohand.mjs) · [Apache 2.0](docs/objects/myosim-license.txt) · [MyoArm 0.2.3](https://github.com/MyoHub/myo_sim/blob/0a3e0814f68d01be9bd0700054d759236e1ea951/myo_sim/models/arm/assets/myoarm_r_chain.xml) · Wrist frame, millimetres and reflection for the opposite side
+
+### Slicer profiles
+
+The AGPL-3.0 entries below cover only the listed profile JSON files.
+The model geometry retains the default licence.
+
+- [TPU damping-box Orca snapshots](model/tpu_damping_box/profiles/) · [AGPL-3.0](model/tpu_damping_box/profiles/LICENSE.txt) · [Orca/Qidi sources and changes](model/tpu_damping_box/profiles/ATTRIBUTION.md)
+- [Pixel grip PETG and TPU processes](model/pixel_grip/profiles/) · [AGPL-3.0](model/dental_cup/profiles/LICENSE.txt) · [Orca/Qidi sources and changes](model/pixel_grip/profiles/README.md)
+- [Front-opening toothbrush case PETG process](model/dental_wrap/profiles/shell.json) · [AGPL-3.0](model/dental_cup/profiles/LICENSE.txt) · [Orca/Qidi sources and fixed brim](model/dental_wrap/profiles/README.md)
+- [Sunglasses case PETG process](model/sunglasses_shell/profiles/) · [AGPL-3.0](model/dental_cup/profiles/LICENSE.txt) · [Orca/Qidi sources and variable wall setting](model/sunglasses_shell/profiles/README.md)
+- [Dental stand PETG process](model/dental_cup/profiles/) · [AGPL-3.0](model/dental_cup/profiles/LICENSE.txt) · [Orca/Qidi sources and solid-fill changes](model/dental_cup/profiles/ATTRIBUTION.md)
+- [Dental TPU Orca processes](model/dental_travel_case_liner/profiles/) · [AGPL-3.0](model/dental_travel_case_liner/profiles/LICENSE.txt) · [Source and layer-height changes](model/dental_travel_case_liner/profiles/ATTRIBUTION.md)
+- [Dental short-lap Orca process](model/dental_travel_case/notes/short_lap/profiles/) · [AGPL-3.0](model/dental_travel_case/notes/short_lap/profiles/LICENSE.txt) · [Source and three-wall change](model/dental_travel_case/notes/short_lap/profiles/ATTRIBUTION.md)
+- [Rotary indexed-trial](model/dental_travel_case/notes/rotary_refinement/profiles/) / [solid printed-fastener](model/dental_travel_case/notes/printed_fasteners/profiles/) Orca processes · [AGPL-3.0](model/dental_travel_case/notes/rotary_refinement/profiles/LICENSE.txt) · [Original support change](model/dental_travel_case/notes/rotary_refinement/profiles/ATTRIBUTION.md), [solid fastener change](model/dental_travel_case/notes/printed_fasteners/profiles/ATTRIBUTION.md)
+- [Swatch Q1 Orca profile snapshots](model/filament_swatch_box_study/notes/quiet_q1_profiles/) · [AGPL-3.0](model/filament_swatch_box_study/notes/quiet_q1_profiles/LICENSE.txt) · [Orca/Qidi source and snapshot changes](model/filament_swatch_box_study/notes/quiet_q1_profiles/ATTRIBUTION.md)
