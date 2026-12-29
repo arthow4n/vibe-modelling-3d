@@ -37,11 +37,18 @@ putting away. Who supports each piece when the hands move? A trick grip
 or an unwanted need for a countertop can [rule out a concept](model/sink_kit/README.md)
 immediately. A clear path alone says little about purchase or effort.
 
-For **separate physical parts**, work through first assembly while the
-layout can change. Start loose. What holds each part, what goes in first,
-and what could block it halfway? [Check and show the route](cad_inspection/README.md#assembly-from-loose-parts)
-with the parts already installed. Share the walkthrough and link the
-tricky moment. Say what still depends on access, flex or a real print.
+For **every new model**, [show first assembly](cad_inspection/README.md#assembly-from-loose-parts)
+from the actual loose parts through each installation in order to the
+finished object. For a one-piece object, show how to set it up or load it.
+While the layout can change, check access and clearance partway through
+each move with earlier parts in place. Show what holds each part, where
+it must flex and what only a print can settle.
+
+In the interactive use view and model record, link **Play all** to the
+whole build and **Inspect step** to the tricky moment. Include the
+printable STEP files and slicer results. Check numbered **Draw** notes
+and **Mark** on an assembly step, and export a captioned MP4 in a
+supported browser.
 
 Before a long investigation, decide what result would change the product.
 Try the cheaper check first. Use [mechanics](physical_analysis/README.md#design-backwards-from-a-press)

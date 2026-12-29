@@ -9,8 +9,9 @@ reviews let you turn the parts and follow a mechanism through its motion.
 Choose **Play all** to watch an assembly from loose parts. Tap the model
 to pause or choose **Inspect step** to turn the parts and check a fit.
 The assembly guides remember your speed. Choose **Video** to save a
-silent, captioned MP4 on supported devices. In the Bow, Glide and Span
-players, **Draw** freezes the current pose for numbered notes.
+silent, captioned MP4 on supported devices. In new assembly guides,
+**Draw** pauses playback for numbered notes. Choose **Inspect step**
+to **Mark** a surface.
 
 ## On the bench
 
@@ -54,6 +55,8 @@ players, **Draw** freezes the current pose for numbered notes.
 [Lift the frame out](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=take&at=57) ·
 [Peel the wrap open](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=open&at=30) ·
 [Compare printed E](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#printed) ·
+[Assemble the sliding case](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-slide-52f583a6fcf2.html#play=all) ·
+[Assemble the wraparound case](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-3cdd938d2846.html#play=all) ·
 [Sliding case and trial](model/sunglasses_slide/README.md) ·
 [Wraparound case and trial](model/sunglasses_wrap/README.md)
 
@@ -144,8 +147,8 @@ whole object separately. “No report” means the print outcome is unknown.
 
 | Model and instructions | Test piece | Full design | Result or next step | Files and evidence |
 | --- | --- | --- | --- | --- |
-| [Two travel pods for an electric toothbrush and toothpaste](model/dental_pods/README.md) | Unprinted | Unprinted | Try the thread and slide. Check the shorter lid beside the tall one. | [Trial STEP](model/dental_pods/rail_trial.step) · [Full layouts and settings](model/dental_pods/print.md) · [Grip checks](model/dental_pods/handling.md) |
-| [Front-opening travel case for an electric toothbrush and toothpaste](model/dental_wrap/README.md) | Unprinted | Unprinted | Test how the band stretches over the bumps and whether it holds the halves closed. | [Section STEP](model/dental_wrap/belt_trial.step) · [Band STEP](model/dental_wrap/belt.step) · [Full layouts and settings](model/dental_wrap/print.md) |
+| [Two travel pods for an electric toothbrush and toothpaste](model/dental_pods/README.md) | Unprinted | Unprinted | Try the thread and slide. Check the shorter lid beside the tall one. | [Trial STEP](model/dental_pods/rail_trial.step) · [PETG shells](model/dental_pods/dental_pods.step) · [TPU inserts](model/dental_pods/socks.step) · [Print settings](model/dental_pods/print.md) · [Grip checks](model/dental_pods/handling.md) |
+| [Front-opening travel case for an electric toothbrush and toothpaste](model/dental_wrap/README.md) | Unprinted | Unprinted | Test how the band stretches over the bumps and whether it holds the halves closed. | [Section STEP](model/dental_wrap/belt_trial.step) · [TPU band](model/dental_wrap/belt.step) · [PETG shells](model/dental_wrap/dental_wrap.step) · [TPU heel](model/dental_wrap/heel.step) · [Print settings](model/dental_wrap/print.md) |
 | [Travel case and stand for an electric toothbrush and toothpaste](model/dental_cup/README.md) | Unprinted | Unprinted | Check how the flexible grips hold your brush handle and toothpaste tube before making the whole case. | [Trial STEP](model/dental_cup/seat_trial.step) · [Trial STL](model/dental_cup/seat_trial.stl) · [Both plates and settings](model/dental_cup/print.md) |
 | [Sunglasses case with a sliding roof](model/sunglasses_slide/README.md) | Unprinted | Unprinted | Check the two springs, the stop and the unsupported grooves on one short print. Press horizontally to close. | [Trial STEP](model/sunglasses_slide/runner_trial.step) · [PETG](model/sunglasses_slide/sunglasses_slide.step) · [TPU](model/sunglasses_slide/slide_lining.step) · [Grip and fit](model/sunglasses_slide/notes/handling.md) |
 | [Wraparound sunglasses case](model/sunglasses_wrap/README.md) | Unprinted | Unprinted | Try the narrow strip. Check that the loop holds overnight and comes off with a thumb. | [Rigid trial STEP](model/sunglasses_wrap/button_trial.step) · [Soft trial STEP](model/sunglasses_wrap/loop_trial.step) · [PETG](model/sunglasses_wrap/sunglasses_wrap.step) · [TPU](model/sunglasses_wrap/wrap_lining.step) |

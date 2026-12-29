@@ -158,7 +158,7 @@ finished shape against every receiver, and the next join must carry the
 finished part. The report lists these separate checks in `formed_fit`.
 The change of shape itself, heat and tool access remain untested.
 
-In the new Pixel players, **Draw** pauses the walkthrough. A copied
+In new assembly guides, **Draw** pauses the walkthrough. A copied
 sketch carries the build, step, time and view size. **Inspect step**
 also lets you **Mark** a surface or **Draw** on a measured or intermediate
 pose. Between checks the label says that only motion is shown. Use a
