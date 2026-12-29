@@ -3,7 +3,7 @@ import {gauges} from './three-seating.mjs'
 import {instructions} from './three-build.mjs'
 import {size} from './three-scenes.mjs'
 
-export const pages={case:'Case',pickup:'Pickup',cut:'Contact',joint:'Joints',hold:'Hold',mount:'Mount',build:'Assemble',compare:'Compare'}
+export const pages={case:'Case',pickup:'Pickup',cut:'Contact',joint:'Joints',hold:'Hold',mount:'Mount',build:'Parts',compare:'Compare'}
 export const picking=page=>page==='pickup'||page==='cut'
 export const label=type=>names[types.indexOf(type)]
 const contactLabels={

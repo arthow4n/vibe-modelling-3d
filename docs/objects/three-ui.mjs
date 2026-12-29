@@ -219,6 +219,7 @@ function start(mesh,baseline,data){
     open({...Object.fromEntries(params),page,params},Boolean(s&&window.scrollY>$('work').offsetTop+50))
   }
   route()
+  $('products').hidden=false
   $('share').hidden=$('controls').hidden=false
   window.addEventListener('hashchange',route)
 }

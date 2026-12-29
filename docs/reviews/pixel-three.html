@@ -14,16 +14,16 @@
 <body>
 <header>
   <a href="../">← Workshop</a>
-  <span class="status">Unprinted prototypes</span>
+  <span class="status">No print reports</span>
   <a href="#print">Print files ↓</a>
 </header>
 <main>
 <div class="mast">
   <div><small>Pixel 11 Pro XL</small><h1>Three pocket grips</h1></div>
-  <p>Reach from the USB end with one finger. Can you catch a flat, freely turning grip without looking?</p>
+  <p>Can you catch the folded grip from the USB end without looking? <a href="#print">Try Glide for lift</a> or compare all four, including the thinner broad plate.</p>
 </div>
 <section id="work" aria-label="Interactive comparison">
-  <nav id="products" aria-label="Pick a design">
+  <nav id="products" aria-label="Pick a design" hidden>
     <a data-key="bow" href="#case&amp;v=bow"><b>1</b> Bow</a>
     <a data-key="glide" aria-current="page" href="#case&amp;v=glide"><b>2</b> Glide</a>
     <a data-key="span" href="#case&amp;v=span"><b>3</b> Span</a>
@@ -41,28 +41,28 @@
         <div id="cuts" hidden></div>
       </div>
       <div class="under">
-        <span id="hint">Loading the three designs…</span>
+        <span id="hint">Glide folded flat · Still image</span>
         <button id="share" hidden>Copy for chat</button>
       </div>
       <div id="message" role="status"></div>
       <input id="manual" hidden readonly aria-label="Copy this view link manually">
     </div>
     <div class="guide">
-      <nav id="steps" aria-label="Inspect the grip">
+      <nav id="steps" aria-label="Inspect the grip" hidden>
         <a data-key="case" href="#case">Case</a>
         <a data-key="pickup" href="#pickup">Pickup</a>
         <a data-key="cut" href="#cut">Contact</a>
         <a data-key="joint" href="#joint">Joints</a>
         <a data-key="hold" href="#hold">Hold</a>
         <a data-key="mount" href="#mount">Mount</a>
-        <a data-key="build" href="#build">Assemble</a>
+        <a data-key="build" href="#build">Parts</a>
       </nav>
       <div id="walks" role="group" aria-label="Assembly walkthroughs">
         <strong>Play assembly</strong>
         <a data-case="bow" href="pixel-bow-4dfd78ae4109.html#play=all">Bow</a>
         <a data-case="glide" href="pixel-glide-23c9e596ca3b.html#play=all">Glide</a>
         <a data-case="span" href="pixel-span-329680e188e2.html#play=all">Span</a>
-        <a id="trialTour" hidden>Trial</a>
+        <a id="trialTour" hidden>Rigid trial</a>
       </div>
       <div id="controls" hidden>
         <div id="scenario">
@@ -95,7 +95,7 @@
 <section id="evidence">
   <small>USB first · Camera deeper in the pocket</small>
   <h2>Where does the finger land?</h2>
-  <p>To suggest a change, choose <b>Mark</b> and tap a surface. Or choose <b>Draw</b>, circle the spot and add numbered notes. <b>Copy for chat</b> includes the view. In a walkthrough, <b>Draw</b> pauses on the current step.</p>
+  <p>To suggest a change in 3D, choose <b>Mark</b> and tap a surface. Or choose <b>Draw</b>, circle the spot and add numbered notes. <b>Copy for chat</b> includes the view. In a walkthrough, <b>Draw</b> pauses on the current step.</p>
   <p>Start fully folded. Choose <a href="#pickup&amp;v=glide&amp;path=diagonal">a diagonal approach</a> or <a href="#pickup&amp;v=span&amp;path=crosswise">a blocked one</a>. Step through first contact. The same visible skin drives the contact calculation. The examples prescribe the direction, assume the phone stays put and omit fabric pressure.</p>
   <div class="sequence">
     <figure>
@@ -139,13 +139,18 @@
   </div>
   <section id="print" class="print split">
     <div>
-      <small>One QIDI Q2C plate · PETG</small>
-      <h2>Print the three trials</h2>
-      <p>Keep all 17 parts together as supplied. Use a 0.4 mm nozzle, 0.20 mm layers, four walls, solid infill and supports off. The Orca estimate is 91.55 g and 2 h 48 min.</p>
-      <p>Cut straight 1.75 mm PETG filament. Use 42 mm each for <a href="#build&amp;v=bow">Bow</a> and <a href="#build&amp;v=glide">Glide</a>. Use 47 mm for <a href="#build&amp;v=span">Span</a>, then form both heads. Back each frame on a rigid dummy. Keep real phones out of the trials.</p>
-      <p>Play the rigid trials for <a id="bowTrial" href="pixel-bow-4dfd78ae4109.html#play=all&amp;start=trial-hoop">Bow</a>, <a id="glideTrial" href="pixel-glide-23c9e596ca3b.html#play=all&amp;start=trial-hoop">Glide</a> or <a id="spanTrial" href="pixel-span-329680e188e2.html#play=all&amp;start=trial-inner_l">Span</a>. On Glide, dry fit the bare carrier first. Two thin pad corners can catch before the flange seats.</p>
+      <small>Rigid PETG trials · QIDI Q2C estimates</small>
+      <h2>Choose a trial</h2>
+      <p>Glide has the most initial lift in the calculation. Check whether a push on one side jams it. The three grips still need a pocket test.</p>
+      <p><b>Glide alone</b> · Five parts, 34.74 g, about an hour. Dry fit the bare carrier first. <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/README.md#glide-fit">Check the two pad corners</a> if it catches.</p>
+      <div class="jobs"><a href="https://raw.githubusercontent.com/arthow4n/vibe-modelling-3d/master/model/pixel_three/glide_trial.step">Glide trial STEP ↓</a><a href="https://raw.githubusercontent.com/arthow4n/vibe-modelling-3d/master/model/pixel_three/glide_trial.stl">STL ↓</a></div>
+      <p><b>Bow, Glide and Span</b> · 17 parts on one plate, 91.55 g and 2 h 48 min. The <a href="pixel-pocket.html#print">broad plate</a> has its own files.</p>
       <div class="jobs"><a href="https://raw.githubusercontent.com/arthow4n/vibe-modelling-3d/master/model/pixel_three/compare.step">Comparison STEP ↓</a><a href="https://raw.githubusercontent.com/arthow4n/vibe-modelling-3d/master/model/pixel_three/compare.stl">STL ↓</a></div>
-      <p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/README.md#individual-jobs">Individual jobs and full TPU cases</a></p>
+      <p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/README.md#individual-jobs">Single trials and full cases</a> · The flexible TPU shells are CAD only.</p>
+      <h3>Print and assemble the samples</h3>
+      <p>Keep each layout together. Use a 0.4 mm nozzle, 0.20 mm layers, four walls, solid infill and supports off.</p>
+      <p>Cut straight 1.75 mm PETG filament. Use 42 mm each for <a href="#build&amp;v=bow">Bow</a> and <a href="#build&amp;v=glide">Glide</a>. Use 47 mm for <a href="#build&amp;v=span">Span</a>, then form both heads. Back each frame on a rigid dummy. Keep real phones out of the trials.</p>
+      <p>Play the rigid trials for <a id="bowTrial" href="pixel-bow-4dfd78ae4109.html#play=all&amp;start=trial-hoop">Bow</a>, <a id="glideTrial" href="pixel-glide-23c9e596ca3b.html#play=all&amp;start=trial-hoop">Glide</a> or <a id="spanTrial" href="pixel-span-329680e188e2.html#play=all&amp;start=trial-inner_l">Span</a>, or follow the <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/README.md#assemble-the-three-samples">written instructions</a>.</p>
       <p class="note">Use a weighted dummy over padding. Stop if a pin drifts, a rail cracks or a corner lifts. No suspension or impact rating.</p>
     </div>
     <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/README.md#assemble-the-three-samples"><img loading="lazy" src="../images/three/plate.webp" alt="Comparison plate. Bow on the left, Glide in the middle, Span on the right."></a>

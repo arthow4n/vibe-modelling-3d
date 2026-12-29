@@ -1,43 +1,55 @@
 # Three pocket grips for the Pixel 11 Pro XL
 
-**[Print the PETG comparison plate](compare.step)** · [Same plate in STL](compare.stl) · [Play assembly](#play-the-assembly) · [Assembly](#assemble-the-three-samples) · [Individual jobs](#individual-jobs) · [Q2C paths and rebuild](notes/build.md) · [Measured comparison](notes/design.md)
+Can you pick up the phone without looking? Slide a middle finger along
+the back from the USB end. Each grip turns freely and folds flat, but
+the first push opens it a different way.
 
-[**Turn all four cases**](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare) · [Side profiles](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare&look=side) · [Cut through a contact](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=glide&at=16)
+**Try Glide first for lift.** Its hoop climbs two ramps and gives the
+most initial lift in the calculation. Check whether a push on one side
+jams it. Bow, Glide and Span have **no print report** for either the
+trial or the full case. The choice is still open.
 
-A middle finger comes from the USB end of the phone, brushes the back and
-meets the *outside* of the folded grip. These three prototypes test different
-ways to catch it with the phone still in a pocket. Each swivels continuously.
-All three fold level. None has a reported print or a proven suspension load.
+- **Glide alone** · [Trial STEP](glide_trial.step) · [STL](glide_trial.stl) ·
+  [Play the trial assembly](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html#play=all&start=trial-hoop) ·
+  34.74 g of PETG, about an hour. Cut a 42 mm filament pin.
+- **All three on one plate** · [Comparison STEP](compare.step) · [STL](compare.stl) ·
+  [Parts and settings](#start-with-one-plate) · 91.55 g, about 2 h 48 min.
+
+These are [Q2C slicer estimates](notes/build.md). Use a dummy in the rigid frames.
+**Dry fit the bare Glide carrier** before threading the pin.
+[Check the two corners](#glide-fit) if it catches.
+
+[Other single trials and cases](#individual-jobs) · [Play the assemblies](#play-the-assembly) · [Written instructions](#assemble-the-three-samples)
+
+## Which grip to try
+
+[Turn all four cases](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare) ·
+[See the folded thicknesses](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare&look=side) ·
+[See where the finger touches](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=glide&at=16)
 
 ![Existing broad plate, Bow, Glide and Span folded and part open, rendered from the models at matching scales within each row](backs.webp)
 
-- **[Bow](bow_assembled.step)** puts a rounded, raised hoop over a shallow
-  basin. The finger pushes directly on the hoop. One fixed hinge, no actuator.
-- **[Glide](glide_assembled.step)** lets the whole hoop slide forward. Two
-  followers ride up ramps. A fixed support inside the loop and another towards
-  the camera give a flat accessory somewhere to land.
-- **[Span](span_assembled.step)** replaces the hoop with a two-ended tunnel.
-  Pushing the central sleeve moves the nearer feet along their tracks and
-  raises the arch. The sleeve can turn as the finger passes under it. A push against a
-  curved shoulder can steer the opening if drag is low.
+- **Broad plate** is the [earlier folding ring](../pixel_pocket/README.md).
+  It is thinnest at the grip, 14.76 mm. A high finger can pass straight over
+  the plate. It has [its own two print jobs](../pixel_pocket/README.md#print-these-plates)
+  and is separate from the comparison print.
+- **Bow** has one fixed hinge. Push directly on the rounded hoop
+  above a shallow hollow. Try it for the simplest joint.
+- **Glide** slides the hoop forward. Two followers ride up ramps.
+  Two fixed supports give a centred 56 mm disc a flat place to land.
+  A backwards start is difficult.
+- **Span** opens from either end. Push the sleeve to slide the nearer
+  feet along their tracks and raise the arch. The sleeve can turn as the
+  finger passes underneath. If drag is low, a push against the curved
+  shoulder can steer the opening.
 
-The [existing broad plate](../pixel_pocket/README.md) remains available.
-[First contact and effort](notes/start.md) explains why that design can
-miss a blind reach. The three assembled STEPs above are for inspection.
-Use the bed layouts below for printing.
-
-**Try Glide first.** It has the largest initial lifting force in the model
-and a flat landing for a central 56 mm disc. Check for binding under
-off-centre pushes. Its biggest weakness is a backwards start. Span can
-accept that direction directly. [Compare the starts and load paths](notes/design.md).
+[First contact and effort](notes/start.md) · [Compare starts and load paths](notes/design.md)
 
 ## Interactive reviews
 
-| Grip | Complete case | Reach from USB | A difficult start | Inside | More to test |
-| --- | --- | --- | --- | --- | --- |
-| Bow | [Turn and fold](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=bow) | [First contact](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=bow) | [High finger](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=bow&path=high) | [Assemble](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#build&v=bow) | [Rocking disc](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#mount&v=bow) |
-| Glide | [Turn and fold](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=glide) | [Diagonal](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=glide&path=diagonal) | [Turn and retry](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=glide&path=sweep&at=37&look=rear) | [Assemble](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#build&v=glide) | [Hold for a photo](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#hold&v=glide&at=20&look=landscape) |
-| Span | [Turn and fold](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=span) | [Reversed](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=span&path=reverse) | [Turn against a shoulder](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=span&path=skew&at=20) | [Assemble](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#build&v=span) | [Studs and rails](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#joint&v=span) |
+- **Bow** · [Turn and fold](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=bow) · [First contact](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=bow) · [High finger](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=bow&path=high) · [Assemble](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#build&v=bow) · [Rocking disc](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#mount&v=bow)
+- **Glide** · [Turn and fold](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=glide) · [Diagonal](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=glide&path=diagonal) · [Turn and retry](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=glide&path=sweep&at=37&look=rear) · [Assemble](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#build&v=glide) · [Hold for a photo](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#hold&v=glide&at=20&look=landscape)
+- **Span** · [Turn and fold](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=span) · [Reversed](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=span&path=reverse) · [Turn against a shoulder](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=span&path=skew&at=20) · [Assemble](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#build&v=span) · [Studs and rails](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#joint&v=span)
 
 Choose **Contact** at any pickup step to see the finger in section.
 The movement is calculated for a chosen path with the phone stationary.
@@ -63,11 +75,12 @@ reach depends on backing from the leg or friction at the swivel.
 
 ## Play the assembly
 
-| Grip | Full TPU case | Rigid PETG trial | Check a pose |
-| --- | --- | --- | --- |
-| Bow | [Play case](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-bow-4dfd78ae4109.html#play=all) | [Play trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-bow-4dfd78ae4109.html#play=all&start=trial-hoop) | [Inspect steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-bow-4dfd78ae4109.html) |
-| Glide | [Play case](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html#play=all) | [Play trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html#play=all&start=trial-hoop) | [Inspect steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html) |
-| Span | [Play case](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-span-329680e188e2.html#play=all) | [Play trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-span-329680e188e2.html#play=all&start=trial-inner_l) | [Inspect steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-span-329680e188e2.html) |
+Choose **trial** for the rigid frame and dummy or **case** for the
+flexible shell. Use the same PETG grip in both.
+
+- **Bow** · [Play trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-bow-4dfd78ae4109.html#play=all&start=trial-hoop) · [Play case](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-bow-4dfd78ae4109.html#play=all) · [Inspect steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-bow-4dfd78ae4109.html)
+- **Glide** · [Play trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html#play=all&start=trial-hoop) · [Play case](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html#play=all) · [Inspect steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html)
+- **Span** · [Play trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-span-329680e188e2.html#play=all&start=trial-inner_l) · [Play case](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-span-329680e188e2.html#play=all) · [Inspect steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-span-329680e188e2.html)
 
 Start with loose parts. Tap the model to pause. **Inspect step** opens
 the measurement at that stage. Choose **Compare** on the guard or Glide
@@ -111,12 +124,14 @@ offcut through each part separately. Stop if it jams. A short loose strand
 is much easier to clear before assembly. Keep heat, cutting tools and the
 test frames away from the phone.
 
-For Bow and Glide the snapshots below the **Assemble** tab show the
+For Bow and Glide the snapshots under the **Parts** tab show the
 hoop flat for pinning. In the walkthroughs the hoop is upright for
 pinning and entry. Either way, use the same end of the slots on Glide
 and centre both pin ends before mounting.
 
 ### 1 · Bow
+
+Use the one-dot frame and the 42 mm pin. [Play the Bow trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-bow-4dfd78ae4109.html#play=all&start=trial-hoop)
 
 1. Set the carrier on its broad flange. Put the shorter end of the central
    opening towards you. Lay the loop across the centre with its plain
@@ -124,7 +139,11 @@ and centre both pin ends before mounting.
 2. Feed a 42 mm pin through one cheek, the loop and the other cheek. Centre
    both ends just inside the rim. Check that the loop swings past upright.
 
+<a id="glide-fit"></a>
+
 ### 2 · Glide
+
+Use the two-dot frame and a 42 mm pin. [Play the Glide trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html#play=all&start=trial-hoop)
 
 **Dry fit the bare carrier first.** On the USB side of the fixed pad,
 two thin corners overhang the round boss. They catch the rigid frame
@@ -138,7 +157,7 @@ the original corners. Both let you compare the other fit.
 1. Run the scrap filament along the full length of both slots. Clear
    strands under the roofs. Face the two ramps towards you. Place the
    rounded followers at the low ends. The fixed pad rises through the loop.
-2. With the loop closed, thread the second 42 mm pin at the end of the slots
+2. With the loop closed, thread a 42 mm pin at the end of the slots
    closest to you. Centre it. Push the whole loop away from you. Both heels
    should climb together. The axle can slide 3.6 mm. Check that folding back
    down sends it home without pinching or binding. If it hangs up, try a
@@ -147,6 +166,8 @@ the original corners. Both let you compare the other fit.
    proud edge or rock. Repeat after mounting, including the oblong rest.
 
 ### 3 · Span
+
+Use the three-dot frame and the 47 mm pin. [Play the Span trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-span-329680e188e2.html#play=all&start=trial-inner_l)
 
 1. Make a small head on one end of the 47 mm pin before assembly. Soften
    just the end with a temperature-controlled flat tip and press it flat
@@ -200,14 +221,36 @@ and use new filament when rebuilding.
 
 ## Individual jobs
 
-All files use millimetres. Each trial already includes the corresponding
-grip parts. Move those same parts to the complete TPU case after testing.
+Each **trial** includes a rigid frame and the grip parts. After a successful
+trial, transfer the grip to the flexible case. Choose **grip only** if
+you already have a frame or want a second set. All files use millimetres.
 
-| Product | One PETG trial with frame | PETG grip and inserts alone | Complete TPU 95A shell and camera guard |
-| --- | --- | --- | --- |
-| Bow | [STEP](bow_trial.step) · [STL](bow_trial.stl) · [CAD](bow_trial.py) | [STEP](bow.step) · [STL](bow.stl) · [CAD](bow.py) | [STEP](bow_case.step) · [STL](bow_case.stl) · [CAD](bow_case.py) |
-| Glide | [STEP](glide_trial.step) · [STL](glide_trial.stl) · [CAD](glide_trial.py) | [STEP](glide.step) · [STL](glide.stl) · [CAD](glide.py) | [STEP](glide_case.step) · [STL](glide_case.stl) · [CAD](glide_case.py) |
-| Span | [STEP](span_trial.step) · [STL](span_trial.stl) · [CAD](span_trial.py) | [STEP](span.step) · [STL](span.stl) · [CAD](span.py) | [STEP](span_case.step) · [STL](span_case.stl) · [CAD](span_case.py) |
+The [PETG estimates](notes/build.md) are from OrcaSlicer on a QIDI Q2C.
+The TPU 95A cases and camera guards are CAD only. The new sockets
+have no TPU slice or physical fit check.
+
+### Bow files
+
+- **PETG trial** · [STEP](bow_trial.step) · [STL](bow_trial.stl) · [Source](bow_trial.py) · 26.71 g, 49 min. Add a 42 mm pin of 1.75 mm PETG filament.
+- PETG grip only · [STEP](bow.step) · [STL](bow.stl) · [Source](bow.py)
+- TPU case and guard · [STEP](bow_case.step) · [STL](bow_case.stl) · [Source](bow_case.py)
+- [Inspect the assembled Bow](bow_assembled.step) · Reference only.
+
+### Glide files
+
+- **PETG trial** · [STEP](glide_trial.step) · [STL](glide_trial.stl) · [Source](glide_trial.py) · 34.74 g, 1 h 02 min. Add a 42 mm pin of 1.75 mm PETG filament.
+- PETG grip only · [STEP](glide.step) · [STL](glide.stl) · [Source](glide.py)
+- TPU case and guard · [STEP](glide_case.step) · [STL](glide_case.stl) · [Source](glide_case.py)
+- [Inspect the assembled Glide](glide_assembled.step) · Reference only.
+
+### Span files
+
+- **PETG trial** · [STEP](span_trial.step) · [STL](span_trial.stl) · [Source](span_trial.py) · 30.17 g, 1 h 01 min. Add a 47 mm pin of 1.75 mm PETG filament.
+- PETG grip only · [STEP](span.step) · [STL](span.stl) · [Source](span.py)
+- TPU case and guard · [STEP](span_case.step) · [STL](span_case.stl) · [Source](span_case.py)
+- [Inspect the assembled Span](span_assembled.step) · Reference only.
+
+### Fit the flexible case
 
 The case jobs start on the exterior, and the separate guard starts on its
 foot. Use the [flexible case settings](../pixel_grip/profiles/tpu.json)
@@ -241,17 +284,17 @@ Then try turning the backed sample, reaching across it and
 holding it for a photo. Feel for pinching, pressure on the finger, drag
 and the distance the support wanders as you turn it.
 
-| Trial | Print report | Complete product | First thing to learn |
-| --- | --- | --- | --- |
-| Bow | None yet | No report | Does the high edge catch under cloth without snagging? |
-| Glide | None yet | No report | Does forward pressure lift both cams and does the slider return? |
-| Span | None yet | No report | Can the finger get far enough through from either side? |
+- **Bow** · Does the raised edge catch under cloth without snagging?
+- **Glide** · Do both cams lift together and does the slider return?
+- **Span** · Can the finger get far enough through from either side?
 
 Check a flat disc over the centre with the grip folded at different
 angles. Tap the edges for rocking. This tests seating only. Keep the
 dummy for repeated pulls, twisting and wear. Stop at whitening, cracks,
 pin migration, a lifting rim or loose feet. Soft shell retention, drag,
 button feel, magnetic hold, charging and heat still need physical checks.
+
+## Credits and checks
 
 [Parametric assembly](assembly.py) · [Combined CAD](compare.py) · [Case](casework.py) · [Hoops](hoops.py) · [Arch](arch.py) · [Build and evidence](notes/build.md)
 

@@ -4,7 +4,10 @@
 
 **Retired for bulk. Skip this print.** · [Compare the design](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-grip.html) · [Owner feedback](feedback.md) · [Slicer checks](paths.md)
 
-Try the [case with the flat folding ring](../pixel_pocket/README.md) instead.
+For a grip that folds flat, [compare the four alternatives](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare).
+The [broad plate](../pixel_pocket/README.md) folds thinnest.
+[Bow, Glide and Span](../pixel_three/README.md) explore other ways to
+catch the grip with one finger. None has a reported pocket test on a print.
 
 Slip a finger through the ring to hold the phone in either hand. The ring
 swivels independently of the dial that locks the grip to the case. On an

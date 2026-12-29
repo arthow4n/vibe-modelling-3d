@@ -4,7 +4,11 @@
 
 <a id="pixel-11-pro-xl--v10-covered-lift-off-grip"></a>
 
-For the [case with the flat folding ring](../pixel_pocket/README.md), use its matching PETG and TPU plates.
+**V10 is an earlier removable grip.** For a folding grip,
+[compare four designs](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare).
+The [broad plate](../pixel_pocket/README.md) folds thinnest.
+[Bow, Glide and Span](../pixel_three/README.md) test different ways
+to lift the grip with a finger. Each needs its own matching case.
 
 **The owner retired the [later detachable ring](../pixel_grip/README.md)
 for bulk.** The [base shroud was always printed in PETG](../pixel_grip/feedback.md).
@@ -84,8 +88,9 @@ Keep [V4S case](supported_case.step) and [V4C grip](captive_ring.step) available
 
 ## Owner brief
 
-These requests applied to the individual revisions below. See the [current
-requirements](../pixel_grip/README.md#what-to-preserve) before changing the grip.
+These requests applied to the individual revisions below. The
+[later detachable ring brief](../pixel_grip/README.md#what-to-preserve)
+records what the owner wanted to keep when the bulky base was dropped.
 
 V10 follows the PETG trial. Cover the opening with a wider stationary removable flange and keep lint out while increasing lug engagement.
 

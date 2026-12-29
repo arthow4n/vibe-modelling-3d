@@ -1,6 +1,11 @@
 # Pixel 11 Pro XL case with a flat folding ring
 
-[Fold and turn](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html) · [Reach into a pocket](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pickup) · [Follow the fingertip](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pad&variant=1&at=15) · [Turn in one hand](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#hold) · [Try a flat accessory](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#face)
+This is the **broad plate** in the [four-grip comparison](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare).
+It folds thinner than [Bow, Glide and Span](../pixel_three/README.md)
+but can miss a finger sliding high. Which grip works best in a pocket
+is still open.
+
+[Print the broad plate trial](#print-these-plates) · [Play the assembly](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-e30c66c42c28.html#play=all) · [Fold and turn](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html)
 
 **Slide from the USB end with the camera deep in the pocket.** When
 the free end faces your finger, a wide plate just outside the ring
@@ -11,19 +16,26 @@ lifts both sides of the ring. Keep sliding and curl through.
 
 ![The folded grip, a diagonal reach from the USB end with the camera deep in the pocket and a one-handed turn](backs.webp)
 
-**Unprinted. Start with plates 1 and 2 in PETG.** This is a roughly
-55 minute bench test. Start with a flat ring. The model now uses the
-surface of the visible hand to move the plate. A finger skimming high
-can still ride over it. Fabric can hold the ring shut. Check how often
-it catches in one pass before printing the full case.
+Try a [reach into a pocket](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pickup)
+from flat. The model uses the surface of the visible hand to move the
+plate. Fabric can hold the ring shut. Check how often it catches in one
+pass before printing the full case. Then try [turning in one hand](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#hold)
+and [seating a flat accessory](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#face).
 
 ## Print these plates
 
-| QIDI Q2C · one copy | STEP | STL | Source | Orca estimate |
-| --- | --- | --- | --- | --- |
-| 1 · PETG carrier, ring, plate and support | [swivel](swivel.step) | [Mesh](swivel.stl) | [Bed](swivel.py) · [Joint](pivot.py) | 15.57 g · 30 min |
-| 2 · PETG trial frame and shield | [trial](trial.step) | [Mesh](trial.stl) | [Bed](trial.py) · [Seat](cover.py) | 13.89 g · 25 min |
-| 3 · TPU 95A case, camera trim and shield | [case](case.step) | [Mesh](case.stl) | [Bed](case.py) · [Shell](cover.py) | CAD only |
+**The trial and case are unprinted.** Start with plates 1 and 2,
+about 55 minutes together on a QIDI Q2C. Print one of each.
+
+1. **PETG swivel** · [STEP](swivel.step) · [STL](swivel.stl) ·
+   [Bed](swivel.py) · [Joint](pivot.py). Carrier, ring, plate and support.
+   Orca estimate 15.57 g, 30 min.
+2. **PETG trial** · [STEP](trial.step) · [STL](trial.stl) ·
+   [Bed](trial.py) · [Seat](cover.py). Rigid frame and shield.
+   Orca estimate 13.89 g, 25 min.
+3. **TPU 95A case** · [STEP](case.step) · [STL](case.stl) ·
+   [Bed](case.py) · [Shell](cover.py). Flexible case, camera trim
+   and shield. CAD only.
 
 Cut **one 58 mm piece of straight 1.75 mm PETG filament**. Smooth the
 ends. No other hardware or glue. For the phone use plates **1 and 3**.
