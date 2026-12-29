@@ -36,12 +36,12 @@ def inertial(shape, y=0., z=0.):
             f'diaginertia="{pitch} {pitch} {pitch}"/>')
 
 
-def release(free):
+def mechanism(free):
     # The base can slide, lift and pitch. The table contacts its two support
     # edges via small round probes. Sites monitor both ends of the lid's flat
     # face. No lid contact response, hand, payload, twist or elastic deformation.
     joint = '<joint type="hinge" axis="1 0 0"/>' if free else ''
-    system = mj.MjModel.from_xml_string(f"""
+    return mj.MjModel.from_xml_string(f"""
     <mujoco>
       <option timestep="{STEP}" gravity="0 0 -9.81" cone="elliptic"
               impratio="10" integrator="implicitfast" tolerance="1e-12"/>
@@ -64,6 +64,10 @@ def release(free):
         </body>
       </worldbody>
     </mujoco>""")
+
+
+def release(free):
+    system = mechanism(free)
     state = mj.MjData(system)
     poses = {}
     last = None

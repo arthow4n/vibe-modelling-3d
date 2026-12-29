@@ -7,7 +7,8 @@ open the palm side and the view along the joint. Then measure it.
 
 [How an opening survived the old checks](../../model/sunglasses_wrap/notes/grip.md) ·
 [A press and three lifts](../../model/dental_cup/action.mjs) ·
-[Tests that break the grip](../../tests/action.test.mjs)
+[Tests that break the grip](../../tests/action.test.mjs) ·
+[The same release with and without gravity](../../tests/test_hinge_release.py)
 
 ## Before fitting the hand
 

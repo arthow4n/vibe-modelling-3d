@@ -98,3 +98,35 @@ export function follow(label,a,b,{travelError,drive}){
   }
   return drive===undefined?{error}:{error,advance}
 }
+
+// A separate claim from follow(). Start at the last accepted hand contact.
+// Compare an independent mechanism replay in the same frame and time units.
+// The first three points on each rigid part must track a material triangle.
+// The caller supplies and qualifies the physics, including reaction forces.
+export function released(label,states,replay,{positionError}){
+  if(!Number.isFinite(positionError)||positionError<0||
+    !Array.isArray(states)||states.length<2||!Array.isArray(replay)||
+    replay.length!==states.length)throw Error(label+' needs a complete release replay')
+  if(!states[0].hit?.owner)throw Error(label+' no initial owner')
+  let worst=0
+  for(let i=0;i<states.length;i++){
+    const state=states[i],prediction=replay[i]
+    if(!Number.isFinite(state.at)||state.at!==prediction.at||
+      (i&&state.at<=states[i-1].at))throw Error(label+' release time mismatch')
+    if(i&&state.hit!==null)throw Error(label+' expected explicit separation')
+    for(const part of ['object','support']){
+      const points=state[part]?.points,target=prediction[part]
+      if(!Array.isArray(points)||points.length<3||points.length!==target?.length)
+        throw Error(label+' missing '+part+' markers')
+      const [a,b,c]=points
+      if(!(Math.hypot(...cross(subtract(b,a),subtract(c,a)))>0))
+        throw Error(label+' degenerate '+part+' markers')
+      for(let j=0;j<points.length;j++){
+        const d=Math.hypot(...subtract(points[j],target[j]))
+        if(!(d<=positionError))throw Error(label+' '+part+' diverged at '+state.at)
+        worst=Math.max(worst,d)
+      }
+    }
+  }
+  return worst
+}
