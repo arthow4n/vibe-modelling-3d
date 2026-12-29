@@ -197,8 +197,10 @@ The [browser check](controls.mjs) walks the local review in Chromium.
 It operates each slider, compares the parts actually painted by the
 viewer at **every** setting with the offline parts (including shifts,
 faces and points rounded to 0.0001 mm) and tests the view switches,
-jumps and start of playback. A missing action, shortened range or
-substituted grip fails. For a different control or viewer, extend
+jumps and start of playback. For a guided review it also seeks through
+each timeline at the sharing interval of 0.01 seconds. Every guided
+action must visit the same poses in order as the manual control. A
+missing action, shortened range or substituted grip fails. For a different control or viewer, extend
 the walk and [test the failure](../../tests/controls.test.mjs) first.
 
 The [runner](review.mjs) renders those steps from the checked parts. The
@@ -217,10 +219,27 @@ viewer and observed local assets. Check for other entry points, custom
 gestures or external inputs yourself. It cannot verify the appearance
 of the rendered pixels or tell whether a real person would choose a grip.
 
+### Playback on older reviews
+
 Older pages with unchanged hand sources have frozen entries, **no
 new validation**. Migrate a page when changing its interactions and
 remove its entry. Never refresh the old fingerprint as a substitute
 for a study.
+
+For the six older reviews with **How to use**, the Pages build and the
+local reader add the player to the displayed copy. The [comparison](check-guides.mjs)
+walks every guide, then opens each distinct pose through the original
+manual controls in another browser tab. It compares the painted meshes,
+including shifts. This establishes that the guide replays existing poses.
+The quality of those grips remains unverified.
+
+After changing a player or pose dependency, run the comparison and stage
+`docs/guide-playback.json` with the sources.
+
+```sh
+node examples/fit/check-guides.mjs --write
+node examples/fit/check-guides.mjs
+```
 
 ## Follow real triangles
 

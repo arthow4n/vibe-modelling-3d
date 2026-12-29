@@ -1,0 +1,140 @@
+{
+  "coverage": {
+    "pixel-three#case&v=bow&play=use": {
+      "poses": 106,
+      "digest": "dbb731ef8c8400d8c9ea9063bdab68c0d0680333a57defcc124d3abbf6990f77"
+    },
+    "pixel-three#case&v=bow&hand=left&play=use": {
+      "poses": 106,
+      "digest": "936915a9ddd89ebafeb76eeaa3200895470030bf419aa5ca3fc6f397fb3f7f2f"
+    },
+    "pixel-three#case&v=glide&play=use": {
+      "poses": 106,
+      "digest": "3c660e63f6f87f022e14396819033b69c9e6533d6b716c7bfa517ff2c4249f68"
+    },
+    "pixel-three#case&v=glide&hand=left&play=use": {
+      "poses": 106,
+      "digest": "9cf00b2dc0163d831333499f37dc73226c86c49257e014308e0c2d13c2e53895"
+    },
+    "pixel-three#case&v=span&play=use": {
+      "poses": 131,
+      "digest": "9b2261b02f104d506234ea6dfc7fe463b93802009b4d164b2029bd590cc45d2a"
+    },
+    "pixel-three#case&v=span&hand=left&play=use": {
+      "poses": 131,
+      "digest": "7158017c3b34a6ceeb5629a5ba3669d2504608411294b7804d3a21770045f3c8"
+    },
+    "pixel-pocket#case&play=use": {
+      "poses": 146,
+      "digest": "31eb062722fdefb369d517a959faea376f57ba1f4d1f51198a2a095f20583746"
+    },
+    "pixel-pocket#case&hand=left&play=use": {
+      "poses": 146,
+      "digest": "5f88de467fd95968162382ee39689fe6d26d70f8733061f348e988cddcd1ac5c"
+    },
+    "pixel-grip#scoop&play=use": {
+      "poses": 383,
+      "digest": "e0f5ab5b997c21492318dad380166535c99ea5cd2c13ae12704880cdde9bc6f7"
+    },
+    "dental-cup#open&goal=brush&play=use": {
+      "poses": 287,
+      "digest": "5935763c7db56df75cb799a54611015a9451781ce0b8df6d7291e790b586a091"
+    },
+    "dental-cup#open&goal=paste&play=use": {
+      "poses": 287,
+      "digest": "06f7ca161aa61b617eaf790cea59c83f5ea475714dcd8b0abdf5e75bb9a36453"
+    },
+    "dental-packing#pods&goal=brush&play=use": {
+      "poses": 830,
+      "digest": "7144cbc0e0ed196d02c5bb309ddac2d76fba9e723b280374b0321c9007c406f5"
+    },
+    "dental-packing#pods&goal=paste&play=use": {
+      "poses": 830,
+      "digest": "b86ace1a2864d5a82509a349819f44368ab1012ca9d5f73fee53dfea6e13c938"
+    },
+    "dental-packing#wrap&play=use": {
+      "poses": 507,
+      "digest": "119edc869694f2e4f2c93c77a36d2e5a0ae3c581b8402c0175e26256eacf8ee2"
+    },
+    "sunglasses-shell#open&play=use": {
+      "poses": 255,
+      "digest": "87bd6f7678ddd8154e80034861c2749281f86d37068a66154071d1177a33fe5a"
+    }
+  },
+  "blobs": {
+    "cad_inspection/read-sketch.mjs": "c664c2eaa9c0503c3f04595c151637e1ed70fb8f",
+    "docs/objects/dental-cup.json": "3d12b2124870f6af66c9b48449cfa95a82a277fd",
+    "docs/objects/dental-cup.mjs": "dacfc76a944a8eaa2cc72a6f6ba943e92cf8bb76",
+    "docs/objects/dental-handling.mjs": "503700dc79a45bbfef6894cc6d4cfb0de6824fdb",
+    "docs/objects/dental-holds.mjs": "ffc7ede6ac04be44b2dd62cb7f371e770b0033f9",
+    "docs/objects/dental-packing.mjs": "2b0baf0f7d6ea928dd3a6138fed9953af9d8dd00",
+    "docs/objects/dental-pods.json": "f5a6abe09a1d54d6a5edaacd60f331660c5146ba",
+    "docs/objects/dental-ui.mjs": "0df7ee9b4fab406ab366e791b8feee629cf7b97e",
+    "docs/objects/dental-wrap.json": "4ccf1338197841ba24b3aa0e4835576ae20b7264",
+    "docs/objects/mp4.mjs": "1975b461b0cf01c95676225035fc9888905de2f9",
+    "docs/objects/myohand.mjs": "ddb4f63436bb7967a13cd120ee227d0817ca420f",
+    "docs/objects/orbit.mjs": "a33d77ffb4b5a7d8016cb258b9be409a6cec98b8",
+    "docs/objects/palm.mjs": "0593c3f724bc9c674661c82fd12ecf1c4a7cfade",
+    "docs/objects/pixel-grip.json": "c037b9a0b7ee11028a5c08825097217d5a2ef943",
+    "docs/objects/pixel-lens.mjs": "25495934b2c2109b5b6fc2c9b3b3cbe27166744f",
+    "docs/objects/pixel-pocket.json": "7f48d219b2bead1e91d9e709fa1f53af9a9875da",
+    "docs/objects/pixel-three.json": "fc3890e058e8c65af9f90467a762eb45bd04982b",
+    "docs/objects/pixel-ui.mjs": "3f10bc8c4b99d2f38bed2019a9bc01ac8c834af7",
+    "docs/objects/pixel-use.mjs": "fd0ccc1bc5f087cb2479db8511824796511e9989",
+    "docs/objects/pixel.css": "436dd963cfe5d942cc8d398bf545b7c19233399a",
+    "docs/objects/pixel.mjs": "9f6f89b8b0202c5e761818c37902878ef6495471",
+    "docs/objects/pocket-motion.mjs": "cfa3752afe647e7c53414f2b0bd25d5d5f82dbd5",
+    "docs/objects/pocket-sections.mjs": "0612e67d6f87f7540ef6b92a41ab431659b9b47c",
+    "docs/objects/pocket-ui.mjs": "339128ff13e62a0e55dbbd561408da40ea793304",
+    "docs/objects/pocket-use.mjs": "6786281cf45cd73e16cd88d0dc67831fc7ca4476",
+    "docs/objects/pocket.css": "4c23f79b83120f1d75d6b2fcb8520ab6ef49440e",
+    "docs/objects/pocket.mjs": "2ba4ee394d68ace870cbc7a878ae950831e582aa",
+    "docs/objects/product.css": "3704b2f48c05208bc0c189837b53219c27720f0f",
+    "docs/objects/sections.mjs": "9c70e8a152075e4628fbfdf1f3536afeb96ecf55",
+    "docs/objects/shades.mjs": "3f7786e61705d45b2c144f1d9c6f856813fd23eb",
+    "docs/objects/solids.mjs": "8346d7e8e746299ffc8b2255d9f55da78ed0eef0",
+    "docs/objects/sunglasses-hands.mjs": "1e92e61508e1c6be503bff1a8860af44cc669168",
+    "docs/objects/sunglasses-shell.json": "5f78be99ec10a023bdf3a3980281f1c3f9139ff0",
+    "docs/objects/sunglasses-ui.mjs": "419fa43a911fc2d6249008a7a008fd8e96cb4318",
+    "docs/objects/sunglasses.css": "45e7de958cf6937bf9fb294ca2b370719bb33f0c",
+    "docs/objects/sunglasses.mjs": "66717cea97983aca2f7db4ad2c781fc0f2dbae76",
+    "docs/objects/three-build.mjs": "b7e5146497df198b81c84f4c91ffa72ded3b7a7f",
+    "docs/objects/three-cuts.mjs": "c8f184500c6d539d2cbbc4fdcf0acbc1696504ed",
+    "docs/objects/three-guide.mjs": "340b27f821be5bd832a5016c795b18361e575bcd",
+    "docs/objects/three-hand.mjs": "d781628a9aa874d3884592f266421ee734db891d",
+    "docs/objects/three-hold.mjs": "33935d31a04c59de72ea1c83d0e5e930fbe8fa71",
+    "docs/objects/three-model.mjs": "2bc28f107f2e4e487caf67388b72baf2fa43c39f",
+    "docs/objects/three-reaches.json": "a4d306967f0a29bd571f08d09cc2784b8b55185f",
+    "docs/objects/three-scenes.mjs": "6fd8e174a9c62ea89ea07bcfa58e61a31136c462",
+    "docs/objects/three-seating.mjs": "b1ec46686a60e18899c81d9ab02f811e7b1291ae",
+    "docs/objects/three-ui.mjs": "160b782fafb1201e6a748b79c43387835f7109a7",
+    "docs/objects/three.css": "ced020b26ae25830caa947a300243e1a47f72a05",
+    "docs/objects/use-guides.mjs": "094c5482bcdbf00343a16f127abde36b193b78cb",
+    "docs/objects/use-legacy.mjs": "fff639790572dd8f6474a3a6d61f815e58cdf9cb",
+    "docs/objects/use-model.mjs": "1ab2bfdd866ccef1f708d99452c211985793b4c9",
+    "docs/objects/use-movie.mjs": "8c32d1a87bc8afa692a3f17c877ba63544197952",
+    "docs/objects/use-player.mjs": "1a2096a6259026d16a7e2eaf0c1c591003b996b3",
+    "docs/objects/use-sequence.mjs": "4a74ceaefb2e021b1704ff2c2350fe479fea8b8d",
+    "docs/objects/use-video.mjs": "94c9a49014abad851a7664011301adf268aec99d",
+    "docs/objects/use.css": "8ddebfd565f3fcb358dd8e06e7809839e23914cc",
+    "docs/objects/view-link.mjs": "e50f35a4d6c1f31cc0460dbc14fe0930f62f8f03",
+    "docs/objects/webxr-hand.mjs": "a82bf141942c73992397d19211de999a01033b9c",
+    "docs/portable-review.mjs": "6079fd983acc7623b46f8832dd042ff5d283f303",
+    "docs/reviews/dental-cup.html": "3ee30658bfdb84758a0fb3db711189a230af61dd",
+    "docs/reviews/dental-packing.html": "bb03a2401eb6b240fbe2a3d1aefc285568e2b00c",
+    "docs/reviews/pixel-grip.html": "fa76cef4cfaeea46ede1d4bbbbbf006e60bf8650",
+    "docs/reviews/pixel-pocket.html": "fb6f99dfed547f90234251da2756914b6e00d709",
+    "docs/reviews/pixel-three.html": "0d724d2399acf89c07c21d35e87c3b20c00df654",
+    "docs/reviews/sunglasses-shell.html": "3713a28902ae3491df18c4763abc8a33088bfd9c",
+    "docs/sketch/editor.mjs": "55555399e5ebc01dc417f7b836daff0681b15803",
+    "docs/sketch/ink.mjs": "d8f1d08739f267b8d3444d48fc0365108d647e47",
+    "docs/sketch/launch.mjs": "00c08c492e761134a89a8a4ed48b4fa716f55f98",
+    "docs/sketch/paper.mjs": "95a07b07e3aecd36d677bb9a0bacc5869ec32b39",
+    "docs/sketch/review.mjs": "dc5ba65a9fbc1fefc56c03cec63975c2ce709409",
+    "docs/sketch/sheet.mjs": "633eab4c04e549487a49ca3b593e00507d053820",
+    "docs/sketch/transfer.mjs": "63df08db6d674839e72156aa48b5e1e6cb34f0fc",
+    "docs/sketch/ui.mjs": "37c3572e788417b58e2b601dcc3a35df10970234",
+    "examples/fit/check-guides.mjs": "29b0e17c6f8e163b6a5750d2ea99e1439f252168",
+    "examples/fit/controls.mjs": "3c2cd92fbe52b9c825cb647f053b58dbd8b35437"
+  }
+}

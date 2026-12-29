@@ -139,6 +139,22 @@ function raster(parts,width,height,eye,{target,span},hit) {
   return pixels
 }
 
+// Interactive inspection, sketches and video share the same projection,
+// framing and depth test. The worker has no DOM or display pixel ratio.
+function angleOf({eye:[x,y,z],zoom=1}) {
+  return [Math.atan2(x,-y),Math.atan2(z,Math.hypot(x,y)),zoom]
+}
+
+export function scenePixels(scene,width,height,[a,t,z]=angleOf(scene),buffer) {
+  const {parts,focus}=scene
+  const eye=[Math.sin(a)*Math.cos(t),-Math.cos(a)*Math.cos(t),Math.sin(t)]
+  const camera=focus ?
+    {target:focus.target,span:focus.span*Math.max(1,width/height/(focus.aspect||1.53))} :
+    frame(parts,width,height,eye)
+  camera.span/=z
+  return new ImageData(raster(parts,width,height,eye,camera,buffer),width,height)
+}
+
 // Named viewpoints may use a still from the same model. Dragging, zooming
 // or moving a part immediately switches to the live geometry.
 function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
@@ -148,14 +164,6 @@ function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
   let awaitingStill=false
   const hit = onDraw ? {} : null
   const context = canvas.getContext('2d')
-  function pixels(width,height,[a,t,z],buffer) {
-    const eye = [Math.sin(a)*Math.cos(t),-Math.cos(a)*Math.cos(t),Math.sin(t)]
-    const camera = current.focus ?
-      {target:current.focus.target,span:current.focus.span*Math.max(1,width/height/(current.focus.aspect||1.53))} :
-      frame(parts,width,height,eye)
-    camera.span /= z
-    return new ImageData(raster(parts,width,height,eye,camera,buffer),width,height)
-  }
   function render(moving=false) {
     if (!parts.length || canvas.hidden) return
     const scale = moving ? .72 : Math.min(1.7,window.devicePixelRatio || 1)
@@ -163,8 +171,8 @@ function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
     const height = Math.round(width*(canvas.clientHeight||410)/(canvas.clientWidth||660))
     if (canvas.width!==width) canvas.width=width
     if (canvas.height!==height) canvas.height=height
-    context.putImageData(pixels(width,height,[azimuth,tilt,zoom],hit),0,0)
-    paints.set(canvas,{parts})
+    context.putImageData(scenePixels(current,width,height,[azimuth,tilt,zoom],hit),0,0)
+    paints.set(canvas,{parts,angle:[azimuth,tilt,zoom]})
     poster.hidden=true
     onDraw?.()
   }
@@ -174,10 +182,7 @@ function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
     request=requestAnimationFrame(() => render(moving))
   }
   function reset() {
-    const [x,y,z] = current.eye
-    azimuth=Math.atan2(x,-y)
-    tilt=Math.atan2(z,Math.hypot(x,y))
-    zoom=1
+    ;[azimuth,tilt,zoom]=angleOf(current)
     cancelAnimationFrame(request)
     if (current.still) {
       // From a cold cache the new photo may arrive after the next turn.
@@ -189,10 +194,17 @@ function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
       else poster.hidden=false
     } else draw()
   }
-  function show(view, {keepAngle=false, camera=null}={}) {
+  function show(view, {keepAngle=false, camera=null, playing=false}={}) {
     current=view
     parts=view.parts
-    if (camera) {
+    if (playing) {
+      // Draw on the calling animation tick. A second queued tick would
+      // let the caption and picking buffer get ahead of the visible pose.
+      cancelAnimationFrame(request)
+      awaitingStill=false
+      if (!keepAngle) [azimuth,tilt,zoom]=camera||angleOf(current)
+      render(true)
+    } else if (camera) {
       [azimuth,tilt,zoom]=camera
       draw()
     } else if (keepAngle) draw()
@@ -305,7 +317,7 @@ function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
     const image=document.createElement('canvas')
     image.width=width
     image.height=height
-    image.getContext('2d').putImageData(pixels(width,height,angle,buffer),0,0)
+    image.getContext('2d').putImageData(scenePixels(current,width,height,angle,buffer),0,0)
     // Detect a review which now draws a different revision at the same URL.
     // Round at the display precision to tolerate platform math differences.
     let stamp=0

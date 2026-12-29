@@ -9,7 +9,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url'
 import {arrowHead, badges, colour} from '../docs/sketch/ink.mjs'
 import {boxFor} from '../docs/sketch/sheet.mjs'
 import {decodeSketch, sketchCode} from '../docs/sketch/transfer.mjs'
-import {withSketch} from '../docs/portable-review.mjs'
+import {withSketch,withUse} from '../docs/portable-review.mjs'
 
 const docs=new URL('../docs/',import.meta.url)
 
@@ -65,11 +65,12 @@ export function inkOnly({frame,notes,page}) {
 const mime={html:'text/html',mjs:'text/javascript',json:'application/json',css:'text/css',
   png:'image/png',webp:'image/webp',svg:'image/svg+xml',jpg:'image/jpeg'}
 
-export async function openReview(tab,{hash,page},file) {
+export async function openReview(tab,{hash,page},file,{original=false}={}) {
   if (!page && !file) throw Error('Specify --review FILE for a trusted standalone review.')
   if (!file && !/^(?:sketch|reviews\/[a-zA-Z0-9_-]+)\.html$/.test(page)) throw Error('Unknown review')
   const path=file?'review.html':page
-  const html=withSketch(readFileSync(file || new URL(path,docs),'utf8'),
+  const source=readFileSync(file || new URL(path,docs),'utf8')
+  const html=withSketch(original?source:withUse(source,path),
     name=>readFileSync(new URL('../'+name,docs),'utf8'))
   const origin='https://sketch.invalid'
   await tab.route('**/*',route=>{

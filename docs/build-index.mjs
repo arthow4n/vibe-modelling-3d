@@ -2,7 +2,7 @@
 // subset used in the tables. Keep arbitrary HTML and scripts out of the input.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
-import { withSketch } from './portable-review.mjs'
+import { withSketch, withUse } from './portable-review.mjs'
 import { checkActions } from './interaction-proof.mjs'
 
 const site = 'https://arthow4n.github.io/vibe-modelling-3d/'
@@ -102,7 +102,9 @@ const notes = section('## On the bench').split(/^### Open 3D reviews from a link
 // Add the public introduction to the Pages copy only, above the changing pose.
 const published = new Map()
 function prepareReview(file, label, tag, description, targets, views) {
-  let page = read(file)
+  const original = read(file)
+  let page = withUse(original,file)
+  if (page !== original) published.set(file,page)
   const data = page.match(/<script type="application\/json" id="data">(.*?)<\/script>/s)
   if (data) {
     const model = JSON.parse(data[1])
@@ -135,15 +137,17 @@ function prepareReview(file, label, tag, description, targets, views) {
       // The walkthrough hides the normal page header. Keep the matching
       // use view and print guide within reach in both player modes.
       const parent = links(tag).find(l => l.url.startsWith(site+'reviews/'))
+      const use = links(tag).find(l => l.url.startsWith(site+'reviews/') && l.url.endsWith('&play=use'))
+      const how = use ? '<a href="../'+html(reviewPath(use.url))+'">'+html(use.label)+'</a>' : ''
       const print = links(tag).find(l => l.url.startsWith('model/') && l.label.startsWith('Print '))
       const href = parent ? html('../'+reviewPath(parent.url)) : '../#assemblies'
       const back = '<a id="reviewReturn" href="'+href+'">← '+html(parent?.label || 'Assemblies')+'</a>'
       const files = print ? link(print.label,print.url) : ''
       const caption = parent && model.walkthroughs.length===1 ? html(parent.label) : ''
-      const tour = '<div class="tourLinks"><a id="tourName" href="'+href+'" data-label="'+caption+'"></a>'+files+'</div>'
+      const tour = '<div class="tourLinks"><a id="tourName" href="'+href+'" data-label="'+caption+'"></a>'+how+files+'</div>'
       page = page.replace('<span id="tourName"></span>', () => tour)
         .replace("set($('tourName'),route[0].assembly.title", "set($('tourName'),$('tourName').dataset.label||route[0].assembly.title")
-        .replace('<div class="row between" id="buildLabel">',m=>'<div class="row between guideLinks">'+back+files+'</div>'+m)
+        .replace('<div class="row between" id="buildLabel">',m=>'<div class="row between guideLinks">'+back+how+files+'</div>'+m)
         // The sidebar is hidden in playback. Keep a saved sketch reachable
         // in either mode, next to the canvas that it came from.
         .replace("option('linkWarning').after(resume)", "option('stage').append(resume)")

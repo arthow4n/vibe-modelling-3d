@@ -5,7 +5,8 @@ import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:
 import {tmpdir} from 'node:os'
 import {dirname, join} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {withSketch} from '../docs/portable-review.mjs'
+import {withSketch,withUse,playback} from '../docs/portable-review.mjs'
+import {checkPlayback,modules} from '../docs/interaction-proof.mjs'
 import {compare} from '../examples/fit/review.mjs'
 
 test('the published copy of an archived review has one offline editor and the same scene data',()=>{
@@ -21,6 +22,32 @@ test('the published copy of an archived review has one offline editor and the sa
   assert.doesNotMatch(page,/\nimport |<script src=/)
   assert.equal(withSketch(page,read),page)
   assert.equal(withSketch(read('docs/reviews/pixel-grip.html'),read),read('docs/reviews/pixel-grip.html'))
+})
+
+test('older use guides keep the manual controls and require fresh comparisons',()=>{
+  const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8')
+  const report=JSON.parse(read('docs/guide-playback.json'))
+  const index=new Map(Object.entries(report.blobs))
+  for(const name of Object.keys(playback)){
+    const file='docs/reviews/'+name+'.html'
+    const original=read(file),page=withUse(original,file)
+    assert.equal(withUse(page,file),page)
+    assert.match(page,/worker-src 'self'; media-src blob:/)
+    assert.equal(page.match(/id="useTools"/g).length,1)
+    assert.equal(page.match(/use-legacy\.mjs/g).length,1)
+    const files=modules(file,read)
+    checkPlayback(name,files,index,report)
+    for(const f of [file,'docs/objects/use-guides.mjs','docs/objects/use-movie.mjs',
+      'docs/objects/pixel-pocket.json']){
+      const changed=new Map(index).set(f,'changed')
+      assert.throws(()=>checkPlayback(name,files,changed,report),/Stale guide comparison/)
+    }
+    const partial=structuredClone(report)
+    delete partial.coverage[name+playback[name].at(-1)+'&play=use']
+    assert.throws(()=>checkPlayback(name,files,index,partial),/Missing guide comparison/)
+  }
+  const file='docs/reviews/sink-kit.html'
+  assert.equal(withUse(read(file),file),read(file))
 })
 
 const builder = fileURLToPath(new URL('../docs/build-index.mjs', import.meta.url))
@@ -106,6 +133,12 @@ test('Pages requires a fresh staged report for a new hand review, even in a spar
   write(report,JSON.stringify({...proofData,controls:{fold}}))
   run('git','add',report)
   build('--check')
+  const manual=readFileSync(join(cwd,page),'utf8')
+  write(page,manual+'<div id="useTools"></div>')
+  run('git','add',page)
+  assert.throws(()=>build('--check'),/Missing guided control coverage/)
+  write(page,manual)
+  run('git','add',page)
   for(const file of [grip,mesh,adapter,proof,image,records[2],'examples/fit/arm.py']){
     const old=readFileSync(join(cwd,file),'utf8')
     write(file,old+'\n')
@@ -162,6 +195,20 @@ function movieLabel(plan){const title=plan.route[0].assembly.title.split(' · ')
   assert.match(page, /id="reviewReturn" href="\.\.\/#assemblies"/)
   assert.match(page, /id="staticGuide"[\s\S]*?href="\.\.\/images\/open\.png"/)
   assert.equal(page.match(/README\.md#print"/g).length,3) // Header, playback and inspection
+
+  // The use walkthrough and manual view remain separate destinations
+  // both during assembly playback and after choosing Inspect step.
+  const manual=url.replace('bracket.html','use.html#short')
+  const tag=`[Review](${manual}) · [How to use](${manual}&play=use) · [Print files]`
+  write('docs/reviews/use.html','<title>Shelf</title><h1>Review</h1>')
+  write('README.md',readFileSync(join(cwd,'README.md'),'utf8').replace('[Print files]',tag)+
+    `| [Using the bracket](${manual}) | Trial | Fold the shelf. | [Open](docs/images/open.png) |\n`)
+  write(path,run('git','show',':'+path))
+  run('git','add','README.md','docs/reviews/use.html')
+  build()
+  const linked=readFileSync(join(cwd,path),'utf8')
+  assert.match(linked,/id="reviewReturn" href="\.\.\/reviews\/use\.html#short"/)
+  assert.equal(linked.match(/href="\.\.\/reviews\/use\.html#short&amp;play=use"/g).length,3)
 })
 
 test('Pages keeps object names and matches thumbnails by view across caption edits', t => {

@@ -144,7 +144,18 @@ async function freeze(stage,view,marker,saved) {
   return {image,frame,sample,extra,region}
 }
 
-export function reviewSketch({view,fragment,caption,marker,ready}) {
+// The original reviews already hand us their live view and share callbacks.
+// An optional player can share that stage without editing their controllers.
+let useTools
+export function registerUseTools(install){ useTools=install }
+
+export async function reviewSketch(review) {
+  const {view,marker,ready}=review
+  let {fragment,caption}=review
+  if(useTools){
+    try{ ({fragment,caption}=await useTools(review)) }
+    catch(error){ console.error(error) } // Keep manual annotation available.
+  }
   const share=document.getElementById('share')
   const stage=document.querySelector('.scene, .viewer')
   const status=document.getElementById('message')

@@ -6,7 +6,7 @@ import {launchBrowser,openReview} from '../../cad_inspection/read-sketch.mjs'
 // The browser runs this same function. Include the full surface (even
 // hidden faces), part order and shifts. Quantise well below the narrowest
 // contact screen so V8 builds need not agree to the last bit of a sine.
-function packet(parts){
+export function packet(parts){
   const header=new TextEncoder().encode(JSON.stringify(parts.map(({name,mesh})=>
     [name,mesh.points.length,mesh.faces.length])))
   const first=1+Math.ceil(header.length/4)
@@ -41,14 +41,19 @@ async function explore(){
     const data=window.reviewPacket(parts)
     return hex(await crypto.subtle.digest('SHA-256',data))
   }
-  const queue=new Set(['']),found=[]
+  const queue=new Set(['']),found=[],guides=new Set()
   // A local fragment naming a section of the document (print files,
   // assembly notes, etc.) is not an interaction.
   function discover(){
     for(const a of visible('nav a[href^="#"], .product a[href^="#"]')){
-      if(a.hash&&!document.getElementById(a.hash.slice(1)))queue.add(a.hash)
+      if(!a.matches('#useTools #playUse')&&a.hash&&!document.getElementById(a.hash.slice(1)))queue.add(a.hash)
+    }
+    for(const link of visible('#useTools a#playUse')){
+      if(!link.hash.includes('&play=use'))throw Error('Missing product guide at '+location.hash)
+      guides.add(link.hash)
     }
     for(const control of visible('button,select,input:not([type=range])')){
+      if(control.matches('#useTools #reviewVideo')&&visible('#playUse').length)continue
       if(!['minus','plus','reset','mark','share','hands','arms','side','plain','run',
            'sketch','rear'].includes(control.id)&&!control.hasAttribute('data-at'))
         throw Error('Unexamined control '+control.outerHTML.slice(0,120))
@@ -123,13 +128,83 @@ async function explore(){
     }
     found.push({route,start,end,frames})
   }
-  return found
+  // Read the actual shared pose after every seek. Do not call the timeline
+  // or infer the pose from the instruction, duration or label on the screen.
+  const tours=[]
+  for(const guide of guides){
+    location.hash=guide
+    await new Promise(resolve=>window.addEventListener('hashchange',resolve,{once:true}))
+    await next()
+    const [seek]=visible('#useTime')
+    if(!seek||!visible('#inspectUse').length)throw Error('No guide for '+guide)
+    for(const control of visible('button,select,input')){
+      if(!['minus','plus','reset','mark','share','sketch','useVideo','useTime','usePrev',
+           'useToggle','useNext','useRate','inspectUse','useSingle'].includes(control.id)&&
+          !control.matches('#useChapters button'))throw Error('Unexamined guide control '+control.outerHTML.slice(0,120))
+    }
+    const shots=[]
+    let previous
+    const count=Math.round(+seek.max/+seek.step)
+    if(+seek.min!==0||!Number.isInteger(count)||count<=0)throw Error('Missing guide range '+guide)
+    for(let i=0;i<=count;i++){
+      seek.value=i*+seek.step
+      seek.dispatchEvent(new Event('input',{bubbles:true}))
+      const [page,...params]=location.hash.split('&')
+      const q=new URLSearchParams(params.join('&'))
+      if(q.get('play')!=='use'||!q.has('at')||!q.has('time')||+q.get('time')!==seek.valueAsNumber)
+        throw Error('Missing guide pose at '+location.hash+' / '+seek.value)
+      const at=Number(q.get('at'))
+      for(const field of ['at','time','play'])q.delete(field)
+      const route=page+(q.size?'&'+q:'')
+      if(route===previous?.route&&at===previous.at)continue
+      await next()
+      const shot={route,at,frame:await capture()}
+      shots.push(shot)
+      previous=shot
+    }
+    tours.push({guide,shots})
+    const last=shots.at(-1)
+    document.getElementById('inspectUse').click()
+    await new Promise(resolve=>window.addEventListener('hashchange',resolve,{once:true}))
+    await next()
+    if(visible('#useTime').length||await capture()!==last.frame)
+      throw Error('Inspect step differs at '+guide)
+  }
+  return {found,tours}
+}
+
+// A guide is another public path to an existing action. Every guided
+// surface must agree with the manual control, in order, through release.
+export function bindGuides(routes,tours){
+  if(!tours.length)return routes
+  const byRoute=new Map(routes.map(row=>[row.route,row]))
+  const seen=new Set()
+  for(const {guide,shots} of tours){
+    let active,next
+    if(!shots.length)throw Error('Empty guide '+guide)
+    for(const {route,at,frame} of shots){
+      const row=byRoute.get(route)
+      if(!row||!Number.isInteger(at))throw Error('Unknown guide pose '+route+' '+at)
+      if(row!==active){
+        if(seen.has(row)||active&&next!==active.end+1)throw Error('Incomplete or repeated guide action '+route)
+        seen.add(row)
+        active=row
+        next=row.start
+      }
+      if(at!==next++||frame!==row.frames[at-row.start])
+        throw Error('Guide differs from displayed geometry at '+route+' '+at)
+      if(at===row.end)row.guide=guide
+    }
+    if(next!==active.end+1)throw Error('Incomplete guide action '+active.route)
+  }
+  if(seen.size!==routes.length)throw Error('Missing guided actions')
+  return routes
 }
 
 export async function browserFrames(page){
   const browser=await launchBrowser()
   try{
-    const tab=await browser.newPage({viewport:{width:620,height:850},serviceWorkers:'block'})
+    const tab=await browser.newPage({viewport:{width:620,height:850},serviceWorkers:'block',reducedMotion:'reduce'})
     const assets=new Set(),errors=[]
     tab.on('pageerror',err=>errors.push(err.message))
     tab.on('request',request=>{
@@ -148,7 +223,8 @@ export async function browserFrames(page){
       window.hasHand=mesh=>mesh.points.length>=vertices.length&&
         mesh.faces.slice(0,30).filter(f=>ids.has(key(f))).length>20
     })
-    const routes=await tab.evaluate(explore)
+    const {found,tours}=await tab.evaluate(explore)
+    const routes=bindGuides(found,tours)
     if(errors.length)throw Error(errors.join('\n'))
     return {routes,assets:[...assets].sort()}
   }finally{
@@ -168,7 +244,7 @@ export function bindControls(routes){
     return ({at,parts})=>{
       if(at!==next++||sceneId(parts)!==state.frames[at-start])
         throw Error(label+' differs from displayed geometry at '+at)
-      if(at===end)checked[label]={route,start,end,digest:digest(state.frames.join(''))}
+      if(at===end)checked[label]={route,start,end,guide:state.guide,digest:digest(state.frames.join(''))}
     }
   }
   function finish(){

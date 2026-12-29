@@ -1,0 +1,110 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {action,position,sequence} from '../docs/objects/use-sequence.mjs'
+import {guides} from '../docs/objects/use-guides.mjs'
+import {loadModel} from '../docs/objects/use-model.mjs'
+
+const read=id=>JSON.parse(readFileSync(new URL('../docs/objects/'+id+'.json',import.meta.url)))
+
+test('a use guide plays native stops in either direction and cuts only after a hold',()=>{
+  const steps=[
+    action('lift','Lift',{page:'case'},-5,[[10,2,'Raise'],[24,3,'Lift',{side:1}]]),
+    action('turn','Turn',{page:'ring',at:1},90,[[0,4,'Return']],'angle')
+  ]
+  const all=sequence({steps})
+  assert.deepEqual(all.chapters,[0,5])
+  assert.equal(all.duration,9)
+  assert.deepEqual(all.sample(0).state,{page:'case',at:-5})
+  assert.equal(all.sample(.2).at,-5)
+  assert.equal(all.sample(1.9).at,10)
+  assert.deepEqual(all.sample(2).state,{page:'case',at:10,side:1})
+  assert.deepEqual(all.sample(4.99).state,{page:'case',at:24,side:1})
+  assert.deepEqual(all.sample(5).state,{page:'ring',at:1,angle:90})
+  const clip=sequence({steps},'turn')
+  assert.equal(clip.duration,4)
+  assert.deepEqual(clip.sample(4).state,{page:'ring',at:1,angle:0})
+  assert.throws(()=>sequence({steps},'missing'),/Missing use action/)
+})
+
+const reviews=[
+  ['pixel-three',['bow','glide','span'],['pickup brace hold']],
+  ['pixel-pocket',['case'],['pickup hook hold fold']],
+  ['pixel-grip',['case'],['scoop swivel remove lift refit']],
+  ['sunglasses-shell',['box'],['open take']],
+  ['sunglasses-carry',['slide','wrap'],['open take return close']],
+  ['dental-pods',['pods'],['tall brush','short paste']],
+  ['dental-wrap',['wrap'],['band front tip paste brush']],
+  ['dental-cup',['case'],['open brush','open paste']]
+]
+
+// Sample the assemblies themselves. A changing number or camera on an
+// otherwise fixed render would still pass a check of the captions alone.
+function locations(parts){
+  return parts.map(({mesh,shift})=>[shift,mesh.points[0],mesh.points.at(-1)])
+}
+
+for(const [id,pages,orders] of reviews)test(id+' uses the review meshes for each full guide and individual action',async()=>{
+  const model=await loadModel(id,read)
+  for(const page of pages){
+    const choices=guides(model,page,new URLSearchParams({v:page}))
+    assert.deepEqual(choices.map(g=>g.steps.map(s=>s.id).join(' ')),orders)
+    for(const guide of choices){
+      const full=sequence(guide)
+      assert.ok(guide.name&&guide.notice)
+      for(const [i,step] of guide.steps.entries()){
+        const clip=sequence(structuredClone(guide),step.id)
+        const start=full.chapters[i]
+        assert.equal(clip.duration,(full.chapters[i+1]??full.duration)-start)
+        assert.equal(clip.sample(0).at,step.start)
+        let changed=false,elapsed=0
+        const first=locations(model.pose(clip.sample(0).state).parts)
+        for(const [to,seconds,caption] of step.cues){
+          assert.ok(caption&&seconds>0&&Number.isInteger(to))
+          for(const t of [elapsed,elapsed+seconds/2,elapsed+seconds-.01]){
+            const {state}=clip.sample(t)
+            assert.deepEqual(state,full.sample(start+t).state)
+            const [tab,params]=position(state)
+            assert.equal(tab,state.page)
+            assert.equal(params.get(step.field),String(state[step.field]))
+            const {parts,value,eye}=model.pose(state)
+            assert.ok(parts.length&&eye.every(Number.isFinite))
+            assert.ok(value&&!/undefined|NaN/.test(value))
+            if(JSON.stringify(first)!==JSON.stringify(locations(parts)))changed=true
+          }
+          elapsed+=seconds
+          assert.equal(clip.sample(elapsed-.01).at,to)
+        }
+        assert.ok(changed,guide.name+' · '+step.id)
+      }
+    }
+  }
+  if(id==='sunglasses-carry'){
+    assert.deepEqual(guides(model,'printed'),[])
+    const readout=at=>model.pose({page:'slide',view:'return',at}).value
+    assert.deepEqual([0,62,100].map(readout),['80 mm up','Release','Withdraw'])
+    for(const at of [0,60,61,72,73,100])assert.equal(model.build('slide','return',at).value,readout(at))
+    const [wrap]=guides(model,'wrap')
+    assert.match(sequence(wrap,'open').sample(6.99).caption,/index finger/)
+    assert.equal(sequence(wrap,'open').sample(6.99).at,46)
+    assert.equal(sequence(wrap,'take').sample(0).notice,wrap.notice)
+    assert.match(sequence(wrap,'close').sample(0).caption,/index pad/)
+    const [slide]=guides(model,'slide')
+    assert.equal(sequence(slide,'open').sample(3.99).at,45)
+    assert.match(sequence(slide,'open').sample(8).caption,/exposed edge/)
+    assert.match(sequence(slide,'close').sample(0).caption,/middle finger/)
+  }
+  if(id==='pixel-three'||id==='pixel-pocket'){
+    const param=id==='pixel-three'?{path:'left'}:{variant:'1'}
+    const [manual]=guides(model,'hold',new URLSearchParams({v:'glide',...param}))
+    const start=position(sequence(manual).sample(0).state)
+    start[1].set('hand',manual.hand)
+    const [restored]=guides(model,...start)
+    assert.deepEqual(restored,manual)
+    const turn=sequence(restored,'hold')
+    const {state,step}=turn.sample(turn.duration)
+    assert.match(step.title,/left hand/)
+    assert.equal(state.path||state.variant,id==='pixel-three'?'left':1)
+    assert.equal(model.pose(state).value,'32° turn')
+  }
+})

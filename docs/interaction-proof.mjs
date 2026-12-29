@@ -3,6 +3,7 @@
 import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {posix as path} from 'node:path'
+import {playback} from './portable-review.mjs'
 
 const hand = /^docs\/objects\/(?:myohand|myoarm|palm|webxr-hand)\.mjs$/
 const proof = /^docs\/checks\/[^/]+\.json$/
@@ -56,6 +57,9 @@ export function legacyKey(files,index) {
 
 export function inputs({page,adapter,assets,records},read,{sparse=false}={}) {
   const paths=modules(page,read)
+  // The captioned export has its own worker, launched with new URL().
+  // Bind it to the same evidence as the public guide.
+  if(paths.has('docs/objects/use-video.mjs'))modules('docs/objects/use-movie.mjs',read,paths)
   // The generator expands both offline graphs. In CI only their blob IDs
   // are available. An import edit changes an already recorded ID.
   for(const entry of [adapter,'examples/fit/review.mjs']){
@@ -72,8 +76,30 @@ export function inputs({page,adapter,assets,records},read,{sparse=false}={}) {
   return [...paths].sort()
 }
 
+// Playback can only supplement the original frozen controls, never replace
+// their fingerprint or stand in for an interaction study. Check both loads.
+export function checkPlayback(name,files,index,report){
+  const rerun='Run node examples/fit/check-guides.mjs --write and stage the results'
+  for(const start of playback[name]){
+    const c=report?.coverage?.[name+start+'&play=use']
+    if(!Number.isInteger(c?.poses)||c.poses<2||!/^[a-f0-9]{64}$/.test(c.digest))
+      throw Error('Missing guide comparison for '+name+start+'. '+rerun)
+  }
+  const required=[...files,'docs/objects/use-legacy.mjs','docs/objects/use-player.mjs',
+    'docs/objects/use-model.mjs','docs/objects/use-guides.mjs','docs/objects/use-sequence.mjs',
+    'docs/objects/use-video.mjs','docs/objects/use-movie.mjs','docs/objects/mp4.mjs',
+    'docs/portable-review.mjs','examples/fit/check-guides.mjs','examples/fit/controls.mjs',
+    'cad_inspection/read-sketch.mjs']
+  for(const f of new Set([...required,...Object.keys(report.blobs)])){
+    if(!index.has(f)||index.get(f)!==report.blobs[f])
+      throw Error('Stale guide comparison for '+f+'. '+rerun)
+  }
+}
+
 export function checkActions(reviews) {
   const index=stagedFiles(),reports=new Map()
+  const guideFile='docs/guide-playback.json'
+  const guides=index.has(guideFile)&&JSON.parse(staged(guideFile))
   for(const file of index.keys())if(proof.test(file)){
     const report=JSON.parse(staged(file))
     const {page,adapter}=report
@@ -87,7 +113,11 @@ export function checkActions(reviews) {
     const report=reports.get(page)
     if(!report){
       if(![...files].some(f=>hand.test(f)))continue
-      if(legacy[path.basename(page,'.html')]===legacyKey(files,index))continue
+      const name=path.basename(page,'.html')
+      if(legacy[name]===legacyKey(files,index)){
+        if(Object.hasOwn(playback,name))checkPlayback(name,files,index,guides)
+        continue
+      }
       throw Error(page+' needs an interaction check. See examples/fit/motion.md')
     }
     const {adapter,results,blobs,records,controls}=report
@@ -103,6 +133,9 @@ export function checkActions(reviews) {
         return c?.route.startsWith('#')&&Number.isInteger(c.start)&&Number.isInteger(c.end)&&
           c.end-c.start+1===r.poses&&/^[a-f0-9]{64}$/.test(c.digest)
       }))throw Error('Missing public control coverage for '+page+'. '+rerun)
+    if(staged(page).includes('id="useTools"')&&
+       !Object.values(controls).every(c=>c.guide?.startsWith('#')&&c.guide.includes('&play=use')))
+      throw Error('Missing guided control coverage for '+page+'. '+rerun)
     const required=inputs(report,staged,{sparse:true})
     for(const f of new Set([...required,...Object.keys(blobs)])){
       if(!index.has(f)||index.get(f)!==blobs?.[f])

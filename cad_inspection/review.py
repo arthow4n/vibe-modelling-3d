@@ -334,7 +334,15 @@ def build(source, subject, shown, inspections, retained):
         template = template.replace('img-src data:', 'img-src data:; worker-src blob:; media-src blob:')
         for marker, filename in (('PLAYER', 'walkthrough.js'), ('MOVIE', 'assembly_movie.js'),
                                  ('EXPORT', 'export_video.js')):
-            template = template.replace(f'/* ASSEMBLY_{marker} */', TEMPLATE.with_name(filename).read_text())
+            script = TEMPLATE.with_name(filename).read_text()
+            if marker == 'MOVIE':
+                # The same encoder serves the online product reviews. Portable
+                # guides embed a classic worker, including when built from a wheel.
+                encoder = TEMPLATE.with_name('mp4.mjs')
+                if not encoder.is_file():
+                    encoder = TEMPLATE.parents[1] / 'docs/objects/mp4.mjs'
+                script = re.sub(r'^export ', '', encoder.read_text(), flags=re.M) + script
+            template = template.replace(f'/* ASSEMBLY_{marker} */', script)
     revision = hashlib.sha256((template+'\0'+payload).encode()).hexdigest()[:12]
     contents = template.replace('REVIEW_ID', revision).replace(
         'REVIEW_DATA', payload.replace('<', r'\u003c'))

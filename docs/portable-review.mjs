@@ -27,3 +27,25 @@ export function withSketch(page,read) {
     .replace("drawing?'3D model':'Drawing'", "drawing?'3D model':'Sheet'")
     .replace('</body>',()=>'<script type="module" id="sketch-editor">\n'+script+'\n</script>\n</body>')
 }
+
+// Keep the six pre-study reviews and their private controls frozen. As for
+// the sketch editor, augment only the Pages and local reader copies. All
+// navigation and inspection still go through their original URL handlers.
+export const playback={
+  'pixel-three':['bow','glide','span'].flatMap(v=>['#case&v='+v,'#case&v='+v+'&hand=left']),
+  'pixel-pocket':['#case','#case&hand=left'],
+  'pixel-grip':['#scoop'],
+  'dental-cup':['#open&goal=brush','#open&goal=paste'],
+  'dental-packing':['#pods&goal=brush','#pods&goal=paste','#wrap'],
+  'sunglasses-shell':['#open']
+}
+export function withUse(page,file){
+  const name=file.split('/').pop().replace(/\.html$/,'')
+  if(!Object.hasOwn(playback,name)||page.includes('id="useTools"'))return page
+  const script='<script type="module" src="../objects/'
+  if(!page.includes(script)||!page.includes('class="guide"'))throw Error('Missing product controls for '+name)
+  return page.replace("connect-src 'self';","connect-src 'self'; worker-src 'self'; media-src blob:;")
+    .replace('</head>','<link rel="stylesheet" href="../objects/use.css">\n</head>')
+    .replace(script,script+'use-legacy.mjs"></script>\n'+script)
+    .replace('<div class="guide">','$&\n    <div id="useTools" hidden></div>')
+}

@@ -58,18 +58,53 @@ export function markedView(onMove) {
   return {...view,setMark:set,cancelMark,marker:()=>pin.hidden?null:marker}
 }
 
-export function linkView({name,fragment,caption,reset,ready}) {
-  const canvas=document.querySelector('canvas'),poster=$('poster')
+export async function copyView(view,hash,subject){
   const msg=$('message'),manual=$('manual')
+  view.cancelMark()
+  const marker=view.marker()
+  const url=location.href.split('#')[0]+hash
+  const label=marker?' · '+(marker.part||'mark')+' at '+marker.point.join(', ')+' mm':''
+  const text=subject+label+'\n'+url
+  history.replaceState(null,'',url)
+  try{
+    await navigator.clipboard.writeText(text)
+    manual.hidden=true
+    msg.textContent='View copied. Paste it into the conversation.'
+  }catch{
+    manual.value=text.replace('\n',' ')
+    manual.hidden=false
+    manual.select()
+    msg.textContent='Copy the selected link to share this view.'
+  }
+}
+
+export function viewHash([page,params],view){
+  const eye=view?.camera()
+  if(eye)params.set('eye',eye.join(','))
+  const marker=view?.marker()
+  if(eye&&marker)params.set('mark',marker.point.join(','))
+  return '#'+page+(params.size?'&'+params:'')
+}
+
+export function linkView({name,fragment,caption:describe,reset,ready,usage,usePlayer}) {
+  const canvas=document.querySelector('canvas'),poster=$('poster')
   let adjusted=false
   const view=markedView(()=>{adjusted=true})
+  const player=usage&&usePlayer({source:usage,view,link:hash,keepAngle(newCue){
+    // Let an authored camera follow the moving model again after a cut.
+    if(newCue)adjusted=false
+    return adjusted
+  }})
+  const caption=()=>player?.caption()||describe()
   function show(scene,params,keep=false) {
+    player?.leave()
     const eye=vector(params?.get('eye'))
     const camera=eye&&Math.abs(eye[1])<=1.571&&eye[2]>=.6&&eye[2]<=3?eye:null
     const point=vector(params?.get('mark'))
     view.setMark(scene&&point&&camera?{point}:null)
     canvas.hidden=$('tools').hidden=!scene
     adjusted=Boolean(keep||camera)
+    if(player?.update(fragment(),scene&&params,camera))return
     if(!scene){
       poster.hidden=true
       return
@@ -78,34 +113,10 @@ export function linkView({name,fragment,caption,reset,ready}) {
     view.show(scene,{keepAngle:keep,camera})
   }
   function hash(detail=false){
-    const [page,params]=fragment()
-    if(detail&&!canvas.hidden){
-      const eye=view.camera()
-      if(eye)params.set('eye',eye.join(','))
-      const marker=view.marker()
-      if(eye&&marker)params.set('mark',marker.point.join(','))
-    }
-    return '#'+page+(params.size?'&'+params:'')
+    return viewHash(player?.fragment()||fragment(),detail&&!canvas.hidden?view:null)
   }
   const replace=()=>history.replaceState(null,'',hash())
-  async function share(){
-    view.cancelMark()
-    const marker=view.marker()
-    const url=location.href.split('#')[0]+hash(true)
-    const label=marker?' · '+(marker.part||'mark')+' at '+marker.point.join(', ')+' mm':''
-    const text=name+' · '+caption()+label+'\n'+url
-    history.replaceState(null,'',url)
-    try{
-      await navigator.clipboard.writeText(text)
-      manual.hidden=true
-      msg.textContent='View copied. Paste it into the conversation.'
-    }catch{
-      manual.value=text.replace('\n',' ')
-      manual.hidden=false
-      manual.select()
-      msg.textContent='Copy the selected link to share this view.'
-    }
-  }
+  const share=()=>copyView(view,hash(true),player?.caption()||name+' · '+describe())
   $('share').onclick=share
   import('../sketch/review.mjs').then(({reviewSketch})=>reviewSketch({
     view,caption,ready,fragment:()=>hash(true),marker:view.marker
@@ -113,7 +124,8 @@ export function linkView({name,fragment,caption,reset,ready}) {
   function zoom(factor){adjusted=true;view.magnify(factor)}
   $('minus').onclick=()=>zoom(1/1.26)
   $('plus').onclick=()=>zoom(1.26)
-  $('reset').onclick=reset
-  canvas.addEventListener('keydown',e=>{if(e.key==='Home')reset();else if(e.key.startsWith('Arrow'))adjusted=true})
+  const home=()=>{if(player?.active()){adjusted=false;view.reset()}else reset()}
+  $('reset').onclick=home
+  canvas.addEventListener('keydown',e=>{if(e.key==='Home')home();else if(e.key.startsWith('Arrow'))adjusted=true})
   return {show,replace,hasCamera:()=>adjusted}
 }

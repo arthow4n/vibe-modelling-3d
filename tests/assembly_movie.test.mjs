@@ -4,7 +4,8 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 
-const source=readFileSync(new URL('../cad_inspection/assembly_movie.js',import.meta.url),'utf8')
+const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8')
+const source=read('docs/objects/mp4.mjs').replace(/^export /gm,'')+read('cad_inspection/assembly_movie.js')
 function worker(overrides={}){
   return runInNewContext(source+'\n;({makeMovie,assemblyMP4})',{
     self:{},Blob,TextEncoder,postMessage(){},...overrides
