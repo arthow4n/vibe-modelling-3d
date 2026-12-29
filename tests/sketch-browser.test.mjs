@@ -3,6 +3,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
+import {readFileSync} from 'node:fs'
 import {launchBrowser,openReview,readPaste} from '../cad_inspection/read-sketch.mjs'
 
 let skip=false
@@ -89,6 +90,24 @@ test('a finger sketch can travel through the clipboard into a clean context',{sk
     await tap('explain')
     await tap('remove')
     await tap('undo')
+    assert.equal(await copy(),original)
+    await tab.close()
+  })
+
+  await t.test('opening a link in an occupied tab shows the new sheet and preserves the local draft',async()=>{
+    const {tab,tap,stroke,copy}=await visit('sketch.html')
+    await tab.locator('#paper').waitFor()
+    await stroke([124,265],[231,444])
+    const original=await copy()
+    const example=readFileSync(new URL('../examples/sketch/cable-clip.txt',import.meta.url),'utf8')
+    await tab.evaluate(hash=>{location.hash=hash},(await readPaste(example)).hash)
+    const preview=tab.locator('#preview canvas')
+    await preview.waitFor()
+    assert.match(await preview.getAttribute('aria-label'),/6 mm cable/)
+    await tap('back')
+    await tap('leave')
+    await tab.locator('#resume').tap()
+    await tab.locator('#paper').waitFor()
     assert.equal(await copy(),original)
     await tab.close()
   })

@@ -31,6 +31,17 @@ function fingerprint(text) {
   return value
 }
 
+// Engines round the trigonometry in a computed SVG path slightly differently.
+// Compare the layout to a millionth of a drawing unit, well below a pixel.
+function layoutStamp(nodes) {
+  const contents=nodes.map(n=>{
+    if (n instanceof SVGSVGElement) return n.outerHTML.replace(
+      /-?\d+(?:\.\d+(?:e[+-]?\d+)?|e[+-]\d+)/g,s=>String(Math.round(Number(s)*1e6)/1e6))
+    return n instanceof HTMLImageElement?n.getAttribute('src'):n.textContent
+  })
+  return fingerprint(contents.join('|'))
+}
+
 function layout(stage,nodes) {
   const box=stage.getBoundingClientRect()
   return nodes.map(el=>{
@@ -59,9 +70,7 @@ async function freeze(stage,view,marker,saved) {
   ctx.scale(image.width/width,image.height/height)
   ctx.fillStyle=getComputedStyle(stage).backgroundColor
   ctx.fillRect(0,0,width,height)
-  const frame={width,height,boxes}
-  frame.layout=fingerprint(nodes.map(n=>n instanceof SVGSVGElement?n.outerHTML:
-    n instanceof HTMLImageElement?n.getAttribute('src'):n.textContent).join('|'))
+  const frame={width,height,boxes,layout:layoutStamp(nodes)}
   const extra=[], regions=[]
   let sample
   for (const [i,node] of nodes.entries()) {

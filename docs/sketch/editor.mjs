@@ -202,6 +202,7 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
     native.hidden=png.hidden=true
     save.disabled=true
     const blob=await new Promise(resolve=>preview.toBlob(resolve))
+    if (!preview.isConnected) return
     if (!blob) { answer.textContent='Cannot save this image. Try Copy for chat.'; return }
     save.disabled=false
     save.onclick=()=>{
