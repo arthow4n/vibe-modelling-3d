@@ -14,7 +14,8 @@ Do not print an assembled pose as one fused object.
 
 - [Assembled, both closed](../renders/d/d_barrel_gate_inspections/closed.png).
 - [Assembled, one open](../renders/d/d_barrel_gate_inspections/open.png).
-- [Assembly order](../renders/d/d_barrel_gate_inspections/assembly.png).
+- [From eight separate parts to the open hooks](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html).
+- [Exploded view with the sleeves already threaded](../renders/d/d_barrel_gate_inspections/assembly.png).
 - [Section through the real model](../renders/d/d_barrel_gate_inspections/section.png).
 
 The first model is larger than the rough sketch: approximately 62 mm long,
@@ -24,23 +25,64 @@ nominal 7.6 mm cord bore. This is not an assumed fit to every key ring.
 
 ## How to assemble
 
-1. Thread one barrel onto each separate stem from its small keyed-root end.
-   The barrel's wider cavity faces the stem's integral keeper shoulder. Turn
-   the barrel to its retracted position before fitting the frame.
-2. Lay both stem/barrel units into the lower frame half's keyed sockets. The
-   small root grooves align with the socket ribs; these block stem withdrawal.
-3. Fit the upper frame half along the split plane, closing those sockets.
-4. Install the two printed thumb screws through the clearance side into the
-   threaded frame bosses. Hand tighten; do not crush the seam.
-5. Turn each barrel independently between its open and closed stops. Nothing
-   is removed for daily use.
+[Follow all seven steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html) ·
+[See through the first sleeve](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html#view=first&sample=19&inside=1) ·
+[Seat a screw](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html#view=screw)
+
+1. Clear the bores, threads and root grooves. Stop if anything binds.
+   Hold one stem by its round stop. Slide the wide opening of a sleeve
+   over the square root. From the root end, turn the sleeve clockwise
+   two turns onto the thread. Leave it retracted, round stop showing.
+   Set the pair aside and make the other one the same way.
+2. Find the half with two smooth holes. Set it down sockets up. Lower each pair
+   into a socket, matching the groove around the square root to the rib.
+   Keep both sleeves retracted. **An extended sleeve hits the hook tip
+   on the way down**, even though it fits around the tip once seated.
+3. Check both roots lie flat. Lower the threaded half over them.
+   Pinch the halves together along the seam and turn the frame over.
+4. Feed a printed thumb screw through each smooth hole and turn it into
+   its threaded boss. Snug gently by hand. Avoid crushing the seam.
+5. Try each sleeve separately. Slip the cord or ring over the hook
+   before turning its sleeve four turns outward to close the mouth.
+   Nothing comes off in daily use.
 
 The eight parts are two frame halves, two stems, two barrels and two hand screws.
 This deliberately changes the schematic five-piece proposal. A split frame with
 integral half-stems would still require the stems to cross the barrel walls
 while assembling; the CAD approach check rejected it. Separate keyed stems let
 sleeves be installed axially first and the finished units captured afterward.
-No component needs stretching, snap assembly or a tool.
+The intended route uses no tools or snap fits. Finger space for holding
+the small stops and starting the threads still needs a print trial.
+
+### What the path checks cover
+
+The [assembly guide](../assembly_guide.py) uses D's actual parts in the
+open position. The seven joins checked **152 poses and 584 part pairs
+across those poses**. Every sampled overlap was zero against a 0.001 mm³
+numerical allowance per pair. Face contact is allowed. Each sleeve turns
+twice over 4 mm of thread. Each thumb screw travels 7 mm to the thread
+start, then turns 2½ times over the remaining 4 mm. Both helices use
+45° intervals. Each root drops 12 mm at 1 mm intervals, with extra
+checks just past estimated first contacts. The upper half drops 12 mm
+at 1.2 mm intervals plus extra checks.
+
+Repeat the first drop with the sleeve already extended 8 mm. Both ends
+of the drop pass. The [largest sampled overlap](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html#view=seat-trial&sample=9)
+is **7.12 mm³** between the sleeve and the hook tip at 4 mm above the seat.
+[Retract the sleeve](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html#view=seat&sample=9)
+and the same pose clears. This alternative assumes a prepared pair and
+tests only the drop.
+
+These are rigid poses with ideal thread alignment. Motion between
+checks, support while turning over, actual entry torque, print error
+and retention under load remain unverified. From the repository root,
+recheck the decision first or generate the whole guide.
+
+```sh
+guide=model/double_ended_connector/assembly_guide.py
+./evaluate_model.py "$guide" --compare seat --compare seat-trial --summary
+./evaluate_model.py "$guide" --compare all --summary
+```
 
 ## What holds it closed
 
@@ -82,6 +124,10 @@ Final native export/slice evidence is linked by the current object README.
 | Final rated connector | N/A | None | Experimental mechanism comparison only |
 
 ## Provenance
+
+Assembly guide and path checks · GPT-6, Codex Cloud, OpenAI. Reasoning
+effort unknown. The D part definitions, print files and original checks
+are unchanged.
 
 Primary model: GPT 6.1, F4 Medium as supplied by the user; runtime identity and
 reasoning effort are not independently exposed. Codex CLI, OpenAI. Original local

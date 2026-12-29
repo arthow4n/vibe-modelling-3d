@@ -6,9 +6,22 @@ and creep have to be tested separately. The reference phone is nominal.
 
 from math import asin, atan2, cos, degrees, hypot, radians, sin
 
+from assembly_geometry import PairRequirement, check_pair
 from model.pixel_grip.openings import openings
 from model.pixel_pocket import cover as c, pivot as p
 from model.pixel_pocket.review import parts
+
+PIN_RUN = 68.
+PIN_FIT = PairRequirement('Straight filament through the carrier and ring', min_gap_mm=.2)
+
+
+def pin_path(carrier, band):
+    # A straight cylinder advancing along its own axis sweeps one longer
+    # cylinder. This covers the *whole* feed and depends on a straight pin.
+    swept = p.rod(p.PIN, p.LENGTH + PIN_RUN).translate((PIN_RUN/2, 0, 0))
+    for name, part in [('carrier', carrier), ('ring', band)]:
+        gap = check_pair(swept, part, PIN_FIT, first='swept pin', second=name).require_passed()
+        print(f'Pin travel · minimum gap to {name} {gap.gap_mm:.4f} mm')
 
 
 def install(obj, depth=0):
@@ -72,9 +85,7 @@ def fold(objects):
     band = objects["band"]
     for depth in (5, 2, .5, .15):
         assert p.shift(band, depth).val().distance(carrier) > 0
-    for start in (60, 45, 37, 22, 8, 0):
-        rod = pin.translate((start, 0, 0))
-        assert min(rod.distance(part) for part in (band.val(), carrier)) > .2
+    pin_path(carrier, band)
     print("Fold · gap to carrier · bottom over shield · top over case")
     for degrees in (0, 1, 5, 10, 20, 35, 45, 60, 75, 85, 90, 95, 100, 103, 105, 110, 112):
         loop = p.roll(band, degrees).val()

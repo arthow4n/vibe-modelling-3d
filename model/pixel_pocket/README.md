@@ -60,36 +60,50 @@ assume High Temp Plate. Time and mass are estimates from the STLs.
 
 ## Assemble the grip
 
-[Step through assembly](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#inside) · [See the plate lift the ring](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pad&at=14)
+[Assemble the PETG trial in 3D](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-605ebf62435f.html) · [Follow the pin through the hinge](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-605ebf62435f.html#view=pin&sample=12&inside=1) · [See the plate lift the ring](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pad&at=14)
 
-<img src="inside.webp" width="590" alt="Feed the single pin, turn the carrier over, drop in the plate and flat support, and try the covered joint.">
+**The carrier goes into the frame ring first.** The 72.8 mm flange
+cannot pass through the 62.48 mm opening. The old instruction to lower
+the frame over the flange would jam against the entire lip.
+[See the obstruction](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-605ebf62435f.html#view=frame-trial&sample=36)
+and [inspect the three brake pads](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-605ebf62435f.html#view=frame&sample=41).
+
+[![The carrier enters the wide recess ring first](../../docs/images/assembly/flip.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-605ebf62435f.html#view=frame)
 
 1. Set the carrier wide flange down. Hold the ring flat between the
    bearings, smooth outside face up, curve towards the open end.
    Thread the **58 mm pin** through both bearings and the ring.
    Centre it. Both ends must stay recessed. Try folding past upright.
-2. Turn the carrier face down. From the phone side, lower the lifting
-   plate into the opening, flat underside facing you. Its broad curved
-   edge goes just beyond the free end of the ring. The side tabs go
-   in the slots nearest that edge.
-3. Drop the thin support into the other pair of slots, long end
+2. Fold the ring flat. Support the trial frame by the edges with its
+   **large recess up**. Leave space under the opening for the ring.
+   Turn the carrier face down and lower it into the recess. The flange
+   stays on your side of the lip. Stop if it binds. The rigid CAD
+   check fails at the three small pads. Ease only those spots as needed.
+3. Lower the lifting plate from the phone side, flat underside facing
+   you. Its broad curved edge goes just beyond the free end of the ring.
+   Fit the side tabs into the slots nearest that edge.
+4. Drop the thin support into the other pair of slots, long end
    towards the hinge. It should lie level with the flange. **Keep
    the assembly face down.** These parts are loose until backed.
-4. Lower the trial frame over the assembly, outside down. Lay the
-   round shield over the flange. Hold a smooth, rigid board firmly
+5. Lay the round shield over the flange. Hold a smooth, rigid board firmly
    against it in place of the phone before turning it over. For
    reach on an 80 × 167 mm board put the trial's lower edge 16 mm
    up from the USB end.
-5. Press the ring flat. Slide a middle finger along the back from
+6. Press the ring flat. Slide a middle finger along the back from
    USB onto the curved edge. The ring should rise before the finger
    reaches it. Check for sticking, twist, lost motion or pinching as
    the finger passes through. Fold the ring down to reset the plate.
-6. For the full TPU case, press the trim in from inside with the broad
+7. For the full TPU case, press the trim in from inside with the broad
    foot towards the phone. Check that its bead clears all round.
    Install the swivel and the **TPU shield** as above. Seat the phone
    button side first. Pull the four corners over it. Check the shield,
    key release, rim and camera clearance. To service, remove the phone
-   over a tray, lift the shield, support and plate, then push out the pin.
+   over a tray, lift the shield, support and plate, then lift out the
+   carrier before pushing out the pin.
+
+The [installation checks](notes/build.md#first-assembly) cover the
+off-phone PETG trial. The actual pad drag, ease of feeding the filament
+and fit of the complete TPU case need physical trials.
 
 **Keep a second hold over padding until thoroughly tested.** First try
 off-axis pulls with a [dummy](../pixel_11_pro_xl/README.md). A soft case
