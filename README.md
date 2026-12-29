@@ -6,16 +6,17 @@ This collection includes everyday objects designed for a QIDI Q2C printer,
 unprinted prototypes and experiments that explain why some designs failed.
 Open a model for the evidence and matching print files. The interactive
 reviews let you turn the parts and follow a mechanism through its motion.
-For assembly, open **Steps** to see the loose parts. Play a join or
-use **−** and **+** to inspect the checked positions.
+Choose **Play all** to watch an assembly from loose parts. Tap the model
+to pause or choose **Inspect step** to turn the parts and check a fit.
 
 ## On the bench
 
 **Screw-lock connector for a cord and a key ring.** Thread the two sleeves before closing the frame. A sleeve left extended hits the hook tip on the way in. Leave it retracted until the pair is seated. The seven steps clear at the sampled positions in CAD. Hand assembly still needs a print trial.
-[Thread a sleeve](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html#view=first) ·
-[See where it jams](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html#view=seat-trial&sample=9) ·
-[Compare the retracted sleeve](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html#view=seat&sample=9) ·
-[See the two open hooks](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html#view=finish&sample=25) ·
+[Play all seven steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-5f97f1d5dbaa.html#play=all) ·
+[Thread a sleeve](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-5f97f1d5dbaa.html#view=first) ·
+[See where it jams](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-5f97f1d5dbaa.html#view=seat-trial&sample=9) ·
+[Compare the retracted sleeve](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-5f97f1d5dbaa.html#view=seat&sample=9) ·
+[See the two open hooks](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-5f97f1d5dbaa.html#view=finish&sample=25) ·
 [Prototype files and instructions](model/double_ended_connector/README.md)
 
 **Travel case for an electric toothbrush and toothpaste.** Pack the brush with its head attached. Press the release and lift the cover to leave both items upright in a freestanding holder. This design has yet to be printed.
@@ -41,11 +42,12 @@ use **−** and **+** to inspect the checked positions.
 [Compare the folded profiles](model/pixel_pocket/README.md#what-changes-in-the-pocket) ·
 [Which swivel angles catch the finger?](model/pixel_three/notes/start.md)
 
-**Assemble the Pixel folding ring.** Pin the ring first. The carrier goes into the wide recess before the lifting plate and support. Coming from the other side jams the whole flange against the lip. The three brake pads still need a physical fit trial.
-[Start with the ring](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-605ebf62435f.html) ·
-[Follow the pin](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-605ebf62435f.html#view=pin&sample=12&inside=1) ·
-[See the flange jam](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-605ebf62435f.html#view=frame-trial&sample=36) ·
-[Inspect the three pads](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-605ebf62435f.html#view=frame&sample=41) ·
+**Assemble the Pixel folding ring.** Press a plate to lift the phone grip. Fit the pin, then lower the carrier into the frame ring first. Coming from the other side jams the flange against the lip. Even with the correct approach, three brake pads overlap the carrier in CAD. Check for binding before adding the plate.
+[Play all six steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-c7d6976ae53f.html#play=all) ·
+[Start with the ring](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-c7d6976ae53f.html) ·
+[Follow the pin](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-c7d6976ae53f.html#view=pin&sample=12&inside=1) ·
+[See the flange jam](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-c7d6976ae53f.html#view=frame-trial&sample=36) ·
+[Inspect the three pads](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-c7d6976ae53f.html#view=frame&sample=41) ·
 [Assembly instructions](model/pixel_pocket/README.md#assemble-the-grip)
 
 ### Open 3D reviews from a link
@@ -57,9 +59,9 @@ The views show digital models, including reconstructions of printed designs.
 
 | Review | Evidence | What to look for | Views |
 | --- | --- | --- | --- |
-| [Assembling the screw-lock connector](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html#view=seat) | [Eight parts · No print report](model/double_ended_connector/notes/d_model.md#what-the-path-checks-cover) | Join a cord to a key ring with two independently threaded sleeves. Start each sleeve on its loose stem. Compare lowering the pair with the sleeve extended and retracted. Only the retracted pair clears the hook tip on the sampled path. | [Seat a stem and sleeve](docs/images/assembly/pair.webp) · [Thread](docs/images/assembly/sleeve.webp#view=first) · [Obstruction](docs/images/assembly/hook.webp#view=seat-trial&sample=9) · [Clear](docs/images/assembly/clear.webp#view=seat&sample=9) · [Both open](docs/images/assembly/assembled.webp#view=finish&sample=25) |
-| [Assembling the Pixel folding ring](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-605ebf62435f.html#view=frame) | [Unprinted PETG trial · 58 mm pin](model/pixel_pocket/notes/build.md#first-assembly) | Fit the pinned carrier to the trial frame ring first. The wide flange stays behind the lip. The three brake pads overlap in rigid CAD. Check for binding before adding the loose parts. | [Ring first into the frame](docs/images/assembly/flip.webp) · [Pin](docs/images/assembly/feed.webp#view=pin&sample=12&inside=1) · [Wrong side](docs/images/assembly/flange.webp#view=frame-trial&sample=36) · [Pads](docs/images/assembly/pads.webp#view=frame&sample=41) |
 | [Pixel 11 Pro XL pocket grip](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html) | Unprinted · 24.7 mm opening | Push from outside with the free end facing USB. The same hand surface drives the plate and ring. | [Folded flat](docs/images/pocket/ready.webp) · [Diagonal pickup](docs/images/pocket/oblique.webp#pickup&variant=1&at=23) · [Turning the phone](docs/images/pocket/photo.webp#hold&at=10) · [Thread the pin](docs/images/pocket/pin.webp#inside&at=2) |
+| [Assembling the screw-lock connector](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-5f97f1d5dbaa.html#play=all) | [Eight parts · No print report](model/double_ended_connector/notes/d_model.md#what-the-path-checks-cover) | Join a cord to a key ring with two independently threaded sleeves. Start each sleeve on its loose stem. Compare lowering the pair with the sleeve extended and retracted. Only the retracted pair clears the hook tip on the sampled path. | [Seat a stem and sleeve](docs/images/assembly/pair.webp) · [Thread](docs/images/assembly/sleeve.webp#view=first) · [Obstruction](docs/images/assembly/hook.webp#view=seat-trial&sample=9) · [Clear](docs/images/assembly/clear.webp#view=seat&sample=9) · [Both open](docs/images/assembly/assembled.webp#view=finish&sample=25) |
+| [Assembling the Pixel folding ring](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-c7d6976ae53f.html#play=all) | [Unprinted PETG trial · 58 mm pin](model/pixel_pocket/notes/build.md#first-assembly) | This frame lets you try lifting a phone grip without the phone. Lower the carrier ring first so the flange stays behind the lip. The three brake pads overlap in rigid CAD. Stop if the ring binds. | [Ring first into the frame](docs/images/assembly/flip.webp) · [Pin](docs/images/assembly/feed.webp#view=pin&sample=12&inside=1) · [Wrong side](docs/images/assembly/flange.webp#view=frame-trial&sample=36) · [Pads](docs/images/assembly/pads.webp#view=frame&sample=41) |
 | [Toothbrush travel case](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html) | Unprinted · 265 mm tall | Compare lifting the cover before and after pressing the button. Pulling early can trap the latch in the calculation. | [Case and stand](docs/images/dental/pair.webp) · [Thumb on release](docs/images/dental/press.webp#open) · [Gripping the tube](docs/images/dental/tube.webp#reach&at=2) |
 | [Slimmer sunglasses case hinges](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html) | Unprinted revision · 98.75 mm deep | Switch between the printed and proposed hinges at the same scale. The lid still opens flat in CAD. | [Proposed hinges](docs/images/sunglasses/e-new.webp) · [Original hinges](docs/images/sunglasses/e-old.webp#printed) · [Lined interior](docs/images/sunglasses/e-inside.webp#open) |
 | [Sunglasses case with a two-thumb latch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html) | Alternative prototype · Unprinted | Pushing two tabs apart releases the lid. A tilted pair of glasses can fit inside the closed case yet catch on the lid as it swings shut. | [Interior](docs/images/sunglasses/inside.webp) · [Opening](docs/images/sunglasses/two.webp#open&at=39) · [Pickup](docs/images/sunglasses/four.webp#take) |
@@ -97,7 +99,7 @@ whole object separately. “No report” means the print outcome is unknown.
 | --- | --- | --- | --- | --- |
 | [Travel case and stand for an electric toothbrush and toothpaste](model/dental_cup/README.md) | Unprinted | Unprinted | Check how the flexible grips hold your brush handle and toothpaste tube before making the whole case. | [Trial STEP](model/dental_cup/seat_trial.step) · [Trial STL](model/dental_cup/seat_trial.stl) · [Both plates and settings](model/dental_cup/print.md) |
 | [Sunglasses case with slimmer hinges](model/sunglasses_shell/README.md) | Unprinted | Unprinted | Test both hinges on one strip for sticking or wobble. The full case retains the original pull-loop latch. The two-thumb design uses separate files. | [Hinge trial STEP](model/sunglasses_shell/hinge_trial.step) [STL](model/sunglasses_shell/hinge_trial.stl) · [Case STEP](model/sunglasses_shell/compact_e.step) [STL](model/sunglasses_shell/compact_e.stl) · [Two-thumb alternative](model/sunglasses_shell/print.md) |
-| [Pixel 11 Pro XL case with a rotating finger ring](model/pixel_pocket/README.md) | No print reported | No print reported | Pin the ring, fit the carrier ring first and check the three brake pads. Try a flat start from outside the ring. | [PETG STEP](model/pixel_pocket/swivel.step) · [PETG trial STEP](model/pixel_pocket/trial.step) · [Case STEP](model/pixel_pocket/case.step) · [Assembly in 3D](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-605ebf62435f.html) · [Meshes and assembly](model/pixel_pocket/README.md#print-these-plates) |
+| [Pixel 11 Pro XL case with a rotating finger ring](model/pixel_pocket/README.md) | No print reported | No print reported | Pin the ring, fit the carrier ring first and check the three brake pads. Try a flat start from outside the ring. | [PETG STEP](model/pixel_pocket/swivel.step) · [PETG trial STEP](model/pixel_pocket/trial.step) · [Case STEP](model/pixel_pocket/case.step) · [Watch assembly](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-c7d6976ae53f.html#play=all) · [Meshes and assembly](model/pixel_pocket/README.md#print-these-plates) |
 
 ### Trials and decisions
 
@@ -105,7 +107,7 @@ whole object separately. “No report” means the print outcome is unknown.
 | --- | --- | --- | --- | --- |
 | [Pixel 11 Pro XL grip comparison](model/pixel_three/README.md) | No sample yet | Design study | The fixed shoulder meets the finger first in 29 of 36 sampled directions on the existing ring. | [First contact and effort](model/pixel_three/notes/start.md) |
 | [Anti-rattle ring for a Biltema U-lock](model/biltema_lock_ring/README.md) | 8.5 mm fit seemed adequate | 8.3 mm untested | Check full engagement and release off the bicycle. The 8.8 mm grip made release difficult. | [8.5 STEP](model/biltema_lock_ring/grip_85.step) [STL](model/biltema_lock_ring/grip_85.stl) · [8.3 STEP](model/biltema_lock_ring/grip_83.step) [STL](model/biltema_lock_ring/grip_83.stl) · [Credits](model/biltema_lock_ring/README.md#attribution) |
-| [Screw-lock connector for a cord and key ring](model/double_ended_connector/README.md) | No separate trial | No print report | Retract both sleeves before fitting the frame. Each end opens in four turns. Hand fit, effort and load capacity need a trial. | [Assembly in 3D](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html) · [STEP](model/double_ended_connector/d_barrel_gate.step) [STL](model/double_ended_connector/d_barrel_gate.stl) · [Credits](model/double_ended_connector/README.md#attribution) |
+| [Screw-lock connector for a cord and key ring](model/double_ended_connector/README.md) | No separate trial | No print report | Retract both sleeves before fitting the frame. Each end opens in four turns. Hand fit, effort and load capacity need a trial. | [Watch assembly](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-5f97f1d5dbaa.html#play=all) · [STEP](model/double_ended_connector/d_barrel_gate.step) [STL](model/double_ended_connector/d_barrel_gate.stl) · [Credits](model/double_ended_connector/README.md#attribution) |
 | [Flexible coiled cord with recessed corners](model/tpu_coil_cord/README.md) | Short coil printed (R9) | Full length deferred | The corners felt less prominent when stretched. Recovery force and fatigue life remain unmeasured. | [STEP](model/tpu_coil_cord/coil_r9_corner_recess.step) [STL](model/tpu_coil_cord/coil_r9_corner_recess.stl) · [Credits](model/tpu_coil_cord/README.md#attribution-and-reproduction) |
 | [Test box for comparing flexible liners](model/tpu_damping_box/README.md) | Two gap sizes printed | Comparison fixture | The owner noticed slightly better damping with a 1.6 mm air gap (G16) but still prefers the 0.4 mm gap (L20) for most uses. | [Credits](model/tpu_damping_box/README.md#attribution) |
 

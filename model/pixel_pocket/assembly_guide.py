@@ -23,35 +23,40 @@ behind = View(Camera((.48, .85, -.73), up=(0, 0, -1)), colors=colors)
 
 def guide(*, wrong_side):
     ring = AssemblyStep(Join('ring', 'carrier', (Move((0, 0, -16), 12),)), outside,
-        'Seat the ring', 'Lay the carrier wide flange down. Flip the printed ring smooth face up. '
-        'Lower its straight end between the bearings, curve toward the open end.')
+        'Seat the ring', 'Set the carrier on its wide flange. With the smooth face up, '
+        'lower the straight end of the ring between the bearings.',
+        cues=('Smooth face up. Fit the straight end of the ring between the bearings.',))
     pin = AssemblyStep(Join('pin', 'ring', (Move((-PIN_RUN, 0, 0), 24),), PIN_FIT),
         View(Camera((.12, -1, .88)), colors=colors),
-        'Thread the pin', 'Hold the ring flat. Feed 58 mm of straight, smooth-ended 1.75 mm PETG filament '
-        'through both bearings and the ring. Centre it with both ends recessed.')
+        'Slide in the pin', 'Hold the ring flat. Feed 58 mm of straight, smooth-ended 1.75 mm PETG filament '
+        'through both bearings and the ring. Centre it with both ends recessed.',
+        cues=('Use 58 mm of 1.75 mm PETG filament. Slide it through and recess both ends.',), fade='fixed')
     frame = AssemblyStep(Join('carrier', 'frame', (Move((0, 0, -14 if wrong_side else 14), 40),)), behind,
-        'From the wrong side' if wrong_side else 'Fit the frame',
+        'From the wrong side' if wrong_side else 'Turn the carrier over',
         'The wide flange cannot pass through the small opening. Do not press it through.' if wrong_side else
-        'Support the edges, large recess up. Leave space under the hole. '
-        'Flip the carrier and lower it ring first. The three brake pads overlap in rigid CAD. Stop if it binds.')
+        'Support the frame by its edges, large recess up. Leave space underneath. '
+        'Turn the carrier over and lower it ring first. Stop if it binds at the three brake pads.',
+        cues=('Hold the frame by its edges, large recess up. Lower the carrier ring first.',),
+        fit_note='Three pads need 0.10 mm of give. Stop if it binds.')
     plate = AssemblyStep(Join('plate', 'carrier', (Move((0, 0, 14), 10),)), behind,
-        'Lower the lifting plate', 'Keep the back facing up. Drop in the plate flat side up. '
-        'The curved edge goes beyond the ring, the tabs in the slots nearest that edge.')
+        'Fit the lifting plate', 'Keep the back facing up. Slide the tabs into the slots nearest '
+        'the curved edge of the ring. The flat face of the plate faces you.',
+        cues=('Flat side up. Fit the tabs into the slots nearest the curve of the ring.',))
     support = AssemblyStep(Join('support', 'plate', (Move((0, 0, 13), 10),)), behind,
-        'Add the support', 'Set the thin support in the second pair of slots, long end toward the pin. '
-        'Check it sits flush. Keep these loose parts facing up.')
+        'Add the support', 'Fit the support in the other slots, long end toward the pin. Keep it flat.')
     shield = AssemblyStep(Join('shield', 'frame', (Move((0, 0, 12), 10),)), behind,
-        'Cover the joint', 'Lay the round shield across the flange. Hold a smooth, rigid board against it '
-        'before turning the trial over to test the lift.')
+        'Cover the joint', 'Lay the round shield over the flange. Hold a board against it before turning over.')
     steps = dict(ring=ring, pin=pin, frame=frame, plate=plate, support=support, shield=shield)
     if wrong_side:
         steps = dict(ring=ring, pin=pin, plate=plate, support=support, frame=frame, shield=shield)
     return assembly_inspections(trial, steps, title='Pixel folding ring · PETG trial',
+        overview='Test a phone grip without the phone. Press the plate to lift the ring.',
         assumptions='Unprinted. Use plates 1 and 2. Clear the bores and slots first. The design relies on '
         '0.10 mm of give at three pads. Ease just those spots if needed. Leave the lip intact. '
         'The backing board and phone are absent.',
         requirement=PairRequirement('Rigid insertion with contact allowed', max_overlap_mm3=1e-5),
-        trial_of='frame' if wrong_side else None)
+        trial_of='frame' if wrong_side else None, finish_camera=outside.camera,
+        finish_note='Keep a rigid board behind the shield when you turn the trial over to test the ring.')
 
 
 inspections = {**guide(wrong_side=False), **guide(wrong_side=True)}

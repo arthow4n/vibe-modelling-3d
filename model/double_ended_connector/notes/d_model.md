@@ -14,7 +14,7 @@ Do not print an assembled pose as one fused object.
 
 - [Assembled, both closed](../renders/d/d_barrel_gate_inspections/closed.png).
 - [Assembled, one open](../renders/d/d_barrel_gate_inspections/open.png).
-- [From eight separate parts to the open hooks](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html).
+- [From eight separate parts to the open hooks](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-5f97f1d5dbaa.html#play=all).
 - [Exploded view with the sleeves already threaded](../renders/d/d_barrel_gate_inspections/assembly.png).
 - [Section through the real model](../renders/d/d_barrel_gate_inspections/section.png).
 
@@ -25,9 +25,9 @@ nominal 7.6 mm cord bore. This is not an assumed fit to every key ring.
 
 ## How to assemble
 
-[Follow all seven steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html) ·
-[See through the first sleeve](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html#view=first&sample=19&inside=1) ·
-[Seat a screw](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html#view=screw)
+[Follow all seven steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-5f97f1d5dbaa.html#play=all) ·
+[See through the first sleeve](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-5f97f1d5dbaa.html#view=first&sample=19&inside=1) ·
+[Seat a screw](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-5f97f1d5dbaa.html#view=screw)
 
 1. Clear the bores, threads and root grooves. Stop if anything binds.
    Hold one stem by its round stop. Slide the wide opening of a sleeve
@@ -67,9 +67,9 @@ checks just past estimated first contacts. The upper half drops 12 mm
 at 1.2 mm intervals plus extra checks.
 
 Repeat the first drop with the sleeve already extended 8 mm. Both ends
-of the drop pass. The [largest sampled overlap](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html#view=seat-trial&sample=9)
+of the drop pass. The [largest sampled overlap](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-5f97f1d5dbaa.html#view=seat-trial&sample=9)
 is **7.12 mm³** between the sleeve and the hook tip at 4 mm above the seat.
-[Retract the sleeve](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html#view=seat&sample=9)
+[Retract the sleeve](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-5f97f1d5dbaa.html#view=seat&sample=9)
 and the same pose clears. This alternative assumes a prepared pair and
 tests only the drop.
 

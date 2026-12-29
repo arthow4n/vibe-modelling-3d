@@ -11,15 +11,16 @@ sleeve back until it covers the tip. The sleeve stays on the connector.
 It assumes a cord about 3.2 mm thick and ring wire up to 3 mm. Check that
 the parts fit and can be operated by hand. There is no load or shaking rating.
 
-[**Assemble the eight parts in 3D**](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html) ·
-[**Why the sleeve must be retracted**](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html#view=seat-trial&sample=9)
+[**Watch all seven steps**](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-5f97f1d5dbaa.html#play=all) ·
+[Inspect the first sleeve](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-5f97f1d5dbaa.html#view=first) ·
+[**Why the sleeve must be retracted**](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-5f97f1d5dbaa.html#view=seat-trial&sample=9)
 
 Put each sleeve on its loose stem first. Leave it retracted while
 lowering the pair into the frame. The extended sleeve fits at the end
 but hits the hook with 4 mm left to travel. Red marks the overlap.
 Compare the same position with the sleeve retracted.
 
-| [Extended sleeve hits the hook](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html#view=seat-trial&sample=9) | [Retracted sleeve passes](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-2285c14589bc.html#view=seat&sample=9) |
+| [Extended sleeve hits the hook](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-5f97f1d5dbaa.html#view=seat-trial&sample=9) | [Retracted sleeve passes](https://arthow4n.github.io/vibe-modelling-3d/reviews/connector-5f97f1d5dbaa.html#view=seat&sample=9) |
 | --- | --- |
 | ![Red overlap at the right hook](../../docs/images/assembly/hook.webp) | ![Gap between the teal sleeve and hook](../../docs/images/assembly/clear.webp) |
 
