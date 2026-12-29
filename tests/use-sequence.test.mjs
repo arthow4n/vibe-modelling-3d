@@ -83,6 +83,7 @@ for(const [id,pages,orders] of reviews)test(id+' uses the review meshes for each
     assert.deepEqual(guides(model,'printed'),[])
     const readout=at=>model.pose({page:'slide',view:'return',at}).value
     assert.deepEqual([0,62,100].map(readout),['80 mm up','Release','Withdraw'])
+    for(const at of [0,60,61,72,73,100])assert.equal(model.build('slide','return',at).value,readout(at))
     const [wrap]=guides(model,'wrap')
     assert.match(sequence(wrap,'open').sample(6.99).notice,/rejected/)
     assert.equal(sequence(wrap,'open').sample(6.99).at,46)

@@ -32,5 +32,8 @@ function camera(kind,step,hands,side,at) {
 export function carryView(models,kind,step,at,{hands=true,side=false,plain=false}={}) {
   const scene=kind==='printed'?{parts:original(models.printed)}:
     product(models[kind],kind,step,at,{hands,plain})
+  // The return follows the pickup backwards. Keep the readout in the
+  // direction of travel in inspection, copied captions and video alike.
+  if(step==='return'&&at>60)scene.value=at<=72?'Release':'Withdraw'
   return {...scene,...camera(kind,step,hands,side,at)}
 }

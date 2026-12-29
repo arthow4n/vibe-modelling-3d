@@ -59,11 +59,7 @@ export async function loadModel(id,read=readModel) {
         read('sunglasses-slide'),read('sunglasses-wrap'),read('sunglasses-e')])
       const models={slide:prepare(slide),wrap:prepare(wrap),printed:prepare(printed)}
       const build=(...args)=>carryView(models,...args)
-      return {id,build,pose({page,view,at}){
-        const shot=build(page,view,at)
-        if(view==='return'&&at>60)shot.value=at<=72?'Release':'Withdraw'
-        return shot
-      }}
+      return {id,build,pose:({page,view,at})=>build(page,view,at)}
     }
     case 'dental-pods':
     case 'dental-wrap':{
