@@ -108,9 +108,15 @@ give less opening force and it has no end cheeks. Only a full print can
 settle how well the cover stays put, stands clear of the frame and resists
 pressure. Check it empty and with a soft dummy before using real glasses.
 
+For the first carry test, use a soft dummy the size of the folded frame.
+With the loop seated, press gently in the middle of each shield and along
+the exposed bends. Check for an imprint. Pass a folded cloth up the front
+to see if it catches the bar. Stop for contact, a loose panel or a loop
+that peels off without a deliberate pull.
+
 | Item | Print status | Files | What to check |
 | --- | --- | --- | --- |
-| Test pieces | No print reported | [Cradle](button_trial.step) and [sheet](loop_trial.step) | Button effort, sliding fit, set and return |
-| Whole object | No print reported | [Cradle](sunglasses_wrap.step) and [lining](wrap_lining.step) | Closed retention, hand access, wear and protection |
+| Test pieces | Unprinted | [Cradle](button_trial.step) and [sheet](loop_trial.step) | Button effort, sliding fit, set and return |
+| Whole object | Unprinted | [Cradle](sunglasses_wrap.step) and [lining](wrap_lining.step) | Closed retention, hand access, wear and protection |
 
 Design, checks and renders by OpenAI GPT-6 in Codex Cloud. Reasoning effort unavailable.

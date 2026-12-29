@@ -99,12 +99,17 @@ the trial. Check it empty and then with a soft dummy before risking lenses.
 Watch for pad lift, roof sag, pinching and opening in a bag. Support the well
 throughout. Lifting by the open roof can lever the last 10 mm of track apart.
 
+For the first carry test, use a soft dummy as high as the folded frame.
+Close the roof and press gently on its centre. Check for an imprint on
+the dummy. Rub the grooved edge against a folded cloth in both directions.
+Both tips should stay seated. Stop for contact, an open catch or loose lining.
+
 [Reopened files and slice receipts](beds.json) · [What the toolpaths show](notes/printing.md)
 · [Check STEP, stops and lining](fit.py)
 
 | Item | Print status | Files | What to check |
 | --- | --- | --- | --- |
-| Test pieces | No print reported | [Runner trial](runner_trial.step) | Effort, retention and spring return |
-| Whole object | No print reported | [Case](sunglasses_slide.step) and [lining](slide_lining.step) | Fit, wear, carrying and real access |
+| Test pieces | Unprinted | [Runner trial](runner_trial.step) | Effort, retention and spring return |
+| Whole object | Unprinted | [Case](sunglasses_slide.step) and [lining](slide_lining.step) | Fit, wear, carrying and real access |
 
 Design, checks and renders by OpenAI GPT-6 in Codex Cloud. Reasoning effort unavailable.

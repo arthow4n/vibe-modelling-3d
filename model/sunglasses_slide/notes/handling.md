@@ -141,12 +141,25 @@ and a fresh output directory. The six cases and their input hashes are in
 The [handling page](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide)
 and both assembly players were exercised in Chromium at 1400 × 875 and
 390 × 844 CSS pixels. Play all, Inspect step, Mark and two numbered Draw
-notes with copy and replay worked on both assemblies. Export at 2× produced
-captioned silent H.264 video at 24 fps, 1280 × 720 for the slide (523 frames)
-and 720 × 1280 for the wrap (603 frames). This was browser emulation on
-a computer. Actual phone hardware and playback speed remain untested.
+notes with copy and replay worked on both assemblies. The generated workshop
+links reached the same checked positions at both sizes, including the
+blocked entries. Without WebGL, the mobile layout stepped through selected
+CAD stills for both assemblies. With scripts disabled the handling page
+still offered the images and three trial files.
+
+The Video control saved four silent H.264 files at 24 fps. Sampled frames
+showed the step captions and the slide’s rigid check warning. These are
+browser tests on a computer. Physical phone hardware remains untested.
+
+| MP4 export | Landscape · 1280 × 720 | Portrait · 720 × 1280 |
+| --- | --- | --- |
+| Slide | 2× · 523 frames | 1.5× · 697 frames |
+| Wrap | 1.5× · 804 frames | 2× · 603 frames |
 
 The [grips](../../../docs/objects/sunglasses-grips.mjs) adapt the
-[earlier hand poses](../../../docs/objects/sunglasses-hands.mjs) using
-[MyoArm joint geometry](../../../docs/objects/myosim-license.txt) and
-[WebXR hand surfaces](../../../docs/objects/webxr-license.txt).
+[earlier hand poses](../../../docs/objects/sunglasses-hands.mjs). The
+[MyoArm model](../../../docs/objects/myohand.mjs) checks finger and wrist
+angles against the imported limits. The [outer hand](../../../docs/objects/webxr-hand.mjs)
+uses WebXR geometry. Both sources identify the upstream revisions.
+[MyoSim licence](../../../docs/objects/myosim-license.txt) ·
+[WebXR licence](../../../docs/objects/webxr-license.txt)
