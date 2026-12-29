@@ -1,0 +1,93 @@
+# A sunglasses case that unwraps at the front
+
+Catch the soft bar below the button and peel it towards you. Guide the
+narrow shield up, then let the roof stand behind the glasses. The low
+front leaves room for your thumb under the rim. Fold the roof back down,
+turn the front over and press the loop around the button to close.
+
+![The buttoned case and the same cover standing behind an example folded frame](notes/wrap.webp)
+
+[**Build it from five loose parts**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-1e417d8c4cae.html#play=all)
+· [**Inspect the rear slot**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-1e417d8c4cae.html#view=back&sample=9)
+
+**Start with the narrow trial if you want front access.** The soft sheet
+forms both bends and lines both shields. The rigid ends of the cradle support
+the shields when closed. The case measures **164 × 98.8 × 71.6 mm** closed
+and about 202 mm high with the sheet standing straight. It needs room above
+and in front as it opens. The [printed E](../sunglasses_shell/README.md)
+is still the proven choice. [What the glasses and print history require](../sunglasses_slide/notes/choice.md)
+
+The lined seat keeps 154.4 × 74.4 mm and 5.2 mm plan corners. There is
+60.2 mm between the floor and the centre of the roof. The inside of the
+bend leaves about 59.9 mm at either edge of that rectangle in the proposed
+fold. The shape the material takes after a day closed is unknown.
+
+![Empty lined cradle and the narrow trial with the same button and full folding length](notes/inside.webp)
+
+## Print one pair of beds
+
+| QIDI Q2C · one bed per row | STEP | STL | Source | OrcaSlicer estimate |
+| --- | --- | --- | --- | --- |
+| Trial cradle and shields · PETG | [STEP](button_trial.step) | [STL](button_trial.stl) | [Trial](button_trial.py) | 48.66 g · 1 h 49 |
+| Trial wrap · TPU 95A | [STEP](loop_trial.step) | [STL](loop_trial.stl) | [Trial](loop_trial.py) | 19.90 g · 3 h 05 |
+| Cradle and shields · PETG | [STEP](sunglasses_wrap.step) | [STL](sunglasses_wrap.stl) | [Layout](sunglasses_wrap.py) | 180.05 g · 4 h 28 |
+| Wrap and cup · TPU 95A | [STEP](wrap_lining.step) | [STL](wrap_lining.stl) | [Layout](wrap_lining.py) | 126.18 g · 19 h 30 |
+
+[Part geometry](wrap.py) · [Prescribed fold](roll.py) · [Assembly route](assembly_guide.py)
+· [File checks and settings](beds.json) · [Sections through the actual print paths](notes/printing.md)
+
+Centre in mm as supplied. Keep the grouped layouts. Use the
+[Q2C 0.4 mm nozzle and Generic PETG](../../.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/),
+0.20 mm layers, High Temp Plate and supports off. Match the actual surface
+and release layer.
+
+- **PETG** · [Panel preset](../sunglasses_shell/profiles/panels.json), four
+  Arachne walls, 31% rectilinear infill. Cradle upright, channels up on
+  both flat shields. Bed 80 °C, nozzle 245 °C then 250 °C.
+- **TPU** · [95A](../tpu_damping_box/profiles/tpu95a.json) with
+  [uniform L20](../tpu_damping_box/profiles/l20-uniform-process.json).
+  Two Classic walls, 100% infill, 9 mm³/s, 50% ironing flow. Keep the
+  sheet flat, ribs up, and the cup upright. Preserve the enclosed air.
+  Bed 35 °C, nozzle 230 °C.
+
+## Assemble it flat before folding
+
+1. Cool both prints. Remove brim and strings. Feel along the tracks for
+   snags. On the full case seat the cup low side forward, high ends flush
+   inside the cheeks. Use thin transfer adhesive under the floor, up to
+   0.20 mm. The trial omits the cup.
+2. Lay the sheet smooth side down. Slide the wide shield onto the two
+   widely spaced rows of ribs. Start both grooves at their open ends.
+   Feed the narrow shield onto the pair next to the pull loop. Keep the
+   sheet flat and centre both plates against the stops.
+3. Hold the cradle down. Stand the cover up with the shields outside and
+   the pull bar at the top. Feed the low sloping key along the rear slot.
+   The [other end is closed](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-1e417d8c4cae.html#view=back-trial&sample=7).
+   The trial has one continuous key per row. Each long row has three sections.
+4. Dry fit first. To keep the shields and rear strip from walking out
+   sideways, tack the flat margins at the open ends with thin transfer
+   adhesive. Allow 0.20 mm. Keep the tracks and the thin bends free.
+   Check for sideways movement after cycling.
+
+### What changes the decision
+
+Try the 46 mm strip first. Fold at the two thin bands, keeping the thick
+pads flat. Seat the loop over both ears of the button. Nudge the front
+shield up without touching the bar. The loop should hold. Now catch the
+sloped underside of the bar and peel outward. Guide the shields up. Keep
+your supporting thumb on the low wall and off the moving flap.
+
+Stop for a binding key, migrating shield, tearing, whitening, a button that
+slips free or a loop that needs a fingernail. Leave it closed overnight.
+Check its return before and after a few more cycles. The strip tests the
+actual loop, both bends and the reach around the case. Its narrow bands
+give less opening force and it has no end cheeks. Only a full print can
+settle how well the cover stays put, stands clear of the frame and resists
+pressure. Check it empty and with a soft dummy before using real glasses.
+
+| Item | Print status | Files | What to check |
+| --- | --- | --- | --- |
+| Test pieces | No print reported | [Cradle](button_trial.step) and [sheet](loop_trial.step) | Button effort, sliding fit, set and return |
+| Whole object | No print reported | [Cradle](sunglasses_wrap.step) and [lining](wrap_lining.step) | Closed retention, hand access, wear and protection |
+
+Design, checks and renders by OpenAI GPT-6 in Codex Cloud. Reasoning effort unavailable.
