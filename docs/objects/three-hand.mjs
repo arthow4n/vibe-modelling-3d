@@ -11,13 +11,14 @@ const middle=vertices.map((v,i)=>{
 
 // ext straightens the middle finger as it advances. curl flexes it to
 // take hold. Neither the skin nor the bones change scale. All joints are
-// in radians. head and tilt refer to the forearm, in degrees.
-export function reaching({x=0,y=0,z=0,head=0,tilt=2,ext=0,curl=0,bend=8,fan=0,spread=0,bank=0}={}){
-  const q=[0,0,0, .2,-.25+.15*spread,-.2,0,
-    .205-.11*ext-.045*fan,.143+.057*ext+.04*fan,.16,.06,
-    .32-.065*ext+.03*curl,.02,.07+.014*bend-.148*ext+.25*curl,
+// in radians in q. head and tilt set forearm orientation. wrist flexes
+// the hand relative to that forearm. The pose controls use degrees.
+export function reaching({x=0,y=0,z=0,head=0,tilt=2,wrist=0,ext=0,curl=0,bend=8,fan=0,spread=0,bank=0,thumb,open=0,index=0,ring=0}={}){
+  const q=[0,0,rad*wrist,...(thumb||[.2,-.25+.15*spread,-.2,0]),
+    .205-.11*ext-.045*fan-open*rad+index,.143+.057*ext+.04*fan,.16+.45*index,.06+.2*index,
+    .32-.065*ext+.03*curl-open*rad,.02,.07+.014*bend-.148*ext+.25*curl,
     .01+.011*bend-.098*ext+.17*curl,
-    .095-.06*ext-.04*fan,-.046-.006*ext-.035*fan,.10,.060,
+    .095-.06*ext-.04*fan-open*rad*.61+ring,-.046-.006*ext-.035*fan,.10+.45*ring,.060+.2*ring,
     0,-.055-.09*ext-.035*fan-.112*spread,.03,.015]
   const R=product(rotate([0,1,0],-rad*bank),
     product(rotate([0,0,1],Math.PI),rotate([1,0,0],rad*tilt)))

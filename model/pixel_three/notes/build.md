@@ -17,12 +17,12 @@ filament pins and any failed parts. There is no physical print report.
 
 | PETG job | Estimate | Filament | Separate automatic tree test |
 | --- | ---: | ---: | --- |
-| [All three trials](../compare.step) | 2 h 50 min 23 s | 93.90 g | Glide slots and Span sleeve |
-| [Bow trial](../bow_trial.step) | 50 min 04 s | 27.89 g | None |
-| [Glide trial](../glide_trial.step) | 1 h 03 min 06 s | 35.92 g | Support requested |
+| [All three trials](../compare.step) | 2 h 47 min 49 s | 91.55 g | Glide slots and Span sleeve |
+| [Bow trial](../bow_trial.step) | 48 min 44 s | 26.71 g | None |
+| [Glide trial](../glide_trial.step) | 1 h 01 min 48 s | 34.74 g | Support requested |
 | [Span trial](../span_trial.step) | 1 h 01 min 13 s | 30.17 g | Support requested |
-| [Bow grip](../bow.step) | 23 min 43 s | 10.95 g | None |
-| [Glide grip](../glide.step) | 29 min 20 s | 14.28 g | Support requested |
+| [Bow grip](../bow.step) | 23 min 23 s | 10.68 g | None |
+| [Glide grip](../glide.step) | 29 min 01 s | 14.01 g | Support requested |
 | [Span grip](../span.step) | 38 min 40 s | 16.58 g | Support requested |
 
 ## Where to look before threading the pins
@@ -82,7 +82,9 @@ sag, wear or the cause of the [earlier support failure](../../pixel_grip/feedbac
 
 The same PETG parts go in the full case. The smooth 0.40 mm shield covers
 the joint on the glass side. It provides a hard running surface under
-Span's feet and depends on continuous backing. It can trap grit. Clean
+Span's feet and depends on continuous backing. The bottoms of the
+two hoop wells also reach this two-layer sheet. Keep it supported
+during handling. A sharp bend here can leave a crease. It can trap grit. Clean
 both faces and the glass before closing. Reject a warped or sharp-edged
 sheet. Take the phone out over a tray. With no backing the parts can
 come out from the inside.
@@ -151,6 +153,7 @@ replacing the public data. [Interpret the tests and their limits](design.md).
 d=model/pixel_three
 node "$d/starts.mjs"
 node "$d/pickup.mjs" --write
+node "$d/room.mjs"
 node "$d/sensitivity.mjs"
 node "$d/play.mjs"
 node "$d/access.mjs"

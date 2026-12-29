@@ -52,6 +52,8 @@ export function slices(type,shot,picking){
   const skin={title:p.point?(p.steering?'Side contact while turning':'Through the middle finger contact'):
     'Through the fingertip before contact',box:[-32,-top,66,top+4].join(' '),
     mark:p.point?[0,-at[2]]:null,lines:vertical(parts,at,head,false,true)}
+  if(p.open!==undefined)return [skin,{title:'Across the hand at the USB end',
+    box:'-69 -62 137 77',lines:vertical(parts,[0,-80],0,true,true)}]
   if(!tunnel)return [skin,camCut]
   if(p.block)return [skin,{title:'Second contact across the outer link',
     box:'-22 -28 73 35',mark:[0,-p.block[2]],lines:vertical(parts,p.block,0,true,true)}]

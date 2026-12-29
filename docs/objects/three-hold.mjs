@@ -36,8 +36,8 @@ export function grip(type,progress=0,mirror=false,close={}){
 // radians, stopped just before each actual WebXR digit would cross a
 // printed triangle. Span's little finger closes at its PIP joint.
 export const closed={
-  bow:{7:.03930008,11:-.06371526,15:.05154586,19:.08782382},
-  glide:{7:.06490477,11:-.04255882,15:.05154586,19:.08782382},
+  bow:{7:.03930008,11:-.06371526,15:.05154586,19:.09479472},
+  glide:{7:.06490477,11:-.04255882,15:.05154586,19:.09479472},
   span:{7:-.12531788,9:.35,10:.1575,11:-.04635713,15:.0092870,17:.024,21:.10330957}
 }
 
@@ -46,5 +46,5 @@ export const closed={
 export function braced(type){
   if(type==='span')return closed[type]
   return {...closed[type],7:type==='bow'?-.01237888:.01762112,8:.05,9:.10,
-    19:-.27948322,21:.65,22:.325}
+    19:-.27171112,21:.65,22:.325}
 }

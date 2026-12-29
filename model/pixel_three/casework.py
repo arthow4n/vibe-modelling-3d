@@ -19,6 +19,8 @@ FLOAT = .16
 SHOULDER = FILM + RIM + FLOAT
 MOUTH = .24
 RADIAL = .30
+TROUGH = 51.
+CORNER = 5.75
 PIN = .875
 BORE = 1.075
 
@@ -94,8 +96,8 @@ def mask(seat, *, rigid):
     if seat.trough:
         # A separate, closed, backed floor lowers the incoming pad at USB.
         # It never cuts through the thrust shoulder around the small bearing.
-        cut = cut.union(rounded(44, -55.2, -28.7, -1, BACK+1, 8))
-        cut = cut.union(rounded(49, -57.6, -26.4, BACK-.57, BACK+1, 10.4))
+        cut = cut.union(rounded(TROUGH, -55.2, -28.7, -1, BACK+1, CORNER))
+        cut = cut.union(rounded(TROUGH+5, -57.6, -26.4, BACK-.57, BACK+1, CORNER+2.4))
     if seat.rest:
         cut = cut.union(bridge(seat, tool=True))
     return cut
@@ -120,13 +122,15 @@ def skin(seat):
     disk = disc(seat.flange-.45, 0, FILM)
     if not seat.trough:
         return disk
-    apron = rounded(48.3, -57.25, -26.75, 0, FILM, 10.05)
+    apron = rounded(TROUGH+4.3, -57.25, -26.75, 0, FILM, CORNER+2.05)
     # A thin tongue fixes the orientation of the ramp while the case is off.
     link = rounded(12, -41, -21, 0, FILM, 3)
-    floor = rounded(43.3, -54.85, -29.05, FILM-.1, 3.2, 7.65)
-    sweep = (cq.Workplane("YZ", origin=(-24, 0, 0))
-             .polyline([(-55.2,3.4),(-49.3,.80),(-34,.80),(-28.5,3.4),(-28.5,6),(-55.2,6)])
-             .close().extrude(48).edges("|X")
+    floor = rounded(TROUGH-.7, -54.85, -29.05, FILM-.1, 3.2, CORNER-.35)
+    # The glass-backed approach trough reaches the two-layer sheet.
+    # An extra 0.4 mm here made a flatter stroke press Glide shut.
+    sweep = (cq.Workplane("YZ", origin=(-TROUGH/2, 0, 0))
+             .polyline([(-55.2,3.4),(-49.3,FILM),(-32.45,FILM),(-28.5,3.4),(-28.5,6),(-55.2,6)])
+             .close().extrude(TROUGH).edges("|X")
              .filter(lambda e: e.Center().z < 1).fillet(4))
     return disk.union(link).union(apron).union(floor.cut(sweep))
 
@@ -145,7 +149,8 @@ def frame(seat, *, trial, blank=None):
             and abs(e.radius()-seat.land-MOUTH)<.001).chamfer(.23))
     if seat.trough:
         centre = 0 if trial else seat.y
-        sel = cq.selectors.BoxSelector((-23, centre-56, -.01), (23, centre-28, .01))
+        edge = TROUGH/2+1
+        sel = cq.selectors.BoxSelector((-edge, centre-56, -.01), (edge, centre-28, .01))
         body = body.edges(sel).chamfer(.75)
     return body
 

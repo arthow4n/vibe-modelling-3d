@@ -46,13 +46,13 @@ The movement is calculated for a chosen path with the phone stationary.
 Span shows why a touch by itself is insufficient. Compare [a second
 finger catching the link](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=span&path=drift&at=40)
 with [a 2.5 mm sideways correction](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=span&path=offset&at=40).
-At full reach, [curl under the sleeve](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=span&at=76)
+Once through, [curl under the sleeve](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=span&at=76)
 and look at the feet. One pair can back out.
 
 ## Start with one plate
 
 [compare.step](compare.step) carries **17 PETG parts** including three
-rigid test frames. The QIDI Q2C estimate is **93.90 g and 2 h 50 min**.
+rigid test frames. The QIDI Q2C estimate is **91.55 g and 2 h 48 min**.
 Keep the supplied layout together as a single object with multiple parts.
 The [STL](compare.stl) carries the same layout. Use the 270 × 270 mm bed,
 0.4 mm nozzle, 0.20 mm layers, four walls, 100% infill and supports off.

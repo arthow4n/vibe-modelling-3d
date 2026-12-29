@@ -11,10 +11,10 @@ import {designs} from './objects.mjs'
 // Two fixed strokes. Follow the flat back and descend into the lowered
 // lane before lifting. The arch approach clears the 0.15 mm entrance rim.
 // Include the fixed back itself. Do not pass through a high shoulder.
-export function stroke(type,{offset=0,gap=0,bend=8}={}){
+export function stroke(type,{offset=0,gap=0,bend=8,level=false}={}){
   const pts=type==='span'?[[-84,3.56],[-40,3.56],[-31,.41],[-16,.41]]:
-    [[-84,3.41],[-62,3.41],[-54,.81],[-41,.81]]
-  const path=pts.map(([y,z])=>[1.66+offset,y,z+gap])
+    [[-84,3.41],[-62,3.41],[-54,.41],[-41,.41]]
+  const path=pts.map(([y,z])=>[1.66+offset,y,level?pts[0][1]:z+gap])
   const base={bend}
   const look=path.slice(1).map((end,i)=>{
     const from=path[i],delta=subtract(end,from),dir=unit(delta)

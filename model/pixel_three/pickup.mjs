@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import {types} from '../../docs/objects/three-model.mjs'
 import {reaching} from '../../docs/objects/three-hand.mjs'
 import {check} from './audit.mjs'
-import {target} from './contact.mjs'
+import {surface,target} from './contact.mjs'
 import {scenarios,trace} from './traces.mjs'
 
 function validate(type,name,opts,density){
@@ -31,7 +31,11 @@ function validate(type,name,opts,density){
     const key=hit&&(hit.key??target(type))
     // Check the joint-dependent skin on each distinct posture.
     // Other headings reproduce the same skeleton rotated as a whole.
-    const anatomy=name==='sweep'||(name==='straight'||name==='skew')&&(i===0||i>=at)
+    const anatomy=name==='sweep'||['straight','skew','low','long'].includes(name)&&(i===0||i>=at)
+    if(!opts.long&&name!=='sweep'){
+      const bottom=Math.min(...surface(state).points.map(p=>p[2]))
+      assert(bottom>=-10,label+' beyond the plane of the screen lip at '+bottom)
+    }
     const gap=check(type,state,h,label,{name:key,hit,anatomy})
     if(hit){
       worst=Math.max(worst,gap)

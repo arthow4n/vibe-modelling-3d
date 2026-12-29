@@ -7,16 +7,16 @@ export const pages={case:'Case',pickup:'Pickup',cut:'Contact',joint:'Joints',hol
 export const picking=page=>page==='pickup'||page==='cut'
 export const label=type=>names[types.indexOf(type)]
 const contactLabels={
-  straight:'Straight from USB',diagonal:'Hand at +22°',other:'Hand at −22°',
+  straight:'Straight from USB',low:'Flatter hand',level:'Stay level with the back',diagonal:'Hand at +22°',other:'Hand at −22°',
   skew:'Swivel at +22°',opposite:'Swivel at −22°',ajar:'Partly raised',
   high:'Above the well · stops',crosswise:'Across 90° · stops',
   reverse:'Reversed · stops',sweep:'Reversed · turn and retry',
   skim:'Finger 0.6 mm higher',offset:'Hand 5 mm to the right'}
 const spanLabels={diagonal:'Hand and arch at 22°',skew:'Shoulder at +50° · turns',
-  opposite:'Shoulder at −50° · turns',reverse:'Reversed · opens',
+  opposite:'Shoulder at −50° · turns',reverse:'Reversed · opens',long:'Extra space · full travel',
   offset:'2.5 mm right · recentre',drift:'2.5 mm right · blocked'}
 const namesForHold={right:'Adjust · right hand',left:'Adjust · left hand',brace:'Four fingers braced',edge:'Index on sloping edge'}
-export const blocked=(v,path)=>path==='high'||path==='crosswise'||path==='reverse'&&v!=='span'
+export const blocked=(v,path)=>path==='high'||path==='crosswise'||path==='reverse'&&v!=='span'||path==='level'&&v!=='bow'
 export function menu(page,v,data){
   if(picking(page)){
     const o=v==='span'?{...contactLabels,...spanLabels}:contactLabels
@@ -38,7 +38,7 @@ export function controls(page,v,path,data){
     if(at===end)buttons.push(['Stop',at])
     else{
       buttons.push(['Touch',at],['Lift',at+(span?7:5)],['Under',at+(span?18:13)])
-      const through=span?poses.findIndex(p=>p.usb===spanLimit&&p.camera===spanLimit):-1
+      const through=span?poses.findIndex(p=>p.curl>0)-1:-1
       if(through>0&&through<end)buttons.push(['Through',through],['Curl',end])
       else buttons.push([path==='drift'?'Stop':'Through',end])
     }
@@ -84,11 +84,21 @@ function pickupText({v,at,path},p,touch){
       path==='ajar'?'This example assumes the partly open grip stays there until contact.':caution]
   }
   if(blocked(v,path))return ['The stroke stops here',path==='high'?
-    'The finger is '+(v==='bow'?'3':'1.5')+' mm higher. It meets the upper curve and pushes the grip closed.':
+    'The finger is '+(v==='bow'?'3.4':span?'1.5':'2')+' mm higher. It meets the upper curve and pushes the grip closed.':
+    path==='level'?'The finger skims across the well. This high contact presses the grip shut. Bow catches the same level approach in the model.':
     span?'The finger meets a shoulder. The sleeve receives no opening push.':
     'The finger hits the far slope of the well. It has not reached the loop. Try the separate turn and retry example.',
     'A straight low stroke fails in this orientation. A real hand could change course or turn the swivel.']
   const after=at-touch
+  if(path==='level'&&at<=touch+6)return ['Catch above the well',
+    'The pad stays level with the ordinary back. Bow reaches high enough to meet it above the hinge and start turning.',
+    'Try the same approach on Glide and Span. Both need the pad to follow the floor down.']
+  if(path==='long'&&after>=24)return ['Full travel needs room',
+    'The far feet reach their inner stops as the hand rolls. This path puts the thumb well beyond the screen plane alongside the case.',
+    'A leg can block this. The straight reach keeps the whole hand on the back side of the screen lip and lets the far feet stop earlier.']
+  if(path==='low'&&after<9)return ['Approach with a flatter hand',
+    'The fingers straighten a little at the knuckles. The hand rolls 5°. The same skin still supplies the contact.',
+    'The lower cut in Contact looks along the case from USB. The hand needs more space as the grip rises.']
   if(span){
     if(p.block)return ['A neighbouring finger hits the link',
       'The hand is 2.5 mm to the right. The middle finger drives the sleeve but another finger meets the outside arm. The reach stops here.',
@@ -98,7 +108,7 @@ function pickupText({v,at,path},p,touch){
       'This assumes free tracks. The finger still needs a secure purchase on the print. Try pulling towards USB as well as out from the back.']
     if((p.usb>0&&p.camera>0)||p.usb+p.camera>=spanLimit)return ['Lift as the finger passes through',
       'The first pair has reached its stop. The back of the finger lifts the sleeve and the far feet move in. The finger straightens to clear the opening.',
-      'A forward push alone can stall here. Try the final wrist angle on a backed sample.']
+      'A forward push alone can stall here. The drive on the far feet fades before their inner stops. Try this on a backed sample.']
     return [after?'Raise the arch':'Touch the outside of the sleeve',
       'The near feet can move towards the centre while the far feet stay out. The sleeve rises and moves away from the finger.',
       path==='diagonal'?'This diagonal keeps the hand aligned with the lane. Choose a 50° shoulder to see steering.':

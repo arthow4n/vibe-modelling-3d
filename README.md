@@ -28,7 +28,7 @@ reviews let you turn the parts and follow a mechanism through its motion.
 [Span](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=span) ·
 [Folded thickness](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare&look=side) ·
 [Try pickup](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=glide) ·
-[94 g PETG plate](model/pixel_three/compare.step) ·
+[92 g PETG plate](model/pixel_three/compare.step) ·
 [Print record, assembly and full cases](model/pixel_three/README.md)
 
 **Pixel 11 Pro XL case with a flat folding ring.** Slide a finger from the USB end onto a wide plate. The plate tips on a flat support and lifts both legs of the ring. See where the fingertip touches in the cutaway.

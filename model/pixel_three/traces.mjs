@@ -86,15 +86,16 @@ function obstruction(opts,density){
 }
 
 export function scenarios(type){
-  const both={straight:{},diagonal:{head:22,gap:.30},other:{head:-22,gap:.30},
+  const low={low:true},level={level:true,stalled:type!=='bow'}
+  const both={straight:{},low,level,diagonal:{head:22},other:{head:-22},
     skew:{angle:22},opposite:{angle:-22},ajar:{start:12},
-    high:{gap:type==='bow'?3:1.5,stalled:true},
+    high:{gap:type==='bow'?3.4:type==='glide'?2:1.5,stalled:true},
     crosswise:{angle:90,stalled:true},reverse:{angle:180,stalled:true}}
   const skim={gap:.6}
   if(type!=='span')return {...both,sweep:{angle:180,recover:true},skim,offset:{offset:5}}
-  return {straight:{hook:true},diagonal:{head:22,angle:22},skew:{steer:50},opposite:{steer:-50},
+  return {straight:{hook:true},low,level,diagonal:{head:22,angle:22},skew:{steer:50},opposite:{steer:-50},
     skim,offset:{offset:2.5,realign:true},drift:{offset:2.5,stop:true},ajar:{start:4},
-    high:both.high,crosswise:both.crosswise,reverse:{angle:180,hook:true}}
+    high:both.high,crosswise:both.crosswise,reverse:{angle:180,hook:true},long:{long:true,hook:true}}
 }
 
 export function trace(type,opts,density=1){

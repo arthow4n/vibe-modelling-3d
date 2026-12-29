@@ -19,16 +19,16 @@ Span can open from either end. All four designs below still need a print.
 | Swivel centre above USB end, mm | 58.4 | 64.2 | 64.2 | 63.4 |
 | Hinge offset from centre, mm | 6.7 | 1.4 | 2.4 to −1.2 | 0 fully open |
 | Nominal opening, mm | 24.7 × 23.18 | 25.2 × 24.1 | 25.2 × 23.1 | 23.2 × 20.83 |
-| Useful first push, 36 sampled turns | 7 | 8 | 8 | 4 |
+| Useful first push, 36 sampled turns | 7 | 9 | 8 | 4 |
 | Ideal initial lift per N, straight | 0.061 N | 0.171 N | 0.553 N | 0.176 N |
-| [PETG trial](build.md), min / g | 55 / 29.46 | 50 / 27.89 | 63 / 35.92 | 61 / 30.17 |
+| [PETG trial](build.md), min / g | 55 / 29.46 | 49 / 26.71 | 62 / 34.74 | 61 / 30.17 |
 | PETG pieces with frame, plus one pin | 6 | 4 | 5 | 8 |
 | 1.75 mm filament to cut | 58 mm | 42 mm | 42 mm | 47 mm, form heads |
 
 The camera guard reaches 14.90 mm on all four. The [bulk calculation](../access.mjs)
 counts pins, seats and inserts above the ordinary rear plane, omitting
 the camera. The complete new products excluding the phone occupy about
-45.76, 47.19 and 48.13 cm³ of solid material. The [old dial](../../pixel_grip/case.md)
+44.80, 46.23 and 48.13 cm³ of solid material. The [old dial](../../pixel_grip/case.md)
 was 24.1 mm thick at its lowest setting, with 5.11 cm³ above its case.
 The broad plate still has the lowest profile. Bow has the least raised
 material, concentrated in a hoop that could catch a pocket seam.
@@ -51,11 +51,11 @@ the leg and fabric. A free phone could move deeper instead.
 
 - **Bow** raises the rounded loop over a smooth lowered floor. Forward
   force above the pin and outward force below the rim both help turn it.
-  The leading skin moves 0.74 mm for the first 6° in the straight example.
+  The leading skin moves 0.76 mm for the first 6° in the straight example.
   There is no separate lift or release. The finger has to keep pushing up
   under the curve. Pressing vertically on top simply holds it closed.
 - **Glide** starts with both round heels touching their ramps. The first
-  1.89 mm of finger travel opens 6°. After 6.90 mm, the pin has moved
+  1.88 mm of finger travel opens 6°. After 6.88 mm, the pin has moved
   3.60 mm and the loop has risen 17.04°. The same skin continues under
   the loop to 95°. When a heel loses contact earlier the hinge can fold
   independently. The pin can also move back along the slot. The example
@@ -65,18 +65,19 @@ the leg and fabric. A free phone could move deeper instead.
   0.40 mm of foot travel raises the sleeve 1.29 mm. With one pair of
   feet at its inward stop the sleeve centre is 19.64 mm above glass.
   The finger straightens, lifts and passes through as the other feet
-  advance. At this point the tip leads the sleeve by 21.5 mm and the
-  wrist has rolled 9°. The sleeve has a small printing flat and may
-  slide on the skin or roll. The reach holds its angular position fixed.
+  advance. The hand rolls 4°. The drive on the far feet fades after
+  9.97 mm of travel. At that point the tip leads the sleeve by 18.43 mm.
+  The sleeve has a small printing flat and may slide on the skin or roll.
+  The reach holds its angular position fixed.
 
 On [curling under Span](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=span&at=76),
-the middle finger bends another 10° and 7° at the two smaller joints.
+the middle finger bends another 7.2° and 4.9° at the two smaller joints.
 The changed force direction can push the far feet back out. The
 calculation lets them retreat until the finger supplies almost no
 further drive along those tracks. The near feet stay at their stop.
-With free sliding, the sleeve drops from 23.58 to 21.82 mm above glass
-and shifts 4.64 mm towards the camera. The finger still reaches about
-16.9 mm beyond it. Rough tracks may hold it higher. A short reach that
+With free sliding, the sleeve drops from 22.56 to 20.52 mm above glass.
+Its offset towards the camera grows from 3.07 to 6.84 mm. The finger
+still reaches about 14.66 mm beyond it. Rough tracks may hold it higher. A short reach that
 stops halfway leaves much less purchase.
 
 These are inverse solutions. We prescribe the hand posture, the motion
@@ -96,6 +97,23 @@ middle finger and the driven part. Combined mesh distance stays below
 trajectory can vary by much more. No timing, drop catch or free motion
 is predicted.
 
+### Space for the rest of the hand
+
+Set the pocket opening level with USB. [Measure the hand](../room.mjs)
+from the ordinary case back, counting everything inside the pocket.
+At first touch the straight approach takes 32 mm on Bow and Glide and
+40 mm on Span. [Straighten the knuckles a little and roll the hand 5°](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=glide&path=low).
+Those figures fall to 29 and 37 mm. The lower section shows the fingers
+at the USB end. Continuing all the way through with the phone stationary
+takes 49–52 mm of space and up to 114 mm across the pocket mouth. Tight
+clothes can force the phone to come up with the hand or stop the reach.
+
+An earlier [full-travel path for Span](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=span&path=long&at=58&look=side)
+reaches 21.5 mm past the sleeve with a 9° roll. It puts the thumb and
+part of the illustrated arm alongside the case, up to 30 mm past the
+plane of the front lip. A leg can block this. The straight paths keep
+the whole hand on the back side of that plane and allow a shorter reach.
+
 ## Direction and pressure
 
 The [first-touch sweep](../starts.mjs) advances the whole hand without
@@ -106,13 +124,13 @@ will succeed.
 
 | Start | Broad plate | Bow | Glide | Span |
 | --- | --- | --- | --- | --- |
-| Pad 5 mm to either side, out of 36 | 6–7 | 7–8 | 6–8 | 1–4 |
-| Pad 1.2 mm higher, out of 36 | 7 | 7 | 4 | 4 |
-| Example failure straight on | +0.6 mm interrupts transfer | +3 mm closes | +1.5 mm closes | +1.5 mm closes |
+| Pad 5 mm to either side, out of 36 | 6–7 | 8–9 | 8 | 1–4 |
+| Pad 1.2 mm higher, out of 36 | 7 | 8 | 7 | 4 |
+| Example failure straight on | +0.6 mm interrupts transfer | +3.4 mm closes | +2 mm closes | +1.5 mm closes |
 | 90° across | Shoulder | Fixed slope | Fixed slope | Carrier |
 | Reversed | Shoulder | Fixed slope | Fixed slope | Opens the other way |
 
-The two hoops also accept a ±22° approach with a 0.3 mm higher pad,
+The two hoops also accept a ±22° approach down at the floor,
 a straight approach with the ring turned ±22°, and a 12° open start.
 Span accepts a 22° diagonal **aligned with its tunnel** and a start with
 one pair of feet 4 mm in. Partly open starts assume the grip stays
@@ -146,10 +164,20 @@ push spin the loop away.
 The [follow-through checks](../sensitivity.mjs) keep each swivel facing
 USB. The finger starts higher and returns to the original path over
 28° of opening or 6 mm of foot travel. At +0.6 mm the first ideal lift
-per N is 0.171, 0.509 and 0.176 N for Bow, Glide and Span. At +1.2 mm
-the three paths still reach full opening, but these forces fall to
-0.171, **0.027** and 0.065 N. Glide would need about 7.4 N to beat just
-0.2 N of cloth pressure in that higher start, even without friction.
+per N is 0.171, 0.553 and 0.176 N for Bow, Glide and Span. At +1.2 mm
+the finger still passes through in each case. The forces are 0.171,
+0.516 and 0.065 N.
+
+This result depends on the finger **following the floor**. The first
+44 mm wide opening left the pad on a side slope in a diagonal approach.
+On Glide a 1.2 mm gap above the old 0.8 mm floor gave just 0.027 N per N.
+Widening the opening to 51 mm and extending the low part down to the
+0.4 mm shield lets the pad reach the lower curve even when the hand is
+flatter. Keep it at the same absolute height and the advantage disappears.
+[Skim level across the ordinary back](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=glide&path=level)
+and both Glide and Span receive a closing push.
+[Bow can still open](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=bow&path=level)
+at this height. Its initial ideal lift falls to 0.137 N per N.
 
 The hoops reach 95° at both 5 mm offsets with the swivel held still.
 Span is tighter. At a fixed 5 mm offset the hand hits a link or the
