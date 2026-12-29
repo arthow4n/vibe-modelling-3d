@@ -10,6 +10,10 @@ export async function readModel(id) {
 
 export async function loadModel(id,read=readModel) {
   switch(id){
+    case 'squirrel':{
+      const [{squirrelReview},data]=await Promise.all([import('./squirrel.mjs'),read(id)])
+      return squirrelReview(data)
+    }
     case 'pixel-three':{
       const [{studies,size},mesh,ref,data]=await Promise.all([
         import('./three-scenes.mjs'),read(id),read('pixel-pocket'),read('three-reaches')])

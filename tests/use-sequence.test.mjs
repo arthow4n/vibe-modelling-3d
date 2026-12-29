@@ -28,6 +28,7 @@ test('a use guide plays native stops in either direction and cuts only after a h
 })
 
 const reviews=[
+  ['squirrel',['swing'],['swing remove refit']],
   ['pixel-three',['bow','glide','span'],['pickup brace hold']],
   ['pixel-pocket',['case'],['pickup hook hold fold']],
   ['pixel-grip',['case'],['scoop swivel remove lift refit']],
@@ -78,6 +79,22 @@ for(const [id,pages,orders] of reviews)test(id+' uses the review meshes for each
         assert.ok(changed,guide.name+' · '+step.id)
       }
     }
+  }
+  if(id==='squirrel'){
+    const [guide]=guides(model,'swing')
+    for(const mode of ['remove','refit']){
+      const clip=sequence(guide,mode)
+      const ticks=new Set()
+      for(let i=0;i<=clip.duration*100;i++)ticks.add(clip.sample(i/100).at)
+      assert.deepEqual([...ticks],Array.from({length:401},(_,i)=>i/100))
+    }
+    const lift=model.pose({page:'remove',at:1.5,detail:1})
+    assert.equal(lift.value,'40° left · 1.3 mm up')
+    assert.deepEqual(lift.parts[1].shift,[-30.6,0,7.6+1.3])
+    assert.deepEqual(locations(model.pose({page:'remove',at:4}).parts),
+      locations(model.pose({page:'refit',at:0}).parts))
+    assert.deepEqual(locations(model.pose({page:'refit',at:4}).parts),
+      locations(model.pose({page:'swing',at:0}).parts))
   }
   if(id==='sunglasses-carry'){
     assert.deepEqual(guides(model,'printed'),[])

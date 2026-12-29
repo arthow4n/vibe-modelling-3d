@@ -96,7 +96,7 @@ export function linkView({name,fragment,caption:describe,reset,ready,usage,usePl
     return adjusted
   }})
   const caption=()=>player?.caption()||describe()
-  function show(scene,params,keep=false) {
+  function show(scene,params,keep=false,immediate=false) {
     player?.leave()
     const eye=vector(params?.get('eye'))
     const camera=eye&&Math.abs(eye[1])<=1.571&&eye[2]>=.6&&eye[2]<=3?eye:null
@@ -110,7 +110,7 @@ export function linkView({name,fragment,caption:describe,reset,ready,usage,usePl
       return
     }
     canvas.setAttribute('aria-label',scene.alt+' Drag or use arrow keys to turn. Choose Mark to select a surface. Home resets the view.')
-    view.show(scene,{keepAngle:keep,camera})
+    view.show(scene,{keepAngle:keep,camera,immediate})
   }
   function hash(detail=false){
     return viewHash(player?.fragment()||fragment(),detail&&!canvas.hidden?view:null)

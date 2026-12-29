@@ -30,7 +30,10 @@ export function sequence(guide,only) {
     // Include both endpoints even in a short, fast video. Ease into and
     // out of the authored stops without changing the order of samples.
     const u=Math.max(0,Math.min(1,((time-start)/(end-start)-.12)/.73))
-    const at=Math.round(from+(to-from)*u*u*(3-2*u))
+    // Most sliders have integer stops. A joint path can also have a
+    // fixed number of native slider positions between consecutive stops.
+    const scale=step.scale??1
+    const at=Math.round((from+(to-from)*u*u*(3-2*u))*scale)/scale
     const state={...step.view,...view,[step.field]:at}
     return {index,step,caption,state,at,cue,notice:step.notice||guide.notice}
   }

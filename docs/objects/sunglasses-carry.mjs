@@ -107,7 +107,7 @@ function start(source) {
     for(const [button,state] of [['hands',hands],['arms',arms],['side',side],['plain',plain]]){
       $(button).setAttribute('aria-pressed',String(state))
     }
-    viewer.show({...scene,alt:action+'. '+description},params,keep)
+    viewer.show({...scene,alt:action+'. '+description},params,keep,playing)
   }
   function stop(){
     if(!playing)return

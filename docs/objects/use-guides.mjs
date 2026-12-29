@@ -182,6 +182,32 @@ function frontOpening() {
   ])
 }
 
+function tail() {
+  // Removal and refitting each follow a four-leg path, with 100 slider
+  // increments per leg. Only the free swing is measured in whole degrees.
+  const path=(page,title,cues)=>({...action(page,title,{page},0,cues),scale:100})
+  const post={detail:1}
+  return use('Squirrel · Removable tail',[
+    action('swing','Swing the tail',{page:'swing'},0,[
+      [-40,3,'Brace the body below the shoulders. Turn the tail gently to the squirrel’s right.'],
+      [40,4,'Swing to the left until the lug meets the end of the track. Stop there.'],
+      [0,2.5,'Turn back to centre. Pick the squirrel up by the body.']
+    ]),
+    path('remove','Take the tail off',[
+      [1,3.5,'Looking from above, turn counterclockwise to the squirrel’s left stop.'],
+      [2,3.5,'Hold the tail at the stop. Lift 2.6 mm to clear the end of the track.',post],
+      [3,4,'Keep the gap open. Turn another 50° counterclockwise to line the slot up with the lug.'],
+      [4,3.5,'Lift straight up. Keep hold of both pieces until the tail clears the post.']
+    ]),
+    path('refit','Put the tail back',[
+      [1,4,'Point the curl to the squirrel’s left. Lower the wide slot over the lug. Leave a 2.6 mm gap.'],
+      [2,4,'Keep the gap open and turn clockwise about 54° until the tail starts to drop.'],
+      [3,3,'Let the tail settle onto the flat seat.',post],
+      [4,4,'Turn back to centre. Check the catch with a gentle lift over a soft surface.']
+    ])
+  ],'Unprinted prototype · Try the joint first')
+}
+
 function stand(brush) {
   return use('Travel stand · '+(brush?'Toothbrush':'Toothpaste'),[
     action('open','Release the cover',{page:'open'},-20,[
@@ -204,6 +230,7 @@ function stand(brush) {
 export function guides(source,page,params,options=params) {
   const left=options?.get('hand')==='left'
   switch(source.id){
+    case 'squirrel':return [tail()]
     case 'pixel-three':return [withPhotoHand(pocketGrip(params.get('v'),source.data),
       left||page==='hold'&&params.get('path')==='left',{path:'left'})]
     case 'pixel-pocket':return [withPhotoHand(broadPlate(source.last),

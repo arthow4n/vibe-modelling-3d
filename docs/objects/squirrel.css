@@ -1,0 +1,63 @@
+:root{--panel:#f1eee7;--body:#945438;--tail:#da963d;--accent:#205b4a;--ink:#282e2b}
+.scene{background:radial-gradient(ellipse at 50% 35%,#fcfaf6,#ece9e1)}
+.intro small{letter-spacing:.08em}
+.intro p{max-width:46ch}
+#controls:not([hidden]){margin:0}
+.guide nav{margin:21px 0 16px}
+#position{white-space:nowrap}
+#move{margin:0;display:block}
+.ticks{display:flex;justify-content:space-between;gap:2px}
+.ticks button{font-size:.83rem;font-weight:570;min-height:34px;padding:3px 6px;color:var(--accent);background:transparent;border:1px solid transparent}
+.ticks button:hover{border-color:var(--line)}
+.actions{margin:10px 0;gap:9px;align-items:center}
+#play{background:var(--accent);color:white;border-color:var(--accent);min-width:113px}
+.width{margin:0 0 0 3px;align-items:center;gap:5px}
+.width input{margin:0;accent-color:var(--accent)}
+#cue{min-height:2.97em;font-weight:515;margin:12px 0 16px}
+#window{background:var(--panel);border-radius:15px;display:grid;grid-template-columns:minmax(126px,37%) 1fr;gap:15px;align-items:center;padding:12px 18px 12px 13px}
+#window svg{width:100%;max-height:159px;display:block;overflow:hidden}
+#root,.key span:first-child:before{fill:var(--body);background:var(--body)}
+#socket,.key span:last-child:before{fill:var(--tail);background:var(--tail)}
+#window figcaption{color:var(--sub);font-size:.92rem;text-align:left;padding:0}
+#window h3{color:var(--ink);margin-bottom:7px}
+.key{display:flex;gap:15px;margin-top:9px;color:var(--ink);font-weight:580;font-size:.85rem}
+.key span:before{content:"";display:inline-block;width:.81em;height:.81em;border-radius:50%;margin-right:5px}
+#evidence{margin-top:40px;margin-bottom:44px}
+#evidence .sequence img{aspect-ratio:1.19;object-fit:cover}
+#evidence figcaption{padding:15px 18px 20px;font-size:.96rem;text-align:left}
+#evidence a{display:inline-block;font-weight:660;margin-bottom:6px}
+.print>p{max-width:74ch}
+.jobs h3{font-variant-numeric:tabular-nums}
+footer{margin-top:38px}
+@media(max-width:850px){
+  .tools{bottom:auto;top:7px;flex-direction:column;align-items:flex-end}
+  .tools button{padding:6px 9px}
+  .guide nav{margin:0 0 10px}
+  .guide #controls:not([hidden]){margin:7px 0 0}
+  #cue{margin-top:8px;min-height:0}
+  .actions button{flex-grow:1}
+  .width{min-height:42px;font-size:.84rem}
+  #window{grid-template-columns:35% 1fr;gap:11px;padding:12px}
+  #window figcaption{font-size:.86rem}
+  #window svg{max-height:139px}
+  #window h3{font-size:1.05rem}
+  #hint{font-size:0}
+  #hint:before{content:"Drag to turn";font-size:.78rem}
+  #evidence{margin:29px 0;padding-top:24px}
+  #evidence .sequence{grid-template-columns:1fr;gap:12px}
+  #evidence figure{display:grid;grid-template-columns:35% 1fr;align-items:center}
+  #evidence .sequence img{aspect-ratio:auto;height:100%;max-height:172px}
+  #evidence figcaption{padding:12px;font-size:.89rem}
+  .stage:has(canvas[hidden]) #hint{font-size:.8rem}
+  .stage:has(canvas[hidden]) #hint:before{content:none}
+}
+@media(max-width:410px){
+  .actions{gap:5px}
+  #play{min-width:0}
+  .actions button{padding-inline:8px}
+  #hint{display:none}
+  .stage:has(canvas[hidden]) #hint{display:block}
+  .ticks button{padding-inline:3px;font-size:.8rem}
+  .status{font-size:.69rem;letter-spacing:0}
+  header{gap:5px;font-size:.83rem}
+}

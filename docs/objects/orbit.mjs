@@ -194,16 +194,17 @@ function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
       else poster.hidden=false
     } else draw()
   }
-  function show(view, {keepAngle=false, camera=null, playing=false}={}) {
+  function show(view, {keepAngle=false, camera=null, playing=false, immediate=playing}={}) {
     current=view
     parts=view.parts
-    if (playing) {
+    if (immediate) {
       // Draw on the calling animation tick. A second queued tick would
       // let the caption and picking buffer get ahead of the visible pose.
+      // Only the guide opts into a smaller buffer during continuous play.
       cancelAnimationFrame(request)
       awaitingStill=false
       if (!keepAngle) [azimuth,tilt,zoom]=camera||angleOf(current)
-      render(true)
+      render(playing)
     } else if (camera) {
       [azimuth,tilt,zoom]=camera
       draw()

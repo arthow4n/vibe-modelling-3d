@@ -56,6 +56,80 @@ test('product walkthroughs',{skip},async t=>{
     }
   })
 
+  await t.test('a slow playback tick shows the pose on the slider immediately',async t=>{
+    for(const [name,hash,run,slider] of [
+      ['sunglasses-carry','#slide&view=open&at=45','run','stroke'],
+      ['squirrel','#swing','play','move']
+    ]){
+      const tab=await visit(t,name,hash,phone)
+      await settle(tab)
+      const result=await tab.evaluate(async({run,slider})=>{
+        const play=document.getElementById(run),range=document.getElementById(slider)
+        const canvas=document.querySelector('canvas'),start=range.value
+        const before=canvas.toDataURL()
+        // Delay just the first tick. Observe the canvas in the very same
+        // frame, before a second animation callback can mask a stale pose.
+        const request=window.requestAnimationFrame.bind(window)
+        window.requestAnimationFrame=callback=>request(now=>callback(now+800))
+        try{play.click()}finally{window.requestAnimationFrame=request}
+        await new Promise(request)
+        const at=range.value,during=canvas.toDataURL()
+        play.click()
+        range.dispatchEvent(new Event('input',{bubbles:true}))
+        await new Promise(request)
+        return {advanced:at!==start,changed:during!==before,matches:during===canvas.toDataURL()}
+      },{run,slider})
+      assert.deepEqual(result,{advanced:true,changed:true,matches:true},name)
+    }
+  })
+
+  await t.test('a lifted squirrel tail keeps its exact slot and view on inspection',async t=>{
+    const tab=await visit(t,'squirrel','#swing',phone)
+    const parts=async()=>{
+      await settle(tab)
+      return tab.evaluate(async()=>{
+        const {lastPaint}=await import(new URL('../objects/orbit.mjs',location.href))
+        return lastPaint(document.querySelector('canvas')).parts.map(({name,mesh,shift})=>
+          [name,mesh.points[0],mesh.points.at(-1),shift])
+      })
+    }
+    const start=await parts()
+    assert.deepEqual(start.map(p=>p[0]),['Body','Tail'])
+    await tab.tap('#playUse')
+    await tab.locator('#usePlayer').waitFor()
+    assert.match(await tab.getAttribute('#useAssembly','href'),/squirrel-.*#play=all/)
+    assert.equal(await tab.innerText('#useToggle'),'Play')
+    await tab.tap('#useChapters button[value="remove"]')
+    await tab.locator('#useTime').fill('14.7')
+    const lifted=await parts()
+    const pose=new URLSearchParams(tab.url().split('#remove&')[1])
+    assert.equal(pose.get('detail'),'1')
+    const at=Number(pose.get('at'))
+    assert.ok(at>1&&at<2)
+    assert.deepEqual(lifted[0],start[0])
+    assert.notDeepEqual(lifted[1][1],start[1][1])
+    assert.ok(Math.abs(lifted[1][3][2]-7.6-2.6*(at-1))<1e-8)
+    await tab.tap('#inspectUse')
+    await tab.locator('#move').waitFor()
+    assert.equal(await tab.inputValue('#move'),String(at))
+    assert.equal(await tab.getAttribute('#detail','aria-pressed'),'true')
+    assert.deepEqual(await parts(),lifted)
+    await tab.tap('#reviewVideo')
+    await tab.locator('#createVideo:visible,#movieError:visible').waitFor()
+    if(await tab.isVisible('#movieError'))assert.match(await tab.innerText('#movieError'),/cannot create MP4/)
+    else assert.equal(await tab.inputValue('#movieScope'),'remove')
+    await tab.tap('#closeVideo')
+    await tab.tap('#playUse')
+    await tab.locator('#usePlayer').waitFor()
+    assert.equal(await tab.inputValue('#useTime'),'14.7')
+    assert.deepEqual(await parts(),lifted)
+    await tab.tap('#useChapters button[value="refit"]')
+    const free=await parts()
+    assert.equal(free[1][3][2],35.6)
+    await tab.locator('#useTime').fill(await tab.getAttribute('#useTime','max'))
+    assert.deepEqual(await parts(),start)
+  })
+
   await t.test('the chosen Pixel case, a marked moment and numbered feedback survive the trip to chat',async t=>{
     const tab=await visit(t,'pixel-three','#compare',phone)
     const tap=id=>tab.locator('#'+id).tap()

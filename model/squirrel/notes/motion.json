@@ -1,0 +1,38 @@
+{
+  "body": {
+    "mm3": 79635.77573258152,
+    "centre_mm": [
+      5.627925597069911,
+      -0.09268404468028361,
+      26.940033948963112
+    ]
+  },
+  "tail": {
+    "mm3": 56351.72302333337,
+    "centre_mm": [
+      6.393859202876498,
+      -0.03316913531238735,
+      49.71384970557297
+    ]
+  },
+  "back_clearance": {
+    "samples": 68,
+    "forward_shift_mm": 0.22,
+    "minimum_mm": 1.2403527363407985,
+    "turn_degrees": 0,
+    "lift_mm": 0
+  },
+  "joint": {
+    "distinct_clear_samples": 202,
+    "gap_at_transfer_mm": 0.21999999999999878,
+    "blocked_volume_mm3": {
+      "straight entry": 3.6638191640593964,
+      "pull at centre": 0.994397850639945,
+      "past left stop": 0.20627366914966538,
+      "past right stop": 0.6223912064059407,
+      "barely lifted": 0.042097341557678504,
+      "missed slot": 0.6223912064215015,
+      "turn instead of lifting out": 0.6223912064215016
+    }
+  }
+}
