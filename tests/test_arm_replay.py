@@ -7,7 +7,11 @@ import numpy as np
 import pytest
 
 from examples.fit.arm import NativeArm, Setup
-from examples.fit.check import replay
+from examples.fit.check import replay, review_tasks
+from examples.fit.coordination import Coordination, FLEXION
+from examples.fit.shoulders import separation
+from examples.fit.trajectory import task, under_load
+from model.dental_pods.turn import SETUP as POD_SETUP, study as original_pods
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,6 +53,49 @@ def test_joint_valid_arm_through_torso(native):
     gap, pair = native.replay(SETUP, h)
     assert gap < -10
     assert set(pair) == {'thorax_coll1', 'humerus_coll_r'}
+
+
+def test_two_real_cap_contacts_still_need_a_common_body(native):
+    old = original_pods()
+    # This is the unmodified hand-only action, even its regrip at 70.
+    for a, b in [(old['start'], old['end']), old['release']]:
+        required, available = separation(native, a, b)
+        assert required > available
+
+    # Keep both wrist targets AND all distal locations. Let the elbows
+    # and wrists articulate. The very same bound must admit this motion.
+    seed = np.deg2rad([45, 25, 25, 90, 0, 5, -3])
+    poses = []
+    for name in ['start', 'end']:
+        h, _ = old[name]
+        q = np.r_[seed, old['r']['q'][3:]]
+        frame = np.array(h['M'][1]).T
+        opts = dict(posture=seed, weights=np.ones(7), clearance=1.)
+        angles = native.fit_wrist(POD_SETUP, 'r', q, h['P'][1], frame, **opts)
+        with pytest.raises(ValueError, match='basis'):
+            native.fit_wrist(POD_SETUP, 'l', q, h['P'][1], frame, **opts)
+        new, = scene([['r', angles.tolist(), POD_SETUP.centre, POD_SETUP.yaw]])['hands']
+        assert native.replay(POD_SETUP, new)[0] > .99
+        np.testing.assert_allclose(new['P'][1:], h['P'][1:], rtol=0, atol=.0003)
+        poses.append((new, angles[4]))
+    required, available = separation(native, *poses)
+    assert required <= available
+
+
+def test_propose_only_unoccupied_finger_flexion():
+    prior = Coordination()
+    q = np.random.default_rng(27).uniform(0, 1, (3, 27))
+    cols = FLEXION[2:6]
+    changed = q.copy()
+    changed[:, cols] = 0
+    free = ['middle', 'ring']
+    proposed = prior.suggest(q, free)
+    np.testing.assert_allclose(proposed, prior.suggest(changed, free), atol=1e-12)
+    fixed = np.setdiff1d(np.arange(27), cols)
+    np.testing.assert_array_equal(proposed[:, fixed], q[:, fixed])
+    assert np.all(prior.score(proposed) < prior.score(q))
+    with pytest.raises(ValueError, match='free fingers'):
+        prior.suggest(q, ['thumb'])
 
 
 @pytest.mark.parametrize('side', ['l', 'r'])
@@ -112,6 +159,35 @@ def test_study_checks_every_limb_and_the_transition_between_legal_poses(native):
     rows[2]['hand'] = scene([['r', [0.] * 27, SETUP.centre, SETUP.yaw]])['hands'][0]
     with pytest.raises(ValueError, match='gap'):
         replay(rows, result, step)
+
+
+def test_connected_tasks_measure_loaded_posture_and_flag_discontinuities(tmp_path):
+    q = np.r_[np.deg2rad([67, 63, 65, 71, 30, 3, -10]), np.zeros(20)]
+    angles = [q.copy() for _ in range(5)]
+    for pose, value in zip(angles, [20, -3, 6, -5, -15], strict=True):
+        pose[6] = np.deg2rad(value)
+    hands = scene([['r', a.tolist(), SETUP.centre, SETUP.yaw] for a in angles])['hands']
+    rows = [dict(label='turn', at=i, hand=h) for i, h in enumerate(hands)]
+    loaded, = under_load(rows, [dict(acquire=1, release=3)])
+    assert loaded['peak'][2] == 6 and loaded['at'][2] == 2
+    with pytest.raises(ValueError, match='load endpoints'):
+        under_load(rows, [dict(acquire=1, release=5)])
+    rows.append(dict(label='leave', at=0, hand=hands[-1]))
+    labels = ['turn', 'leave']
+    assert task(rows, labels)['r']['flexion'] == [-15, 20]
+    record = tmp_path / 'comparison.md'
+    record.write_text('No warning')
+    alert = dict(at=3, flagged=2)
+    report = dict(tasks=[dict(record=record, actions=labels)],
+                  results=dict(turn=dict(native=dict(coordination=dict(r=alert))),
+                               leave=dict(native=dict(coordination=dict(r=dict(flagged=0))))))
+    with pytest.raises(ValueError, match='Review free fingers'):
+        review_tasks(rows, report)
+    record.write_text('turn r at 3 (2 flagged) — check the separate index during release')
+    review_tasks(rows, report)
+    rows[-1]['hand'] = hands[0]
+    with pytest.raises(ValueError, match='Disconnected'):
+        review_tasks(rows, report)
 
 
 def test_pose_must_use_declared_torso_and_geometry(native):

@@ -22,6 +22,7 @@ h1 {font-size:clamp(2rem,4vw,3.55rem)}
 .guide nav a,.modes button {font-size:.84rem;padding:9px 10px}
 #controls:not([hidden]) {margin:0 0 12px}
 #run {min-width:76px}
+#sequence {white-space:nowrap}
 .stroke input {flex:1;min-width:100px;margin:0}
 #controls label {margin-bottom:4px}
 .modes {margin-top:11px}
@@ -124,6 +125,7 @@ figcaption {font-size:.9rem;max-width:65ch;padding-left:0}
       <div class="stroke">
         <button id="run">Play</button>
         <input id="stroke" type="range" min="0" max="100" step="1" value="0">
+        <button id="sequence" title="Open, lift out, put back and close" aria-pressed="false">Play all</button>
       </div>
     </div>
     <div id="modes" class="modes" hidden>

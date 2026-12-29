@@ -41,7 +41,7 @@ async function explore(){
     const data=window.reviewPacket(parts)
     return hex(await crypto.subtle.digest('SHA-256',data))
   }
-  const queue=new Set(['']),found=[]
+  const queue=new Set(['']),found=[],runs=[],played=new Set()
   // A local fragment naming a section of the document (print files,
   // assembly notes, etc.) is not an interaction.
   function discover(){
@@ -49,7 +49,7 @@ async function explore(){
       if(a.hash&&!document.getElementById(a.hash.slice(1)))queue.add(a.hash)
     }
     for(const control of visible('button,select,input:not([type=range])')){
-      if(!['minus','plus','reset','mark','share','hands','arms','side','plain','run',
+      if(!['minus','plus','reset','mark','share','hands','arms','side','plain','run','sequence',
            'sketch','rear'].includes(control.id)&&!control.hasAttribute('data-at'))
         throw Error('Unexamined control '+control.outerHTML.slice(0,120))
     }
@@ -122,8 +122,53 @@ async function explore(){
       if(at===end||await capture()!==frames[at-start])throw Error('Playback differs at '+route+' '+at)
     }
     found.push({route,start,end,frames})
+    const [all]=visible('#sequence')
+    if(all&&!played.has(route)){
+      // Read both controls synchronously with each actual paint. By the
+      // next animation callback the slider may already be one tick ahead.
+      const frames=[]
+      function observe(){
+        const active=visible('nav a[aria-current="step"]')[0]?.hash
+        if(!active)throw Error('Missing current step during playback')
+        played.add(active)
+        frames.push({route:active,at:slider.valueAsNumber,scene:capture()})
+      }
+      canvas.addEventListener('orbitpaint',observe)
+      all.click()
+      const started=performance.now()
+      while(all.getAttribute('aria-pressed')==='true'){
+        if(performance.now()-started>180000)throw Error('Playback stalled on '+route)
+        await next()
+      }
+      await next() // The last pose is painted after the player stops.
+      canvas.removeEventListener('orbitpaint',observe)
+      if(!frames.length||!played.has(route))throw Error('Missing playback for '+route)
+      for(const row of frames)row.scene=await row.scene
+      runs.push(frames)
+    }
   }
-  return found
+  return {found,runs}
+}
+
+export function playback(routes,runs){
+  const byRoute=new Map(routes.map(r=>[r.route,r]))
+  return runs.map(run=>{
+    const order=[]
+    let prior,state
+    for(const {route,at,scene} of run){
+      if(route!==state?.route){
+        if(prior&&(prior.at!==state.end||prior.scene!==scene))
+          throw Error('Disconnected hand or object at '+route)
+        state=byRoute.get(route)
+        if(!state||at!==state.start||order.includes(route))throw Error('Unexpected start of '+route)
+        order.push(route)
+      }else if(at!==prior.at+1)throw Error('Skipped step at '+route+' '+at)
+      if(state.frames[at-state.start]!==scene)throw Error('Playback differs at '+route+' '+at)
+      prior={at,scene}
+    }
+    if(!prior||prior.at!==state.end)throw Error('Incomplete playback')
+    return order
+  })
 }
 
 export async function browserFrames(page){
@@ -148,9 +193,9 @@ export async function browserFrames(page){
       window.hasHand=mesh=>mesh.points.length>=vertices.length&&
         mesh.faces.slice(0,30).filter(f=>ids.has(key(f))).length>20
     })
-    const routes=await tab.evaluate(explore)
+    const {found:routes,runs}=await tab.evaluate(explore)
     if(errors.length)throw Error(errors.join('\n'))
-    return {routes,assets:[...assets].sort()}
+    return {routes,sequences:playback(routes,runs),assets:[...assets].sort()}
   }finally{
     await browser.close()
   }

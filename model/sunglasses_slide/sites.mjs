@@ -4,6 +4,8 @@ import {prepare,slideAt,wrapAt,travel,map} from '../../docs/objects/sunglasses-m
 import {support,push,close,pickup,peel,press} from '../../docs/objects/sunglasses-grips.mjs'
 import {rested} from '../../docs/objects/shades.mjs'
 import {forearm} from '../../docs/objects/palm.mjs'
+import {reach} from '../../docs/objects/myoarm.mjs'
+import {slideCentre} from '../../docs/objects/sunglasses-reaches.mjs'
 import {flexor} from '../../docs/objects/myohand.mjs'
 import {finger} from '../../examples/fit/action.mjs'
 import {meshIndex} from '../../examples/fit/hand-clearance.mjs'
@@ -13,6 +15,12 @@ import {dot,cross,subtract} from '../../docs/objects/solids.mjs'
 const rim=join(rested().filter(p=>p.name==='rim').map(p=>p.mesh))
 const digits=['thumb','index','middle','ring','little']
 const data={}
+// The previous high thumb against the flare, from slideRest at 0208aaf.
+// Same torso, roof, loads and right hand as the low hold.
+const high=[1.4766825,.35808811,.3375106,1.25661128,-1.14898142,.25220716,.19207271,
+  -.17766806,.78,.17141237,-.24085507,.00000165,.12073451,.74019594,.47199921,
+  .09066762,.03092254,.73976866,.27930818,.21149783,-.12584326,.25700853,.00122499,
+  .17955,-.2504416,.13337283,.00001176]
 // A deliberately restricted budget. Give no credit to a nail or to
 // unverified palm pressure. Count only the named distal pads.
 function near(h,mesh,names,spacing=.85) {
@@ -71,6 +79,11 @@ for(const kind of ['slide','wrap']){
     start:slide?near(push(0),m.cap,['thumb']):near(peel(0),m.face,['thumb']),
     edge:slide?near(push(travel),open,['thumb']):null,
     finish:slide?near(close(travel),open,['middle']):near(press(0),m.face,['index'])
+  }
+  if(slide&&process.argv[2]==='--compare'){
+    const upper=reach('l',high,slideCentre)
+    data.bearings=[3,1.5,.75].map(spacing=>({spacing,
+      high:near(upper,m.well,digits,spacing),low:near(support(kind),m.well,digits,spacing)}))
   }
 }
 console.log(JSON.stringify(data))

@@ -74,7 +74,24 @@ def check(kind, s):
               'gap',round(gap,2),*row)
 
 
+def compare_holds(s, samples):
+    """Keep identical right-hand input while varying left pad contact area."""
+    friction = [.25, .40, .60]
+    print('Supporting normals in N, friction .25, .40, .60. Same acting hand throughout.')
+    for site, state, y, z in [('start', 'shut', 10, -8), ('edge', 'open', 5, -1.75),
+                              ('finish', 'open', -5, -.25)]:
+        load, needed, _ = action(s[site], y, z, .9)
+        loads = [weight(*item) for item in s[state]] + [weight([0, -8, 32], .4), load]
+        for row in samples:
+            for name in ('high', 'low'):
+                for gap in (.26, .65, .90):
+                    values = ['slips' if mu < needed else support(row[name], loads, mu, gap)
+                              for mu in friction]
+                    print(site, name, row['spacing'], gap, *values)
+
+
 if __name__=='__main__':
-    data = json.loads(subprocess.check_output(['node',Path(__file__).with_name('sites.mjs')]))
+    data = json.loads(subprocess.check_output(['node',Path(__file__).with_name('sites.mjs'),'--compare']))
     for name in ('slide','wrap'):
         check(name,data[name])
+    compare_holds(data['slide'], data['bearings'])

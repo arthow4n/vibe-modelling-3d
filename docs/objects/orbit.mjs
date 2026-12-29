@@ -167,6 +167,7 @@ function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
     paints.set(canvas,{parts})
     poster.hidden=true
     onDraw?.()
+    canvas.dispatchEvent(new Event('orbitpaint'))
   }
   function draw() {
     awaitingStill=false

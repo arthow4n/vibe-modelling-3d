@@ -92,3 +92,25 @@ can fail under occlusion. These values motivate a closer grip and a
 release check. They set no human limit. See the [camera excerpts and
 licence](recordings/ATTRIBUTION.md). No source mesh or motion track is
 included here.
+
+## Between the slider settings
+
+Even the [first full-arm replay](https://github.com/arthow4n/vibe-modelling-3d/tree/0208aaf10fe147c0b0439402a6461f8696935463)
+missed two collisions. Each endpoint of closing steps 25–26 and 29–30
+passed. At 25.5 the little finger's distal ellipsoid crossed the visor
+by about 0.90 mm in the conservative bound. At 29.25 the **visible
+skin** crossed the loop in 14 triangle pairs. A single midpoint test at
+29.5 missed the latter. The [regression](../../../tests/refine.test.mjs)
+keeps the old angles with the actual case. The same screen rejects
+reaching straight through the upright shield and accepts a direct reach
+where the slide leaves space.
+
+The index still presses the bar. I changed how the free fingers bend
+and spread around it. On opening I relaxed the index into and out of
+its short job guiding the flank. Previously 28 opening steps and 22
+closing steps exceeded the [glove comparison threshold](../../../examples/fit/coordination.md).
+The largest scores in the updated paths are 6.16 and 6.62, below 6.76.
+The closing peak still occurs near the loop. Full finger independence,
+contact force and comfortable control at this height remain open.
+The [new samples](../../../examples/fit/refine.mjs) follow the same
+pose functions between ticks. They cannot prove continuous clearance.

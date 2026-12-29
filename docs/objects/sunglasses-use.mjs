@@ -1,7 +1,7 @@
 // The sampled handling check and the draggable poses use these same motions.
 // Distances in mm. There is no inferred spring speed or user hand size.
 import {clamp,slideAt,wrapAt,travel,angles} from './sunglasses-motion.mjs'
-import {support,push,close,pickup,peel,press,change} from './sunglasses-grips.mjs'
+import {support,push,close,pickup,peel,press,change,transfer} from './sunglasses-grips.mjs'
 import {forearm} from './palm.mjs'
 import {rested} from './shades.mjs'
 
@@ -12,6 +12,16 @@ const hand=(name,h,color)=>({name,mesh:forearm(h,'elbow'),color})
 const rest={}
 
 export const actions={open:26,take:55,return:35,close:71}
+
+// Retain the existing 0–100 fragment meanings. The extra samples connect
+// the released cover to the rim grip and the released rim to the cover.
+export function range(kind,step){
+  const wrap=kind==='wrap'
+  return {
+    start:step==='take'?(wrap?-60:-22):0,
+    end:step==='return'?(wrap?140:136):100
+  }
+}
 
 function stroke(slide,opening,at) {
   // Slow the slider near contact. Let the bar pass the ears of the
@@ -39,6 +49,15 @@ export function position(kind,step,at) {
   const slide=kind==='slide',end=slide?travel:1
   if(step==='open'||step==='close')return stroke(slide,step==='open',at)
   if(step==='take'||step==='return'){
+    if(at<0||at>100){
+      const {start,end:stop}=range(kind,step)
+      const taking=step==='take'
+      const rim=pickup(kind,1,52)
+      const right=taking?
+        transfer(kind,true,stroke(slide,true,100).right,rim,ratio(at,start,0)):
+        transfer(kind,false,rim,stroke(slide,false,0).right,ratio(at,100,stop))
+      return {t:end,lift:0,right,value:taking?'To the rim':'To the cover'}
+    }
     const p=step==='take'?at:100-at
     const lift=80*ratio(p,40,100),reach=52*ratio(p,28,0)
     const right=pickup(kind,ratio(p,40,28),lift+reach)

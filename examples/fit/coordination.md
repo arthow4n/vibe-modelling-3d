@@ -39,6 +39,35 @@ training covariance. It detects more disruptions and needs only the
 It can miss a strange but coordinated pose or discourage an intentional
 gesture like pointing. A strong constraint would discard real grips.
 
+## Propose a shape before testing it
+
+`Coordination().suggest(q, ['ring', 'little'])` holds the active fingers,
+arm, spread and distal bends fixed. It fills only the named MCP and PIP
+angles by minimising the same covariance cost. Use the result as a seed.
+Check the joint bounds and retest the skin, nails and nearby mechanism
+before using any of it. For example, some of the suggested bend of the
+wrap index helped on approach, but its active guide still needs a
+[separate fit on the flank](../../model/sunglasses_slide/action.mjs).
+
+How much does that help? Hide one finger at a time on the same two
+held-out people. Predict the two missing channels from the training
+mean, the adjacent finger or mean of the two neighbours, or the other
+three fingers together. The numbers are mean absolute errors in degrees
+over both channels, before collision checks.
+
+| Missing finger | Familiar, mean | Neighbours | Conditional | New, mean | Neighbours | Conditional |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Index | 15.42 | 9.30 | 6.99 | 11.98 | 10.24 | 7.11 |
+| Middle | 12.97 | 6.64 | 5.16 | 8.35 | 4.88 | 3.15 |
+| Ring | 16.27 | 6.57 | 5.65 | 13.06 | 4.97 | 5.19 |
+| Little | 15.10 | 9.74 | 6.98 | 11.68 | 8.47 | 5.24 |
+
+The conditional proposal improved on neighbours in seven comparisons.
+For the ring finger on the two new tasks the simpler estimate did
+slightly better. These measurements describe prediction of glove
+channels within the dataset. A finger reaching around a shield or
+holding a switch may need to move independently.
+
 ## What was measured
 
 [Reach&Grasp v1.0, IIT Dataverse](https://doi.org/10.48557/L6OWMM),

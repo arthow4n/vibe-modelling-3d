@@ -1,0 +1,96 @@
+{
+  "source": "https://huggingface.co/datasets/freddie007/GigaHands/tree/0908ac4be5688d8c5c881807348e872c3e67cba9",
+  "rights": "CC BY-NC 4.0",
+  "poses": {
+    "p036-tea": "4c1aa3029dd3dd65857023afca41de9da1e30f44acac36bf2ddde7e896a17e4a",
+    "p041-tea": "52e6e71ad000c9e3cbb1459881ba85623a7990251b28449dcb0806c0a55907b8",
+    "p050-tea": "7c674be63a8adb3421dc18b325869c5d44fd3fe00635fafc09d9135805bc4a6b"
+  },
+  "clips": [
+    {
+      "session": "p036-tea",
+      "sequence": 12,
+      "camera": "brics-odroid-009_cam1",
+      "member": "p036-tea/brics-odroid-009_cam1/brics-odroid-009_cam1_1727030478615533.mp4",
+      "offset": 620728832,
+      "size": 1209603,
+      "sha256": "977884caa928dd7b5a946987cb478f57c2a476ff9df4bd2c09433d78c2a2f48c",
+      "crop": [
+        0,
+        0,
+        560,
+        470
+      ],
+      "frames": [
+        48,
+        56,
+        104
+      ]
+    },
+    {
+      "session": "p036-tea",
+      "sequence": 12,
+      "camera": "brics-odroid-023_cam0",
+      "member": "p036-tea/brics-odroid-023_cam0/brics-odroid-023_cam0_1727030478630913.mp4",
+      "offset": 642313216,
+      "size": 1255968,
+      "sha256": "32966703077627da45f28725cf8a2e71894c043412840bd012e3aaab10851610",
+      "crop": [
+        370,
+        0,
+        740,
+        590
+      ],
+      "frames": [
+        32,
+        48,
+        56,
+        64,
+        100
+      ]
+    },
+    {
+      "session": "p041-tea",
+      "sequence": 13,
+      "camera": "brics-odroid-023_cam0",
+      "member": "p041-tea/brics-odroid-023_cam0/brics-odroid-023_cam0_1726960736050806.mp4",
+      "offset": 1285698048,
+      "size": 1278123,
+      "sha256": "ab3088c29b91588c6392668024d83e37b99a9ce84bca685a081623b7c82a6952",
+      "crop": [
+        260,
+        90,
+        740,
+        590
+      ],
+      "frames": [
+        32,
+        44,
+        52,
+        64,
+        112
+      ]
+    },
+    {
+      "session": "p050-tea",
+      "sequence": 12,
+      "camera": "brics-odroid-009_cam1",
+      "member": "p050-tea/brics-odroid-009_cam1/brics-odroid-009_cam1_1726242523351994.mp4",
+      "offset": 496267264,
+      "size": 1201070,
+      "sha256": "202b4bdcece4a0800412aed4421d98662bddb5b98afbf43041209ae8edc024d5",
+      "crop": [
+        0,
+        0,
+        560,
+        470
+      ],
+      "frames": [
+        32,
+        48,
+        56,
+        64
+      ]
+    }
+  ]
+}

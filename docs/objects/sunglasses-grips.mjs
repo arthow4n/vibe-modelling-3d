@@ -51,3 +51,23 @@ export function push(t,away=0,transfer=0){
 export const close=slide(pose.closeRows,pose.closeDigits,pose.closeAway)
 export const peel=wrap(pose.peelRows,pose.peelAway)
 export const press=wrap(pose.pressRows,pose.pressAway)
+
+// Keep both sides of a grip change in one body frame. The loop stands
+// above the glasses so the wrist comes forward before descending.
+const toRim=jointPath(pose.toRim),toLoop=jointPath(pose.toLoop)
+export function transfer(kind,taking,from,to,u){
+  if(u===0)return from
+  if(u===1)return to
+  const t=u*u*(3-2*u)
+  const q=mix(from.arm.q,to.arm.q,t)
+  if(kind==='wrap')q.splice(0,7,...(taking?toRim:toLoop)(t))
+  else if(!taking){
+    // The middle finger needs room beside the ring finger as it uncurls.
+    const spread=Math.sin(Math.PI*t)*Math.PI/180
+    q[12]+=2*spread
+    q[16]+=5*spread
+    q[20]-=4*spread
+    q[24]-=4*spread
+  }
+  return right(kind,q)
+}

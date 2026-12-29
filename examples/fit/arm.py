@@ -125,20 +125,39 @@ class NativeArm:
         hands must use the same new setup. Still check the complete scene
         and actual surface contacts at every displayed pose.
         """
-        delta, posture, weights = [np.asarray(v, dtype=float)
-                                   for v in (delta, posture, weights)]
-        if (delta.shape != (3,) or posture.shape != (7,) or weights.shape != (7,)
-                or not np.isfinite(np.r_[delta, posture, weights]).all()
-                or np.any(weights <= 0)):
-            raise ValueError('Specify translation, arm posture and positive weights')
+        delta = np.asarray(delta, dtype=float)
+        if delta.shape != (3,) or not np.isfinite(delta).all():
+            raise ValueError('Specify a finite translation')
         xyz, axes = self.pose(setup, side, q)
         wrist = self.model.body('lunate_r').id
-        target = xyz[wrist] + delta
-        basis = axes[wrist]
         if new_setup is not None:
             setup = new_setup
             if clearance is None:
                 raise ValueError('Specify body clearance when changing the setup')
+        return self.fit_wrist(setup, side, q, xyz[wrist] + delta, axes[wrist],
+                              posture=posture, weights=weights, clearance=clearance)
+
+    def fit_wrist(self, setup, side, q, target, basis, *, posture, weights, clearance):
+        """Fit the whole arm to a world lunate frame while retaining the digits.
+
+        Use this for turns and for recovering an old wrist-only grip. Supply
+        P[1] and the transpose of M[1] from myohand.mjs. The left basis
+        includes the reflection. q[:7] seeds a local solve. Prefer a nearby
+        branch by setting posture (radians) and seven positive weights.
+        Failure of one solve doesn't establish that a grip is impossible.
+        """
+        target, basis, posture, weights = [np.asarray(v, dtype=float)
+                                            for v in (target, basis, posture, weights)]
+        if (posture.shape != (7,) or weights.shape != (7,) or np.any(weights <= 0)
+                or not np.isfinite(np.r_[posture, weights]).all()):
+            raise ValueError('Specify arm posture and positive weights')
+        if (target.shape != (3,) or basis.shape != (3, 3)
+                or not np.isfinite(np.r_[target, basis.ravel()]).all()
+                or not np.allclose(basis.T @ basis, np.eye(3), atol=1e-6, rtol=0)
+                or np.linalg.det(basis) * np.linalg.det(setup.frame(side)) < 0):
+            raise ValueError('Expected wrist position and orthonormal basis for '+side)
+        self.pose(setup, side, q)
+        wrist = self.model.body('lunate_r').id
         if clearance is not None and not 0 <= clearance < 100:
             raise ValueError('Expected native body clearance in [0, 100) mm')
         frame = setup.frame(side)

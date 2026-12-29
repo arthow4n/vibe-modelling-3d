@@ -11,6 +11,7 @@ import numpy as np
 from examples.fit.arm import NativeArm, Setup
 from examples.fit.comparison import save_views
 from examples.fit.coordination import Coordination
+from examples.fit.trajectory import task, under_load
 
 
 def replay(limbs, results, step):
@@ -49,7 +50,8 @@ def replay(limbs, results, step):
                     q0, x0, prev = last[side]
                     delta = np.rad2deg(np.max(abs(q-q0)))
                     travel = np.max(np.linalg.norm(xyz-x0, axis=1))
-                    if at != prev+1 or delta > step['degrees'] or travel > step['mm']:
+                    if (not prev < at <= np.floor(prev)+1 or delta > step['degrees']
+                            or travel > step['mm']):
                         raise ValueError(f'{label} at {at}, {side} sampling jump '
                                          f'{delta:.3f} degrees or {travel:.3f} mm')
                     angle, distance = max(angle, delta), max(distance, travel)
@@ -61,6 +63,29 @@ def replay(limbs, results, step):
                                       flagged=sum(int(v > prior.limit) for _, v in values))
         result['native'] = dict(poses=len(rows), bodyGap=gap, degrees=float(angle),
                                 mm=float(distance), coordination=coordination)
+        if 'side' in result:
+            active = [r for r in rows if r['hand']['side'] == result['side']]
+            result['native']['loadedWrist'] = under_load(active, result.get('holds', [result]))
+
+
+def review_tasks(limbs, report):
+    """Atypical combinations require an explicit review, never a silent pass.
+
+    Keep the whole-action comparison with the checked recordings. A
+    measured exception cannot waive a collision, a jump or a lost contact.
+    """
+    for group in report['tasks']:
+        group['posture'] = task(limbs, group['actions'])
+        record = Path(group['record']).read_text()
+        for label in group['actions']:
+            scores = report['results'][label]['native']['coordination']
+            for side, score in scores.items():
+                if not score['flagged']:
+                    continue
+                key = f"{label} {side} at {score['at']} ({score['flagged']} flagged)"
+                if key not in record:
+                    raise ValueError(f'Review free fingers for {key} in {group["record"]}')
+                score['review'] = key
 
 
 def blobs(files):
@@ -74,6 +99,9 @@ def check(adapter, *, write):
     data = json.loads(subprocess.check_output(['node', 'examples/fit/review.mjs', adapter]))
     report = data['report']
     replay(data['limbs'], report['results'], report['step'])
+    review_tasks(data['limbs'], report)
+    for group in report['tasks']:
+        print(group['chosen'], group['posture'])
     output = Path('docs/checks') / (Path(report['page']).stem + '.json')
     for label, result in report['results'].items():
         print(label, {k: v for k, v in result.items() if k != 'views'})

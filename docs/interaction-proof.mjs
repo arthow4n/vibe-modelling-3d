@@ -62,7 +62,7 @@ export function inputs({page,adapter,assets,records},read,{sparse=false}={}) {
     if(sparse)paths.add(entry)
     else modules(entry,read,paths)
   }
-  for(const name of ['arm.py','check.py','comparison.py','coordination.py','coordination.json'])
+  for(const name of ['arm.py','check.py','trajectory.py','comparison.py','coordination.py','coordination.json'])
     paths.add('examples/fit/'+name)
   for(const file of [...assets,...records]){
     if(!/^(?:model|docs|examples)\//.test(file)||path.normalize(file)!==file)
@@ -90,7 +90,7 @@ export function checkActions(reviews) {
       if(legacy[path.basename(page,'.html')]===legacyKey(files,index))continue
       throw Error(page+' needs an interaction check. See examples/fit/motion.md')
     }
-    const {adapter,results,blobs,records,controls}=report
+    const {adapter,results,blobs,records,controls,tasks}=report
     const rerun='Run ./execute.py examples/fit/check.py '+adapter+' --write and stage the results'
     if(!records?.some(f=>f.endsWith('.md'))||!records.some(f=>f.endsWith('.webp'))||
        !Object.keys(results).length||!Object.values(results).every(r=>
@@ -100,9 +100,20 @@ export function checkActions(reviews) {
       new Set(Object.values(controls).map(c=>c.route)).size!==Object.keys(results).length||
       !Object.entries(results).every(([label,r])=>{
         const c=controls[label]
+        const count=c?.end-c?.start+1
         return c?.route.startsWith('#')&&Number.isInteger(c.start)&&Number.isInteger(c.end)&&
-          c.end-c.start+1===r.poses&&/^[a-f0-9]{64}$/.test(c.digest)
+          count>1&&r.refinement?.extra>=count-1&&count+r.refinement.extra===r.poses&&
+          r.refinement.maxSurfaceStep<=report.step?.surface&&/^[a-f0-9]{64}$/.test(c.digest)
       }))throw Error('Missing public control coverage for '+page+'. '+rerun)
+    const labels=tasks?.flatMap(t=>t.actions)
+    if(!labels||labels.length!==Object.keys(results).length||new Set(labels).size!==labels.length||
+       !tasks.every(t=>records.includes(t.record)&&t.chosen&&t.alternative&&t.chosen!==t.alternative&&
+         t.actions.length&&t.actions.every(k=>{
+           const r=results[k],n=r?.native
+           return t.posture?.[r?.side]?.wristMM>=0&&r.views.some(v=>v.record===t.record)&&
+             n.loadedWrist?.length===(r.holds?.length??1)&&
+             Object.values(n.coordination).every(s=>s.flagged===0||s.review)
+         })))throw Error('Incomplete task comparison for '+page+'. '+rerun)
     const required=inputs(report,staged,{sparse:true})
     for(const f of new Set([...required,...Object.keys(blobs)])){
       if(!index.has(f)||index.get(f)!==blobs?.[f])

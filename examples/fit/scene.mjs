@@ -4,6 +4,7 @@
 import {flesh,landmarks} from '../../docs/objects/palm.mjs'
 import {between,crossings,inspectSurface,selfClear} from './hand-clearance.mjs'
 import {attached,checkNeighbours,moved,reaction,trace,world} from './trace.mjs'
+import {refine} from './refine.mjs'
 
 // A small prop can fit completely inside a palm without crossing its
 // boundary. Probe one vertex of every connected component after the
@@ -93,7 +94,7 @@ export function inspectPose(label,parts,hands,neighbourGap){
 // A moving-hand review must go through the rendered scene and declare
 // its reaction at each frame. Retain the limbs for independent native
 // replay in check.py. An incomplete action cannot produce a summary.
-export function study(){
+export function study(step){
   const actions=new Map(),limbs=[]
   function action({actor,object,neighbourGap,support,followers=[],...spec}){
     const {label}=spec
@@ -103,20 +104,24 @@ export function study(){
     if(object===support.object||new Set(followers).size!==followers.length||
        followers.includes(object)||followers.includes(support.object))
       throw Error(label+' ambiguous motion ownership')
-    let previous
+    const sweep=spec.frame&&refine(spec,step)
+    let previous,last,side
     const changes=Object.fromEntries(followers.map(name=>[name,0]))
     let self=Infinity,other=null,clearance=Infinity
     actions.set(label,()=>{
       const result=check.finish()
       if(Object.values(changes).includes(0))throw Error(label+' missing follower motion')
       const digits=[...new Set([spec,...(spec.regrips??[])].flatMap(h=>h.pads.map(p=>p.digit)))]
-      return {...result,actor,object,digits,followers:changes,
+      return {...result,actor,side,object,digits,followers:changes,
+        ...(sweep&&{refinement:sweep.report()}),
         support:rest.finish(),self,other,clearance}
     })
-    return function sample({at,parts,hands}){
+    function sample({at,parts,hands}){
       const where=label+' at '+at
       const pose=inspectPose(where,parts,hands,neighbourGap)
       const {h,skin}=pose.actor(actor)
+      side??=h.side
+      if(side!==h.side)throw Error(where+' changed driving hand')
       const base=rest.sample(where,pose,hands,at)
       const {mesh,target}=pose.object(object)
       const hits=check.sample({at,h,skin,object:mesh,target,support:base})
@@ -140,7 +145,13 @@ export function study(){
       clearance=Math.min(clearance,pose.clearance)
       if(pose.other!==null)other=Math.min(other??Infinity,pose.other)
       for(const hand of Object.values(hands))limbs.push({label,at,hand})
+      spec.inspect?.(pose,at)
       return {pose,hits}
+    }
+    return frame=>{
+      if(last&&sweep)sweep.between(last,frame,sample)
+      last=frame
+      return sample(frame)
     }
   }
   function finish(){

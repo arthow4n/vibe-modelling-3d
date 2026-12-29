@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import test from 'node:test'
-import {bindControls,browserFrames,sceneId} from '../examples/fit/controls.mjs'
+import {bindControls,browserFrames,playback,sceneId} from '../examples/fit/controls.mjs'
+import {decisions} from '../examples/fit/review.mjs'
 import {partsFor,rules} from '../model/sunglasses_slide/action.mjs'
 import {actions,product} from '../docs/objects/sunglasses-use.mjs'
 
@@ -27,10 +28,44 @@ test('bind the adapter to visible controls, including hides, jumps and extra act
   assert.throws(()=>extra.finish(),/Unchecked public action #second/)
 })
 
+test('playback has to visit every position and keep the same hand at joins',()=>{
+  const routes=[{route:'#reach',start:-1,end:1,frames:['free','near','held']},
+    {route:'#lift',start:0,end:1,frames:['held','up']}]
+  const rows=routes.flatMap(({route,start,frames})=>frames.map((scene,i)=>({route,scene,at:start+i})))
+  assert.deepEqual(playback(routes,[rows]),[['#reach','#lift']])
+  assert.throws(()=>playback(routes,[rows.toSpliced(1,1)]),/Skipped/)
+  assert.throws(()=>playback(routes,[rows.slice(0,-1)]),/Incomplete/)
+  routes[1].frames[0]=rows[3].scene='other hand'
+  assert.throws(()=>playback(routes,[rows]),/Disconnected/)
+})
+
+test('strategy comparisons have to follow the actual order through release',()=>{
+  const controls={reach:{route:'#1'},lift:{route:'#2'}},sequences=[['#1','#2']]
+  const record='grip.md',views=[{record}],results={reach:{views},lift:{views}}
+  const task={actions:['reach','lift'],chosen:'Two hands',alternative:'One hand',record}
+  const run=(group,text='| Two hands | held |\n| One hand | blocked |')=>
+    decisions([group],controls,sequences,results,()=>text)
+  assert.deepEqual(run(task),[task])
+  assert.throws(()=>run({...task,actions:['lift','reach']}),/Compare two strategies/)
+  assert.throws(()=>run({...task,alternative:task.chosen}),/Compare two strategies/)
+  assert.throws(()=>run(task,'| Two hands | held |'),/Describe both/)
+  controls.reach.end=10
+  controls.lift.start=0
+  results.reach.release=7
+  results.lift.acquire=4
+  assert.throws(()=>run(task),/Compare the free hand/)
+  results.lift.views=[{at:2,record}]
+  assert.deepEqual(run(task),[task])
+  results.lift.views=[]
+  assert.throws(()=>run(task),/alongside the recordings/)
+})
+
 let skip=false
 try{createRequire(import.meta.url).resolve('playwright')}catch{skip='Needs Playwright'}
 test('the actual public controls paint exactly the surfaces exercised offline',{skip},async()=>{
-  const {routes,assets}=await browserFrames('docs/reviews/sunglasses-carry.html')
+  const {routes,assets,sequences}=await browserFrames('docs/reviews/sunglasses-carry.html')
+  assert.deepEqual(sequences.map(s=>s.join(' ')).sort(),['slide','wrap'].map(kind=>
+    Object.keys(actions).map(step=>'#'+kind+'&view='+step).join(' ')))
   // The printed comparator is fetched even though it has no active fingers.
   assert(assets.includes('docs/objects/sunglasses-e.json'))
   const check=bindControls(routes)

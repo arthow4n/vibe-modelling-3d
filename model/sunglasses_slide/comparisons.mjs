@@ -18,6 +18,14 @@ function glasses(kind,step,at,name,frame,eye,target,span){
   return view(kind+' '+step,at,kind+'-'+name,eye,target,span,footage+'#t='+frame/24,'F'+frame)
 }
 
+function transition(kind,taking){
+  const wrap=kind==='wrap'
+  const at=taking?(wrap?-30:-11):(wrap?120:118)
+  const eye=wrap?[-1,-.12,.27]:taking?[-.9,-1,.8]:[-.35,-1,.45]
+  return glasses(kind,taking?'take':'return',at,taking?'approach':'withdraw',
+    taking?64:450,eye,[20,12,wrap?136:83],wrap?430:374)
+}
+
 export const comparisons=[{
   record,source:tea,rights:'CC BY-NC 4.0',
   views:[
@@ -40,8 +48,10 @@ export const comparisons=[{
 },{
   record,source:'https://pixta.jp/footage/135821674',rights:'PIXTA preview',
   views:['wrap','slide'].flatMap(kind=>[
+    transition(kind,true),
     glasses(kind,'take',40,'pinch',72,[-1,-.33,1.13],[38,-14,68],152),
     glasses(kind,'return',60,'seat',447,[-.57,-1,1.71],[25,-9,59],248),
+    transition(kind,false),
     ...(kind==='wrap'?[glasses(kind,'close',70,'press',468,[-1,-.7,.26],[0,-34,24],194)]:[])
   ])
 },{
