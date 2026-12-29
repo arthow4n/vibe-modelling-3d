@@ -37,6 +37,12 @@ putting away. Who supports each piece when the hands move? A trick grip
 or an unwanted need for a countertop can [rule out a concept](model/sink_kit/README.md)
 immediately. A clear path alone says little about purchase or effort.
 
+For a grip that moves something, [follow the contact](examples/fit/motion.md)
+from a real example through the displayed motion. Name the driver and
+support of each phase. Check the right side of the finger, both arms and
+what happens on release. Deliberately break the grip and make sure the
+check fails. Keep rejected postures and the owner's physical evidence.
+
 For **every new model**, [show first assembly](cad_inspection/README.md#assembly-from-loose-parts)
 from the actual loose parts through each installation in order to the
 finished object. For a one-piece object, show how to set it up or load it.

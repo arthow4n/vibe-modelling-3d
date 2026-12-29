@@ -166,7 +166,39 @@ function inspectSurface(mesh) {
     moving.faces.forEach((f,i)=>visit(root,triangle(moving,f,i)))
     return hits
   }
-  return {near,bound,against}
+  // Nearest triangle pair, including edge/edge and vertices of either
+  // surface against the opposite face. No vertex sampling, no assumed
+  // contact when the radius is exhausted. Check penetration separately.
+  function closest(moving,limit=Infinity) {
+    if(!(limit>0))throw Error('Use a positive search distance')
+    let best=null,cut=limit
+    function outside(a,b) {
+      for(let j=0;j<3;j++)
+        if(a.lo[j]>b.hi[j]+cut||b.lo[j]>a.hi[j]+cut)return true
+      return false
+    }
+    function visit(node,a) {
+      if(outside(a,node))return
+      if(!node.list){
+        visit(node.left,a)
+        visit(node.right,a)
+        return
+      }
+      for(const b of node.list)if(!outside(a,b)){
+        for(const [s,t] of [[a,b],[b,a]])for(let k=0;k<3;k++){
+          const hit=segmentFace(s.corners[k],s.corners[(k+1)%3],...t.corners)
+          if(!Number.isFinite(hit.gap))throw Error('Invalid triangle geometry')
+          if(hit.gap>=cut)continue
+          cut=hit.gap
+          const [u,v]=s===a?[hit.u,hit.v]:[hit.v,hit.u]
+          best={gap:cut,u,v,i:a.id,j:b.id,from:unit(a.n),to:unit(b.n),target:b.ids}
+        }
+      }
+    }
+    moving.faces.forEach((f,i)=>visit(root,triangle(moving,f,i)))
+    return best
+  }
+  return {near,bound,against,closest}
 }
 
 // Same within-hand pair selection as the repository's native hand audit.

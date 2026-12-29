@@ -9,6 +9,9 @@ Show a cut through the tightest place as well as an outside view.
 · [Reproduce the two checks](../../model/sink_kit/hand-check.mjs)
 · [Slide the section](https://arthow4n.github.io/vibe-modelling-3d/reviews/sink-kit.html#palm)
 
+[Follow the contact through the action](motion.md) ·
+[How a clear wrap grip failed](../../model/sunglasses_wrap/notes/grip.md)
+
 ## Use the same hand for the picture and the check
 
 - [Place the joints](../../docs/objects/myohand.mjs) with

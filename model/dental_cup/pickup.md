@@ -11,6 +11,33 @@ estimated squeeze for a 1.35 N brush from about 25 N to 2 N at friction
 0.4. The earlier tube grip also cleared, but the fingers pushed obliquely
 across the taper. Reach down from above and hold the flats below the seal.
 
+## Does the hand move with the part?
+
+[Follow the press](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cup.html#open)
+before looking at the lifts. At the 13 integer positions through release,
+the thumb pad stays within 0.025 mm of the moving leaf. The two surfaces
+move into the press together. Tracking the same triangle points across
+one step gives at most 0.076 mm relative travel. Moving the thumb back
+5 mm at step six still clears the leaf but [fails the contact test](../../tests/action.test.mjs).
+
+The [same check](action.mjs) follows the cover from step 12 to 100 and
+the brush and tube from 0 to 125 mm. All stay seated through approach.
+The cover has a thumb opposite the ring finger. The brush and tube use
+the thumb and index. Across those 89, 126 and 126 positions respectively
+the maximum gaps are 0.239, 0.217 and 0.236 mm. The paired surface
+points travel together to numerical precision. On the brush their
+heights differ by 0.82 mm. Keep the 1 mm limit here to catch the
+staggered grip. The tapered tube has a different load path.
+
+These are checks of the [illustrated motion](../../docs/objects/dental-cup.mjs).
+Assume up to 0.05 mm local closure for the press and 0.30 mm on each
+lifting pad, both inside the wider band used for force estimates. The
+cup is held in air for opening and the tube. Check the little finger
+at the rear against the front thumb too, allowing up to 0.6 mm at the
+rear. Only the brush pickup assumes a counter. The separate views
+do not establish a continuous handover, reach from a common shoulder
+setup or an easy lift. Both prototype and trial remain unprinted.
+
 ## Can those fingers carry it?
 
 These are estimates with the hands in the review. The previous poses are

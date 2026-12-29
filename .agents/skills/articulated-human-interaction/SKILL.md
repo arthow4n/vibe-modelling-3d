@@ -5,6 +5,25 @@ description: Investigate articulated hand/arm contacts and sampled access paths 
 
 # Articulated human interaction
 
+## First watch a person do the job
+
+Use the [worked sequence](../../../examples/fit/motion.md). Before fitting
+a pose, record an observed action, the differences from this product and
+the points hidden from view. Include grip changes, work height, shoulder
+placement and the support needed at each step. If no comparable action
+can be found, label the proposed strategy unobserved. Try another one
+and leave the human choice open.
+
+Inspect the actual shared state from several directions without relying
+on the caption or the pose author's account. [The wrap](../../../model/sunglasses_wrap/notes/grip.md)
+passed clearance with the wrong side of a thumb and an unowned rise.
+Follow the named surfaces on **both ends** of every driven interval.
+Check approach, opposition, relative travel and release alongside collision
+and force. Include a negative control that still clears, such as a
+[missing press halfway through](../../../tests/action.test.mjs).
+A disagreement with a physical report or a visibly broken action reopens
+the grip even when every numerical check is green.
+
 ## Put the hands on the object before choosing a shape
 
 Start outside with the contents and surroundings. What does each hand do

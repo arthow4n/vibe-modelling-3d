@@ -2,6 +2,7 @@
 // Skin triangles catch palm and fingertip conflicts missed by the primitives.
 // The native sites and the full reference forearms are independent screens.
 import fs from 'node:fs'
+import {checkUse} from './action.mjs'
 import {grasp,pickup,scenes,stroke,unpack} from '../../docs/objects/dental-cup.mjs'
 import {flesh,forearm,landmarks} from '../../docs/objects/palm.mjs'
 import {between,crossings,encloses,inspectSurface,selfClear} from '../../examples/fit/hand-clearance.mjs'
@@ -96,3 +97,5 @@ for(const [task,frames] of cases){
   if(r.skinCrossings||r.selfCrossings||r.outsideLandmarks||r.selfGap<0||r.otherHandGap<0||
     r.negativeBounds.length||r.counterGap<0||r.padDistances?.some(p=>p.gap>.5))process.exitCode=1
 }
+
+console.log(JSON.stringify(checkUse(build)))

@@ -93,6 +93,12 @@ lean grows from about 2° to 12°. A permanent fold can also pull the cover
 forward. Check after a night closed. A narrow strip cannot settle whether
 the weighted full cover stays clear.
 
+**Correction to the original hand study.** The owner rejected the
+[wrap opening at 47°](../../sunglasses_wrap/notes/grip.md). The geometry
+below established clearance at sampled poses. It missed a rigid open
+grip, a rise with no guiding hand and a nail-side press on both designs.
+Keep the original load estimates conditional on their original contacts.
+
 ## Where the hands go
 
 [Take the frame from the slide](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=take&at=40)

@@ -6,6 +6,10 @@ For the owner's working design, use the [hinged case (E)](../sunglasses_case/not
 
 [Print the narrow trial](#print-one-pair-of-beds) · [Fit the shields](#assemble-it-flat-before-folding)
 
+**Grip under review.** The owner rejected the hand posture shown at
+47° of front bend. [See the failed grip and what the checks missed](notes/grip.md).
+Treat the following as the intended action.
+
 Hold the case above the table. Catch the soft bar from below and peel
 it towards you with a slight lift. Guide the narrow shield up, then let the roof
 stand behind the glasses. The low front leaves room for your thumb under

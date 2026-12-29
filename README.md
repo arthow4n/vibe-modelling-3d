@@ -109,14 +109,16 @@ has yet to be made. A trial checks only part of a design.
 [Push the band](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#wrap&do=band&at=3) ·
 [Pod trial · 27 g](model/dental_pods/README.md#try-the-joint) ·
 [Band trial · 39 g](model/dental_wrap/README.md#try-the-band) ·
-[Stand trial · 13 g](model/dental_cup/print.md#choose-a-plate)
+[Stand trial · 13 g](model/dental_cup/print.md#choose-a-plate) ·
+[Follow the press and lifts](model/dental_cup/pickup.md#does-the-hand-move-with-the-part)
 
-**Sliding and wraparound sunglasses cases.** The roof slides back. The soft wrap peels open at the front. Both keep the lined space of the printed hinged case.
+**Sliding and wraparound sunglasses cases.** The roof slides back. The soft wrap peels open at the front. Both keep the lined space of the printed hinged case. The first hand study missed a poor grip on the wrap and a nail-side press on both cases.
 [Try the sliding roof](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide) ·
 [Lift the glasses out](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=take&at=57) ·
 [Peel the wrap](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=open&at=30) ·
 [Runner trial · 56 g](model/sunglasses_slide/README.md#which-plate-to-print) ·
-[Wrap trial · 72 g](model/sunglasses_wrap/README.md#print-one-pair-of-beds)
+[Wrap trial · 72 g](model/sunglasses_wrap/README.md#print-one-pair-of-beds) ·
+[What the hand check missed](model/sunglasses_wrap/notes/grip.md)
 
 ### Open 3D reviews from a link
 
@@ -164,7 +166,7 @@ Open a title to turn the model or play an assembly. The links labelled
 
 | Sunglasses cases |
 | --- |
-| [Sunglasses cases · Slide and wrap](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide)<br>Two unprinted cases · Printed original for scale<br>Lift the glasses out and put them back. Check where the cover goes while your other hand holds the frame.<br>Stills · [Sliding roof](docs/images/sunglasses-carry/slide.webp) · [Lift out](docs/images/sunglasses-carry/lift.webp#slide&view=take&at=57) · [Peel](docs/images/sunglasses-carry/peel.webp#wrap&view=open&at=30) |
+| [Sunglasses cases · Slide and wrap](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide)<br>Two unprinted cases · Printed original for scale<br>Lift the glasses out and put them back. The cover path is prescribed. The opening grip is under review.<br>Stills · [Sliding roof](docs/images/sunglasses-carry/slide.webp) · [Lift out](docs/images/sunglasses-carry/lift.webp#slide&view=take&at=57) · [Peel](docs/images/sunglasses-carry/peel.webp#wrap&view=open&at=30) |
 | [Assemble the sliding sunglasses case](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-slide-52f583a6fcf2.html#play=all)<br>[Sliding roof](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide) · [Print 4 parts](model/sunglasses_slide/README.md#which-plate-to-print) · Unprinted<br>Seat both soft parts. Feed the roof from behind. The spring tips must flex at three points. Dropping it straight on blocks both tracks.<br>Stills · [Sliding roof](docs/images/sunglasses-carry/slide.webp#play=all) |
 | [Assemble the wraparound sunglasses case](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-3cdd938d2846.html#play=all)<br>[Wraparound case](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap) · [Print 5 parts](model/sunglasses_wrap/README.md#print-one-pair-of-beds) · Unprinted<br>Fit both shields to the flat sheet before feeding the rear key from the open end. Compare the blocked end.<br>Stills · [Peeling the wrap](docs/images/sunglasses-carry/peel.webp#play=all) |
 | [Slimmer sunglasses case hinges](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html)<br>Unprinted revision · 98.75 mm deep<br>The owner liked the printed case E but found the hinges bulky. The slim revision saves about 7 mm of depth in CAD. Both open flat.<br>Stills · [Proposed hinges](docs/images/sunglasses/e-new.webp) · [Original hinges](docs/images/sunglasses/e-old.webp#printed) · [Lined interior](docs/images/sunglasses/e-inside.webp#open) |
