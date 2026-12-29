@@ -84,7 +84,12 @@ then slide and lift. On a computer use Shift-drag and the wheel to navigate.
 **Explain marks** gives everything you just drew one numbered note.
 Your keyboard's dictation works here. Choose **New note** for a separate
 request, such as a feature to keep. Tap a number to add to that group.
-**Erase** removes whole strokes. **Undo** also restores a deleted note.
+
+Want to draw everything first? Choose **New note** then **Pick marks**.
+Tap the lines, points or arrows that belong together, then **Explain marks**.
+To move a line into an existing note, open that note and choose **Pick
+marks from other notes**. **Undo** reverses a move, an eraser sweep or a
+deleted note. The other numbers and colours stay the same.
 **Resume sketch** returns to the last drawing you edited on this page in
 this tab when session storage is available.
 

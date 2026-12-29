@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import test from 'node:test'
 import {deflateSync} from 'node:zlib'
-import {arrowHead,badges,completeStroke,historyFor,nearStroke,newNote,onPaper,simplify,transformView} from '../docs/sketch/ink.mjs'
+import {arrowHead,badges,closestMark,completeStroke,historyFor,moveMark,nearStroke,newNote,onPaper,simplify,transformView} from '../docs/sketch/ink.mjs'
 import {chatText,detailBox,plainText} from '../docs/sketch/sheet.mjs'
 import {decodeSketch,encodeSketch,linkWithInk,sketchCode} from '../docs/sketch/transfer.mjs'
 import {inkOnly,readPaste} from '../cad_inspection/read-sketch.mjs'
@@ -68,6 +68,20 @@ test('undo restores the note and its marks together, new work drops the redo bra
   assert.equal(h.value.notes[0].strokes[0],loop)
 })
 
+test('pick the closest stroke, keep its points and leave the other notes in place',()=>{
+  const top=completeStroke([[40,44],[60,44]],'pen',1)
+  const bottom=completeStroke([[40,52],[60,52]],'pen',1)
+  const state={notes:[{text:'Profile',strokes:[top,bottom]},newNote(),notes[1]],index:1}
+  assert.equal(closestMark(state.notes,[44,51],13),bottom)
+  assert.equal(closestMark(state.notes,[44,71],13),undefined)
+  const next=moveMark(state,bottom)
+  assert.deepEqual(next[0],{text:'Profile',strokes:[top]})
+  assert.equal(next[1].strokes[0],bottom)
+  assert.equal(next[2],notes[1])
+  assert.equal(state.notes[0].strokes.length,2)
+  assert.equal(moveMark({notes:next,index:1},bottom),next)
+})
+
 test('chat replay survives line breaks, Unicode and empty groups without renumbering',async()=>{
   const groups=[newNote(),...notes]
   const text=await chatText(source,groups)
@@ -122,6 +136,10 @@ test('visible mesh hits distinguish loop centre, arrow endpoints, line midpoint 
   assert.match(text,/Tail .* → Tip .*dial/)
   assert.doesNotMatch(text,/Dot .*over/)
   assert.match(text,/approximate/)
+  const long=plainText(inspect,[{text:'Motion',strokes:[line,line,line,line,arrow,dot]}])
+  assert.match(long,/Tail .* → Tip /)
+  assert.match(long,/Dot /)
+  assert.match(long,/\+2 more marks/)
 })
 
 test('marks on paired drawings keep the pane name without inventing a depth',()=>{

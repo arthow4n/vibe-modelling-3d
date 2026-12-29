@@ -15,13 +15,27 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
   root.innerHTML=editorUI()
   const $s=id=>root.getElementById(id)
   const paper=$s('paper'), panel=$s('panel'), words=$s('words')
-  const history=historyFor(notes,index)
+  const history=historyFor(notes,index??Math.max(0,notes.findIndex(used)))
   let currentTool='pen', timeout, previous
+  function showPick() {
+    const {index,notes}=history.value
+    const available=notes.some((n,i)=>i!==index && n.strokes.length)
+    const picking=currentTool==='pick'
+    $s('borrow').hidden=!available
+    $s('pick').hidden=!(picking || (available && !used(notes[index])))
+    $s('new').hidden=!$s('pick').hidden
+    $s('pick').setAttribute('aria-pressed',String(picking))
+    $s('pick').textContent=picking?'Done':'Pick marks'
+  }
   const activate=name=>{
     currentTool=name
+    clearToast()
     for (const id of ['pen','arrow','erase']) $s(id).setAttribute('aria-pressed',String(id===name))
+    showPick()
+    board.redraw()
   }
   for (const id of ['pen','arrow','erase']) $s(id).onclick=()=>activate(id)
+  $s('pick').onclick=()=>activate(currentTool==='pick'?'pen':'pick')
   $s('title').textContent=source.image?'Draw on view':'New idea'
   $s('subtitle').textContent=source.context[0] || 'Freehand sketch'
   $s('tip').textContent=(source.sample?'Draw or hold to aim':'Draw with one finger')+' · Pinch to zoom'
@@ -31,9 +45,13 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
   document.documentElement.style.overflow='hidden'
   dialog.showModal()
 
+  function clearToast() {
+    clearTimeout(timeout)
+    $s('toast').hidden=true
+  }
   function toast(message) {
     const status=$s('toast')
-    clearTimeout(timeout)
+    clearToast()
     status.textContent=message
     status.hidden=false
     timeout=setTimeout(()=>{status.hidden=true},3500)
@@ -41,7 +59,7 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
 
   function select(index) {
     history.select(index)
-    if (currentTool==='erase') activate('pen')
+    if (currentTool==='erase' || currentTool==='pick') activate('pen')
     refresh()
   }
   function commit(next,index) {
@@ -61,6 +79,7 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
   rowObserver.observe(tabs)
 
   function refresh(changed=false) {
+    clearToast()
     const {index,notes}=history.value
     const note=notes[index]
     const hex=colour(index).hex
@@ -71,9 +90,11 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
     $s('undo').disabled=!history.canUndo
     $s('redo').disabled=!history.canRedo
     $s('new').disabled=!used(note) || (notes.length>=maxNotes && notes.every(used))
+    showPick()
     $s('copy').disabled=$s('image').disabled=!notes.some(used)
     tabs.replaceChildren(...notes.map((n,i)=>{
       if (i===index) return active
+      if (!used(n)) return
       const b=document.createElement('button')
       b.style.setProperty('--colour',colour(i).hex)
       b.title='Note '+(i+1)+' · '+(n.text || colour(i).name)
@@ -84,14 +105,16 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
       b.append(num)
       b.onclick=()=>select(i)
       return b
-    }))
+    }).filter(Boolean))
     showActive()
     board.redraw()
     if (changed) onChange?.(history.value,toast)
   }
   function step(action) {
     if (board.busy) return
+    const {index}=history.value
     history[action]()
+    if (history.value.index!==index && currentTool==='pick') activate('pen')
     refresh(true)
   }
   $s('undo').onclick=()=>step('undo')
@@ -101,13 +124,13 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
     const {notes}=history.value
     activate('pen')
     const empty=notes.findIndex(n=>!used(n))
-    if (empty>=0) return select(empty)
+    if (empty>=0) return commit(notes,empty)
     commit([...notes,newNote()],notes.length)
   }
 
   function visiblePanel(type,title) {
     if (panel.hidden) previous=root.activeElement
-    $s('toast').hidden=true
+    clearToast()
     panel.hidden=false
     $s('dialogTitle').textContent=title
     $s('edit').hidden=$s('editNumber').hidden=type!=='edit'
@@ -140,22 +163,27 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
   words.oninput=showLimit
   $s('explain').onclick=()=>{
     if (board.busy) return
+    if (currentTool==='pick') activate('pen')
     const {index,notes}=history.value
     words.value=notes[index].text
     words.placeholder=source.image?'What should change or stay the same?':'What does this part do?'
-    $s('remove').querySelector('span').textContent=notes.length===1?'Start over':'Delete note'
+    $s('remove').querySelector('span').textContent=notes.some((n,i)=>i!==index && used(n))?'Delete note':'Start over'
     visiblePanel('edit','Note '+(index+1))
     showLimit()
     words.focus()
     words.setSelectionRange(words.value.length,words.value.length)
   }
   $s('edit').onsubmit=e=>{e.preventDefault();saveNote()}
+  $s('borrow').onclick=()=>{saveNote();activate('pick')}
   $s('remove').onclick=()=>{
     const {index,notes}=history.value
-    const next=notes.filter((_,i)=>i!==index)
-    commit(next.length?next:[newNote()],Math.max(0,index-1))
+    const next=notes.with(index,newNote())
+    const previous=next.findLastIndex((n,i)=>i<index && used(n))
+    const keep=previous===-1?next.findIndex(used):previous
+    if (keep===-1) commit([newNote()],0)
+    else commit(next,keep)
     dismiss()
-    toast(notes.length===1?'Sketch cleared · Undo to restore':'Note and marks removed · Undo to restore')
+    toast(keep===-1?'Sketch cleared · Undo to restore':'Note and marks removed · Undo to restore')
   }
   const done=()=>!$s('edit').hidden?saveNote():dismiss()
   $s('cancel').onclick=done
@@ -163,6 +191,7 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
 
   async function copy() {
     if (board.busy) return
+    clearToast()
     const {notes}=history.value
     let text
     try {
@@ -240,8 +269,9 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
   dialog.onkeydown=e=>{
     if (e.key==='Escape') {
       e.preventDefault()
-      if (panel.hidden) dialog.close()
-      else dismiss()
+      if (!panel.hidden) dismiss()
+      else if (currentTool==='pick') activate('pen')
+      else dialog.close()
     }
     if ((e.ctrlKey || e.metaKey) && !e.isComposing) {
       const key=e.key.toLowerCase()
@@ -253,7 +283,10 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
       }
     }
   }
-  dialog.oncancel=e=>{ if (!panel.hidden) { e.preventDefault(); done() } }
+  dialog.oncancel=e=>{
+    if (!panel.hidden) { e.preventDefault(); done() }
+    else if (currentTool==='pick') { e.preventDefault(); activate('pen') }
+  }
   $s('leave').onclick=()=>dialog.close()
 
   // Mobile keyboards often resize only the visual viewport.

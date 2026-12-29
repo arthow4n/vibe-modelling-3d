@@ -73,7 +73,12 @@ export function describeNote(note, index, box, sample, region) {
     const count=note.strokes.length
     hints.push((count===1?'1 mark':count+' marks')+' · '+loc)
   }
-  for (const stroke of note.strokes.slice(0,4)) {
+  // A deliberately placed point or arrow often comes after several
+  // outline strokes. Keep those anchors in the short text summary.
+  const strokes=note.strokes.length>4
+    ? [...note.strokes].sort((a,b)=>Number(a.tool==='pen')-Number(b.tool==='pen'))
+    : note.strokes
+  for (const stroke of strokes.slice(0,4)) {
     if (stroke.tool==='arrow') hints.push(arrowDirection(stroke))
     if (!sample && !region) continue
     const parts=probes(stroke).map(([label,point])=>{
@@ -90,7 +95,8 @@ export function describeNote(note, index, box, sample, region) {
     const line=parts.filter(Boolean).join(' → ')
     if (line && !details.includes(line)) details.push(line)
   }
-  if (sample && note.strokes.length>4) details.push('+'+(note.strokes.length-4)+' more marks')
+  if ((sample || details.length) && strokes.length>4)
+    details.push('+'+(strokes.length-4)+(strokes.length===5?' more mark':' more marks'))
   const label=(index+1)+'. '+name
   return {index,label,text:note.text.trim(),details:details.join(' / '),hint:hints.join(' · '),sampled}
 }

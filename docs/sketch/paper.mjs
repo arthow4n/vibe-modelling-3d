@@ -1,4 +1,4 @@
-import {badges, colour, completeStroke, distance, drawNotes, drawStroke, nearStroke, onPaper, transformView} from './ink.mjs'
+import {badges, closestMark, colour, completeStroke, distance, drawNotes, drawStroke, moveMark, nearStroke, onPaper, transformView} from './ink.mjs'
 import {boxFor, hitLabel} from './sheet.mjs'
 
 const midpoint=([p,q])=>[(p[0]+q[0])/2,(p[1]+q[1])/2]
@@ -34,6 +34,7 @@ function loupe(ctx,canvas,x,y,width,height,hex) {
 
 export function mountPaper({canvas,fit,source,history,tool,commit,select,tip,toast}) {
   const ctx=canvas.getContext('2d')
+  const prompt=tip.textContent
   const fingers=new Map()
   let view, width, height, normal=1, draft, pins=[], panning=false, request, moved=false, hold
   let fitInk=history.value.notes.some(n=>n.strokes.length), clipped=false
@@ -62,19 +63,22 @@ export function mountPaper({canvas,fit,source,history,tool,commit,select,tip,toa
     const {image,frame}=source
     if (image) ctx.drawImage(image,0,0,frame.width,frame.height)
     const radius=11.5/scale
-    const shown=draft?.erased || notes
+    const shown=draft?.erased || moveMark(history.value,draft?.picked)
     pins=badges(shown,radius,{x:-x/scale,y:-y/scale,width:width/scale,height:height/scale})
     drawNotes(ctx,shown,pins,radius)
-    if (draft && !draft.erased && !draft.aim) {
+    if (draft && !draft.erased && !draft.aim && draft.tool!=='pick') {
       drawStroke(ctx,{points:draft.points,width:3/scale,tool:draft.tool},colour(index).hex)
     }
     ctx.restore()
-    if (draft?.aim) {
+    if (draft?.aim || draft?.tool==='pick') {
       const [u,v]=draft.points[0]
       loupe(ctx,canvas,u*scale+x,v*scale+y,width,height,colour(index).hex)
     }
     fit.hidden=!moved && !clipped
-    tip.hidden=!!draft || moved || notes.some(n=>n.strokes.length)
+    const picking=tool()==='pick'
+    tip.hidden=!!draft || (!picking && (moved || notes.some(n=>n.strokes.length)))
+    tip.classList.toggle('picking',picking)
+    if (!tip.hidden) tip.textContent=picking?'Tap marks to move them to note '+(index+1):prompt
   }
 
   function redraw() {
@@ -125,8 +129,9 @@ export function mountPaper({canvas,fit,source,history,tool,commit,select,tip,toa
   function addPoint(e) {
     const point=onPaper(view,position(e)), previous=draft.points.at(-1)
     if (previous && distance(previous,point)*view.scale<.4) return
-    if (draft.aim) {
+    if (draft.aim || draft.tool==='pick') {
       draft.points=[point]
+      if (draft.tool==='pick') draft.picked=closestMark(history.value.notes,point,13/view.scale)
       redraw()
       return
     }
@@ -143,19 +148,27 @@ export function mountPaper({canvas,fit,source,history,tool,commit,select,tip,toa
   }
   function finish() {
     const {notes,index}=history.value
+    if (draft.tool==='pick') {
+      const next=moveMark(history.value,draft.picked)
+      if (next!==notes) commit(next)
+      else toast(draft.picked?'Already in this note':'Tap closer to a mark')
+      return
+    }
     if (draft.erased) {
       if (draft.erased.some((n,i)=>n.strokes.length!==notes[i].strokes.length)) commit(draft.erased)
       return
     }
     const stroke=completeStroke(draft.points,draft.tool,view.scale)
+    let message
     if (stroke.tool==='dot') {
       const i=pins.findIndex(pin=>pin && distance(pin.position,stroke.points[0])*view.scale<=17)
       if (i!==-1 && !draft.aim) return select(i)
       const hit=source.sample?.(...stroke.points[0])
-      if (hit) toast(hitLabel(hit))
-      else if (draft.aim) toast('No mesh at this point')
+      if (hit) message=hitLabel(hit)
+      else if (draft.aim) message='No mesh at this point'
     }
     commit(notes.map((n,i)=>i===index?{...n,strokes:[...n.strokes,stroke]}:n))
+    if (message) toast(message)
   }
   // Chromium can treat a fast pen lift as a fling and swallow the very
   // next tap on a tool. Cancel default touch handling on the paper only.

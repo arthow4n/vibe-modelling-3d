@@ -68,13 +68,43 @@ export function arrowHead({points,width}) {
   return [-.53,.53].map(t=>[x-size*Math.cos(angle+t), y-size*Math.sin(angle+t)])
 }
 
-export function nearStroke(point, stroke, radius) {
+function gapToStroke(point, stroke, stop=-Infinity) {
   const {points,tool,width}=stroke
-  if (distance(points[0], point)<=radius+width) return true
+  let gap=distance(points[0],point)-width*(tool==='dot'?1.55:.5)
   for (let i=1; i<points.length; i++) {
-    if (toSegment(point,points[i-1],points[i])<=radius+width/2) return true
+    if (gap<=stop) return gap
+    gap=Math.min(gap,toSegment(point,points[i-1],points[i])-width/2)
   }
-  return tool==='arrow' && arrowHead(stroke).some(p=>toSegment(point,points.at(-1),p)<=radius+width/2)
+  if (tool==='arrow') for (const p of arrowHead(stroke))
+    gap=Math.min(gap,toSegment(point,points.at(-1),p)-width/2)
+  return gap
+}
+
+export function nearStroke(point, stroke, radius) {
+  return gapToStroke(point,stroke,radius)<=radius
+}
+
+export function closestMark(notes,point,radius) {
+  let result
+  for (const note of notes) for (const stroke of note.strokes) {
+    const gap=gapToStroke(point,stroke)
+    if (gap<=radius) {
+      radius=gap
+      result=stroke
+    }
+  }
+  return result
+}
+
+// Keep the numbers and colours of the other notes stable. An empty slot
+// disappears from the toolbar and can be reused by the next new note.
+export function moveMark({notes,index},stroke) {
+  if (!stroke || notes[index].strokes.includes(stroke)) return notes
+  return notes.map((n,i)=>{
+    if (i===index) return {...n,strokes:[...n.strokes,stroke]}
+    if (n.strokes.includes(stroke)) return {...n,strokes:n.strokes.filter(s=>s!==stroke)}
+    return n
+  })
 }
 
 export function drawStroke(ctx, stroke, hex) {

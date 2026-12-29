@@ -61,6 +61,7 @@ button.plain{border:1px solid var(--rule);background:white}
   background:#ffffffec;box-shadow:0 2px 10px #173c3512;text-align:center;padding:8px 14px;
   width:max-content;max-width:94%;font-size:.87rem;font-weight:550;pointer-events:none;color:var(--small)}
 #tip{top:12px}
+#tip.picking{top:auto;bottom:10px;color:var(--colour)}
 #toast{bottom:9px;color:white;background:#143f3c;z-index:3}
 #fit{top:10px;left:auto;right:var(--pad);transform:none;pointer-events:auto;color:var(--teal)}
 #dock{padding:8px var(--pad) max(10px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--rule)}
@@ -75,6 +76,9 @@ button.plain{border:1px solid var(--rule);background:white}
 #noteText:empty:after{content:"Explain marks"}
 .number{display:grid;place-items:center;min-width:27px;height:27px;background:var(--colour);color:white;border-radius:50%;font-weight:710;font-size:.92rem}
 #new{color:var(--teal);flex-shrink:0;padding:0 6px}
+#pick{color:var(--teal);flex-shrink:0}
+#pick[aria-pressed=true]{color:white;background:var(--colour);min-width:88px}
+#borrow{width:100%;margin-top:5px;color:var(--teal)}
 .tools{padding-top:7px;justify-content:space-between;gap:3px}
 .tools button{flex-direction:column;gap:4px;flex:1;padding:6px 1px;min-height:52px;font-weight:600;font-size:.84rem}
 .tools button[aria-pressed=true]{background:#eef1f0;color:var(--teal)}
@@ -163,6 +167,7 @@ button.plain{border:1px solid var(--rule);background:white}
         <button id="explain"><span class="number" id="number"></span><span id="noteText"></span>${icon('pen')}</button>
       </div>
       <button id="new" aria-label="New note">${icon('plus')} <span>New note</span></button>
+      <button id="pick" hidden>Pick marks</button>
     </div>
     <div class="tools" role="group" aria-label="Drawing tools">
       ${['pen','arrow','erase','undo','redo','image'].map((name,i)=>
@@ -180,6 +185,7 @@ button.plain{border:1px solid var(--rule);background:white}
           <button type="button" class="danger" id="remove">${icon('clear')} <span></span></button>
           <button class="primary" type="submit">${icon('check')} Done</button>
         </div>
+        <button type="button" class="plain" id="borrow">Pick marks from other notes</button>
       </form>
       <div id="export" hidden>
         <button id="preview" title="Enlarge image" aria-pressed="false"></button>
