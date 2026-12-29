@@ -48,13 +48,13 @@ def bindings(segments=1):
       import {vertices,triangles} from './docs/objects/webxr-hand.mjs'
       import {skinPoint} from './docs/objects/palm.mjs'
       import {selfPairs} from './examples/fit/hand-clearance.mjs'
-      const points=vertices.map((_,i)=>skinPoint([i],[1]))
+      const points=vertices.map((_,i)=>skinPoint([i],[1],true))
       const count=Number(process.argv[1])
       // Sample each edge once regardless of winding. A long facet across
       // a rounded corner can cut into it while both vertices stay clear.
       if(count>1)for(const face of triangles)for(let j=0;j<3;j++){
         const a=face[j],b=face[(j+1)%3]
-        if(a<b)for(let i=1;i<count;i++)points.push(skinPoint([a,b],[1-i/count,i/count]))
+        if(a<b)for(let i=1;i<count;i++)points.push(skinPoint([a,b],[1-i/count,i/count],true))
       }
       console.log(JSON.stringify({points,selfPairs}))
     """

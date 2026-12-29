@@ -194,6 +194,9 @@ as the interactive view. Keep the test outside the viewer.
   subdivisions where motion exceeds the chosen limits. Put additional
   joint and obstacle checks in `spec.inspect(pose, at)` so they run on
   those poses too. Preserve the order of corresponding vertices.
+  Check relative travel over both the original slider interval and
+  each subdivision. Splitting a step should never buy more slip.
+  Apply that rule to any extra guide contact in `inspect` too.
   For `support` use `{object,level}` on a counter or
   `{object,actor,pads,opposition}` for a bracing hand. Both the stationary
   base and the reaction contacts are tested afresh. Set `followers` to
@@ -318,6 +321,20 @@ Declare which movements are prescribed, including any spring or gravity
 phase. Refine near a small margin. Report the sample spacing and a known
 miss. A distance check at isolated frames cannot establish continuous
 contact, real grip strength, comfort or dynamic stability.
+
+### When a secure grip might pinch
+
+Keep the same acting load and compare the reactions on two different
+grips. After checking the directions and total squeeze, give each
+eligible [object patch](contact.mjs) to one pad only. Pass its area to
+[`equilibrium`](../../physical_analysis/statics.py) in `areas_mm2` to
+minimise peak normal pressure while balancing moments. Vary allowable
+closure, friction, sampling and load. Test the direction of a hook or
+push independently. The [controls](../../tests/test_grip_pressure.py)
+include a load outside two pads and a hook that needs the slope beside
+its nearest contact. On the [sliding roof](../../model/sunglasses_slide/notes/handling.md#could-the-load-spread-out)
+the grip requiring less force on closure gave a **higher** ideal peak.
+Keep both questions open until someone tests the contact under load.
 
 ## Why combine these checks?
 

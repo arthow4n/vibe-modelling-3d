@@ -1,3 +1,4 @@
+import {launchBrowser,openReview} from '../cad_inspection/read-sketch.mjs'
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import test from 'node:test'
@@ -88,4 +89,28 @@ test('the actual public controls paint exactly the surfaces exercised offline',{
     }
   }
   assert.equal(Object.keys(check.finish()).length,routes.length)
+})
+
+test('a shared pause keeps the same task framing until Reset',{skip},async t=>{
+  const browser=await launchBrowser()
+  t.after(()=>browser.close())
+  const tab=await browser.newPage({viewport:{width:790,height:950}})
+  const page='reviews/sunglasses-carry.html'
+  const hash='#wrap&view=open&at=46&eye=-0.26429%2C0.26287%2C0.6'
+  await openReview(tab,{page,hash})
+  const sequence=tab.locator('#sequence')
+  await sequence.click()
+  await tab.waitForFunction(()=>document.querySelector('#stroke').valueAsNumber>=3)
+  await sequence.click()
+  await tab.locator('#share').click()
+  const pixels=()=>tab.evaluate(async()=>{
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+    return document.querySelector('canvas').toDataURL()
+  })
+  const frame=await pixels()
+  assert.match(tab.url(),/eye=-0.26429%2C0.26287%2C0.6/)
+  await tab.reload({waitUntil:'networkidle'})
+  assert(frame===await pixels(),'The paused canvas changed on reopening its shared link')
+  await tab.locator('#reset').click()
+  assert.doesNotMatch(tab.url(),/overview=|eye=/)
 })

@@ -100,6 +100,19 @@ function evaluate(){
   const holding=load.parts.at(-1)
   assert.throws(()=>lag({...moved,hands:load.hands,parts:[...moved.parts.slice(0,-1),holding]}),
     /missing contact/)
+  // The same small sideways drift can fall under the tolerance on
+  // every half step while exceeding it across a public step.
+  function driftOverTick(travelError){
+    const run=study(),tick=run.action({...simple,release:1,end:1,travelError})
+    for(const at of [0,.5,1]){
+      const base=frames.find(f=>f.at===2*at)
+      const parts=base.parts.map(p=>p.name==='plunger'?{...p,shift:[at*.01,0,0]}:p)
+      tick({...base,at,parts})
+    }
+    return run.finish().results.soap
+  }
+  assert.throws(()=>driftOverTick(.007),/relative travel/)
+  assert(driftOverTick(.012).slip>.009)
   // A separate control with a plunger stopped halfway. Explicitly assume
   // a catch holds the head still. No spring or second thumb is simulated.
   const second={acquire:5,release:8,pads:spec.pads,travelError:spec.travelError,drive:.99}

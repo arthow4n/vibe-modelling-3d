@@ -78,12 +78,12 @@ function explain(kind,step,at) {
     'Turn the narrow shield over the front. Press the bar in. Check that the hole surrounds both ears before putting the case away.',spec.note]
 }
 
-function camera(kind,step,hands,side,at,arms,through) {
+function camera(kind,step,hands,side,at,arms,overview) {
   const slide=kind==='slide'
   if(arms)return {eye:side?[-.82,.74,.91]:[.22,-.58,1.7],
     focus:{span:929,target:[57,-155,113],aspect:1.04}}
   let eye,span,target
-  if(through){
+  if(overview){
     eye=[-.48,-1,.68]
     span=slide?396:445
     target=slide?[13,35,75]:[16,2,126]
@@ -121,7 +121,7 @@ function start(models) {
   const cases=[...$('cases').querySelectorAll('a')]
   const tabs=[...$('steps').querySelectorAll('a')]
   const key=Object.keys(labels)
-  let kind,step,at,side,plain,hands,arms,value,playing=false,through=false,request
+  let kind,step,at,side,plain,hands,arms,value,playing=false,through=false,overview=false,request
   const order=Object.keys(starting)
   const moving=()=>Object.hasOwn(starting,step)
   const end=()=>range(kind,step).end
@@ -146,6 +146,7 @@ function start(models) {
       params.set('at',at)
       if(!hands)params.set('hands',0)
       if(arms)params.set('arms',1)
+      if(overview)params.set('overview',1)
     }
     if(plain&&kind!=='printed')params.set('plain',1)
     if(side)params.set('side',1)
@@ -154,7 +155,7 @@ function start(models) {
   const viewer=linkView({
     name:'Sunglasses case',
     caption:()=>[specs[kind].name,labels[step],value].filter(Boolean).join(' · '),
-    fragment,reset:()=>draw(),ready:()=>stop()
+    fragment,reset:()=>{overview=false;draw();viewer.replace()},ready:()=>stop()
   })
   function draw(params,keep=false) {
     const scene=kind==='printed'?{parts:original(models.printed)}:
@@ -178,7 +179,7 @@ function start(models) {
     for(const [button,state] of [['hands',hands],['arms',arms],['side',side],['plain',plain]]){
       $(button).setAttribute('aria-pressed',String(state))
     }
-    const angle=camera(kind,step,hands,side,at,arms,through)
+    const angle=camera(kind,step,hands,side,at,arms,overview)
     viewer.show({...scene,...angle,alt:action+'. '+description},params,keep)
   }
   function stop(){
@@ -204,6 +205,7 @@ function start(models) {
     side=params.get('side')==='1'
     hands=params.get('hands')!=='0'
     arms=moving()&&hands&&params.get('arms')==='1'
+    overview=moving()&&params.get('overview')==='1'
     plain=params.get('plain')==='1'
     at=Number(params.get('at')??starting[step]??0)
     if(!Number.isInteger(at)||at<range(kind,step).start||at>end())at=starting[step]??0
@@ -251,10 +253,13 @@ function start(models) {
   function play(all){
     if(playing){stop();return}
     through=all
-    if(through)step=order[0]
+    // A pause stops the motion but retains the full-task framing.
+    // Preserve that framing on links, marks and sketches until Reset.
+    if(through){step=order[0];overview=true}
     if(through||at===end())at=range(kind,step).start
     playing=true
     controls()
+    if(through)viewer.replace()
     draw(null,viewer.hasCamera())
     let tick=performance.now()
     const next=now=>{

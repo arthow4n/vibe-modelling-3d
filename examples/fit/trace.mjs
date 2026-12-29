@@ -180,7 +180,7 @@ function interval({label,start,end,acquire,release,pads,travelError,drive,opposi
        pads.length===2&&opposition>=-1&&opposition<0&&drive===undefined))
     throw Error(label+' needs a complete press or carry interval')
   const order=sequence(label,start,end)
-  let previous,steps=0,maxGap=0,slip=0,minDrive=1,maxOpposition=-1
+  let previous,tick,steps=0,maxGap=0,slip=0,minDrive=1,maxOpposition=-1
   function sample({at,h,skin,object,support,target:index}){
     const name=label+' at '+at
     order.step(at)
@@ -197,11 +197,17 @@ function interval({label,start,end,acquire,release,pads,travelError,drive,opposi
       maxGap=Math.max(maxGap,...hits.map(hit=>hit.gap))
       if(!push)maxOpposition=Math.max(maxOpposition,oppose(name,...hits,opposition))
       if(previous?.hits){
-        for(const [j,hit] of hits.entries()){
-          const a={...previous,hit:previous.hits[j]}
-          const motion=follow(name,a,{hit,skin,object},{travelError,drive:moving?drive:undefined})
-          slip=Math.max(slip,motion.error)
-          if(moving&&push)minDrive=Math.min(minDrive,motion.advance)
+        // Subdivision must not multiply the allowed slip. Keep the
+        // original public interval as well as each smaller one.
+        const full=Number.isInteger(at)&&tick!==previous
+        for(const prior of full?[previous,tick]:[previous]){
+          const advancing=prior===previous?moving:moved(name,prior.object,object)
+          for(const [j,hit] of hits.entries()){
+            const a={...prior,hit:prior.hits[j]}
+            const motion=follow(name,a,{hit,skin,object},{travelError,drive:advancing?drive:undefined})
+            slip=Math.max(slip,motion.error)
+            if(advancing&&push)minDrive=Math.min(minDrive,motion.advance)
+          }
         }
         if(moving)steps++
       }
@@ -212,6 +218,7 @@ function interval({label,start,end,acquire,release,pads,travelError,drive,opposi
       }
     }
     previous={object,skin,hits}
+    if(Number.isInteger(at))tick=previous
     return hits
   }
   function finish(){

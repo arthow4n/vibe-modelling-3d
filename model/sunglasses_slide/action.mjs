@@ -67,7 +67,7 @@ export function rules(kind,step,m){
 // The index joins the left flank as a lateral guide during the turn.
 // It cannot do the thumb's work. Test both separately in the same scene.
 function guide(){
-  let last
+  let last,tick
   return (pose,reference,at)=>{
     if(at<43||at>77)return
     const label='guide at '+at,{h,skin}=pose.actor('Right hand')
@@ -79,6 +79,10 @@ function guide(){
     }})
     const now={skin,object,hit}
     if(last)follow(label,last,now,{travelError:.35})
+    if(Number.isInteger(at)){
+      if(tick&&tick!==last)follow(label,tick,now,{travelError:.35})
+      tick=now
+    }
     last=now
   }
 }

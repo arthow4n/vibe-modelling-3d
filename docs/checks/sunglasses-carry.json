@@ -68,49 +68,49 @@
       "route": "#wrap&view=open",
       "start": 0,
       "end": 100,
-      "digest": "2f8dee28e08c950ecba1bd24f2fcb93b6fc60ec6530a068bac5e0b79f9bad3d4"
+      "digest": "3f94d58e492ee37a0c4421a1beab3816c21ce6fc39f317bf0dc859616de6baec"
     },
     "wrap take": {
       "route": "#wrap&view=take",
       "start": -60,
       "end": 100,
-      "digest": "4581afc93e359741532e987b926b1982a8695faec1a7eb0ed22651232d813cf5"
+      "digest": "4584775c1cb7d0e0bfb0f162183519d756677bc6af3b7440abd40d2f8a765e58"
     },
     "wrap return": {
       "route": "#wrap&view=return",
       "start": 0,
       "end": 140,
-      "digest": "b2598aeb0a06f96e9b6ecce0d13261ad97856c124ef0a9e264b06784ac989c41"
+      "digest": "2c7a0c769517f62be6c53fc7874c25de3e082f7ddd319c90a5ea2c40676710e6"
     },
     "wrap close": {
       "route": "#wrap&view=close",
       "start": 0,
       "end": 100,
-      "digest": "79561f65ce43f86ea8714465296a872ae64c6670b6dcfa822cdecf1b91d1c33f"
+      "digest": "3bf43dfa957449c13787a87911c38aa18cb76b421ccc48b1d019d561f788e937"
     },
     "slide open": {
       "route": "#slide&view=open",
       "start": 0,
       "end": 100,
-      "digest": "63b4240449815268cbbb17a3f1f0a64f66083e770189592937e7a7369389f96f"
+      "digest": "c4493ebae451964e3791d778659c921cde37b53440fbaf8601ce216ba7105b68"
     },
     "slide take": {
       "route": "#slide&view=take",
       "start": -22,
       "end": 100,
-      "digest": "ac15205bb4b965446fbe4a583215c143e27fcbc66bb2d0fa774cedb774f36d0c"
+      "digest": "a1835b6ee560c7641f20225627c60b3b294559622965337d6075c8f618b6b3ab"
     },
     "slide return": {
       "route": "#slide&view=return",
       "start": 0,
       "end": 136,
-      "digest": "3c02103b0c6ecb2a65de3363ed138576d373711e09de01c213e041f73ad4240f"
+      "digest": "3f0ac3188be45f9d47c354f3d9ccc4e5e8c14b94af39818e7a22fa11cbca7a6e"
     },
     "slide close": {
       "route": "#slide&view=close",
       "start": 0,
       "end": 100,
-      "digest": "ba021a7c1c4d35c0bc47717df60f73375803f9ce7b491fda698301f784f51608"
+      "digest": "183f91e2efb35080df3b741a074c32aac2f80558f3ef5670a7912d67ed7ff8e6"
     }
   },
   "tasks": [
@@ -229,11 +229,11 @@
     "wrap open": {
       "acquire": 12,
       "release": 92,
-      "poses": 285,
-      "moves": 216,
+      "poses": 281,
+      "moves": 212,
       "maxGap": 0.08864507277729546,
-      "slip": 0.007768563279657634,
-      "minDrive": 0.279598705212978,
+      "slip": 0.011081398503110152,
+      "minDrive": 0.27617018383037006,
       "actor": "Right hand",
       "side": "r",
       "object": "loop",
@@ -241,15 +241,15 @@
         "thumb"
       ],
       "followers": {
-        "rear bend": 128,
-        "pad": 128,
-        "roof": 128,
-        "front bend": 216,
-        "visor": 216
+        "rear bend": 124,
+        "pad": 124,
+        "roof": 124,
+        "front bend": 212,
+        "visor": 212
       },
       "refinement": {
-        "extra": 184,
-        "maxSurfaceStep": 3.9878853805842867
+        "extra": 180,
+        "maxSurfaceStep": 3.9930713029613982
       },
       "support": {
         "actor": "Support",
@@ -351,7 +351,7 @@
         }
       ],
       "native": {
-        "poses": 570,
+        "poses": 562,
         "bodyGap": 3.2897718663732407,
         "degrees": 2.0603352442287197,
         "mm": 3.7478545477384455,
@@ -401,7 +401,7 @@
       "poses": 349,
       "moves": 124,
       "maxGap": 0.16454426822378268,
-      "slip": 1.1643479504188422e-05,
+      "slip": 3.528819300845447e-05,
       "maxOpposition": -0.9995735593915096,
       "actor": "Right hand",
       "side": "r",
@@ -524,7 +524,7 @@
       "poses": 305,
       "moves": 124,
       "maxGap": 0.16454426822378268,
-      "slip": 1.1643479504188422e-05,
+      "slip": 3.528819300845447e-05,
       "maxOpposition": -0.9995735593915096,
       "actor": "Right hand",
       "side": "r",
@@ -623,11 +623,11 @@
     "wrap close": {
       "acquire": 8,
       "release": 88,
-      "poses": 313,
-      "moves": 244,
+      "poses": 309,
+      "moves": 240,
       "maxGap": 0.15827655349652936,
-      "slip": 0.37608671948633055,
-      "minDrive": 0.8633795138310596,
+      "slip": 1.5490824083041907,
+      "minDrive": 0.8466607282091052,
       "actor": "Right hand",
       "side": "r",
       "object": "loop",
@@ -635,15 +635,15 @@
         "index"
       ],
       "followers": {
-        "rear bend": 128,
-        "pad": 128,
-        "roof": 128,
-        "front bend": 244,
-        "visor": 244
+        "rear bend": 124,
+        "pad": 124,
+        "roof": 124,
+        "front bend": 240,
+        "visor": 240
       },
       "refinement": {
-        "extra": 212,
-        "maxSurfaceStep": 3.980401131152498
+        "extra": 208,
+        "maxSurfaceStep": 3.9866626204752498
       },
       "support": {
         "actor": "Support",
@@ -668,7 +668,7 @@
         }
       ],
       "native": {
-        "poses": 626,
+        "poses": 618,
         "bodyGap": 3.2897718663732407,
         "degrees": 2.1711504403625956,
         "mm": 3.870774454452429,
@@ -716,7 +716,7 @@
       "poses": 217,
       "moves": 136,
       "maxGap": 0.15368316905164664,
-      "slip": 0.001166104373598826,
+      "slip": 0.0034623678649062756,
       "holds": [
         {
           "acquire": 12,
@@ -727,7 +727,7 @@
           "poses": 147,
           "moves": 108,
           "maxGap": 0.15368316905164664,
-          "slip": 0.0009088059325013853,
+          "slip": 0.0017867070958684564,
           "minDrive": 0.5277965569691946
         },
         {
@@ -739,7 +739,7 @@
           "poses": 71,
           "moves": 28,
           "maxGap": 0.07314983167390353,
-          "slip": 0.001166104373598826,
+          "slip": 0.0034623678649062756,
           "minDrive": 0.8172829810148964
         }
       ],
@@ -874,7 +874,7 @@
       "poses": 261,
       "moves": 124,
       "maxGap": 0.1645733909390312,
-      "slip": 5.9647921638465585e-05,
+      "slip": 0.00018431625132171286,
       "maxOpposition": -0.9995735536187043,
       "actor": "Right hand",
       "side": "r",
@@ -976,7 +976,7 @@
       "poses": 279,
       "moves": 124,
       "maxGap": 0.1645733909390312,
-      "slip": 5.9647921638465585e-05,
+      "slip": 0.00018431625132171286,
       "maxOpposition": -0.9995735536187043,
       "actor": "Right hand",
       "side": "r",
@@ -1078,7 +1078,7 @@
       "poses": 209,
       "moves": 154,
       "maxGap": 0.12227263526619943,
-      "slip": 0.0095190683499014,
+      "slip": 0.019033283313046444,
       "minDrive": 0.9828727387169612,
       "actor": "Right hand",
       "side": "r",
@@ -1091,7 +1091,7 @@
       },
       "refinement": {
         "extra": 108,
-        "maxSurfaceStep": 1.5905933582880705
+        "maxSurfaceStep": 1.5992711328368843
       },
       "support": {
         "actor": "Support",
@@ -1167,10 +1167,10 @@
     "docs/objects/myoarm.mjs": "29889bf534af5354a1b5fdb7702f143f9e5be0fc",
     "docs/objects/myohand.mjs": "ddb4f63436bb7967a13cd120ee227d0817ca420f",
     "docs/objects/orbit.mjs": "c28285491b27751694d9b0798d84ce015fe661a2",
-    "docs/objects/palm.mjs": "0593c3f724bc9c674661c82fd12ecf1c4a7cfade",
+    "docs/objects/palm.mjs": "d0a442bf7fba324df84238c1d89a16be321eae18",
     "docs/objects/shades.mjs": "3f7786e61705d45b2c144f1d9c6f856813fd23eb",
     "docs/objects/solids.mjs": "8346d7e8e746299ffc8b2255d9f55da78ed0eef0",
-    "docs/objects/sunglasses-carry.mjs": "79b8af0eac959f99e658dd5aff54f7d02210d622",
+    "docs/objects/sunglasses-carry.mjs": "8af6397fb53da20d52dd6fe017a3eef6082e81b4",
     "docs/objects/sunglasses-e.json": "17e3f61525a73f144f186f8c6a5f1ed49ed35cf2",
     "docs/objects/sunglasses-grips.mjs": "b7580f17ca7ffe1039a8a95d94a430025eacc247",
     "docs/objects/sunglasses-motion.mjs": "504033690d0e1253ec4ba619348f03f995924636",
@@ -1190,7 +1190,7 @@
     "docs/sketch/sheet.mjs": "633eab4c04e549487a49ca3b593e00507d053820",
     "docs/sketch/transfer.mjs": "63df08db6d674839e72156aa48b5e1e6cb34f0fc",
     "docs/sketch/ui.mjs": "37c3572e788417b58e2b601dcc3a35df10970234",
-    "examples/fit/action.mjs": "a1122ffe8f7146989beeec688dbb9381664a0c7c",
+    "examples/fit/action.mjs": "128cc77bb0d7fe8a225bc68d654ea58728a86510",
     "examples/fit/arm.py": "18403bd2199af5c972d97a78f7b3c130843053f2",
     "examples/fit/check.py": "93b3f028621662117e5da1d72627d04314c298e6",
     "examples/fit/comparison.mjs": "6b0de55eaa5b9468f61dc70c2e94ddf533ac8dcf",
@@ -1204,14 +1204,14 @@
     "examples/fit/refine.mjs": "f50aa7c855dd4bf5c8832226a344f257bee489ae",
     "examples/fit/review.mjs": "9086a501594d9d05619468895847e2762b0eed51",
     "examples/fit/scene.mjs": "542622130e4958a89974ccd3dfc7f91f391cedc1",
-    "examples/fit/trace.mjs": "6a6e4791cf2a76859f6f1c494b71d5318da63241",
+    "examples/fit/trace.mjs": "383581881f7b4a64e4b9a41302ef05b71573d043",
     "examples/fit/trajectory.py": "01f8ba9921b71e82fcd0a0b8afcccbfaa4886dfa",
-    "model/sunglasses_slide/action.mjs": "b25f3c6e2e8b1ccacbe1ecac3f0a9a60cf3b965d",
+    "model/sunglasses_slide/action.mjs": "d40622b08462df4fda2208efaccf0fc406a24cab",
     "model/sunglasses_slide/comparisons.mjs": "9c36d0aef23b804ef639c6b5d157be46f59a5e10",
-    "model/sunglasses_slide/effort.py": "b67ff8a4bfd76f50b69aef0549e0d43c1bc706c7",
+    "model/sunglasses_slide/effort.py": "5e63e27428e8f9bd9f145eeb048b56b372f9db0d",
     "model/sunglasses_slide/interfaces.mjs": "2f9d1a42473dd92b6a49c536237f250f19672ab3",
-    "model/sunglasses_slide/notes/handling.md": "1ba782018795ad44e5b0280b6f96a321cea7b7d2",
-    "model/sunglasses_slide/sites.mjs": "aac487185bd37cf406b9f7e4d39bd9ff3b9a1820",
+    "model/sunglasses_slide/notes/handling.md": "958f0e6955164deaa59ab8e7a67eb3f4ffdce220",
+    "model/sunglasses_slide/sites.mjs": "636b5d43388583f897d7689c030c3b2ebb210fe2",
     "model/sunglasses_wrap/notes/comparison.md": "f59b0b5f35f494861ea610ca92225a22cc24a842",
     "model/sunglasses_wrap/notes/recordings/036-3-007_cam1-120.jpg": "141f4367f595ed92ee059bbc0ac8b0771329a61c",
     "model/sunglasses_wrap/notes/recordings/036-3-007_cam1-55.jpg": "ad0ee00d099ff81e0fc5026dbf1adc57d5bedf0f",
@@ -1228,35 +1228,35 @@
     "model/sunglasses_wrap/notes/recordings/042-6-024_cam1-150.jpg": "e47d8d98431ae906199cc50a797f7ac340a2adff",
     "model/sunglasses_wrap/notes/recordings/050-3-020_cam0-26.jpg": "0b3c2f19bf9f1c3397b30c83dd0b4cadd9afba3c",
     "model/sunglasses_wrap/notes/recordings/sources.json": "b9e9714888f3af17dc2614b7b753df4bc06ea23e",
-    "model/sunglasses_wrap/notes/views/below.webp": "7ba0fc7bceaee78b9327dab4faa0c44731886f37",
-    "model/sunglasses_wrap/notes/views/catch.webp": "aeb3b9dd8e67e0ce89e5741ddcd1826a56b17a1f",
-    "model/sunglasses_wrap/notes/views/clear.webp": "3323c19145d6c47b203c5bdbff1561efd2d461b9",
-    "model/sunglasses_wrap/notes/views/end.webp": "b511d94c6d06df254945174725d2bb058dcb9407",
-    "model/sunglasses_wrap/notes/views/ends.webp": "d1b1a24f99e161ec26346fc951defbd1ad3fefc1",
-    "model/sunglasses_wrap/notes/views/engage.webp": "2618848fb311c48b225cd2323f7d4bc76bdecfc1",
+    "model/sunglasses_wrap/notes/views/below.webp": "fcb40dac95d97240a57ff4229f372faf99677a5e",
+    "model/sunglasses_wrap/notes/views/catch.webp": "c57e78842d0cb4cf1e0de84da614fa6ec9067352",
+    "model/sunglasses_wrap/notes/views/clear.webp": "413a462cdc4e012d8325b2b14f1056feebaa637a",
+    "model/sunglasses_wrap/notes/views/end.webp": "5f7e4e9d9cedfe160ed5272dfea18937b1084b2b",
+    "model/sunglasses_wrap/notes/views/ends.webp": "bc01fd25b6a15555b2163825cd72485e930ecb5a",
+    "model/sunglasses_wrap/notes/views/engage.webp": "82492823a5244af828387092ae1f4fbe5c4b7318",
     "model/sunglasses_wrap/notes/views/flank.webp": "13ef628ec1abe0b74d28c5d3c882269a2cb7c828",
     "model/sunglasses_wrap/notes/views/groove.webp": "96f879d73381c0415d27f105f6f627068c237b2a",
-    "model/sunglasses_wrap/notes/views/guide.webp": "d5e351bc4bf0225045f3686edc559f7245429f33",
-    "model/sunglasses_wrap/notes/views/hold.webp": "4034eb06cb08d004b1d14b73787aa729c2013b52",
-    "model/sunglasses_wrap/notes/views/lift.webp": "b338610e8f6b0cb19566bcd3e1e0febffa7c7684",
-    "model/sunglasses_wrap/notes/views/other.webp": "8787d191f911d58f6722f1b55d195d6d1fc3fe14",
-    "model/sunglasses_wrap/notes/views/out.webp": "18339b91988c2e5b6936806e44e4d7da1c5eb356",
-    "model/sunglasses_wrap/notes/views/park.webp": "fa467584bba405ee1125e423aabdbd5394c19633",
-    "model/sunglasses_wrap/notes/views/reach.webp": "0a02efa9644263fd40a82d6beba2466047003165",
-    "model/sunglasses_wrap/notes/views/release.webp": "05dee5d4865b425dcf0df6d19b3449f7b71b667c",
-    "model/sunglasses_wrap/notes/views/return.webp": "cd71d3cae2614fae29db9b772a8f6fd5fe6cdaf3",
-    "model/sunglasses_wrap/notes/views/rise.webp": "09f1ce81972b65c2b1e2ff3223f519d9ae655259",
-    "model/sunglasses_wrap/notes/views/shift.webp": "fd0e3617bdd1485f0dc3d6fd44d6eddff0d09a32",
-    "model/sunglasses_wrap/notes/views/slide-approach.webp": "5006fe96815b527d0c885daf363cbfd44cf8ca14",
+    "model/sunglasses_wrap/notes/views/guide.webp": "4b36c768964c6eb4a4cfb2543419e88e4829d704",
+    "model/sunglasses_wrap/notes/views/hold.webp": "b91ee97c2d2b3717a369f8f7346d75ed6d5d0742",
+    "model/sunglasses_wrap/notes/views/lift.webp": "26697ce7651136369f3b3ec09ddace234224cb9a",
+    "model/sunglasses_wrap/notes/views/other.webp": "ce5616274d0eb427087dd1a4e368bb58f3dadb0e",
+    "model/sunglasses_wrap/notes/views/out.webp": "d5ac35a50b03314f7cea7f9807545136657ba4df",
+    "model/sunglasses_wrap/notes/views/park.webp": "c748e46dc765f11468b5ceb0a8b1fa2cf7a1c8bf",
+    "model/sunglasses_wrap/notes/views/reach.webp": "7d29f7f5e2356e61e60198571539d8de795b2238",
+    "model/sunglasses_wrap/notes/views/release.webp": "c5765f75d213b1ec10c2f1e4689d23c86af0fd29",
+    "model/sunglasses_wrap/notes/views/return.webp": "f66bfedfd4b51aff7aa211068b953485643f4771",
+    "model/sunglasses_wrap/notes/views/rise.webp": "0220dc27afc24f8473a6b4bfffda5ef832afe20b",
+    "model/sunglasses_wrap/notes/views/shift.webp": "faf8a50383d6a6d7ddffd475863e30276282e051",
+    "model/sunglasses_wrap/notes/views/slide-approach.webp": "76575047e7829fc1031d10ba104d04d5366f092f",
     "model/sunglasses_wrap/notes/views/slide-pinch.webp": "836280e322397bd120c9f4661689674024141006",
-    "model/sunglasses_wrap/notes/views/slide-seat.webp": "c2e56ef985206d4134864c8378a9b19440faad01",
-    "model/sunglasses_wrap/notes/views/slide-withdraw.webp": "cefcb7180e65f07d2e61c84e4881c7753c59684b",
-    "model/sunglasses_wrap/notes/views/support.webp": "a3d72de765cac3e10ae16f356134398a726f2665",
-    "model/sunglasses_wrap/notes/views/wrap-approach.webp": "a898961e29686139fd8fef03b52cbb4fee5f1d87",
+    "model/sunglasses_wrap/notes/views/slide-seat.webp": "05b7e5a6bb827c18fd661d169ff16ae147f57b5e",
+    "model/sunglasses_wrap/notes/views/slide-withdraw.webp": "84834c940bd3d685b32884eb95e7a24e9d51f907",
+    "model/sunglasses_wrap/notes/views/support.webp": "85a9a7ab17b98794bb455e5e751c0a2c70a05653",
+    "model/sunglasses_wrap/notes/views/wrap-approach.webp": "6e617949535ef86a35d30d15f1bfeb5ea056aad4",
     "model/sunglasses_wrap/notes/views/wrap-pinch.webp": "c9123d45c07d528a04e08469afe8efed139dee06",
     "model/sunglasses_wrap/notes/views/wrap-press.webp": "8a5a561f3cbd2d96616b6d98528dfdb5e645a2ea",
-    "model/sunglasses_wrap/notes/views/wrap-seat.webp": "0991eed5cf506bf73b026d13fc32fe045dbfda9a",
-    "model/sunglasses_wrap/notes/views/wrap-withdraw.webp": "56ec54369ed88e2b1ecb0c116f7baffa4f9b92c7",
+    "model/sunglasses_wrap/notes/views/wrap-seat.webp": "355041380d892efce177b43488a993972a682b8b",
+    "model/sunglasses_wrap/notes/views/wrap-withdraw.webp": "4f58f573bdae564e81ca8f1515750403d1aa9a04",
     "model/sunglasses_wrap/observe.py": "5124a366cfec92b7d3c08613e8611c381314724f"
   }
 }

@@ -78,13 +78,13 @@ export function markPad(h,skin,name,hit){
   if(hit){
     if(hit.owner!==h.side+' '+name||!patch.faces.some(f=>f.every((id,i)=>id===hit.face[i]))||
        !(dot(n,subtract(hit.u,c))>0))throw Error('Expected the named palmar contact')
-    terms=skinPoint(hit.face,coordinates(hit.u,hit.face,skin))
+    terms=skinPoint(hit.face,coordinates(hit.u,hit.face,skin),Boolean(h.arm))
   }else{
     const ids=[...new Set(patch.faces.flat())]
     const distance=i=>Math.hypot(...subtract(skin.points[i],point))
     const id=ids.filter(i=>dot(n,subtract(skin.points[i],c))>0)
       .sort((i,j)=>distance(i)-distance(j))[0]
-    terms=skinPoint([id],[1])
+    terms=skinPoint([id],[1],Boolean(h.arm))
   }
   return {body,terms,axis:h.M[body].map(v=>dot(v,n))}
 }

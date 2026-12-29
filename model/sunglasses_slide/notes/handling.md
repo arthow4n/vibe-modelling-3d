@@ -174,8 +174,18 @@ needs about 15 N. Increasing the lift to 5 N takes it to 31 N.
 ### Which slide grip costs less to hold?
 
 Keep the same roof, loaded case and right-hand forces. Only the left
-hand changes. Each number below sums the supporting normal forces in N.
-These are point contacts. Pressure would need a loaded contact area.
+hand changes. These views show the last push at [full travel](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=open&at=87).
+Look at the front wall and the space between the palm and the floor.
+Both simulated grips passed the surface checks at the three tested
+loads. Only the low grip went through the new full sequence.
+
+| High thumb on the flare | Low thumb on the wall |
+| --- | --- |
+| ![Thumb against the higher lip](high-grip.webp) | ![Thumb down near the floor](low-grip.webp) |
+| ![High hold seen from below](high-under.webp) | ![Low hold seen from below](low-under.webp) |
+
+Each number below sums the supporting normal forces in N. These are
+point contacts. Pressure would need a loaded contact area.
 
 | Assumed push, friction 0.40 | High thumb on flare | Low thumb on straight wall |
 | --- | ---: | ---: |
@@ -199,6 +209,55 @@ The low estimate remains around 28 N. A broader palm underneath, real
 friction or a different roof load could change the result. Try both
 hands without glasses. Stop if the case tips or needs a hard squeeze.
 
+### Could the load spread out?
+
+**The low brace needs more force to close but could spread that load
+better.** On the straight wall, 53 mm² lie within 0.90 mm of the thumb
+pad. At the flare it is just 17 mm². To see why this matters, change
+the calculation. Give the fingers the best possible distribution of
+pressure on those areas while balancing the same forces and moments.
+Allow friction of 0.40. Values are the **smallest peak normal pressure**
+found in this model, in MPa. These are neither skin measurements nor
+comfort limits.
+
+| Support and assumed closure | Groove | Edge | Closing |
+| --- | ---: | ---: | ---: |
+| High, 0.90 mm | 0.76 | 1.99 | 0.48 |
+| Low, 0.90 mm | 0.40 | 0.42 | 0.23 |
+| High, 0.65 mm | 1.58 | 3.47 | 0.86 |
+| Low, 0.65 mm | 0.93 | 0.79 | 0.41 |
+
+At 0.26 mm the high thumb has less than 1 mm² available. Even on the
+low grip the edge result rises above 9 MPa. Read that as a warning
+that the tiny rigid contact is inadequate evidence for the proposed
+load. Skin could deform, the case could shift or the person could
+support the floor with the palm.
+
+There is a similar risk under the **wrap bar**. Require 5 N outward
+and 2.5 N up from the thumb alone. Let any of the nearby slope carry
+load, ignoring the moment about the thumb. Even this favourable test
+needs about 1.72 MPa at 0.90 mm and 3.55 MPa at 0.65 mm. At friction
+0.25 the sampled faces cannot deliver that direction at 0.90 mm.
+The nearest point and the small slope beside it offer very different
+directions. Try the narrow strip first. Check for a slip or concentrated
+load on the edge before trusting the full cover.
+
+The [area check](../sites.mjs) subdivides the object faces to edges of
+at most 0.30 mm. Give each centroid to the nearest eligible distal pad
+once. Keep the actual inward face normal. [Combine](../effort.py) cells
+of the same pad and normal on a 0.75 mm grid by area, then use
+[20-sided friction cones](../../../physical_analysis/statics.py).
+Repeating at 0.60 mm, a 1.5 mm grid and 12 sides gave edge results
+of 1.94 and 0.42 MPa at 0.90 mm. For the tiny wrap contact at 0.26 mm
+the estimated area changed from 0.17 to 0.27 mm² with refinement.
+Do not trust a precise peak there.
+
+Actual skin deforms as the load changes. [Fingerpad imaging during
+slip](https://pmc.ncbi.nlm.nih.gov/articles/PMC4191101/)
+showed a shrinking contact against glass during tangential loading.
+That experiment used a supported index finger. The hard case walls,
+soft loop and the owner's hand still need their own test.
+
 ## Repeat the checks
 
 From the repository root run each linked Python check with `./execute.py`.
@@ -206,6 +265,9 @@ Run the two fit scripts first. Then run `node model/sunglasses_slide/hands.mjs`
 and `node model/sunglasses_slide/sections.mjs` for both objects. The
 [sections](../sections.mjs) use the same surfaces as the handling page.
 Run `effort.py` and `controls.py` through the same managed launcher.
+Use `./execute.py model/sunglasses_slide/effort.py --areas` for the
+pressure study. It checks the four grip views too. Use `--write` to
+regenerate them after changing a pose.
 For the full [scene and native arm replay](../../../examples/fit/motion.md)
 run `./execute.py examples/fit/check.py model/sunglasses_slide/action.mjs`.
 To repeat one stiffness case use
