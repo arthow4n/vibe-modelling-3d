@@ -52,6 +52,7 @@ function assemblyMP4(width,height,fps,config,frames,keys){
 }
 
 const unavailable='This browser cannot create MP4 video here. Try a recent browser with H.264 encoding and WebGL 2 support.';
+let reviewing=false;
 async function makeMovie(settings,output,seconds,draw){
   if(typeof VideoEncoder==='undefined'||typeof VideoFrame==='undefined')throw Error(unavailable);
   const {width,height,framerate:fps}=settings;
@@ -92,11 +93,18 @@ async function makeMovie(settings,output,seconds,draw){
       // Bound the queue even when the GPU is much faster than the encoder.
       while(encoder.encodeQueueSize>3&&!failed)await new Promise(r=>setTimeout(r,5));
       if(failed)throw Error(failed);
+      const start=reviewing?performance.now():0;
       draw(i/fps);
       const frame=new VideoFrame(output,{timestamp:stamp(i),duration:stamp(i+1)-stamp(i)});
       try{encoder.encode(frame,{keyFrame:i%(fps*2)===0})}finally{frame.close()}
       const percent=Math.floor(100*i/count);
       if(percent!==previous){postMessage({percent});previous=percent}
+      // When both views are drawing, give back the time spent on a frame.
+      // This changes throughput only. Encoded timestamps stay on the movie clock.
+      if(reviewing){
+        const cost=performance.now()-start;
+        if(cost>4)await new Promise(r=>setTimeout(r,Math.min(100,cost)));
+      }
     }
     await encoder.flush();
     if(failed)throw Error(failed);
@@ -224,6 +232,7 @@ async function exportAssembly({source,first,settings,rate}){
 }
 
 self.onmessage=async({data})=>{
+  if('reviewing' in data){reviewing=data.reviewing;return}
   try{postMessage({file:await exportAssembly(data)})}
   catch(err){postMessage({error:err.message||unavailable})}
 };

@@ -547,7 +547,7 @@ function assemblyPlayer(){
     stop();
     return ()=>{if(active&&route===current&&request===null&&!document.hidden)toggle()};
   }
-  return {get active(){return active},start,offer,hold,resize:fitScreen,reset(){
+  return {get active(){return active},get playing(){return request!==null},start,offer,hold,resize:fitScreen,reset(){
     if(active)close();
     route=plan=null;time=0;density=Infinity;slow=0;
   }};

@@ -86,6 +86,12 @@ function videoControls(){
     try{$('shareVideo').hidden=!navigator.share||!navigator.canShare?.({files:[file]})}catch{}
     show('ready');
   }
+  // Give live motion first use of a shared GPU. Recheck on progress so
+  // encoding returns to full speed when the reviewer stops or pauses.
+  function priority(){
+    worker?.postMessage({reviewing:!dialog.open&&!document.hidden&&
+      (theater.playing||playback!==null||fingers.size>0)});
+  }
   function startExport(){
     show('working');
     try{
@@ -106,7 +112,7 @@ function videoControls(){
         else if(data.file){
           try{complete(data.file)}catch{failed('This browser could not save the video. Try another browser.')}
         }
-        else show('working',data.percent);
+        else{show('working',data.percent);priority()}
       };
       worker.postMessage({source:$('data').textContent,first,rate:Number(speed.value),
         settings:formats[layout.value]});
@@ -121,9 +127,10 @@ function videoControls(){
     resume=theater.hold();
     if(!worker&&!file&&button.dataset.state!=='failed')prepare();
     dialog.showModal();
+    priority();
   };
   $('closeVideo').onclick=()=>dialog.close();
-  dialog.onclose=()=>{preview.pause();resume?.();resume=null};
+  dialog.onclose=()=>{preview.pause();resume?.();resume=null;priority()};
   $('createVideo').onclick=startExport;
   $('cancelVideo').onclick=$('newVideo').onclick=prepare;
   $('shareVideo').onclick=async()=>{

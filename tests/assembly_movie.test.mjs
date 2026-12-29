@@ -46,7 +46,7 @@ test('A silent MP4 indexes the encoded samples and sync frames before the video 
 })
 
 const settings={width:1280,height:720,framerate:24}
-function simulate(problem){
+function simulate(problem,environment={}){
   const closed=[],times=[]
   class VideoFrame{
     constructor(canvas,{timestamp}){this.timestamp=timestamp}
@@ -68,7 +68,7 @@ function simulate(problem){
     async flush(){}
     close(){closed.push('encoder')}
   }
-  const {makeMovie}=worker({VideoEncoder,VideoFrame})
+  const {makeMovie}=worker({VideoEncoder,VideoFrame,...environment})
   return {times,closed,run:()=>makeMovie(settings,{},.125,t=>times.push(t))}
 }
 
@@ -77,6 +77,23 @@ test('Export uses the movie clock even if the device draws slowly and releases e
   assert.equal((await run()).type,'video/mp4')
   assert.deepEqual(times,[0,1/24,2/24])
   assert.deepEqual(closed,['frame','frame','frame','encoder'])
+})
+
+test('Give live motion time on the GPU without changing movie time, then resume at full speed',async()=>{
+  const self={},waits=[]
+  let now=0
+  const {run,times}=simulate(null,{
+    self,performance:{now:()=>now+=35},
+    setTimeout(done,ms){
+      waits.push(ms)
+      self.onmessage({data:{reviewing:false}})
+      done()
+    }
+  })
+  await self.onmessage({data:{reviewing:true}})
+  await run()
+  assert.deepEqual(waits,[35])
+  assert.deepEqual(times,[0,1/24,2/24])
 })
 
 test('An unsupported encoder, missing frames or a changed format cannot produce a misleading file',async()=>{
