@@ -19,7 +19,11 @@ const paths = new Set(execFileSync('git', ['ls-files', '-z', 'docs', 'model', 'p
 const html = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const linkPattern = /\[([^\]]+)\]\(([^)]+)\)/g
 const links = s => [...s.matchAll(linkPattern)].map(([,label,url]) => ({label,url}))
-const sections = (a,b) => source.split('\n'+a+'\n')[1].split('\n'+b+'\n')[0].trim()
+function section(heading) {
+  const content = source.split('\n'+heading+'\n')[1]
+  if (!content) throw Error('Missing catalog heading ' + heading)
+  return content.split(/^## /m)[0].trim()
+}
 
 function local(path) {
   if (!paths.has(path)) throw Error('Missing catalog target ' + path)
@@ -51,10 +55,18 @@ function format(s) {
   return (out + html(s.slice(at))).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
 }
 
-function rows(block, n) {
+// A single cell stacks the record and files on narrow GitHub screens.
+// Only the explicit line breaks delimit fields. Never render HTML from a row.
+function rows(block, models = false) {
   return block.split('\n').filter(l => l.startsWith('| [')).map(line => {
-    const cells = line.slice(1,-1).split('|').map(s => s.trim())
-    if (cells.length !== n) throw Error('Expected ' + n + ' columns in ' + line)
+    const cells = line.slice(1,-1).split(/<br>|\|/).map(s => s.trim())
+    if (cells.length < 4 || (!models && cells.length !== 4) || cells.some(s => !s))
+      throw Error('Expected a name, print record, description and links in ' + line)
+    if (models && !line.includes('<br>')) {
+      if (cells.length !== 5) throw Error('Expected five model columns in ' + line)
+      const [name,sample,status,decision,files] = cells
+      return [name,'**'+status+'** · '+sample,decision,files]
+    }
     return cells
   })
 }
@@ -76,18 +88,19 @@ function details(text, label, views) {
     else more.push(a)
   }
   return '<p>'+format(text.slice(0,start))+'</p><aside aria-label="'+html(label)+'">'+
-    (tiles.length ? '<div class="poses">'+tiles.join('')+'</div>' : '')+
-    more.join('')+records.join('')+'</aside>'
+    '<div class="actions">'+more.join('')+records.join('')+'</div>'+
+    (tiles.length ? '<details><summary>More 3D views</summary><div class="poses">'+tiles.join('')+'</div></details>' : '')+
+    '</aside>'
 }
 
-const notes = sections('## On the bench','### Open 3D reviews from a link')
+const notes = section('## On the bench').split(/^### Open 3D reviews from a link$/m)[0]
   .split(/\n\s*\n/).filter(Boolean).map(text => ({
     text, review:links(text).find(link => link.url.startsWith(site+'reviews/'))?.url.split('#')[0]
   }))
 // Portable reviews carry their own scene captions and immutable display data.
 // Add the public introduction to the Pages copy only, above the changing pose.
 const published = new Map()
-function prepareReview(file, label, tag, description, targets) {
+function prepareReview(file, label, tag, description, targets, views) {
   let page = read(file)
   const data = page.match(/<script type="application\/json" id="data">(.*?)<\/script>/s)
   if (data) {
@@ -105,7 +118,10 @@ function prepareReview(file, label, tag, description, targets) {
       if (sample !== null && (!/^\d+$/.test(sample) || !scenes.get(scene)?.assembly?.poses[Number(sample)]))
         throw Error('Missing assembly check ' + url)
     }
-    const intro = '<!-- catalog --><h1>'+html(label)+'</h1><p>'+format(tag).replaceAll('href="reviews/','href="../reviews/')+
+    page = withSketch(page,read)
+    const status = format(tag).replaceAll('href="reviews/','href="../reviews/')
+      .replace(/ · <a href="[^"]+#play=all[^"]*">[^<]+<\/a>/g,'<span class="playLink">$&</span>')
+    const intro = '<!-- catalog --><h1>'+html(label)+'</h1><p>'+status+
       ' · <a href="../">Workshop</a></p><p style="margin:8px 0">'+html(description)+
       '</p><strong id="title"></strong><!-- /catalog -->'
     page = page.replace(/<title>.*?<\/title>/, () => '<title>'+html(label)+'</title>')
@@ -114,15 +130,60 @@ function prepareReview(file, label, tag, description, targets) {
       .replace("document.title=model.source+' · Model review';", '')
       .replace("$('title').textContent=model.source;", "$('title').textContent='Selected views';")
     if (!page.includes(intro)) throw Error('Missing review header in ' + file)
-    const parent = links(tag).find(l => l.url.startsWith(site+'reviews/'))
-    if (parent && model.walkthroughs) {
-      const href = html('../'+reviewPath(parent.url))
-      const back = '<a id="reviewReturn" href="'+href+'">← '+html(parent.label)+'</a>'
-      page = page.replace('<span id="tourName"></span>','<a id="tourName" href="'+href+'"></a>')
-      if (!page.includes('id="reviewReturn"'))
-        page = page.replace('<div class="row between" id="buildLabel">',m=>back+m)
+    if (model.walkthroughs?.length && page.includes('id="buildLabel"') && !page.includes('id="reviewReturn"')) {
+      // The walkthrough hides the normal page header. Keep the matching
+      // use view and print guide within reach in both player modes.
+      const parent = links(tag).find(l => l.url.startsWith(site+'reviews/'))
+      const print = links(tag).find(l => l.url.startsWith('model/') && l.label.startsWith('Print '))
+      const href = parent ? html('../'+reviewPath(parent.url)) : '../#assemblies'
+      const back = '<a id="reviewReturn" href="'+href+'">← '+html(parent?.label || 'Assemblies')+'</a>'
+      const files = print ? link(print.label,print.url) : ''
+      const caption = parent && model.walkthroughs.length===1 ? html(parent.label) : ''
+      const tour = '<div class="tourLinks"><a id="tourName" href="'+href+'" data-label="'+caption+'"></a>'+files+'</div>'
+      page = page.replace('<span id="tourName"></span>', () => tour)
+        .replace("set($('tourName'),route[0].assembly.title", "set($('tourName'),$('tourName').dataset.label||route[0].assembly.title")
+        .replace('<div class="row between" id="buildLabel">',m=>'<div class="row between guideLinks">'+back+files+'</div>'+m)
+        // The sidebar is hidden in playback. Keep a saved sketch reachable
+        // in either mode, next to the canvas that it came from.
+        .replace("option('linkWarning').after(resume)", "option('stage').append(resume)")
+        .replace('</head>',`<style>
+          .tourLinks{min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:0 18px}
+          .tourLinks a,.guideLinks a{color:var(--green);text-underline-offset:3px;min-height:26px;padding-block:4px}
+          .tourLinks a+a{white-space:nowrap}
+          .tourLinks #tourName{white-space:normal}
+          .guideLinks{margin-bottom:8px;font-size:.92rem}
+          .guideLinks #reviewReturn{margin:0;font-size:inherit}
+          .assembling #feedback{order:-3}
+          #stage #resume{position:absolute;z-index:2;right:10px;bottom:40px;color:var(--green);border-color:var(--green)}
+          .watching #stage #resume{bottom:auto;top:10px}
+        </style></head>`)
+      // The dental guides include two objects for scale. Count the
+      // printable pieces in the file link, not the contents of the case.
+      const kit = scenes.get(model.walkthroughs[0].at(-1))?.parts?.map(p => p.name) ?? []
+      if (kit.includes('brush') && kit.includes('tube')) {
+        page = page.replace("count+' loose parts'", "count+' items including brush and tube'")
+          .replaceAll("a.overview,a.assumptions", "a.overview,a.assumptions?.replace(/(Four|Six) printed (parts|pieces)/,'Print "+(kit.length-2)+" parts')")
+      }
+      if (tag.includes('No print report'))
+        page = page.replaceAll("a.overview,a.assumptions", "a.overview,a.assumptions?.replace(/^Unprinted\\./,'No print report.')")
     }
-    published.set(file,withSketch(page,read))
+    // The portable viewer permits only embedded images. Link to the
+    // catalogue stills without changing that policy or duplicating data.
+    if (page.includes('id="stage"') && !page.includes('id="staticGuide"')) {
+      const stills = views.map(v => '<a href="../'+v.src+'">'+html(v.label)+'</a>').join(' · ')
+      page = page.replace('<body>',() => `<body><noscript id="staticGuide">
+        <style>
+          body,main{height:auto;display:block}
+          #stage,aside>section,header .upper,header .playLink{display:none}
+          aside,#staticGuide{display:block;max-width:60ch;margin:auto;border:0}
+          #staticGuide{padding:18px 18px 0}
+          #staticGuide a,header a{display:inline-block;color:var(--green);padding-block:7px}
+        </style>
+        <p>Enable JavaScript for the interactive model.</p>
+        ${stills ? '<p>Still views · '+stills+'</p>' : ''}
+      </noscript>`)
+    }
+    published.set(file,page)
   }
   if (!/<title>[^<]+<\/title>/.test(page) || !/<h1\b[^>]*>[^<]+/.test(page))
     throw Error('Missing public title or heading in ' + file)
@@ -130,8 +191,8 @@ function prepareReview(file, label, tag, description, targets) {
 
 const seenReviews = new Set()
 const active = []
-const older = []
-const jumps = []
+const assemblies = []
+const additional = []
 function review([name,tag,description,pictures]) {
   const {label,url} = links(name)[0]
   const target = reviewPath(url)
@@ -149,22 +210,21 @@ function review([name,tag,description,pictures]) {
   if (new Set(poses).size !== poses.length) throw Error('Duplicate image pose in ' + file)
   const note = notes.find(n => n.review === base)
   const targets = links(source).map(l => l.url).filter(u => u.split('#')[0] === base)
-  prepareReview(file,label,tag,description,[...targets,...poses])
+  prepareReview(file,label,tag,description,[...targets,...poses],views)
   const heading = note?.text.match(/^\*\*([^*]+?)\.?\*\*\s*/)
   const title = '<h3><a href="'+html(target)+'">'+html(heading?.[1] || label)+'</a></h3>'
   const subject = '<small>'+format(tag)+'</small>'
+  const anchor = 'review-'+html(file.slice('docs/reviews/'.length,-5))
   if (note) {
     note.used = true
-    const id = 'review-'+html(file.slice('docs/reviews/'.length,-5))
     const photo = views[0]
-    jumps.push('<a href="#'+id+'">'+html(label)+'</a>')
     const detail = details(note.text.slice(heading?.[0].length || 0),label,views)
     for (const view of views.slice(1)) {
       if (!view.used) throw Error('Missing On the bench link for ' + view.src + ' in ' + file)
     }
     const hero = photo ? '<a href="'+html(target)+'" class="hero" aria-label="Explore '+html(label)+
       ' in 3D"><img src="'+photo.src+'" alt="'+html(photo.label)+'"></a>' : ''
-    active.push('<article><div id="'+id+'">'+hero+'</div>'+subject+title+detail+'</article>')
+    active.push('<article id="'+anchor+'">'+hero+subject+title+detail+'</article>')
     return
   }
   const id = 'view-' + seenReviews.size
@@ -174,30 +234,36 @@ function review([name,tag,description,pictures]) {
     '<a class="still" href="'+html(pose ? reviewPath(pose) : target)+'"><img loading="lazy" src="'+src+'" alt="'+html(label)+'"></a>'
   ).join('')
   const figure = views.length ? '<figure aria-label="'+html(label)+'">'+media+'</figure>' : ''
-  older.push('<article>'+figure+subject+title+'<p>'+html(description)+'</p>'+
-    '<a class="open" href="'+html(target)+'">Open review</a></article>')
+  const tour = new URL(url).hash.startsWith('#play=all')
+  const collection = tour ? assemblies : additional
+  collection.push('<article id="'+anchor+'">'+figure+title+subject+'<p>'+html(description)+'</p>'+
+    '<a class="open" href="'+html(target)+'">'+(tour ? 'Play assembly' : 'Open 3D view')+'</a></article>')
 }
 
 const seenModels = new Set()
-function model([name,sample,status,decision,files]) {
+function model([name,status,decision,...files]) {
   const slug = links(name)[0].url.split('/')[1]
   if (!/^[a-zA-Z0-9_-]+$/.test(slug) || seenModels.has(slug)) throw Error('Model ID ' + slug)
   seenModels.add(slug)
-  return '<li id="'+slug+'"><div><h4>'+format(name)+'</h4><p>'+html(decision)+'</p></div>'+
-    '<dl><div><dt>Test piece</dt><dd>'+html(sample)+'</dd></div><div><dt>Full design</dt><dd>'+
-    html(status)+'</dd></div></dl><div class="files">'+format(files)+'</div></li>'
+  return '<li id="'+slug+'"><div><h4>'+format(name)+'</h4><p class="result">'+format(status)+
+    '</p><p>'+html(decision)+'</p></div><div class="files">'+
+    files.map(line=>'<div>'+format(line)+'</div>').join('')+'</div></li>'
 }
 
-rows(sections('### Open 3D reviews from a link','## Models'),4).forEach(review)
+rows(section('### Open 3D reviews from a link')).forEach(review)
 const bench = notes.filter(n => !n.used).map(n => '<p>'+format(n.text)+'</p>').join('\n')
 const reviews = active.join('\n')
-const archive = older.join('\n')
-const shortcuts = jumps.join(' ')
-const groups = sections('## Models','### How to interpret the records').split(/^### /m).slice(1)
+const archive = additional.join('\n')
+const tours = assemblies.join('\n')
+const groups = section('## Models').split('\n### How to interpret the records')[0].split(/^### /m).slice(1)
+const jumps = []
 const models = groups.map(block => {
   const title = block.split('\n')[0]
-  return '<div class="family"><h3>'+html(title)+'</h3><ul>'+rows(block,5).map(model).join('\n')+'</ul></div>'
+  const id = title.toLowerCase().replace(/[^a-z0-9]+/g,'-')
+  jumps.push('<a href="#'+id+'">'+html(title)+'</a>')
+  return '<div class="family" id="'+id+'"><h3>'+html(title)+'</h3><ul>'+rows(block,true).map(model).join('\n')+'</ul></div>'
 }).join('\n')
+const shortcuts = jumps.join(' ')
 
 for (const path of paths) {
   if (/^docs\/reviews\/.+\.html$/.test(path) && !seenReviews.has(path)) throw Error('Add review ' + path)
@@ -208,7 +274,7 @@ if (!seenReviews.size || !seenModels.size) throw Error('Empty catalog')
 local('docs/filter.js')
 local('docs/workshop.svg')
 let page = template
-for (const [key,value] of Object.entries({bench,shortcuts,reviews,archive,models,count:seenModels.size})) {
+for (const [key,value] of Object.entries({bench,shortcuts,reviews,tours,archive,models,count:seenModels.size})) {
   const pattern = new RegExp('<!-- '+key+' -->[\\s\\S]*?<!-- /'+key+' -->')
   if (!pattern.test(page)) throw Error('Missing marker ' + key)
   page = page.replace(pattern, () => '<!-- '+key+' -->'+value+'<!-- /'+key+' -->')

@@ -14,13 +14,19 @@ The trial uses about 7% of the filament for the kit.
 
 <img src="../../docs/images/dental/trial.webp" width="490" alt="The tube sample on the left has four wide fingers and an annular stop. The brush sample on the right has six fingers and a through hole.">
 
-| QIDI Q2C · one material per job | Primary | Matching mesh | Source | Orca 2.4.2 estimate |
-| --- | --- | --- | --- | --- |
-| 1 · Grip samples · TPU 95A | [STEP](seat_trial.step) | [STL](seat_trial.stl) | [Contact sections](seat_trial.py) | 13.21 g · 1 h 52 |
-| 2 · Cup and hood · PETG | [STEP](dental_cup.step) | [STL](dental_cup.stl) | [Layout](dental_cup.py) · [Shells](cup.py) | 141.23 g · 3 h 56 |
-| 3 · Insert and end pad · TPU 95A | [STEP](cushions.step) | [STL](cushions.stl) | [Layout](cushions.py) · [Lining](boot.py) | 55.77 g · 8 h 05 |
+## Choose a plate
 
-The full kit uses **jobs 2 and 3**. Together about 197 g and 12 h 01.
+Start with job 1. [Check both fits](#which-result-changes-the-decision)
+before making the full kit. Estimates are from OrcaSlicer 2.4.2 on a QIDI Q2C.
+
+1. **Trial grips in TPU 95A** · [STEP](seat_trial.step) · [STL](seat_trial.stl)
+   · [Contact sections](seat_trial.py). Both samples together take 13.21 g and 1 h 52 min.
+2. **Cup and hood in PETG** · [STEP](dental_cup.step) · [STL](dental_cup.stl)
+   · [Layout](dental_cup.py) · [Shells](cup.py). Allow 141.23 g and 3 h 56 min.
+3. **Insert and end pad in TPU 95A** · [STEP](cushions.step) · [STL](cushions.stl)
+   · [Layout](cushions.py) · [Lining](boot.py). Allow 55.77 g and 8 h 05 min.
+
+The full kit uses **jobs 2 and 3**, about 197 g and 12 h 01 min in total.
 The estimated time often runs long on this printer. There is no measured
 correction here. All three are single plates. Centre each layout as a unit,
 in mm, with the supplied spacing and orientation. No purchased parts,

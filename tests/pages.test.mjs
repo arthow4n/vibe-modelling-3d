@@ -44,7 +44,7 @@ const catalog = `# Workshop
 ### How to interpret the records
 `
 
-test('Pages keeps object names and matches thumbnails by view across caption edits', t => {
+function workshop(t) {
   const cwd = mkdtempSync(join(tmpdir(), 'workshop-'))
   t.after(() => rmSync(cwd, {recursive:true, force:true}))
   const run = (cmd, ...args) => execFileSync(cmd, args, {cwd, stdio:'pipe'})
@@ -54,10 +54,53 @@ test('Pages keeps object names and matches thumbnails by view across caption edi
     writeFileSync(join(cwd, file), content)
   }
   run('git', 'init', '-q')
-  write('README.md', catalog)
   write('docs/index.html', readFileSync(new URL('../docs/index.html', import.meta.url)))
   for (const file of ['docs/filter.js','docs/workshop.svg','docs/images/open.png',
                       'docs/images/side.png','model/bracket/README.md']) write(file, '')
+  return {cwd,run,build,write}
+}
+
+test('stacked print records keep trial and full files separate and link back from the player', t => {
+  const {cwd,run,build,write} = workshop(t)
+  write('README.md', `# Workshop
+
+## Models
+
+### Prototypes
+
+| [Shelf bracket](model/bracket/README.md)<br>**Test printed** · Full bracket unprinted<br>Check the hinge <first>.<br>Trial · [STEP](model/bracket/trial.step)<br>Full · [STEP](model/bracket/whole.step) |
+
+### How to interpret the records
+
+## On the bench
+
+### Open 3D reviews from a link
+
+| [Assemble the bracket](${url}#play=all)<br>[Print files](model/bracket/README.md#print)<br>Fit the pin before folding.<br>Stills · [Open](docs/images/open.png) |
+`)
+  for (const part of ['trial','whole']) write('model/bracket/'+part+'.step','')
+  const path = 'docs/reviews/bracket.html'
+  const data = '{"walkthroughs":[["fold"]],"scenes":[{"name":"fold","assembly":{"poses":[{}]}}]}'
+  write(path, `<title>Model review</title><body><h1 id="title"></h1><main id="stage">
+<span id="tourName"></span><div class="row between" id="buildLabel"></div></main>
+<script type="application/json" id="data">${data}</script></body>`)
+  run('git', 'add', '.')
+  build()
+  const home = readFileSync(join(cwd, 'docs/index.html'), 'utf8')
+  assert.match(home, /<strong>Test printed<\/strong> · Full bracket unprinted/)
+  assert.match(home, /Check the hinge &lt;first&gt;\./)
+  assert.match(home, /<div>Trial · .*?trial\.step.*?<\/div><div>Full · .*?whole\.step/)
+  assert.match(home, /<!-- tours --><article id="review-bracket">.*?Play assembly/)
+  const page = readFileSync(join(cwd, path), 'utf8')
+  assert.ok(page.includes(data))
+  assert.match(page, /id="reviewReturn" href="\.\.\/#assemblies"/)
+  assert.match(page, /id="staticGuide"[\s\S]*?href="\.\.\/images\/open\.png"/)
+  assert.equal(page.match(/README\.md#print"/g).length,3) // Header, playback and inspection
+})
+
+test('Pages keeps object names and matches thumbnails by view across caption edits', t => {
+  const {cwd,run,build,write} = workshop(t)
+  write('README.md', catalog)
   // Legacy portable pages assign their source filename on startup.
   const path = 'docs/reviews/bracket.html'
   write(path, `<title>Model review</title><h1 id="title"></h1>

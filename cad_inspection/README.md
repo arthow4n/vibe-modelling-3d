@@ -332,13 +332,23 @@ before using colour to explain the joint.
    the decision and link representative views in `docs/images/`.
    Link the page from the object's current record. Update its [model
    row](../README.md#models) and [current work](../README.md#on-the-bench).
+   The catalogue uses one table cell per row so the files stay visible
+   on phones. Put `<br>` between the name, status, description and links.
+   In a model row, distinguish the test piece from the full object and
+   group files by print job or variant. Include credits and direct links
+   for use and assembly. In a review row, label the image links **Stills**.
+
    A paragraph under **On the bench** promotes the first review it links.
    Give that paragraph a bold descriptive title followed by the explanation
    you want on the homepage. End with links separated by `·`, including
-   the print record. The review row supplies the short navigation label
-   and status. For portable exports it also supplies the published title,
-   evidence link and introduction above the changing scene. Keep the
-   original HTML and revision in Git. The build adds that context in Pages.
+   the print record. Other reviews stay available below the catalogue.
+   An assembly link ending in `#play=all` goes under **All assembly guides**.
+   In the status field, link the use view first, then the matching model
+   instructions labelled **Print files** or **Print 4 parts** with the
+   actual count. The player reuses those links. For a separate trial,
+   add a direct playback link with the starting step. The build adds
+   the title, status and introduction to the published copy. Keep the
+   original HTML and revision in Git.
 
    The first image is the cover. For each additional thumbnail on a
    promoted review, append the matching view fragment to the image link,

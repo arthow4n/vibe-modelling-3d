@@ -10,114 +10,142 @@
 <meta name="description" content="Explore 3D models, compare prototypes with reported prints and find matching STEP and STL files, assembly instructions and test results.">
 <style>
 *{box-sizing:border-box}
-:root{--ink:#172e32;--teal:#075e53;--sub:#4c6163;--line:#cdd8d3;--paper:#fbfaf7;--stone:#eeede7}
+[hidden]{display:none!important}
+:root{--ink:#172e32;--teal:#075e53;--sub:#435b5b;--line:#cbd7d1;--paper:#fbfcf9;--stone:#eeefe9;--warm:#914016}
 body{margin:auto;padding:0 clamp(16px,5vw,88px);max-width:1390px;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
-header,footer,nav,.title{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-header,footer{font-size:.9rem;padding:15px 0}
+header,footer,nav,.title,.intro,.tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{font-size:.92rem;padding:15px 0}
 header{border-bottom:1px solid var(--line)}
 header strong{display:flex;align-items:center;gap:9px;letter-spacing:-.02em;font-size:1.04rem}
-nav{gap:21px;justify-content:start}
-a{color:var(--teal);text-underline-offset:.2em}
+nav{gap:20px;justify-content:start}
+a,summary{color:var(--teal);text-underline-offset:.2em}
 nav a,.open,h3 a,h4 a{text-decoration:none;font-weight:650}
 .sketch{display:inline-flex;gap:7px;align-items:center;padding:11px 15px;border-radius:12px;background:var(--teal);color:white;font-weight:650;text-decoration:none}
 .sketch:hover{color:white;background:#093f39;text-decoration:none}
-a:hover{text-decoration:underline;color:#9e3b18}
+a:hover,summary:hover{color:var(--warm);text-decoration:underline}
 :focus-visible,figure input:focus-visible+label{outline:3px solid #bc541a;outline-offset:3px}
-h1,h2,h3,h4,p,dl,dd,ul{margin:0}
+h1,h2,h3,h4,p,ul,figure{margin:0}
 h1,h2,h3,h4{line-height:1.15;letter-spacing:-.03em}
-h1{font-size:clamp(2rem,3.25vw,3rem);letter-spacing:-.055em}
-h2{font-size:clamp(1.7rem,3.5vw,2.4rem)}
-h3{font-size:clamp(1.35rem,2.4vw,1.65rem)}
+h1{font-size:clamp(2rem,3.35vw,3rem);letter-spacing:-.05em}
+h2{font-size:clamp(1.6rem,2.7vw,2.1rem)}
+h3{font-size:clamp(1.29rem,1.9vw,1.56rem)}
 p,footer{color:var(--sub)}
-small{font-size:.77rem;font-weight:680;letter-spacing:.055em;text-transform:uppercase;color:var(--teal)}
-section,article>div[id]{scroll-margin-block:18px}
-section{margin:3.2rem 0}
-#reviews{margin-top:1.75rem}
-.intro{display:flex;align-items:end;justify-content:space-between;margin-bottom:1.4rem;gap:12px}
-.intro p{max-width:51ch;line-height:1.35}
-#jump{display:none}
-.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px clamp(14px,2.1vw,30px)}
-#archive .board{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px}
-article{display:flex;flex-direction:column;gap:9px}
-article p{max-width:56ch;margin-bottom:auto}
-#reviews small{margin-top:6px;color:#8f4614}
+[id]{scroll-margin-block:15px}
+section{margin-block:3rem}
+.intro{margin:clamp(18px,3vw,38px) 0}
+.tools{gap:8px;max-width:100%}
+#filter,select,button{padding:10px 12px;border-radius:10px;border:1px solid #9aada9;background:white;color:var(--ink);font:inherit;min-height:44px;max-width:100%}
+#filter{width:17rem}
+select{max-width:13rem;text-overflow:ellipsis}
+button,summary{cursor:pointer;color:var(--teal);font-weight:620}
+summary{padding:10px 0;font-size:.94rem}
+details p{max-width:70ch;padding-bottom:10px}
+#reviews{margin-top:0}
+#reviews h2{color:var(--sub);font-size:1.03rem;font-weight:550;letter-spacing:0;margin-bottom:14px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(14px,2.1vw,30px)}
+article{display:flex;flex-direction:column;gap:8px;min-width:0}
+article p{max-width:56ch}
+small,.result strong{font-size:.88rem;font-weight:650;color:var(--warm)}
+#reviews small{margin-top:5px}
 #reviews h3 a{color:inherit;font-weight:700}
-.hero{display:block;position:relative;overflow:hidden;aspect-ratio:1.38;background:var(--stone);border-radius:16px}
-.hero img{margin:auto;width:auto;max-width:100%;mask-image:linear-gradient(to right,transparent,#000 10% 90%,transparent),linear-gradient(to top,transparent,#000 7%);mask-composite:intersect}
-.hero:after{content:"3D";position:absolute;bottom:10px;right:10px;padding:8px 9px;color:white;background:#074f4aea;border-radius:20px;font-size:.875rem;font-weight:650}
-.hero:hover:after{background:#a03c18}
-.hero:hover{text-decoration:none}
-aside{margin-top:5px}
-aside>a{display:flex;align-items:center;font-size:.93rem;font-weight:540;min-height:42px}
-aside>a[href^="https://github.com/"]{border-top:1px solid var(--line);font-weight:680}
+.hero,.poses span,.still{overflow:hidden;background:var(--stone);border-radius:14px}
+.hero{display:block;position:relative;aspect-ratio:1.7}
+.hero:hover{outline:2px solid var(--teal);outline-offset:3px}
+article img{display:block;width:100%;height:100%;object-fit:contain}
+aside{margin-top:auto}
+.actions{display:flex;gap:0 12px;flex-wrap:wrap}
+.actions a,.open,.files a{display:inline-flex;align-items:center;font-size:.92rem;font-weight:550;min-height:38px;max-width:100%}
+.actions a:first-child{width:100%;font-weight:680}
+article details{border-top:1px solid var(--line);margin-top:5px}
 .poses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:5px}
 .poses a{font-size:.91rem;text-decoration:none;font-weight:650;text-align:center;padding-bottom:5px}
-.poses a:hover,h3 a:hover{color:#9e3b18!important;text-decoration:underline}
-.poses span{display:block;overflow:hidden;border-radius:10px;background:var(--stone);aspect-ratio:1.4;margin-bottom:6px}
-.poses img[src*="/dental/"]{object-position:left bottom;transform:scale(1.16);transform-origin:top left}
-.poses img[src*="/sunglasses/"]{object-position:right bottom}
-.poses img[src*="/pixel/"]{transform:scale(1.53)}
+.poses a:hover,h3 a:hover{color:var(--warm)!important;text-decoration:underline}
+.poses span{display:block;aspect-ratio:1.45;margin-bottom:6px}
 #notes p{padding:1em 0;border-top:1px solid var(--line)}
-#archive{border-top:1px solid var(--line);padding-top:2rem}
-#archive h3{font-size:1.21rem}
-#archive p{font-size:.93rem}
-figure{margin:0 0 5px;display:grid;grid-template-columns:repeat(2,1fr);gap:4px;padding:8px;border-radius:15px;background:#eaf0ed}
+#models,#archive,#other{border-top:1px solid var(--line);padding-top:2rem}
+#total{font-weight:500;font-size:.7em;letter-spacing:-.02em;color:var(--sub)}
+#total::before{content:"("}
+#total::after{content:")"}
+.intro:has(.tools[hidden])~* a[href="#find"],#models[data-filtered]>.title a,#models[data-filtered]>.guide{display:none}
+#models[data-filtered]{margin-top:0;padding-top:0;border-top:0}
+#models[data-filtered] h2{font-size:1.28rem}
+#models[data-filtered] .family h3{margin-top:16px}
+#clear{border:0;background:transparent;padding:4px 0;text-decoration:underline;text-underline-offset:.2em}
+#jump{gap:0 18px;font-size:.93rem;margin:10px 0}
+#jump a,.title a{padding:9px 0}
+#models>p,#assemblies>p,#other>p{max-width:76ch;margin-top:8px}
+#empty{padding:12px;background:var(--stone);border-radius:8px}
+.family h3{margin:32px 0 8px;font-size:1.28rem}
+ul{list-style:none;padding:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,70px);padding:20px 0;border-top:1px solid var(--line);align-items:start}
+li:target{background:#fff1d9;outline:6px solid #fff1d9}
+h4{font-size:1.14rem;letter-spacing:-.02em;margin-bottom:6px}
+li p,.files{font-size:.94rem}
+.result{margin-bottom:5px}
+#printed-objects .result strong{color:var(--teal)}
+.files{color:var(--sub)}
+.files strong{color:var(--ink)}
+.files div+div{border-top:1px solid var(--line)}
+.files a{min-height:34px;margin-inline:2px;vertical-align:middle}
+#archive .board{margin-top:20px}
+#archive h3{font-size:1.24rem}
+#archive p{font-size:.95rem}
+#archive article small{font-weight:550}
+#archive article small a{display:inline-block;padding-block:4px}
+.open{margin-top:auto;font-weight:670;text-decoration:underline}
+figure{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;padding:6px;border-radius:15px;background:#eaf0ed}
 figure input{position:absolute;width:1px;height:1px;opacity:0}
-label{cursor:pointer;min-height:42px;display:grid;place-items:center;border-radius:9px;color:var(--teal);font-size:.82rem;font-weight:600}
+label{cursor:pointer;min-height:42px;display:grid;place-items:center;border-radius:9px;color:var(--teal);font-size:.85rem;font-weight:600;text-align:center}
 figure input:checked+label{background:var(--paper);box-shadow:0 1px 5px #132f2814}
 figure:has(label:nth-of-type(3)):not(:has(label:nth-of-type(4))){grid-template-columns:repeat(3,1fr)}
-.still{display:none;grid-row:1;grid-column:1/-1;aspect-ratio:1.62;overflow:hidden;border-radius:9px}
+figure:has(input:only-of-type) label,figure:has(input:only-of-type) input{display:none}
+.still{display:none;grid-row:1;grid-column:1/-1;aspect-ratio:1.82;border-radius:9px}
 figure input:checked+label+.still{display:block}
-article img{display:block;width:100%;height:100%;object-fit:contain}
-.title{padding-bottom:10px}
-.tools{display:flex;flex-wrap:wrap;gap:10px;max-width:100%}
-#filter,select{max-width:100%;padding:11px 13px;border-radius:12px;border:1px solid #9aada9;background:white;color:var(--ink);font:inherit}
-#filter{width:18rem}
-#total{font-weight:500;letter-spacing:-.025em;color:var(--sub)}
-.family h3{margin:36px 0 10px;font-size:1.2rem}
-ul{list-style:none;padding:0}
-li{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:22px;padding:18px 0;border-top:1px solid var(--line);align-items:center}
-li:target{background:#fff1d9;outline:6px solid #fff1d9}
-h4{font-size:1.1rem;letter-spacing:-.02em;margin-bottom:4px}
-li p,dl,.files{font-size:.92rem}
-dl div{display:grid;grid-template-columns:6em 1fr;gap:6px}
-dl div+div{margin-top:5px}
-dt{color:var(--sub)}
-dd{font-weight:540}
-.files a{display:inline-block;padding:6px 0}
-.files a:last-child{color:var(--sub);font-size:.85rem}
-footer{border-top:1px solid var(--line);margin:40px 0}
-[hidden]{display:none}
-@media(max-width:1120px){
-  #archive .board{grid-template-columns:repeat(2,1fr)}
-  .poses a{font-size:.875rem}
-}
-@media(max-width:910px){
-  .board{grid-template-columns:1fr}
-  #jump{display:flex;gap:15px;margin-bottom:16px;font-size:.92rem}
-  #jump a{line-height:1.35;padding:6px 0;text-decoration:underline}
-  #reviews article{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr auto;gap:6px 20px}
-  article>div[id]{grid-row:1/5}
-  .hero{height:100%;aspect-ratio:auto}
-  .hero img{position:absolute;inset:0;height:auto;max-height:100%}
-  li{grid-template-columns:1.2fr 1fr;gap:10px 24px}
-  .files{grid-column:1/-1}
-}
-@media(max-width:700px){
-  .intro{display:block;margin-bottom:7px}
-  .intro p{margin-top:9px;font-size:.93rem}
-  #jump{gap:6px 13px}
-  #reviews article{display:flex;gap:7px}
-  .hero{aspect-ratio:1.34;height:auto}
-  header{padding:12px 0 6px;gap:4px}
+footer{border-top:1px solid var(--line);padding-block:20px}
+@media(max-width:980px){
   header nav{order:1;width:100%}
-  header nav{gap:17px}
-  header nav a{padding:9px 0}
-  #reviews{margin-top:18px}
+  .intro{align-items:start;flex-direction:column}
+  .tools{width:100%}
+  #filter{flex:1;min-width:0}
+  .actions a{font-size:.88rem}
+  #archive .board{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  body{padding-inline:clamp(14px,4vw,24px)}
+  header{gap:5px;padding:10px 0 4px}
+  header nav{justify-content:space-between;gap:3px 8px;font-size:.88rem}
+  header nav a{padding-block:10px}
+  .sketch{padding:9px 12px}
+  .board{grid-template-columns:1fr}
+  #reviews .board{gap:20px}
+  .hero{aspect-ratio:2;height:auto}
+  #reviews h2{margin-bottom:12px}
+  .intro{margin-bottom:19px}
+  section{margin-block:32px}
+  li{grid-template-columns:1fr;gap:8px}
+  .files a{min-height:40px}
+  .title{gap:4px 12px}
+  #jump{gap:0 14px}
+  .family h3{margin-top:24px}
+}
+@media(max-width:540px){
   #archive .board{grid-template-columns:1fr}
-  #archive article{gap:7px}
-  li{grid-template-columns:1fr}
-  #filter,.tools,select{width:100%}
+  header strong{font-size:.98rem;gap:5px}
+  .tools{gap:6px}
+  select{max-width:49%;padding-inline:6px}
+  #filter{flex:1;min-width:45%;padding-inline:9px}
+  h1{font-size:clamp(1.72rem,8vw,2rem)}
+  .actions a{min-height:41px;font-size:.93rem}
+  #clear{font-size:.9rem}
+}
+@media(max-width:375px){
+  header nav{font-size:.79rem}
+  header strong{font-size:.92rem}
+  .sketch{padding:9px;font-size:.85rem}
+  .sketch svg{display:none}
+}
+@media(max-width:359px){
+  header nav span,#models[data-filtered] h2 .suffix{display:none}
 }
 </style>
 <script defer src="filter.js"></script>
@@ -125,34 +153,49 @@ footer{border-top:1px solid var(--line);margin:40px 0}
 <body>
 <header>
   <strong><img src="workshop.svg" width="25" height="27" alt="">Vibe modelling</strong>
-  <nav><a href="#models">Models &amp; files</a><a href="#archive">More reviews</a><a href="https://github.com/arthow4n/vibe-modelling-3d">GitHub</a></nav>
+  <nav aria-label="Workshop"><a href="#models">Models<span> &amp; files</span></a><a href="#assemblies">Assemblies</a><a href="#other">More views</a><a href="https://github.com/arthow4n/vibe-modelling-3d">GitHub</a></nav>
   <a class="sketch" href="sketch.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l5-1L21 7l-4-4L5 15z M14 6l4 4 M5 15l4 4"/></svg>Sketch an idea</a>
 </header>
 <main>
-<section id="reviews">
-  <div class="intro">
-    <h1>3D printing projects</h1>
-    <p>Drag to rotate a model. Choose <strong>Mark</strong> for a point or <strong>Draw</strong> to sketch on the view. Use <strong>Copy for chat</strong> to share it.</p>
+<div class="intro" id="find">
+  <h1>3D printing projects</h1>
+  <div class="tools" role="search" hidden>
+    <input id="filter" type="search" aria-label="Search models and print records" placeholder="Find a model">
+    <select aria-label="Filter by group"><option value="">All groups</option></select>
   </div>
-  <nav id="jump" aria-label="Current prototypes"><!-- shortcuts --><!-- /shortcuts --></nav>
+</div>
+<section id="reviews">
+  <h2>Compare designs in 3D</h2>
   <div id="notes"><!-- bench --><!-- /bench --></div>
   <div class="board"><!-- reviews --><a href="https://github.com/arthow4n/vibe-modelling-3d#on-the-bench">Current work and 3D reviews</a><!-- /reviews --></div>
 </section>
-<section id="archive">
-  <h2>More reviews and assembly guides</h2>
-  <div class="board"><!-- archive --><!-- /archive --></div>
-</section>
 <section id="models">
-  <div class="title"><h2>Models <span id="total" aria-live="polite"><!-- count --><!-- /count --></span></h2>
-    <div class="tools" hidden>
-      <select aria-label="Show a group of models"><option value="">All models</option></select>
-      <input id="filter" type="search" aria-label="Find a model or print result" placeholder="Find a model or print result">
-    </div>
+  <div class="title"><h2>Models<span class="suffix"> and print files</span> <span id="total" aria-live="polite"><!-- count --><!-- /count --></span></h2>
+    <a href="#find">Search ↑</a>
+    <button id="clear" hidden>Clear filters</button>
   </div>
-  <p>Open a model for settings, assembly and print history. A test piece checks part of a design. “No report” means the print outcome is unknown. “Unprinted” means the design has yet to be made.</p>
-  <p id="empty" hidden>No matches. Try a shorter search.</p>
+  <nav id="jump" aria-label="Model groups"><!-- shortcuts --><!-- /shortcuts --></nav>
+  <p class="guide">Open a model name for instructions and print history. A test piece checks only part of a design. Weights and times are slicer estimates.</p>
+  <details>
+    <summary>Print status and file downloads</summary>
+    <p>“Printed” applies to the version named. “No report” means the outcome is unknown. “Unprinted” means the part has yet to be made.</p>
+    <p>On GitHub, choose <strong>Download raw file</strong> above the file preview. On a phone, open <strong>…</strong> next to <strong>Blame</strong> and choose <strong>Download</strong>. A STEP file may appear as text.</p>
+  </details>
+  <p id="empty" hidden>No models match. Try a shorter search or clear the filters.</p>
   <!-- models --><a href="https://github.com/arthow4n/vibe-modelling-3d#models">Find models and files</a><!-- /models -->
 </section>
+<div id="archive">
+  <section id="assemblies">
+    <div class="title"><h2>All assembly guides</h2><a href="#find">Back to search ↑</a></div>
+    <p>Start with loose parts. Tap the model to pause or choose <strong>Inspect step</strong> to turn it and check the fit. <strong>Video</strong> saves a silent, captioned MP4 on supported devices.</p>
+    <div class="board"><!-- tours --><!-- /tours --></div>
+  </section>
+  <section id="other">
+    <div class="title"><h2>More designs and experiments</h2><a href="#find">Back to search ↑</a></div>
+    <p>Open a view, then drag the model to turn it. Choose <strong>Mark</strong> to point to a surface or <strong>Draw</strong> to sketch a change. Use <strong>Copy for chat</strong> to share it.</p>
+    <div class="board"><!-- archive --><!-- /archive --></div>
+  </section>
+</div>
 </main>
 <footer><span>QIDI Q2C · <a href="https://github.com/arthow4n/vibe-modelling-3d#licensing">Licences</a></span><a href="#">Back to the top ↑</a></footer>
 </body>

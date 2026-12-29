@@ -19,8 +19,8 @@ h1{font-size:clamp(2rem,4vw,3.8rem);margin-block:5px 0}
 .guide nav a:nth-child(n+5){grid-column:span 4}
 #walks{display:flex;align-items:center;gap:4px;padding-inline:12px 4px;margin-bottom:12px;background:#e4efea;border-radius:10px;font-size:.92rem;color:var(--accent)}
 #walks strong{margin-right:auto;white-space:nowrap;letter-spacing:-.02em}
-#walks strong::before{content:"";display:inline-block;border:.38em solid transparent;border-left:.58em solid currentColor;vertical-align:-.03em}
-#walks a{display:grid;place-items:center;min-height:44px;padding-inline:9px;font-weight:650}
+#walks a{display:flex;align-items:center;min-height:44px;padding-inline:7px;font-weight:650;white-space:nowrap}
+#walks a::before{content:"";border:.32em solid transparent;border-left:.5em solid currentColor}
 #controls:not([hidden]){margin:0}
 #scenario,.move,.switches,#nudge{display:flex;align-items:center;gap:8px}
 #scenario{margin:12px 0}
@@ -101,7 +101,7 @@ thead{background:#e8efeb}
   #products a{font-size:.93rem;gap:4px;padding:5px 3px 6px}
   #products b{font-size:.7rem}
   #walks{padding-inline:8px 3px;font-size:.85rem}
-  #walks a{padding-inline:6px}
+  #walks a{padding-inline:4px}
   .guide nav a{flex-basis:21%;padding-inline:3px}
   label,.actions button{font-size:.84rem}
   #path{font-size:1rem;padding:5px}

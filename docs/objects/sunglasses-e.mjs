@@ -48,7 +48,7 @@ function start(m) {
   }
   let key='back',end=false
   const comparing=()=>key==='back'||key==='printed'
-  const revision={status:$('status').textContent,size:$('size').textContent,title:$('caseName').textContent,guide:$('guide').href}
+  const revision={status:$('status').textContent,size:$('size').textContent,title:$('caseName').textContent,guide:$('guide').href,summary:$('summary').textContent}
   const view=linkView({name:'Sunglasses case with slimmer hinges',caption:()=>captions[key][0],
     fragment:()=>[key,new URLSearchParams(end?'side=1':'')],reset:()=>draw()})
   function draw(params,keep=false) {
@@ -59,6 +59,8 @@ function start(m) {
     $('status').textContent=printed?'Printed E':revision.status
     $('size').textContent=printed?'Original size · 164 × 105.82 × 69 mm':revision.size
     $('caseName').textContent=printed?'Sunglasses case with original hinges':revision.title
+    $('summary').textContent=printed?
+      'The owner likes this case but finds the hinges bulky. Use Print files to make the original case E. Choose Slim hinges to see the proposed lid open or laid out for printing.':revision.summary
     $('files').href=printed?'#original':'#print'
     $('guide').href=printed?'https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_case/notes/printing_and_design.md':revision.guide
     $('guide').textContent=printed?'Original E guide':'Slim hinge guide'
@@ -70,6 +72,8 @@ function start(m) {
     $('switch').textContent=key==='printed'?'Show slimmer hinges':'Show original hinges'
     $('tip').textContent=end?'Look from behind':'Look along the hinge'
     for(const a of tabs){
+      // Only the two back views have a matching pose for the printed case.
+      a.hidden=printed&&a.hash!=='#back'&&a.hash!=='#printed'
       if(a.hash==='#'+key)a.setAttribute('aria-current','page')
       else a.removeAttribute('aria-current')
     }

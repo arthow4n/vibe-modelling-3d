@@ -60,5 +60,7 @@ Magnetic hold, charging and heat through the plastic remain unverified.
   The independent release belonged to this design. Flat accessory
   access is the goal that led to it.
 
+## Credits
+
 OpenAI Codex Cloud · GPT-6 · reasoning effort unknown. Earlier attribution
 and physical reports stay with the [original case](../pixel_11_pro_xl_case/README.md).

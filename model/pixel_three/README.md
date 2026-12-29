@@ -231,6 +231,8 @@ have no TPU slice or physical fit check.
 
 ### Bow files
 
+The trial includes the grip and frame. [Fit the hoop](#1--bow) · [Play the trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-bow-4dfd78ae4109.html#play=all&start=trial-hoop)
+
 - **PETG trial** · [STEP](bow_trial.step) · [STL](bow_trial.stl) · [Source](bow_trial.py) · 26.71 g, 49 min. Add a 42 mm pin of 1.75 mm PETG filament.
 - PETG grip only · [STEP](bow.step) · [STL](bow.stl) · [Source](bow.py)
 - TPU case and guard · [STEP](bow_case.step) · [STL](bow_case.stl) · [Source](bow_case.py)
@@ -238,12 +240,16 @@ have no TPU slice or physical fit check.
 
 ### Glide files
 
+The trial includes the grip and frame. [Dry fit the bare carrier before pinning](#glide-fit) · [Play the trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html#play=all&start=trial-hoop)
+
 - **PETG trial** · [STEP](glide_trial.step) · [STL](glide_trial.stl) · [Source](glide_trial.py) · 34.74 g, 1 h 02 min. Add a 42 mm pin of 1.75 mm PETG filament.
 - PETG grip only · [STEP](glide.step) · [STL](glide.stl) · [Source](glide.py)
 - TPU case and guard · [STEP](glide_case.step) · [STL](glide_case.stl) · [Source](glide_case.py)
 - [Inspect the assembled Glide](glide_assembled.step) · Reference only.
 
 ### Span files
+
+The trial includes the grip and frame. [Fit the links and sleeve](#3--span) · [Play the trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-span-329680e188e2.html#play=all&start=trial-inner_l)
 
 - **PETG trial** · [STEP](span_trial.step) · [STL](span_trial.stl) · [Source](span_trial.py) · 30.17 g, 1 h 01 min. Add a 47 mm pin of 1.75 mm PETG filament.
 - PETG grip only · [STEP](span.step) · [STL](span.stl) · [Source](span.py)
