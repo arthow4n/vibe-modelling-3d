@@ -60,15 +60,15 @@ assume High Temp Plate. Time and mass are estimates from the STLs.
 
 ## Assemble the grip
 
-[Watch all six steps of the PETG trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-c7d6976ae53f.html#play=all) · [Start with the ring](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-c7d6976ae53f.html#view=ring) · [Follow the pin through the hinge](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-c7d6976ae53f.html#view=pin&sample=12&inside=1) · [See the plate lift the ring](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pad&at=14)
+[Watch all six steps of the PETG trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-e30c66c42c28.html#play=all) · [Start with the ring](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-e30c66c42c28.html#view=ring) · [Follow the pin through the hinge](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-e30c66c42c28.html#view=pin&sample=12&inside=1) · [See the plate lift the ring](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pad&at=14)
 
 **The carrier goes into the frame ring first.** The 72.8 mm flange
 cannot pass through the 62.48 mm opening. The old instruction to lower
 the frame over the flange would jam against the entire lip.
-[See the obstruction](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-c7d6976ae53f.html#view=frame-trial&sample=36)
-and [inspect the three brake pads](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-c7d6976ae53f.html#view=frame&sample=41).
+[See the obstruction](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-e30c66c42c28.html#view=frame-trial&sample=36)
+and [inspect the three brake pads](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-e30c66c42c28.html#view=frame&sample=41).
 
-[![The carrier enters the wide recess ring first](../../docs/images/assembly/flip.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-c7d6976ae53f.html#view=frame)
+[![The carrier enters the wide recess ring first](../../docs/images/assembly/flip.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-e30c66c42c28.html#view=frame)
 
 1. Set the carrier wide flange down. Hold the ring flat between the
    bearings, smooth outside face up, curve towards the open end.

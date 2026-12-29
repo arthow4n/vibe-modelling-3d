@@ -92,7 +92,7 @@ adhesion, actual seam size, layer strength, surface finish or TPU recovery.
 The [original directions](https://github.com/arthow4n/vibe-modelling-3d/blob/058946b0cf87b42a054d3d0a141205c125f70d5e/model/pixel_pocket/README.md#assemble-the-grip)
 put the lifting plate and support in before lowering the trial frame
 over the flange. The earlier fit check covered the seated pads, but
-missed the frame's approach. [Try both directions](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-c7d6976ae53f.html#view=frame-trial&sample=36).
+missed the frame's approach. [Try both directions](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-e30c66c42c28.html#view=frame-trial&sample=36).
 
 | What moves into the PETG frame | Largest sampled overlap of carrier and frame |
 | --- | --- |
@@ -105,7 +105,7 @@ radial interference at the pads is intentional for the TPU shell.
 Ease those high spots on the PETG trial if needed. No flex, friction
 or necessary force was calculated.
 
-[Watch all six steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-c7d6976ae53f.html#play=all). The [guide](../assembly_guide.py) moves the whole pinned carrier
+[Watch all six steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-assembly-e30c66c42c28.html#play=all). The [guide](../assembly_guide.py) moves the whole pinned carrier
 14 mm in 0.35 mm intervals, with an extra pose just past estimated
 first contact. The remaining steps assume the carrier can be seated.
 All other joins met their sampled criteria. Each checks against every
