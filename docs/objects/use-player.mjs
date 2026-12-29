@@ -263,9 +263,14 @@ export function usePlayer({source,view,link,keepAngle}) {
     choices=guides(model,page,q,params)
     bar.hidden=!choices.length
     if(!choices.length){bookmark=null;return false}
-    guide=choices.find(g=>goal(g)===params?.get('goal'))||
-      choices.find(g=>g.name===bookmark?.name&&currentStep(g,page,q))||
-      choices.find(g=>currentStep(g,page,q))||choices[0]
+    // A direct clip link can name the short lid without specifying paste.
+    // Some goals share the same first action, so keep both when they match.
+    const action=params?.get('action')
+    const matching=action&&choices.filter(g=>g.steps.some(s=>s.id===action))
+    const candidates=matching?.length?matching:choices
+    guide=candidates.find(g=>goal(g)===params?.get('goal'))||
+      candidates.find(g=>g.name===bookmark?.name&&currentStep(g,page,q))||
+      candidates.find(g=>currentStep(g,page,q))||candidates[0]
     if(bookmark?.name!==guide.name)bookmark=null
     manual=currentStep(guide,page,q,bookmark?.step)
     const compare=page==='compare'&&q.get('v')

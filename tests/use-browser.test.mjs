@@ -140,6 +140,11 @@ test('product walkthroughs',{skip},async t=>{
     await tab.locator('#usePlayer').waitFor()
     assert.equal(await tab.locator('#useChapters li').count(),5)
     assert.match(await tab.getAttribute('#useAssembly','href'),/dental-wrap-.*#play=all/)
+
+    const direct=await visit(t,'dental-packing','#pods&play=use&action=short',phone)
+    assert.equal(await direct.inputValue('#useGoal'),'paste')
+    assert.equal(await direct.innerText('#useHeading'),'Unscrew the short lid')
+    assert.equal(await direct.innerText('#useSingle'),'Play all')
   })
 
   await t.test('without an encoder the stand can still be opened, scrubbed and inspected',async t=>{
