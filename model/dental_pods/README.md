@@ -18,8 +18,8 @@ short strokes. Regrip as needed. Lift straight up once it turns freely.
 
 **The old short-lid animation shows a faulty regrip.** The two forearms
 cannot reach one pair of shoulders on the test body. Use it to inspect
-the parts. [Compare two ways of turning the lid](notes/turn.md) before
-trying the grip.
+the parts. [Compare four ways of turning the lid](notes/turn.md),
+including one where both hands turn.
 
 ## Try the joint
 

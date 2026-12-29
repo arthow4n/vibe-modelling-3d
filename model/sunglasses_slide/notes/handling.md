@@ -133,12 +133,18 @@ The [surface test](../../../examples/fit/trace.mjs) follows the same
 material on each side between poses. Allow up to 0.01 mm of relative
 travel per step for pickup, 0.025 for the opening thumb and slide
 return, 0.35 for the side guide and 1.6 for the rolling index during
-wrap closure. The nearest sampled lens gap at the pinch is now
+wrap closure. For the fixed support, compare each pad with its **first**
+purchase throughout, allowing 0.01 mm drift. In a [trial](../../../tests/refine.test.mjs)
+at the 72 mm pause, moving the left wrist 5 mm along the wall still
+passed the pad, posture and clearance checks. The gap stayed at about
+0.20 mm. Following the pad against the wall catches the slide.
+
+The nearest sampled lens gap at the pinch is now
 **0.88 mm** in both. Even the 0.90 mm force calculation below could
 involve some lens contact under load. Keep that uncertainty in mind.
 
 The [eight replays](../../../docs/checks/sunglasses-carry.json) cover
-966 displayed states and 1,252 intermediate poses. The largest movement
+966 displayed states and 1,244 intermediate poses. The largest movement
 of a displayed vertex between samples is under 4 mm. The smallest gap
 between a native hand or arm shape and the product is only **0.028 mm**
 during wrap closure. The [old path](../../sunglasses_wrap/notes/grip.md#between-the-slider-settings)
@@ -159,9 +165,9 @@ can choose different forces and points for different scenarios.
 
 | Example hold | Slide | Wrap |
 | --- | ---: | ---: |
-| Loaded, closed | 6.62 N | 9.05 N |
-| Loaded, open | 5.74 N | 6.66 N |
-| Empty, open | 5.40 N | 5.47 N |
+| Loaded, closed | 6.62 N | 8.98 N |
+| Loaded, open | 5.74 N | 6.62 N |
+| Empty, open | 5.40 N | 5.43 N |
 | Rim squeeze during pickup | 2.52 N | 2.52 N |
 
 At 0.65 mm reach and friction 0.25 the estimated squeeze rises to
@@ -169,7 +175,7 @@ At 0.65 mm reach and friction 0.25 the estimated squeeze rises to
 friction of at least 0.345 at the sampled thumb. The selected point
 on the slope requires **0.76 mm** of closure. The nearer bottom contact
 alone does not demonstrate that purchase. At friction 0.40 the support
-needs about 15 N. Increasing the lift to 5 N takes it to 31 N.
+needs about 15 N. Increasing the lift to 5 N takes it to 29 N.
 
 ### Which slide grip costs less to hold?
 
@@ -191,7 +197,7 @@ point contacts. Pressure would need a loaded contact area.
 | --- | ---: | ---: |
 | Groove, 10 N forward and 8 N down | 15.06 | 16.25 |
 | Exposed edge, 5 N forward and 1.75 N down | 40.68 | 20.42 |
-| Far edge, 5 N back and 0.25 N down | 9.82 | 14.94 |
+| Far edge, 5 N back and 0.25 N down | 10.35 | 15.35 |
 
 The low grip reduces the largest supporting load in these scenarios.
 It also leaves the wrist more bent, makes closure more demanding and
@@ -222,10 +228,10 @@ comfort limits.
 
 | Support and assumed closure | Groove | Edge | Closing |
 | --- | ---: | ---: | ---: |
-| High, 0.90 mm | 0.76 | 1.99 | 0.48 |
+| High, 0.90 mm | 0.76 | 1.99 | 0.51 |
 | Low, 0.90 mm | 0.40 | 0.42 | 0.23 |
-| High, 0.65 mm | 1.58 | 3.47 | 0.86 |
-| Low, 0.65 mm | 0.93 | 0.79 | 0.41 |
+| High, 0.65 mm | 1.58 | 3.47 | 0.90 |
+| Low, 0.65 mm | 0.93 | 0.79 | 0.42 |
 
 At 0.26 mm the high thumb has less than 1 mm² available. Even on the
 low grip the edge result rises above 9 MPa. Read that as a warning

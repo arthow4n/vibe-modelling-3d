@@ -3,8 +3,10 @@
 **Try opening the fingers around the lid and turning back in place.**
 On the wide pod this saved about 83 cm of wrist travel over five grip
 changes, with the same six loaded turns. If the tall neighbour or a
-stiff thread makes control difficult, try smaller turns. Both parts are
-unprinted. We have no measured opening torque or user preference.
+stiff thread makes control difficult, try smaller turns. If the narrow
+body feels steady, [let that hand turn it too](#what-if-both-hands-turn).
+Both parts are unprinted. We have no measured opening torque or user
+preference.
 
 [Old view, turn](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#pods&do=short&at=30) ·
 [Old view, regrip](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#pods&do=short&at=70) ·
@@ -74,10 +76,11 @@ small cap hides several pads. These clips support local finger opening
 and a change of purchase, with considerable freedom in how the two
 hands share the turn.
 
-| Recording | Grip | Turn | Reset | Next purchase | Compare |
+| Source | Grip | Turn | Reset | Next purchase | Also inspect |
 | --- | --- | --- | --- | --- | --- |
-| 041 · 013 · 023 cam0 | ![F32](recordings/041-13-023_cam0-32.jpg) | ![F44](recordings/041-13-023_cam0-44.jpg) | ![F52](recordings/041-13-023_cam0-52.jpg) | ![F64](recordings/041-13-023_cam0-64.jpg) | ![Cap in hand at F112](recordings/041-13-023_cam0-112.jpg) |
-| 050 · 012 · 009 cam1 | ![F32](recordings/050-12-009_cam1-32.jpg) | ![F48](recordings/050-12-009_cam1-48.jpg) | ![F56](recordings/050-12-009_cam1-56.jpg) | ![F64](recordings/050-12-009_cam1-64.jpg) | ![Same model turn from behind](pod-30-turn-back.webp) |
+| Person 041 · 013 · 023 cam0 | ![First grip](recordings/041-13-023_cam0-32.jpg) F32 | ![Turn](recordings/041-13-023_cam0-44.jpg) F44 | ![Open fingers](recordings/041-13-023_cam0-52.jpg) F52 | ![Second grip](recordings/041-13-023_cam0-64.jpg) F64 | ![Cap in hand](recordings/041-13-023_cam0-112.jpg) F112 |
+| Person 050 · 012 · 009 cam1 | ![First grip](recordings/050-12-009_cam1-32.jpg) F32 | ![Turn](recordings/050-12-009_cam1-48.jpg) F48 | ![Open fingers](recordings/050-12-009_cam1-56.jpg) F56 | ![Second grip](recordings/050-12-009_cam1-64.jpg) F64 | ![Rear of the simulated turn](pod-30-turn-back.webp) Simulation, 30° |
+| Simulated shared turn | ![Grip beside tall pod](pod-pair-start.webp) | ![Base turns with left hand](pod-pair-turn.webp) | ![Both hands reverse](pod-pair-reset.webp) | ![Ready again](pod-pair-again.webp) | ![Wide lid clear](pod-pair-lift.webp) |
 
 ## Distinguish a feasible detour from a useful one
 
@@ -89,18 +92,21 @@ cap angle. The reset distance follows the midpoint of the thumb and
 index tips from turn to reset and divides by wrist-to-middle-knuckle
 length. Compute it again in the other palm's moving frame. That palm
 is an imperfect proxy for the container. The model uses distal capsule
-ends in place of tracked tips.
+ends in place of tracked tips. Measure it with fingers open halfway
+round the return stroke. The midpoint in a list of poses can shift
+when extra steps are needed on the way back.
 
-| Source | Turning hand / support | Tip gap at turn, reset, next grip (mm) | Reset distance | Relative to support |
-| --- | ---: | ---: | ---: | ---: |
-| 036 | 56° / 23° | 22, 67, 21 | 0.160 | 0.219 |
-| 041 | 41° / 7° | 22, 70, 38 | 0.138 | 0.285 |
-| 050 | 33° / 35° | 53, 86, 51 | 0.164 | 0.280 |
-| 60° and withdraw | 60° / 0° | 77, 102, 77 | 0.679 | 0.679 |
-| 60° in place | 60° / 0° | 77, 102, 77 | 0.165 | 0.165 |
-| 30° in place | 30° / 0° | 77, 102, 77 | 0.121 | 0.121 |
+| Source | Turning hand / support | Turn between palms | Tip gap at turn, reset, next grip (mm) | Reset distance | Relative to support |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 036 | 56° / 23° | 68° | 22, 67, 21 | 0.160 | 0.219 |
+| 041 | 41° / 7° | 35° | 22, 70, 38 | 0.138 | 0.285 |
+| 050 | 33° / 35° | 61° | 53, 86, 51 | 0.164 | 0.280 |
+| 60° and withdraw | 60° / 0° | 60° | 77, 102, 77 | 0.687 | 0.687 |
+| 60° in place | 60° / 0° | 60° | 77, 102, 77 | 0.148 | 0.148 |
+| 30° in place | 30° / 0° | 30° | 77, 102, 77 | 0.121 | 0.121 |
+| Share 60° | 40° / 20° | 60° | 77, 102, 77 | 0.251 | 0.148 |
 
-The relative comparison weakens the apparent match. **Both** compact
+The relative comparison weakens the apparent match. All three compact
 resets are smaller than the recorded ones in the supporting frame.
 The 60° compact trial still removes the conspicuous reach away.
 The first two trials have identical lid angles and lift under load.
@@ -113,6 +119,7 @@ rejects a change over 0.01 mm. A different grip could change leverage.
 | 60° and withdraw | 5 | 452 | 2,154 mm | 2,186 mm | −30° to 40° |
 | 60° in place | 5 | 267 | 1,321 mm | 1,554 mm | −30° to 31° |
 | 30° in place | 11 | 264 | 1,375 mm | 1,162 mm | −3° to 32° |
+| Share 60° | 5 | 223 | 745 mm | 992 mm | −19° to 19° |
 
 The longer withdrawal adds room to see the part. On this geometry we
 found no need for it. At **first purchase** the short turn starts with
@@ -120,8 +127,39 @@ about −1° wrist flexion versus −24° on the long turn, useful to try if
 breaking the thread free takes effort. At the end of the first stroke
 both reach about 31°. The short turn costs six extra grips. At the final
 lift both have forearm rotation −37°, deviation 2° and flexion 20°
-in native coordinates. A person could also turn the base. We did not
-fit that strategy or a wet grip.
+in native coordinates.
+
+## What if both hands turn?
+
+At F48 the palms of 050 have turned through similar angles. Only
+looking at the turning hand would suggest a small stroke. Express
+its orientation in the bracing palm's axes first and the change is
+about **61°**. The axes of the two turns matter. Subtracting 35° from
+33° would miss most of it.
+
+Try giving the left hand 20° of the work, close to the 23° excursion
+in 036. This is a trial in one horizontal plane. The real container
+tilts and the palm need not follow it exactly. Hold the narrow body
+on its axis. In the simulated row above the wide pod swings towards
+the right wrist as the thumb comes around. Then the hand opens. The
+left hand turns both pods back while the right fingers are clear.
+The same two pads on the narrow body must keep their grip. Freezing
+that hand for one sample during this return
+[breaks the check](../../../tests/test_regrip.py).
+
+This reduces right wrist flexion at the end of the first turn from
+31° to 19° and at the final lift from 20° to 6°. The closest the
+right wrist comes to its deviation limit during the first stroke
+changes from 3.2° to 6.7°. But the left wrist travels **417 mm**
+instead of staying still. Its peak deviation increases from 16° to
+19° and it has to support the offset weight throughout. The same
+60° relative stroke still needs the same thread torque. Sharing the
+turn does not halve the squeeze. Try the fixed base if it slips.
+
+Moving the pivot midway between pods also gave plausible endpoints.
+On the approach the [wrist moved just 0.08 mm while the elbow jumped
+21 mm](../../../tests/test_arm_replay.py), even after six subdivisions.
+We discarded that path. Another fit might work.
 
 [Chang, Ho and Su](https://pubmed.ncbi.nlm.nih.gov/18484399/) measured
 16 women opening an instrumented cylinder. Both grasp pattern and holding
@@ -150,7 +188,11 @@ reset the lid remains on its threads and we assume no backdrive. Check
 the base pads, opposite cap pads, other hand, native shapes, torso and
 visible skin at every sample. In the proposed grasps, pad gaps stay
 under 0.24 mm and per-step relative travel under 0.021 mm, assuming
-local skin closure. The native body clearance is at least about 2 mm.
+local skin closure. For the [moving support](../../../examples/fit/carried.mjs)
+the solid checks run in the frame of the narrow pod. Verify that the
+same supporting skin stays within 0.01 mm of its original location
+there. Match the rendered vertices to the world poses and replay both
+arms with one fixed torso. The native body clearance is at least about 2 mm.
 Subdivide steps over 7° or 12 mm of tracked motion. Finer sampling
 could expose a missed contact. The wrist skin and arm outlines are
 approximate.

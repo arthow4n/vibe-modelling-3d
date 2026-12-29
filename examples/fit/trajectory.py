@@ -49,7 +49,32 @@ def task(limbs, labels):
     return {side: excursions(track) for side, track in tracks.items()}
 
 
-def under_load(rows, holds):
+def nearest_limits(arm, rows, digits):
+    """Least angle left to a native stop during this purchase.
+
+    Keep the upper arm, wrist and each credited digit separate. A straight
+    finger can be at a model stop even in a perfectly ordinary posture.
+    Moving one angle in isolation may break the grasp or hit a neighbour.
+    """
+    names = ('thumb', 'index', 'middle', 'ring', 'little')
+    groups = {'arm': (0, 4), 'wrist': (4, 7)}
+    for name in digits:
+        start = 7 + 4 * names.index(name)
+        groups[name] = (start, start + 4)
+    q = np.asarray([r['hand']['arm']['q'] for r in rows])
+    differences = np.abs(q[:, :, None] - arm.bounds)
+    result = {}
+    for group, (start, end) in groups.items():
+        values = differences[:, start:end]
+        pose, column, stop = np.unravel_index(values.argmin(), values.shape)
+        j = start + column
+        name = arm.model.joint(arm.free[j]).name.removesuffix('_r')
+        result[group] = dict(joint=name, at=rows[pose]['at'], stop=('low', 'high')[stop],
+                             degrees=round(float(np.rad2deg(values.min())), 3))
+    return result
+
+
+def under_load(arm, rows, holds):
     """Peak absolute wrist coordinates under load, plus takeover and release."""
     def wrist(row):
         return np.rad2deg(row['hand']['arm']['q'][4:7])
@@ -65,5 +90,6 @@ def under_load(rows, holds):
         result.append(dict(acquire=start, release=end, first=angles[0].round(2).tolist(),
                            last=angles[-1].round(2).tolist(),
                            peak=angles[peaks, np.arange(3)].round(2).tolist(),
-                           at=[active[i]['at'] for i in peaks]))
+                           at=[active[i]['at'] for i in peaks],
+                           nearest=nearest_limits(arm, active, hold['digits'])))
     return result

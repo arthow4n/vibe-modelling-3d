@@ -3,9 +3,12 @@ import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import test from 'node:test'
 import {bindControls,browserFrames,playback,sceneId} from '../examples/fit/controls.mjs'
+import {witness} from '../examples/fit/action.mjs'
 import {decisions} from '../examples/fit/review.mjs'
+import {inspectPose} from '../examples/fit/scene.mjs'
 import {partsFor,rules} from '../model/sunglasses_slide/action.mjs'
-import {actions,product} from '../docs/objects/sunglasses-use.mjs'
+import {actions,position,product} from '../docs/objects/sunglasses-use.mjs'
+import {support} from '../docs/objects/sunglasses-grips.mjs'
 
 test('bind the adapter to visible controls, including hides, jumps and extra actions',()=>{
   const triangle={name:'lever',mesh:{points:[[0,0,0],[0,1,0],[1,0,0]],faces:[[0,1,2]]}}
@@ -34,10 +37,27 @@ test('playback has to visit every position and keep the same hand at joins',()=>
     {route:'#lift',start:0,end:1,frames:['held','up']}]
   const rows=routes.flatMap(({route,start,frames})=>frames.map((scene,i)=>({route,scene,at:start+i})))
   assert.deepEqual(playback(routes,[rows]),[['#reach','#lift']])
+  assert.deepEqual(playback(routes,[rows],[rows]),[['#reach','#lift']])
+  assert.deepEqual(playback(routes,[],[rows]),[['#reach','#lift']])
+  assert.throws(()=>playback(routes,[rows],[rows.slice(0,3)]),/different routes/)
+  assert.throws(()=>playback(routes,[rows],[rows.toSpliced(1,1)]),/Skipped/)
   assert.throws(()=>playback(routes,[rows.toSpliced(1,1)]),/Skipped/)
   assert.throws(()=>playback(routes,[rows.slice(0,-1)]),/Incomplete/)
   routes[1].frames[0]=rows[3].scene='other hand'
   assert.throws(()=>playback(routes,[rows]),/Disconnected/)
+})
+
+test('the returning hand releases the frame before it withdraws and moves to the cover',()=>{
+  for(const kind of ['slide','wrap']){
+    const m=partsFor(kind)
+    const returning=at=>product(m,kind,'return',at).value
+    assert.equal(returning(60),'0 mm up')
+    assert.equal(returning(61),'Release')
+    assert.equal(returning(72),'Release')
+    assert.equal(returning(73),'Withdraw')
+    assert.equal(returning(100),'Withdraw')
+    assert.equal(returning(101),'To the cover')
+  }
 })
 
 test('strategy comparisons have to follow the actual order through release',()=>{
@@ -78,12 +98,18 @@ test('the actual public controls paint exactly the surfaces exercised offline',{
         const {parts}=product(m,kind,step,at)
         tick({at,parts})
         if(kind==='slide'&&step==='open'&&at===45){
-          // Keep the roof at the shared reading. Substituting even the next
-          // valid arm pose cannot stand in for what the owner actually saw.
+          // Keep the roof at the shared reading. A half-step lag of the
+          // driving hand clears every solid but loses the thumb contact.
+          const late=at-.5
+          const delayed=[...parts.slice(0,-1),product(m,kind,step,late).parts.at(-1)]
+          const hands={Support:support(kind),'Right hand':position(kind,step,late).right}
+          const pose=inspectPose('lag',delayed,hands,spec.neighbourGap)
+          const {h,skin}=pose.actor(spec.actor)
+          const hit=witness(h,skin,'thumb',pose.object(spec.object).target,1)
+          assert(hit.gap>spec.pads[0].gap)
           const drift=bindControls(routes).action({...spec})
           for(let i=spec.start;i<at;i++)drift({at:i,parts:product(m,kind,step,i).parts})
-          const next=product(m,kind,step,at+1).parts.at(-1)
-          assert.throws(()=>drift({at,parts:[...parts.slice(0,-1),next]}),/displayed geometry/)
+          assert.throws(()=>drift({at,parts:delayed}),/displayed geometry/)
         }
       }
     }

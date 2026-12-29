@@ -11,7 +11,7 @@ import numpy as np
 from examples.fit.arm import NativeArm, Setup
 from examples.fit.comparison import save_views
 from examples.fit.coordination import Coordination
-from examples.fit.trajectory import task, under_load
+from examples.fit.trajectory import nearest_limits, task, under_load
 
 
 def replay(limbs, results, step):
@@ -65,7 +65,15 @@ def replay(limbs, results, step):
                                 mm=float(distance), coordination=coordination)
         if 'side' in result:
             active = [r for r in rows if r['hand']['side'] == result['side']]
-            result['native']['loadedWrist'] = under_load(active, result.get('holds', [result]))
+            result['native']['loadedWrist'] = under_load(arm, active, result.get('holds', [result]))
+            # A supporting hand must sustain the case even during an
+            # unloaded reach, release or repositioning of the other hand.
+            support = result['support']
+            if 'actor' in support:
+                if support['side'] == result['side'] or support['side'] not in sides:
+                    raise ValueError(f'{label} needs a distinct supporting hand')
+                bracing = [r for r in rows if r['hand']['side'] == support['side']]
+                result['native']['supportLimits'] = nearest_limits(arm, bracing, support['digits'])
 
 
 def review_tasks(limbs, report):

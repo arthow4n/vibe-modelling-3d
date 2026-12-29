@@ -6,7 +6,7 @@ each moving piece. If you have to read the intended answer to see it,
 open the palm side and the view along the joint. Then measure it.
 
 [How an opening survived the old checks](../../model/sunglasses_wrap/notes/grip.md) ·
-[Three ways to turn a screw cap](../../model/dental_pods/notes/turn.md) ·
+[Four ways to turn a screw cap](../../model/dental_pods/notes/turn.md) ·
 [A press and three lifts](../../model/dental_cup/action.mjs) ·
 [Tests that break the grip](../../tests/action.test.mjs) ·
 [The same release with and without gravity](../../tests/test_hinge_release.py)
@@ -101,8 +101,10 @@ the excursion helped, keep the same work and compare the resets.
    and decode the camera data separately from any hand estimate.
    [describe](regrip.py) measures hand rotation, tip gap and reset
    displacement at the first grip, end of turn, release and new grip.
-   Track the base too. Turning a jar towards the working hand can look
-   like the hand reaching further.
+   Track the base too. Compare the palm frames relative to each other.
+   Equal turns can add or cancel. Pick the same event in each trial,
+   such as fingers open halfway round the return. Counting samples
+   gives a different answer if one part of the path needed finer steps.
 2. Hold the object, motion under load and support fixed. Compare the
    complete path with a local reset. [same_purchases](regrip.py)
    checks that the two runs retain both sets of loaded landmarks. Check
@@ -115,6 +117,16 @@ the excursion helped, keep the same work and compare the resets.
    depends on unknown loads. [Moving the slide support](../../model/sunglasses_slide/notes/handling.md#which-slide-grip-costs-less-to-hold)
    helped the last push but cost more wrist bend and more effort on
    closure in the calculation.
+4. Try [sharing a turn](../../model/dental_pods/notes/turn.md#what-if-both-hands-turn)
+   if the object can move. For a separate study of a vertical turn held
+   in air, [sharedTurn](carried.mjs) checks the mechanism in the moving
+   base frame. The same distal skin of both supporting digits must stay
+   with the base, including during resets. Supply all carried solids,
+   world joint tracks, a vertical pivot, step limit in radians and
+   allowed movement in mm. [Replay](check.py) both arms in the fixed
+   world setup and inspect the rendered turn. A counter, nearby wall,
+   rolling grip or changed support needs its own treatment. This study
+   alone cannot certify a public review.
 
 ## Generate a candidate under constraints
 
@@ -198,8 +210,13 @@ as the interactive view. Keep the test outside the viewer.
   each subdivision. Splitting a step should never buy more slip.
   Apply that rule to any extra guide contact in `inspect` too.
   For `support` use `{object,level}` on a counter or
-  `{object,actor,pads,opposition}` for a bracing hand. Both the stationary
-  base and the reaction contacts are tested afresh. Set `followers` to
+  `{object,actor,pads,opposition,travelError}` for a bracing hand. For
+  this fixed grip, specify allowable drift since **first contact** in
+  mm. Check the same skin and object material as well as the current
+  gap. A hand sliding along a straight wall can keep the same gap.
+  A deliberate rolling or sliding support needs its own motion and
+  force check. Both the stationary base and the reaction contacts
+  are tested afresh. Set `followers` to
   the names of pieces that move with the driver. Unexpected motion or
   motion when the driver stops fails. Verify the actual joints, stops,
   coupled travel and any [passive handoff](../../tests/test_hinge_release.py)
@@ -249,11 +266,17 @@ The [browser check](controls.mjs) walks the local review in Chromium.
 It operates each slider, compares the parts actually painted by the
 viewer at **every** setting with the offline parts (including shifts,
 faces and points rounded to 0.0001 mm) and tests the view switches,
-jumps and start of individual playback. For a sequence, use a
+jumps and every pose during an individual Replay. For a sequence, use a
 `#sequence` button with `aria-pressed` during play and a current
 `nav a[aria-current="step"]`. The check follows every actual canvas
 paint during that run. Skipping a pose, a hand appearing at a join or
-changing the declared order fails. For a different control or viewer,
+changing the declared order fails. When there is a separate guided
+player (`#playUse`), the walk also seeks its `#useTime` slider at
+0.01 s intervals. Each new shared route and step must paint the
+corresponding parts. Both sequences must include the free reach
+and withdrawal. This checks the selectable motion. It does not
+verify movie encoding, captions or timing on a particular device.
+For a different control or viewer,
 extend the walk and [test the failure](../../tests/controls.test.mjs) first.
 
 The [runner](review.mjs) renders those steps from the checked parts. The
@@ -261,7 +284,21 @@ The [runner](review.mjs) renders those steps from the checked parts. The
 and joint angles at each boundary. Each `loadedWrist` lists forearm
 rotation, wrist deviation and flexion in degrees at acquisition and
 release. Its three peak angles can occur at different settings. Inspect
-the listed `at` positions under the expected load. Whole-task paths
+the listed `at` positions under the expected load.
+
+`nearest` reports the smallest remaining angle in degrees to a native
+stop within each purchase. It separates the shoulder and elbow, the
+forearm and wrist, and each credited digit. `supportLimits` checks the
+other hand for the whole action, **including the interval between
+pushes**. The imported model has asymmetric limits and coupled angles.
+The largest absolute angle may have more room left than a smaller
+one in the other direction. A straight finger can have zero room left
+in extension. A wrist can have room in isolation but no way to use
+it without breaking contact. Try an alternative at the decisive load
+and check the neighbors, force balance and next action again. These
+angles cannot establish pain, dexterity or a safe effort.
+
+Whole-task paths
 include the free motion. A coordination flag pauses publication for
 review. Refit or record the exact flagged action, side, peak setting
 and count printed by the check with the reason for retaining it.

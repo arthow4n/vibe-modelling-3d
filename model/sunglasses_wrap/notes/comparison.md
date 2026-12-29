@@ -147,11 +147,11 @@ pain, effort, preferred posture or time under load.
 | --- | ---: | ---: | --- |
 | Wrap, lift bar | 82, −6, −28 | −29, −3, 28 | Can the thumb stay on the bar as the forearm turns through 111°? At the owner's view the triple is 79, 0, −9. |
 | Wrap, take frame | 30, −2, 17 | 25, −6, 26 | A trial nearer the bridge required about 39° flexion at the top. The present pinch increases the moment about the fingers. |
-| Wrap, press home | 77, −9, 7 | 79, −1, −28 | Check precision at the button. Early in the turn deviation gets very close to the model's −10° stop. |
+| Wrap, press home | 80, −6, 8 | 79, −1, −28 | Check precision at the button. The elbow moves in to leave more room at the wrist. |
 | Slide, groove | 48, −2, 4 | 29, 8, −13 | Can the thumb leave cleanly and reacquire the edge? |
 | Slide, edge | 27, 11, −10 | 25, 16, −13 | A short final stroke still adds wrist deviation. Test the parking bump. |
 | Slide, take frame | 22, −4, 15 | 14, −7, 21 | Check access between rim and wall without pressing the lens. |
-| Slide, close | 29, 0, −2 | 60, −10, 19 | Keep the push level at the far edge. Watch the wrist when seating. |
+| Slide, close | 29, 1, −2 | 60, −8, 20 | Keep the push level at the far edge. Watch the wrist when seating. |
 
 Return of the glasses reverses each pinch. The loaded case stays at one
 height. In mm from the case origin the neutral shoulder midpoint is
@@ -161,7 +161,44 @@ opening, pickup, replacement and closure the simulated right wrist
 travels about 1.55 m for wrap and 0.81 m for slide. The left wrist stays
 fixed. This is a cost of the tall cover in these trials, with no credit
 for natural turning of the case or shoulders as seen in the recordings.
-The left thumb still works near its model abduction limit.
+
+### Could the same hand work farther from a stop?
+
+I compared the [previous proposals](https://github.com/arthow4n/vibe-modelling-3d/blob/8f9c3fcf7b6309990b7aaa9fb4edc3d541424565/docs/objects/sunglasses-reaches.mjs)
+with three small changes. These are **model limits**. Even an ordinary
+straight finger can be at one. The comparisons suggest what to try on a
+physical part. None ranks comfort for a person.
+
+* **Sustain the wrap.** The left thumb used its full abduction. Moving
+  its purchase about 2 mm across the front and 1 mm down leaves 3° at
+  that joint. I kept the other fingers close to their earlier curl.
+  Letting all of them move freely had allowed the middle and ring fingers
+  to cross. Wrist deviation rises from 20° to 22° with 2.75° remaining.
+  In the [same illustrative pull](../../sunglasses_slide/notes/handling.md#where-the-hands-go)
+  of 5 N out and 2.5 N up, the supporting normals total 14.54 N versus
+  15.40 N. I would try this small change, but still check the sustained
+  wrist bend and whether rotating the case helps.
+* **Press the wrap home.** I kept the finger angles and wrist frame at
+  each loaded knot and tried a different elbow path. Sampling every
+  quarter step from 8 to 88, the elbow moved up to 15.54 mm from its old
+  path. The wrist and hand joint centres changed by less than 0.001 mm.
+  The smallest margin to the −10° deviation stop increased from 0.04°
+  to 3.28°. Peak forearm rotation went from 79.4° to 80.8°. Check the
+  turn from the side with the elbow in view.
+* **Close the slide.** Turning the middle finger 2° about the rear edge
+  gave the wrist more room at the closed stop. The right pad was still
+  0.10 mm away and the visible hand cleared. The [native finger
+  check](../../../tests/refine.test.mjs) rejected it with a −0.134 mm
+  clearance bound. With 0.7° and an extra 0.035 mm outward, the full
+  path leaves 1.65° at the wrist versus 0.23° before. The middle finger
+  needs up to 0.158 mm of local closure. Test that it can actually
+  control the far edge.
+
+The shared pinch still puts the thumb and index end joints about 0.30°
+and 0.26° from their respective stops. The index straightens even farther
+on the wrap bar. Check whether the pad can roll and release without the
+nail taking over. A different frame or hand size could change all three
+choices.
 
 The [checked paths](../../../docs/checks/sunglasses-carry.json) include
 both hands between actions and extra samples near changes of contact.

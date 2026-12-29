@@ -33,7 +33,7 @@ const contact=(digit,region,palmar=2,alignment=.55,gap=.20)=>({digit,region,palm
 export function rules(kind,step,m){
   const slide=kind==='slide',opening=step==='open'
   const hold={
-    actor:'Support',object:slide?'well':'cradle',opposition:-.9,
+    actor:'Support',object:slide?'well':'cradle',opposition:-.9,travelError:.01,
     pads:[contact('thumb',([x,y,z],n)=>x<0&&n[1]>.9&&
             (slide?y<=-41.9&&z>4&&z<14:y<=-41&&z<32),slide?2:1,slide?.5:.4,.26),
           contact('index',([,y],n)=>y>41&&n[1]<-.9,3,.8,.26)]
@@ -127,7 +127,10 @@ export const review={
   })),
   assets:[asset('wrap'),asset('slide'),'model/sunglasses_wrap/observe.py','examples/fit/recordings.py',
           'model/sunglasses_slide/effort.py','model/sunglasses_slide/sites.mjs',
-          'model/sunglasses_slide/notes/handling.md',
+          'model/sunglasses_slide/notes/handling.md','physical_analysis/statics.py',
+          'model/sunglasses_slide/beds.json','model/sunglasses_wrap/beds.json',
+          ...['high-grip','high-under','low-grip','low-under'].map(
+            file=>'model/sunglasses_slide/notes/'+file+'.webp'),
           'model/sunglasses_wrap/notes/recordings/sources.json'],
   step:{degrees:5,mm:6,surface:4},comparisons,exercise
 }

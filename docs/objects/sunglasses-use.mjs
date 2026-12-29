@@ -68,7 +68,10 @@ export function position(kind,step,at) {
 
 export function product(m,kind,step,at,{hands=true,plain=false}={}) {
   const slide=kind==='slide'
-  const {t,lift=0,right,value}=position(kind,step,at)
+  const {t,lift=0,right,value:reading}=position(kind,step,at)
+  // The motion reverses for replacement, but the labels must follow
+  // the actual release and withdrawal, including in a shared pause.
+  const value=step==='return'&&at>60&&at<=100?(at<=72?'Release':'Withdraw'):reading
   const parts=(slide?slideAt:wrapAt)(m,t,plain)
   if(step!=='empty')for(const p of glasses)parts.push({...p,shift:[0,0,lift]})
   if(hands&&value){

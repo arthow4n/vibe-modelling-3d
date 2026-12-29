@@ -65,7 +65,7 @@ export function inputs({page,adapter,assets,records},read,{sparse=false}={}) {
   for(const name of ['arm.py','check.py','trajectory.py','comparison.py','coordination.py','coordination.json'])
     paths.add('examples/fit/'+name)
   for(const file of [...assets,...records]){
-    if(!/^(?:model|docs|examples)\//.test(file)||path.normalize(file)!==file)
+    if(!/^(?:model|docs|examples|physical_analysis)\//.test(file)||path.normalize(file)!==file)
       throw Error('Expected repository input '+file)
     paths.add(file)
   }
@@ -105,13 +105,23 @@ export function checkActions(reviews) {
           count>1&&r.refinement?.extra>=count-1&&count+r.refinement.extra===r.poses&&
           r.refinement.maxSurfaceStep<=report.step?.surface&&/^[a-f0-9]{64}$/.test(c.digest)
       }))throw Error('Missing public control coverage for '+page+'. '+rerun)
+    const limits=(groups,digits)=>digits?.length&&['arm','wrist',...digits].every(key=>{
+      const row=groups?.[key]
+      return row?.joint&&['low','high'].includes(row.stop)&&Number.isFinite(row.at)&&
+        Number.isFinite(row.degrees)&&row.degrees>=0
+    })
     const labels=tasks?.flatMap(t=>t.actions)
     if(!labels||labels.length!==Object.keys(results).length||new Set(labels).size!==labels.length||
        !tasks.every(t=>records.includes(t.record)&&t.chosen&&t.alternative&&t.chosen!==t.alternative&&
          t.actions.length&&t.actions.every(k=>{
-           const r=results[k],n=r?.native
+           const r=results[k],n=r?.native,holds=r?.holds??[r]
            return t.posture?.[r?.side]?.wristMM>=0&&r.views.some(v=>v.record===t.record)&&
-             n.loadedWrist?.length===(r.holds?.length??1)&&
+             n.loadedWrist?.length===holds.length&&holds.length&&
+             holds.every((h,i)=>limits(n.loadedWrist[i].nearest,h.digits))&&
+             (r.support?.actor?r.support.side!==r.side&&limits(n.supportLimits,r.support.digits)&&
+               Number.isFinite(r.support.travelError)&&Number.isFinite(r.support.maxSlip)&&
+               r.support.maxSlip>=0&&r.support.maxSlip<=r.support.travelError:
+               Number.isFinite(r.support?.level))&&
              Object.values(n.coordination).every(s=>s.flagged===0||s.review)
          })))throw Error('Incomplete task comparison for '+page+'. '+rerun)
     const required=inputs(report,staged,{sparse:true})

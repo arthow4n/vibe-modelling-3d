@@ -44,7 +44,11 @@ def describe(points):
     # A moving support can carry the entire scene through the camera.
     # The bracing palm is a proxy for the base, never a tracked object.
     relative = np.einsum('ijk,ik->ij', b, mid-base[:, 0])
+    # Compare the palm frames directly. Subtracting the magnitudes of
+    # two separate rotations would lose their axes and directions.
+    relative_axes = a @ b.transpose(0, 2, 1)
     return dict(sizeMM=round(float(size), 2), activeDegrees=rotation(a), baseDegrees=rotation(b),
+                relativeDegrees=rotation(relative_axes),
                 gapMM=gap[1:].round(2).tolist(), reset=displacement(mid),
                 relativeReset=displacement(relative))
 

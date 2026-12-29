@@ -1,4 +1,4 @@
-"""Compare three ways to open the short pod. See notes/turn.md."""
+"""Compare four ways to open the short pod. See notes/turn.md."""
 import argparse
 import json
 from pathlib import Path
@@ -13,7 +13,7 @@ from examples.fit.check import replay
 from examples.fit.comparison import save_views
 from examples.fit.regrip import describe, same_purchases
 from examples.fit.shoulders import separation
-from examples.fit.trajectory import task, under_load
+from examples.fit.trajectory import task
 
 
 HERE = Path(__file__).parent
@@ -74,7 +74,23 @@ def loosen(q, fraction):
     return a
 
 
-def plan(arm, grips, stroke, withdraw):
+def comparison_frames(rows, holds, indices):
+    """Use the same events even when sampling density changes on the way back."""
+    first, second = holds[:2]
+    a, b = first['release'], second['acquire']
+    halfway = (rows[a][1] + rows[b][1])/2
+    reset, = (i for i in range(a+1, b) if rows[i][1:3] == (halfway, 1))
+    return [indices[i] for i in (first['acquire'], a, reset, b)]
+
+
+def plan(arm, grips, stroke, withdraw, *, share=0):
+    """Give the bracing hand share degrees of each turn (about the narrow pod).
+
+    During a reset it turns the assembly back, with the cap still on
+    its threads. A nonzero share also changes the approach and the lift.
+    """
+    if not 0 <= share < stroke:
+        raise ValueError('Keep part of the turn in the working hand')
     ref = np.deg2rad([45, 25, 25, 90, 0, 5, -3])
     options = dict(posture=ref, weights=[.7, 1., 1., .8, 1.3, 4., 1.5], clearance=2.)
 
@@ -85,11 +101,11 @@ def plan(arm, grips, stroke, withdraw):
         q = np.r_[ref, h['q'][3:]]
         return q, np.asarray(h['p']), np.asarray(h['basis']).T
 
-    seed, wrist, frame = initial('l')
+    seed, support, basis = initial('l')
     # The little finger is not a support contact. Try partial flexion with
     # its neighbours. Test the entire skin against both pods afterwards.
     seed[[23, 25]] = np.deg2rad([12, 30])
-    left = arm.fit_wrist(SETUP, 'l', seed, wrist, frame, **options)
+    left = arm.fit_wrist(SETUP, 'l', seed, support, basis, **options)
     seed, wrist, frame = initial('r')
     rows, holds = trajectory(stroke, withdraw)
     frames, indices = [], []
@@ -102,35 +118,42 @@ def plan(arm, grips, stroke, withdraw):
         target[2] += lid*LEAD/360 + lift
         q = loosen(seed, opening)
         q[:7] = previous[:7]
-        q = arm.fit_wrist(SETUP, 'r', q, target, rot @ frame, **options)
-        points = arm.pose(SETUP, 'r', q)[0][elbow:]
-        return row, q, points
+        yaw = np.deg2rad(-turn*share/stroke)
+        base = Rotation.from_euler('z', yaw).as_matrix()
+        q = arm.fit_wrist(SETUP, 'r', q, base @ target, base @ rot @ frame, **options)
+        brace = (arm.fit_wrist(SETUP, 'l', left, base @ support, base @ basis, **options)
+                 if share else left)
+        points = np.vstack([arm.pose(SETUP, side, angles)[0][elbow:]
+                            for side, angles in [('r', q), ('l', brace)]])
+        return row, np.stack([q, brace]), points, yaw
 
     def advance(a, b, depth=0):
-        row, angles, points = b
+        row, angles, points, yaw = b
         motion = np.linalg.norm(points-a[2], axis=1).max()
         if motion > STEP['mm'] or np.rad2deg(np.max(abs(angles-a[1]))) > STEP['degrees']:
             if depth >= 6:
                 raise ValueError(f'Unresolved branch change at {row}')
             # Subdivide in task space, including the elbow sweep during
             # retreat. A joint-space average can let go of the lid.
-            mid = solve(np.mean([a[0], row], axis=0), a[1])
+            mid = solve(np.mean([a[0], row], axis=0), a[1][0])
             advance(a, mid, depth+1)
             advance(mid, b, depth+1)
         else:
-            frames.append(dict(lid=row[0], lift=row[4], right=angles.tolist()))
+            frames.append(dict(lid=row[0], lift=row[4], right=angles[0].tolist(),
+                               left=angles[1].tolist(), yaw=yaw))
 
     prev = solve(rows[0], seed)
     for row in rows:
-        current = solve(row, prev[1])
+        current = solve(row, prev[1][0])
         advance(prev, current)
         indices.append(len(frames)-1)
         prev = current
+    phases = comparison_frames(rows, holds, indices)
     for hold in holds:
         for key in hold:
             hold[key] = indices[hold[key]]
-    return dict(stroke=stroke, withdraw=withdraw, centre=SETUP.centre,
-                left=left.tolist(), frames=frames, holds=holds)
+    return dict(stroke=stroke, withdraw=withdraw, share=share, centre=SETUP.centre,
+                yawStep=np.deg2rad(STEP['degrees']), frames=frames, holds=holds, phases=phases)
 
 
 def measure(data):
@@ -140,9 +163,7 @@ def measure(data):
     limbs = data['limbs']
     replay(limbs, data['results'], STEP)
     hands = [[row for row in limbs if row['hand']['side'] == side] for side in 'rl']
-    first, second = result['holds'][:2]
-    phases = [first['acquire'], first['release'],
-              (first['release']+second['acquire'])//2, second['acquire']]
+    phases = data['phases']
 
     def landmarks(h):
         return [h['P'][i] for i in (1, 13, 17, 25)] + [h['shapes'][i]['b'] for i in (5, 10)]
@@ -151,7 +172,7 @@ def measure(data):
     print(label, {k: v for k, v in result.items() if k not in ('holds', 'native')})
     print('Native', {k: v for k, v in result['native'].items() if k != 'loadedWrist'})
     print('Wrist and elbow', task(limbs, [label]))
-    print('Loaded wrist', under_load(hands[0], result['holds']))
+    print('Loaded wrist', result['native']['loadedWrist'])
     print('Comparison', phases, describe(points))
 
 
@@ -168,13 +189,13 @@ def run(write):
         minimum, maximum = separation(body, *pair)
         print(name, 'required at least', minimum, 'available at most', maximum)
     pictures = {}
-    for degrees, withdraw in [(60, True), (60, False), (30, False)]:
-        candidate = plan(body, original, degrees, withdraw)
+    for degrees, withdraw, share in [(60, True, 0), (60, False, 0), (30, False, 0), (60, False, 20)]:
+        candidate = plan(body, original, degrees, withdraw, share=share)
         data = study(candidate)
         measure(data)
         if withdraw:
             baseline, parts = data, loaded_parts(candidate)
-        elif degrees == 60:
+        elif degrees == 60 and not share:
             if loaded_parts(candidate) != parts:
                 raise ValueError('Lid movement changed under load')
             print('Matched 60 degree strokes, largest loaded landmark difference in mm',

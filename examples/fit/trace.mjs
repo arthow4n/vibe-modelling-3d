@@ -82,24 +82,39 @@ export function counter(label,base,level,skins){
 
 // A stationary base needs a new witness at every sample too. A positive
 // result from frame zero cannot follow a hand that wanders off the case.
-export function reaction(label,{object,actor,pads,opposition,level}={}){
+export function reaction(label,{object,actor,pads,opposition,level,travelError}={}){
   if(!object||!(actor?pads?.length===2&&level===undefined:Number.isFinite(level)))
     throw Error(label+' needs a braced base or a counter')
-  let base,maxGap=0,cosine=-1
+  if(actor&&!(Number.isFinite(travelError)&&travelError>=0))
+    throw Error(label+' specify allowed drift of each supporting pad in mm')
+  let base,side,first,maxGap=0,maxSlip=0,cosine=-1
   function sample(name,pose,hands,at){
     const {mesh,target}=pose.object(object)
     if(base&&moved(name,base,mesh))throw Error(name+' base moved')
-    base=mesh
+    base??=mesh
     if(!actor)return counter(name,mesh,level,Object.keys(hands).map(k=>pose.actor(k).skin))
     const {h,skin}=pose.actor(actor)
-    const hits=pads.map(rule=>contact(name,h,skin,target,rule,at,mesh,base))
-    const result=brace(name,...hits,opposition)
+    side??=h.side
+    if(h.side!==side)throw Error(name+' changed supporting hand')
+    const where=name+' support '+actor
+    const hits=pads.map(rule=>contact(where,h,skin,target,rule,at,mesh,base))
+    const result=brace(where,...hits,opposition)
+    // The closest point on a straight wall follows a sliding finger.
+    // Compare the material on both sides with the first purchase. Many
+    // small steps cannot add up to an undeclared change of grip.
+    const current=hits.map(hit=>({hit,object:mesh,skin}))
+    if(first)for(const [i,p] of current.entries()){
+      const {error}=follow(where+' '+pads[i].digit,first[i],p,{travelError})
+      maxSlip=Math.max(maxSlip,error)
+    }
+    first??=current
     maxGap=Math.max(maxGap,...hits.map(hit=>hit.gap))
     cosine=Math.max(cosine,result.opposition)
     return result
   }
   function finish(){
-    return actor?{actor,object,digits:pads.map(p=>p.digit),maxGap,maxOpposition:cosine}:{object,level}
+    return actor?{actor,side,object,digits:pads.map(p=>p.digit),maxGap,maxOpposition:cosine,
+      maxSlip,travelError}:{object,level}
   }
   return {sample,finish}
 }

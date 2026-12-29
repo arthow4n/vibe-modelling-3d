@@ -11,7 +11,7 @@ from examples.fit.check import replay, review_tasks
 from examples.fit.coordination import Coordination, FLEXION
 from examples.fit.shoulders import separation
 from examples.fit.trajectory import task, under_load
-from model.dental_pods.turn import SETUP as POD_SETUP, study as original_pods
+from model.dental_pods.turn import SETUP as POD_SETUP, loosen, study as original_pods
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -82,6 +82,27 @@ def test_two_real_cap_contacts_still_need_a_common_body(native):
     assert required <= available
 
 
+def test_short_lid_approach_can_jump_at_the_elbow_with_a_nearly_stationary_wrist(native):
+    # Two adjacent solutions after six subdivisions on the approach to
+    # the shared 60° stroke. Rejected trial pivot at x = 31 mm. Persist
+    # the branch change even if a future solver finds a smoother way.
+    angles = np.deg2rad([
+        [21.241, 10.788, 11.020, 104.819, 1.323, -4.215, -12.608],
+        [31.421, 6.947, 7.560, 105.265, 4.741, -4.401, -8.009],
+    ])
+    fingers = original_pods()['r']['q'][3:]
+    hands = scene([['r', loosen(np.r_[a, fingers], 1).tolist(),
+                    POD_SETUP.centre, POD_SETUP.yaw] for a in angles])['hands']
+    first, second = hands
+    assert np.linalg.norm(np.subtract(first['P'][1], second['P'][1])) < .1
+    assert np.linalg.norm(np.subtract(first['arm']['elbow'], second['arm']['elbow'])) > 20
+    assert all(native.replay(POD_SETUP, h)[0] > 1.9 for h in hands)
+    # Isolate the position check. The actual trial limits angle to 7°.
+    rows = [dict(label='reach', at=i, hand=h) for i, h in enumerate(hands)]
+    with pytest.raises(ValueError, match='sampling jump'):
+        replay(rows, dict(reach=dict(poses=2)), dict(degrees=15, mm=12))
+
+
 def test_propose_only_unoccupied_finger_flexion():
     prior = Coordination()
     q = np.random.default_rng(27).uniform(0, 1, (3, 27))
@@ -147,10 +168,16 @@ def test_study_checks_every_limb_and_the_transition_between_legal_poses(native):
     rest, a, b, late = scene([[side, values.tolist(), SETUP.centre, SETUP.yaw]
                               for side, values in zip('lrrr', [q, q, held, jump], strict=True)])['hands']
     rows = [dict(label='hold', at=i//2, hand=h) for i, h in enumerate([a, rest, b, rest])]
-    result = {'hold': {'poses': 2}}
+    result = {'hold': dict(poses=2, side='r', acquire=0, release=1, digits=['thumb'],
+                           support=dict(actor='base hand', side='l', digits=['thumb', 'index']))}
     step = {'degrees': 4, 'mm': 6}
     replay(rows, result, step)
     assert result['hold']['native']['poses'] == 4
+    assert result['hold']['native']['supportLimits']['index']['degrees'] == 0
+    result['hold']['support']['side'] = 'r'
+    with pytest.raises(ValueError, match='distinct supporting'):
+        replay(rows, result, step)
+    result['hold']['support']['side'] = 'l'
     with pytest.raises(ValueError, match='disappearing'):
         replay(rows[:-1], result, step)
     rows[2]['hand'] = late
@@ -161,17 +188,25 @@ def test_study_checks_every_limb_and_the_transition_between_legal_poses(native):
         replay(rows, result, step)
 
 
-def test_connected_tasks_measure_loaded_posture_and_flag_discontinuities(tmp_path):
+def test_connected_tasks_measure_loaded_posture_and_flag_discontinuities(tmp_path, native):
     q = np.r_[np.deg2rad([67, 63, 65, 71, 30, 3, -10]), np.zeros(20)]
     angles = [q.copy() for _ in range(5)]
     for pose, value in zip(angles, [20, -3, 6, -5, -15], strict=True):
         pose[6] = np.deg2rad(value)
+    # The closest thumb approach to the upper stop is outside the
+    # purchase. The wrist comes closest to its lower stop at release.
+    angles[0][8] = native.bounds[8, 1]
+    angles[2][8] = native.bounds[8, 1] - np.deg2rad(2)
+    angles[3][5] = native.bounds[5, 0] + np.deg2rad(.25)
     hands = scene([['r', a.tolist(), SETUP.centre, SETUP.yaw] for a in angles])['hands']
     rows = [dict(label='turn', at=i, hand=h) for i, h in enumerate(hands)]
-    loaded, = under_load(rows, [dict(acquire=1, release=3)])
+    loaded, = under_load(native, rows, [dict(acquire=1, release=3, digits=['thumb'])])
     assert loaded['peak'][2] == 6 and loaded['at'][2] == 2
+    assert loaded['nearest']['thumb'] == dict(joint='cmc_abduction', at=2, stop='high', degrees=2)
+    assert loaded['nearest']['wrist'] == dict(joint='deviation', at=3, stop='low', degrees=.25)
+    assert 'index' not in loaded['nearest']
     with pytest.raises(ValueError, match='load endpoints'):
-        under_load(rows, [dict(acquire=1, release=5)])
+        under_load(native, rows, [dict(acquire=1, release=5, digits=['thumb'])])
     rows.append(dict(label='leave', at=0, hand=hands[-1]))
     labels = ['turn', 'leave']
     assert task(rows, labels)['r']['flexion'] == [-15, 20]

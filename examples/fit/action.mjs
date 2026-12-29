@@ -78,7 +78,11 @@ export function markPad(h,skin,name,hit){
   if(hit){
     if(hit.owner!==h.side+' '+name||!patch.faces.some(f=>f.every((id,i)=>id===hit.face[i]))||
        !(dot(n,subtract(hit.u,c))>0))throw Error('Expected the named palmar contact')
-    terms=skinPoint(hit.face,coordinates(hit.u,hit.face,skin),Boolean(h.arm))
+    // Roundoff at an edge can leave a weight just below zero. Keep the
+    // membership check in coordinates(), then bind a convex combination.
+    const weights=coordinates(hit.u,hit.face,skin).map(x=>Math.max(0,x))
+    const sum=weights.reduce((a,b)=>a+b)
+    terms=skinPoint(hit.face,weights.map(x=>x/sum),Boolean(h.arm))
   }else{
     const ids=[...new Set(patch.faces.flat())]
     const distance=i=>Math.hypot(...subtract(skin.points[i],point))

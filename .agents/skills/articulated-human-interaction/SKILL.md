@@ -30,9 +30,11 @@ the choice changes with object orientation, the other hand or the need
 to release. Never infer comfort from one recorded person or pose score.
 For a [controlled comparison](../../../examples/fit/motion.md#change-one-thing-at-a-time),
 keep the same loaded grip but vary how the hand gets back. Then change
-stroke length and count the extra grips. The [short lid](../../../model/dental_pods/notes/turn.md)
-shows an impossible pair of forearms, a feasible detour and two more
-compact alternatives. Check the support hand in its own right.
+stroke length and count the extra grips. In the [short-lid study](../../../model/dental_pods/notes/turn.md)
+the support hand also turns the container. Compare relative motion at
+matched events. A shorter reach for one wrist can put more work on the
+other. Through every reset, compare a fixed bracing grip to its first
+purchase. Pads can slide along a wall with unchanged gaps.
 
 Inspect the actual shared state from several directions without relying
 on the caption or the pose author's account. [The wrap](../../../model/sunglasses_wrap/notes/grip.md)
@@ -49,8 +51,11 @@ Specify the controls before fitting. Exercise each public route in the
 browser check. Keep its painted surfaces and full slider range in
 agreement with the study, including any new controls. Include fractional
 poses and connect releases to the next approaches. Play through every
-join. Check the loaded wrist peaks in the native replay and resolve the
-free finger warnings against recorded hands and the actual obstacles.
+join. Check the loaded wrist peaks and the nearest joint stops for
+each purchase and the full support interval. Try moving a constrained
+grip inward. Recheck neighboring digits and loading before choosing the
+tradeoff. Resolve free finger warnings against recorded hands and
+the actual obstacles.
 The runner requires a strategy comparison with the paired views.
 Stage the adapter, data, annotated record,
 views and report together. A changed pose or recording invalidates the
