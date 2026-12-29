@@ -9,7 +9,7 @@ All three are unprinted. From left to right, choose the [stand](../dental_cup/RE
 to leave the kit upright at the sink, the [pods](README.md) to cover the
 items separately or the [front opening](../dental_wrap/README.md) for a
 lighter case with the cap up. I would try the short front section and band
-first. They test the main uncertainty for 41 g and the band can go on the
+first. They test the main uncertainty for 39 g and the band can go on the
 finished case. For separate access, start with the 27 g thread and slide.
 
 ## Two pods
@@ -97,3 +97,23 @@ body, wet grip, tissue compression and the force to hold the contents
 are untested. The motion between samples could still catch. The
 [loose-parts checks](assembly_guide.py) and the [tray checks](../dental_wrap/assembly_guide.py)
 separately test rigid part placement. Both cases need a real print.
+
+## Review checks
+
+On 29 December 2026, both guides ran from a local Pages build in Chromium 151 with
+a 1400 × 910 desktop viewport and a 390 × 844 touch viewport. In each
+assembly, **Play all** reached the end. **Inspect step** allowed a closer
+look at a blocked position and its clear alternative. A two-point mark
+and two numbered notes survived copying and reopening the sketch at the
+other screen size. The hand views also restored the selected surface and
+sketch.
+
+| Silent MP4 from the Video button | 1280 × 720 | 720 × 1280 |
+| --- | --- | --- |
+| Pods | 1.5× · 945 frames | 8× · 178 frames |
+| Front opening | 8× · 191 frames | 1.5× · 1,014 frames |
+
+All four downloads decoded as H.264 at 24 fps. Sample frames showed
+the step captions and the red overlap warning at the band stops.
+These checks used a desktop browser with touch emulation for the narrow
+layout. A particular phone's encoder and available memory may differ.

@@ -7,19 +7,21 @@ A sound trial band can stay in service.
 
 | Plate · 0.4 mm nozzle | Print orientation | Orca 2.4.2 estimate |
 | --- | --- | --- |
-| 1 · [Short PETG shells](belt_trial.step) | Flat outer faces down | 28.71 g · 1 h 03 |
+| 1 · [Short PETG shells](belt_trial.step) | Flat outer faces down | 26.33 g · 59 min |
 | 2 · [TPU 95A band](belt.step) | Wide edge down | 12.50 g · 1 h 36 |
-| 3 · [Full PETG shells](dental_wrap.step) | Flat outer faces down | 114.14 g · 2 h 44 |
+| 3 · [Full PETG shells](dental_wrap.step) | Flat outer faces down | 110.39 g · 2 h 37 |
 | 4 · [TPU 95A heel](heel.step) | Fins and cup up | 10.94 g · 1 h 30 |
 
-Use [the Q2C printer, Generic PETG and standard 7% process](../../.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/).
-Both PETG jobs use 0.20 mm layers, Classic, two walls and 7% adaptive
-cubic. The process sets auto brim to 5 mm. The 264 mm shells leave just
-3 mm per end on the 270 mm bed. Keep the centred layout and no skirt.
-Check the actual first-layer preview before printing. If the brim
-extends off the plate, turn it off and recheck. Watch for curl, especially
-around the narrow end. Remove any brim, strings or raised seam before
-trying the band. Keep the bumps intact.
+Use [the Q2C printer and Generic PETG](../../.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/)
+with the [PETG shell process](profiles/shell.json) for both PETG jobs.
+Set 0.20 mm layers, Classic, two walls, 7% adaptive cubic, **4 mm outer
+brim** and no skirt. Keep the pair centred. Automatic brim reached the
+edges of the 270 mm bed in the first slice. With this preset, the full
+layout covers X 20.91–249.09 and Y 3–267 mm, including half the nominal
+line width at each edge. Check the first layer in the preview and on the
+printer. Watch for curl, especially around the narrow end. Remove the
+brim, strings and any raised seam before trying the band. Keep the bumps
+intact.
 
 Use [TPU 95A at 9 mm³/s maximum](../tpu_damping_box/profiles/tpu95a.json)
 and the [L20 process](../tpu_damping_box/profiles/l20-uniform-process.json).

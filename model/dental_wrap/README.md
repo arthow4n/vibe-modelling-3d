@@ -17,7 +17,7 @@ view for chat.
 
 **Try the short section first.** The band has to stretch over two bumps.
 The [section](belt_trial.step) and [actual band](belt.step) together take
-about 41 g. If it is hard to move by hand, creeps off, or lets the halves
+about 39 g. If it is hard to move by hand, creeps off, or lets the halves
 peel apart, stop there. A good sample leaves the long case to check for
 warping, leverage and bag retention.
 
@@ -28,7 +28,7 @@ warping, leverage and bag retention.
 | Whole case · PETG | Unprinted | [Both shells STEP](dental_wrap.step) · [STL](dental_wrap.stl) · [Source](dental_wrap.py) | Try the empty case, including a pull at the long ends. |
 | Whole case · TPU 95A | Unprinted | [Heel STEP](heel.step) · [STL](heel.stl) · [Source](heel.py) | Check the actual handle, switch and toothpaste seal. |
 
-Production uses the last three files. The estimate is 138 g and 5 h 50
+Production uses the last three files. The estimate is 134 g and 5 h 43
 across three jobs. Follow the [plate settings](print.md). The front and
 back together occupy almost the full length of the Q2C bed.
 

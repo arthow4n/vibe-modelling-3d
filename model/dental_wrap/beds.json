@@ -57,13 +57,13 @@
         "plate_estimates": [
           {
             "plate": 1,
-            "filament_g": 28.71,
-            "normal_time": "1h 3m 19s"
+            "filament_g": 26.33,
+            "normal_time": "58m 48s"
           }
         ],
         "review_required": false,
         "primary_gcode_sha256": {
-          "plate_1.gcode": "bd50d624fa9a844f2816501c518efb1ff2a0eb04d1920f5312acc9c628a54321"
+          "plate_1.gcode": "7897e8b7be2a9b9f74e85a321d2f184dfaed7f79d2455cb52b6b0df0d3733bb2"
         },
         "notice_count": 0,
         "support_probe": {
@@ -80,8 +80,8 @@
             "sha256": "9c90ce4b621cbdea40fcc457361ecbab7734c6fbd2be56fdcb8e15a69a767cfd"
           },
           "process": {
-            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.20-standard-adaptive-cubic-7.json",
-            "sha256": "d0ff4d67939b4f75dc4146f331ec6cf1a70cb076034da8ebc8dc4efbdf0b25f3"
+            "file": "model/dental_wrap/profiles/shell.json",
+            "sha256": "54387476925b745145df72a6d9e502da341c233249974eedfe4e027da9723a81"
           },
           "filament": {
             "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json",
@@ -133,13 +133,13 @@
         "plate_estimates": [
           {
             "plate": 1,
-            "filament_g": 114.14,
-            "normal_time": "2h 43m 37s"
+            "filament_g": 110.39,
+            "normal_time": "2h 37m 1s"
           }
         ],
         "review_required": false,
         "primary_gcode_sha256": {
-          "plate_1.gcode": "f58b00cf6e608a51c75cdda8603399e3dc2dbe28dfda872bf3309e0167dca62b"
+          "plate_1.gcode": "f572ca33b2f4295e05f916230035ebd9282fa90eed3d24f83d5bde56608c5a1b"
         },
         "notice_count": 0,
         "support_probe": {
@@ -156,8 +156,8 @@
             "sha256": "9c90ce4b621cbdea40fcc457361ecbab7734c6fbd2be56fdcb8e15a69a767cfd"
           },
           "process": {
-            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.20-standard-adaptive-cubic-7.json",
-            "sha256": "d0ff4d67939b4f75dc4146f331ec6cf1a70cb076034da8ebc8dc4efbdf0b25f3"
+            "file": "model/dental_wrap/profiles/shell.json",
+            "sha256": "54387476925b745145df72a6d9e502da341c233249974eedfe4e027da9723a81"
           },
           "filament": {
             "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json",
