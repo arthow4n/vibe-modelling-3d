@@ -1,12 +1,31 @@
 """Additional rigid checks and viewing meshes for the front-opening case."""
 from argparse import ArgumentParser
 import json
+from math import cos, radians, sin
 from pathlib import Path
 
 from cad_inspection.review import compact_surface
 from model.dental_pods import items
 from model.dental_wrap import case as c
 from model.dental_wrap.assembly_guide import parts
+
+
+def take_paste(packed):
+    """Alternative to the straight packing path. Tip about the front of the seal."""
+    x, y = c.PASTE
+    pivot = (x, y-1.05, c.BASE)
+    end = (x+1, *pivot[1:])
+    tilt = radians(6)
+    poses = [packed["tube"].rotate(pivot, end, i/2) for i in range(13)]
+    tipped = poses[-1]
+    poses.extend(tipped.translate((0, -s*sin(tilt), s*cos(tilt))) for s in range(1, 18))
+    high = poses[-1]
+    poses.extend(high.translate((0, -s, 0)) for s in range(5, 61, 5))
+    for i, tube in enumerate(poses):
+        for name in ("heel", "back", "brush"):
+            if abs(tube.intersect(packed[name]).Volume()) > .001:
+                raise ValueError(f"Check tube removal against {name} at pose {i}")
+    print(f"Tip, lift and remove the tube. {len(poses)} poses clear with the brush in.")
 
 
 def verify(packed):
@@ -44,6 +63,7 @@ def main():
     args = parser.parse_args()
     packed = parts()
     verify(packed)
+    take_paste(packed)
     if args.write_scene:
         shapes = {k: compact_surface(s) for k, s in packed.items() if k not in ("brush", "tube")}
         dest = Path(__file__).resolve().parents[2] / "docs/objects/dental-wrap.json"

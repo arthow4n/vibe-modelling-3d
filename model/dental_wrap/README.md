@@ -5,15 +5,15 @@ the whole front. Keep the back tipped into your hand. Both items are
 visible, including the toothpaste cap. The brush travels with its head
 attached. There is no separate latch to press while pulling.
 
-[Play all five assembly steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-wrap-d2750fb0b8fb.html#play=all) · [Inspect a step](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-wrap-d2750fb0b8fb.html#view=brush&sample=21)
+<img src="../../docs/images/dental-wrap/family.webp" width="800" alt="The same case closed, open with toothpaste cap up and brush in place, and empty with the soft heel fitted.">
+
+[Try the grips](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#wrap) ·
+[Play all five assembly steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-wrap-d2750fb0b8fb.html#play=all) ·
+[Inspect a step](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-wrap-d2750fb0b8fb.html#view=brush&sample=21)
 
 Choose **Video** in the player for a captioned MP4. Use **Inspect step** to
 pause on a position. Mark a surface or draw numbered notes and copy the
 view for chat.
-
-The red warning in the last step is intentional. A [rigid band hits both stops](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-wrap-d2750fb0b8fb.html#view=band&sample=22). In a [second check](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-wrap-d2750fb0b8fb.html#view=band-trial&sample=21), holding each side 1.3 mm farther out clears them. That check says nothing about the force needed.
-
-<img src="../../docs/images/dental-wrap/family.webp" width="800" alt="The same case closed, open with toothpaste cap up and brush in place, and empty with the soft heel fitted.">
 
 **Try the short section first.** The band has to stretch over two bumps.
 The [section](belt_trial.step) and [actual band](belt.step) together take
@@ -55,6 +55,12 @@ back together occupy almost the full length of the Q2C bed.
 
 ## Pack and open
 
+| [Push the band](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#wrap&do=band&at=3) | [Lift the front](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#wrap&do=front&at=54) | [Tip the cap](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#wrap&do=tip&at=3) | [Clear the crown](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#wrap&do=brush&at=32) |
+| --- | --- | --- | --- |
+| [![Push the band](../../docs/images/dental-wrap/push.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#wrap&do=band&at=3) | [![Lift the front](../../docs/images/dental-wrap/lift.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#wrap&do=front&at=54) | [![Tip the cap](../../docs/images/dental-wrap/tip.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#wrap&do=tip&at=3) | [![Clear the crown](../../docs/images/dental-wrap/brush.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#wrap&do=brush&at=32) |
+
+[Grip checks and limits](../dental_pods/handling.md) · [Compare three cases](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#compare)
+
 - Rest the back in your palm with the tall side to your right. Keep the
   open face tipped up and the base below the head. Set the soft heel on
   the bottom lip. The socket goes on the right, the two fins on the left.
@@ -71,12 +77,19 @@ back together occupy almost the full length of the Q2C bed.
   its wider edge. Slip it over the shoulder and off the case. Keep the
   back tipped into your hand. Grip the front by its narrow end and pull
   straight out until the rim clears. Rest the front and band somewhere
-  dry. Keep supporting the heel as you lift the contents out.
+  dry. Keep supporting the loose heel.
+- First draw the cap a little towards you with a fingertip. Take the cap
+  between finger and thumb. Lift the seal clear of the fins and pull the
+  tube forward. If the cap could come off, steady the tube itself.
+- Take the brush above its switch. Lift slightly and tip the head forward
+  past the top rim. Lift the handle clear of the soft socket and draw it out.
 - Remove the loose heel and dry the parts separately. Check under the
   band and behind the rests. This is a transport cover without a seal
   or ventilation rating.
 
 ## Fit and limits
+
+The red warning in the last assembly step is intentional. A [rigid band hits both stops](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-wrap-d2750fb0b8fb.html#view=band&sample=22). In a [second check](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-wrap-d2750fb0b8fb.html#view=band-trial&sample=21), holding each side 1.3 mm farther out clears them. That check says nothing about the force needed.
 
 The shells measure 264 × 104 × 50.4 mm, growing to 111.46 × 57.86 mm
 across the band ledge. The [measured contents and earlier prints](../dental_pods/notes/choice.md)

@@ -4,15 +4,15 @@
 the brush or slide the two cases together. The tall lid keeps them paired.
 The head stays on the brush. The tube stays covered when you take the brush out.
 
-[Play all seven assembly steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-pods-a99443e82ae5.html#play=all) · [Inspect a step](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-pods-a99443e82ae5.html#view=short&sample=22)
+<img src="../../docs/images/dental-pods/family.webp" width="800" alt="The pair closed, the full brush and toothpaste above the rims with the lids off, and the empty pair.">
+
+[Try the grips](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#pods) ·
+[Play all seven assembly steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-pods-a99443e82ae5.html#play=all) ·
+[Inspect a step](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-pods-a99443e82ae5.html#view=short&sample=22)
 
 Choose **Video** in the player for a captioned MP4. Use **Inspect step** to
 pause on a position. Mark a surface or draw numbered notes and copy the
 view for chat.
-
-The [sideways trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-pods-a99443e82ae5.html#view=rail-trial&sample=15) catches between two clear ends. [Lower it instead](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-pods-a99443e82ae5.html#view=rail&sample=11).
-
-<img src="../../docs/images/dental-pods/family.webp" width="800" alt="The pair closed, the full brush and toothpaste above the rims with the lids off, and the empty pair.">
 
 **Keep hold of the narrow base.** With the tall lid off, lifting the pair by
 the short pod can drop the brush case. Hold them upright and turn either lid
@@ -51,6 +51,12 @@ real hand check beside the tall one.
 
 ## Pack, use and clean
 
+| [Turn the tall lid](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#pods&do=tall&at=30) | [Reach the short lid](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#pods&do=short&at=30) | [Take the brush](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#pods&do=brush&at=12) | [Lift the tube](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#pods&do=paste&at=14) |
+| --- | --- | --- | --- |
+| [![Turn the tall lid](../../docs/images/dental-pods/turn.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#pods&do=tall&at=30) | [![Reach the short lid](../../docs/images/dental-pods/short.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#pods&do=short&at=30) | [![Take the brush](../../docs/images/dental-pods/brush.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#pods&do=brush&at=12) | [![Lift the tube](../../docs/images/dental-pods/paste.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#pods&do=paste&at=14) |
+
+[Grip checks and limits](handling.md) · [Compare three cases](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#compare)
+
 - Put the shallow pad in the wider case, closed face down. Put the
   toothpaste in cap first. Keep its broad seal straight and centre the
   short lid over it. There is about 52 mm to grip above the rim with a
@@ -70,6 +76,8 @@ real hand check beside the tall one.
   ventilation rating. Avoid storing a wet brush inside.
 
 ## Fit and limits
+
+The [sideways trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-pods-a99443e82ae5.html#view=rail-trial&sample=15) catches between two clear ends. [Lower it instead](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-pods-a99443e82ae5.html#view=rail&sample=11).
 
 The pair is 264 mm tall, 120.6 mm wide across the rims and 65.2 mm deep.
 The [measured contents and earlier prints](notes/choice.md) explain the
