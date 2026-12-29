@@ -1,6 +1,7 @@
 // Read a chat paste on stdin. The link identifies a local page and carries
 // its state. Never navigate to, or request anything from, a pasted host.
 import {existsSync, readFileSync, mkdtempSync, writeFileSync} from 'node:fs'
+import {spawnSync} from 'node:child_process'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {createRequire} from 'node:module'
@@ -24,13 +25,15 @@ export async function readPaste(text) {
   return {page,hash,frame,notes}
 }
 
-// Explicit fallback for a checkout without a browser or the matching CAD
+// Fallback for a checkout without a browser or the matching CAD
 // revision. Draw only the numbered ink. User text stays in the chat paste.
 export function inkOnly({frame,notes,page}) {
   const box=boxFor(frame,notes,page==='sketch.html')
   const r=Math.max(box.width,box.height)/45
   const pins=badges(notes,r,box)
-  const markup=['<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="'+
+  const scale=1200/Math.max(box.width,box.height)
+  const markup=['<svg xmlns="http://www.w3.org/2000/svg" width="'+Math.ceil(box.width*scale)+
+    '" height="'+Math.ceil(box.height*scale)+'" viewBox="'+
     [box.x,box.y,box.width,box.height].join(' ')+'"><rect x="'+box.x+'" y="'+box.y+
     '" width="'+box.width+'" height="'+box.height+'" fill="white"/>']
   function line(points,width,hex) {
@@ -82,12 +85,16 @@ export async function openReview(tab,{hash,page},file) {
   await tab.goto(origin+'/'+path+hash)
 }
 
+class BrowserUnavailable extends Error {}
+
 export async function launchBrowser() {
-  let chromium
-  try { ({chromium}=createRequire(import.meta.url)('playwright')) }
-  catch { throw Error('Playwright unavailable. Use --ink for a model-free SVG.') }
-  const executablePath=process.env.CHROMIUM_PATH || ['/usr/bin/chromium','/usr/bin/google-chrome'].find(p=>existsSync(p))
-  return chromium.launch({executablePath,args:['--enable-unsafe-swiftshader']})
+  try {
+    const {chromium}=createRequire(import.meta.url)('playwright')
+    const executablePath=process.env.CHROMIUM_PATH || ['/usr/bin/chromium','/usr/bin/google-chrome'].find(p=>existsSync(p))
+    return await chromium.launch({executablePath,args:['--enable-unsafe-swiftshader']})
+  } catch (error) {
+    throw new BrowserUnavailable(error.message.split('\n')[0],{cause:error})
+  }
 }
 
 export async function renderPaste(sketch,file) {
@@ -105,13 +112,31 @@ export async function renderPaste(sketch,file) {
   } finally { await browser.close() }
 }
 
+async function preview(sketch,file,ink) {
+  if (!ink) {
+    try { return ['sketch.png',await renderPaste(sketch,file)] }
+    catch (error) {
+      // Do not conceal a stale view or a damaged paste behind a fallback.
+      if (!(error instanceof BrowserUnavailable)) throw error
+      console.error('Browser unavailable. '+error.message)
+    }
+  }
+  console.error('Numbered marks only. Read the notes in chat. Ask for the PNG to see the original view.')
+  const svg=inkOnly(sketch)
+  // Some agent image viewers accept only raster files. Use the existing
+  // locked converter offline. A Node-only checkout can still read the SVG.
+  const result=spawnSync('uv',['run','--locked','--offline','cairosvg','-f','png','-'],
+    {input:svg,cwd:new URL('../',docs),maxBuffer:8*1024*1024})
+  return result.status===0?['ink-only.png',result.stdout]:['ink-only.svg',svg]
+}
+
 async function main(args) {
   const ink=args[0]==='--ink'
   const file=args[0]==='--review' && args[1]
   if (args.length!==(file?2:ink?1:0)) throw Error('Usage: node cad_inspection/read-sketch.mjs [--ink | --review FILE] < paste.txt')
   const sketch=await readPaste(readFileSync(0,'utf8'))
-  const image=ink?inkOnly(sketch):await renderPaste(sketch,file)
-  const path=join(mkdtempSync(join(tmpdir(),'vibe-sketch-')),ink?'ink-only.svg':'sketch.png')
+  const [name,image]=await preview(sketch,file,ink)
+  const path=join(mkdtempSync(join(tmpdir(),'vibe-sketch-')),name)
   writeFileSync(path,image)
   console.log(path)
 }

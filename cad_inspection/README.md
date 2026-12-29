@@ -112,8 +112,10 @@ node cad_inspection/read-sketch.mjs < paste.txt
 Open the PNG at the printed path. This uses Node 22+, Playwright and
 Chromium (`CHROMIUM_PATH` can select an installed browser). It loads the
 review and assets from this checkout, ignoring the pasted host.
-With just Node, `--ink` writes an SVG of the numbered strokes alone.
-If the link was truncated or the view has changed, ask for the PNG.
+If the browser is unavailable or you pass `--ink`, the reader shows just
+the numbered marks. It uses the repository's CairoSVG offline for a PNG,
+or writes SVG with Node alone. Read the corresponding notes in the paste.
+If the link was truncated or the view has changed, ask for the original PNG.
 
 Try two example pastes from the editor. The [cable clip](../examples/sketch/cable-clip.txt)
 starts on a blank sheet. The [Pixel ring](../examples/sketch/pixel-ring.txt)
@@ -136,6 +138,22 @@ and drag places a point. The text may also report the surface under a loop
 centre, a line midpoint or an arrow end. These are approximate world XYZ
 in millimetres. A proposed outline can run over unrelated parts or empty
 space. Verify dimensions in CAD. A freehand idea has no implied scale.
+
+### Keep sketches working in new reviews
+
+The [workshop editor](../docs/sketch/editor.mjs) takes a picture of the
+stage, the original frame size, a view link and an optional function for
+sampling visible geometry. Custom pages using [`linkView`](../docs/objects/view-link.mjs)
+get **Draw** beside their share button. Keep the canvas and any section
+drawings together in `.scene`. For inline SVG sections allow `data:` in
+`img-src` so the [adapter](../docs/sketch/review.mjs) can draw them on a
+canvas. Check the pose, the marks and the part names on a second screen.
+
+Single-file reviews use [the same sources](../docs/sketch/portable.txt)
+in dependency order. The Python exporter and Pages builder combine them
+into one module, so keep imports local and names distinct across those
+files. Run `node --test tests/sketch*.test.mjs tests/pages.test.mjs` with
+Playwright and Chromium for the touch, clipboard and replay checks.
 
 ## Share a review on GitHub Pages
 

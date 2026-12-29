@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {spawnSync} from 'node:child_process'
+import {mkdtempSync,readFileSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {fileURLToPath} from 'node:url'
 import test from 'node:test'
 import {deflateSync} from 'node:zlib'
 import {arrowHead,badges,closestMark,completeStroke,historyFor,moveMark,nearStroke,newNote,onPaper,simplify,transformView} from '../docs/sketch/ink.mjs'
@@ -121,6 +125,20 @@ test('pastes from a previous editor stay readable without a browser',async()=>{
   assert.equal(ring.page,'reviews/pixel-grip.html')
   assert.deepEqual(ring.notes.map(n=>n.strokes.map(s=>s.tool)),[['pen','pen'],['dot'],['arrow']])
   assert.match(ring.notes[1].text,/Keep the ring/)
+})
+
+test('with Node alone the CLI explicitly falls back to safe numbered ink',t=>{
+  const tmp=mkdtempSync(join(tmpdir(),'sketch-reader-test-'))
+  t.after(()=>rmSync(tmp,{recursive:true,force:true}))
+  const cli=fileURLToPath(new URL('../cad_inspection/read-sketch.mjs',import.meta.url))
+  const input=readFileSync(new URL('../examples/sketch/cable-clip.txt',import.meta.url))
+  const env={...process.env,TMPDIR:tmp,TEMP:tmp,TMP:tmp,PATH:'',NODE_PATH:'',CHROMIUM_PATH:join(tmp,'absent')}
+  const result=spawnSync(process.execPath,[cli],{input,encoding:'utf8',env})
+  assert.equal(result.status,0,result.stderr)
+  assert.match(result.stderr,/Numbered marks only/)
+  const file=result.stdout.trim()
+  assert.match(file,/ink-only\.svg$/)
+  assert.match(readFileSync(file,'utf8'),/>4<\/text>/)
 })
 
 test('visible mesh hits distinguish loop centre, arrow endpoints, line midpoint and misses',()=>{
