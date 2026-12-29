@@ -2,6 +2,7 @@
 // Units are mm. A gap has no mechanical effect unless the caller explicitly
 // models closure. Reject intersections and containment independently.
 import {vertices} from '../../docs/objects/webxr-hand.mjs'
+import {skinPoint} from '../../docs/objects/palm.mjs'
 import {flexor,mul} from '../../docs/objects/myohand.mjs'
 import {dot,subtract,unit,cross} from '../../docs/objects/solids.mjs'
 
@@ -55,10 +56,7 @@ export function pad(label,hit,{gap,palmar,alignment,region}){
   return hit
 }
 
-// Move the same material point along with its triangle. Merely looking up
-// the next closest pair would let a stationary finger "carry" a long part
-// sliding underneath it. Preserve vertex identity across the two states.
-function displacement(p,ids,a,b){
+function coordinates(p,ids,a){
   const [o,x,y]=ids.map(i=>a.points[i]),u=subtract(x,o),v=subtract(y,o)
   const n=cross(u,v),area2=dot(n,n)
   if(!(area2>0))throw Error('Degenerate contact face')
@@ -66,8 +64,59 @@ function displacement(p,ids,a,b){
   const s=dot(n,cross(d,v))/area2,t=dot(n,cross(u,d))/area2
   if(Math.min(1-s-t,s,t)<-1e-6||Math.abs(dot(d,unit(n)))>1e-6)
     throw Error('Contact does not belong to this triangle')
+  return [1-s-t,s,t]
+}
+
+// Hand the solver a point on the visible pad and its anatomical flexion
+// direction in the distal bone frame. With no contact yet, start near the
+// native pad centre. A solved point still needs a fresh surface search.
+export function markPad(h,skin,name,hit){
+  const patch=finger(skin,name)
+  const digit=names.indexOf(name),body=[9,15,19,23,27][digit]
+  const {n,point,c}=flexor(h,digit)
+  let terms
+  if(hit){
+    if(hit.owner!==h.side+' '+name||!patch.faces.some(f=>f.every((id,i)=>id===hit.face[i]))||
+       !(dot(n,subtract(hit.u,c))>0))throw Error('Expected the named palmar contact')
+    terms=skinPoint(hit.face,coordinates(hit.u,hit.face,skin))
+  }else{
+    const ids=[...new Set(patch.faces.flat())]
+    const distance=i=>Math.hypot(...subtract(skin.points[i],point))
+    const id=ids.filter(i=>dot(n,subtract(skin.points[i],c))>0)
+      .sort((i,j)=>distance(i)-distance(j))[0]
+    terms=skinPoint([id],[1])
+  }
+  return {body,terms,axis:h.M[body].map(v=>dot(v,n))}
+}
+
+// Refine a tentative placement against a flat face. Choose the most
+// protruding skin point on the *whole* distal patch toward the face. If
+// the nail leads, markPad rejects it. Change the approach instead.
+export function leadingPad(h,skin,name,into){
+  if(!(Math.abs(Math.hypot(...into)-1)<1e-6))throw Error('Use a unit direction')
+  const patch=finger(skin,name)
+  const ids=[...new Set(patch.faces.flat())]
+  const depth=i=>dot(skin.points[i],into)
+  const id=ids.reduce((a,b)=>depth(a)>=depth(b)?a:b)
+  return markPad(h,skin,name,{u:skin.points[id],owner:h.side+' '+name,
+    face:patch.faces.find(f=>f.includes(id))})
+}
+
+// Move the same material point along with its triangle. Merely looking up
+// the next closest pair would let a stationary finger "carry" a long part
+// sliding underneath it. Preserve vertex identity across the two states.
+function displacement(p,ids,a,b){
+  const w=coordinates(p,ids,a)
   const [i,j,k]=ids.map(index=>subtract(b.points[index],a.points[index]))
-  return i.map((z,l)=>(1-s-t)*z+s*j[l]+t*k[l])
+  return i.map((z,l)=>w[0]*z+w[1]*j[l]+w[2]*k[l])
+}
+
+// Locate the hit on the corresponding triangle in an independently
+// chosen reference pose. A box in world coordinates will silently move
+// off the feature when the part shifts, bends or changes orientation.
+export function materialPoint(hit,object,reference){
+  const delta=displacement(hit.v,hit.target,object,reference)
+  return hit.v.map((v,i)=>v+delta[i])
 }
 
 // Both frames contain {skin,object,hit}. Check this displacement in both

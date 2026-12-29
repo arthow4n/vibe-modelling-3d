@@ -20,6 +20,16 @@ const bind=vertices.map(([x,y,z,...pairs])=>{
 })
 const mirrorFaces=triangles.map(([a,b,c])=>[a,c,b])
 
+// Describe an actual skin point to an inverse solver. Keep a separate term
+// for each contributing bone, even when the point lies between vertices.
+export function skinPoint(ids,weights){
+  if(!ids.length||ids.length!==weights.length||
+     !ids.every(i=>Number.isInteger(i)&&bind[i])||
+     !weights.every(w=>w>=-1e-6&&w<=1+1e-6)||
+     Math.abs(weights.reduce((a,b)=>a+b,0)-1)>1e-6)throw Error('Skin point')
+  return ids.flatMap((id,k)=>bind[id].map(({j,p,w})=>({j,p:[...p],w:weights[k]*w})))
+}
+
 function flesh(h) {
   const points=bind.map(weights=>{
     const v=[0,0,0]

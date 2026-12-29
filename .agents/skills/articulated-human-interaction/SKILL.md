@@ -14,6 +14,21 @@ placement and the support needed at each step. If no comparable action
 can be found, label the proposed strategy unobserved. Try another one
 and leave the human choice open.
 
+Put **camera frames beside the actual simulation**, phase by phase.
+Distinguish a recorded person from a rendered hand, estimated landmarks
+and a caption. Include an independent repetition or a different grip.
+Show what changed because of the comparison. Record the view, source,
+frame or time, redistribution rights, changes and uncertainties. For
+restricted imagery give exact retrieval instructions beside your own
+render. [Two ways to press a dispenser](../../../examples/fit/pump.md)
+shows why a reachable hand with the right contacts may still look wrong.
+
+Compare strategies over the whole task. Include end posture, leverage
+when resistance is highest, the next operation, support and regrips.
+Keep hard failures separate from preferences and unknowns. Check whether
+the choice changes with object orientation, the other hand or the need
+to release. Never infer comfort from one recorded person or pose score.
+
 Inspect the actual shared state from several directions without relying
 on the caption or the pose author's account. [The wrap](../../../model/sunglasses_wrap/notes/grip.md)
 passed clearance with the wrong side of a thumb and an unowned rise.

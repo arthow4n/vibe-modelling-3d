@@ -1,0 +1,131 @@
+// Kinematic checks for a press or a two-pad carry, sampled at the viewer's
+// actual steps. Call separately for each ownership phase. A positive gap
+// is a declared local closure allowance, never a measured force.
+import {dot} from '../../docs/objects/solids.mjs'
+import {flesh} from '../../docs/objects/palm.mjs'
+import {inspectSurface} from './hand-clearance.mjs'
+import {pad,witness,follow,materialPoint} from './action.mjs'
+import {join} from './contact.mjs'
+
+const digits=['thumb','index','middle','ring','little']
+
+export function world(parts,name){
+  const found=parts.filter(p=>p.name===name)
+  if(!found.length)throw Error('Missing rendered part '+name)
+  const meshes=found.map(({mesh,shift})=>!shift?mesh:
+    {...mesh,points:mesh.points.map(p=>p.map((x,j)=>x+shift[j]))})
+  return meshes.length===1?meshes[0]:join(meshes)
+}
+
+function corresponding(label,a,b){
+  if(a.points.length!==b.points.length||a.faces.length!==b.faces.length||
+    (a.faces!==b.faces&&a.faces.some((f,i)=>f.some((id,j)=>id!==b.faces[i][j]))))
+    throw Error(label+' changed material ids')
+}
+
+// Check a press with a positive normal component or two opposed pads.
+// The caller's region selects the actual feature (e.g. the rib, not just
+// the slider). Missing or reversed pads cannot be promoted by tolerances.
+function contact(label,h,skin,target,rule,at,object,reference){
+  const {digit,gap,palmar,alignment,region}=rule
+  if(!(gap>0&&palmar>0&&alignment>0)||typeof region!=='function')
+    throw Error(label+' needs a palmar contact on a specified feature')
+  const hit=witness(h,skin,digit,target,gap)
+  return pad(label+' '+digit,hit,{...rule,
+    region:(p,n)=>region(materialPoint(hit,object,reference),n,at,p)})
+}
+
+export function attached(label,h,skin){
+  const ref=flesh(h)
+  if(!ref.points.every((p,i)=>p.every((v,j)=>Math.abs(v-skin.points[i]?.[j])<1e-6)))
+    throw Error(label+' rendered skin detached from pose')
+}
+
+function oppose(label,a,b,limit){
+  const cosine=dot(a.into,b.into)
+  if(!(limit>=-1&&limit<0&&a.owner!==b.owner&&cosine<=limit))
+    throw Error(label+' missing opposition, cosine '+cosine)
+  return cosine
+}
+
+// Unoccupied fingers can still brush or bear on the part. Report a near
+// nail separately instead of using it to buy support in a force estimate.
+export function checkNeighbours(label,h,skin,target,distance){
+  if(!(Number.isFinite(distance)&&distance>0))throw Error(label+' needs a closure distance')
+  for(const name of digits){
+    const hit=witness(h,skin,name,target,distance)
+    if(hit&&hit.palmar<=0&&hit.alignment<=0)
+      throw Error(label+' nail side of '+name+' within '+hit.gap+' mm')
+  }
+}
+
+// A fixed support can be checked once and shared. The object adapters must
+// establish the mating joint or seat between this part and the driven part.
+const accepted=Symbol('reaction')
+export function brace(label,a,b,limit){
+  if(!(a.palmar>0&&a.alignment>0&&b.palmar>0&&b.alignment>0))
+    throw Error(label+' needs two palmar contacts')
+  return {[accepted]:true,opposition:oppose(label,a,b,limit)}
+}
+
+export function counter(label,base,level,skins){
+  const floor=m=>m.points.reduce((low,p)=>Math.min(low,p[2]),Infinity)
+  if(!(Number.isFinite(level)&&Math.abs(floor(base)-level)<=1e-6&&skins.length&&
+       skins.every(skin=>floor(skin)>=level)))throw Error(label+' missing counter support or hand below it')
+  return {[accepted]:true,level}
+}
+
+// Include the approach, the last loaded frame and withdrawal. Reject a
+// stationary mime, skipped frames, movement before acquisition or continued
+// motion after release. For a real post-release motion, end this trace at
+// release and call released() with an independent supported mechanism replay.
+export function trace({label,start,end,acquire,release,pads,travelError,drive,opposition,reference}){
+  const push=pads.length===1
+  if(!reference?.faces?.length||![start,end,acquire,release].every(Number.isInteger)||
+     !(start<=acquire&&acquire<release&&release<=end)||
+     !(Number.isFinite(travelError)&&travelError>=0)||
+     !(push?drive>0&&drive<=1&&opposition===undefined:
+       pads.length===2&&opposition>=-1&&opposition<0&&drive===undefined))
+    throw Error(label+' needs a complete press or carry interval')
+  let next=start,previous,steps=0,maxGap=0,slip=0,minDrive=1,maxOpposition=-1
+  function sample({at,h,skin,object,support}){
+    const name=label+' at '+at
+    if(at!==next||at>end)throw Error(name+' expected step '+next)
+    if(!support?.[accepted])throw Error(name+' missing support')
+    corresponding(name,reference,object)
+    const moved=previous&&previous.object.points.some((p,i)=>
+      p.some((x,j)=>Math.abs(x-object.points[i][j])>1e-6))
+    const active=at>=acquire&&at<=release
+    if(moved&&(!active||!previous.hits))throw Error(name+' moved without an owner')
+    const target=inspectSurface(object)
+    const hits=active?pads.map(rule=>contact(name,h,skin,target,rule,at,object,reference)):null
+    attached(name,h,skin)
+    if(target.against(skin).length)throw Error(name+' skin crosses driven part')
+    if(hits){
+      maxGap=Math.max(maxGap,...hits.map(hit=>hit.gap))
+      if(!push)maxOpposition=Math.max(maxOpposition,oppose(name,...hits,opposition))
+      if(previous?.hits){
+        for(const [j,hit] of hits.entries()){
+          const a={...previous,hit:previous.hits[j]}
+          const motion=follow(name,a,{hit,skin,object},{travelError,drive:moved?drive:undefined})
+          slip=Math.max(slip,motion.error)
+          if(moved&&push)minDrive=Math.min(minDrive,motion.advance)
+        }
+        if(moved)steps++
+      }
+    }else if(at===start||at===end){
+      for(const rule of pads){
+        if(witness(h,skin,rule.digit,target,rule.gap))
+          throw Error(name+' expected '+rule.digit+' clear of part')
+      }
+    }
+    previous={object,skin,hits}
+    next++
+    return hits
+  }
+  function finish(){
+    if(next!==end+1||!steps)throw Error(label+' incomplete action or no travel')
+    return {poses:next-start,moves:steps,maxGap,slip,...(push?{minDrive}:{maxOpposition})}
+  }
+  return {sample,finish}
+}

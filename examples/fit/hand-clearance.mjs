@@ -198,7 +198,25 @@ function inspectSurface(mesh) {
     moving.faces.forEach((f,i)=>visit(root,triangle(moving,f,i)))
     return best
   }
-  return {near,bound,against,closest}
+  // Use the same parity test as encloses(), pruned against the existing
+  // tree. Only for a closed mesh. Check crossings separately first.
+  function inside(p){
+    if(p.some((x,i)=>x<root.lo[i]||x>root.hi[i]))return false
+    function count(node){
+      let a=0,b=Infinity
+      for(let j=0;j<3;j++){
+        a=Math.max(a,(node.lo[j]-p[j])/ray[j])
+        b=Math.min(b,(node.hi[j]-p[j])/ray[j])
+        if(b<a)return 0
+      }
+      if(!node.list)return count(node.left)+count(node.right)
+      let total=0
+      for(const f of node.list)if(rayHit(p,...f.corners))total++
+      return total
+    }
+    return count(root)%2===1
+  }
+  return {near,bound,against,closest,inside}
 }
 
 // Same within-hand pair selection as the repository's native hand audit.
@@ -229,20 +247,23 @@ function between(h,g) {
   return gap
 }
 
+// Parity against an oblique ray. Avoid aligning it with axis-aligned edges.
+const ray = [1,.328187,.716247]
+function rayHit(p,a,b,c) {
+  const ab=subtract(b,a), ac=subtract(c,a), l=cross(ray,ac)
+  const den=dot(ab,l)
+  if (Math.abs(den)<1e-10) return false
+  const t=subtract(p,a)
+  const u=dot(t,l)/den
+  if(u<0 || u>1) return false
+  const s=cross(t,ab), v=dot(ray,s)/den
+  return v>=0 && u+v<=1 && dot(ac,s)/den>1e-8
+}
+
 function encloses(mesh,p) {
-  // Parity against an oblique ray. Avoid aligning it with axis-aligned edges.
-  const ray = [1,.328187,.716247]
   let count=0
   for (const [i,j,k] of mesh.faces) {
-    const a=mesh.points[i], b=mesh.points[j], c=mesh.points[k]
-    const ab=subtract(b,a), ac=subtract(c,a), l=cross(ray,ac)
-    const den=dot(ab,l)
-    if (Math.abs(den)<1e-10) continue
-    const t=subtract(p,a)
-    const u=dot(t,l)/den
-    if(u<0 || u>1) continue
-    const s=cross(t,ab), v=dot(ray,s)/den
-    if(v>=0 && u+v<=1 && dot(ac,s)/den>1e-8) count++
+    if(rayHit(p,mesh.points[i],mesh.points[j],mesh.points[k])) count++
   }
   return count%2===1
 }
@@ -285,4 +306,4 @@ function crossings(A,B=A) {
   return hit
 }
 
-export {segmentPair,segmentFace,meshIndex,inspectSurface,selfClear,between,encloses,crossings}
+export {segmentPair,segmentFace,meshIndex,inspectSurface,selfPairs,selfClear,between,encloses,crossings}

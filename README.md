@@ -218,6 +218,9 @@ requires shared adaptations to use CC BY-NC-SA 4.0.
 
 - [Continuous outer hand](docs/objects/webxr-hand.mjs) · [MIT](docs/objects/webxr-license.txt) · [WebXR Input Profiles](https://github.com/immersive-web/webxr-input-profiles/blob/f4992299601614adbfefd398dc8e281556bb7444/packages/assets/profiles/generic-hand/right.glb) · Seams welded and registered to the MyoArm wrist
 - [MyoSim hand coordinates](docs/objects/myohand.mjs) · [Apache 2.0](docs/objects/myosim-license.txt) · [MyoArm 0.2.3](https://github.com/MyoHub/myo_sim/blob/0a3e0814f68d01be9bd0700054d759236e1ea951/myo_sim/models/arm/assets/myoarm_r_chain.xml) · Wrist frame, millimetres and reflection for the opposite side
+- [Shoulder and elbow coordinates](docs/objects/myoarm.mjs) · Same MyoArm source and licence · Independent angles with coupled shoulder motion
+- [Finger coordination statistics](examples/fit/coordination.md) · [Reach&Grasp v1.0](https://doi.org/10.48557/L6OWMM) by Di Domenico and colleagues · Sampled and aggregated under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Recorded pump presses](examples/fit/pump.md) · [BrainCo CoMaR RevoHuman](https://huggingface.co/datasets/BrainCoTech/BrainCo-CoMaR-RevoHuman) by BrainCo · Camera stills and derived measurements under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The record identifies the crops, calibration and simulated comparisons.
 
 ### Slicer profiles
 

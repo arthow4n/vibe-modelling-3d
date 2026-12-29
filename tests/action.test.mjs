@@ -3,8 +3,7 @@ import fs from 'node:fs'
 import test from 'node:test'
 import {open} from '../docs/objects/sunglasses-hands.mjs'
 import {angles,prepare,roll,wrapAt} from '../docs/objects/sunglasses-motion.mjs'
-import {place} from '../docs/objects/sunglasses-grips.mjs'
-import {flexor,euler,rotate,product} from '../docs/objects/myohand.mjs'
+import {flexor,euler,rotate,product,add,apply} from '../docs/objects/myohand.mjs'
 import {forearm} from '../docs/objects/palm.mjs'
 import {subtract} from '../docs/objects/solids.mjs'
 import {inspectSurface,selfClear} from '../examples/fit/hand-clearance.mjs'
@@ -50,6 +49,14 @@ test('coincidence along a sliding face cannot carry an object by a stationary fi
 
 // Reproduce the two transforms from 5d5b4f5 using the original hinged-case
 // grip. No stored verdict, screenshot inference or dependency on the fix.
+function place(h,R,t){
+  const vector=v=>apply(R,v),move=v=>add(t,vector(v))
+  const shapes=h.shapes.map(s=>s.a?{...s,a:move(s.a),b:move(s.b)}:
+    {...s,c:move(s.c),R:product(R,s.R)})
+  return {side:h.side,shapes,P:h.P.map(move),M:h.M.map(r=>product(R,r)),
+          J:h.J.map(j=>({axis:vector(j.axis),pos:move(j.pos)}))}
+}
+
 function rejected(opening){
   const t=.07+.33*(46-32)/(55-32)
   const [a,b]=angles(t)

@@ -10,6 +10,14 @@ open the palm side and the view along the joint. Then measure it.
 [Tests that break the grip](../../tests/action.test.mjs) ·
 [The same release with and without gravity](../../tests/test_hinge_release.py)
 
+**Start here for a new action.** [Observe and compare two real presses](pump.md).
+Then follow the [fit](../../tests/test_contact_pose.py) and the
+[independent scene test](../../tests/pump.mjs). Both run offline.
+
+```sh
+uv run --locked python -m pytest -q -s tests/test_contact_pose.py tests/test_arm_replay.py
+```
+
 ## Before fitting the hand
 
 1. **Observe the job.** Find a person doing the task with comparable size,
@@ -32,6 +40,89 @@ open the palm side and the view along the joint. Then measure it.
    collision. Delay the grasp by one step. Let the part slide past still
    fingers. Use the back of a finger. Keep a working comparison. A check
    that passes those failures cannot support the claim.
+
+## What makes a grip worth showing?
+
+Match a real approach, a loaded change of direction or grip, and the
+handoff to the same **events** in the review. Put camera frames and
+simulation views side by side. Keep a second repeat, view or different
+strategy outside the fit. Name the source, recording stream, camera,
+zero-based frame or time, licence, transformations and anything hidden.
+Show the unmarked contact before any explanatory overlay. If re-use
+is restricted, put the original link and exact frame retrieval steps
+beside your own render. A reconstruction or an annotation can help find
+a moment. Inspect the recording itself. Say what changed in the design
+or action after doing so.
+
+Separate three questions.
+
+1. **Can this happen?** Screen anatomy, obstacles, support, the correct
+   control, motion ownership and separation. Solve relevant loads or
+   label them unknown. A failed hard constraint rules a candidate out.
+2. **Would this be a good way to do the task?** Compare different hand
+   roles, work orientations, grip changes and the next action. Use
+   the same checkpoints for each, including where force peaks and where
+   precision is needed. Inspect forearm rotation, wrist excursion,
+   free fingers and regrip space there. Compare measured directions
+   relative to the work and differences from real attempts. Try moving
+   the work before asking for a more extreme hand pose.
+3. **Is it comfortable for this person?** Keep this open until they
+   try it under the relevant load. Never convert proximity to a recorded
+   pose, a low force estimate or a joint range into a comfort claim.
+
+There are reasons to compare the entire task.
+[Bimanual bar placement](https://pubmed.ncbi.nlm.nih.gov/16909939/)
+elicited different starting grips to achieve useful end postures.
+[Feix and colleagues](https://www.eng.yale.edu/grablab/pubs/Feix_TOH2014_2.pdf)
+found size, constraints and mass informative but far from sufficient
+to predict grasp choice in four workers' daily tasks. In
+[Rounis and colleagues' cup and vase study](https://link.springer.com/article/10.1007/s00221-017-4883-x)
+grasp location and end posture interacted differently for familiar
+objects. These observations guide comparisons. None supplies a universal
+cutoff for the owner's grip.
+
+## Generate a candidate under constraints
+
+1. Define one [Setup](arm.py) for the action, in mm and radians. Locate
+   the neutral shoulder midpoint, yaw and work surface. Use the same
+   setup with [reach](../../docs/objects/myoarm.mjs) on either side.
+   The reflected left arm assumes symmetry. Keep a body shift explicit.
+2. Choose a surface on the actual part. Start from an observed hand or
+   an authored seed. [seed_fingers](posture.py) can use MCP, PIP and DIP
+   landmarks. [PalmTarget](contact_pose.py) can transfer a direction
+   such as gravity or a panel normal. Neither requires adopting camera
+   coordinates, bone lengths or the original joint zeros.
+3. [markPad](action.mjs) identifies skin on the named digit. Fit one
+   or more [PadTarget](contact_pose.py) points and their directions
+   together. Use [Obstacles](obstacles.py) for nearby solids and free
+   fingers. After an initial solve, search again. On a flat control
+   try `leadingPad`. A neighbouring vertex or nail may arrive first.
+   Declare search clearances, allowed angle changes and the
+   [coordination weight](coordination.md). Never display an intermediate
+   solve merely because the least-squares search stopped.
+4. For a held translation, `NativeArm.translate` moves the wrist frame
+   while solving for the arm. For rolling or regripping, solve the new
+   targets. `jointPath` interpolates uniformly spaced angles. Break it
+   at mechanism changes, inspect its extrema and test the actual in-between
+   frames. Reaching the end from an arbitrary pose says nothing about
+   getting in from the side.
+5. In a separate [study](scene.mjs), call `action` for each driven
+   phase. Give it the names of the rendered hand and target, reference
+   mesh, first and last step, acquisition and last loaded frame,
+   [contact and motion criteria](trace.mjs). Pass the viewer's actual
+   parts, the hands keyed by name, and a reaction test to each sample.
+   Include every integer step and every surrounding solid. `finish()`
+   rejects empty or incomplete actions. Replay its limbs with
+   `NativeArm.replay` and reject negative body gaps. Keep passive
+   mechanisms, human loads and any omitted surroundings explicit.
+
+The surface test follows a triangle back to the **reference** object
+before applying `region(point, direction, at, worldPoint)`. The first
+argument identifies the feature in that reference. Direction and the
+last point are in world coordinates. A material triangle must retain
+its vertex ids. Immutable mesh arrays allow reuse of the surface index.
+The [dental cup](../../model/dental_cup/action.mjs) uses this contact
+test on an older wrist-only scene. It has no shoulder replay.
 
 ## Follow real triangles
 

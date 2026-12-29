@@ -384,4 +384,4 @@ function saveView(parts,filename) {
   setTimeout(() => URL.revokeObjectURL(url),30000)
 }
 
-export {viewer,glb,saveView}
+export {viewer,glb,saveView,raster}
