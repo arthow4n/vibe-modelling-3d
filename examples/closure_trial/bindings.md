@@ -1,5 +1,9 @@
 # How the controls and measurements were chosen
 
+These are the assumptions [recorded before reviewing the detailed print
+reports](https://github.com/arthow4n/vibe-modelling-3d/blob/0abb732777db0a6b8eccdba70ed267986019e146/examples/closure_trial/bindings.md).
+The [comparison](README.md) lists the evidence available afterward.
+
 The [operating requirements](protocol.md) were committed first (a8f9e12).
 Reading dependencies **after** that commit exposed a mini outcome in a
 hand skill, a short-wheel outcome in a later full-case builder and a heading

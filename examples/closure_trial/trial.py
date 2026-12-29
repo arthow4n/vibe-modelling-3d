@@ -6,7 +6,7 @@ from math import ceil, isfinite
 
 import cadquery as cq
 
-from assembly_geometry import PairRequirement, check_pair, first_touch_offset
+from assembly_geometry import ContactSurface, PairRequirement, check_pair, first_touch_offset
 from contact import Contacts, RADIUS, tab_out
 import samples
 
@@ -83,12 +83,15 @@ def complete(events, initial):
         if phase == "tug":
             if not (end.lift > 0 and end.q == 0 and "keeper" in event and "bearing" in event):
                 return False
+            if end.play < previous.play-EPS or abs(
+                    end.lift-event["first_catch_mm"]-(end.play-previous.play)) > EPS:
+                return False
         else:
             if end.lift != (initial.lift if phase == "withdraw" else 0):
                 return False
             if end.q != (initial.q if phase in ("seat", "unlock", "withdraw") else 0):
                 return False
-            if phase != "unload" and end.play != previous.play:
+            if end.play != previous.play and not (phase == "unload" and "pushback" in event):
                 return False
         previous = end
     return True
@@ -189,11 +192,14 @@ def run(s):
         # A two-sided receiver can push the control back as the cap comes down.
         # Otherwise retain the taken-up play. No gravity or spontaneous centring.
         target = w
+        data = {}
         if volume(contact.catch, pose(q, w)) > VOL:
             target = approach(contact.catch, pose(q, 0), -sign, w+PROBE, "opposite face")
+            data["pushback"] = touch(contact.catch, pose(q, target),
+                                     offset(contact.catch, -sign*PROBE), "opposite face")
         actuator(q, target)
         clear(contact.catch, pose(q, target), f"reseat at play={target:g}")
-        return State(0., q, target)
+        return State(0., q, target), data
 
     try:
         for cycle in (1, 2):
@@ -210,7 +216,7 @@ def run(s):
                 elif phase == "tug":
                     state, data = tug(state.q, state.play)
                 else:
-                    state = unload(state.q, state.play)
+                    state, data = unload(state.q, state.play)
                 events.append(dict(cycle=cycle, phase=phase, start=start, end=state, **data))
     except Blocked as error:
         report["blocked"] = dict(cycle=cycle, phase=phase, state=state, detail=str(error))
@@ -218,7 +224,17 @@ def run(s):
     report["gauge"] = next((dict(cycle=e["cycle"], phase=e["phase"], margin_mm=e["gauge_margin_mm"])
                             for e in events if e.get("gauge_path") == "blocked"),
                            "clear" if report["complete_conditional_path"] else "incomplete")
+    if s.name != "tab":
+        report["spring_rest"] = next((
+            dict(cycle=e["cycle"], phase=e["phase"], residual_mm=e["flex_mm"][-1],
+                 status="full return unresolved") for e in events
+            if "flex_mm" in e and e["flex_mm"][-1] > EPS),
+            "relaxed shape fits" if report["complete_conditional_path"] else "incomplete")
     if s.name == "mini":
+        start = contact.mini_start(initial.q, initial.play, RADIUS)
+        rim = ContactSurface(s.body).touch(start, radius_mm=RADIUS, from_side=(0, 1, 0))[0]
+        report["first_grip"] = dict(target_mm=start.toTuple(), rim_mm=rim.point_mm,
+                                    rim_before_groove_mm=rim.offset_mm)
         report["gauge_sensitivity_mm"] = [
             dict(radius=r, depth=y, margin=contact.gauge(0., r, y))
             for r in (5., RADIUS, 8.) for y in (-.25, 0., .25)]
@@ -226,7 +242,7 @@ def run(s):
         # Two individually complete fresh trials are not one continuous trial.
         first = events[:len(PHASES)]
         reset = first + [dict(e, cycle=2) for e in first]
-        if complete(first, initial) or complete(reset, initial):
+        if any(complete(trace, initial) for trace in (first, events[:-1], reset)):
             raise AssertionError(f"{s.name} accepted partial or reset evidence")
     return report
 

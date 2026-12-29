@@ -64,6 +64,12 @@ def run(pin):
         for i, leaf in enumerate(pair):
             clear(leaf.intersect(span), fixed, f"leaf {i}/liner at {u:g}")
             clear(leaf, cap, f"leaf {i}/seated cap at {u:g}")
+            # A zero-radius input must still have a straight line to the beam.
+            origin, direction = cq.Vector(*aim), cq.Vector(*axis).multiply((-1)**i)
+            ray = cq.Edge.makeLine(origin+direction.multiply(d.width),
+                                   origin+direction.multiply(d.beam_outer-u-d.beam_thickness/2))
+            if ray.distance(leaf) > EPS or min(ray.distance(fixed), ray.distance(cap)) <= EPS:
+                raise Blocked(f"No point access to leaf {i} at {u:g}")
         return pair
 
     rebuilt = fixed.fuse(*leaves(0.))
@@ -107,7 +113,7 @@ def run(pin):
     report = dict(revision=pin[0], events=trace, point_press_mm=press,
                   ideal_N_per_leaf=[E*d.beam_width*d.beam_thickness**3*press/(4*a**3)
                                     for E in (800, 2200)])
-    steps = [press*j/6 for j in range(7)]
+    steps = [press*(j/6) for j in range(7)]
     heights = {0., .1, .2, .4, .6, 1., 2., 4., 6., 9., d.lap, free}
     for part in (fixed, *leaves(press)):
         onset = first_touch_offset(cap, part, from_side=UP)
@@ -118,7 +124,10 @@ def run(pin):
             for phase in ("pinch", "seat", "relax", "tug", "unload", "pinch", "withdraw", "relax"):
                 event = dict(cycle=n, phase=phase, start_mm=(h, u))
                 if phase in ("pinch", "relax"):
-                    for target in steps[1:] if u == 0 else steps[-2::-1]:
+                    path = steps if phase == "pinch" else steps[::-1]
+                    if u != path[0]:
+                        raise AssertionError("Discontinuous pinch")
+                    for target in path:
                         clear_lift(h, target)
                         u = target
                 elif phase == "tug":
@@ -137,12 +146,17 @@ def run(pin):
                 trace.append(dict(event, end_mm=(h, u)))
         # At a one-sided pinch the pressed side must clear and only the
         # omitted side may hold. Interchange them without changing the guide.
+        phase = "one-sided release"
         report["omitted_press"] = [catch(i, 0.) for i in (0, 1)]
         for i, stop in enumerate(report["omitted_press"]):
             clear(offset(cap, stop["lift_mm"]+PROBE), leaves(press)[1-i], "pressed hook")
     except Blocked as error:
         report["blocked"] = dict(cycle=n, phase=phase, state_mm=(h, u), detail=str(error))
         return report
+
+    if len(trace) != 16 or (h, u) != (free, 0.) or any(
+            prev["end_mm"] != cur["start_mm"] for prev, cur in zip(trace, trace[1:])):
+        raise AssertionError("Incomplete joint cycles")
 
     gaps = [margin(x) for x in steps]
     if any(b >= a for a, b in zip(gaps, gaps[1:])):

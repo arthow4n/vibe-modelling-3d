@@ -85,16 +85,20 @@ class Contacts:
             return [(0, y, 26.7-play) for y in (-28., 28.)]
         return [(0, -25.85 if s.name == "tab" else -27.8, s.pivot+13.3+play)]
 
+    def mini_start(self, q, play, radius):
+        # Centre the stroke between the ends of the window. Approach the real
+        # grooved face, not a plane through the lands. Allow a new grip per stroke.
+        s = self.s
+        x = (-16.5+7.5+s.stroke)/2
+        hit, = ContactSurface(s.control).touch((x, 0, 13-play), radius_mm=radius,
+                                               from_side=(0, 1, 0))
+        return cq.Vector(x-q, hit.center_mm[1], 13.)
+
     def gauge(self, play, radius=RADIUS, depth=0.):
         """Continuous centre path on the exposed surface. No claim about a whole hand."""
         s = self.s
         if s.name == "mini":
-            # Centre the stroke between the ends of the window. Approach the real
-            # grooved face, not a plane through the lands. Allow a new grip per stroke.
-            x = (-16.5+7.5+s.stroke)/2
-            hit, = ContactSurface(s.control).touch((x, 0, 13-play), radius_mm=radius,
-                                                   from_side=(0, 1, 0))
-            a = cq.Vector(x, hit.center_mm[1]+depth, 13.)
+            a = self.mini_start(0., play, radius)+cq.Vector(0, depth, 0)
             path = cq.Edge.makeLine(a, a+cq.Vector(-s.stroke, 0, 0))
         elif s.carried:
             # Side pinch on the external bridge, tangential traction along X.

@@ -1,12 +1,14 @@
 # Will a pinch release both M1 catches?
 
-The [first comparison](README.md) left no clean comparison with an observed
-print for B1. Add one pair of joint samples with a different input. Keep the
-[operating tests](protocol.md) and [round gauge](bindings.md) unchanged.
-This addition follows the first comparison. Selection used the presence of
-print records and available CAD. The second design and its instructions
-show that the catches moved. That can suggest a concern about the earlier
-sample. The reported outcomes are withheld until both predictions are saved.
+**The ideal pinch releases both pairs. The round gauge releases neither.**
+The [print records](#comparison-with-the-prints) describe failures of
+retention. They do not establish a pinch failure on either sample.
+
+The [first comparison](README.md) lacked a reported print for B1. These
+two joint samples apply the same [operating tests](protocol.md) and
+[round gauge](bindings.md) to a different input. Selection used the
+presence of print records and available CAD. The second design and its
+instructions show that the catches moved, a clue about the earlier sample.
 
 Use the two `m1_joint_test.step` plates and their respective `m1_design.py`
 files. Both samples have a 12 mm guide. Check an empty joint in a straight
@@ -68,6 +70,30 @@ seated cap. The extra 0.02 mm tug at the rim limit intersects each broad
 hook by 0.098 mm³ and each end hook by 0.048 mm³. Neither path clears.
 This is a warning about the specified pinch, with no prediction of soft
 finger performance or retention under load.
+
+## Comparison with the prints
+
+- The [earlier ring](https://github.com/arthow4n/vibe-modelling-3d/blob/15911be5d0fafdb8ffaf6c7229354c0b2f25d09d/model/dental_travel_case/notes/m1.md#L75-L87)
+  lost engagement intermittently and held poorly at the far end. The
+  733b92f match is contextual. Both digital checks find a straight stop.
+  Neither diagnoses intermittent retention. A blocked pinch does not
+  explain why an **unpressed** joint separates.
+- The [later record](https://github.com/arthow4n/vibe-modelling-3d/blob/15911be5d0fafdb8ffaf6c7229354c0b2f25d09d/model/dental_travel_case/notes/m1.md#L309-L314)
+  says small samples seemed to hold. The specific revision is unknown.
+  This is weak evidence for the ring comparison. It gives no direct
+  evidence for the rigid gauge prediction.
+- The [full slim box](https://github.com/arthow4n/vibe-modelling-3d/blob/15911be5d0fafdb8ffaf6c7229354c0b2f25d09d/model/dental_travel_case/notes/m1.md#L26-L46)
+  could open under a pull without either press. That separate failure
+  rules out treating the ring as evidence of full-box retention. The
+  historical plan covered both pieces. This experiment bound only the
+  rings, with no long-wall flex, off-axis leverage or calibrated loads.
+
+The point model assumes a fixed contact station, symmetric bending and
+an unloaded return. The round gauge can move its actual touch point as
+the surface tips. The beam law still uses the nominal press station.
+Results are conditional on that approximation. On release the two springs
+return to the same neutral shape, so the cycle boundary itself cannot
+distinguish a reset here. The other five fixtures retain measurable play.
 
 ## Reproduce
 
