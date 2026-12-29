@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self'">
+<link rel="icon" href="../workshop.svg">
+<title>Two ways to carry sunglasses</title>
+<meta name="description" content="Push the roof back or unwrap the front. Try both motions, lift the glasses out and compare each closed case with the printed one.">
+<link rel="stylesheet" href="../objects/product.css">
+<style>
+#cases,.stroke,.modes,.build {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#cases {margin:0 0 17px}
+#cases a,.build a {padding:9px 13px;border:1px solid var(--line);border-radius:11px;text-decoration:none;font-size:.92rem;font-weight:650;text-align:center}
+#cases a[aria-current],.build a:first-child,#run {background:var(--ink);color:white;border-color:var(--ink)}
+#cases a:hover,.build a:hover {border-color:var(--accent)}
+#cases a[href="#slide"][aria-current] {background:#315c6b}
+#cases a[href="#wrap"][aria-current] {background:#644d6b}
+#cases a[href="#printed"][aria-current] {background:#755436}
+h1 {font-size:clamp(2rem,4vw,3.55rem)}
+.guide nav {margin:19px 0 14px;gap:5px}
+.guide nav a,.modes button {font-size:.84rem;padding:9px 10px}
+#controls:not([hidden]) {margin:0 0 12px}
+#run {min-width:76px}
+.stroke input {flex:1;min-width:100px;margin:0}
+#controls label {margin-bottom:4px}
+.modes {margin-top:11px}
+.modes button {font-weight:550}
+#action {margin-top:16px}
+.note {font-size:.9rem;margin-top:12px}
+.build {margin-top:16px}
+.build a {font-size:.86rem}
+#bench {border-top:1px solid var(--line);padding-top:32px;margin:42px 0 34px}
+#bench h2 {max-width:22ch}
+#bench p {max-width:66ch}
+figure {margin-top:14px}
+figure img {width:100%;height:auto;border-radius:15px;display:block}
+figcaption {font-size:.9rem;max-width:65ch;padding-left:0}
+#bench h3 {margin-top:18px}
+#bench article p {color:var(--sub)}
+#bench article a {font-weight:620}
+#bench .columns {grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:850px) {
+  #cases {gap:5px;margin:0 0 12px}
+  #cases a {padding:9px 8px;flex:auto;font-size:.85rem}
+  .guide nav {order:0;margin:13px 0;gap:5px}
+  .guide nav a {padding:8px 7px}
+  .copy {margin:0}
+  .modes {margin:0 0 12px;gap:5px}
+  .modes button {padding:9px 8px;flex:auto}
+  #action {margin-top:6px}
+  .intro {width:100%}
+  h1 {font-size:clamp(1.7rem,6.6vw,2.4rem)}
+  .stage {margin-bottom:0}
+  .under {flex-wrap:wrap}
+  #bench .columns {grid-template-columns:1fr}
+  .product:has(#controls:not([hidden])) .scene {height:clamp(250px,36svh,440px)}
+  .scene {height:clamp(260px,41svh,470px)}
+  #bench {margin-top:30px}
+}
+@media (max-width:410px) {
+  #cases a, .modes button, .guide nav a {font-size:.78rem}
+  .intro p {font-size:.91rem;line-height:1.35}
+  .build a {padding:10px 8px}
+  .guide nav {display:grid;grid-template-columns:repeat(4,1fr)}
+  .guide nav a {padding:9px 2px}
+  .guide nav a:last-child {grid-column:span 2}
+  .under {gap:5px}
+}
+@media (max-width:350px) {
+  header {font-size:.76rem;gap:4px}
+  header a {white-space:nowrap}
+  .status {font-size:.63rem;text-align:center}
+}
+</style>
+<script type="module" src="../objects/sunglasses-carry.mjs"></script>
+</head>
+<body>
+<header>
+  <a href="../">← Workshop</a>
+  <span class="status">Two unprinted designs</span>
+  <a href="#bench">Print files</a>
+</header>
+<main>
+<section class="product" aria-label="Compare sunglasses cases">
+  <div class="intro">
+    <nav id="cases" aria-label="Change the case">
+      <a href="#slide">Sliding roof</a><a href="#wrap">Wraparound</a><a href="#printed">Printed E</a>
+    </nav>
+    <small id="size">173.6 × 100.1 × 70.4 mm closed</small>
+    <h1 id="title">Slide the roof back</h1>
+    <p id="lead">Push from the front. The roof stays level above the lenses and parks behind them.</p>
+  </div>
+  <div class="stage">
+    <div class="scene">
+      <canvas tabindex="0" aria-label="Turn the case" hidden></canvas>
+      <img id="poster" src="../images/sunglasses-carry/slide.webp" alt="The teal sliding case with two shallow grooves at the front">
+      <div id="pin" hidden></div>
+      <div class="tools" id="tools" hidden>
+        <button id="minus" aria-label="Zoom out">−</button>
+        <button id="plus" aria-label="Zoom in">+</button>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+    <div class="under">
+      <span id="hint">Loading cases…</span>
+      <button id="share" hidden>Copy for chat</button>
+    </div>
+    <div id="message" role="status"></div>
+    <input id="manual" hidden readonly aria-label="Link to this view">
+  </div>
+  <div class="guide">
+    <nav id="steps" aria-label="Use the case" hidden>
+      <a href="#slide">Closed</a><a href="#slide&amp;view=open">Open</a><a href="#slide&amp;view=loaded">Loaded</a>
+      <a href="#slide&amp;view=take">Lift out</a><a href="#slide&amp;view=empty">Empty</a>
+      <a href="#slide&amp;view=return">Put back</a><a href="#slide&amp;view=close">Close</a>
+    </nav>
+    <div id="controls" hidden>
+      <label for="stroke"><span id="what">Open</span><output id="amount" for="stroke"></output></label>
+      <div class="stroke">
+        <button id="run">Play</button>
+        <input id="stroke" type="range" min="0" max="100" step="1" value="0">
+      </div>
+    </div>
+    <div id="modes" class="modes" hidden>
+      <button id="hands" aria-pressed="true">Hands</button>
+      <button id="plain" aria-pressed="false">One colour</button>
+      <button id="side" aria-pressed="false">Other side</button>
+    </div>
+    <div class="copy">
+      <h2 id="action">Keep a hand under the well</h2>
+      <p id="description">Leave 89.4 mm clear behind it. The grooves mark the edge to push.</p>
+      <p class="note" id="note">Start with the short runner trial. Check the first release and whether the roof stays on both rails.</p>
+    </div>
+    <nav aria-label="Assembly" id="build" class="build" hidden>
+      <a id="assembly" href="sunglasses-slide-52f583a6fcf2.html#play=all">Play all · assembly</a>
+      <a id="inspect" href="sunglasses-slide-52f583a6fcf2.html#view=feed&amp;sample=11&amp;inside=1">Inspect step</a>
+      <a id="record" href="#bench">Print files</a>
+    </nav>
+  </div>
+</section>
+<section id="bench">
+  <small>What to try first</small>
+  <h2>Which opening would you use?</h2>
+  <p>The printed hinged case works. Both new designs keep room for its lined interior, including the rounded corners. The example frame shows scale and access. Neither design has been printed.</p>
+  <div class="columns">
+    <article>
+      <figure>
+        <a href="#slide&amp;view=take&amp;at=57"><img src="../images/sunglasses-carry/lift.webp" alt="Take the upper rim through the flared front of the sliding case."></a>
+        <figcaption>Slide · Press the edge, then reach down to the rim.</figcaption>
+      </figure>
+      <h3>Start with the two runners</h3>
+      <p>One PETG bed tests both springs and stops. Check the grooves for loose bridge strands. Keep pressure off the end of the open roof.</p>
+      <p><a href="sunglasses-slide-52f583a6fcf2.html#play=all">Play assembly</a> · <a href="sunglasses-slide-52f583a6fcf2.html#view=feed&amp;sample=37&amp;inside=1">Inspect the final bump</a></p>
+      <p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_slide/runner_trial.step">Trial STEP</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/sunglasses_slide">All print files and settings</a></p>
+    </article>
+    <article>
+      <figure>
+        <a href="#wrap&amp;view=open&amp;at=30"><img src="../images/sunglasses-carry/peel.webp" alt="A thumb reaches up underneath the front bar to ease the loop off."></a>
+        <figcaption>Wrap · Peel the soft bar towards you from below.</figcaption>
+      </figure>
+      <h3>Start with the narrow wrap</h3>
+      <p>Two beds test both bends, the sliding keys and the button. Leave it closed overnight. The full cover may push back harder or take a set.</p>
+      <p><a href="sunglasses-wrap-3cdd938d2846.html#play=all">Play assembly</a> · <a href="sunglasses-wrap-3cdd938d2846.html#view=back&amp;sample=9&amp;inside=1">Inspect the rear slot</a></p>
+      <p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_wrap/button_trial.step">Rigid trial STEP</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_wrap/loop_trial.step">Soft trial STEP</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/sunglasses_wrap">All files</a></p>
+    </article>
+  </div>
+  <p class="note">Use <strong>Play all</strong> in either assembly to export a captioned MP4 with Video. Pause and Draw numbered notes, or choose Inspect step and Mark a surface. Copy for chat keeps the view with the feedback.</p>
+</section>
+</main>
+<footer>
+  <a href="sunglasses-e.html#printed">E and its slimmer hinges</a>
+  <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/sunglasses_slide/notes/handling.md">Fit, effort and hand credits</a>
+</footer>
+</body>
+</html>

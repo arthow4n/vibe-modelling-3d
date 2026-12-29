@@ -3,15 +3,21 @@
 Hold the deep well under the glasses. Push the middle of the grooved edge
 away from you. The roof stays level, clears the whole lined opening and
 parks behind the glasses. Take the frame by its rim. Push the middle of
-the far edge towards you until both sides seat.
+the far edge **horizontally** towards you until both sides seat. Pushing
+down on the overhang can lock the runners.
 
 ![Closed case and the same roof pushed back over the rear stops. The frame is an example.](notes/slide.webp)
 
-[**Build it from four loose parts**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-slide-52f583a6fcf2.html#play=all)
+[**Try the opening**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=open&at=25)
+· [Loaded](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=loaded)
+· [Empty](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=empty)
+· [Close](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=close&at=15)
+
+[**Play all · Assemble the four parts**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-slide-52f583a6fcf2.html#play=all)
 · [**Inspect the tips at the first ramp**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-slide-52f583a6fcf2.html#view=feed&sample=11&inside=1)
 
-**Try the [short runners](runner_trial.step) first** if you want to open
-the case without lifting or putting down a lid. The [printed E](../sunglasses_shell/README.md)
+**Unprinted. Try the [short runners](runner_trial.step) first** if you want
+to open the case without lifting or putting down a lid. The [printed E](../sunglasses_shell/README.md)
 already works. This alternative has no hinge or separate release, but needs
 **89.4 mm of clear space behind it** and can jam if pushed from one corner.
 It's 173.6 × 100.1 × 70.4 mm closed. That's 5.72 mm shallower and
@@ -22,6 +28,12 @@ radii. There is 60.1 mm between the floor and roof pads. The front
 opens out another 10 mm above the seat for the thumb. Keep the folded
 arms below the lip. The example frame helps check reach. The owner’s real
 glasses still need a fit check. [How the printed case informed the two alternatives](notes/choice.md)
+
+[![Hold the deep well while picking up the upper rim](../../docs/images/sunglasses-carry/lift.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=take&at=57)
+
+[Lift out the frame](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=take&at=57)
+· [Put it back](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=return)
+· [Fit, grip, effort and hand credits](notes/handling.md)
 
 ![Lined well without glasses and the short two-sided trial at its open stop.](notes/inside.webp)
 
@@ -75,6 +87,10 @@ and [closing bump](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglass
 Playback continues assuming the legs can bend. [Dropping it straight on](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-slide-52f583a6fcf2.html#view=feed-trial&sample=24&inside=1)
 blocks the long hooks. Lead from the rear.
 
+In the assembly player, **Play all → Video** exports a captioned MP4.
+Pause to **Draw** numbered notes, or **Inspect step → Mark** to point to a
+part. **Copy for chat** saves the pose with your feedback.
+
 Dry fit first. Seat the wide side of the cup against the flared front.
 Centre the pad in the roof pocket with its rounded edge facing the glasses.
 Allow up to 0.20 mm of thin transfer adhesive on the flat backings.
@@ -84,6 +100,7 @@ Watch for pad lift, roof sag, pinching and opening in a bag. Support the well
 throughout. Lifting by the open roof can lever the last 10 mm of track apart.
 
 [Reopened files and slice receipts](beds.json) · [What the toolpaths show](notes/printing.md)
+· [Check STEP, stops and lining](fit.py)
 
 | Item | Print status | Files | What to check |
 | --- | --- | --- | --- |

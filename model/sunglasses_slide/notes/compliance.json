@@ -1,0 +1,140 @@
+[
+  {
+    "name": "leg",
+    "mesh_mm": 1.65,
+    "backend": "CalculiX",
+    "gmsh": "4.15.2",
+    "cadquery": "2.8.0",
+    "load": {
+      "part": "part",
+      "area_mm2": 7.840000000000032,
+      "force_N": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "nodes": 30151,
+    "elements": 16618,
+    "min_jacobian": 3.8943039368906176e-05,
+    "input_sha256": "4b3494eb5434f9ac58b594c774b85f8650b631d2fc6cfa4120e85b8182c04b6d",
+    "case_sha256": "0591ea12b4f5bfed4ba96279c4e0712a2cdc9ef7b87e2d7a1abf46f69f96ce15",
+    "force_balance_relative": 2.5473664028821483e-08,
+    "mm_per_N": 0.5599809416405067
+  },
+  {
+    "name": "leg",
+    "mesh_mm": 1.3,
+    "backend": "CalculiX",
+    "gmsh": "4.15.2",
+    "cadquery": "2.8.0",
+    "load": {
+      "part": "part",
+      "area_mm2": 7.840000000000044,
+      "force_N": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "nodes": 45849,
+    "elements": 26278,
+    "min_jacobian": 9.467339200632541e-05,
+    "input_sha256": "aef0ce567ed3f5ad99d659ab11f16f4b3e06b190bdfda7514de09a21c79653b7",
+    "case_sha256": "608574f03eb48d0ea526822fd86205c4f4681e261503cb4eee568444d35ade67",
+    "force_balance_relative": 1.0593176422985781e-07,
+    "mm_per_N": 0.5640380331547377
+  },
+  {
+    "name": "wall",
+    "mesh_mm": 2.4,
+    "backend": "CalculiX",
+    "gmsh": "4.15.2",
+    "cadquery": "2.8.0",
+    "load": {
+      "part": "part",
+      "area_mm2": 1.293199676363188,
+      "force_N": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "nodes": 25557,
+    "elements": 13145,
+    "min_jacobian": 0.001862486860543313,
+    "input_sha256": "3a6a1735498975bc5a108f0cb3e13ce8e3adba99fd3090a6184c7d1a6cf666a8",
+    "case_sha256": "d5388c7b88058a50295c276ce958b888955a53866a6f5304d4afecdaa6422589",
+    "force_balance_relative": 2.0130536803641647e-08,
+    "mm_per_N": 0.0010194481549520911
+  },
+  {
+    "name": "wall",
+    "mesh_mm": 1.85,
+    "backend": "CalculiX",
+    "gmsh": "4.15.2",
+    "cadquery": "2.8.0",
+    "load": {
+      "part": "part",
+      "area_mm2": 1.2407005928158714,
+      "force_N": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "nodes": 42325,
+    "elements": 22548,
+    "min_jacobian": 0.0008507770108494113,
+    "input_sha256": "f6fa32d6bacdf43b88f10aac1b60b0ec3492f718951d479c7b5292be5a942ef9",
+    "case_sha256": "926d75ff113ef047edbcd4cdcd3db8788eb860d4e84186e50d01be811483eeeb",
+    "force_balance_relative": 1.6601354706277847e-08,
+    "mm_per_N": 0.0010741474694444446
+  },
+  {
+    "name": "loop",
+    "mesh_mm": 1.1,
+    "backend": "CalculiX",
+    "gmsh": "4.15.2",
+    "cadquery": "2.8.0",
+    "load": {
+      "part": "part",
+      "area_mm2": 13.576388246817206,
+      "force_N": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "nodes": 18792,
+    "elements": 11376,
+    "min_jacobian": 0.02001267601551976,
+    "input_sha256": "786aa9cbbec96edb3f8ae620943889721a685947f444c75cd2bb4d6ef73fecf8",
+    "case_sha256": "639c962466e42cd33b5f8b5b1a2a0a95f255bf964997bd4df23735e34d85b765",
+    "force_balance_relative": 3.742124549115463e-08,
+    "mm_per_N": 0.1224314263633929
+  },
+  {
+    "name": "loop",
+    "mesh_mm": 0.825,
+    "backend": "CalculiX",
+    "gmsh": "4.15.2",
+    "cadquery": "2.8.0",
+    "load": {
+      "part": "part",
+      "area_mm2": 13.238984382680378,
+      "force_N": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "nodes": 32441,
+    "elements": 20411,
+    "min_jacobian": 0.0033338229206906897,
+    "input_sha256": "1bcde958a5d03303337c955659cad27e0afff1916547e8f269d49bcb3e79dc49",
+    "case_sha256": "3507605695ebe0db0b8dde6bfb28dd2d49af9dd639775541718d1490e27cefc8",
+    "force_balance_relative": 9.337943117376144e-09,
+    "mm_per_N": 0.12569256979002388
+  }
+]

@@ -4,6 +4,14 @@ A case for a bag needs to cover both faces of the lenses and keep them
 away from the catch. On taking it out, one hand should be free to take the
 frame. Where does the cover go while that hand is busy?
 
+![At the same scale, the hinged E, the sliding roof and the wraparound case](family.webp)
+
+From left to right, [printed E](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#printed),
+the [sliding roof](../README.md) and the [wraparound case](../../sunglasses_wrap/README.md).
+The first trial I would print is the [short pair of runners](../runner_trial.step).
+It takes one PETG plate to answer whether both springs release and park.
+If reaching into a deep well is the main difficulty, try the wrap first.
+
 The original [160 × 80 × 60 mm estimate](https://github.com/arthow4n/vibe-modelling-3d/blob/8d83932/model/sunglasses_case/notes/printing_and_design.md)
 would reject the case that actually works. After a first print the owner
 specified a **158 × 78 × 63 mm cavity with 7 mm plan corners**. The

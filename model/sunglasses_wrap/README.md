@@ -8,10 +8,16 @@ around the button to close.
 
 ![The buttoned case and the same cover standing behind an example folded frame](notes/wrap.webp)
 
-[**Build it from five loose parts**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-3cdd938d2846.html#play=all)
-· [**Inspect the rear slot**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-3cdd938d2846.html#view=back&sample=9)
+[**Try the opening**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=open&at=30)
+· [Loaded](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=loaded)
+· [Empty](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=empty)
+· [Close](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=close&at=65)
 
-**Start with the narrow trial if you want front access.** The soft sheet
+[**Play all · Assemble the five parts**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-3cdd938d2846.html#play=all)
+· [**Inspect the rear slot**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-3cdd938d2846.html#view=back&sample=9&inside=1)
+
+**Unprinted. Try the narrow [cradle](button_trial.step) and [wrap](loop_trial.step)
+first** if you want front access. The soft sheet
 forms both bends and lines both shields. The rigid ends of the cradle support
 the shields when closed. The case measures **164 × 103.4 × 71.6 mm** closed
 and about 210 mm high with the sheet standing straight. It needs room above
@@ -22,6 +28,12 @@ The lined seat keeps 154.4 × 74.4 mm and 5.2 mm plan corners. There is
 60.2 mm between the floor and the centre of the roof. The inside of the
 bend leaves about 59.9 mm at either edge of that rectangle in the proposed
 fold. The shape the material takes after a day closed is unknown.
+
+[![A thumb takes the sloping bar from below while the other hand supports the low wall](../../docs/images/sunglasses-carry/peel.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=open&at=30)
+
+[Lift out the frame](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=take&at=57)
+· [Put it back](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=return)
+· [Fit, grip, effort and hand credits](../sunglasses_slide/notes/handling.md)
 
 ![Empty lined cradle and the narrow trial with the same button and full folding length](notes/inside.webp)
 
@@ -69,6 +81,15 @@ and release layer.
    sideways, tack the flat margins at the open ends with thin transfer
    adhesive. Allow 0.20 mm. Keep the tracks and the thin bends free.
    Check for sideways movement after cycling.
+
+The [assembly guide](assembly_guide.py) checked the cup at 13 positions,
+then each shield and the rear attachment at 21 each. All cleared in this
+order. Starting at the closed end blocked the rear attachment. The
+[fold check](fit.py) separately needs the loop to expand past the button.
+
+In the assembly player, **Play all → Video** exports a captioned MP4.
+Pause to **Draw** numbered notes, or **Inspect step → Mark** to point to a
+part. **Copy for chat** saves the pose with your feedback.
 
 ### What changes the decision
 
