@@ -1,0 +1,81 @@
+# A sunglasses case with a sliding roof
+
+Hold the deep well under the glasses. Push the middle of the grooved edge
+away from you. The roof stays level, clears the whole lined opening and
+parks behind the glasses. Take the frame by its rim. Push the middle of
+the far edge towards you until both sides seat.
+
+![Closed case and the same roof pushed back over the rear stops. The frame is an example.](notes/slide.webp)
+
+**Try the [short runners](runner_trial.step) first** if you want to open
+the case without lifting or putting down a lid. The [printed E](../sunglasses_shell/README.md)
+already works. This alternative has no hinge or separate release, but needs
+**89.4 mm of clear space behind it** and can jam if pushed from one corner.
+It's 173.6 × 100.1 × 70.4 mm closed. That's 5.72 mm shallower and
+9.6 mm wider than E.
+
+The lower seat keeps E’s lined 154.4 × 74.4 mm plan and 5.2 mm corner
+radii. There is 60.1 mm between the floor and roof pads. The front
+opens out another 10 mm above the seat for the thumb. Keep the folded
+arms below the lip. The example frame helps check reach. The owner’s real
+glasses still need a fit check. [How the printed case informed the two alternatives](notes/choice.md)
+
+![Lined well without glasses and the short two-sided trial at its open stop.](notes/inside.webp)
+
+## Which plate to print
+
+| QIDI Q2C · one bed per row | STEP | STL | Source | OrcaSlicer estimate |
+| --- | --- | --- | --- | --- |
+| Short runner trial · PETG | [STEP](runner_trial.step) | [STL](runner_trial.stl) | [Trial](runner_trial.py) | 56.22 g · 1 h 53 |
+| Well and roof · PETG | [STEP](sunglasses_slide.step) | [STL](sunglasses_slide.stl) | [Layout](sunglasses_slide.py) · [Parts](slide.py) | 201.09 g · 5 h 06 |
+| Cup and pad · TPU 95A | [STEP](slide_lining.step) | [STL](slide_lining.stl) | [Layout](slide_lining.py) · [Parts](cushion.py) | 115.07 g · 17 h 39 |
+
+Use the [Q2C 0.4 mm nozzle and Generic PETG](../../.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/).
+Centre each layout in mm. Keep each pair together in the supplied orientation.
+Use 0.20 mm layers, High Temp Plate and supports off. Match the actual surface
+and release layer.
+
+- **PETG** · [Panel preset](../sunglasses_shell/profiles/panels.json), four
+  Arachne walls and 31% rectilinear infill. Well upright, roof upside down.
+  Bed 80 °C, nozzle 245 °C then 250 °C. Both PETG plates trigger a support
+  review at the [two thumb recesses](notes/grip.svg). Check them for sag.
+- **TPU** · [95A](../tpu_damping_box/profiles/tpu95a.json) and
+  [uniform L20](../tpu_damping_box/profiles/l20-uniform-process.json),
+  two Classic walls, 100% infill, 9 mm³/s limit, 50% ironing flow.
+  Cup upright, pad flat. Bed 35 °C, nozzle 230 °C.
+  Keep the closed air spaces when importing.
+
+### Test the two stops
+
+1. Cool and clear the brim and strings. With the deeper side of the well
+   towards you, start both tracks together from the back. Lead with the
+   grooved edge. The hanging tips must spread over the two rear ramps.
+   Stop if either tip splits, turns white or rides out.
+2. Push centrally to close. Both tips should return inside the front bumps.
+   Try nudging one end and rubbing the roof sideways. Then push straight
+   back with your thumb. You should feel one firm release and a lighter
+   bump just before the stop. Let go. The roof should stay open.
+3. Reject accidental release, racking, sharp or drooping edges, high effort,
+   loose tips or a cover that pulls straight off. The trial keeps both
+   springs and the open overlap but shortens the stroke to 45.4 mm and
+   brings the tracks 100 mm closer. It cannot settle warp or leverage
+   on the full roof.
+
+### Line and load the full case
+
+Dry fit first. Seat the wide side of the cup against the flared front.
+Centre the pad in the roof pocket with its rounded edge facing the glasses.
+Allow up to 0.20 mm of thin transfer adhesive on the flat backings.
+Keep the edges down and glue clear of the tracks. Slide on the roof as for
+the trial. Check it empty and then with a soft dummy before risking lenses.
+Watch for pad lift, roof sag, pinching and opening in a bag. Support the well
+throughout. Lifting by the open roof can lever the last 10 mm of track apart.
+
+[Reopened files and slice receipts](beds.json) · [What the toolpaths show](notes/printing.md)
+
+| Item | Print status | Files | What to check |
+| --- | --- | --- | --- |
+| Test pieces | No print reported | [Runner trial](runner_trial.step) | Effort, retention and spring return |
+| Whole object | No print reported | [Case](sunglasses_slide.step) and [lining](slide_lining.step) | Fit, wear, carrying and real access |
+
+Design, checks and renders by OpenAI GPT-6 in Codex Cloud. Reasoning effort unavailable.
