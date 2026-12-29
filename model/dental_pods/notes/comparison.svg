@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="534" viewBox="0 0 1060 534" role="img" aria-labelledby="title description">
+  <title id="title">Three ways to pack the same brush with its head attached</title>
+  <desc id="description">At one scale, the stand uses a single tall cover. Two screw capsules divide the contents. A band holds the third case across its front and comes off over a narrow shoulder.</desc>
+  <defs>
+    <g id="brush">
+      <path d="M-12 0Q-15 0-15-4V-126Q-15-153-10-165C-5-177-4-199-4-224C-6-232-8-232-7-249Q0-261 7-249Q8-232 4-224C4-199 5-177 10-165Q15-153 15-126V-4Q15 0 12 0Z" fill="#fffffc" stroke="#315361"/>
+      <rect x="-5.5" y="-250" width="11" height="21" rx="4" fill="#40a2af"/><rect x="-5" y="-123" width="10" height="16" rx="5" fill="#758997"/>
+    </g>
+    <g id="paste">
+      <path d="M-15-3H15V-21Q21-24 20-40L27.5-160H-27.5L-20-40Q-21-24-15-21Z" fill="#f3c984" stroke="#735234"/>
+      <rect x="-15" y="-21" width="30" height="21" rx="2" fill="#fffdf7" stroke="#735234"/>
+      <path d="M-27-157H27" stroke="#c8813b" stroke-width="4"/>
+    </g>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#bb5529"/></marker>
+    <g id="up"><path d="M0 0V-31" fill="none" stroke="#bb5529" stroke-width="2.1" marker-end="url(#arrow)"/></g>
+  </defs>
+  <style>text{font-family:DejaVu Sans,sans-serif;fill:#173747;font-size:15px;text-anchor:middle}.title{font-weight:bold;font-size:21px}.small{fill:#4a636b;font-size:13px}</style>
+  <rect width="1060" height="534" rx="16" fill="#f5f6f1"/>
+  <path d="M30 393H1030M345 80V475M710 80V475" stroke="#cad6d6"/>
+  <g transform="translate(170 41)">
+    <text class="title">Cup and stand</text><text y="25">Lift one cover</text>
+    <g transform="translate(-65 352) scale(1.05)">
+      <rect width="86" height="265" x="-43" y="-265" rx="9" fill="#99cfc1"/><path d="M-43-89H43V-9Q43 0 34 0H-34Q-43 0-43-9Z" fill="#176365"/>
+      <rect x="7" y="-76" width="17" height="14" rx="4" fill="#85b5a1"/>
+      <use href="#up" x="0" y="-268"/>
+    </g>
+    <g transform="translate(62 352) scale(1.05)">
+      <use href="#paste" transform="translate(-19 -74) scale(.8 1)"/>
+      <use href="#brush" x="22" y="-4"/>
+      <rect width="86" height="119" x="-43" y="-119" rx="7" fill="#176365" opacity=".8"/>
+    </g>
+    <text y="389">Both items stay upright.</text><text y="413" class="small">Press the pad before pulling.</text>
+  </g>
+  <g transform="translate(527 41)">
+    <text class="title">Twin pods</text><text y="25">Turn either lid</text>
+    <g transform="translate(-84 352) scale(1.05)">
+      <path d="M-51-110H-12V0H-51ZM5-110H56V0H5Z" fill="#23506b"/>
+      <rect x="-16" y="-108" width="25" height="107" rx="2" fill="#23506b"/>
+      <rect x="-58" y="-264" width="53" height="154" rx="7" fill="#4a8eab"/>
+      <rect x="-2" y="-170" width="65" height="60" rx="7" fill="#4a8eab"/>
+      <path d="M-48-269Q-20-280-14-268M11-176Q40-185 48-175" fill="none" stroke="#bb5529" stroke-width="2.1" marker-end="url(#arrow)"/>
+    </g>
+    <g transform="translate(82 352) scale(1.05)">
+      <use href="#paste" x="34" y="-4"/><use href="#brush" x="-36" y="-4"/>
+      <path d="M-56-119H-16V0H-56ZM9-119H59V0H9Z" fill="#23506b" opacity=".78"/>
+      <path d="M-18-98H-8V0H-18ZM3-108H10V0H3Z" fill="#23506b"/>
+    </g>
+    <text y="389">Take just the brush if you like.</text><text y="413" class="small">Wider together. Two lids to put aside.</text>
+  </g>
+  <g transform="translate(885 41)">
+    <text class="title">Banded case</text><text y="25">Slip off the band. Lift the face.</text>
+    <g transform="translate(-71 352) scale(1.05)">
+      <path id="shell" d="M-50-14Q-50 0-36 0H36Q50 0 50-14V-242Q50-264 28-264H22Q2-264 2-243V-214Q2-190-27-186Q-50-183-50-157Z" fill="#386357"/>
+      <rect x="-53" y="-162" width="106" height="24" rx="3" fill="#dc913c"/>
+      <use href="#up" x="-34" y="-171"/>
+    </g>
+    <g transform="translate(68 352) scale(1.05)">
+      <use href="#shell"/><use href="#paste" transform="translate(-19 -175) rotate(180)"/><use href="#brush" x="25" y="-4"/>
+      <path d="M-48-21H9V-27H43V-3H-48Z" fill="#dc913c" opacity=".85"/>
+    </g>
+    <text y="389">Take the tube by its closed cap.</text><text y="413" class="small">Tilt the back into your palm.</text>
+  </g>
+  <text x="530" y="506" class="small">Early sketches at one scale · 255 mm brush · 160 mm tube · Views through the walls show how the contents sit.</text>
+</svg>
