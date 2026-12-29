@@ -17,12 +17,12 @@ filament pins and any failed parts. There is no physical print report.
 
 | PETG job | Estimate | Filament | Separate automatic tree test |
 | --- | ---: | ---: | --- |
-| [All three trials](../compare.step) | 2 h 47 min 49 s | 91.55 g | Glide slots and Span sleeve |
+| [All three trials](../compare.step) | 2 h 47 min 54 s | 91.55 g | Glide slots and Span sleeve |
 | [Bow trial](../bow_trial.step) | 48 min 44 s | 26.71 g | None |
-| [Glide trial](../glide_trial.step) | 1 h 01 min 48 s | 34.74 g | Support requested |
+| [Glide trial](../glide_trial.step) | 1 h 01 min 54 s | 34.74 g | Support requested |
 | [Span trial](../span_trial.step) | 1 h 01 min 13 s | 30.17 g | Support requested |
 | [Bow grip](../bow.step) | 23 min 23 s | 10.68 g | None |
-| [Glide grip](../glide.step) | 29 min 01 s | 14.01 g | Support requested |
+| [Glide grip](../glide.step) | 29 min 06 s | 14.01 g | Support requested |
 | [Span grip](../span.step) | 38 min 40 s | 16.58 g | Support requested |
 
 ## Where to look before threading the pins
@@ -67,6 +67,16 @@ specific reason to try them bare.
   centres as much as 0.14 mm outside the previous footprints. Any sag or
   curl here can block the slide. Thread a scrap pin and traverse both
   slots. Stop and inspect if it catches.
+- **Glide ramps.** The [sliced sections](../ramps.py) include both
+  followers, both fixed slopes, the land beneath each arm and the pin
+  passages. With square layer edges the loop has to sit 0.10 mm higher
+  than nominal at rest. The oblong rest, carrier and seated loop all
+  reach 6.20 mm above the dummy at the sampled flats. The CAD value is
+  6.10 mm. At 16.52° the required rise reaches 0.204 mm. The pin can
+  take up 0.126 mm in the slot and 0.150 mm in the bore at that step.
+  That leaves only 0.072 mm extra along the chosen path. A rough print
+  might open at a slightly different angle, move in jumps or stick.
+  Check for a click just before the pin reaches the far end.
 - **Clearance.** The narrowest radial margins against nominal layer
   rectangles were 0.11 mm on the long bores and 0.10 mm at the ends of
   the slides for round 1.75 mm stock. Excess first-layer spread, seams and
@@ -127,6 +137,7 @@ for job in bow_case glide_case span_case; do
     ./evaluate_model.py "$d/$job.py" --isolated --views none --export --summary
 done
 ./execute.py --isolated "$d/paths.py" .execution/three-compare.json
+./execute.py --isolated "$d/ramps.py" .execution/three-compare.json
 ./execute.py --isolated "$d/fit.py"
 ./execute.py --isolated "$d/assembly.py"
 ./execute.py --isolated "$d/review.py"
@@ -156,6 +167,7 @@ node "$d/pickup.mjs" --write
 node "$d/room.mjs"
 node "$d/sensitivity.mjs"
 node "$d/play.mjs"
+node "$d/friction.mjs"
 node "$d/access.mjs"
 node "$d/hold.mjs"
 ./execute.py --isolated "$d/support.py"

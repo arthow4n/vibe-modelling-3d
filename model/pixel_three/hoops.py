@@ -30,10 +30,13 @@ PLAY = .36
 HEIGHT = 3.04
 LENGTH = 42.
 FLOOR = .8
-CAM_R, CAM_H, CAM_RAD = 7.6, 2.1, .9
-SLOPE = .62
+# Move the contact farther from the pivot to steepen the return ramp
+# without losing leverage on the first stroke.
+CAM_R, CAM_H, CAM_RAD = 9.35, 2.02, .9
+SLOPE = .75
 LINE = CAM_H + SLOPE*CAM_R - CAM_RAD*hypot(1, SLOPE)
-CREST = 3.90
+CREST = 4.32
+RAMP_EDGE, WEB = 14.94, 15.58
 
 
 def travel(angle):
@@ -79,13 +82,14 @@ def profile(model, lo, hi):
     if model.slide:
         # The crown over the ramp sits behind the follower. Keep the
         # heel thin enough for the fixed ramp when the loop is flat.
-        p = p.lineTo(*at(2.24, 4.12)).lineTo(*at(5.9, 4.12))
+        p = (p.lineTo(*at(2.24, 3.44)).lineTo(*at(4.23, CREST+.24))
+             .lineTo(*at(6.90, CREST+.24)))
         # A circular nose, tangent to the ramp when folded.
         def nose(a):
             b = radians(a)
             return at(CAM_R+CAM_RAD*cos(b), CAM_H+CAM_RAD*sin(b))
         p = p.lineTo(*nose(201)).threePointArc(nose(270), nose(320))
-        p = p.lineTo(*at(10.2, underside))
+        p = p.lineTo(*at(11.16, underside))
     else:
         p = (p.lineTo(*at(2.24, c.BACK)).lineTo(*at(12.7, c.BACK))
              .lineTo(*at(15.0, underside)))
@@ -107,6 +111,15 @@ def band(model):
             abs(e.Center().z-model.top+model.thickness)<.001).fillet(
             1.83 if model is BOW else 1.68)
     obj = legs.intersect(profile(model, -20, 20))
+    if model.slide:
+        # Keep a deeper beam beside each ramp. The outer wall bridges
+        # the narrow section over the crest even with the loop shifted.
+        web = c.block(WEB, OUTER, h-9.36, h-2.15, 2.03, model.top-.45)
+        obj = obj.union(web).union(web.mirror("YZ"))
+        # A finger 5 mm off centre caught the inside of the heel on
+        # the last few degrees of opening. Keep the central tread flat.
+        obj = obj.edges().filter(lambda e: abs(abs(e.Center().x)-INNER)<.01
+                and h-12<e.Center().y<h-6.5 and e.Center().z<3.6).fillet(.50)
     obj = obj.edges("|X").filter(lambda e: abs(e.Center().z-(HEIGHT-2.04))<.01
                                  and abs(e.Center().y-h+1.42)<.01).fillet(.36)
     obj = obj.faces(">Z").edges().fillet(.38)
@@ -119,7 +132,7 @@ def ramps(model):
     shape = [(first, FLOOR-.2), (first, CREST),
              (last, FLOOR), (last, FLOOR-.2)]
     ramp = (cq.Workplane("YZ", origin=(12.35, 0, 0))
-            .polyline([(model.hinge-u, z) for u, z in shape]).close().extrude(4.32))
+            .polyline([(model.hinge-u, z) for u, z in shape]).close().extrude(RAMP_EDGE-12.35))
     ramp = ramp.edges("|X").filter(lambda e:e.Center().z>3.8).fillet(.17)
     return ramp.union(ramp.mirror("YZ"))
 

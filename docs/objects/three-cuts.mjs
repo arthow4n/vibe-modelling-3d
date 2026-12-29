@@ -48,7 +48,7 @@ export function slices(type,shot,picking){
   if(!picking)return [axle,tunnel?stud:camCut]
   const at=p.point||[p.x,p.y,p.z]
   const head=p.steering?Math.atan2(-p.force[0],p.force[1])/rad:p.head||0
-  const top=Math.max(23,at[2]+9)
+  const top=Math.max(23,at[2]+9,p.fold>55?37:0)
   const skin={title:p.point?(p.steering?'Side contact while turning':'Through the middle finger contact'):
     'Through the fingertip before contact',box:[-32,-top,66,top+4].join(' '),
     mark:p.point?[0,-at[2]]:null,lines:vertical(parts,at,head,false,true)}

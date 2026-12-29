@@ -1,5 +1,5 @@
 """Solid checks, in millimetres. Does not simulate fabric, friction or TPU strain."""
-from math import atan2, degrees
+from math import atan2, degrees, hypot
 import sys
 
 from model.pixel_grip.openings import openings
@@ -12,6 +12,33 @@ def separate(x,y):
     if i.distance(j)<.00001:
         cut = i.intersect(j)
         assert cut.Volume()<1.e-5, [(u.Volume(),u.Center().toTuple()) for u in cut.Solids()]
+
+
+def pin_walk(model):
+    """Rigid circular mouth. Include carrier float, decentring and pin skew.
+
+    At X = ±18.5 the two cheeks surround the full pin. Each transverse
+    section contains at least a circle of pin radius. Bound the height
+    even on Bow by granting the whole width of the pointed bore its
+    maximum height. Ignore any help from the hoop between the cheeks.
+    """
+    wall = beds.SEATS[model.name].land + 2*c.MOUTH
+    station = 18.5
+    gap = c.BORE-c.PIN
+    up = gap if model.slide else 1.48-c.PIN
+    yaw = (model.slide+2*gap)/(2*station)
+    pitch = (up+gap)/(2*station)
+    # A tilted end can put its lowest point just behind the end centre.
+    stop = wall+c.PIN*pitch
+    end = hoops.LENGTH/hypot(1,yaw,pitch)-stop
+    assert end>station+c.PIN
+    high = hoops.HEIGHT+c.FLOAT+up+(stop-station)*pitch
+    low = hoops.HEIGHT-gap-(stop-station)*pitch
+    # The straight wall extends from the shoulder up to the chamfer.
+    overlap = c.BACK-.23-(high-c.PIN/hypot(1,pitch))
+    assert overlap>0 and low>c.SHOULDER
+    print(model.name,"with tilt, opposite engagement and vertical overlap",
+          round(end-hoops.OUTER-hoops.PLAY,3),round(overlap,3),flush=True)
 
 
 def hoop(model, parts):
@@ -28,6 +55,10 @@ def hoop(model, parts):
         travel = min(m.slide,hoops.travel(min(b,end)))
         moved = hoops.fold(m, ring,b,travel)
         separate(moved,hub)
+        if b in (0,8,end,40,90,105):
+            # A displaced side beam must pass beside its ramp.
+            for x in (-hoops.PLAY+.001,hoops.PLAY-.001):
+                separate(c.xy(moved,x,0),hub)
         if b<=end and m.slide:
             assert moved.val().distance(hub.val())<1.e-5
         assert moved.val().BoundingBox().zmin>c.FILM
@@ -43,6 +74,7 @@ def hoop(model, parts):
     retained=hoops.LENGTH-to_wall-hoops.OUTER-hoops.PLAY
     print("Opposite cheek engagement after pin walk",round(retained,2),flush=True)
     assert retained>2.5
+    pin_walk(m)
 
 
 def archway(parts):

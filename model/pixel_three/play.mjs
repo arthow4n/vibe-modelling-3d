@@ -1,18 +1,19 @@
 // Sensitivity of the first fraction of motion. All forces are illustrative.
 // A positive value is a work balance, not a way of measuring friction.
 import assert from 'node:assert/strict'
-import {cam,camLimit,ridge,spanLimit} from '../../docs/objects/three-model.mjs'
+import {cam,camLimit,follower,ridge,spanLimit} from '../../docs/objects/three-model.mjs'
 import {stroke} from './starts.mjs'
 
 const fmt=v=>+v.toFixed(3)
-const k=.62, r=.9/Math.hypot(1,k)
+const {slope:k,reach,drop,radius}=follower
+const r=radius/Math.hypot(1,k)
 
 // While a follower bears on the ramp, the horizontal component of ramp
 // reaction balances the forward push, ignoring slot friction. Resolve a
 // normal and an opposing sliding force at the actual point of tangency.
 // This returns an effective moment arm in mm.
 function leverage(mu){
-  return .94+r+(7.6-k*r)*(1-k*mu)/(k+mu)
+  return drop+r+(reach-k*r)*(1-k*mu)/(k+mu)
 }
 assert(Math.abs(leverage(0)-cam(0).rate)<1e-8)
 

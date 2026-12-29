@@ -15,14 +15,28 @@ export const turn=(p,a)=>apply(rotate([0,0,1],a*rad),p)
 export const shifted=(mesh,xyz)=>map(mesh,p=>add(p,xyz))
 export const around=(p,axis,rot)=>add(axis,apply(rot,subtract(p,axis)))
 export const spanLimit=16.1
-export const camLimit=17.037506344007603
-export function cam(fold){
-  if(fold>camLimit)return {s:3.60,rate:0}
+// Follower geometry in hoops.py, referenced to the filament axis.
+export const follower={reach:9.35,drop:1.02,slope:.75,radius:.9,stroke:3.60}
+function tangent(fold){
   const a=fold*rad,c=Math.cos(a),q=Math.sin(a)
+  const {reach:r,drop:h,slope:k}=follower
   return {
-    s:7.6*(c-1)+.94*q+(7.6*q-.94*(c-1))/.62,
-    rate:-7.6*q+.94*c+(7.6*c+.94*q)/.62
+    s:r*(c-1)+h*q+(r*q-h*(c-1))/k,
+    rate:-r*q+h*c+(r*c+h*q)/k
   }
+}
+function limit(){
+  let lo=0,hi=25
+  for(let i=0;i<50;i++){
+    const t=(lo+hi)/2
+    if(tangent(t).s<follower.stroke)lo=t
+    else hi=t
+  }
+  return hi
+}
+export const camLimit=limit()
+export function cam(fold){
+  return fold>camLimit?{s:follower.stroke,rate:0}:tangent(fold)
 }
 export function ridge(usb,camera){
   const run=21.3-(usb+camera)/2, h=Math.sqrt(21.3**2+2.65**2-run**2)

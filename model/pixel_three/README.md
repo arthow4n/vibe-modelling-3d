@@ -100,7 +100,10 @@ test frames away from the phone.
 2. With the loop closed, thread the second 42 mm pin at the end of the slots
    closest to you. Centre it. Push the whole loop away from you. Both heels
    should climb together. The axle can slide 3.6 mm. Check that folding back
-   down sends it home without pinching or binding.
+   down sends it home without pinching or binding. If it hangs up, try a
+   light pull towards the free end while closing. Stop if it catches.
+3. Lay a straightedge over the folded hoop and fixed pad. Check for a
+   proud edge or rock. Repeat after mounting, including the oblong rest.
 
 ### 3 · Span
 

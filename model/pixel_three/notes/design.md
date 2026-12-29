@@ -15,12 +15,12 @@ Span can open from either end. All four designs below still need a print.
 | --- | ---: | ---: | ---: | ---: |
 | Screen lip to folded grip, mm | 14.76 | 17.70 | 16.10 | 17.75 |
 | Above 3.40 mm back, mm | 1.36 | 4.30 | 2.70 | 4.35 |
-| Grip material above back, cm³ | 3.39 | 1.63 | 3.76 | 5.95 |
+| Grip material above back, cm³ | 3.39 | 1.63 | 3.77 | 5.95 |
 | Swivel centre above USB end, mm | 58.4 | 64.2 | 64.2 | 63.4 |
 | Hinge offset from centre, mm | 6.7 | 1.4 | 2.4 to −1.2 | 0 fully open |
 | Nominal opening, mm | 24.7 × 23.18 | 25.2 × 24.1 | 25.2 × 23.1 | 23.2 × 20.83 |
 | Useful first push, 36 sampled turns | 7 | 9 | 8 | 4 |
-| Ideal initial lift per N, straight | 0.061 N | 0.171 N | 0.553 N | 0.176 N |
+| Ideal initial lift per N, straight | 0.061 N | 0.171 N | 0.563 N | 0.176 N |
 | [PETG trial](build.md), min / g | 55 / 29.46 | 49 / 26.71 | 62 / 34.74 | 61 / 30.17 |
 | PETG pieces with frame, plus one pin | 6 | 4 | 5 | 8 |
 | 1.75 mm filament to cut | 58 mm | 42 mm | 42 mm | 47 mm, form heads |
@@ -28,7 +28,7 @@ Span can open from either end. All four designs below still need a print.
 The camera guard reaches 14.90 mm on all four. The [bulk calculation](../access.mjs)
 counts pins, seats and inserts above the ordinary rear plane, omitting
 the camera. The complete new products excluding the phone occupy about
-44.80, 46.23 and 48.13 cm³ of solid material. The [old dial](../../pixel_grip/case.md)
+44.80, 46.22 and 48.13 cm³ of solid material. The [old dial](../../pixel_grip/case.md)
 was 24.1 mm thick at its lowest setting, with 5.11 cm³ above its case.
 The broad plate still has the lowest profile. Bow has the least raised
 material, concentrated in a hoop that could catch a pocket seam.
@@ -55,9 +55,11 @@ the leg and fabric. A free phone could move deeper instead.
   There is no separate lift or release. The finger has to keep pushing up
   under the curve. Pressing vertically on top simply holds it closed.
 - **Glide** starts with both round heels touching their ramps. The first
-  1.88 mm of finger travel opens 6°. After 6.88 mm, the pin has moved
-  3.60 mm and the loop has risen 17.04°. The same skin continues under
-  the loop to 95°. When a heel loses contact earlier the hinge can fold
+  1.90 mm of finger travel opens 6°. After 6.88 mm, the pin has moved
+  3.60 mm and the loop has risen 17.03°. At this point the contact
+  already gives 28.7 N mm per N about the pin without any help from
+  the ramps. The same skin continues under the loop to 95°.
+  When a heel loses contact earlier the hinge can fold
   independently. The pin can also move back along the slot. The example
   follows the forward stop. A printed slider could skew or stick.
 - **Span** puts a sleeve across an open lane. The flat mechanism still
@@ -164,9 +166,9 @@ push spin the loop away.
 The [follow-through checks](../sensitivity.mjs) keep each swivel facing
 USB. The finger starts higher and returns to the original path over
 28° of opening or 6 mm of foot travel. At +0.6 mm the first ideal lift
-per N is 0.171, 0.553 and 0.176 N for Bow, Glide and Span. At +1.2 mm
+per N is 0.171, 0.563 and 0.176 N for Bow, Glide and Span. At +1.2 mm
 the finger still passes through in each case. The forces are 0.171,
-0.516 and 0.065 N.
+0.525 and 0.065 N.
 
 This result depends on the finger **following the floor**. The first
 44 mm wide opening left the pad on a side slope in a diagonal approach.
@@ -180,6 +182,12 @@ and both Glide and Span receive a closing push.
 at this height. Its initial ideal lift falls to 0.137 N per N.
 
 The hoops reach 95° at both 5 mm offsets with the swivel held still.
+An early square edge on Glide's new heel caught the hand just past 92°
+on the [right-hand path](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=glide&path=offset&at=50).
+Rounding that inside edge by 0.5 mm lets the same hand finish the stroke
+without backing up. At 95°, about 95% of the contact force is directed
+sideways against a leg. A free swivel could turn away earlier.
+
 Span is tighter. At a fixed 5 mm offset the hand hits a link or the
 carrier. At [2.5 mm to the right](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=span&path=drift&at=40)
 another finger meets an outside link at 13.10 mm of travel. Moving
@@ -208,13 +216,16 @@ normal force points along the phone. Cloth pressure is unknown. A sliding
 shear opposing lift about 17–18% as large as the normal can already
 cancel Bow or a seized Span sleeve. A curling finger can change the
 direction of shear. With assumed ramp friction 0.25, Glide still has
-0.40 N per N before pad shear, or 0.11 with adverse shear of 30%.
-That omits pin friction, swivel, fabric snag and bending.
+0.41 N per N before pad shear, or 0.12 with adverse shear of 30%.
+[Include sliding friction at the pin](../friction.mjs) at the same
+coefficient and those figures fall to 0.38 and 0.086. The latter would
+take about 2.3 N of input against the same cloth load. None of these
+examples includes swivel, snagging, material deflection or layer steps.
 
 The 2.15 mm round sections give 0.20 mm nominal radial clearance on
 1.75 mm filament. Allow 0.40 mm hinge rise on Glide and the calculated
-end angle drops to 13.71°. Also lose 0.40 mm of slot travel and it falls
-to 11.72°. A 0.60 mm rise with this short stroke leaves 10.16°.
+end angle drops to 14.21°. Also lose 0.40 mm of slot travel and it falls
+to 12.18°. A 0.60 mm rise with this short stroke leaves 10.87°.
 These are sensitivity cases. The tapered roofs give directional play.
 The [toolpaths](build.md) give less room in some directions.
 
@@ -227,6 +238,21 @@ radial play. Even allowing 0.85 mm of foot lift leaves 1.67 mm between
 inner eye and foot levels. This check assumes a centred, straight arch
 and a flat, backed sheet. Try squeezing it shut off centre and look for
 twisting, sag and creep.
+
+### Will Glide fold flat again?
+
+The first ramps rose 0.62 mm per mm of travel. Press straight down
+at the outer edge with the pin sliding against the slot roof. At equal
+friction coefficients of about 0.33 on the roof and heels, this model
+can stick on the way home. [Moving the two heels](../hoops.py) from 7.60
+to 9.35 mm from the pin allowed a steeper 0.75 slope. That keeps the
+initial lift and moves the sticking threshold to about 0.40. A 1.32 mm
+strip of deeper material on each side carries load around the taller ramps.
+
+These are smooth contact estimates. If a normal press leaves the pin
+forward, try a light draw towards the free end as you close. Check both
+heels before pushing harder. The [sliced steps](build.md#where-to-look-before-threading-the-pins)
+leave little room for strings, roughness or a bent pin.
 
 ## Pulling towards USB
 
@@ -333,8 +359,13 @@ Glide checks that the pin bears forward. The earlier plate used a
   the thin barrel roofs, slot ends, cheeks and Glide followers for
   cracks. The housing blocks the pin ends after fitting. With a rigid
   mouth and a pin slid to one wall at the nominal closed height, at least
-  2.70 mm still enters the other cheek. A stretched lip, tilted or soft
-  joint, short pin or asymmetric wear reduces security.
+  2.70 mm still enters the other cheek. [Allow the whole carrier to shift
+  sideways and rise, and skew the pin in its holes](../fit.py). The
+  remaining engagement is at least 2.42 mm on Bow and 2.20 mm on Glide
+  with a straight, full length pin and a rigid, level carrier. Even
+  giving Bow the full height of its pointed roof across the bore leaves
+  0.15 mm below the rim chamfer. Glide leaves 0.60 mm. A peeling edge,
+  short pin, bending or asymmetric wear can defeat that stop.
 - **Span.** A 4.7 mm sleeve spreads load. The pin loads four eyes,
   then the links pull their studs against sloping rails. The studs print
   upright and can shear at layer boundaries. A cap, rail or eye failure

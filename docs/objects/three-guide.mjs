@@ -135,6 +135,9 @@ function pickupText({v,at,path},p,touch){
         path==='offset'?'Here the hand moves 2.5 mm back towards centre during the lift. The blocked example holds its line.':
         path==='drift'?'The hand stays 2.5 mm to the right. Keep an eye on the adjacent finger.':risk.span]
   }
+  if(path==='offset'&&Math.abs(p.force?.[0])>.8)return ['The pad meets the side',
+    'The finger is inside the loop. It presses mainly sideways on a leg. Only a small part of the push still lifts the hoop.',
+    'This path holds the swivel still. A loose swivel can turn under this load. Try moving back towards the middle.']
   if(p.fold>18)return [p.fold>80?'Curl into the hoop':'Pass under the rim',
     'The back of the finger now presses on the underside. The ring can fold freely. The hand lifts as it advances.',risk[v]]
   if(at===touch)return ['Reach the outside edge',v==='glide'?

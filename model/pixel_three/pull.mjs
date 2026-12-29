@@ -28,7 +28,10 @@ function boundary(f){
 function top(type,p){
   const {mesh}=designs[type].item(target(type),p)
   const lift=approach(surface({...p,z:0}),[0,0,1])
-  const hit=lift(mesh,ids=>ids.some(i=>mesh.points[i][2]>12))
+  // Select in part coordinates. The heel itself rises past the
+  // old world-height cutoff at deep flexion in the search bracket.
+  const hoop=designs[type].local.ring
+  const hit=lift(mesh,ids=>type==='span'||ids.some(i=>hoop.points[i][1]<-20))
   assert(hit.point&&hit.point[2]>15,'Lost the upper contact')
   const state={...p,z:hit.travel-.0005}
   return {state,hit,...work(type,state,hit)}
