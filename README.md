@@ -33,8 +33,8 @@ reviews let you turn the parts and follow a mechanism through its motion.
 
 ### Open 3D reviews from a link
 
-Drag the model to rotate it. In the current prototypes, tap a surface
-and choose **Copy for chat** to share that spot and camera angle.
+Drag to rotate and pinch to zoom. To point out a spot in a prototype,
+choose **Mark**, tap a surface, then **Copy for chat**.
 Choose **Draw** to mark up the view, or
 [sketch an idea](https://arthow4n.github.io/vibe-modelling-3d/sketch.html)
 on a blank sheet. Give each change a number with **New note**.

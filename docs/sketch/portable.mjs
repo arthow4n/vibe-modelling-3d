@@ -89,6 +89,9 @@ function viewDetails(s) {
 
 async function portableCapture(saved) {
   if (typeof pause==='function') pause()
+  // Keep the selected points in the snapshot without leaving the next
+  // tap armed when the user returns to browsing.
+  if (measuring) { setMeasuring(false); feedback() }
   const wrong='This sketch needs the original review and pose. Ask for the PNG.'
   if (saved && saved.rev!==rev) throw Error(wrong)
   const fallback=saved?saved.kind==='fallback':!glProgram && !!model.fallback
@@ -125,9 +128,27 @@ function installPortable() {
   canvas.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})
   const button=document.createElement('button'), resume=document.createElement('button')
   const status=document.createElement('p')
+  const style=document.createElement('style')
+  style.textContent=`
+    #stage nav button,#stage nav select{min-height:42px}
+    #sketch{display:inline-flex;align-items:center;gap:4px}
+    #stage:has(#measure[aria-pressed=true]) #canvas{cursor:crosshair}
+    @media(max-width:425px){
+      #stage nav,#stage #tools{flex-wrap:nowrap}
+      #stage #tools,#stage nav #view{min-width:0}
+      #stage nav button{flex-shrink:0}
+      #stage nav button,#stage nav select{padding-inline:5px}
+      #sketch svg{display:none}
+    }
+    @media(max-width:370px){
+      #stage nav button,#stage nav select{font-size:11.5px}
+    }
+    @media(max-width:350px){
+      #stage nav #measure{max-width:68px;line-height:1.15;padding-block:4px}
+    }`
+  document.head.append(style)
   button.id='sketch'
   button.className='primary'
-  button.style.cssText='display:inline-flex;align-items:center;gap:4px;min-height:42px'
   button.innerHTML=icon('pen')+' Draw'
   button.firstElementChild.setAttribute('width',16)
   button.firstElementChild.setAttribute('height',16)

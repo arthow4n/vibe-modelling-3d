@@ -17,6 +17,7 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
   const paper=$s('paper'), panel=$s('panel'), words=$s('words')
   const history=historyFor(notes,index??Math.max(0,notes.findIndex(used)))
   let currentTool='pen', timeout, previous
+  const tools=['pen','arrow','erase','pan']
   function showPick() {
     const {index,notes}=history.value
     const available=notes.some((n,i)=>i!==index && n.strokes.length)
@@ -30,11 +31,12 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
   const activate=name=>{
     currentTool=name
     clearToast()
-    for (const id of ['pen','arrow','erase']) $s(id).setAttribute('aria-pressed',String(id===name))
+    for (const id of tools) $s(id).setAttribute('aria-pressed',String(id===name))
+    paper.classList.toggle('pan',name==='pan')
     showPick()
     board.redraw()
   }
-  for (const id of ['pen','arrow','erase']) $s(id).onclick=()=>activate(id)
+  for (const id of tools) $s(id).onclick=()=>activate(id)
   $s('pick').onclick=()=>activate(currentTool==='pick'?'pen':'pick')
   $s('title').textContent=source.image?'Draw on view':'New idea'
   $s('subtitle').textContent=source.context[0] || 'Freehand sketch'
@@ -71,13 +73,8 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
   const board=mountPaper({canvas:paper,layer:$s('inking'),fit:$s('fit'),tip:$s('tip'),source,history,
     tool:()=>currentTool,commit,select,toast})
 
-  const tabs=$s('tabs'), active=$s('explain')
-  function showActive() {
-    if (active.offsetLeft<tabs.scrollLeft || active.offsetLeft+active.offsetWidth>tabs.scrollLeft+tabs.clientWidth)
-      tabs.scrollLeft=active.offsetLeft-tabs.clientWidth/2+active.offsetWidth/2
-  }
-  const rowObserver=new ResizeObserver(showActive)
-  rowObserver.observe(tabs)
+  const tabs=$s('tabs'), list=$s('notes')
+  const countNotes=({notes,index})=>notes.filter((n,i)=>i===index || used(n)).length
 
   function refresh(changed=false) {
     clearToast()
@@ -90,33 +87,64 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
     $s('explain').setAttribute('aria-label','Edit note '+(index+1)+' · '+(note.text.trim() || 'Explain marks'))
     $s('undo').disabled=!history.canUndo
     $s('redo').disabled=!history.canRedo
-    $s('new').disabled=!used(note) || (notes.length>=maxNotes && notes.every(used))
+    const count=countNotes(history.value)
+    const full=count===maxNotes && used(note)
+    $s('new').disabled=!used(note) || full
+    list.hidden=count<2
+    list.querySelector('span').textContent=count+' notes'
+    list.setAttribute('aria-label','View all '+count+' notes')
     showPick()
-    $s('copy').disabled=$s('image').disabled=!notes.some(used)
-    tabs.replaceChildren(...notes.map((n,i)=>{
-      if (i===index) return active
-      if (!used(n)) return
-      const b=document.createElement('button')
-      b.style.setProperty('--colour',colour(i).hex)
-      b.title='Note '+(i+1)+' · '+(n.text || colour(i).name)
-      b.setAttribute('aria-label',b.title)
-      const num=document.createElement('span')
-      num.className='number'
-      num.textContent=i+1
-      b.append(num)
-      b.onclick=()=>select(i)
-      return b
-    }).filter(Boolean))
-    showActive()
+    $s('clearAll').disabled=$s('copy').disabled=$s('image').disabled=!notes.some(used)
     board.redraw()
     if (changed) onChange?.(history.value,toast)
   }
+  list.onclick=()=>{
+    if (board.busy) return
+    const {index,notes}=history.value
+    visiblePanel('list','Choose a note')
+    tabs.replaceChildren(...notes.map((n,i)=>{
+      if (i!==index && !used(n)) return
+      const b=document.createElement('button')
+      b.style.setProperty('--colour',colour(i).hex)
+      if (i===index) b.setAttribute('aria-current','true')
+      const num=document.createElement('span')
+      num.className='number'
+      num.textContent=i+1
+      const text=document.createElement('span')
+      text.textContent=n.text.trim() || (used(n)?colour(i).name+' marks':'New note')
+      const count=document.createElement('small')
+      count.textContent=n.strokes.length===1?'1 mark':n.strokes.length+' marks'
+      b.append(num,text,count)
+      b.onclick=()=>{
+        dismiss()
+        select(i)
+        board.reveal(i)
+      }
+      return b
+    }).filter(Boolean))
+    tabs.querySelector('[aria-current]').scrollIntoView({block:'nearest'})
+    if (notes.length===maxNotes && notes.every(used))
+      $s('answer').textContent='All '+maxNotes+' notes are in use. Delete a note to make room.'
+  }
+  // Only an explicit Clear changes the framing. Keep its previous view
+  // with the empty sheet for as long as it is in the undo stack.
+  const cleared=new WeakMap()
+  function clearSketch() {
+    activate('pen')
+    const empty=[newNote()]
+    commit(empty,0)
+    cleared.set(empty,board.resetView())
+    toast('Sketch cleared · Undo to restore')
+  }
+  $s('clearAll').onclick=()=>{ if (!board.busy) clearSketch() }
   function step(action) {
     if (board.busy) return
-    const {index}=history.value
+    const {index,notes}=history.value
     history[action]()
     if (history.value.index!==index && currentTool==='pick') activate('pen')
     refresh(true)
+    if (action==='undo') cleared.get(notes)?.()
+    else if (cleared.has(history.value.notes)) board.resetView()
   }
   $s('undo').onclick=()=>step('undo')
   $s('redo').onclick=()=>step('redo')
@@ -135,6 +163,7 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
     panel.hidden=false
     $s('dialogTitle').textContent=title
     $s('edit').hidden=$s('editNumber').hidden=type!=='edit'
+    tabs.hidden=type!=='list'
     $s('export').hidden=type!=='export'
     $s('manual').hidden=true
     $s('remaining').hidden=true
@@ -181,10 +210,10 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
     const next=notes.with(index,newNote())
     const previous=next.findLastIndex((n,i)=>i<index && used(n))
     const keep=previous===-1?next.findIndex(used):previous
-    if (keep===-1) commit([newNote()],0)
-    else commit(next,keep)
     dismiss()
-    toast(keep===-1?'Sketch cleared · Undo to restore':'Note and marks removed · Undo to restore')
+    if (keep===-1) return clearSketch()
+    commit(next,keep)
+    toast('Note and marks removed · Undo to restore')
   }
   const done=()=>!$s('edit').hidden?saveNote():dismiss()
   $s('cancel').onclick=done
@@ -304,7 +333,6 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
     viewport?.removeEventListener('resize',adjust)
     viewport?.removeEventListener('scroll',adjust)
     clearTimeout(timeout)
-    rowObserver.disconnect()
     board.dispose()
     dialog.remove()
     document.documentElement.style.overflow=scrollStyle

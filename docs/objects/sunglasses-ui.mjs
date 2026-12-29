@@ -149,7 +149,7 @@ function start(meshes) {
     for(const id of ['poses','room','detail'])$(id).hidden=!flat
     $('plan').toggleAttribute('hidden',!flat)
     $('hint').style.color=''
-    $('hint').textContent='Drag to turn · tap to mark'
+    $('hint').textContent='Drag to turn'
     const {range}=pages[key]
     $('motion').hidden=!range
     for(const button of $('actions').children)pressed(button,+button.value===at)

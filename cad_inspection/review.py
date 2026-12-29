@@ -26,13 +26,14 @@ DEFAULT = '#73958f'
 
 def review_template():
     """Inline the shared editor so a saved review still works on file://."""
+    selection = (SKETCH / 'selection.js').read_text()
     names = (SKETCH / 'portable.txt').read_text().splitlines()
     scripts = '\n'.join((SKETCH / name).read_text() for name in names)
     # The manifest orders the dependencies of this single ES module.
     scripts = re.sub(r"^import \{[^}]+\} from '\./[\w-]+\.mjs'$", '', scripts, flags=re.M)
-    if '</script' in scripts.lower() or re.search(r'^import\b', scripts, re.M):
+    if '</script' in (scripts + selection).lower() or re.search(r'^import\b', scripts, re.M):
         raise ValueError('Cannot inline the sketch editor')
-    return TEMPLATE.read_text().replace('REVIEW_SKETCH', scripts)
+    return TEMPLATE.read_text().replace('REVIEW_SELECTION', selection).replace('REVIEW_SKETCH', scripts)
 
 
 def compact_surface(part, *, tolerance=.044, angular=.155):

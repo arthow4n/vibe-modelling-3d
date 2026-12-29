@@ -157,7 +157,7 @@ function start(data){
       const box=at>15?'-42 -30 84 40':'-42 -11 84 22'
       drawCut('lower','bottomLabel','Through a leg and the support',box,section(v,14.45))
       $('hint').textContent='Blue pin · Green carrier · Cream ring'
-    }else $('hint').textContent='Drag to turn · Tap a surface to mark it'
+    }else $('hint').textContent='Drag to turn'
     if(page.range){
       const [name,min,max,step]=page.range
       $('label').textContent=name

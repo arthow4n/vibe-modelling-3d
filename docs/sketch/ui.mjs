@@ -4,6 +4,8 @@ const paths={
   close:'M6 6l12 12M6 18L18 6',
   copy:'M8 8h12v13H8z M15 5V3H4v13h1',
   pen:'M4 20l5-1L21 7l-4-4L5 15z M14 6l4 4 M5 15l4 4',
+  pan:'M8 13V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7a7 7 0 0 1-7 7h-1c-3 0-5-2-6-4l-3-6q1-2 3-1z',
+  list:'M4 6h1m0 6H4m0 6h1M9 6h11M9 12h11M9 18h11',
   arrow:'M3 19C5 8 10 5 21 6 M15 2l6 4-5 6',
   erase:'M9 20l-6-6L14 3l7 7-10 10H9z M7 10l7 7 M10 20h11',
   undo:'M9 5L3 10l6 5 M4 10h10a5 5 0 010 10h-3',
@@ -48,16 +50,20 @@ button.primary{background:var(--teal);color:white;padding-inline:16px}
 button.primary:hover:enabled,button.primary:active:enabled{background:#043f39}
 button.danger{color:#aa2d24}
 button.plain{border:1px solid var(--rule);background:white}
-#bar,.row,.tools,.compose,#tabs{display:flex;align-items:center;gap:6px}
+#bar,.row,.tools,.compose{display:flex;align-items:center;gap:6px}
 #bar{padding:calc(7px + env(safe-area-inset-top)) var(--pad) 7px;background:white;border-bottom:1px solid var(--rule)}
 #bar>div,#dialogTitle{flex:1;min-width:0}
 #bar strong,#bar small,#noteText{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #bar strong{font-size:1.04rem;line-height:1.3;letter-spacing:-.02em}
 #bar small,small{font-size:.83rem;color:var(--small)}
 #copy{white-space:nowrap}
+#clearAll{padding-inline:8px;gap:4px}
+#clearAll svg{width:18px}
 #board{position:relative;min-height:0;flex:1;overflow:hidden;user-select:none;-webkit-user-select:none}
 #board canvas{position:absolute;inset:0;width:100%;height:100%}
 #paper{touch-action:none;cursor:crosshair;-webkit-touch-callout:none}
+#paper.pan{cursor:grab}
+#paper.pan:active{cursor:grabbing}
 #inking{pointer-events:none}
 #tip,#toast,#fit{position:absolute;left:50%;transform:translateX(-50%);border-radius:24px;
   background:#ffffffec;box-shadow:0 2px 10px #173c3512;text-align:center;padding:8px 14px;
@@ -69,9 +75,15 @@ button.plain{border:1px solid var(--rule);background:white}
 #dock{padding:8px var(--pad) max(10px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--rule)}
 #dock>div{max-width:570px;margin:auto}
 .compose{padding-bottom:7px;border-bottom:1px solid #e6ece9}
-#tabs{flex:1;min-width:0;position:relative;overflow-x:auto;gap:1px;scrollbar-width:thin}
-#tabs button{padding:7px 8px;flex-shrink:0}
-#explain{min-width:min(100%,152px);flex:1 0 0;background:#e9f1ee;justify-content:flex-start;gap:9px;text-align:left}
+#notes{color:var(--teal);gap:6px;padding:0 8px;white-space:nowrap;border:1px solid var(--rule)}
+#notes svg{width:18px}
+#notes:after{content:"";width:6px;height:6px;margin:-3px 1px 0 2px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.8px 1.8px 0}
+#tabs{max-height:68dvh;overflow-y:auto;overscroll-behavior:contain}
+#tabs button{width:100%;padding:10px 9px;justify-content:flex-start;gap:12px;min-height:56px;text-align:left}
+#tabs button[aria-current]{background:#e9f1ee}
+#tabs button span+span{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#tabs small{font-weight:500;white-space:nowrap}
+#explain{min-width:0;flex:1;padding:7px 8px;background:#e9f1ee;justify-content:flex-start;gap:8px;text-align:left}
 #explain svg{width:16px;height:16px;margin-left:auto;color:var(--teal)}
 #noteText{font-weight:550;color:#335355}
 #noteText:empty+svg{display:none}
@@ -81,11 +93,11 @@ button.plain{border:1px solid var(--rule);background:white}
 #pick{color:var(--teal);flex-shrink:0}
 #pick[aria-pressed=true]{color:white;background:var(--colour);min-width:88px}
 #borrow{width:100%;margin-top:5px;color:var(--teal)}
-.tools{padding-top:7px;justify-content:space-between;gap:3px}
+.tools{padding-top:7px;justify-content:space-between;gap:2px}
 .tools button{flex-direction:column;gap:4px;flex:1;padding:6px 1px;min-height:52px;font-weight:600;font-size:.84rem}
 .tools button[aria-pressed=true]{background:#eef1f0;color:var(--teal)}
-.tools button[aria-pressed=true]:not(#erase){color:var(--colour);background:color-mix(in srgb,var(--colour) 9%,white)}
-.tools i{height:28px;border-right:1px solid var(--rule);margin:0 4px}
+.tools :is(#pen,#arrow)[aria-pressed=true]{color:var(--colour);background:color-mix(in srgb,var(--colour) 9%,white)}
+.tools i{height:28px;border-right:1px solid var(--rule);margin:0 2px}
 #panel{position:absolute;inset:0;background:#0d252960;display:flex;align-items:end;justify-content:center;z-index:2}
 #sheet{background:white;padding:13px 18px max(16px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0;
   width:min(580px,100%);max-height:96%;overflow:auto;overscroll-behavior:contain;box-shadow:var(--shade)}
@@ -104,6 +116,9 @@ button.plain{border:1px solid var(--rule);background:white}
 #preview[aria-pressed=true] canvas{max-width:none;max-height:none;width:155%}
 #export .row button{flex:1}
 @media(max-width:470px){
+  #clearAll svg,#copy svg{display:none}
+  #copy{padding-inline:12px}
+  #notes svg{display:none}
   #export .row:has(#native:not([hidden])) button{padding-inline:6px;min-width:0;font-size:.88rem}
   #export .row:has(#native:not([hidden])) .plain svg{display:none}
 }
@@ -115,13 +130,30 @@ button.plain{border:1px solid var(--rule);background:white}
   #dock{padding-block:11px 14px}
   #sheet{border-radius:20px;align-self:center}
 }
-@media(max-width:380px) {
-  #copy svg,.tools i{display:none}
+@media(max-width:390px) {
+  .tools i{display:none}
+  .tools button{min-width:0;font-size:.78rem}
   #bar{gap:1px}
   #copy{padding-inline:12px;font-size:.86rem}
   #bar strong{font-size:.96rem}
   #new{padding-inline:4px}
-  #tabs:has(button:nth-child(3))+#new span{display:none}
+  #notes:not([hidden])~#new span{display:none}
+  #notes,#pick{padding-inline:5px}
+  #notes:not([hidden])~#pick{font-size:.83rem}
+  #explain{gap:5px}
+  #noteText:empty:after{content:"Explain"}
+}
+@media(max-width:350px) {
+  #bar small,#noteText+svg{display:none}
+  #bar strong{font-size:.89rem}
+  #copy{padding-inline:8px}
+  #clearAll{padding-inline:5px}
+  #dock{padding-inline:max(4px,env(safe-area-inset-left))}
+  .tools{gap:0}
+}
+@media(max-width:350px),(max-height:520px) and (min-width:560px){
+  #bar #title{font-size:0}
+  #title:before{content:"Sketch";font-size:.87rem}
 }
 @media(max-height:520px) and (min-width:560px) {
   #app{display:grid;grid-template-columns:1fr minmax(268px,32%);grid-template-rows:auto minmax(0,1fr)}
@@ -129,13 +161,17 @@ button.plain{border:1px solid var(--rule);background:white}
   #bar,#dock{grid-column:2;padding:6px 8px;border-left:1px solid var(--rule)}
   #bar{grid-row:1;gap:2px}
   #bar strong{font-size:.89rem}
-  #bar small,#copy svg,.tools i{display:none}
+  #bar small,#copy svg,#clearAll svg,.tools i,#notes svg{display:none}
   #copy{padding:0 9px;font-size:.86rem}
+  #clearAll{padding-inline:4px;font-size:.85rem}
   #dock{overflow:auto;border-top:none;grid-row:2}
-  #tabs:has(button:nth-child(2))+#new span{display:none}
-  #explain{gap:6px;padding:7px;min-width:min(100%,110px)}
+  #notes:not([hidden])~#new span,#explain svg{display:none}
+  #explain{gap:5px;padding:5px}
+  #notes,#pick{font-size:.8rem;padding-inline:4px}
+  #notes:after{display:none}
   #noteText:empty:after{content:"Explain"}
-  .tools{display:grid;grid-template-columns:repeat(3,1fr)}
+  .tools{display:grid;grid-template-columns:repeat(4,1fr)}
+  .tools #image{grid-column:span 2}
   #sheet{max-height:100%}
   #sheet:has(#export:not([hidden])){
     display:grid;grid-template-columns:minmax(0,1fr) 184px;gap:5px 15px;align-items:center;
@@ -155,6 +191,7 @@ button.plain{border:1px solid var(--rule);background:white}
   <div id="bar">
     <button id="leave" aria-label="Close sketch" title="Close sketch">${icon('close')}</button>
     <div><strong id="title"></strong><small id="subtitle"></small></div>
+    <button id="clearAll" class="danger" title="Clear all marks and notes" aria-label="Clear sketch">${icon('clear')} Clear</button>
     <button id="copy" class="primary">${icon('copy')} Copy for chat</button>
   </div>
   <div id="board">
@@ -166,15 +203,14 @@ button.plain{border:1px solid var(--rule);background:white}
   </div>
   <div id="dock">
     <div class="compose">
-      <div id="tabs" role="group" aria-label="Select a note">
-        <button id="explain"><span class="number" id="number"></span><span id="noteText"></span>${icon('pen')}</button>
-      </div>
+      <button id="explain"><span class="number" id="number"></span><span id="noteText"></span>${icon('pen')}</button>
+      <button id="notes" aria-haspopup="dialog" hidden>${icon('list')} <span></span></button>
       <button id="new" aria-label="New note">${icon('plus')} <span>New note</span></button>
       <button id="pick" hidden>Pick marks</button>
     </div>
     <div class="tools" role="group" aria-label="Drawing tools">
-      ${['pen','arrow','erase','undo','redo','image'].map((name,i)=>
-        (i===3||i===5?'<i></i>':'')+'<button id="'+name+'">'+icon(name)+name[0].toUpperCase()+name.slice(1)+'</button>').join('')}
+      ${['pen','arrow','erase','pan','undo','redo','image'].map((name,i)=>
+        (i===4||i===6?'<i></i>':'')+'<button id="'+name+'">'+icon(name)+name[0].toUpperCase()+name.slice(1)+'</button>').join('')}
     </div>
   </div>
   <div id="panel" hidden>
@@ -182,6 +218,7 @@ button.plain{border:1px solid var(--rule);background:white}
       <div class="row"><span id="editNumber" class="number"></span><h2 id="dialogTitle"></h2>
         <span id="remaining" role="status" hidden></span>
         <button id="cancel" aria-label="Close panel">${icon('close')}</button></div>
+      <div id="tabs" role="group" aria-label="Select a note" hidden></div>
       <form id="edit">
         <textarea id="words" rows="3" aria-label="Note" placeholder="What should change or stay the same?"></textarea>
         <div class="row">

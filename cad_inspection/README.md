@@ -45,7 +45,9 @@ No browser, server or additional service is needed to generate the review.
   on the visible cut faces. Try **End of stroke**. The marker needs stencil
   support, uses display triangles and can miss contact outside this plane.
   Use the reported volume for the complete parts.
-* Tap a surface or **Measure** between two points. **Copy for chat** identifies
+* Choose **Mark / measure** and tap a surface. Tap a second point for
+  distance. The viewer returns to browsing when you finish the pair or
+  copy the point. **Clear** removes the points. **Copy for chat** identifies
   this review, view, part, sampled position and approximate world coordinates.
   Recheck on native geometry before editing. A point on a section can be
   inside the original solid. Distances are straight chords on a display mesh.
@@ -62,7 +64,7 @@ No browser, server or additional service is needed to generate the review.
   world poses. Try the same lift across the three lock positions above. A
   failed lift means the bolt obstructs the loop. There is no contact response
   or force prediction. Read `check.status` separately from image `ok`.
-  For this rigid replay **Drawing** returns to the fixed selected sample.
+  For this rigid replay **Sheet** returns to the fixed selected sample.
   For a planar section or motion across a cut plane the browser opens
   the drawing. Choose **3D model** to explore the uncut parts. A link
   to a specific motion sample opens the 3D view when available.
@@ -77,19 +79,25 @@ show different assemblies entirely. Review files are never manufacturing inputs.
 
 Start with **Sketch an idea** in the workshop or **Draw** beside a model.
 Drawing freezes the view. Circle a detail, trace a new edge or draw a curved
-**Arrow** to show movement. Use two fingers to move or zoom the paper.
+**Arrow** to show movement. Use two fingers to move or zoom the paper,
+or choose **Pan** to move it with one finger. Choose **Pen** to draw again.
 To aim at a surface, hold your finger still until the magnifier appears,
 then slide and lift. On a computer use Shift-drag and the wheel to navigate.
 
 **Explain marks** gives everything you just drew one numbered note.
 Your keyboard's dictation works here. Choose **New note** for a separate
 request, such as a feature to keep. Tap a number to add to that group.
+When the drawing gets crowded, tap the note count to find an explanation
+in the list. The selected number has a ring around it.
 
 Want to draw everything first? Choose **New note** then **Pick marks**.
 Tap the lines, points or arrows that belong together, then **Explain marks**.
 To move a line into an existing note, open that note and choose **Pick
 marks from other notes**. **Undo** reverses a move, an eraser sweep or a
 deleted note. The other numbers and colours stay the same.
+
+**Clear** at the top removes all the notes and ink and fits the original
+view. **Undo** brings the whole sketch back while the editor is open.
 **Resume sketch** returns to the last drawing you edited on this page in
 this tab when session storage is available.
 

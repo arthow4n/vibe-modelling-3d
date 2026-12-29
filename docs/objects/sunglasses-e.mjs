@@ -83,7 +83,7 @@ function start(m) {
   }
   $('tip').onclick=()=>{end=!end;view.replace();draw()}
   $('steps').hidden=$('share').hidden=false
-  $('hint').textContent='Drag to turn · tap to mark'
+  $('hint').textContent='Drag to turn'
   window.addEventListener('hashchange',()=>route())
   route(true)
 }

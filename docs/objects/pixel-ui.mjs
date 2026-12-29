@@ -122,7 +122,7 @@ function start(meshes){
     $('object').dataset.view=key
     $('finder').hidden=!photo
     $('section').hidden=!cut
-    $('hint').textContent='Drag to turn · tap to mark'
+    $('hint').textContent='Drag to turn'
     if(photo){
       const intrusion=(1-shot.photo.top)*100
       $('loop').setAttribute('d',shot.photo.paths.map(poly=>'M'+poly.map(

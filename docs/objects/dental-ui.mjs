@@ -1,4 +1,4 @@
-import {viewer} from './orbit.mjs'
+import {markedView} from './view-link.mjs'
 import {unpack,scenes,stroke,passage,jaws} from './dental-cup.mjs'
 
 const $=id=>document.getElementById(id)
@@ -23,7 +23,7 @@ const descriptions={
     'Shells hidden. Estimated flex around a 40 mm tube shoulder and a 30 mm handle. Turn the case over to see where each item can go if it slips.']
 }
 
-let view,build,key='case',value=0,travel=0,wide=false,marker=null,rear=false,down=null
+let view,build,key='case',value=0,travel=0,wide=false,rear=false
 const msg=$('message')
 function cameraText(withCamera=true) {
   const params=new URLSearchParams()
@@ -34,23 +34,13 @@ function cameraText(withCamera=true) {
     const pose=view.camera()
     if(pose)params.set('eye',pose.join(','))
     if(rear&&!pose)params.set('back','1')
-    if(marker&&!$('pin').hidden)params.set('mark',marker.point.join(','))
+    const marker=view.marker()
+    if(marker)params.set('mark',marker.point.join(','))
   }
   return '#'+key+(params.size?'&'+params:'')
 }
-function pointOnScreen() {
-  const p=marker&&view.project(marker.point)
-  $('pin').hidden=!p||p.some(x=>x<0||x>1)
-  if(p){
-    $('pin').style.left=p[0]*100+'%'
-    $('pin').style.top=p[1]*100+'%'
-  }
-}
 function clear() {
-  marker=null
-  $('pin').hidden=true
-  msg.textContent=''
-  $('manual').hidden=true
+  view.setMark(null)
 }
 function highlight(node,selected) {
   node.setAttribute('aria-pressed',String(selected))
@@ -82,7 +72,7 @@ function draw({keep=false,angle=null}={}) {
   canvas.hidden=flat
   $('plan').toggleAttribute('hidden',!flat)
   $('hint').style.color=''
-  $('hint').textContent='Drag to turn · tap to mark'
+  $('hint').textContent='Drag to turn'
   if(flat) {
     poster.hidden=true
     plan()
@@ -179,16 +169,15 @@ function route() {
   $('removal').hidden=key!=='reach'||(value!==1&&value!==2)
   $('liner').hidden=key!=='inside'
   const point=vector(params.get('mark'))
-  if(point&&angle&&key!=='fit') {
-    marker={point}
-    msg.textContent='Marked at '+point.join(', ')+' mm in this view.'
-  }
+  if(point&&angle&&key!=='fit')view.setMark({point})
   draw({angle})
 }
 async function share() {
+  view.cancelMark()
+  const marker=view.marker()
   const url=location.href.split('#')[0]+cameraText()
   const what=key==='fit'?$('hint').textContent:$('heading').textContent
-  const label=marker&&!$('pin').hidden?' · '+(marker.part||'mark')+' at '+marker.point.join(', ')+' mm':''
+  const label=marker?' · '+(marker.part||'mark')+' at '+marker.point.join(', ')+' mm':''
   const text='Toothbrush and toothpaste travel case · '+what+label+'\n'+url
   history.replaceState(null,'',url)
   try {
@@ -204,7 +193,7 @@ async function share() {
 }
 function start(data) {
   build=scenes(unpack(data))
-  view=viewer(canvas,poster,{onDraw:pointOnScreen})
+  view=markedView()
   for(const [x,y] of jaws) {
     const rect=document.createElementNS('http://www.w3.org/2000/svg','rect')
     for(const [k,v] of Object.entries({x:x-3.225,y:y-2.08,width:6.45,height:4.16,fill:'#146067'}))rect.setAttribute(k,v)
@@ -224,23 +213,13 @@ function start(data) {
   $('reverse').onclick=()=>{clear();rear=!rear;draw()}
   $('share').onclick=share
   import('../sketch/review.mjs').then(({reviewSketch})=>reviewSketch({
-    view,fragment:()=>cameraText(),marker:()=>$('pin').hidden?null:marker,
+    view,fragment:()=>cameraText(),marker:view.marker,
     caption:()=>key==='fit'?$('hint').textContent:$('heading').textContent
   }))
   $('minus').onclick=()=>view.magnify(1/1.26)
   $('plus').onclick=()=>view.magnify(1.26)
   $('reset').onclick=()=>{clear();rear=false;draw()}
   canvas.addEventListener('keydown',e=>{if(e.key==='Home')clear()})
-  canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]})
-  canvas.addEventListener('pointerup',e=>{
-    if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return
-    clear()
-    marker=view.pick(e.clientX,e.clientY)
-    if(marker){
-      msg.textContent='Marked '+marker.part+' · '+marker.point.join(', ')+' mm'
-      pointOnScreen()
-    }
-  })
   window.addEventListener('hashchange',route)
   $('steps').hidden=false
   $('share').hidden=false

@@ -46,6 +46,7 @@ def test_legacy_named_scene_escaping_and_egl_failure(monkeypatch):
     editor = html.split(b'id="sketch-editor">', 1)[1].split(b'</script>', 1)[0]
     assert b'function portableCapture(' in editor and b'function openSketch(' in editor
     assert b'\nimport ' not in editor and b'REVIEW_SKETCH' not in html
+    assert b'function setMeasuring(' in html and b'REVIEW_SELECTION' not in html
     assert payload(html)['scenes'][0]['parts'] == [dict(name=name, mesh=0, color='#12ab34')]
 
 

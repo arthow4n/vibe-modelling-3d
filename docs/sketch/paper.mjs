@@ -87,12 +87,22 @@ export function mountPaper({canvas,layer,fit,source,history,tool,commit,select,t
       live.translate(x,y)
       live.scale(scale,scale)
       drawStroke(live,{points:draft.points,width:3/scale,tool:draft.tool},colour(index).hex)
+    } else if (!draft && pins[index] && pins.some((pin,i)=>pin && i!==index)) {
+      // The active number stands out even when two notes share a colour.
+      // Keep the focus ring out of the picture sent to chat.
+      const [u,v]=pins[index].position
+      live.beginPath()
+      live.arc(x+u*scale,y+v*scale,14,0,Math.PI*2)
+      live.strokeStyle=colour(index).hex
+      live.lineWidth=2
+      live.stroke()
     }
     fit.hidden=!moved && !clipped
-    const picking=tool()==='pick'
-    tip.hidden=!!draft || (!picking && (moved || notes.some(n=>n.strokes.length)))
+    const picking=tool()==='pick', pan=tool()==='pan'
+    tip.hidden=!!draft || panning || (!picking && (moved || (!pan && notes.some(n=>n.strokes.length))))
     tip.classList.toggle('picking',picking)
-    if (!tip.hidden) tip.textContent=picking?'Tap marks to move them to note '+(index+1):prompt
+    if (!tip.hidden) tip.textContent=picking?'Tap marks to move them to note '+(index+1):
+      pan?'Drag the sheet · Pinch to zoom':prompt
   }
 
   function redraw() {
@@ -112,7 +122,30 @@ export function mountPaper({canvas,layer,fit,source,history,tool,commit,select,t
       u*scale+view.x<0 || u*scale+view.x>width || v*scale+view.y<0 || v*scale+view.y>height)))
     redraw()
   }
-  fit.onclick=()=>{fitInk=history.value.notes.some(n=>n.strokes.length);reset()}
+  function fitAll() {
+    fitInk=history.value.notes.some(n=>n.strokes.length)
+    reset()
+  }
+  function resetView() {
+    const saved={width,height,view,fitInk,moved,clipped}
+    fitInk=false
+    reset()
+    return ()=>{
+      if (width!==saved.width || height!==saved.height) return fitAll()
+      ;({view,fitInk,moved,clipped}=saved)
+      redraw()
+    }
+  }
+  fit.onclick=fitAll
+
+  function reveal(index) {
+    // Keep a useful close-up unless the selected note is off the screen.
+    const {x,y,scale}=view
+    const strokes=history.value.notes[index].strokes
+    if (strokes.length && !strokes.some(s=>s.points.some(([u,v])=>
+      x+u*scale>=0 && x+u*scale<=width && y+v*scale>=0 && y+v*scale<=height)))
+      fitAll()
+  }
 
   function resize() {
     const w=canvas.clientWidth,h=canvas.clientHeight
@@ -180,8 +213,13 @@ export function mountPaper({canvas,layer,fit,source,history,tool,commit,select,t
     const stroke=completeStroke(draft.points,draft.tool,view.scale)
     let message
     if (stroke.tool==='dot') {
-      const i=pins.findIndex(pin=>pin && distance(pin.position,stroke.points[0])*view.scale<=17)
-      if (i!==-1 && !draft.aim) return select(i)
+      let closest=19, target=-1
+      pins.forEach((pin,i)=>{
+        if (!pin) return
+        const d=distance(pin.position,stroke.points[0])*view.scale
+        if (d<closest) { closest=d; target=i }
+      })
+      if (target!==-1 && !draft.aim) return select(target)
       const hit=source.sample?.(...stroke.points[0])
       if (hit) message=hitLabel(hit)
       else if (draft.aim) message='No mesh at this point'
@@ -199,7 +237,7 @@ export function mountPaper({canvas,layer,fit,source,history,tool,commit,select,t
     fingers.set(e.pointerId,position(e))
     // The first finger can already have drawn a short line when the other
     // lands. Roll the entire provisional gesture back, even for the eraser.
-    if (fingers.size>1 || e.shiftKey || e.button===1) {
+    if (fingers.size>1 || tool()==='pan' || e.shiftKey || e.button===1) {
       clearTimeout(hold)
       draft=null
       panning=true
@@ -258,7 +296,7 @@ export function mountPaper({canvas,layer,fit,source,history,tool,commit,select,t
     redraw()
   }
   return {
-    redraw,
+    redraw,reveal,resetView,
     get busy(){return fingers.size>0},
     dispose(){
       clearTimeout(hold)

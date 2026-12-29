@@ -98,7 +98,7 @@ footer code{display:block;margin-top:6px}
 <body>
 <main>
 <div id="stage">
-  <canvas id="canvas" tabindex="0" aria-label="Model. Drag or use arrow keys to rotate. Click a surface to mark a point."></canvas>
+  <canvas id="canvas" tabindex="0" aria-label="Model. Drag or use arrow keys to rotate. Choose Mark / measure to select points."></canvas>
   <canvas id="overlay" aria-hidden="true"></canvas>
   <img id="drawing" hidden alt="Original CAD inspection drawing at the selected pose">
   <nav aria-label="View controls">
@@ -108,9 +108,9 @@ footer code{display:block;margin-top:6px}
         <option>Right</option><option>Left</option><option>Top</option><option>Bottom</option>
       </select>
       <button id="reset" title="Reset camera and show all parts">Reset</button>
-      <button id="measure" aria-pressed="false">Measure</button>
+      <button id="measure" aria-pressed="false">Mark / measure</button>
     </div>
-    <button id="toggle" hidden>Drawing</button>
+    <button id="toggle" hidden>Sheet</button>
   </nav>
   <div id="hint"><span id="guide"></span></div>
   <div id="notice" role="status">Preparing the model…</div>
@@ -521,30 +521,7 @@ function surfaceAt({w,h,pan,scale,axes,center,items,hidden,clip},x,y){
   }
   return hit
 }
-function pick(x,y){
-  const hit=surfaceAt({w,h,pan,scale,axes,center,items,hidden,clip},x,y)
-  if(hit){
-    if(!measuring||marks.length===2)marks=[];
-    marks.push(hit);
-  }else marks=[];
-  feedback();draw();
-}
-function feedback(){
-  $('feedback').hidden=!marks.length||drawing;
-  const both=marks.length===2;
-  $('readout').textContent=both?'≈ '+len(sub(marks[0].point,marks[1].point)).toFixed(1)+' mm':'Surface point';
-  $('points').textContent=marks.map(({name,point},i)=>'AB'[i]+' · '+name+'\nXYZ ≈ '+xyz(point)+' mm').join('\n');
-  $('copy').textContent='Copy for chat';
-  $('reference').hidden=true;
-  $('guide').textContent=drawing?'Original drawing · fixed pose':
-    measuring?(marks.length===1?'Pick the second surface point':'Pick two points to measure'):
-    w<=760?'Drag to orbit · Pinch to zoom · Tap to mark':'Drag to orbit · Shift-drag to pan · Scroll to zoom · Click to mark';
-}
-function clearMarks(){marks=[];feedback();draw()}
-$('clear').onclick=clearMarks;
-$('measure').onclick=()=>{
-  measuring=!measuring;$('measure').setAttribute('aria-pressed',String(measuring));clearMarks()
-};
+REVIEW_SELECTION
 $('copy').onclick=async()=>{
   const text=[model.source+' · '+rev,scene.name,scene.series?$('position').textContent:'',
     scene.evidence?.moving?$('sample').textContent:'',
@@ -721,9 +698,9 @@ function selectScene(n,i,{force3D=false,playing=false}={}){
   $('capOption').hidden=!scene.cut||drawing;
   if(!keep)$('cap').checked=!!scene.cut;
   $('toggle').hidden=!scene.drawing||!glProgram;
-  $('toggle').textContent=drawing?'3D model':'Drawing';
+  $('toggle').textContent=drawing?'3D model':'Sheet';
   for(const el of ['canvas','overlay','tools','cutbox'])$(el).hidden=drawing;
-  evidence();marks=[];
+  evidence();setMeasuring(false);marks=[];
   if(!keep||parts().every(p=>hidden.has(p.name)))hidden.clear();
   if(!glProgram){$('objects').hidden=true;feedback();return}
   if(!keep){
@@ -755,7 +732,7 @@ $('flip').onclick=()=>{flip=-flip;cut()};
 $('toggle').onclick=()=>{drawing=!drawing;selectScene(index,position)};
 function resetView(){
   $('view').selectedIndex=0;
-  measuring=false;$('measure').setAttribute('aria-pressed','false');
+  setMeasuring(false);
   $('finish').checked=false;$('arrows').checked=true;scene=null
 }
 $('reset').onclick=()=>{resetView();selectScene(index,undefined,{force3D:true})};

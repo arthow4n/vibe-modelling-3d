@@ -14,6 +14,8 @@ test('the published copy of an archived review has one offline editor and the sa
   const data=s=>s.split('id="data">')[1].split('</script>')[0]
   assert.equal(data(page),data(source))
   assert.match(page,/function surfaceAt\(/)
+  assert.ok(page.includes(read('docs/sketch/selection.js')))
+  assert.match(page,/>Mark \/ measure<\/button>/)
   assert.match(page,/function portableCapture\(/)
   assert.doesNotMatch(page,/\nimport |<script src=/)
   assert.equal(withSketch(page,read),page)

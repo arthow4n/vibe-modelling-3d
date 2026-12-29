@@ -136,8 +136,10 @@ function raster(parts,width,height,eye,{target,span},hit) {
 
 // Named viewpoints may use a still from the same model. Dragging, zooming
 // or moving a part immediately switches to the live geometry.
-function viewer(canvas,poster,{onDraw}={}) {
-  let parts=[], zoom=1, azimuth=0, tilt=0, current, pointer, request
+function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
+  let parts=[], zoom=1, azimuth=0, tilt=0, current, request
+  const fingers=new Map()
+  let tap, moving=false, pinching=false
   let awaitingStill=false
   const hit = onDraw ? {} : null
   const context = canvas.getContext('2d')
@@ -163,7 +165,7 @@ function viewer(canvas,poster,{onDraw}={}) {
   function draw() {
     awaitingStill=false
     cancelAnimationFrame(request)
-    request=requestAnimationFrame(() => render(Boolean(pointer)))
+    request=requestAnimationFrame(() => render(moving))
   }
   function reset() {
     const [x,y,z] = current.eye
@@ -204,17 +206,39 @@ function viewer(canvas,poster,{onDraw}={}) {
   canvas.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})
   canvas.addEventListener('pointerdown',e => {
     canvas.setPointerCapture(e.pointerId)
-    pointer=[e.clientX,e.clientY,e.pointerId]
+    fingers.set(e.pointerId,[e.clientX,e.clientY])
+    pinching=fingers.size>1
+    tap=fingers.size===1 && e.button===0?fingers.get(e.pointerId):null
   })
   canvas.addEventListener('pointermove',e => {
-    if (!pointer || e.pointerId!==pointer[2]) return
-    turn((pointer[0]-e.clientX)*.009,(e.clientY-pointer[1])*.009)
-    pointer=[e.clientX,e.clientY,e.pointerId]
+    const before=fingers.get(e.pointerId)
+    if (!before) return
+    // Test the whole gesture. Returning to the starting spot after a drag
+    // cannot select a point, even when the user has chosen Mark.
+    if (tap && Math.hypot(e.clientX-tap[0],e.clientY-tap[1])<=5) return
+    tap=null
+    fingers.set(e.pointerId,[e.clientX,e.clientY])
+    if (pinching && fingers.size!==2) return
+    moving=true
+    onMove?.()
+    if (fingers.size===2) {
+      const [, [x,y]]=[...fingers].find(([id])=>id!==e.pointerId)
+      magnify(Math.hypot(x-e.clientX,y-e.clientY)/Math.max(1,Math.hypot(x-before[0],y-before[1])))
+    } else turn((before[0]-e.clientX)*.009,(e.clientY-before[1])*.009)
   })
-  canvas.addEventListener('lostpointercapture',() => {
-    pointer=null
-    draw()
-  })
+  function release(e) {
+    if (!fingers.delete(e.pointerId)) return
+    if (tap && e.type==='pointerup' && Math.hypot(e.clientX-tap[0],e.clientY-tap[1])<=5)
+      onTap?.(e.clientX,e.clientY)
+    tap=null
+    // A touch alone must leave a named still in place.
+    if (!fingers.size && moving) {
+      moving=false
+      draw()
+    }
+  }
+  for (const type of ['pointerup','pointercancel','lostpointercapture'])
+    canvas.addEventListener(type,release)
   canvas.addEventListener('keydown',e => {
     const v = {ArrowLeft:[-.19,0],ArrowRight:[.19,0],ArrowUp:[0,.19],ArrowDown:[0,-.19]}[e.key]
     if (v) {

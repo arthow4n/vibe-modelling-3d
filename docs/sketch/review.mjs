@@ -156,6 +156,7 @@ export function reviewSketch({view,fragment,caption,marker,ready}) {
   if (share) share.before(button)
   else document.getElementById('reset').after(button)
   sketchLauncher({button,resume,status,async capture(saved) {
+    view.cancelMark?.()
     await ready?.()
     // Let pending pointer/route changes finish drawing and locating a marker.
     await new Promise(resolve=>requestAnimationFrame(resolve))
