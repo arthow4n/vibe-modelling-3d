@@ -36,6 +36,8 @@ export function mountPaper({canvas,fit,source,history,tool,commit,select,tip,toa
   const ctx=canvas.getContext('2d')
   const fingers=new Map()
   let view, width, height, normal=1, draft, pins=[], panning=false, request, moved=false, hold
+  let fitInk=history.value.notes.some(n=>n.strokes.length), clipped=false
+  const pad=source.image?14:0
 
   function paint() {
     request=null
@@ -71,7 +73,7 @@ export function mountPaper({canvas,fit,source,history,tool,commit,select,tip,toa
       const [u,v]=draft.points[0]
       loupe(ctx,canvas,u*scale+x,v*scale+y,width,height,colour(index).hex)
     }
-    fit.hidden=!moved
+    fit.hidden=!moved && !clipped
     tip.hidden=!!draft || moved || notes.some(n=>n.strokes.length)
   }
 
@@ -82,34 +84,30 @@ export function mountPaper({canvas,fit,source,history,tool,commit,select,tip,toa
   function reset() {
     const {notes}=history.value
     const hasInk=notes.some(n=>n.strokes.length)
-    const box=hasInk?boxFor(source.frame,notes,!source.image):
+    const box=fitInk && hasInk?boxFor(source.frame,notes,!source.image):
       {x:0,y:0,width:source.frame.width,height:source.frame.height}
-    const pad=source.image?14:0
-    normal=Math.min((width-pad)/source.frame.width,(height-pad)/source.frame.height)
     const scale=Math.min((width-pad)/box.width,(height-pad)/box.height,normal*3)
     view={x:width/2-(box.x+box.width/2)*scale,y:height/2-(box.y+box.height/2)*scale,scale}
+    // Ink in the margin might leave the viewport after turning the phone.
     moved=false
+    clipped=!fitInk && notes.some(n=>n.strokes.some(s=>s.points.some(([u,v])=>
+      u*scale+view.x<0 || u*scale+view.x>width || v*scale+view.y<0 || v*scale+view.y>height)))
     redraw()
   }
-  fit.onclick=reset
+  fit.onclick=()=>{fitInk=history.value.notes.some(n=>n.strokes.length);reset()}
 
   function resize() {
     const w=canvas.clientWidth,h=canvas.clientHeight
     if (!w || !h || (w===width && h===height)) return
     const old=[width/2,height/2], ratio=Math.min(2.5,devicePixelRatio||1)
-    const dockChange=w===width && Math.abs(h-height)<80
     width=w
     height=h
+    normal=Math.max(.01,Math.min((w-pad)/source.frame.width,(h-pad)/source.frame.height))
     canvas.width=Math.round(width*ratio)
     canvas.height=Math.round(height*ratio)
-    // A row of notes appears above the toolbar after the first group.
-    // Leave the ink under the same fingertip when it opens or closes.
-    if (dockChange) {
-      if (h<old[1]*2 && history.value.notes.some(n=>n.strokes.some(s=>
-        s.points.some(([,v])=>v*view.scale+view.y>h-15)))) moved=true
-      redraw()
-    }
-    else if (!view || !moved) reset()
+    // Fit to ink only on an explicit Fit or when reopening a drawing.
+    // Rotating a phone twice should not enlarge a half-drawn idea.
+    if (!view || !moved) reset()
     else {
       view=transformView(view,old,[w/2,h/2],1,normal)
       redraw()

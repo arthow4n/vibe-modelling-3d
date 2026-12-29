@@ -4,7 +4,7 @@ import {maxNotes, maxText} from './transfer.mjs'
 import {mountPaper} from './paper.mjs'
 import {editorUI} from './ui.mjs'
 
-export function openSketch(source, {notes=[newNote()],onChange,onExit,linked=false}={}) {
+export function openSketch(source, {notes=[newNote()],index,onChange,onExit,linked=false}={}) {
   const dialog=document.createElement('dialog')
   dialog.setAttribute('aria-label',source.image?'Draw on this view':'Sketch an idea')
   Object.assign(dialog.style,{position:'fixed',inset:'0',padding:0,margin:0,border:0,
@@ -15,7 +15,7 @@ export function openSketch(source, {notes=[newNote()],onChange,onExit,linked=fal
   root.innerHTML=editorUI()
   const $s=id=>root.getElementById(id)
   const paper=$s('paper'), panel=$s('panel'), words=$s('words')
-  const history=historyFor(notes)
+  const history=historyFor(notes,index)
   let currentTool='pen', timeout, previous
   const activate=name=>{
     currentTool=name
@@ -52,6 +52,14 @@ export function openSketch(source, {notes=[newNote()],onChange,onExit,linked=fal
   const board=mountPaper({canvas:paper,fit:$s('fit'),tip:$s('tip'),source,history,
     tool:()=>currentTool,commit,select,toast})
 
+  const tabs=$s('tabs'), active=$s('explain')
+  function showActive() {
+    if (active.offsetLeft<tabs.scrollLeft || active.offsetLeft+active.offsetWidth>tabs.scrollLeft+tabs.clientWidth)
+      tabs.scrollLeft=active.offsetLeft-tabs.clientWidth/2+active.offsetWidth/2
+  }
+  const rowObserver=new ResizeObserver(showActive)
+  rowObserver.observe(tabs)
+
   function refresh(changed=false) {
     const {index,notes}=history.value
     const note=notes[index]
@@ -64,28 +72,22 @@ export function openSketch(source, {notes=[newNote()],onChange,onExit,linked=fal
     $s('redo').disabled=!history.canRedo
     $s('new').disabled=!used(note) || (notes.length>=maxNotes && notes.every(used))
     $s('copy').disabled=$s('image').disabled=!notes.some(used)
-    const tabs=$s('tabs')
-    tabs.hidden=notes.length<2
-    if (!tabs.hidden) {
-      tabs.replaceChildren(...notes.map((n,i)=>{
-        const b=document.createElement('button')
-        b.style.setProperty('--colour',colour(i).hex)
-        b.setAttribute('aria-pressed',String(i===index))
-        b.setAttribute('aria-label','Note '+(i+1)+' · '+(n.text || colour(i).name))
-        const num=document.createElement('span'), text=document.createElement('span')
-        num.className='number'
-        num.textContent=i+1
-        text.textContent=n.text.trim()
-        b.append(num,text)
-        b.onclick=()=>select(i)
-        return b
-      }))
-      const active=tabs.children[index]
-      if (active.offsetLeft<tabs.scrollLeft || active.offsetLeft+active.offsetWidth>tabs.scrollLeft+tabs.clientWidth)
-        tabs.scrollLeft=active.offsetLeft-tabs.clientWidth/2+active.offsetWidth/2
-    }
+    tabs.replaceChildren(...notes.map((n,i)=>{
+      if (i===index) return active
+      const b=document.createElement('button')
+      b.style.setProperty('--colour',colour(i).hex)
+      b.title='Note '+(i+1)+' · '+(n.text || colour(i).name)
+      b.setAttribute('aria-label',b.title)
+      const num=document.createElement('span')
+      num.className='number'
+      num.textContent=i+1
+      b.append(num)
+      b.onclick=()=>select(i)
+      return b
+    }))
+    showActive()
     board.redraw()
-    if (changed) onChange?.(notes,toast)
+    if (changed) onChange?.(history.value,toast)
   }
   function step(action) {
     if (board.busy) return
@@ -111,6 +113,7 @@ export function openSketch(source, {notes=[newNote()],onChange,onExit,linked=fal
     $s('edit').hidden=$s('editNumber').hidden=type!=='edit'
     $s('export').hidden=type!=='export'
     $s('manual').hidden=true
+    $s('remaining').hidden=true
     $s('answer').textContent=''
     for (const el of ['board','dock','bar']) $s(el).inert=true
     $s('sheet').scrollTop=0
@@ -128,6 +131,13 @@ export function openSketch(source, {notes=[newNote()],onChange,onExit,linked=fal
     }
     dismiss()
   }
+  function showLimit() {
+    const remaining=maxText-words.value.length, label=$s('remaining')
+    label.hidden=remaining>60
+    label.classList.toggle('limit',remaining===0)
+    if (!label.hidden) label.textContent=remaining?remaining+' left':'Note full'
+  }
+  words.oninput=showLimit
   $s('explain').onclick=()=>{
     if (board.busy) return
     const {index,notes}=history.value
@@ -135,6 +145,7 @@ export function openSketch(source, {notes=[newNote()],onChange,onExit,linked=fal
     words.placeholder=source.image?'What should change or stay the same?':'What does this part do?'
     $s('remove').querySelector('span').textContent=notes.length===1?'Start over':'Delete note'
     visiblePanel('edit','Note '+(index+1))
+    showLimit()
     words.focus()
     words.setSelectionRange(words.value.length,words.value.length)
   }
@@ -146,8 +157,8 @@ export function openSketch(source, {notes=[newNote()],onChange,onExit,linked=fal
     dismiss()
     toast(notes.length===1?'Sketch cleared · Undo to restore':'Note and marks removed · Undo to restore')
   }
-  $s('cancel').onclick=dismiss
   const done=()=>!$s('edit').hidden?saveNote():dismiss()
+  $s('cancel').onclick=done
   panel.onclick=e=>{if(e.target===panel)done()}
 
   async function copy() {
@@ -167,6 +178,7 @@ export function openSketch(source, {notes=[newNote()],onChange,onExit,linked=fal
       manual.hidden=false
       manual.focus()
       manual.select()
+      manual.scrollTop=0
     }
   }
   $s('copy').onclick=copy
@@ -257,6 +269,7 @@ export function openSketch(source, {notes=[newNote()],onChange,onExit,linked=fal
     viewport?.removeEventListener('resize',adjust)
     viewport?.removeEventListener('scroll',adjust)
     clearTimeout(timeout)
+    rowObserver.disconnect()
     board.dispose()
     dialog.remove()
     document.documentElement.style.overflow=scrollStyle

@@ -66,15 +66,15 @@ button.plain{border:1px solid var(--rule);background:white}
 #dock{padding:8px var(--pad) max(10px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--rule)}
 #dock>div{max-width:570px;margin:auto}
 .compose{padding-bottom:7px;border-bottom:1px solid #e6ece9}
-#explain{min-width:0;flex:1;background:#f1f5f3;justify-content:flex-start;padding:7px 10px;gap:11px;text-align:left}
+#tabs{flex:1;min-width:0;position:relative;overflow-x:auto;gap:1px;scrollbar-width:thin}
+#tabs button{padding:7px 8px;flex-shrink:0}
+#explain{min-width:min(100%,152px);flex:1 0 0;background:#e9f1ee;justify-content:flex-start;gap:9px;text-align:left}
+#explain svg{width:16px;height:16px;margin-left:auto;color:var(--teal)}
 #noteText{font-weight:550;color:#335355}
+#noteText:empty+svg{display:none}
 #noteText:empty:after{content:"Explain marks"}
 .number{display:grid;place-items:center;min-width:27px;height:27px;background:var(--colour);color:white;border-radius:50%;font-weight:710;font-size:.92rem}
-#new{color:var(--teal)}
-#tabs{position:relative;overflow:auto;gap:3px;padding-bottom:5px;scrollbar-width:thin}
-#tabs button{min-width:calc((100% - 6px)/3);max-width:49%;flex:1;padding:5px 8px;min-height:44px;border-radius:23px}
-#tabs button[aria-pressed=true]{background:#e8f1ed;box-shadow:inset 0 0 0 1.5px var(--colour)}
-#tabs span+span{max-width:8em;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#new{color:var(--teal);flex-shrink:0;padding:0 6px}
 .tools{padding-top:7px;justify-content:space-between;gap:3px}
 .tools button{flex-direction:column;gap:4px;flex:1;padding:6px 1px;min-height:52px;font-weight:600;font-size:.84rem}
 .tools button[aria-pressed=true]{background:#eef1f0;color:var(--teal)}
@@ -86,6 +86,9 @@ button.plain{border:1px solid var(--rule);background:white}
 #dialogTitle{font-size:1.18rem;letter-spacing:-.02em;margin:0}
 #edit textarea,#manual{resize:vertical;width:100%;display:block;min-height:94px;max-height:32dvh;line-height:1.5;
   border:1px solid #99aeab;border-radius:10px;padding:12px;background:white;margin:10px 0}
+#manual{height:225px}
+#remaining{font-size:.84rem;color:var(--small)}
+#remaining.limit{color:#aa2d24}
 #edit .row,#export .row{justify-content:space-between;flex-wrap:wrap}
 #edit .row button{flex-grow:0}
 #preview{display:block;width:100%;padding:0;max-height:64dvh;overflow:auto;background:#edf1ef;
@@ -94,6 +97,10 @@ button.plain{border:1px solid var(--rule);background:white}
 #preview[aria-pressed=true]{cursor:zoom-out}
 #preview[aria-pressed=true] canvas{max-width:none;max-height:none;width:155%}
 #export .row button{flex:1}
+@media(max-width:470px){
+  #export .row:has(#native:not([hidden])) button{padding-inline:6px;min-width:0;font-size:.88rem}
+  #export .row:has(#native:not([hidden])) .plain svg{display:none}
+}
 #export small{display:block;margin:10px auto 0}
 #back{width:100%;margin-top:12px;background:#e6f4f0;color:var(--teal)}
 #answer{margin:8px 0;overflow-wrap:anywhere}
@@ -107,7 +114,8 @@ button.plain{border:1px solid var(--rule);background:white}
   #bar{gap:1px}
   #copy{padding-inline:12px;font-size:.86rem}
   #bar strong{font-size:.96rem}
-  #new{padding-inline:7px}
+  #new{padding-inline:4px}
+  #tabs:has(button:nth-child(3))+#new span{display:none}
 }
 @media(max-height:520px) and (min-width:560px) {
   #app{display:grid;grid-template-columns:1fr minmax(268px,32%);grid-template-rows:auto minmax(0,1fr)}
@@ -118,11 +126,9 @@ button.plain{border:1px solid var(--rule);background:white}
   #bar small,#copy svg,.tools i{display:none}
   #copy{padding:0 9px;font-size:.86rem}
   #dock{overflow:auto;border-top:none;grid-row:2}
-  #new{padding:0 6px}
-  #explain{gap:7px;padding:7px}
+  #tabs:has(button:nth-child(2))+#new span{display:none}
+  #explain{gap:6px;padding:7px;min-width:min(100%,110px)}
   #noteText:empty:after{content:"Explain"}
-  #tabs button{padding-inline:3px;justify-content:center}
-  #tabs span+span{display:none}
   .tools{display:grid;grid-template-columns:repeat(3,1fr)}
   #sheet{max-height:100%}
   #sheet:has(#export:not([hidden])){
@@ -141,7 +147,7 @@ button.plain{border:1px solid var(--rule);background:white}
 </style>
 <div id="app" tabindex="-1" autofocus>
   <div id="bar">
-      <button id="leave" aria-label="Close sketch" title="Close sketch">${icon('close')}</button>
+    <button id="leave" aria-label="Close sketch" title="Close sketch">${icon('close')}</button>
     <div><strong id="title"></strong><small id="subtitle"></small></div>
     <button id="copy" class="primary">${icon('copy')} Copy for chat</button>
   </div>
@@ -152,10 +158,11 @@ button.plain{border:1px solid var(--rule);background:white}
     <div id="toast" role="status" hidden></div>
   </div>
   <div id="dock">
-    <div id="tabs" aria-label="Select a note" hidden></div>
     <div class="compose">
-      <button id="explain"><span class="number" id="number"></span><span id="noteText"></span></button>
-      <button id="new">${icon('plus')} New note</button>
+      <div id="tabs" role="group" aria-label="Select a note">
+        <button id="explain"><span class="number" id="number"></span><span id="noteText"></span>${icon('pen')}</button>
+      </div>
+      <button id="new" aria-label="New note">${icon('plus')} <span>New note</span></button>
     </div>
     <div class="tools" role="group" aria-label="Drawing tools">
       ${['pen','arrow','erase','undo','redo','image'].map((name,i)=>
@@ -165,6 +172,7 @@ button.plain{border:1px solid var(--rule);background:white}
   <div id="panel" hidden>
     <div id="sheet" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="dialogTitle">
       <div class="row"><span id="editNumber" class="number"></span><h2 id="dialogTitle"></h2>
+        <span id="remaining" role="status" hidden></span>
         <button id="cancel" aria-label="Close panel">${icon('close')}</button></div>
       <form id="edit">
         <textarea id="words" rows="3" aria-label="Note" placeholder="What should change or stay the same?"></textarea>
@@ -180,7 +188,7 @@ button.plain{border:1px solid var(--rule);background:white}
           <button id="save" class="plain">${icon('download')} Save PNG</button>
           <button id="png" class="plain" hidden>${icon('copy')} Copy image</button>
         </div>
-        <small>Attach this picture in chat. The notes are part of the image.</small>
+        <small>Tap the picture to zoom. Attach it in chat with all the notes included.</small>
         <button id="back" hidden>${icon('pen')} Continue drawing</button>
       </div>
       <p id="answer" role="status"></p>

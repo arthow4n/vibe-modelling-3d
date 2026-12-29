@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {deflateSync} from 'node:zlib'
 import {arrowHead,badges,completeStroke,historyFor,nearStroke,newNote,onPaper,simplify,transformView} from '../docs/sketch/ink.mjs'
-import {chatText,plainText} from '../docs/sketch/sheet.mjs'
+import {chatText,detailBox,plainText} from '../docs/sketch/sheet.mjs'
 import {decodeSketch,encodeSketch,linkWithInk,sketchCode} from '../docs/sketch/transfer.mjs'
 import {inkOnly,readPaste} from '../cad_inspection/read-sketch.mjs'
 
@@ -34,6 +34,15 @@ test('pinch keeps its pivot, even at the zoom limit',()=>{
   const after=transformView(before,[100,80],[90,200],9,1)
   assert.equal(after.scale,10)
   assert.deepEqual(onPaper(before,[100,80]),onPaper(after,[90,200]))
+})
+
+test('a concentrated close-up gets a second view, scattered and normal-size marks need only one',()=>{
+  assert.equal(detailBox([{strokes:[dot]}],1),undefined)
+  assert.equal(detailBox(notes,1),undefined)
+  const thin=completeStroke([[188,252],[195,268],[210,277]],'arrow',4)
+  const box=detailBox([{strokes:[thin]}],1)
+  assert.ok(box.width<=230)
+  assert.ok(thin.points.every(([x,y])=>x>box.x && x<box.x+box.width && y>box.y && y<box.y+box.height))
 })
 
 test('note numbers stay clear of edges and neighbouring marks',()=>{
@@ -80,6 +89,8 @@ test('only the final sketch is read and the pasted domain is discarded',async()=
   assert.equal(paste.page,'reviews/pixel-grip.html')
   assert.equal(paste.hash,'#remove&detail=1&sketch='+code)
   assert.equal(sketchCode(paste.hash),code)
+  assert.deepEqual(await readPaste(link.replace('.html','').replaceAll('&','&amp;')),paste)
+  assert.equal((await readPaste('https://preview.invalid/sketch#sketch='+code)).page,'sketch.html')
   assert.equal((await readPaste('#view=clip&sketch='+code)).page,undefined)
   await assert.rejects(readPaste('Dropped the fragment'))
   await assert.rejects(readPaste(link.slice(0,-5)))
@@ -98,6 +109,14 @@ test('visible mesh hits distinguish loop centre, arrow endpoints, line midpoint 
   assert.match(text,/Tail .* → Tip .*dial/)
   assert.doesNotMatch(text,/Dot .*over/)
   assert.match(text,/approximate/)
+})
+
+test('marks on paired drawings keep the pane name without inventing a depth',()=>{
+  const section={...source,image:true,title:'Fit',region:(x,y)=>x>225?'Section B':'Plan A'}
+  const text=plainText(section,notes)
+  assert.match(text,/Loop centre .* in “Plan A” \(2D\)/)
+  assert.match(text,/Tail .* in “Section B” .* → Tip .* in “Section B”/)
+  assert.doesNotMatch(text,/XYZ| mm/)
 })
 
 test('reject malformed or oversized input before it reaches canvas',async()=>{

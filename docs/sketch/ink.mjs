@@ -181,9 +181,9 @@ export const used=note=>note.strokes.length>0 || note.text.trim()!==''
 
 // Undo a whole gesture (including an eraser sweep) in one step. Unchanged
 // strokes are shared, so the stack never contains images or point copies.
-export function historyFor(notes) {
+export function historyFor(notes,index=0) {
   const undo=[], redo=[]
-  let current={notes,index:0}
+  let current={notes,index}
   function move(from,to) {
     if (!from.length) return
     to.push(current)

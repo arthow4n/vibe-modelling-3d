@@ -199,6 +199,9 @@ function viewer(canvas,poster,{onDraw}={}) {
     zoom=Math.max(.6,Math.min(3,zoom*ratio))
     draw()
   }
+  // Pointer events own the gesture. A native fling after a quick orbit
+  // otherwise consumes the next tap on Draw or another review control.
+  canvas.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})
   canvas.addEventListener('pointerdown',e => {
     canvas.setPointerCapture(e.pointerId)
     pointer=[e.clientX,e.clientY,e.pointerId]

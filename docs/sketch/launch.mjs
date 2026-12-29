@@ -8,8 +8,11 @@ export function sketchLauncher({capture,button,resume,status,blank=false}) {
   const key='vibe-sketch:'+location.pathname
   let draft, active, loading=false
   try {
-    const {hash,data}=JSON.parse(sessionStorage.getItem(key) || '{}')
-    if (typeof hash==='string' && (!hash || hash.startsWith('#'))) draft={hash,...unpackSketch(data)}
+    const {hash,data,index}=JSON.parse(sessionStorage.getItem(key) || '{}')
+    if (typeof hash==='string' && (!hash || hash.startsWith('#'))) {
+      draft={hash,...unpackSketch(data)}
+      if (Number.isInteger(index) && draft.notes[index]) draft.index=index
+    }
   } catch {}
   const showDraft=()=>{ resume.hidden=!draft }
   showDraft()
@@ -30,12 +33,12 @@ export function sketchLauncher({capture,button,resume,status,blank=false}) {
         throw Error('This sketch belongs to a different view or revision. Ask for the PNG to see the original.')
       }
       active=openSketch(source,{
-        notes:saved?.notes,linked,
-        onChange(notes,toast) {
+        notes:saved?.notes,index:saved?.index,linked,
+        onChange({notes,index},toast) {
           const hash=source.url.replace(/^[^#]*/,'')
-          draft=notes.some(used)?{notes,hash,frame:source.frame}:null
+          draft=notes.some(used)?{notes,index,hash,frame:source.frame}:null
           try {
-            if (draft) sessionStorage.setItem(key,JSON.stringify({hash,data:packSketch(source.frame,notes)}))
+            if (draft) sessionStorage.setItem(key,JSON.stringify({hash,index,data:packSketch(source.frame,notes)}))
             else sessionStorage.removeItem(key)
           } catch { toast('Draft kept until you reload this page') }
         },

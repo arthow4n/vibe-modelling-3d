@@ -12,6 +12,21 @@ export function boxFor({width,height}, notes, blank=false) {
   return {x:(box.right+box.left-w)/2,y:(box.bottom+box.top-h)/2,width:w,height:h}
 }
 
+// Pinching in makes a precise line very thin when we put it back in the
+// full view. If the marks fit together in a meaningful enlargement, keep
+// both scales. The full view still locates the detail on the assembly.
+export function detailBox(notes, overviewScale) {
+  const strokes=notes.flatMap(n=>n.strokes)
+  if (!strokes.some(s=>s.width*overviewScale<1.6)) return
+  const b=bounds(strokes.flatMap(s=>s.points))
+  const span=Math.max(b.width,b.height)
+  const pad=Math.max(15/overviewScale,span*.3)
+  const width=Math.max(b.width+2*pad,(b.height+2*pad)*1.75,100/overviewScale)
+  if (width*overviewScale>230) return
+  const height=width/1.75
+  return {x:(b.right+b.left-width)/2,y:(b.bottom+b.top-height)/2,width,height}
+}
+
 function where([x,y],box) {
   const u=(x-box.x)/box.width, v=(y-box.y)/box.height
   const side=u<.37?'left':u>.63?'right':''
@@ -48,7 +63,7 @@ export function hitLabel(hit) {
 
 // Hit tests are hints, never inferred edits or dimensions. Bound the work on
 // detailed meshes. Include both ends of a motion and distinguish a miss.
-export function describeNote(note, index, box, sample) {
+export function describeNote(note, index, box, sample, region) {
   const {name}=colour(index)
   const details=[], hints=[]
   let sampled=false
@@ -60,18 +75,20 @@ export function describeNote(note, index, box, sample) {
   }
   for (const stroke of note.strokes.slice(0,4)) {
     if (stroke.tool==='arrow') hints.push(arrowDirection(stroke))
-    if (!sample) continue
+    if (!sample && !region) continue
     const parts=probes(stroke).map(([label,point])=>{
-      const hit=sample(...point)
+      const hit=sample?.(...point)
+      const pane=region?.(...point)
+      if (!sample && !pane) return ''
       let text=label+' · '+where(point,box)
       if (hit) {
         sampled=true
         text+=' over '+hitLabel(hit)
-      }
+      } else if (pane) text+=' in “'+pane+'” (2D)'
       return text
     })
-    const line=parts.join(' → ')
-    if (!details.includes(line)) details.push(line)
+    const line=parts.filter(Boolean).join(' → ')
+    if (line && !details.includes(line)) details.push(line)
   }
   if (sample && note.strokes.length>4) details.push('+'+(note.strokes.length-4)+' more marks')
   const label=(index+1)+'. '+name
@@ -80,7 +97,7 @@ export function describeNote(note, index, box, sample) {
 
 export function captions(source, notes) {
   const box=boxFor(source.frame,notes,!source.image)
-  return notes.flatMap((n,i)=>used(n)?[describeNote(n,i,box,source.sample)]:[])
+  return notes.flatMap((n,i)=>used(n)?[describeNote(n,i,box,source.sample,source.region)]:[])
 }
 
 export function plainText(source, notes) {
@@ -150,22 +167,31 @@ export function picture(source, notes) {
     paragraph(line,'500 15px',21,24,'#425f60')
   }
   y+=10
-  const top=y, height=box.height*scale
-  const pins=badges(notes,11/scale,box)
-  paint.push(()=>{
-    ctx.save()
-    ctx.fillStyle='#f3f5f3'
-    ctx.beginPath()
-    ctx.roundRect(16,top,w-32,height,14)
-    ctx.fill()
-    ctx.translate((w-box.width*scale)/2,top)
-    ctx.scale(scale,scale)
-    ctx.translate(-box.x,-box.y)
-    if (source.image) ctx.drawImage(source.image,0,0,source.frame.width,source.frame.height)
-    drawNotes(ctx,notes,pins,11/scale)
-    ctx.restore()
-  })
-  y+=height+18
+  function illustration(area, zoom) {
+    const top=y, height=area.height*zoom
+    const pins=badges(notes,11/zoom,area)
+    paint.push(()=>{
+      ctx.save()
+      ctx.fillStyle='#f3f5f3'
+      ctx.beginPath()
+      ctx.roundRect(16,top,w-32,height,14)
+      ctx.fill()
+      ctx.clip()
+      ctx.translate((w-area.width*zoom)/2,top)
+      ctx.scale(zoom,zoom)
+      ctx.translate(-area.x,-area.y)
+      if (source.image) ctx.drawImage(source.image,0,0,source.frame.width,source.frame.height)
+      drawNotes(ctx,notes,pins,11/zoom)
+      ctx.restore()
+    })
+    y+=height+18
+  }
+  illustration(box,scale)
+  const detail=source.image && detailBox(notes,scale)
+  if (detail) {
+    paragraph('Enlarged detail','600 15px',25,24,'#425f60')
+    illustration(detail,inner/detail.width)
+  }
   const rows=captions(source,notes)
   rows.forEach(({text,details,index:i})=>{
     const row=y

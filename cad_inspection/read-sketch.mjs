@@ -16,9 +16,11 @@ export async function readPaste(text) {
   // A note may itself contain a link. The actual drawing is the last one.
   const link=text.match(/(?:https?:\/\/[^\s#<>"']+)?#[^\s#<>"']*?\bsketch=1[uz][A-Za-z0-9_-]+/g)?.at(-1)
   if (!link) throw Error('Paste the full sketch link, including the fragment after #.')
-  const {hash,pathname}=new URL(link,'https://sketch.invalid/')
+  const {hash,pathname}=new URL(link.replaceAll('&amp;','&'),'https://sketch.invalid/')
   const {frame,notes}=await decodeSketch(sketchCode(hash) || '')
-  const page=pathname.match(/\/(sketch\.html|reviews\/[a-zA-Z0-9_-]+\.html)$/)?.[1]
+  // Some static hosts redirect public .html paths to extensionless ones.
+  const name=pathname.match(/\/(sketch|reviews\/[a-zA-Z0-9_-]+)(?:\.html)?\/?$/)?.[1]
+  const page=name && name+'.html'
   return {page,hash,frame,notes}
 }
 

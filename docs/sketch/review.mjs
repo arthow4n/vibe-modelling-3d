@@ -62,7 +62,7 @@ async function freeze(stage,view,marker,saved) {
   const frame={width,height,boxes}
   frame.layout=fingerprint(nodes.map(n=>n instanceof SVGSVGElement?n.outerHTML:
     n instanceof HTMLImageElement?n.getAttribute('src'):n.textContent).join('|'))
-  const extra=[]
+  const extra=[], regions=[]
   let sample
   for (const [i,node] of nodes.entries()) {
     let [x,y,w,h]=boxes[i]
@@ -114,6 +114,9 @@ async function freeze(stage,view,marker,saved) {
     } else if (node instanceof SVGSVGElement) {
       const img=await diagram(node,Math.round(w*ratio),Math.round(h*ratio))
       ctx.drawImage(img,x,y,w,h)
+      const label=node.closest('figure')?.querySelector('figcaption')?.textContent ||
+        (node.closest('.photo')?'Simulated photo':null)
+      if (label) regions.push({x,y,w,h,label})
     } else if (node instanceof HTMLImageElement) {
       await node.decode()
       ctx.drawImage(node,x,y,w,h)
@@ -126,7 +129,8 @@ async function freeze(stage,view,marker,saved) {
       extra.push(node.textContent)
     }
   }
-  return {image,frame,sample,extra}
+  const region=regions.length?(u,v)=>regions.find(({x,y,w,h})=>u>=x && u<x+w && v>=y && v<y+h)?.label:null
+  return {image,frame,sample,extra,region}
 }
 
 export function reviewSketch({view,fragment,caption,marker,ready}) {
@@ -150,7 +154,7 @@ export function reviewSketch({view,fragment,caption,marker,ready}) {
     const pose=caption()
     const result=await freeze(stage,view,marker?.(),saved)
     const url=sourceURL(fragment())
-    const file=location.pathname.split('/').pop()
+    const file=location.pathname.split('/').filter(Boolean).pop().replace(/\.html$/,'')+'.html'
     const context=[pose,file+' · '+decodeURIComponent(url.split('#')[1].replace(/&(?:eye|mark)=[^&]*/g,'')).replaceAll('&',' · '),...result.extra]
     return {...result,title,context,url}
   }})

@@ -122,6 +122,7 @@ async function portableCapture(saved) {
 }
 
 function installPortable() {
+  canvas.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})
   const button=document.createElement('button'), resume=document.createElement('button')
   const status=document.createElement('p')
   button.id='sketch'
