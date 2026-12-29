@@ -24,7 +24,7 @@ START = BEND - ORIGIN
 ROOF = START + LENGTH
 EDGE = ROOF + 70.
 FACE = EDGE + LENGTH
-END = FACE + 49.
+END = FACE + 57.
 SHEET = 77.5
 ARMOUR = 6.6
 ROOT_GUIDE = START/2
@@ -174,12 +174,12 @@ def visor(*, short=False):
 def tongue():
     a = FACE+BEND
     p = box(-10.6, 10.6, 12.8-a, 33.-a, 0, 1.6)
-    pull = round_plate(15.8, 8.8-a, 16.8-a, 0, 7.6, 3.8)
-    # Leave a sloping underside. A thumb below the bar then has a
-    # bearing face directed both out and up as it starts the peel.
-    pull = pull.intersect(yz(-17, 17, [(12.-a, -.2), (12.-a, 2.), (8.5-a, 6.6),
-                                        (8.5-a, 8.), (18.-a, 8.), (18.-a, -.2)]))
-    pull = pull.edges('>Z').fillet(1.05)
+    # Reach from below the floor. A high short bar only gave the
+    # thumb the outside of its radius and depended heavily on friction.
+    pull = round_plate(15.8, -END, 16.8-a, 0, 12.2, 5.)
+    pull = pull.intersect(yz(-17, 17, [(8.-a, -.2), (8.-a, 1.4), (.48-a, 12.2),
+                                        (.48-a, 13.), (18.-a, 13.), (18.-a, -.2)]))
+    pull = pull.edges('>Z').fillet(1.35)
     hole = round_plate(8.05, 17.85-a, 31.45-a, -.2, 2., 1.45)
     return p.union(pull).cut(hole)
 
@@ -237,5 +237,5 @@ def soft_bed(*, short=False):
     """The long sheet prints flat. The narrow trial has no liner cup."""
     parts = cq.Assembly(name='soft').add(mat(short=short, hollow=True), name='sheet')
     if not short:
-        parts.add(liner(hollow=True).translate((0, 52., -SEAT)), name='cup')
+        parts.add(liner(hollow=True).translate((0, 49., -SEAT)), name='cup')
     return parts

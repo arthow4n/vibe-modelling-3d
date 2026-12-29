@@ -1,19 +1,20 @@
 # A sunglasses case that unwraps at the front
 
-Catch the soft bar below the button and peel it towards you. Guide the
-narrow shield up, then let the roof stand behind the glasses. The low
+Hold the case above the table. Catch the soft bar from below and peel
+it up and towards you. Guide the narrow shield up, then let the roof
+stand behind the glasses. The low
 front leaves room for your thumb under the rim. Fold the roof back down,
 turn the front over and press the loop around the button to close.
 
 ![The buttoned case and the same cover standing behind an example folded frame](notes/wrap.webp)
 
-[**Build it from five loose parts**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-1e417d8c4cae.html#play=all)
-· [**Inspect the rear slot**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-1e417d8c4cae.html#view=back&sample=9)
+[**Build it from five loose parts**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-065d9cd432ae.html#play=all)
+· [**Inspect the rear slot**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-065d9cd432ae.html#view=back&sample=9)
 
 **Start with the narrow trial if you want front access.** The soft sheet
 forms both bends and lines both shields. The rigid ends of the cradle support
-the shields when closed. The case measures **164 × 98.8 × 71.6 mm** closed
-and about 202 mm high with the sheet standing straight. It needs room above
+the shields when closed. The case measures **164 × 103.4 × 71.6 mm** closed
+and about 210 mm high with the sheet standing straight. It needs room above
 and in front as it opens. The [printed E](../sunglasses_shell/README.md)
 is still the proven choice. [What the glasses and print history require](../sunglasses_slide/notes/choice.md)
 
@@ -29,9 +30,9 @@ fold. The shape the material takes after a day closed is unknown.
 | QIDI Q2C · one bed per row | STEP | STL | Source | OrcaSlicer estimate |
 | --- | --- | --- | --- | --- |
 | Trial cradle and shields · PETG | [STEP](button_trial.step) | [STL](button_trial.stl) | [Trial](button_trial.py) | 48.66 g · 1 h 49 |
-| Trial wrap · TPU 95A | [STEP](loop_trial.step) | [STL](loop_trial.stl) | [Trial](loop_trial.py) | 19.90 g · 3 h 05 |
+| Trial wrap · TPU 95A | [STEP](loop_trial.step) | [STL](loop_trial.stl) | [Trial](loop_trial.py) | 23.66 g · 3 h 33 |
 | Cradle and shields · PETG | [STEP](sunglasses_wrap.step) | [STL](sunglasses_wrap.stl) | [Layout](sunglasses_wrap.py) | 180.05 g · 4 h 28 |
-| Wrap and cup · TPU 95A | [STEP](wrap_lining.step) | [STL](wrap_lining.stl) | [Layout](wrap_lining.py) | 126.18 g · 19 h 30 |
+| Wrap and cup · TPU 95A | [STEP](wrap_lining.step) | [STL](wrap_lining.stl) | [Layout](wrap_lining.py) | 129.93 g · 19 h 59 |
 
 [Part geometry](wrap.py) · [Prescribed fold](roll.py) · [Assembly route](assembly_guide.py)
 · [File checks and settings](beds.json) · [Sections through the actual print paths](notes/printing.md)
@@ -62,7 +63,7 @@ and release layer.
    sheet flat and centre both plates against the stops.
 3. Hold the cradle down. Stand the cover up with the shields outside and
    the pull bar at the top. Feed the low sloping key along the rear slot.
-   The [other end is closed](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-1e417d8c4cae.html#view=back-trial&sample=7).
+   The [other end is closed](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-wrap-065d9cd432ae.html#view=back-trial&sample=7).
    The trial has one continuous key per row. Each long row has three sections.
 4. Dry fit first. To keep the shields and rear strip from walking out
    sideways, tack the flat margins at the open ends with thin transfer
@@ -74,8 +75,9 @@ and release layer.
 Try the 46 mm strip first. Fold at the two thin bands, keeping the thick
 pads flat. Seat the loop over both ears of the button. Nudge the front
 shield up without touching the bar. The loop should hold. Now catch the
-sloped underside of the bar and peel outward. Guide the shields up. Keep
-your supporting thumb on the low wall and off the moving flap.
+sloped underside of the bar and peel outward. Guide the shields up.
+The bar stops just 0.8 mm above the base. Lift the case to reach it.
+Keep your supporting thumb on the low wall and off the moving flap.
 
 Stop for a binding key, migrating shield, tearing, whitening, a button that
 slips free or a loop that needs a fingernail. Leave it closed overnight.

@@ -13,6 +13,10 @@ on 45° flanks. Both shields and the casing have one closed end. A dry fit
 has about 0.28 mm normal clearance on the sloping faces. Long TPU tracks
 can drag. Do not force the sheet into a buckle.
 
+The first short pull bar put the thumb on the outside of its radius.
+The new bar reaches down to the base so you can hook a thumb under it.
+That costs 4.6 mm of depth. Check the grip on the narrow trial.
+
 ## What to inspect
 
 - The [button](button.svg) grows forward on a ramp. Look for an even

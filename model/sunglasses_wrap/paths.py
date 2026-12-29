@@ -23,7 +23,7 @@ def profile(path):
         assert settings['wall_generator']=='classic' and settings['ironing_flow']=='50%'
         assert settings['filament_max_volumetric_speed']==['9']
         if name == 'loop_trial':
-            artwork(root, HERE, [('pull', (0., -162.), (0., -151.), (0., 8.)),
+            artwork(root, HERE, [('pull', (0., -171.), (0., -151.), (0., 13.)),
                                  ('loop', (5., -146.), (13., -146.), (0., 2.)),
                                  ('key', (0., -15.), (0., -1.), (0., 5.))])
         else:
@@ -31,7 +31,7 @@ def profile(path):
                                  ('front-band', (0., -118.), (0., -91.), (0., 3.)),
                                  ('rib', (0., -44.), (0., -32.), (0., 5.)),
                                  ('floor', (0., 46.), (0., 58.), (0., 2.4)),
-                                 ('wall', (0., 11.), (0., 16.), (8., 16.))])
+                                 ('wall', (0., 8.), (0., 13.), (8., 16.))])
     else:
         raise ValueError(name)
 

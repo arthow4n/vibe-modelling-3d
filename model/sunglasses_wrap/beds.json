@@ -77,15 +77,15 @@
   },
   {
     "name": "loop_trial",
-    "step_sha256": "d10ec84ee31bcbe47d759e47c4465eb73b47b29b802121eaac793b986a7276d9",
-    "stl_sha256": "4ce7d0ac050766c4829623e2f70674521c05c56e75f1ddd63b6d22629cd1e22c",
+    "step_sha256": "2beb2408e08a6330a77a8877df0c15c5ab255b9f151b9d0b7b2c258ccf93e6d5",
+    "stl_sha256": "1d5d9fbc65a5fe96ea4dc7654dd0b29f114a5142e0954b62220cbc15b645d683",
     "solids": 1,
     "enclosed_voids": 2,
-    "triangles": 9434,
-    "step_mm3": 15324.045,
-    "stl_mm3": 15323.8338,
-    "max_coordinate_error_mm": 0.001004,
-    "max_relative_volume_error": 0.00001279,
+    "triangles": 13646,
+    "step_mm3": 18390.4904,
+    "stl_mm3": 18390.1594,
+    "max_coordinate_error_mm": 0.001131,
+    "max_relative_volume_error": 0.00001691,
     "orca": {
       "slicer_version": "2.4.2",
       "placement": "center",
@@ -118,13 +118,13 @@
       "plate_estimates": [
         {
           "plate": 1,
-          "filament_g": 19.9,
-          "normal_time": "3h 5m 25s"
+          "filament_g": 23.66,
+          "normal_time": "3h 32m 35s"
         }
       ],
       "review_required": false,
       "primary_gcode_sha256": {
-        "plate_1.gcode": "a0396cd64d03fe2aa66d6d41a31d11ea77fcf9faab9eefe4f42b1cdb7874bd37"
+        "plate_1.gcode": "1c1f3d325dbe15911da59ae6d3e8d2848412cdc5e9a8b1847e8fa1bd4c137136"
       },
       "notice_count": 0,
       "support_probe": {
@@ -229,14 +229,14 @@
   },
   {
     "name": "wrap_lining",
-    "step_sha256": "3f433bd2f1207113e099834f01dcaeebb0a938ce3de205b914a5b31eaa746d6d",
-    "stl_sha256": "29ea75f7d342eb0037c34a5df7cb4ded9e3f8f1eb1ac0a1b03e9110329434958",
+    "step_sha256": "e51e56639838ff4bc58eb319177f123af7552e27cff91014b4681b3403fe360d",
+    "stl_sha256": "ae34bf26027a5cb53a8349dfffcb759fba7e84da95a03009576ba9e3533a0637",
     "solids": 2,
     "enclosed_voids": 7,
-    "triangles": 53452,
-    "step_mm3": 100079.4637,
-    "stl_mm3": 100078.5186,
-    "max_coordinate_error_mm": 0.000374,
+    "triangles": 57664,
+    "step_mm3": 103145.9091,
+    "stl_mm3": 103144.8442,
+    "max_coordinate_error_mm": 0.000525,
     "max_relative_volume_error": 0.00001075,
     "orca": {
       "slicer_version": "2.4.2",
@@ -270,13 +270,13 @@
       "plate_estimates": [
         {
           "plate": 1,
-          "filament_g": 126.18,
-          "normal_time": "19h 30m 13s"
+          "filament_g": 129.93,
+          "normal_time": "19h 59m 1s"
         }
       ],
       "review_required": false,
       "primary_gcode_sha256": {
-        "plate_1.gcode": "15549fb762527ce72364d8c8480f048e1c4d7654237a2f8536adedf3dbbefb7b"
+        "plate_1.gcode": "66eb4691733b0478f89510bbb3b09f15a36228ecce13a9552d2bc0c120f63d35"
       },
       "notice_count": 0,
       "support_probe": {
