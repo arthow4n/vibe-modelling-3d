@@ -21,6 +21,11 @@ reviews let you turn the parts and follow a mechanism through its motion.
 [Alternative case with a two-thumb latch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open) ·
 [30 g hinge trial and case files](model/sunglasses_shell/README.md#making-the-smaller-hinges)
 
+**Three new Pixel 11 Pro XL grips.** Try a raised hoop, a sliding cam and a two-ended folding arch against the same blind reach from USB. The three rigid trials fit on one Q2C plate. All three still need physical tests.
+[Compare the profiles](model/pixel_three/README.md) ·
+[96 g PETG plate](model/pixel_three/compare.step) ·
+[Assembly and full cases](model/pixel_three/README.md#assemble-the-three-samples)
+
 **Pixel 11 Pro XL case with a flat folding ring.** Slide a finger from the USB end onto a wide plate. The plate tips on a flat support and lifts both legs of the ring. See where the fingertip touches in the cutaway.
 [Fold and turn](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html) ·
 [Reach from the USB end](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pickup&variant=1&at=23) ·
@@ -85,7 +90,7 @@ whole object separately. “No report” means the print outcome is unknown.
 
 | Model and instructions | Test piece | Full design | Result or next step | Files and evidence |
 | --- | --- | --- | --- | --- |
-| [Pixel 11 Pro XL grip comparison](model/pixel_three/README.md) | No sample yet | Design study | The fixed shoulder meets the finger first in 29 of 36 sampled directions on the existing ring. | [First contact and effort](model/pixel_three/notes/start.md) |
+| [Pixel 11 Pro XL grip comparison](model/pixel_three/README.md) | No print reported | No print reported | Bow, Glide and Span share a comparison plate. Each has a matching TPU case. | [Plate](model/pixel_three/compare.step) · [Assembly](model/pixel_three/README.md#assemble-the-three-samples) · [Baseline study](model/pixel_three/notes/start.md) |
 | [Anti-rattle ring for a Biltema U-lock](model/biltema_lock_ring/README.md) | 8.5 mm fit seemed adequate | 8.3 mm untested | Check full engagement and release off the bicycle. The 8.8 mm grip made release difficult. | [8.5 STEP](model/biltema_lock_ring/grip_85.step) [STL](model/biltema_lock_ring/grip_85.stl) · [8.3 STEP](model/biltema_lock_ring/grip_83.step) [STL](model/biltema_lock_ring/grip_83.stl) · [Credits](model/biltema_lock_ring/README.md#attribution) |
 | [Screw-lock connector for a cord and key ring](model/double_ended_connector/README.md) | No separate trial | No print report | Each end is designed to open with four turns of a threaded sleeve. Assembly, effort and load capacity are unverified. | [STEP](model/double_ended_connector/d_barrel_gate.step) [STL](model/double_ended_connector/d_barrel_gate.stl) · [Credits](model/double_ended_connector/README.md#attribution) |
 | [Flexible coiled cord with recessed corners](model/tpu_coil_cord/README.md) | Short coil printed (R9) | Full length deferred | The corners felt less prominent when stretched. Recovery force and fatigue life remain unmeasured. | [STEP](model/tpu_coil_cord/coil_r9_corner_recess.step) [STL](model/tpu_coil_cord/coil_r9_corner_recess.stl) · [Credits](model/tpu_coil_cord/README.md#attribution-and-reproduction) |
