@@ -5,7 +5,7 @@ import {designs} from './objects.mjs'
 import {work,surface} from './contact.mjs'
 import {arch,sequence} from './motion.mjs'
 import {pull} from './pull.mjs'
-import {redirect} from './redirect.mjs'
+import {redirect,rub} from './redirect.mjs'
 
 const point=({x,y,z})=>[x,y,z]
 function before(result,density){
@@ -96,7 +96,7 @@ export function scenarios(type){
   if(type!=='span')return {...both,sweep:{angle:180,recover:true},skim,offset:{offset:5}}
   return {straight:{hook:true},pull:{hook:true,pull:true},low,level,diagonal:{head:22,angle:22},skew:{steer:50},opposite:{steer:-50},
     skim,offset:{offset:2.5,realign:true},drift:{offset:2.5,stop:true},ajar:{start:4},
-    high:both.high,crosswise:both.crosswise,reverse:{angle:180,hook:true},long:{long:true,hook:true}}
+    high:both.high,crosswise:both.crosswise,rub:{angle:90,recover:true,hook:true},reverse:{angle:180,hook:true},long:{long:true,hook:true}}
 }
 
 export function trace(type,opts,density=1){
@@ -109,7 +109,7 @@ export function trace(type,opts,density=1){
     const rows=before(row,density)
     if(opts.recover){
       rows.push({...row,search:true})
-      return redirect(type,rows,density)
+      return type==='span'?rub(rows,density):redirect(type,rows,density)
     }
     return rows.concat([row])
   }

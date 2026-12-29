@@ -47,11 +47,16 @@ export function slices(type,shot,picking){
     lines:tunnel?joint(0,-21.3+usb,true):[]}
   if(!picking)return [axle,tunnel?stud:camCut]
   const at=p.point||[p.x,p.y,p.z]
-  const head=p.steering?Math.atan2(-p.force[0],p.force[1])/rad:p.head||0
+  const head=p.steering&&!p.shear?Math.atan2(-p.force[0],p.force[1])/rad:p.head||0
   const top=Math.max(23,at[2]+9,p.fold>55?37:0)
   const skin={title:p.point?(p.steering?'Side contact while turning':'Through the middle finger contact'):
     'Through the fingertip before contact',box:[-32,-top,66,top+4].join(' '),
     mark:p.point?[0,-at[2]]:null,lines:vertical(parts,at,head,false,true)}
+  if(p.shear){
+    skin.title='Through the pad on the shoulder'
+    return [skin,{title:'From that touch across the swivel',
+      box:'-44 -30 88 40',mark:[-26,-at[2]],lines:vertical(parts,base,angle,true,true)}]
+  }
   if(p.pads){
     if(p.pads.length===1){
       const pad=p.pads[0].point

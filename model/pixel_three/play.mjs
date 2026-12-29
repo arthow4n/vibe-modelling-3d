@@ -1,6 +1,7 @@
 // Sensitivity of the first fraction of motion. All forces are illustrative.
 // A positive value is a work balance, not a way of measuring friction.
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
 import {cam,camLimit,follower,ridge,spanLimit} from '../../docs/objects/three-model.mjs'
 import {stroke} from './starts.mjs'
 
@@ -47,7 +48,21 @@ function end(slide,rise){
   console.log('Glide travel, rise, end angle, tip lift',slide,rise,fmt(lo),fmt(up))
 }
 
-for(const type of ['bow','glide','span'])start(type)
+const data=JSON.parse(fs.readFileSync(new URL('../../docs/objects/three-reaches.json',import.meta.url)))
+for(const type of ['bow','glide','span']){
+  start(type)
+  // How much brake torque would keep the assumed yaw at first lift?
+  // Use each reach's own first contact on the moving part.
+  const arm=type==='bow'?31.5:type==='glide'?30.5:1
+  for(const name of ['straight','diagonal','other','skew','opposite','offset']){
+    const row=data[type][name]
+    if(!row)continue
+    const p=row.poses[row.at]
+    const press=.2*arm/p.drive
+    console.log(type,name,'normal, thrust towards camera, swivel torque',
+      fmt(press),fmt(press*p.force[1]),fmt(press*p.twist))
+  }
+}
 for(const [s,h] of [[3.6,0],[3.6,.4],[3.2,.4],[3.2,.6]])end(s,h)
 
 // Check the matched 1:1 roof and taper at the stud tip

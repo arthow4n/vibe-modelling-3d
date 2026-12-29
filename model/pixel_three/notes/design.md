@@ -41,6 +41,14 @@ can still move inside the opening. The position of its support depends
 on where it bears. Span's sleeve shifts up to 8.05 mm **during** opening.
 Its fully raised position lies directly over the swivel axis.
 
+The actual point touching the finger can be farther out. At the end
+of [the straight reach](../room.mjs) it lies 4.9 mm from the swivel on
+Bow, 5.6 on Glide and 6.0 on Span. As the finger pulls and the hoops
+lean to 105°, the radii grow to 9.6 and 10.2 mm. Span stays near 6 mm.
+A point fixed there would travel twice that distance across the phone
+on a half turn. The finger can slide or change the fold angle, so try
+turning each grip both upright and while pulling sideways.
+
 ## Catching the outside edge
 
 The [reach calculation](../motion.mjs) starts at USB. The camera lies
@@ -151,6 +159,27 @@ Only 0.1 N of drag at 30 mm radius would beat either minimum at 1 N
 input. Span's TPU pads therefore leave 0.12 mm free. Loaded friction
 against the backing can still stop it. A square crosswise start fails.
 
+Shifting the shoulders fore and aft improved the first contact at 90°
+in a shape study. It moved the weak sector around the circle and spoiled
+some easier diagonal starts. The printed shoulders stay symmetric.
+
+[Turn after a crosswise stop](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=span&path=rub&at=38&look=rear)
+shows a deliberate recovery. The hand comes over the shoulder and
+presses the flat on top. [In section](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=span&path=rub&at=38)
+the same point on the visible pad stays on the same material point
+26 mm from the axis. The quarter circle takes 26 mm sideways and 26 mm
+towards the camera. The finger comes off, comes back towards USB and
+tries again. The bar stays folded until the pad reaches it.
+
+Normal pressure alone supplies **zero** turning moment here. The
+[example](../redirect.mjs) assumes the pad sticks. At 1 N down and 0.30 N
+of tangential force it can oppose 7.8 N mm. Even that can be too little.
+If the extra pressure reaches the shield at 26 mm radius, a sliding
+friction coefficient of 0.30 there would consume the entire moment.
+Neither friction coefficient nor the actual pressure distribution is
+known. The example deliberately turns a full 90°. If the sweep falls
+short, the shoulder may block the next stroke.
+
 A reversed hoop can [turn under a sideways sweep](../redirect.mjs).
 The pad hits the fixed slope, lifts, reaches the outside of one leg,
 pushes it around from 180° to 18°, withdraws and tries again. Every
@@ -221,6 +250,26 @@ direction of shear. With assumed ramp friction 0.25, Glide still has
 coefficient and those figures fall to 0.38 and 0.086. The latter would
 take about 2.3 N of input against the same cloth load. None of these
 examples includes swivel, snagging, material deflection or layer steps.
+
+How much drag could keep the grip from turning away? Take the
+[same 0.2 N example](../play.mjs) before friction losses and hold the
+swivel fixed. At first lift the resisting moments required are as follows.
+
+| Moment in N mm | Bow | Glide | Span |
+| --- | ---: | ---: | ---: |
+| Straight | 2.23 | 0.60 | 1.96 |
+| Hand at +22° | 13.52 | 5.53 | 1.96 with the tunnel turned too |
+| Hand at −22° | 8.92 | 2.42 | Untested |
+| Off centre | 3.17 at 5 mm | 1.17 at 5 mm | 4.80 at 2.5 mm |
+
+After steering from −50°, Span needs 2.56 N mm to keep exactly that
+new angle as the sleeve starts up. Yet 1.83 N mm could already stop the
+preceding turn with a 1 N push. A bearing that turns easily can also
+drift during entry. This needn't spoil the catch. It means the tests
+where the angle stays fixed can overstate how well the parts stay aligned.
+The [motion checks](../pickup.mjs) also verify that the push still loads
+Glide's forward stop and favours the near feet on Span under a vertical
+resisting load. Actual friction and any twist of the phone remain unknown.
 
 The 2.15 mm round sections give 0.20 mm nominal radial clearance on
 1.75 mm filament. Allow 0.40 mm hinge rise on Glide and the calculated
@@ -419,12 +468,21 @@ The original used a 1 mm grid. All dimensions below are mm.
 Bow supports a centred 56 mm face in only 23 of the 72 turns. Span's
 smaller disc loses stable support in 12. Shift its 56 mm face 5 mm
 towards USB and four turns need support from moving parts.
-Glide's fixed upper support
-and level carrier straddle the load even with 5 mm offsets each way.
+Glide's fixed upper support and level carrier straddle the load even
+with 5 mm offsets each way.
 The hoop sweep passes within 2.15 mm of the exposed support. A centred
 65 × 100 face overlaps the guard in plan. Its 4.90 mm crest remains
 below the three new contact planes. A rocking face could still strike
 it. A flat face pressing on a partly raised grip might jam a link.
-A warped rest or 0.16 mm of carrier float can change which lands
-actually touch. There is no proof of magnetic attachment, charging,
-thermal behaviour or stability in a vehicle. No magnet is added.
+How much could the disc tilt? The [uneven-height study](../access.mjs)
+keeps the same 56 mm footprint and lowers a rigid plane onto the
+sampled flats under a centre load. On Glide a rest 0.20 mm too high
+gives up to 0.25 mm height difference across the face. Lifting the
+whole swivel 0.16 mm gives 0.33 mm. A hoop 0.20 mm proud gives 0.64 mm,
+worst [turned sideways](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#mount&v=glide&angle=270).
+Lifting Span's arm contacts by 0.20 mm gives up to 0.44 mm. Try tapping
+opposite sides of the disc with the dummy on a table. Real parts
+can rock, flex and settle below the assumed heights.
+
+There is no proof of magnetic attachment, charging, thermal behaviour
+or stability in a vehicle. No magnet is added.

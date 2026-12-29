@@ -2,9 +2,9 @@
 // These are geometric comparisons. No magnetic or charging model.
 import assert from 'node:assert/strict'
 import {designs} from './objects.mjs'
-import {centre,level,types,spanLimit} from '../../docs/objects/three-model.mjs'
+import {centre,joint,level,types,spanLimit} from '../../docs/objects/three-model.mjs'
 import {lenses,frame} from '../../docs/objects/pixel-lens.mjs'
-import {crown,gauges,seats,standoff} from '../../docs/objects/three-seating.mjs'
+import {crown,gauges,inside,land,seats,standoff,support} from '../../docs/objects/three-seating.mjs'
 
 const mm=x=>+x.toFixed(2)
 
@@ -67,6 +67,51 @@ function bearing(kit){
   }
 }
 
+// If one set of flats is proud, lower the plane of a centrally
+// loaded 56 mm disc as far as the support points allow. A tilted
+// seat touches an edge of one hull and a point on the other.
+// The footprint is held fixed for this small-angle approximation.
+function slope(high,low,step){
+  const disc=gauges[0]
+  const upper=support([...high],disc),lower=support([...low],disc)
+  if(upper.margin>0||!high.length)return 0
+  let best=Infinity,tilt
+  for(const row of [upper.hull,lower.hull])for(let i=0;i<row.length;i++){
+    const [x,y]=row.at(i-1),[u,v]=row[i]
+    const normal=([a,b])=>((y-v)*a+(u-x)*b)/Math.hypot(u-x,v-y)
+    const h=Math.min(...high.map(normal)),l=Math.min(...low.map(normal))
+    if(!(l<0&&h>0))continue
+    const rise=step/(h-l),height=-l*rise
+    if(height>=best)continue
+    best=height
+    tilt=rise
+  }
+  assert(Number.isFinite(tilt))
+  return tilt
+}
+
+function uneven({fixed,local,type}){
+  if(type==='bow')return // Already unstable in many nominal orientations.
+  const z=level(type),under=p=>inside(gauges[0],p)
+  const rest=fixed.rest?land(fixed.rest,z).filter(under):[]
+  const carrier=land(local.hub,z)
+  const grip=Object.entries(local).flatMap(([k,m])=>k==='hub'?[]:land(m,z))
+  const rows=[]
+  for(let angle=0;angle<360;angle+=5){
+    const pose=joint(type,{angle},'hub')
+    const a=carrier.map(pose).filter(under),b=grip.map(pose).filter(under)
+    const slopes=[slope(b,a.concat(rest),.20)]
+    if(rest.length)slopes.push(slope(rest,a.concat(b),.20),slope(a.concat(b),rest,.16))
+    rows.push(slopes)
+  }
+  for(const [i,name] of ['moving +0.20','rest +0.20','whole swivel +0.16'].entries()){
+    if(i>=rows[0].length)continue
+    const diff=rows.map(r=>56*r[i])
+    console.log(type,name,'peak edge height difference',mm(Math.max(...diff)),
+      'at',5*diff.indexOf(Math.max(...diff)),'degrees')
+  }
+}
+
 function sight(kit){
   const poses=kit.type==='span'?
     [[0,0],[4,0],[8,0],[12,0],[spanLimit,0],[spanLimit,8],[spanLimit,spanLimit],[0,spanLimit]]
@@ -109,5 +154,6 @@ for(const type of process.argv.slice(2).length?process.argv.slice(2):types){
   const kit=designs[type]
   bulk(kit)
   bearing(kit)
+  uneven(kit)
   sight(kit)
 }

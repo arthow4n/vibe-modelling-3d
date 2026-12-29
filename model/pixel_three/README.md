@@ -49,6 +49,11 @@ with [a 2.5 mm sideways correction](https://arthow4n.github.io/vibe-modelling-3d
 Once through, [curl under the sleeve](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=span&at=76)
 and look at the feet. One pair can back out.
 
+A straight stroke [stops on the shoulder](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=span&path=crosswise)
+when Span lies across the phone. [Press on top and turn](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=span&path=rub&at=38&look=rear)
+shows one possible recovery. It depends on skin friction and space for
+a second stroke.
+
 Try pulling towards USB with the same hand. Follow the [middle finger](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=glide&path=pull),
 then [the neighbours](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=glide&path=pull&at=69)
 and [the case edges](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=glide&path=pull&at=80&look=tips).
@@ -187,6 +192,12 @@ feels secure. As you reverse direction, does the finger stay through?
 Note when you need the other fingers of that hand and whether they
 can get to the sides before the sample clears the pocket. The rigid
 frames turn without the soft brake pads found in the complete cases.
+
+On diagonal starts, try once with the dummy free and once with the frame
+steadied on a table. Watch which moves first, the loop, the swivel or the
+whole dummy. If only the swivel moves, try holding its rim still for one
+stroke on the table. Use this to diagnose drag. Count only the blind,
+one-handed attempts as retrieval tests.
 
 Then try turning the backed sample, reaching across it and
 holding it for a photo. Feel for pinching, pressure on the finger, drag

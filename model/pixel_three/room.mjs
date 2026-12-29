@@ -3,7 +3,7 @@
 import fs from 'node:fs'
 import {transverse} from '../../docs/objects/sections.mjs'
 import {map} from '../../docs/objects/pocket-use.mjs'
-import {ridge} from '../../docs/objects/three-model.mjs'
+import {centre,ridge} from '../../docs/objects/three-model.mjs'
 import {surface} from './contact.mjs'
 
 const read=new URL('../../docs/objects/three-reaches.json',import.meta.url)
@@ -21,7 +21,10 @@ function room(p){
     Math.min(...skin.points.map(([,x,z])=>z))+10]
 }
 for(const [type,paths] of Object.entries(reaches)){
-  for(const name of ['straight','low','level','diagonal','long','sweep']){
+  const radius=({point:[x,y]})=>Math.hypot(x,y-centre(type)[1])
+  console.log(type,'contact radius from the swivel after entry and on pulling, mm',
+    fmt([radius(paths.straight.poses.at(-1)),radius(paths.pull.poses.at(-1))]))
+  for(const name of ['straight','low','level','diagonal','long','sweep','rub']){
     const row=paths[name]
     if(!row)continue
     const {at,poses}=row

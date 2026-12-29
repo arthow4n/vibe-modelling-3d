@@ -14,7 +14,7 @@ const contactLabels={
   skim:'Finger 0.6 mm higher',offset:'Hand 5 mm to the right'}
 const spanLabels={diagonal:'Hand and arch at 22°',skew:'Shoulder at +50° · turns',
   opposite:'Shoulder at −50° · turns',reverse:'Reversed · opens',long:'Extra space · full travel',
-  offset:'2.5 mm right · recentre',drift:'2.5 mm right · blocked'}
+  rub:'Across 90° · turn and retry',offset:'2.5 mm right · recentre',drift:'2.5 mm right · blocked'}
 const namesForHold={right:'Adjust · right hand',left:'Adjust · left hand',brace:'Four fingers braced',edge:'Index on sloping edge'}
 export const blocked=(v,path)=>path==='high'||path==='crosswise'||path==='reverse'&&v!=='span'||path==='level'&&v!=='bow'
 export function menu(page,v,data){
@@ -33,6 +33,9 @@ export function controls(page,v,path,data){
   if(picking(page)){
     const {at,poses}=data[v][path],end=poses.length-1
     const buttons=[['Start',0]]
+    if(path==='rub')buttons.push(['Miss',poses.findIndex(p=>p.contact)],
+      ['Press',poses.findIndex(p=>p.shear)],['Turn',poses.findIndex(p=>p.shear&&p.angle<=45)],
+      ['Lift off',poses.findLastIndex(p=>p.shear)+1])
     if(path==='sweep')buttons.push(['Miss',14],['Turn',37],['Side',57],['Reach again',82])
     if((path==='skew'||path==='opposite')&&span)buttons.push(['Turn',poses.findIndex(p=>p.steering)])
     if(at===end)buttons.push(['Stop',at])
@@ -47,7 +50,7 @@ export function controls(page,v,path,data){
     }
     const views=page==='pickup'?{close:'Close',rear:'Back',side:'Edge',whole:'Whole hand'}:{}
     if(page==='pickup'&&path==='pull')views.tips='Fingertips'
-    return {start:path==='pull'?poses.findIndex(p=>p.pads):at,slider:'Reach',step:1,end,buttons,views}
+    return {start:path==='pull'?poses.findIndex(p=>p.pads):path==='rub'?poses.findIndex(p=>p.shear):at,slider:'Reach',step:1,end,buttons,views}
   }
   if(page==='compare')return {start:0,turn,buttons:[['Folded',0],['Part open',32],['Deployed',100]],views:{rear:'Rear faces',side:'Profiles'}}
   if(page==='hold')return {start:0,buttons:[],...(['right','left'].includes(path)?{
@@ -76,6 +79,18 @@ function pickupText({v,at,path},p,touch){
   const pathName=(span?spanLabels[path]:null)||contactLabels[path]
   const caution='The skin you see supplies the contact. The pose and direction are chosen. The phone stays still. Fabric and pad compression are unknown.'
   if(at<touch){
+    if(p.shear)return ['Press and turn on top',
+      'The same spot on the middle finger follows one spot on the shoulder. Skin friction has to carry the turn. The arch stays down.',
+      'With a 1 N press and 0.30 N tangential push at 26 mm, the most this can turn against is 7.8 N mm. A damp pad or tight bearing can slip or stall.']
+    if(path==='rub'&&p.contact)return ['A crosswise stop',
+      'The finger meets the shoulder. A straight push here gives the sleeve no lift.',
+      'This second attempt uses the top of the shoulder. It needs space to turn and come back.']
+    if(path==='rub'&&p.angle===0)return ['Let go and reach again',
+      'The hand comes back towards USB to enter the lane. The quarter turn took 26 mm of sideways movement at the contact.',
+      'The example assumes the swivel stays there when released. A shorter sweep can still leave the shoulder in the way.']
+    if(path==='rub'&&p.open!==undefined)return ['Reach onto the shoulder',
+      'The sleeve is out of reach from this side. Bring the pad onto the broad flat above the obstruction.',
+      'Turning the grip this way takes a separate stroke. Try the ordinary crosswise start to see where it stops.']
     if(p.steering)return ['Turn on contact',span?
       'The pad presses the angled shoulder. The resulting torque turns the tunnel nearer to USB. The bar is still down.':
       'The pad presses the outside of a leg. It turns the carrier while holding the loop shut. The hand stays pointed towards the camera.',
@@ -156,7 +171,7 @@ export function guide(s,shot,data){
   if(picking(page)){
     const r=data[v][path]
     ;[title,text,note]=pickupText(s,p,r.at)
-    read=(at+1)+' / '+r.poses.length+' · '+size(v,p)
+    read=(at+1)+' / '+r.poses.length+' · '+(p.steering?'Swivel '+Math.round(p.angle)+'°':size(v,p))
     if(page==='cut')hint=p.pads?'Orange circles mark contacts · Both cuts use the visible hand':p.block?'Two contacts · The lower cut looks across the phone':p.point?'Orange ring marks the touch · Sections in mm':'Between contacts · Sections in mm'
   }else if(page==='case'||page==='joint'){
     if(page==='case'){

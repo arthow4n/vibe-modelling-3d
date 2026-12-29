@@ -3,16 +3,16 @@
 // through the bow or advances a mechanism on an independent animation.
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-import {types} from '../../docs/objects/three-model.mjs'
+import {camLimit,rad,turn,types} from '../../docs/objects/three-model.mjs'
 import {reaching} from '../../docs/objects/three-hand.mjs'
 import {check} from './audit.mjs'
-import {surface,target} from './contact.mjs'
+import {surface,target,work} from './contact.mjs'
 import {scenarios,trace} from './traces.mjs'
 
 function validate(type,name,opts,density){
   const rows=trace(type,opts,density)
   const at=rows.findIndex(r=>r.hit&&!r.steering&&!r.search)
-  let worst=0,least=Infinity,minTurn=Infinity
+  let worst=0,least=Infinity,minTurn=Infinity,forward=Infinity
   const poses=rows.map(({state,hit,drive,twist,steering,search},i)=>{
     const label=type+' '+name+' '+i
     if(i){
@@ -31,7 +31,7 @@ function validate(type,name,opts,density){
     const key=hit&&(hit.key??target(type))
     // Check the joint-dependent skin on each distinct posture.
     // Other headings reproduce the same skeleton rotated as a whole.
-    const anatomy=name==='sweep'||['straight','skew','low','long','pull'].includes(name)&&(i===0||i>=at)
+    const anatomy=name==='sweep'||name==='rub'||['straight','skew','low','long','pull'].includes(name)&&(i===0||i>=at)
     if(!opts.long&&name!=='sweep'){
       const bottom=Math.min(...surface(state).points.map(p=>p[2]))
       assert(bottom>=-10,label+' beyond the plane of the screen lip at '+bottom)
@@ -43,6 +43,18 @@ function validate(type,name,opts,density){
       else if(steering)minTurn=Math.min(minTurn,Math.abs(twist))
       else if(!opts.stalled){
         assert(i>=at)
+        // The finger must load the assumed stop, not pull away from it.
+        // On Span a positive longitudinal component favours the near
+        // feet over the far pair under an opposing load at the apex.
+        if(type!=='bow'){
+          const {angle=0,head=0}=state
+          const sign=type==='span'&&Math.cos((angle-head)*rad)<0?-1:1
+          const push=sign*turn(hit.force,-angle)[1]
+          assert(push>0,label+' reverse thrust')
+          forward=Math.min(forward,push)
+        }
+        if(type==='glide'&&Math.abs(state.fold-camLimit)<.00001)
+          assert(work(type,state,hit).direct>0,label+' stuck at the slide stop')
         if(!opts.hook||!state.curl){
           assert(drive>0,label+' insufficient opening moment')
           least=Math.min(least,drive)
@@ -53,7 +65,7 @@ function validate(type,name,opts,density){
   })
   const num=x=>Number.isFinite(x)?+x.toFixed(5):'-'
   console.log(type,name,rows.length,'positions, first',at,'max gap',num(worst),
-    'first, least drive',num(rows[at].drive),num(least),'min steering moment',num(minTurn))
+    'first, least drive',num(rows[at].drive),num(least),'min steering moment',num(minTurn),'least forward thrust',num(forward))
   return {at,poses}
 }
 const args=process.argv.slice(2)
