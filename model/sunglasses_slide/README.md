@@ -7,6 +7,9 @@ the far edge towards you until both sides seat.
 
 ![Closed case and the same roof pushed back over the rear stops. The frame is an example.](notes/slide.webp)
 
+[**Build it from four loose parts**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-slide-52f583a6fcf2.html#play=all)
+· [**Inspect the tips at the first ramp**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-slide-52f583a6fcf2.html#view=feed&sample=11&inside=1)
+
 **Try the [short runners](runner_trial.step) first** if you want to open
 the case without lifting or putting down a lid. The [printed E](../sunglasses_shell/README.md)
 already works. This alternative has no hinge or separate release, but needs
@@ -62,6 +65,15 @@ and release layer.
    on the full roof.
 
 ### Line and load the full case
+
+The [assembly guide](assembly_guide.py) checks the two soft parts first.
+Both paths clear at ten positions each. Of 43 positions feeding the lined
+roof, 24 show rigid interference between the well and roof. The legs have
+to spread at three places. Inspect the [entry](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-slide-52f583a6fcf2.html#view=feed&sample=11&inside=1),
+[open stop](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-slide-52f583a6fcf2.html#view=feed&sample=20&inside=1)
+and [closing bump](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-slide-52f583a6fcf2.html#view=feed&sample=37&inside=1).
+Playback continues assuming the legs can bend. [Dropping it straight on](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-slide-52f583a6fcf2.html#view=feed-trial&sample=24&inside=1)
+blocks the long hooks. Lead from the rear.
 
 Dry fit first. Seat the wide side of the cup against the flared front.
 Centre the pad in the roof pocket with its rounded edge facing the glasses.
