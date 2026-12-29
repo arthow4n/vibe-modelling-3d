@@ -46,6 +46,8 @@ For a new or changed hand review use the [checked scene and recording
 comparison](examples/fit/motion.md#publish-a-hand-review). Run
 `./execute.py examples/fit/check.py model/example/action.mjs --write`
 and inspect the paired frames before staging the report with the sources.
+The browser must exercise each public action and match its painted
+geometry to the study. Extend that check for new controls.
 
 For **every new model**, [show first assembly](cad_inspection/README.md#assembly-from-loose-parts)
 from the actual loose parts through each installation in order to the

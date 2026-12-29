@@ -149,8 +149,11 @@ as the interactive view. Keep the test outside the viewer.
   hand origin and the largest independent joint change allowed between
   **adjacent samples**. Choose these for the scale of the action. Subdivide
   near narrow clearances. These limits say nothing about speed.
-- In `exercise(action)`, call `const tick = action(spec)` once per
-  ownership interval. Call `tick({at,parts,hands})` in order through its
+- Give each motion a local navigation link in `nav` or `.product`.
+  Use its fragment as `spec.route`, e.g. `#wrap&view=open`. Match
+  `start` and `end` to the visible integer slider. In `exercise(action)`
+  call `const tick = action(spec)` once per route. Describe changes of
+  ownership within the route. Call `tick({at,parts,hands})` through its
   entire range. For `support` use `{object,level}` on a counter or
   `{object,actor,pads,opposition}` for a bracing hand. Both the stationary
   base and the reaction contacts are tested afresh. Set `followers` to
@@ -181,12 +184,22 @@ as the interactive view. Keep the test outside the viewer.
   and unresolved phases in the text. Do not imply an exact match when
   the person operated a different object.
 
-Run from the root, replacing the example object name.
+Use Node with Playwright and Chromium as for the sketch checks. Set
+`CHROMIUM_PATH` for a custom executable. Run from the root, replacing
+the example object name.
 
 ```sh
 ./execute.py examples/fit/check.py model/example/action.mjs --write
 ./execute.py examples/fit/check.py model/example/action.mjs
 ```
+
+The [browser check](controls.mjs) walks the local review in Chromium.
+It operates each slider, compares the parts actually painted by the
+viewer at **every** setting with the offline parts (including shifts,
+faces and points rounded to 0.0001 mm) and tests the view switches,
+jumps and start of playback. A missing action, shortened range or
+substituted grip fails. For a different control or viewer, extend
+the walk and [test the failure](../../tests/controls.test.mjs) first.
 
 The [runner](review.mjs) renders those steps from the checked parts. The
 [replay](check.py) runs the native arm and reports coordination flags for
@@ -199,10 +212,10 @@ Stage the sources, evidence and `docs/checks/<page>.json` together.
 `node docs/build-index.mjs --check` and the Pages build [verify the Git
 blob IDs](../../docs/interaction-proof.mjs). The sparse build never runs
 model code. This catches stale comparisons, including a changed pose,
-mesh, reference crop, notes or verifier. It relies on local module
-imports and the declared asset list. It cannot discover an undisclosed
-network asset, an unrelated custom renderer or a motion omitted from
-the adapter. Review those against the public controls.
+mesh, reference crop, notes or verifier. The walk covers the standard
+viewer and observed local assets. Check for other entry points, custom
+gestures or external inputs yourself. It cannot verify the appearance
+of the rendered pixels or tell whether a real person would choose a grip.
 
 Older pages with unchanged hand sources have frozen entries, **no
 new validation**. Migrate a page when changing its interactions and

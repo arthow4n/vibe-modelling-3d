@@ -2,10 +2,11 @@
   "page": "docs/reviews/sunglasses-carry.html",
   "adapter": "model/sunglasses_slide/action.mjs",
   "assets": [
-    "docs/objects/sunglasses-wrap.json",
+    "docs/objects/sunglasses-e.json",
     "docs/objects/sunglasses-slide.json",
-    "model/sunglasses_wrap/observe.py",
-    "model/sunglasses_wrap/notes/recordings/sources.json"
+    "docs/objects/sunglasses-wrap.json",
+    "model/sunglasses_wrap/notes/recordings/sources.json",
+    "model/sunglasses_wrap/observe.py"
   ],
   "records": [
     "model/sunglasses_wrap/notes/comparison.md",
@@ -52,6 +53,56 @@
   "step": {
     "degrees": 12,
     "mm": 26
+  },
+  "controls": {
+    "wrap open": {
+      "route": "#wrap&view=open",
+      "start": 0,
+      "end": 100,
+      "digest": "cfe63b71288bfe958d813d6e94230907cc59460c2ab7673afbcb5bb2c2a5af92"
+    },
+    "wrap take": {
+      "route": "#wrap&view=take",
+      "start": 0,
+      "end": 100,
+      "digest": "78b3668bc392de58ae2eb5dc084bfacb85e6f61741e799f5bada5df35851433a"
+    },
+    "wrap return": {
+      "route": "#wrap&view=return",
+      "start": 0,
+      "end": 100,
+      "digest": "d0404ddedc6803352383db5744812d39f520e6fb576736ef1f7b20c84648a4b3"
+    },
+    "wrap close": {
+      "route": "#wrap&view=close",
+      "start": 0,
+      "end": 100,
+      "digest": "484982ea2ddd1dcfa444ecdbac84bbde663e83fe9d8843c2e5b01b68d341d3b7"
+    },
+    "slide open": {
+      "route": "#slide&view=open",
+      "start": 0,
+      "end": 100,
+      "digest": "34c96ec230d289969b7676dc6e43257f01ddbfa8a8975ad9305f3d36f4964a6f"
+    },
+    "slide take": {
+      "route": "#slide&view=take",
+      "start": 0,
+      "end": 100,
+      "digest": "799a3c634cfa33b24b0ce5d2534a6d301d7def6ecf9922e62d8e22290b11f625"
+    },
+    "slide return": {
+      "route": "#slide&view=return",
+      "start": 0,
+      "end": 100,
+      "digest": "23d210d775a472525a16ac8952dce783b3c9c1993280e8e2d82e1e17634183d3"
+    },
+    "slide close": {
+      "route": "#slide&view=close",
+      "start": 0,
+      "end": 100,
+      "digest": "0e228585e1fbfa6e6e70d503eba9a3c6b23f7572bd6ada33403a85272922c425"
+    }
   },
   "results": {
     "wrap open": {
@@ -676,14 +727,16 @@
     }
   },
   "blobs": {
-    "docs/interaction-proof.mjs": "a6e11af8823e0c624d2e6043dc9399c093d20da0",
+    "cad_inspection/read-sketch.mjs": "8ab96762d82597d092f435ca9c1f80378a5057a2",
+    "docs/interaction-proof.mjs": "59ec88db1422ae35c6f8b5d1c2146b20548eabf6",
     "docs/objects/myoarm.mjs": "29889bf534af5354a1b5fdb7702f143f9e5be0fc",
     "docs/objects/myohand.mjs": "ddb4f63436bb7967a13cd120ee227d0817ca420f",
-    "docs/objects/orbit.mjs": "eaef62c3bfef51f04fa00ab2f05c042246ab3f97",
+    "docs/objects/orbit.mjs": "5384db76a8c741f9e756d9da622540e38970d810",
     "docs/objects/palm.mjs": "0593c3f724bc9c674661c82fd12ecf1c4a7cfade",
     "docs/objects/shades.mjs": "3f7786e61705d45b2c144f1d9c6f856813fd23eb",
     "docs/objects/solids.mjs": "8346d7e8e746299ffc8b2255d9f55da78ed0eef0",
     "docs/objects/sunglasses-carry.mjs": "27d0b9ee99454d9270723ca2c28bfe54d1b169dd",
+    "docs/objects/sunglasses-e.json": "17e3f61525a73f144f186f8c6a5f1ed49ed35cf2",
     "docs/objects/sunglasses-grips.mjs": "1c776e7b506e63861f0e9f4d6b75b7b129103b4e",
     "docs/objects/sunglasses-motion.mjs": "504033690d0e1253ec4ba619348f03f995924636",
     "docs/objects/sunglasses-reaches.mjs": "87373e570b49d044cc96303f3eab92300c55f5a2",
@@ -692,6 +745,7 @@
     "docs/objects/sunglasses-wrap.json": "6305fddeaf64d83669aa10833fbd008d0a51e1b6",
     "docs/objects/view-link.mjs": "c5a0bd3e03d7837753c47b35d491431a7a784173",
     "docs/objects/webxr-hand.mjs": "a82bf141942c73992397d19211de999a01033b9c",
+    "docs/portable-review.mjs": "aff41372e66e1ec9f42beea86ddf15e7c3a6e548",
     "docs/reviews/sunglasses-carry.html": "535a38e06a2cb539b66bffd653c07e13bbc29ac0",
     "docs/sketch/editor.mjs": "55555399e5ebc01dc417f7b836daff0681b15803",
     "docs/sketch/ink.mjs": "d8f1d08739f267b8d3444d48fc0365108d647e47",
@@ -707,13 +761,14 @@
     "examples/fit/comparison.mjs": "6b0de55eaa5b9468f61dc70c2e94ddf533ac8dcf",
     "examples/fit/comparison.py": "25ef24bece6294cbda2958f3e605afda469f0d63",
     "examples/fit/contact.mjs": "4c944875d6ccf88dee506ef962a3314b7e067f7e",
+    "examples/fit/controls.mjs": "4c1915078ff3d77f2a35e231510f17a3e3fbf796",
     "examples/fit/coordination.json": "ef73ab2c5c83b52a488bb8d21c8380508cff0d4b",
     "examples/fit/coordination.py": "f2c132ee05b033688e8e3be5728faef345f56c7d",
     "examples/fit/hand-clearance.mjs": "76de9c48a7205ababbff146165f4869c390892b7",
-    "examples/fit/review.mjs": "8daa632399b0419c4d50a23d91b986ae3740710a",
+    "examples/fit/review.mjs": "c781a88604e19c07d611887ce0088038c9fa21de",
     "examples/fit/scene.mjs": "1f32a0207d743080cfba5a6f19f77e08e8e2a330",
     "examples/fit/trace.mjs": "4f4eea39cfc253c412940ca584963fa4acb5f213",
-    "model/sunglasses_slide/action.mjs": "b3c3b5ee9fc9738a6e3e119103891e6e9b491d15",
+    "model/sunglasses_slide/action.mjs": "35e272efe14b494dcd37f0d9bed922da54862bd5",
     "model/sunglasses_slide/comparisons.mjs": "daa618d8bb02fd412e7960c41d2b90bbbad48e08",
     "model/sunglasses_slide/interfaces.mjs": "2f9d1a42473dd92b6a49c536237f250f19672ab3",
     "model/sunglasses_wrap/notes/comparison.md": "0d3d5dd0e5456ab9d31bb15d94f7961aec67f559",

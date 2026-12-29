@@ -4,6 +4,11 @@ import {unit,cross,dot,subtract} from './solids.mjs'
 // network fetch is needed after the modules load. Depth is in millimetres.
 const prepared = new WeakMap()
 
+// The offline review opens the real controls and reads the geometry that
+// reached the canvas. A requested pose may never have made it to a paint.
+const paints = new WeakMap()
+export function lastPaint(canvas) { return paints.get(canvas) }
+
 // A slider can replace a posed mesh on every input. Keep the three
 // coordinates and the three vertex indices together without flattening
 // a second large JS array or allocating vectors for every triangle.
@@ -159,6 +164,7 @@ function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
     if (canvas.width!==width) canvas.width=width
     if (canvas.height!==height) canvas.height=height
     context.putImageData(pixels(width,height,[azimuth,tilt,zoom],hit),0,0)
+    paints.set(canvas,{parts})
     poster.hidden=true
     onDraw?.()
   }

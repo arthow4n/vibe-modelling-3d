@@ -37,7 +37,8 @@ export function rules(kind,step,m){
     pads:[contact('thumb',([x,y,z],n)=>x<0&&y<=(slide?-51:-41)&&z<32&&n[1]>.9,1,.4,.26),
           contact('index',([,y],n)=>y>41&&n[1]<-.9,3,.8,.26)]
   }
-  const spec={label:kind+' '+step,actor:'Right hand',start:0,end:100,neighbourGap:.26,support:hold}
+  const spec={label:kind+' '+step,route:'#'+kind+'&view='+step,
+    actor:'Right hand',start:0,end:100,neighbourGap:.26,support:hold}
   if(step==='take'||step==='return')return {...spec,
     acquire:step==='take'?40:0,release:step==='take'?100:60,
     object:'rim',reference:world(rested(),'rim'),travelError:.01,opposition:-.9,

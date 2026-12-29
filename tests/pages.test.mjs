@@ -96,7 +96,14 @@ test('Pages requires a fresh staged report for a new hand review, even in a spar
   const blobs=Object.fromEntries(run('git','ls-files','-s').toString().trim().split('\n')
     .map(line=>line.split(/[\t ]/)).map(([,id,,file])=>[file,id]))
   const results={fold:{poses:12,moves:5,native:{poses:24,bodyGap:14},views:[{file:image}]}}
-  write(report,JSON.stringify({page,adapter,assets:[mesh],records,results,blobs}))
+  const proofData={page,adapter,assets:[mesh],records,results,blobs}
+  const fold={route:'#fold',start:-2,end:9,digest:'f'.repeat(64)}
+  for(const controls of [undefined,{fold:{...fold,end:8}},{missing:fold}]){
+    write(report,JSON.stringify({...proofData,controls}))
+    run('git','add',report)
+    assert.throws(()=>build('--check'),/public control coverage/)
+  }
+  write(report,JSON.stringify({...proofData,controls:{fold}}))
   run('git','add',report)
   build('--check')
   for(const file of [grip,mesh,adapter,proof,image,records[2],'examples/fit/arm.py']){

@@ -9,13 +9,13 @@ const proof = /^docs\/checks\/[^/]+\.json$/
 const legacy = {
   // Existing proposals, frozen at 39a4c57. These entries make no claim
   // about hand quality. Remove an entry on migration. Never add a new one.
-  'dental-cup':'8e8f671335d8c8dc3712ae7f8111e72c30e91cbc1a75d3180be6f5ccf106eb50',
-  'dental-packing':'3f026900ebe6c2e49217caa0503f0de6866978c6db8744b0440296f9009917cd',
-  'pixel-grip':'6aafa9816f0b90b36ddeecdcd7e99d5d1e25ff6ea4b7efaf41eb76c338cd5b7d',
-  'pixel-pocket':'1f5c6860d4bef67c339dd19d54d6f17d153878a3c79cdf51e3cbcc53ba687d14',
-  'pixel-three':'ba92c7e651823f67fe3a66b2a0f4d36cc0ad8c3d95ee7cc0902ee13a9955d690',
-  'sink-kit':'6ac66f97c4e8351610343da74975a3480cb3387cc0ffe15ded2de5465477800f',
-  'sunglasses-shell':'128e5e2539f99d9273f2654173bce5f3b13ba1119a378bc66881fdf705067a63',
+  'dental-cup':'93c8e017a6da460a17025c1a92cb4676259b08f34a9f896120c854882e629277',
+  'dental-packing':'9b221504df1e8845247ffade564b2b504f0d582bf192a292073656f7b21bf8f0',
+  'pixel-grip':'d233dbe180f54c69078e95e3ca988df76ede46c78e4dc4fea5eeb2c4ea96d6dd',
+  'pixel-pocket':'eadacca1f0380eddc74a49b257c6880e3bd72b552ccdf34428573fd6068524fc',
+  'pixel-three':'980912ffc78a0cb958af959694d99309804a7259d1252bdf0df93503544d1858',
+  'sink-kit':'32df1514ef7af19768c6ce8a0db3e5613ae9ac195d8cd3e6e9a84bcc5c045cc0',
+  'sunglasses-shell':'7aaeab562acec37456d5a658be13cb8994e9135a7e7bf9a923c6e3aab84bf98e',
 }
 
 export function stagedFiles() {
@@ -36,17 +36,20 @@ export function modules(file,read,found=new Set()) {
   const text = read(file)
   if(!text.includes('.mjs')&&!text.includes('.js'))return found
   for(const [,url] of text.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*|<script\b[^>]*?\bsrc\s*=\s*)['"]([^'"]+\.m?js)(?:[?#][^'"]*)?['"]/g)){
-    if(/^(?:[a-z]+:|\/)/i.test(url))continue
+    // Only literal local paths. portable-review also contains a regexp
+    // matching import syntax, which is not itself a dependency.
+    if(!/^[\w.][\w./-]*$/.test(url))continue
     modules(path.join(path.dirname(file),url),read,found)
   }
   return found
 }
 
-// Private pose and mechanism sources in the old pages. Shared display
-// helpers and UI copy are outside this one-time migration boundary.
+// Pin the old controls as well as their private pose and mechanism
+// sources. Shared display helpers remain outside this migration boundary.
 export function legacyKey(files,index) {
-  const parts=[...files].filter(f=>!hand.test(f)&&f.endsWith('.mjs')&&
-    !/(?:-ui|\/orbit|\/view-link|\/solids|\/sections)\.mjs$/.test(f))
+  const parts=[...files].filter(f=>f.endsWith('.html')||
+    !hand.test(f)&&f.startsWith('docs/objects/')&&f.endsWith('.mjs')&&
+    !/(?:\/orbit|\/view-link|\/solids|\/sections)\.mjs$/.test(f))
   const ids=parts.sort().map(f=>[f,index.get(f)])
   return createHash('sha256').update(JSON.stringify(ids)).digest('hex')
 }
@@ -87,12 +90,19 @@ export function checkActions(reviews) {
       if(legacy[path.basename(page,'.html')]===legacyKey(files,index))continue
       throw Error(page+' needs an interaction check. See examples/fit/motion.md')
     }
-    const {adapter,results,blobs,records}=report
+    const {adapter,results,blobs,records,controls}=report
     const rerun='Run ./execute.py examples/fit/check.py '+adapter+' --write and stage the results'
     if(!records?.some(f=>f.endsWith('.md'))||!records.some(f=>f.endsWith('.webp'))||
        !Object.keys(results).length||!Object.values(results).every(r=>
          r.moves>0&&r.poses>r.moves&&r.native?.poses>=r.poses&&r.native.bodyGap>=0&&r.views?.length))
       throw Error('Incomplete interaction evidence for '+page+'. '+rerun)
+    if(!controls||Object.keys(controls).length!==Object.keys(results).length||
+      new Set(Object.values(controls).map(c=>c.route)).size!==Object.keys(results).length||
+      !Object.entries(results).every(([label,r])=>{
+        const c=controls[label]
+        return c?.route.startsWith('#')&&Number.isInteger(c.start)&&Number.isInteger(c.end)&&
+          c.end-c.start+1===r.poses&&/^[a-f0-9]{64}$/.test(c.digest)
+      }))throw Error('Missing public control coverage for '+page+'. '+rerun)
     const required=inputs(report,staged,{sparse:true})
     for(const f of new Set([...required,...Object.keys(blobs)])){
       if(!index.has(f)||index.get(f)!==blobs?.[f])

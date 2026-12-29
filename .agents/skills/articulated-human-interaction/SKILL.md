@@ -40,7 +40,9 @@ A disagreement with a physical report or a visibly broken action reopens
 the grip even when every numerical check is green.
 
 For a Pages hand review use the [publication check](../../../examples/fit/motion.md#publish-a-hand-review).
-Specify the controls before fitting. The offline runner takes the actual
+Specify the controls before fitting. Exercise each public route in the
+browser check. Keep its painted surfaces and full slider range in
+agreement with the study, including any new controls. The runner takes the actual
 parts from each displayed step and supplies the clearance, contact, native
 replay and comparison renders. Stage the adapter, data, annotated record,
 views and report together. A changed pose or recording invalidates the

@@ -7,6 +7,7 @@ import {inputs} from '../../docs/interaction-proof.mjs'
 import {study} from './scene.mjs'
 import {windows} from './trace.mjs'
 import {snapshot} from './comparison.mjs'
+import {bindControls,browserFrames} from './controls.mjs'
 
 const source=file=>readFileSync(file,'utf8')
 
@@ -34,7 +35,7 @@ export function compare({record,source:url,rights,views},read=source){
   return files
 }
 
-export function evaluate({page,assets,comparisons,exercise,step},adapter,read=source){
+export function evaluate({page,assets,comparisons,exercise,step},adapter,read=source,publicView){
   if(!/^docs\/reviews\/[\w-]+\.html$/.test(page)||!Array.isArray(assets)||
      !comparisons.length||!(step?.degrees>0&&step.mm>0))
     throw Error('Name the review, data, comparisons and maximum sample increments')
@@ -48,10 +49,13 @@ export function evaluate({page,assets,comparisons,exercise,step},adapter,read=so
       captures.set(file,{label,at,view,link:{record:group.record,at,file,reference,frame}})
     }
   }
-  const report={page,adapter,assets,records:[...records].sort(),step}
+  const controls=publicView&&bindControls(publicView.routes)
+  const report={page,adapter,assets:[...new Set([...assets,...(publicView?.assets??[])])].sort(),
+    records:[...records].sort(),step}
   const files=inputs(report,read)
   const run=study(),pictures={}
   function action(spec){
+    const checkPaint=controls?.action(spec)
     const views=[...captures.values()].filter(c=>c.label===spec.label)
     for(const [i,span] of windows(spec).entries()){
       if(!views.some(c=>c.at>=span.acquire&&c.at<=span.release))
@@ -61,6 +65,7 @@ export function evaluate({page,assets,comparisons,exercise,step},adapter,read=so
     }
     const tick=run.action(spec)
     return sample=>{
+      checkPaint?.(sample)
       const checked=tick(sample)
       for(const {at,view,link} of views)if(sample.at===at)
         pictures[link.file]=snapshot(sample.parts,view)
@@ -68,6 +73,7 @@ export function evaluate({page,assets,comparisons,exercise,step},adapter,read=so
     }
   }
   exercise(action)
+  if(controls)report.controls=controls.finish()
   const {results,limbs}=run.finish()
   for(const [file,{label,link}] of captures){
     if(!pictures[file])throw Error('Missing comparison pose '+file)
@@ -81,5 +87,6 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const adapter=process.argv[2]
   if(!/^model\/[\w-]+\/action\.mjs$/.test(adapter))throw Error('Specify model/name/action.mjs')
   const {review}=await import(pathToFileURL(adapter))
-  process.stdout.write(JSON.stringify(evaluate(review,adapter)))
+  const controls=await browserFrames(review.page)
+  process.stdout.write(JSON.stringify(evaluate(review,adapter,source,controls)))
 }
