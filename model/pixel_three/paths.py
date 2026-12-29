@@ -76,6 +76,17 @@ def window(layers,label,x,y,width,length,lo,hi):
             return "none"
         return f"{d:.3f} at Z {s[4]:g} ({s[-1]})"
     print(label,"longest gap",fmt(longest),"least chain start margin",fmt(least))
+    if label=="Glide slot":
+        # The next infill can sit beside a bridge without the infill
+        # centreline itself being on top of the preceding bead.
+        line = longest[1]
+        a,b,c,d,z,w,_ = line
+        lower = [s for s in layers[round(z-.2,2)] if nearby(s,1)]
+        wider = [(x,y,u,v,h,t+w,k) for x,y,u,v,h,t,k in lower]
+        print("Slot witness", (a,b,c,d), "width", w,
+              "longest interval missing even partial overlap",
+              round(clear_span(line,wider),3),
+              "start margin",round(start_margin(a,b,lower),3))
 
 
 def pin(layers,name,x,y,h):

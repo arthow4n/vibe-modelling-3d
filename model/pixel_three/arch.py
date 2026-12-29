@@ -8,7 +8,7 @@ import cadquery as cq
 from model.pixel_three import casework as c
 
 SEAT = c.LARGE
-TOP = 7.45
+TOP = 7.75
 EYE = 2.35
 TOE = c.FILM+EYE
 AXIS = TOP-EYE
@@ -80,14 +80,18 @@ def move(obj, name, usb, camera):
 
 
 def base():
-    # Inside a level guard the pad can reach either side of the folding bar.
+    # Reach either side of the folding bar. The smooth sheet on the
+    # glass side also backs the full middle-finger lane.
     disk = c.flange(SEAT).union(c.disc(SEAT.land, c.FILM+.6, TOP))
     path = (cq.Workplane("YZ",origin=(-LANE+SHOE,0,0))
-            .polyline([(-35,3.55),(-32,3.55),(-26,DECK),(26,DECK),
+            .polyline([(-35,3.55),(-32,3.55),(-24.6,-.1),(24.6,-.1),
                        (32,3.55),(35,3.55),(35,10),(-35,10)])
             .close().extrude(2*(LANE-SHOE)))
     path = path.edges('|X').filter(lambda e: e.Center().z<1).fillet(5)
-    disk = disk.cut(path)
+    floor = c.rounded(19.2,-28,28,-1,DECK+.1,4)
+    disk = disk.cut(c.block(-LANE+SHOE,LANE-SHOE,-26,26,DECK,10))
+    disk = disk.cut(path.intersect(c.block(-12,12,-40,40,DECK,11)))
+    disk = disk.cut(path.intersect(floor))
     # Insert each eye from the back before threading the shared pin.
     # An open floor puts each rounded foot on the stationary cover sheet.
     relief = c.block(LANE-SHOE,EDGE+SHOE,-24.4,24.4,DECK,10)
@@ -114,18 +118,38 @@ def base():
         # A low retaining wall on the opposite side of the track.
         far = c.block(OUTSIDE-SHOE if sign>0 else LANE-SHOE,
                       EDGE+SHOE if sign>0 else INSIDE+SHOE,
-                      *extent(MIN-STUD,24.9),DECK-.1,TOP)
+                      *extent(MIN-STUD,24.9),DECK-.1,TOP if sign>0 else 3.55)
         disk = disk.union(pair(far).intersect(c.disc(SEAT.land,0,TOP+1)))
         disk = disk.cut(pair(slot.union(cut)))
     # The other rail face resists splay. The phone never serves as a rail.
-    fence = c.block(9.85,LANE-SHOE+.1,3.55,24.9,DECK-.1,4.48)
+    fence = c.block(9.85,LANE-SHOE+.1,3.55,24.9,DECK-.1,3.55)
     fence = fence.edges('|Z').fillet(.77).edges('>Z').fillet(.66)
     disk = disk.union(fence.union(fence.mirror('YZ')))
-    stop = c.block(9.2,LANE-SHOE,-2.25,2.25,DECK-.1,AXIS-EYE)
+    stop = c.block(9.65,LANE-SHOE,-2.25,2.25,DECK-.1,AXIS-EYE)
     disk = disk.union(stop.union(stop.mirror('YZ')))
-    ledge = c.block(12.05,14.85,-.85,.85,DECK-.1,2.63)
+    ledge = c.block(12.05,14.85,-.85,.85,DECK-.1,AXIS-EYE-.13)
     disk = disk.union(ledge.union(ledge.mirror('YZ')))
     for s in (-1, 1):
         slot = c.block(21.3,23.5,-3.6,3.6,3.1,10)
         disk = disk.cut(slot if s>0 else slot.mirror('YZ'))
-    return disk
+    # Ramp down the unused shoulders to reduce weight and snagging.
+    for s in (-1,1):
+        taper = (cq.Workplane("XZ",origin=(0,35,0))
+                 .polyline([(s*25.55,TOP),(s*30.4,3.55),(s*35,3.55),(s*35,10),(s*25.55,10)])
+                 .close().extrude(70))
+        taper = taper.edges('|Y').filter(lambda e: .01>abs(e.Center().z-3.55) and
+                                         abs(e.Center().x)<32).fillet(2)
+        disk = disk.cut(taper)
+    # Blend the entrance out towards the rail stops.
+    for side in (-1,1):
+        chute = (cq.Workplane("YZ",origin=(-33,0,0))
+                 .polyline([(side*25.55,TOP),(side*30.0,3.55),(side*36,3.55),(side*36,10),(side*25.55,10)])
+                 .close().extrude(66))
+        chute = chute.edges('|X').filter(lambda e: .01>abs(e.Center().z-3.55) and
+                                         abs(e.Center().y)<31).fillet(2)
+        disk = disk.cut(chute)
+    envelope = (cq.Workplane("XZ").polyline([(0,0),(33,0),(33,3.55),
+                (32.25,3.55),(29.1,TOP),(0,TOP)]).close()
+                .revolve(360,(0,0),(0,1)))
+    # The taper only trims the visible neck.
+    return disk.intersect(envelope.union(c.disc(SEAT.flange+1,-1,1.94)))

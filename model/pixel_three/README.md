@@ -26,7 +26,7 @@ Use the bed layouts below for printing.
 ## Start with one plate
 
 [compare.step](compare.step) carries **18 PETG parts** including three
-rigid test frames. The QIDI Q2C estimate is **96.3 g and 2 h 53 min**.
+rigid test frames. The QIDI Q2C estimate is **92.65 g and 2 h 49 min**.
 Keep the supplied layout together as a single object with multiple parts.
 The [STL](compare.stl) carries the same layout. Use the 270 × 270 mm bed,
 0.4 mm nozzle, 0.20 mm layers, four walls, 100% infill and supports off.
@@ -62,8 +62,9 @@ test frames away from the phone.
 
 ### 2 · Glide
 
-1. Face the two ramps towards you. Place the rounded followers at the low
-   ends of the ramps. The fixed centre pad comes through the opening.
+1. Run the scrap filament along the full length of both slots. Clear
+   strands under the roofs. Face the two ramps towards you. Place the
+   rounded followers at the low ends. The fixed pad rises through the loop.
 2. With the loop closed, thread the second 42 mm pin at the end of the slots
    closest to you. Centre it. Push the whole loop away from you. Both heels
    should climb together. The axle can slide 3.6 mm. Check that folding back
@@ -89,6 +90,7 @@ test frames away from the phone.
    and the links. Let it cool. The pin must stay captive and the sleeve
    must turn. Reject a cracked, loose or fused joint.
 5. Check both pairs of feet slide to the ends with the sheet in place.
+   The sheet closes the middle of the disc and forms the finger lane.
    Keep the sheet behind the hub when handling it. The feet can exit from
    behind with the sheet removed.
 

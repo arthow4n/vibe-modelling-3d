@@ -2,15 +2,15 @@
   "scope": "OrcaSlicer PETG estimates and auto-support diagnostics. TPU geometry exported only. No physical report.",
   "jobs": {
     "compare": {
-      "step_sha256": "0ae51259c7a10053e04fc19c0098e533d162c3db1379ed0f094c95ee760d05e3",
-      "stl_sha256": "fc72f5e1327ed1e6840ba7e3d3dc1cc6ced6a99318a12501a8768fbd19e188b6",
+      "step_sha256": "6499628c321e8b5ee12b3e83b95ba4747a52b5b67f6fce32bdf13319ac39965b",
+      "stl_sha256": "ad52ef5a8cb9c80de599f5d47ccbcaaa037c2301621ce39ea0297ea7c8ca726e",
       "slicer_version": "2.4.2",
       "placement": "preserve",
       "plate_estimates": [
         {
           "plate": 1,
-          "filament_g": 96.29,
-          "normal_time": "2h 53m 14s"
+          "filament_g": 92.65,
+          "normal_time": "2h 49m 9s"
         }
       ],
       "support_probe": {
@@ -31,7 +31,7 @@
       },
       "log_notices": [],
       "primary_gcode_sha256": {
-        "plate_1.gcode": "9ff5362be92c07682c67bcf8ece2f1cf21fa82dd910aa0caef75d95f6321c594"
+        "plate_1.gcode": "143d3a3aa2bdd1016ae6cad4242ef508320d753468e8c4d863ac902486eeb4d4"
       }
     },
     "bow_trial": {
@@ -60,15 +60,15 @@
       }
     },
     "glide_trial": {
-      "step_sha256": "edb9fe5a4813eba303fcd9244c9856313757defe258910f48aa3bddb40e2bdd7",
-      "stl_sha256": "7d57bc8a320d11d388d5e984bbf5442ffa86a72a8b77757a1d260acf78463eff",
+      "step_sha256": "79a8a50ce2f9a1208580636fc8b5c4fea5558e8c89f26c896b28b751976485ae",
+      "stl_sha256": "48ec12cd28b11bb9f9861d697724e43da8e92c4a839744e26986e28a6b746cdb",
       "slicer_version": "2.4.2",
       "placement": "center",
       "plate_estimates": [
         {
           "plate": 1,
-          "filament_g": 36.87,
-          "normal_time": "1h 4m 31s"
+          "filament_g": 35.92,
+          "normal_time": "1h 3m 6s"
         }
       ],
       "support_probe": {
@@ -89,19 +89,19 @@
       },
       "log_notices": [],
       "primary_gcode_sha256": {
-        "plate_1.gcode": "b9bf351159a59b74ad7e1014bb5d2a8b2554c1867236e193d04f87056a76e1e9"
+        "plate_1.gcode": "21038f0ea73089554fb712377182192cd26a90bb19f7012a9956417d78b725ce"
       }
     },
     "span_trial": {
-      "step_sha256": "1f624718833af9c330752a2de780a54719c75e2b40e76f95500502859fba818e",
-      "stl_sha256": "70663b6133ddd5fbada547b8fa4c36f3beee4277f70287a7a00104030ae77715",
+      "step_sha256": "083de45becdf0331a3a2cefaad6edf732d3124cd7514ce0ab94714d0763032c8",
+      "stl_sha256": "dccf434633328553fc629ba33ec56631f35eb32180383e1adb872f95ca1027cd",
       "slicer_version": "2.4.2",
       "placement": "center",
       "plate_estimates": [
         {
           "plate": 1,
-          "filament_g": 31.57,
-          "normal_time": "1h 2m 51s"
+          "filament_g": 28.91,
+          "normal_time": "59m 58s"
         }
       ],
       "support_probe": {
@@ -122,7 +122,7 @@
       },
       "log_notices": [],
       "primary_gcode_sha256": {
-        "plate_1.gcode": "daaeaa1d4e4ed46398db3b98fd6925b90a3a701f6740d317cd0344666e99c7d2"
+        "plate_1.gcode": "97f64fed87665a116ab1ac85959fe1956d18a91d1b976479455a35489f1fbc53"
       }
     },
     "bow": {
@@ -151,15 +151,15 @@
       }
     },
     "glide": {
-      "step_sha256": "4503753619912392c324c61c0664652074a72b58bc57af6235e3c1c754a9fb03",
-      "stl_sha256": "b7085926b7cc391a1646c7e8501291b9e32c03353df59c11bbeeba3644651921",
+      "step_sha256": "316000448c4139c177548f8b3fb212f044a17b587d6b2a1b8918f3c38ba3614b",
+      "stl_sha256": "0bdc052592d394796e0ea979910405a9b7d5777d5c0bdfe27c8e7276d63f936e",
       "slicer_version": "2.4.2",
       "placement": "center",
       "plate_estimates": [
         {
           "plate": 1,
-          "filament_g": 16.11,
-          "normal_time": "31m 44s"
+          "filament_g": 14.28,
+          "normal_time": "29m 20s"
         }
       ],
       "support_probe": {
@@ -180,19 +180,19 @@
       },
       "log_notices": [],
       "primary_gcode_sha256": {
-        "plate_1.gcode": "bf7358922757a3a36a479f52dac0cd305780a1c0885067a14e562605d836c33f"
+        "plate_1.gcode": "295b7fd62b1eb5c3f40a3c75a39c89b9f1d9ea0b1dc1184e4065615527944387"
       }
     },
     "span": {
-      "step_sha256": "5d07b49c42c119200d9eae45095ec9a19f9b167936de6ada9d3b603de8dd3fa8",
-      "stl_sha256": "980066200e8917db6a8ff6102b78256bc1a5d94b360335c091617e18d2cf3a5b",
+      "step_sha256": "ff90c71aa2e1a0a982f578bea0a5fec9d109c74e0a0fc8915200f81f555a1041",
+      "stl_sha256": "4ea20cec751aae1af4951f999550131e4f94064fc4c2d5f4d3bbdeedb3aab303",
       "slicer_version": "2.4.2",
       "placement": "center",
       "plate_estimates": [
         {
           "plate": 1,
-          "filament_g": 17.98,
-          "normal_time": "40m 18s"
+          "filament_g": 15.32,
+          "normal_time": "37m 25s"
         }
       ],
       "support_probe": {
@@ -213,7 +213,7 @@
       },
       "log_notices": [],
       "primary_gcode_sha256": {
-        "plate_1.gcode": "73c9d076de479f60fd174a96f0d350215e1fcb19c186bf1e0171423119705c6a"
+        "plate_1.gcode": "77cb01f86eed39bb4336848395c3c48ace2c5bfae15d9413411288f3b4176cf4"
       }
     },
     "bow_case": {
@@ -221,8 +221,8 @@
       "stl_sha256": "f55c531108660a0490c15be60d31ac179fc0bce581df2d0a4aa44a477b116dc4"
     },
     "glide_case": {
-      "step_sha256": "7f0f32eb5b0859eae1595366f6c283f050ef6c19c30126dd956a20cdfcf9dee9",
-      "stl_sha256": "e3a3d7a6f9cf31f0a597f48a4b6eba59c5b52bf7744d739a803241a87446a371"
+      "step_sha256": "45168b54f1fa3a0fbb21a306f42487a6ffb1109abead45ce18e419ffa25441b0",
+      "stl_sha256": "ba576a4b2107b164fc5e54c336f39b7dfe241246a0725e4224ba931c3e52c1ce"
     },
     "span_case": {
       "step_sha256": "3060f9c5afe46f3630d548ca270fe4cc9d14b74fe5b5ddfe2faedbe838a4004c",

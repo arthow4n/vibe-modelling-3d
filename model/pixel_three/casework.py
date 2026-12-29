@@ -100,16 +100,16 @@ def mask(seat, *, rigid):
 
 def bridge(seat, *, tool=False):
     """Fixed shoulder towards the camera. Seat the wide foot from inside."""
-    y = 22 - seat.y
+    y = 21.25 - seat.y
     fit = .27 if tool else 0
     z = BACK - 1.12 if tool else 0
     end = BACK + 1 if tool else .94
-    k = (rounded(49+2*fit, y-7.75-fit, y+7.75+fit, z, end, 7.65+fit))
+    k = (rounded(38+2*fit, y-6.75-fit, y+6.75+fit, z, end, 6.65+fit))
     foot = k if tool else k.edges('<Z').chamfer(.22)
-    crest = rounded(45+2*fit, y-5.75-fit, y+5.75+fit, -1 if tool else .73,
-                    BACK+1 if tool else seat.rest, 5.65+fit)
+    crest = rounded(34+2*fit, y-4.75-fit, y+4.75+fit, -1 if tool else .73,
+                    BACK+1 if tool else seat.rest, 4.65+fit)
     if not tool:
-        crest = crest.edges('>Z').fillet(1.33)
+        crest = crest.edges('>Z').fillet(1.15)
     return foot.union(crest)
 
 

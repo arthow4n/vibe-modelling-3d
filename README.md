@@ -21,9 +21,9 @@ reviews let you turn the parts and follow a mechanism through its motion.
 [Alternative case with a two-thumb latch](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-shell.html#open) ·
 [30 g hinge trial and case files](model/sunglasses_shell/README.md#making-the-smaller-hinges)
 
-**Three new Pixel 11 Pro XL grips.** Try a raised hoop, a sliding cam and a two-ended folding arch against the same blind reach from USB. The three rigid trials fit on one Q2C plate. All three still need physical tests.
+**Three new Pixel 11 Pro XL grips.** Try a raised hoop, a sliding cam and a two-ended folding arch against the same blind reach from USB. Span now has a deeper finger lane. Glide has smaller support pads for a flat accessory. The three rigid trials fit on one Q2C plate and still need physical tests.
 [Compare the profiles](model/pixel_three/README.md) ·
-[96 g PETG plate](model/pixel_three/compare.step) ·
+[93 g PETG plate](model/pixel_three/compare.step) ·
 [Assembly and full cases](model/pixel_three/README.md#assemble-the-three-samples)
 
 **Pixel 11 Pro XL case with a flat folding ring.** Slide a finger from the USB end onto a wide plate. The plate tips on a flat support and lifts both legs of the ring. See where the fingertip touches in the cutaway.

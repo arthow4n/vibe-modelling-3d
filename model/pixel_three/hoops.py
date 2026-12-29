@@ -159,6 +159,13 @@ def hub(model):
         tool = slot(model)
     else:
         tool = c.bore(h, HEIGHT, upside_down=False)
+    if model.slide:
+        # Keep the shoulder over the slots. Thin the crown towards the rear.
+        slope = (cq.Workplane("YZ",origin=(-24,0,0))
+              .polyline([(11.8,top),(19.8,3.54),(24,3.54),(24,8),(11.8,8)])
+              .close().extrude(48))
+        slope = slope.edges("|X").filter(lambda e: abs(e.Center().y-19.8)<.01).fillet(3)
+        solid = solid.cut(slope)
     return solid.edges(">Z").chamfer(.31).cut(tool)
 
 

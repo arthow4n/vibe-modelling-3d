@@ -17,13 +17,13 @@ filament pins and any failed parts. There is no physical print report.
 
 | PETG job | Estimate | Filament | Separate automatic tree test |
 | --- | ---: | ---: | --- |
-| [All three trials](../compare.step) | 2 h 53 min 14 s | 96.29 g | Glide slots and Span sleeve |
+| [All three trials](../compare.step) | 2 h 49 min 09 s | 92.65 g | Glide slots and Span sleeve |
 | [Bow trial](../bow_trial.step) | 50 min 04 s | 27.89 g | None |
-| [Glide trial](../glide_trial.step) | 1 h 04 min 31 s | 36.87 g | Support requested |
-| [Span trial](../span_trial.step) | 1 h 02 min 51 s | 31.57 g | Support requested |
+| [Glide trial](../glide_trial.step) | 1 h 03 min 06 s | 35.92 g | Support requested |
+| [Span trial](../span_trial.step) | 59 min 58 s | 28.91 g | Support requested |
 | [Bow grip](../bow.step) | 23 min 43 s | 10.95 g | None |
-| [Glide grip](../glide.step) | 31 min 44 s | 16.11 g | Support requested |
-| [Span grip](../span.step) | 40 min 18 s | 17.98 g | Support requested |
+| [Glide grip](../glide.step) | 29 min 20 s | 14.28 g | Support requested |
+| [Span grip](../span.step) | 37 min 25 s | 15.32 g | Support requested |
 
 ## Where to look before threading the pins
 
@@ -47,13 +47,14 @@ specific reason to try them bare.
   interval in the checked rail regions is 1.57 mm. A side fence resists
   spreading. Remove strings in the tracks and underneath. Check the
   small studs for weak layer bonds before assembly.
-- **Glide slots.** A flat roof carries the sliding axle. At the two
-  cheeks, the longest unbacked centreline intervals reach 5.39 and
-  5.41 mm in solid infill at Z 4.2. The preceding bridges can sag. Some
-  chains start with their centres as much as 0.14 mm outside the previous
-  footprints, still within half a nominal 0.42 mm bead. This is the first
-  sliding fit to check. Thread a scrap pin and traverse both slots. If a
-  roof droops into the travel, stop and inspect before forcing it.
+- **Glide slots.** Both roofs bridge about 3.94 mm at Z 4.0. On one side
+  the next layer runs alongside that bridge. Its centreline lies outside
+  the preceding beads for 6.63 mm. The 0.42 mm strand starts 0.12 mm
+  inside the preceding footprint and its full width gives at least partial
+  overlap the whole way. Some shorter chains at Z 3.6 start with their
+  centres as much as 0.14 mm outside the previous footprints. Any sag or
+  curl here can block the slide. Thread a scrap pin and traverse both
+  slots. Stop and inspect if it catches.
 - **Clearance.** The narrowest radial margins against nominal layer
   rectangles were 0.11 mm on the long bores and 0.10 mm at the ends of
   the slides for round 1.75 mm stock. Excess first-layer spread, seams and
@@ -77,8 +78,8 @@ come out from the inside.
 The normal back is 3.40 mm thick. A 1.40 mm flange sits between the
 shield and a 1.44 mm TPU shoulder, with 0.16 mm nominal axial clearance.
 The radial overlap before edge rounding is 5.36 mm for Bow and Glide,
-4.01 mm for Span. Pull-out strength is unknown. A heeled pull can peel up one sector of the TPU even
-with the phone installed. The case has three relieved drag pads with
+4.01 mm for Span. Pull-out strength is unknown. An angled pull can peel up one sector of
+the TPU even with the phone installed. The case has three relieved drag pads with
 0.10 mm radial interference. The PETG test frames omit that interference.
 Expect the rigid trials to turn more easily. Test actual drag again
 after heat, pocket time and repeated turning in TPU.
