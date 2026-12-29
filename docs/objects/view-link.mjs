@@ -1,6 +1,7 @@
 // Share a product state, optional camera and surface point. Keep these
 // details in the fragment so the workshop needs no server or account.
 import {viewer} from './orbit.mjs'
+import {usePlayer} from './use-player.mjs'
 
 const $=id=>document.getElementById(id)
 function vector(value,limit=1e4) {
@@ -58,18 +59,22 @@ export function markedView(onMove) {
   return {...view,setMark:set,cancelMark,marker:()=>pin.hidden?null:marker}
 }
 
-export function linkView({name,fragment,caption,reset,ready}) {
+export function linkView({name,fragment,caption:describe,reset,ready,usage}) {
   const canvas=document.querySelector('canvas'),poster=$('poster')
   const msg=$('message'),manual=$('manual')
   let adjusted=false
   const view=markedView(()=>{adjusted=true})
+  const player=usage&&usePlayer({source:usage,view,link:hash,adjusted:()=>adjusted})
+  const caption=()=>player?.caption()||describe()
   function show(scene,params,keep=false) {
+    player?.leave()
     const eye=vector(params?.get('eye'))
     const camera=eye&&Math.abs(eye[1])<=1.571&&eye[2]>=.6&&eye[2]<=3?eye:null
     const point=vector(params?.get('mark'))
     view.setMark(scene&&point&&camera?{point}:null)
     canvas.hidden=$('tools').hidden=!scene
     adjusted=Boolean(keep||camera)
+    if(player?.update(fragment(),scene&&params,camera))return
     if(!scene){
       poster.hidden=true
       return
@@ -78,7 +83,7 @@ export function linkView({name,fragment,caption,reset,ready}) {
     view.show(scene,{keepAngle:keep,camera})
   }
   function hash(detail=false){
-    const [page,params]=fragment()
+    const [page,params]=player?.fragment()||fragment()
     if(detail&&!canvas.hidden){
       const eye=view.camera()
       if(eye)params.set('eye',eye.join(','))
@@ -113,7 +118,8 @@ export function linkView({name,fragment,caption,reset,ready}) {
   function zoom(factor){adjusted=true;view.magnify(factor)}
   $('minus').onclick=()=>zoom(1/1.26)
   $('plus').onclick=()=>zoom(1.26)
-  $('reset').onclick=reset
-  canvas.addEventListener('keydown',e=>{if(e.key==='Home')reset();else if(e.key.startsWith('Arrow'))adjusted=true})
+  const home=()=>{if(player?.active()){adjusted=false;view.reset()}else reset()}
+  $('reset').onclick=home
+  canvas.addEventListener('keydown',e=>{if(e.key==='Home')home();else if(e.key.startsWith('Arrow'))adjusted=true})
   return {show,replace,hasCamera:()=>adjusted}
 }

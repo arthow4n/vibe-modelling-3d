@@ -1,5 +1,6 @@
 import {linkView} from './view-link.mjs'
-import {handling,display} from './dental-handling.mjs'
+import {loadModel} from './use-model.mjs'
+import {display} from './dental-handling.mjs'
 
 const $=id=>document.getElementById(id)
 const motion=(legend,start,stops)=>({legend,start,stops})
@@ -75,14 +76,12 @@ const cases={
 const builds=new Map()
 async function model(name){
   if(!builds.has(name)){
-    const response=await fetch(new URL('./dental-'+name+'.json',import.meta.url))
-    if(!response.ok)throw Error('Missing viewing mesh')
-    builds.set(name,handling(name,await response.json()))
+    builds.set(name,await loadModel('dental-'+name))
   }
   return builds.get(name)
 }
 
-let family,key,value,reverse,build,action,pending,route=0
+let family,key,value,reverse,source,action,pending,route=0
 function caption(){
   return [cases[family].name,action[1],action[4]&&$('position').value,reverse&&'Other side'].filter(Boolean).join(' · ')
 }
@@ -93,7 +92,7 @@ function fragment(){
   return [family,q]
 }
 function show(params,keep=false){
-  const pose=build(key,value)
+  const pose=source.build(key,value)
   $('travel').value=value
   $('position').value=pose.text
   $('rear').setAttribute('aria-pressed',String(reverse))
@@ -110,7 +109,7 @@ function reset(){
   show()
   view.replace()
 }
-const view=linkView({name:'Dental travel cases',caption,fragment,reset,ready:()=>pending})
+const view=linkView({usage:()=>source,name:'Dental travel cases',caption,fragment,reset,ready:()=>pending})
 $('rear').onclick=()=>{
   reverse=!reverse
   show()
@@ -157,7 +156,7 @@ async function load(){
   if(stamp!==route)return
   family=target
   key=Object.hasOwn(spec.steps,params.get('do'))?params.get('do'):Object.keys(spec.steps)[0]
-  build=next
+  source=next
   action=spec.steps[key]
   for(const id of ['pods','wrap']){
     $('compare-'+id).href='#'+id

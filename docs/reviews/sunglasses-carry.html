@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; media-src blob:; img-src 'self'">
 <link rel="icon" href="../workshop.svg">
 <title>Two ways to carry sunglasses</title>
 <meta name="description" content="Push the roof back or unwrap the front. Try both motions, lift the glasses out and compare each closed case with the printed one.">
@@ -12,7 +12,7 @@
 #cases,.stroke,.modes,.build {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 #cases {margin:0 0 17px}
 #cases a,.build a {padding:9px 13px;border:1px solid var(--line);border-radius:11px;text-decoration:none;font-size:.92rem;font-weight:650;text-align:center}
-#cases a[aria-current],.build a:first-child,#run {background:var(--ink);color:white;border-color:var(--ink)}
+#cases a[aria-current],#run {background:var(--ink);color:white;border-color:var(--ink)}
 #cases a:hover,.build a:hover {border-color:var(--accent)}
 #cases a[href="#slide"][aria-current] {background:#315c6b}
 #cases a[href="#wrap"][aria-current] {background:#644d6b}
@@ -78,6 +78,7 @@ figcaption {font-size:.9rem;max-width:65ch;padding-left:0}
 </style>
 <noscript><style>#cases{display:none}</style></noscript>
 <script type="module" src="../objects/sunglasses-carry.mjs"></script>
+<link rel="stylesheet" href="../objects/use.css">
 </head>
 <body>
 <header>
@@ -114,6 +115,7 @@ figcaption {font-size:.9rem;max-width:65ch;padding-left:0}
     <input id="manual" hidden readonly aria-label="Link to this view">
   </div>
   <div class="guide">
+    <div id="useTools" hidden><a data-assembly id="assembly" href="sunglasses-slide-52f583a6fcf2.html#play=all">Play assembly</a></div>
     <nav id="steps" aria-label="Use the case" hidden>
       <a href="#slide">Closed</a><a href="#slide&amp;view=open">Open</a><a href="#slide&amp;view=loaded">Loaded</a>
       <a href="#slide&amp;view=take">Lift out</a><a href="#slide&amp;view=empty">Empty</a>
@@ -137,7 +139,6 @@ figcaption {font-size:.9rem;max-width:65ch;padding-left:0}
       <p class="note" id="note">Start with the short runner trial. Check the first release and whether the roof stays on both rails.</p>
     </div>
     <nav aria-label="Assembly" id="build" class="build" hidden>
-      <a id="assembly" href="sunglasses-slide-52f583a6fcf2.html#play=all">Play assembly</a>
       <a id="inspect" href="sunglasses-slide-52f583a6fcf2.html#view=feed&amp;sample=11&amp;inside=1">Inspect step</a>
       <a id="record" href="#bench">Print guide</a>
     </nav>

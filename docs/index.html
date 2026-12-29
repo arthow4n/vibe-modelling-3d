@@ -52,10 +52,18 @@ small,.result strong{font-size:.88rem;font-weight:650;color:var(--warm)}
 .hero{display:block;position:relative;aspect-ratio:1.7}
 .hero:hover{outline:2px solid var(--teal);outline-offset:3px}
 article img{display:block;width:100%;height:100%;object-fit:contain}
-aside{margin-top:auto}
+@supports(grid-template-rows:subgrid){
+  @media(min-width:761px){
+    #reviews .board{row-gap:8px}
+    #reviews article{display:grid;grid-template-rows:subgrid;grid-row:span 5}
+  }
+}
 .actions{display:flex;gap:0 12px;flex-wrap:wrap}
 .actions a,.open,.files a{display:inline-flex;align-items:center;font-size:.92rem;font-weight:550;min-height:38px;max-width:100%}
 .actions a:first-child{width:100%;font-weight:680}
+.actions a[href$="play=use"]{background:var(--teal);color:white;min-height:44px;padding:8px 13px;border-radius:10px;text-decoration:none}
+.actions a[href$="play=use"]::before{content:"";border:.36em solid transparent;border-left:.58em solid currentColor;margin-right:.17em}
+.actions a[href$="play=use"]:hover{background:#093f39;text-decoration:underline}
 article details{border-top:1px solid var(--line);margin-top:5px}
 .poses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:5px}
 .poses a{font-size:.91rem;text-decoration:none;font-weight:650;text-align:center;padding-bottom:5px}

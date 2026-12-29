@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; media-src blob:; img-src 'self' data:">
 <link rel="icon" href="../workshop.svg">
 <title>Pixel 11 Pro XL case with a detachable rotating finger ring</title>
 <meta name="description" content="See the retired Pixel 11 Pro XL grip. The finger ring swivels independently of the release dial and comes off for ultrawide photos.">
 <link rel="stylesheet" href="../objects/product.css">
 <link rel="stylesheet" href="../objects/pixel.css">
 <script type="module" src="../objects/pixel-ui.mjs"></script>
+<link rel="stylesheet" href="../objects/use.css">
 </head>
 <body>
 <header>
@@ -64,6 +65,7 @@
     <input id="manual" hidden readonly aria-label="Copy this view link manually">
   </div>
   <div class="guide">
+    <div id="useTools" hidden></div>
     <nav id="steps" aria-label="Phone views" hidden>
       <a href="#case">Case</a><a href="#hold">Hold</a><a href="#remove">Remove</a><a href="#camera">Photos</a><a href="#lock">Lock</a>
     </nav>

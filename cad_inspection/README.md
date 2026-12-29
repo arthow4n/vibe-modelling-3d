@@ -206,6 +206,40 @@ setup, stop condition and remaining physical test in the object record.
 For moving joints within a unit or deforming parts, use
 [object-specific poses](#try-a-whole-action) with their own checks.
 
+## Product use
+
+Choose **How to use** beside the model or in its assembly guide. For example,
+[open the sliding case](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&play=use),
+lift out the glasses, return them and close the case. Pick a step to pause
+there. **Play this step** isolates the action. **Inspect step** opens the
+original controls at the same pose. **Back to guide** restores the paused
+guide. Use **Mark**, **Draw** or **Copy for chat** in either view.
+
+**Video** saves the whole guide or a selected step with the guide’s camera
+and instructions. From manual inspection the dialog preselects a matching
+action. Export uses the same [silent MP4 encoder](../docs/objects/mp4.mjs)
+and limits as assembly, with a 2D OffscreenCanvas and WebCodecs H.264.
+
+For a new review, show one ordinary task from start to finish. Include the
+contents, support and release. Separate independent goals when one would
+reset the other. Keep failed attempts and clearance checks in inspection.
+Show known limitations in the guide as well as in the object record.
+
+- For an orbit review, expose the existing scene builder and its native
+  pose parameters through [use-model.mjs](../docs/objects/use-model.mjs).
+  Supply it to `linkView` as `usage`. Follow [the sliding case](../docs/reviews/sunglasses-carry.html)
+  for the shared stage, use controls, assembly link and worker permissions.
+- List the actions in [use-guides.mjs](../docs/objects/use-guides.mjs).
+  Each cue runs the original control up to a named stop over a number of
+  seconds, with a direction and optional camera change. Playback, seeking,
+  shared poses and video all use [one timeline](../docs/objects/use-sequence.mjs).
+- Append `&play=use` to the product fragment. For one step add its ID,
+  e.g. `#slide&play=use&action=take`. **Copy for chat** includes the native
+  pose, time, camera and any mark. A time or reduced motion opens paused.
+  Run `node --test tests/use-*.test.mjs` with Playwright and Chromium.
+  Check the workshop links at desktop and phone widths, reopen a sketch
+  and decode both a single action and a full video.
+
 ## Share a sketch
 
 Start with **Sketch an idea** in the workshop or **Draw** beside a model.
@@ -343,8 +377,8 @@ before using colour to explain the joint.
    you want on the homepage. End with links separated by `·`, including
    the print record. Other reviews stay available below the catalogue.
    An assembly link ending in `#play=all` goes under **All assembly guides**.
-   In the status field, link the use view first, then the matching model
-   instructions labelled **Print files** or **Print 4 parts** with the
+   In the status field, link the manual review first, then **How to use**
+   with `&play=use` when available, and the matching instructions labelled **Print files** or **Print 4 parts** with the
    actual count. The player reuses those links. For a separate trial,
    add a direct playback link with the starting step. The build adds
    the title, status and introduction to the published copy. Keep the

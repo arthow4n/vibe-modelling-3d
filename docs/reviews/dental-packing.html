@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; media-src blob:; img-src 'self' data:">
 <title>How to open two travel cases for an electric toothbrush and toothpaste</title>
 <meta name="description" content="Try each grip on a pair of screw-top pods and a case that opens across the front. Check how to remove the brush with its head attached and a full tube of toothpaste.">
 <link rel="icon" href="../workshop.svg">
@@ -12,8 +12,8 @@
 <style>
 header nav,.watch{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
 header nav a,.watch a{padding:10px 12px;border-radius:10px;font-size:.92rem;font-weight:650;text-decoration:none}
-header [aria-current],.watch a:first-child{color:white;background:var(--accent)}
-header nav a:not([aria-current]),.watch a+a{outline:1px solid var(--line);outline-offset:-1px}
+header [aria-current]{color:white;background:var(--accent)}
+header nav a:not([aria-current]),.watch a{outline:1px solid var(--line);outline-offset:-1px}
 .intro h1{font-size:clamp(2rem,4vw,3.8rem)}
 .watch{margin-top:16px}
 .watch a{padding:9px 10px}
@@ -61,6 +61,7 @@ header nav a:not([aria-current]),.watch a+a{outline:1px solid var(--line);outlin
   .guide nav a{font-size:.76rem}
 }
 </style>
+<link rel="stylesheet" href="../objects/use.css">
 </head>
 <body>
 <header>
@@ -77,11 +78,6 @@ header nav a:not([aria-current]),.watch a+a{outline:1px solid var(--line);outlin
   <div class="intro">
     <h1 id="caseName">Toothbrush travel cases</h1>
     <p id="lead">Keep the head on the electric toothbrush and pack a full tube of toothpaste. <a href="#compare">Compare all three cases</a> or <a href="#trial">find the sample files</a>.</p>
-    <div class="watch" id="watch" hidden>
-      <a id="play" href="dental-pods-a99443e82ae5.html#play=all">Play assembly</a>
-      <a id="inspect" href="dental-pods-a99443e82ae5.html#view=rail-trial&amp;sample=15">Inspect jam</a>
-      <a id="files" href="#trial">Print files</a>
-    </div>
   </div>
   <div class="stage">
     <div class="scene">
@@ -103,6 +99,7 @@ header nav a:not([aria-current]),.watch a+a{outline:1px solid var(--line);outlin
     <input id="manual" hidden readonly aria-label="Copy this view link manually">
   </div>
   <div class="guide">
+    <div id="useTools" hidden><a data-assembly id="play" href="dental-pods-a99443e82ae5.html#play=all">Play assembly</a></div>
     <nav id="steps" aria-label="See an action" hidden></nav>
     <div class="copy">
       <h2 id="heading">Two ways to pack</h2>
@@ -113,6 +110,10 @@ header nav a:not([aria-current]),.watch a+a{outline:1px solid var(--line);outlin
         <div class="actions" id="actions"></div>
       </div>
       <p class="note" id="note">These are unprinted prototypes. The hands illustrate a proposed grip.</p>
+      <div class="watch" id="watch" hidden>
+        <a id="inspect" href="dental-pods-a99443e82ae5.html#view=rail-trial&amp;sample=15">Inspect jam</a>
+        <a id="files" href="#trial">Print files</a>
+      </div>
       <div class="recordline"><a id="record" href="#trial">Trials and print settings</a>
         <a id="trialView" hidden href="dental-pods-a99443e82ae5.html#view=rail&amp;sample=11">Check the top entry</a></div>
     </div>

@@ -1,6 +1,5 @@
 import {linkView} from './view-link.mjs'
-import {unpack} from './solids.mjs'
-import {scenes} from './pixel.mjs'
+import {loadModel} from './use-model.mjs'
 
 const $=id=>document.getElementById(id)
 const tabs=Array.from($('steps').children)
@@ -101,8 +100,8 @@ function describe({key,at,detail,variant,angle,plain},shot){
   }
 }
 
-function start(meshes){
-  const build=scenes(meshes)
+function start(source){
+  const build=source.build
   let state,title
   const hash=()=>{
     const p=new URLSearchParams(),{key,at,detail,variant,angle}=state
@@ -113,7 +112,7 @@ function start(meshes){
     if(angle)p.set('angle',angle)
     return [key,p]
   }
-  const link=linkView({name:'Pixel grip',fragment:hash,caption:()=>title,
+  const link=linkView({usage:()=>source,name:'Pixel grip',fragment:hash,caption:()=>title,
     reset:()=>{draw();link.replace()}})
   function draw(params,keep=false){
     const {at,key,variant,angle,detail}=state,view=pages[key]
@@ -222,10 +221,7 @@ function start(meshes){
   route(true)
 }
 
-fetch(new URL('pixel-grip.json',import.meta.url)).then(r=>{
-  if(!r.ok)throw Error('Missing viewing mesh')
-  return r.json()
-}).then(data=>start(unpack(data))).catch(()=>{
+loadModel('pixel-grip').then(start).catch(()=>{
   for(const id of ['steps','share','controls','tools','finder','section'])$(id).hidden=true
   document.querySelector('canvas').hidden=true
   $('poster').hidden=false

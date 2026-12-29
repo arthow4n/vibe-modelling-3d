@@ -1,7 +1,6 @@
 import {linkView} from './view-link.mjs'
-import {unpack} from './solids.mjs'
+import {loadModel} from './use-model.mjs'
 import {types} from './three-model.mjs'
-import {studies} from './three-scenes.mjs'
 import {slices,plan} from './three-cuts.mjs'
 import {guide,pages,label,menu,controls,picking} from './three-guide.mjs'
 
@@ -51,8 +50,8 @@ function diagram({lines,title,box,mark,marks}){
   return figure
 }
 
-function start(mesh,baseline,data){
-  const scene=studies(unpack(mesh),unpack(baseline),data)
+function start(source){
+  const {build:scene,data}=source
   let s,option,caption
   function fragment(){
     const {v,page,at,angle,path,look,plain}=s
@@ -65,7 +64,7 @@ function start(mesh,baseline,data){
     if(plain)params.set('plain',1)
     return [page,params]
   }
-  const link=linkView({name:'Pixel 11 Pro XL',fragment,caption:()=>caption,reset:()=>{
+  const link=linkView({usage:()=>source,name:'Pixel 11 Pro XL',fragment,caption:()=>caption,reset:()=>{
     draw()
     link.replace()
   }})
@@ -224,12 +223,7 @@ function start(mesh,baseline,data){
   window.addEventListener('hashchange',route)
 }
 
-const load=name=>fetch('../objects/'+name+'.json').then(r=>{
-  if(!r.ok)throw Error('Missing '+name)
-  return r.json()
-})
-Promise.all(['pixel-three','pixel-pocket','three-reaches'].map(load))
-  .then(values=>start(...values))
+loadModel('pixel-three').then(start)
   .catch(error=>{
     console.error(error)
     $('hint').textContent='The 3D view could not load. The comparison and print instructions are below.'

@@ -102,6 +102,20 @@ function movieLabel(plan){const title=plan.route[0].assembly.title.split(' · ')
   assert.match(page, /id="reviewReturn" href="\.\.\/#assemblies"/)
   assert.match(page, /id="staticGuide"[\s\S]*?href="\.\.\/images\/open\.png"/)
   assert.equal(page.match(/README\.md#print"/g).length,3) // Header, playback and inspection
+
+  // The use walkthrough and manual view remain separate destinations
+  // both during assembly playback and after choosing Inspect step.
+  const manual=url.replace('bracket.html','use.html#short')
+  const tag=`[Review](${manual}) · [How to use](${manual}&play=use) · [Print files]`
+  write('docs/reviews/use.html','<title>Shelf</title><h1>Review</h1>')
+  write('README.md',readFileSync(join(cwd,'README.md'),'utf8').replace('[Print files]',tag)+
+    `| [Using the bracket](${manual}) | Trial | Fold the shelf. | [Open](docs/images/open.png) |\n`)
+  write(path,run('git','show',':'+path))
+  run('git','add','README.md','docs/reviews/use.html')
+  build()
+  const linked=readFileSync(join(cwd,path),'utf8')
+  assert.match(linked,/id="reviewReturn" href="\.\.\/reviews\/use\.html#short"/)
+  assert.equal(linked.match(/href="\.\.\/reviews\/use\.html#short&amp;play=use"/g).length,3)
 })
 
 test('Pages keeps object names and matches thumbnails by view across caption edits', t => {

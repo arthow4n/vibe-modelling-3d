@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; media-src blob:; img-src 'self' data:">
 <link rel="icon" href="../workshop.svg">
 <title>Pixel 11 Pro XL · Three pocket grips</title>
 <meta name="description" content="Compare three rotating phone grips. Follow a middle finger from the USB edge, check failed starts in section and print all three on one PETG plate.">
 <link rel="stylesheet" href="../objects/product.css">
 <link rel="stylesheet" href="../objects/three.css">
 <script type="module" src="../objects/three-ui.mjs"></script>
+<link rel="stylesheet" href="../objects/use.css">
 </head>
 <body>
 <header>
@@ -48,6 +49,15 @@
       <input id="manual" hidden readonly aria-label="Copy this view link manually">
     </div>
     <div class="guide">
+      <div id="useTools" hidden>
+        <div id="walks" role="group" aria-label="Assembly walkthroughs">
+          <strong>Assemblies</strong>
+          <a data-assembly data-case="bow" href="pixel-bow-4dfd78ae4109.html#play=all">Bow</a>
+          <a data-assembly data-case="glide" href="pixel-glide-23c9e596ca3b.html#play=all">Glide</a>
+          <a data-assembly data-case="span" href="pixel-span-329680e188e2.html#play=all">Span</a>
+          <a id="trialTour" hidden>Rigid trial</a>
+        </div>
+      </div>
       <nav id="steps" aria-label="Inspect the grip" hidden>
         <a data-key="case" href="#case">Case</a>
         <a data-key="pickup" href="#pickup">Pickup</a>
@@ -57,13 +67,6 @@
         <a data-key="mount" href="#mount">Mount</a>
         <a data-key="build" href="#build">Parts</a>
       </nav>
-      <div id="walks" role="group" aria-label="Assembly walkthroughs">
-        <strong>Assemblies</strong>
-        <a data-case="bow" href="pixel-bow-4dfd78ae4109.html#play=all">Bow</a>
-        <a data-case="glide" href="pixel-glide-23c9e596ca3b.html#play=all">Glide</a>
-        <a data-case="span" href="pixel-span-329680e188e2.html#play=all">Span</a>
-        <a id="trialTour" hidden>Rigid trial</a>
-      </div>
       <div id="controls" hidden>
         <div id="scenario">
           <label for="path" id="scenarioName">Start</label>

@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; media-src blob:; img-src 'self' data:">
 <link rel="icon" href="../workshop.svg">
 <title>Pixel 11 Pro XL · Flat folding ring</title>
 <meta name="description" content="Turn and fold the ring on the Pixel 11 Pro XL case. Try the first fingertip contact from inside a pocket and see how to assemble the printed joint.">
 <link rel="stylesheet" href="../objects/product.css">
 <link rel="stylesheet" href="../objects/pocket.css">
 <script type="module" src="../objects/pocket-ui.mjs"></script>
+<link rel="stylesheet" href="../objects/use.css">
 </head>
 <body>
 <header>
@@ -46,6 +47,7 @@
     <input id="manual" hidden readonly aria-label="Copy this view link manually">
   </div>
   <div class="guide">
+    <div id="useTools" hidden><a data-assembly href="pixel-assembly-e30c66c42c28.html#play=all">Trial assembly</a></div>
     <nav id="steps" aria-label="Explore" hidden>
       <a href="#case">Case</a><a href="#pickup">Pickup</a><a href="#pad">Cutaway</a><a href="#hold">Hold</a><a href="#inside">Inside</a><a href="#face">Mount</a>
     </nav>
@@ -72,7 +74,6 @@
       <p class="note" id="note">Test the bearing, flexible retaining lip and pocket pickup off the phone first.</p>
       <noscript><p>For still sections of the fingertip and joint, see the <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_pocket/notes/design.md#where-a-finger-can-get-in">illustrated grip study</a>.</p></noscript>
       <div class="guide-links">
-        <a href="pixel-assembly-e30c66c42c28.html#play=all">Watch the whole assembly</a>
         <a href="#evidence">How it works</a><a href="#print">Print files</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_pocket/notes/design.md">Measurements</a>
       </div>
     </div>

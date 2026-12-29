@@ -56,6 +56,12 @@ printable STEP files and slicer results. Check numbered **Draw** notes
 and **Mark** on an assembly step, and export a captioned MP4 in a
 supported browser.
 
+Show [normal use](cad_inspection/README.md#product-use) alongside assembly.
+Start from the ready product and follow a familiar task in order. Let the
+owner play it through, inspect and share a particular pose, or save the task
+or one action as a silent video. Keep the same actions in the manual review.
+Label assumptions, omitted handoffs and known problems where they occur.
+
 Before a long investigation, decide what result would change the product.
 Try the cheaper check first. Use [mechanics](physical_analysis/README.md#design-backwards-from-a-press)
 when the input and reaction matter. Act on the result. If the remaining

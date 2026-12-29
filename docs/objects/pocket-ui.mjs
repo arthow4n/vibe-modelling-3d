@@ -1,6 +1,5 @@
 import {linkView} from './view-link.mjs'
-import {unpack} from './solids.mjs'
-import {scenes} from './pocket.mjs'
+import {loadModel} from './use-model.mjs'
 import {paths} from './pocket-motion.mjs'
 const last=paths[0].length-1
 import {fingertip,section,linkage} from './pocket-sections.mjs'
@@ -100,10 +99,10 @@ function numeric(params,name,lo,hi,initial,step=1){
   if(!raw||!Number.isFinite(v)||v<lo||v>hi)return initial
   return +(lo+Math.round((v-lo)/step)*step).toFixed(2)
 }
-function start(data){
-  const scene=scenes(data)
+function start(source){
+  const scene=source.build
   let state,title
-  const link=linkView({name:'Pixel 11 Pro XL',caption:()=>title,reset:()=>{draw();link.replace()},
+  const link=linkView({usage:()=>source,name:'Pixel 11 Pro XL',caption:()=>title,reset:()=>{draw();link.replace()},
     fragment:()=>{
       const {key,at,variant,angle,plain,side}=state
       const p=new URLSearchParams()
@@ -223,12 +222,7 @@ function start(data){
   route(true)
 }
 
-async function load(file){
-  const r=await fetch(new URL(file,import.meta.url))
-  if(!r.ok)throw Error('Missing viewing data')
-  return r.json()
-}
-load('pixel-pocket.json').then(data=>start(unpack(data))).catch(error=>{
+loadModel('pixel-pocket').then(start).catch(error=>{
   console.warn(error)
   for(const id of ['steps','share','controls','tools','cuts'])$(id).hidden=true
   document.querySelector('canvas').hidden=true

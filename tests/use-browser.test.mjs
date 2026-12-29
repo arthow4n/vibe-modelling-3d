@@ -1,0 +1,185 @@
+// Exercise the real players through the same local-only route the agent
+// uses to recover a shared sketch. No live web server or Pages deploy.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {createRequire} from 'node:module'
+import {readFile} from 'node:fs/promises'
+import {launchBrowser,openReview,readPaste} from '../cad_inspection/read-sketch.mjs'
+
+let skip=false
+try { createRequire(import.meta.url).resolve('playwright') }
+catch { skip='Playwright is not installed' }
+
+const phone={viewport:{width:390,height:844},isMobile:true,hasTouch:true}
+const settle=tab=>tab.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))))
+
+test('product walkthroughs',{skip},async t=>{
+  const browser=await launchBrowser()
+  t.after(()=>browser.close())
+  async function visit(t,name,hash,opts={}){
+    const tab=await browser.newPage({reducedMotion:'reduce',permissions:['clipboard-read','clipboard-write'],...opts})
+    const errors=[]
+    tab.on('pageerror',err=>errors.push(err.message))
+    t.after(async()=>{await tab.close();assert.deepEqual(errors,[])})
+    await openReview(tab,{page:'reviews/'+name+'.html',hash})
+    await tab.locator('#sketch').waitFor()
+    return tab
+  }
+
+  await t.test('the chosen Pixel case, a marked moment and numbered feedback survive the trip to chat',async t=>{
+    const tab=await visit(t,'pixel-three','#compare',phone)
+    const tap=id=>tab.locator('#'+id).tap()
+    await tap('playUse')
+    await tab.locator('#usePlayer').waitFor()
+    assert.equal(await tab.innerText('#useName'),'Pixel 11 Pro XL · Glide')
+    assert.match(await tab.getAttribute('#useAssembly','href'),/pixel-glide-.*#play=all/)
+    assert.equal(await tab.innerText('#useToggle'),'Play')
+    await tab.locator('#useTime').fill('24.75')
+    await tap('plus')
+    await settle(tab)
+    await tap('mark')
+    await tab.locator('#useScreen canvas').tap()
+    await tab.locator('#pin').waitFor()
+    await tap('share')
+    await tab.getByText('View copied.',{exact:false}).waitFor()
+    const paste=await tab.evaluate(()=>navigator.clipboard.readText())
+    assert.match(paste,/Turn for a photo/)
+    const hash=new URL(paste.split('\n').at(-1)).hash
+    assert.match(hash,/^#hold&v=glide&path=right.*&play=use&time=24.75&eye=.*&mark=/)
+    const fresh=await visit(t,'pixel-three',hash,{reducedMotion:'no-preference'})
+    await fresh.locator('#pin').waitFor()
+    assert.equal(await fresh.inputValue('#useTime'),'24.75')
+    assert.equal(await fresh.innerText('#useToggle'),'Play')
+    await fresh.click('#inspectUse')
+    await fresh.locator('#motion').waitFor()
+    assert.equal(await fresh.inputValue('#path'),'right')
+    assert.equal(await fresh.inputValue('#motion'),new URLSearchParams(hash.slice(6)).get('at'))
+    await fresh.locator('#pin').waitFor()
+    await fresh.click('#playUse')
+    await fresh.locator('#usePlayer #pin').waitFor()
+    assert.equal(await fresh.inputValue('#useTime'),'24.75')
+    await tab.bringToFront()
+    await tap('sketch')
+    await tab.locator('#paper').waitFor()
+    for(const [x,text] of [[145,'Keep this support.'],[215,'Check the ring.']]){
+      if(x===215)await tap('new')
+      await tab.touchscreen.tap(x,320)
+      await tap('explain')
+      await tab.locator('dialog #words').fill(text)
+      await tab.locator('dialog #edit [type=submit]').tap()
+    }
+    await tap('copy')
+    await tab.getByText('Copied with sketch',{exact:false}).waitFor()
+    const text=await tab.evaluate(()=>navigator.clipboard.readText())
+    const saved=await readPaste(text)
+    assert.equal(saved.notes.length,2)
+    assert.ok(saved.frame.mark)
+    assert.match(saved.hash,/play=use&time=24.75/)
+    const reader=await browser.newPage()
+    t.after(()=>reader.close())
+    await openReview(reader,saved)
+    const preview=reader.locator('#preview canvas')
+    await preview.waitFor()
+    assert.equal(await preview.getAttribute('aria-label'),text.split('\nView the sketch locally')[0])
+  })
+
+  await t.test('a single step replays on request and the toothpaste path returns to the same pose',async t=>{
+    const tab=await visit(t,'dental-packing','#pods&do=short&play=use',phone)
+    assert.equal(await tab.inputValue('#useGoal'),'paste')
+    assert.equal(await tab.innerText('#useHeading'),'Unscrew the short lid')
+    await tab.tap('#useNext')
+    assert.equal(await tab.innerText('#useHeading'),'Take the tube')
+    await tab.selectOption('#useRate','8')
+    await tab.tap('#useSingle')
+    await tab.waitForFunction(()=>document.querySelector('#useToggle').textContent==='Replay')
+    assert.equal(await tab.innerText('#useReading'),'Lift 124 mm')
+    assert.equal(await tab.innerText('#useSingle'),'Play all')
+    await tab.tap('#inspectUse')
+    await tab.locator('#travel').waitFor()
+    assert.equal(await tab.inputValue('#travel'),'124')
+    assert.match(tab.url(),/#pods&do=paste&at=124/)
+    await tab.tap('#playUse')
+    await tab.locator('#usePlayer').waitFor()
+    assert.equal(await tab.innerText('#useToggle'),'Replay')
+    await tab.selectOption('#useGoal','brush')
+    await tab.waitForFunction(()=>document.querySelector('#useHeading').textContent==='Unscrew the tall lid')
+    assert.equal(await tab.locator('#useChapters li').count(),2)
+    await tab.tap('#useBack')
+    await tab.locator('#travel').waitFor()
+    await tab.locator('#select-wrap').tap()
+    await tab.waitForFunction(()=>document.querySelector('#caseName').textContent.includes('Front-opening'))
+    await tab.tap('#playUse')
+    await tab.locator('#usePlayer').waitFor()
+    assert.equal(await tab.locator('#useChapters li').count(),5)
+    assert.match(await tab.getAttribute('#useAssembly','href'),/dental-wrap-.*#play=all/)
+  })
+
+  await t.test('without an encoder the stand can still be opened, scrubbed and inspected',async t=>{
+    const tab=await visit(t,'dental-cup','#open&back=1',phone)
+    await tab.evaluate(()=>Object.defineProperty(window,'VideoEncoder',{value:undefined}))
+    await tab.tap('#playUse')
+    await tab.tap('#useVideo')
+    assert.match(await tab.innerText('#movieError'),/cannot create MP4/)
+    assert.equal(await tab.isVisible('#createVideo'),false)
+    await tab.tap('#closeVideo')
+    await tab.selectOption('#useGoal','paste')
+    await tab.locator('#useTime').fill('7.8')
+    await tab.tap('#inspectUse')
+    await tab.locator('#stroke').waitFor()
+    assert.ok(+await tab.inputValue('#stroke')>=12)
+    await tab.tap('#playUse')
+    await tab.locator('#usePlayer').waitFor()
+    assert.equal(await tab.inputValue('#useGoal'),'paste')
+    assert.equal(await tab.inputValue('#useTime'),'7.8')
+  })
+
+  await t.test('a selected normal action downloads as a moving silent MP4 without disturbing the live pose',async t=>{
+    const tab=await visit(t,'sunglasses-carry','#slide&view=take&at=57')
+    await tab.click('#reviewVideo')
+    await tab.locator('#createVideo:visible,#movieError:visible').waitFor()
+    if(await tab.locator('#movieError').isVisible()){
+      assert.match(await tab.innerText('#movieError'),/cannot create MP4/)
+      t.skip('No WebCodecs H.264 encoder')
+      return
+    }
+    assert.equal(await tab.inputValue('#movieScope'),'take')
+    await tab.selectOption('#movieSpeed','4')
+    await tab.selectOption('#movieShape','landscape')
+    await tab.click('#createVideo')
+    await tab.locator('#videoReady:visible,#movieError:visible').waitFor({timeout:0})
+    assert.equal(await tab.isVisible('#movieError'),false,await tab.textContent('#movieError'))
+    const [download]=await Promise.all([tab.waitForEvent('download'),tab.click('#saveVideo')])
+    assert.equal(download.suggestedFilename(),'sunglasses-sliding-roof-lift-out-the-glasses.mp4')
+    const bytes=await readFile(await download.path())
+    assert.equal(bytes.toString('ascii',4,8),'ftyp')
+    assert.ok(bytes.includes('avc1')&&bytes.includes('vide')&&!bytes.includes('soun'))
+    const result=await tab.locator('#videoPreview').evaluate(async video=>{
+      if(!video.readyState)await new Promise(r=>video.onloadedmetadata=r)
+      const c=document.createElement('canvas').getContext('2d',{willReadFrequently:true})
+      async function frame(t){
+        await new Promise(resolve=>{video.onseeked=resolve;video.currentTime=t})
+        // Only the product area. The captions and progress bar cannot
+        // supply motion if the exported model is a still.
+        c.drawImage(video,0,88,732,632,0,0,128,112)
+        return c.getImageData(0,0,128,112).data
+      }
+      const a=await frame(.1),b=await frame(video.duration-.1)
+      const changed=a.reduce((n,x,i)=>n+(Math.abs(x-b[i])>30),0)
+      return [video.videoWidth,video.videoHeight,video.duration,changed]
+    })
+    assert.deepEqual(result.slice(0,3),[1280,720,1.75])
+    assert.ok(result[3]>500)
+    await tab.click('#closeVideo')
+    assert.equal(await tab.inputValue('#stroke'),'57')
+    await tab.click('#playUse')
+    await tab.locator('#usePlayer').waitFor()
+    await tab.click('#useVideo')
+    await tab.click('#newVideo')
+    await tab.locator('#createVideo').waitFor()
+    assert.equal(await tab.inputValue('#movieScope'),'')
+    await tab.click('#closeVideo')
+    await tab.click('#useBack')
+    await tab.click('#cases [href="#printed"]')
+    await tab.locator('#useTools').waitFor({state:'hidden'})
+  })
+})

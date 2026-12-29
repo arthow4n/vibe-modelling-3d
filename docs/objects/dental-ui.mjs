@@ -1,5 +1,6 @@
-import {markedView} from './view-link.mjs'
-import {unpack,scenes,stroke,passage,jaws} from './dental-cup.mjs'
+import {loadModel} from './use-model.mjs'
+import {linkView} from './view-link.mjs'
+import {stroke,passage,jaws} from './dental-cup.mjs'
 
 const $=id=>document.getElementById(id)
 const canvas=document.querySelector('canvas'),poster=$('poster')
@@ -25,22 +26,13 @@ const descriptions={
 
 let view,build,key='case',value=0,travel=0,wide=false,rear=false
 const msg=$('message')
-function cameraText(withCamera=true) {
+function fragment() {
   const params=new URLSearchParams()
   if(value!==defaults[key])params.set('at',value)
   if(key==='reach'&&travel)params.set('take',travel)
   if(key==='fit'&&wide)params.set('width',62)
-  if(withCamera&&key!=='fit') {
-    const pose=view.camera()
-    if(pose)params.set('eye',pose.join(','))
-    if(rear&&!pose)params.set('back','1')
-    const marker=view.marker()
-    if(marker)params.set('mark',marker.point.join(','))
-  }
-  return '#'+key+(params.size?'&'+params:'')
-}
-function clear() {
-  view.setMark(null)
+  if(key==='open'&&rear)params.set('back','1')
+  return [key,params]
 }
 function highlight(node,selected) {
   node.setAttribute('aria-pressed',String(selected))
@@ -66,7 +58,7 @@ function plan() {
   $('heading').textContent=stop?'The seal catches':close?'Little room for error':'The seal clears'
   document.querySelectorAll('[data-angle]').forEach(n=>highlight(n,+n.dataset.angle===value))
 }
-function draw({keep=false,angle=null}={}) {
+function draw(params,keep=false) {
   const flat=key==='fit'
   $('tools').hidden=flat
   canvas.hidden=flat
@@ -74,7 +66,7 @@ function draw({keep=false,angle=null}={}) {
   $('hint').style.color=''
   $('hint').textContent='Drag to turn'
   if(flat) {
-    poster.hidden=true
+    view.show(null)
     plan()
     return
   }
@@ -119,26 +111,18 @@ function draw({keep=false,angle=null}={}) {
   }
   document.querySelectorAll('[data-item]').forEach(n=>highlight(n,+n.dataset.item===value))
   scene.alt=descriptions[key][0]+'. '+$('description').textContent
-  view.show(scene,{keepAngle:keep,camera:angle})
+  view.show(scene,params,keep)
 }
 function change(n,keep=true) {
   value=Math.max(key==='open'?-20:0,Math.min(limits[key],Math.round(n)))
   travel=0
-  clear()
-  const preserve=keep&&key==='open'&&!!view.camera()
-  draw({keep:preserve})
-  history.replaceState(null,'',cameraText(false))
+  draw(null,keep&&key==='open'&&view.hasCamera())
+  view.replace()
 }
 function take(position) {
   travel=position
-  clear()
-  draw({keep:!!view.camera()})
-  history.replaceState(null,'',cameraText(false))
-}
-function vector(text) {
-  if(!text)return
-  const v=text.split(',').map(Number)
-  if(v.length===3&&v.every(Number.isFinite))return v
+  draw(null,view.hasCamera())
+  view.replace()
 }
 function route() {
   const [page,...parts]=location.hash.slice(1).split('&')
@@ -150,10 +134,7 @@ function route() {
   const distance=Number(params.get('take'))
   travel=key==='reach'&&(value===1||value===2)&&Number.isInteger(distance)&&distance>=-40&&distance<=125?distance:0
   wide=key==='fit'&&params.get('width')==='62'
-  let angle=vector(params.get('eye'))
-  if(angle&&(Math.abs(angle[1])>1.571||angle[2]<.6||angle[2]>3))angle=null
   rear=key==='open'&&params.has('back')
-  clear()
   for(const a of links) {
     if(a.hash==='#'+key)a.setAttribute('aria-current','page')
     else a.removeAttribute('aria-current')
@@ -168,32 +149,13 @@ function route() {
   $('items').hidden=key!=='reach'
   $('removal').hidden=key!=='reach'||(value!==1&&value!==2)
   $('liner').hidden=key!=='inside'
-  const point=vector(params.get('mark'))
-  if(point&&angle&&key!=='fit')view.setMark({point})
-  draw({angle})
+  draw(params)
 }
-async function share() {
-  view.cancelMark()
-  const marker=view.marker()
-  const url=location.href.split('#')[0]+cameraText()
-  const what=key==='fit'?$('hint').textContent:$('heading').textContent
-  const label=marker?' · '+(marker.part||'mark')+' at '+marker.point.join(', ')+' mm':''
-  const text='Toothbrush and toothpaste travel case · '+what+label+'\n'+url
-  history.replaceState(null,'',url)
-  try {
-    await navigator.clipboard.writeText(text)
-    $('manual').hidden=true
-    msg.textContent='View copied. Paste it into the conversation.'
-  } catch {
-    $('manual').value=text.replace('\n',' ')
-    $('manual').hidden=false
-    $('manual').select()
-    msg.textContent='Copy the selected link to share this view.'
-  }
-}
-function start(data) {
-  build=scenes(unpack(data))
-  view=markedView()
+function start(source) {
+  build=source.build
+  view=linkView({usage:()=>source,name:'Toothbrush and toothpaste travel case',fragment,
+    caption:()=>key==='fit'?$('hint').textContent:$('heading').textContent,
+    reset:()=>{rear=false;draw();view.replace()}})
   for(const [x,y] of jaws) {
     const rect=document.createElementNS('http://www.w3.org/2000/svg','rect')
     for(const [k,v] of Object.entries({x:x-3.225,y:y-2.08,width:6.45,height:4.16,fill:'#146067'}))rect.setAttribute(k,v)
@@ -210,16 +172,7 @@ function start(data) {
   }
   $('stroke').oninput=e=>change(+e.target.value)
   $('degrees').oninput=e=>change(+e.target.value)
-  $('reverse').onclick=()=>{clear();rear=!rear;draw()}
-  $('share').onclick=share
-  import('../sketch/review.mjs').then(({reviewSketch})=>reviewSketch({
-    view,fragment:()=>cameraText(),marker:view.marker,
-    caption:()=>key==='fit'?$('hint').textContent:$('heading').textContent
-  }))
-  $('minus').onclick=()=>view.magnify(1/1.26)
-  $('plus').onclick=()=>view.magnify(1.26)
-  $('reset').onclick=()=>{clear();rear=false;draw()}
-  canvas.addEventListener('keydown',e=>{if(e.key==='Home')clear()})
+  $('reverse').onclick=()=>{rear=!rear;draw();view.replace()}
   window.addEventListener('hashchange',route)
   $('steps').hidden=false
   $('share').hidden=false
@@ -251,10 +204,7 @@ for(const ctl of controls)ctl.onclick=()=>{
   $('outcome').textContent=text
 }
 
-fetch(new URL('dental-cup.json',import.meta.url)).then(r=>{
-  if(!r.ok)throw Error('Missing viewing mesh')
-  return r.json()
-}).then(start).catch(()=>{
+loadModel('dental-cup').then(start).catch(()=>{
   for(const id of ['steps','share','controls','plan','tools'])$(id).hidden=true
   canvas.hidden=true
   poster.hidden=false

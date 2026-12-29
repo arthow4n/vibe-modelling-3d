@@ -1,6 +1,7 @@
 import {linkView} from './view-link.mjs'
 import {unpack} from './solids.mjs'
-import {section,scenes,endSection} from './sunglasses.mjs'
+import {loadModel} from './use-model.mjs'
+import {section,endSection} from './sunglasses.mjs'
 
 const $=id=>document.getElementById(id)
 const tabs=Array.from($('steps').querySelectorAll('a'))
@@ -25,9 +26,10 @@ const load=async file=>{
   return unpack(await r.json())
 }
 
-function start(meshes) {
+function start(source) {
+  const {meshes,build}=source
   let key='box',at=1,pose=1,back=false,zoom=false,action='',detail
-  let build=scenes(meshes),cut,ready
+  let cut,ready
   const hash=()=>{
     const p=new URLSearchParams()
     if(at!==pages[key].at)p.set('at',at)
@@ -38,7 +40,7 @@ function start(meshes) {
     }
     return [key,p]
   }
-  const link=linkView({name:'Sunglasses case with a two-thumb latch',fragment:hash,
+  const link=linkView({usage:()=>source,name:'Sunglasses case with a two-thumb latch',fragment:hash,
     ready:()=>ready,
     caption:()=>$('heading').textContent+(action?' · '+action:''),
     reset:()=>{back=false;draw();link.replace()}})
@@ -248,7 +250,7 @@ function start(meshes) {
   return ready
 }
 
-load('sunglasses-shell.json').then(start).catch(()=>{
+loadModel('sunglasses-shell').then(start).catch(()=>{
   for(const id of ['steps','share','controls','tools','detail'])$(id).hidden=true
   for(const id of ['plan','grip'])$(id).setAttribute('hidden','')
   document.querySelector('canvas').hidden=true

@@ -1,0 +1,200 @@
+// Only ordinary product actions belong here. Keep trials, cross-sections
+// and rejected approaches available in the manual inspection instead.
+import {action} from './use-sequence.mjs'
+
+const use=(name,steps,notice='Proposed motion · Unprinted')=>({name,steps,notice})
+
+function pocketGrip(v,data) {
+  const {poses,at:touch}=data[v].pull
+  const pad=poses.findIndex(p=>p.pads)
+  const span=v==='span'
+  const view={page:'pickup',v,path:'pull'}
+  const name={glide:'Glide',bow:'Bow',span:'Span'}[v]
+  return use('Pixel 11 Pro XL · '+name,[
+    action('pickup','Catch the grip',{...view,look:'rear'},0,[
+      [touch,4.5,'Reach from the USB end with your middle finger. Keep the phone braced.'],
+      [touch+(span?18:10),5,{
+        bow:'Push high on the rounded rim to turn the hoop about its pin.',
+        glide:'Push towards the camera. The two heels ride up the ramps as the pin slides.',
+        span:'Push the sleeve towards the camera. The near feet slide in and raise the arch.'
+      }[v],{look:'close'}],
+      [pad,5.5,span?'Lift through the arch. Curl your fingertip down to the back of the phone.':
+        'Slide through the hoop. Lift with the back of your finger, then curl the tip down.',{look:'side'}]
+    ]),
+    action('brace','Take the edges',{...view,look:'tips'},pad,[
+      [poses.findIndex(p=>p.pads?.length===3),4.5,'Keep the screen supported. Brace the back with your index and ring fingers.'],
+      [poses.length-1,4.5,'Close your thumb and little finger on the edges. Test over a cushion with a dummy phone.',{look:'rear'}]
+    ]),
+    action('hold','Turn for a photo',{page:'hold',v,path:'right',look:'rear'},0,[
+      [20,6,'Start again in a reading grip. Turn the swivel through 32°. The model omits the change of grip and weight.']
+    ])
+  ],'CAD study · No print report')
+}
+
+function broadPlate(last) {
+  const pick={page:'pickup'}
+  return use('Pixel 11 Pro XL · Broad plate',[
+    action('pickup','Find the plate',pick,0,[
+      [6,4,'Reach from the USB end. The middle finger meets the green plate beside the folded ring.'],
+      [14,4,'Press as you slide in. The plate rocks on its support and lifts the ring.',{side:1}]
+    ]),
+    action('hook','Hook the ring',{...pick,side:1},14,[
+      [last,5.5,'Keep sliding. The back of the finger takes over from the plate and lifts the ring.']
+    ]),
+    action('hold','Turn for a photo',{page:'hold'},0,[
+      [10,5,'Start again in a reading grip. The ring turns with your middle finger as you change to a photo grip.']
+    ]),
+    action('fold','Fold it flat',{page:'case',angle:180},95,[
+      [0,4.5,'With your finger out and the free end facing USB, press the ring level with its carrier.']
+    ])
+  ])
+}
+
+function detachable() {
+  return use('Pixel 11 Pro XL · Detachable ring',[
+    action('scoop','Raise the loop',{page:'scoop'},-15,[
+      [0,4,'Support the screen on your palm. Catch the overhanging loop at the USB end.',{detail:1}],
+      [88,4,'Roll your fingertip up with the loop until the finger opening is clear.']
+    ]),
+    action('swivel','Turn the ring',{page:'case',at:1},0,[
+      [90,4,'Turn the raised loop and its centre. The release dial stays still.'],
+      [0,3.5,'Turn back to line up the grip before removing it.']
+    ],'angle'),
+    action('remove','Unlock the grip',{page:'remove'},-25,[
+      [0,4,'Keep supporting the phone across the screen. Press the notch in towards the phone.'],
+      [40,4,'Sweep right to the open padlock. Let go of the dial before lifting.']
+    ]),
+    action('lift','Lift the grip off',{page:'lift'},-36,[
+      [0,3.5,'Hook a finger through the upright loop.'],
+      [18,3.5,'Lift straight out. The socket stays in the case.']
+    ]),
+    action('refit','Lock it back in',{page:'refit'},-25,[
+      [0,4,'Start with the grip aligned over the socket at the open padlock. Press in.'],
+      [40,4,'Sweep left to the closed padlock. Release and check the tabs with a gentle pull.']
+    ])
+  ],'Retired for bulk · Posed hands')
+}
+
+function carry(page) {
+  const slide=page==='slide'
+  const move=(id,title,cues)=>action(id,title,{page,view:id},0,cues)
+  return use('Sunglasses · '+(slide?'Sliding roof':'Wraparound'),[
+    move('open',slide?'Slide the roof back':'Peel the front open',slide?[
+      [30,4,'Support the base. Push the centre of the grooved edge evenly past both bumps.'],
+      [100,4.5,'Leave 89.4 mm behind the case. Keep pushing until the roof parks on the runners.']
+    ]:[
+      [32,4,'Hold the case above the table. Pull the bar towards you and slightly up to clear the button.'],
+      [67,4,'Guide the narrow shield up. The opening grip shown here was rejected.'],
+      [100,4,'Leave room above the base. The model assumes the released cover springs upright.']
+    ]),
+    move('take','Lift out the glasses',[
+      [40,3.5,'Hold the base level. Pinch the upper rim near the bridge, clear of the lenses.'],
+      [100,3.5,'Lift straight up until both folded arms clear the sides.']
+    ]),
+    move('return','Put the glasses back',[
+      [60,4,'Lower the frame with the folded arms at the back. Let the rims rest on the lining.'],
+      [100,3,'Release the rim. Check that the arms sit below the lip.']
+    ]),
+    move('close',slide?'Slide the roof shut':'Fasten the loop',slide?[
+      [100,5,'Push the far edge horizontally towards you. Downward pressure can jam the runners.']
+    ]:[
+      [42,4,'Fold the wide panel forward until it meets both ends of the cradle.'],
+      [100,4.5,'Turn the front down. Press the bar in until the loop surrounds both ears of the button.']
+    ])
+  ],slide?'Unprinted · Closing grip under review':'Unprinted · Opening grip rejected')
+}
+
+function twoThumb() {
+  return use('Sunglasses · Two-thumb latch',[
+    action('open','Open the lid',{page:'open'},-26,[
+      [0,4,'Cup the base. Place your left thumb on the lower tab and your right thumb on the upper one.'],
+      [39,4,'Hold the lower tab down. Lift the upper tab with your right thumb. The springs stay rigid in this view.'],
+      [87,4,'Steady the lid with your index finger and guide it to the upright stops.'],
+      [117,3,'Let go of the lid. Keep supporting the base.']
+    ]),
+    action('take','Take the frame',{page:'take'},-42,[
+      [0,4,'Reach over the open case and pinch the upper rim near the bridge.'],
+      [68,4,'Lift the frame level until its folded arms clear the sides.']
+    ])
+  ])
+}
+
+function pods(brush) {
+  const lid=brush?'tall':'short',item=brush?'brush':'paste'
+  const turn=action(lid,'Unscrew the '+lid+' lid',{page:'pods',do:lid},-25,[
+    [0,4,brush?'Hold the narrow base. Without its lid the brush case can slide off the short pod.':
+      'Keep the brush covered. Hold the narrow base and take the ribbed end of the short lid.'],
+    [60,3.5,'Turn counterclockwise as seen from above. Stop after a short stroke.'],
+    [560,9,'Relax your fingers and reach back between strokes. Six turns of 60° free the thread.'],
+    [660,3.5,'Lift the lid straight up. Keep hold of the base.']
+  ])
+  return use('Screw-top pods · '+(brush?'Toothbrush':'Toothpaste'),[
+    turn,
+    action(item,brush?'Take the brush':'Take the tube',{page:'pods',do:item},-40,[
+      [0,4,brush?'With the tall lid set aside, brace the narrow base and grip the handle above the switch.':
+        'Pinch the tube just below the flat seal. Leave the cap shut.'],
+      [124,4,brush?'Lift straight up with the brush head attached. The short lid stays on.':
+        'Lift the tube straight out. Keep the tall case upright.']
+    ])
+  ])
+}
+
+function frontOpening() {
+  const move=(id,title,cues,start=-20)=>action(id,title,{page:'wrap',do:id},start,cues)
+  return use('Toothbrush case · Front opening',[
+    move('band','Slide the band off',[
+      [3,4,'Hold both halves below the band. Push under the wide edge to pass the bumps.'],
+      [138,4,'Slide the band off the tall end. Its stretch is assumed here.']
+    ],-25),
+    move('front','Lift off the front',[
+      [0,4,'Tip the back into your hand. Keep the loose heel supported and take the front by its tall end.'],
+      [63,4,'Pull straight towards you, clear of the rim. Keep the back tipped so the tube stays in.']
+    ]),
+    move('tip','Tip the cap forward',[
+      [0,3,'Reach for the closed cap with one finger.'],
+      [6,3.5,'Draw the cap forward a little. Leave the flat seal between the fins.']
+    ]),
+    move('paste','Take the tube',[
+      [17,4,'Change to a pinch on the sides of the cap. Lift the seal just clear of the fins.'],
+      [77,3,'Draw the tube forward, keeping it tipped.']
+    ]),
+    move('brush','Free the brush',[
+      [25,4.5,'With the tube out, grip above the switch. Lift slightly and tip the head forward.'],
+      [53,3.5,'Raise the handle out of its socket. Keep the heel in your palm.'],
+      [113,3,'Pull the brush forward under the upper edge.']
+    ])
+  ])
+}
+
+function stand(brush) {
+  return use('Travel stand · '+(brush?'Toothbrush':'Toothpaste'),[
+    action('open','Release the cover',{page:'open'},-20,[
+      [0,3.5,'Brace the short cup with one hand and take the cover in the other.'],
+      [12,3.5,'Press the ridged button in with your thumb. Pulling early can jam the latch.'],
+      [36,3.5,'Hold the button in as you lift the cover past the latch.'],
+      [100,4.5,'Keep lifting straight past the bristles. Both items stay upright in the cup.']
+    ]),
+    action(brush?'brush':'paste',brush?'Take the brush':'Take the tube',{page:'reach',at:brush?1:2},-40,[
+      [0,4,brush?'Stand the cup on the counter. Take the handle above its switch.':
+        'Steady the cup with one hand. Grasp the tube just below the sealed end.'],
+      [125,4,brush?'Lift the brush straight up through the sleeve. Brace the cup if it starts to move.':
+        'Lift until the cap clears the flexible tabs. Keep the tube closed.']
+    ],'take')
+  ])
+}
+
+// Select the actual product, then the intended outcome. Retrieving the
+// brush and retrieving the paste start with separate, fully loaded cases.
+export function guides(source,page,params) {
+  switch(source.id){
+    case 'pixel-three':return [pocketGrip(params.get('v'),source.data)]
+    case 'pixel-pocket':return [broadPlate(source.last)]
+    case 'pixel-grip':return [detachable()]
+    case 'sunglasses-carry':return page==='printed'?[]:[carry(page)]
+    case 'sunglasses-shell':return [twoThumb()]
+    case 'dental-pods':return [pods(true),pods(false)]
+    case 'dental-wrap':return [frontOpening()]
+    case 'dental-cup':return [stand(true),stand(false)]
+    default:throw Error('Missing product walkthrough')
+  }
+}
