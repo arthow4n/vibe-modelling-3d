@@ -4,6 +4,14 @@
 the brush or slide the two cases together. The tall lid keeps them paired.
 The head stays on the brush. The tube stays covered when you take the brush out.
 
+[Play all seven assembly steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-pods-a99443e82ae5.html#play=all) · [Inspect a step](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-pods-a99443e82ae5.html#view=short&sample=22)
+
+Choose **Video** in the player for a captioned MP4. Use **Inspect step** to
+pause on a position. Mark a surface or draw numbered notes and copy the
+view for chat.
+
+The [sideways trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-pods-a99443e82ae5.html#view=rail-trial&sample=15) catches between two clear ends. [Lower it instead](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-pods-a99443e82ae5.html#view=rail&sample=11).
+
 <img src="../../docs/images/dental-pods/family.webp" width="800" alt="The pair closed, the full brush and toothpaste above the rims with the lids off, and the empty pair.">
 
 **Keep hold of the narrow base.** With the tall lid off, lifting the pair by
@@ -23,6 +31,8 @@ real hand check beside the tall one.
 | Whole pair · TPU 95A | Unprinted | [Sleeve and pad STEP](socks.step) · [STL](socks.stl) · [Source](socks.py) | Check the actual handle, switch and tube. Can both inserts come out to dry? |
 
 ## Try the joint
+
+<img src="../../docs/images/dental-pods/trial.webp" width="520" alt="A short threaded base, a matching ring and the sliding piece.">
 
 1. Print all three PETG pieces in [this layout](rail_trial.step). The tall
    ring has the thread on the outside. Clear any strings and first-layer lip.

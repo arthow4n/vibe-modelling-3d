@@ -5,6 +5,14 @@ the whole front. Keep the back tipped into your hand. Both items are
 visible, including the toothpaste cap. The brush travels with its head
 attached. There is no separate latch to press while pulling.
 
+[Play all five assembly steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-wrap-d2750fb0b8fb.html#play=all) · [Inspect a step](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-wrap-d2750fb0b8fb.html#view=brush&sample=21)
+
+Choose **Video** in the player for a captioned MP4. Use **Inspect step** to
+pause on a position. Mark a surface or draw numbered notes and copy the
+view for chat.
+
+The red warning in the last step is intentional. A [rigid band hits both stops](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-wrap-d2750fb0b8fb.html#view=band&sample=22). In a [second check](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-wrap-d2750fb0b8fb.html#view=band-trial&sample=21), holding each side 1.3 mm farther out clears them. That check says nothing about the force needed.
+
 <img src="../../docs/images/dental-wrap/family.webp" width="800" alt="The same case closed, open with toothpaste cap up and brush in place, and empty with the soft heel fitted.">
 
 **Try the short section first.** The band has to stretch over two bumps.
@@ -25,6 +33,8 @@ across three jobs. Follow the [plate settings](print.md). The front and
 back together occupy almost the full length of the Q2C bed.
 
 ## Try the band
+
+<img src="../../docs/images/dental-wrap/trial.webp" width="520" alt="Two short shell sections and the full band, as printed with its wide edge down.">
 
 1. On the two short PETG shells, find the half with two pairs of bumps.
    This is the front. Line up the small inside ribs. Press the halves
