@@ -58,6 +58,7 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
   }
 
   function select(index) {
+    if (board.busy) return
     history.select(index)
     if (currentTool==='erase' || currentTool==='pick') activate('pen')
     refresh()
@@ -67,7 +68,7 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
     refresh(true)
   }
 
-  const board=mountPaper({canvas:paper,fit:$s('fit'),tip:$s('tip'),source,history,
+  const board=mountPaper({canvas:paper,layer:$s('inking'),fit:$s('fit'),tip:$s('tip'),source,history,
     tool:()=>currentTool,commit,select,toast})
 
   const tabs=$s('tabs'), active=$s('explain')

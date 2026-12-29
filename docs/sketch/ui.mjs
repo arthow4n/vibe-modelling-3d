@@ -56,7 +56,9 @@ button.plain{border:1px solid var(--rule);background:white}
 #bar small,small{font-size:.83rem;color:var(--small)}
 #copy{white-space:nowrap}
 #board{position:relative;min-height:0;flex:1;overflow:hidden;user-select:none;-webkit-user-select:none}
-#paper{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;-webkit-touch-callout:none}
+#board canvas{position:absolute;inset:0;width:100%;height:100%}
+#paper{touch-action:none;cursor:crosshair;-webkit-touch-callout:none}
+#inking{pointer-events:none}
 #tip,#toast,#fit{position:absolute;left:50%;transform:translateX(-50%);border-radius:24px;
   background:#ffffffec;box-shadow:0 2px 10px #173c3512;text-align:center;padding:8px 14px;
   width:max-content;max-width:94%;font-size:.87rem;font-weight:550;pointer-events:none;color:var(--small)}
@@ -157,6 +159,7 @@ button.plain{border:1px solid var(--rule);background:white}
   </div>
   <div id="board">
     <canvas id="paper" tabindex="0" aria-label="Draw on the sheet. Use two fingers to zoom or pan."></canvas>
+    <canvas id="inking" aria-hidden="true"></canvas>
     <div id="tip"></div>
     <button id="fit" hidden>${icon('fit')} Fit</button>
     <div id="toast" role="status" hidden></div>

@@ -32,17 +32,21 @@ function loupe(ctx,canvas,x,y,width,height,hex) {
   ctx.restore()
 }
 
-export function mountPaper({canvas,fit,source,history,tool,commit,select,tip,toast}) {
-  const ctx=canvas.getContext('2d')
+export function mountPaper({canvas,layer,fit,source,history,tool,commit,select,tip,toast}) {
+  const ctx=canvas.getContext('2d'), live=layer.getContext('2d')
   const prompt=tip.textContent
   const fingers=new Map()
   let view, width, height, normal=1, draft, pins=[], panning=false, request, moved=false, hold
   let fitInk=history.value.notes.some(n=>n.strokes.length), clipped=false
   const pad=source.image?14:0
 
-  function paint() {
-    request=null
-    const {notes,index}=history.value
+  // The sheet and its numbered strokes stay still while a finger draws.
+  // Both the view and notes are replaced on change. Only then do we need
+  // to draw the model again and find space for each number.
+  let paintedView, paintedNotes
+  function background(shown) {
+    paintedView=view
+    paintedNotes=shown
     const {scale,x,y}=view
     ctx.setTransform(canvas.width/width,0,0,canvas.height/height,0,0)
     ctx.clearRect(0,0,width,height)
@@ -63,16 +67,26 @@ export function mountPaper({canvas,fit,source,history,tool,commit,select,tip,toa
     const {image,frame}=source
     if (image) ctx.drawImage(image,0,0,frame.width,frame.height)
     const radius=11.5/scale
-    const shown=draft?.erased || moveMark(history.value,draft?.picked)
     pins=badges(shown,radius,{x:-x/scale,y:-y/scale,width:width/scale,height:height/scale})
     drawNotes(ctx,shown,pins,radius)
-    if (draft && !draft.erased && !draft.aim && draft.tool!=='pick') {
-      drawStroke(ctx,{points:draft.points,width:3/scale,tool:draft.tool},colour(index).hex)
-    }
     ctx.restore()
+  }
+
+  function paint() {
+    request=null
+    const {notes,index}=history.value
+    const {scale,x,y}=view
+    const shown=draft?.preview || notes
+    if (paintedView!==view || paintedNotes!==shown) background(shown)
+    live.setTransform(layer.width/width,0,0,layer.height/height,0,0)
+    live.clearRect(0,0,width,height)
     if (draft?.aim || draft?.tool==='pick') {
       const [u,v]=draft.points[0]
-      loupe(ctx,canvas,u*scale+x,v*scale+y,width,height,colour(index).hex)
+      loupe(live,canvas,u*scale+x,v*scale+y,width,height,colour(index).hex)
+    } else if (draft && draft.tool!=='erase') {
+      live.translate(x,y)
+      live.scale(scale,scale)
+      drawStroke(live,{points:draft.points,width:3/scale,tool:draft.tool},colour(index).hex)
     }
     fit.hidden=!moved && !clipped
     const picking=tool()==='pick'
@@ -107,8 +121,8 @@ export function mountPaper({canvas,fit,source,history,tool,commit,select,tip,toa
     width=w
     height=h
     normal=Math.max(.01,Math.min((w-pad)/source.frame.width,(h-pad)/source.frame.height))
-    canvas.width=Math.round(width*ratio)
-    canvas.height=Math.round(height*ratio)
+    canvas.width=layer.width=Math.round(width*ratio)
+    canvas.height=layer.height=Math.round(height*ratio)
     // Fit to ink only on an explicit Fit or when reopening a drawing.
     // Rotating a phone twice should not enlarge a half-drawn idea.
     if (!view || !moved) reset()
@@ -131,7 +145,13 @@ export function mountPaper({canvas,fit,source,history,tool,commit,select,tip,toa
     if (previous && distance(previous,point)*view.scale<.4) return
     if (draft.aim || draft.tool==='pick') {
       draft.points=[point]
-      if (draft.tool==='pick') draft.picked=closestMark(history.value.notes,point,13/view.scale)
+      if (draft.tool==='pick') {
+        const picked=closestMark(history.value.notes,point,13/view.scale)
+        if (picked!==draft.picked) {
+          draft.picked=picked
+          draft.preview=moveMark(history.value,picked)
+        }
+      }
       redraw()
       return
     }
@@ -141,21 +161,20 @@ export function mountPaper({canvas,fit,source,history,tool,commit,select,tip,toa
       const count=previous?Math.ceil(distance(previous,point)/r):1
       const samples=Array.from({length:count},(_,i)=>previous?
         point.map((v,k)=>v+(previous[k]-v)*i/count):point)
-      draft.erased=draft.erased.map(n=>({...n,strokes:n.strokes.filter(s=>
-        !samples.some(p=>nearStroke(p,s,r)))}))
+      const notes=draft.preview || history.value.notes
+      const next=notes.map(n=>{
+        const strokes=n.strokes.filter(s=>!samples.some(p=>nearStroke(p,s,r)))
+        return strokes.length===n.strokes.length?n:{...n,strokes}
+      })
+      if (next.some((n,i)=>n!==notes[i])) draft.preview=next
     }
     redraw()
   }
   function finish() {
     const {notes,index}=history.value
-    if (draft.tool==='pick') {
-      const next=moveMark(history.value,draft.picked)
-      if (next!==notes) commit(next)
-      else toast(draft.picked?'Already in this note':'Tap closer to a mark')
-      return
-    }
-    if (draft.erased) {
-      if (draft.erased.some((n,i)=>n.strokes.length!==notes[i].strokes.length)) commit(draft.erased)
+    if (draft.tool==='pick' || draft.tool==='erase') {
+      if (draft.preview && draft.preview!==notes) commit(draft.preview)
+      else if (draft.tool==='pick') toast(draft.picked?'Already in this note':'Tap closer to a mark')
       return
     }
     const stroke=completeStroke(draft.points,draft.tool,view.scale)
@@ -186,7 +205,7 @@ export function mountPaper({canvas,fit,source,history,tool,commit,select,tip,toa
       panning=true
       redraw()
     } else {
-      draft={tool:tool(),points:[],erased:tool()==='erase'?history.value.notes:null}
+      draft={tool:tool(),points:[]}
       addPoint(e)
       if (source.sample && draft.tool==='pen' && e.pointerType==='touch') {
         hold=setTimeout(()=>{

@@ -43,6 +43,39 @@ test('a finger sketch can travel through the clipboard into a clean context',{sk
     return {tab,touch,tap,stroke,write,copy}
   }
 
+  await t.test('a live stroke settles once and a cancelled eraser restores the ink',async()=>{
+    const {tab,touch,tap}=await visit('sketch.html')
+    const layers=tab.locator('#board canvas')
+    await tab.locator('#paper').waitFor()
+    // Sample the centre of a red stroke on the sheet and the temporary
+    // drawing layer. Test what a finger sees before and after lift.
+    async function redAtCentre() {
+      return layers.evaluateAll(async canvases=>{
+        await new Promise(resolve=>requestAnimationFrame(resolve))
+        return canvases.map(canvas=>{
+          const box=canvas.getBoundingClientRect()
+          const x=(200-box.left)*canvas.width/box.width
+          const y=(315-box.top)*canvas.height/box.height
+          const [red,green]=canvas.getContext('2d').getImageData(x,y,1,1).data
+          return red>green+80
+        })
+      })
+    }
+    await touch('Start',[74,315])
+    await touch('Move',[326,315])
+    assert.deepEqual(await redAtCentre(),[false,true])
+    await touch('End')
+    assert.deepEqual(await redAtCentre(),[true,false])
+    await tap('erase')
+    await touch('Start',[200,315])
+    assert.deepEqual(await redAtCentre(),[false,false])
+    await touch('Cancel')
+    assert.deepEqual(await redAtCentre(),[true,false])
+    await tap('undo')
+    assert.deepEqual(await redAtCentre(),[false,false])
+    await tab.close()
+  })
+
   await t.test('pinch rolls back tentative ink, cancellation, erasing, undo, redo and reload',async()=>{
     const {tab,touch,stroke,tap,copy,write}=await visit('sketch.html')
     await tab.locator('#paper').waitFor()
