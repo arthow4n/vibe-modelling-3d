@@ -56,7 +56,10 @@ export function arch(opts={}){
   function push(a){
     const path=a<4?.41+.08*a:.73+.301*(a-4)
     const p={...feet(a,0),roll,fan:fan*clamp((a-5)/10),y:-22.35,z:path+gap*clamp(1-a/6),second:backwards}
-    return through('span',p,opts)
+    // A lateral correction is an explicit movement of the hand. It
+    // starts after contact and moves back to the middle of the lane.
+    const offset=opts.realign?opts.offset*clamp((6.4-a)/6):opts.offset
+    return through('span',p,{...opts,offset})
   }
   // At the first end stop the hand is already touching the underside.
   // Exchange the unknown from forward travel to normal travel. Start at
@@ -70,7 +73,7 @@ export function arch(opts={}){
     const t=(a-spanLimit)/spanLimit
     const p={...feet(spanLimit,a-spanLimit),y:y0+(1.5-y0)*t,z:0,roll,
       second:!backwards,fan:fan*clamp(2-t*2),ext:clamp(t*1.6),spread:t,bank:9*t,tilt:2-8*t}
-    return meet('span',lane('span',p,opts),[0,0,1])
+    return meet('span',lane('span',p,opts.realign?{...opts,offset:0}:opts),[0,0,1])
   }
 }
 
@@ -86,5 +89,34 @@ export function sequence(type,opts={},density=1){
   }
   const moving=steps.filter(s=>s>=(opts.start??0)).map(solve)
   if(moving.some(row=>!row))throw Error(type+' misses on the prescribed lane')
+  if(opts.hook)settle(moving,density)
   return [...lead(type,moving[0].state,opts,(archway?18:12)*density),...moving]
+}
+
+// The hand has passed under Span. Curl without further forward travel.
+// The sleeve can now push the far feet OUT. Solve for their new position
+// as well as the hand height. Remain just on the driving side of neutral
+// work. This branch is for free-running tracks, without static friction.
+function settle(rows,density){
+  const start=rows.at(-1).state
+  const side=start.second?'camera':'usb'
+  const hold=(curl,value)=>meet('span',{...start,z:0,curl,[side]:value},[0,0,1])
+  for(let i=1;i<=4*density;i++)rows.push(hold(.16*i/(4*density),spanLimit))
+  for(let i=1;i<=14*density;i++){
+    const curl=.16+.56*i/(14*density)
+    let upper=rows.at(-1).state[side],lower=upper-1.6
+    let row=hold(curl,upper)
+    if(row.drive>=0||hold(curl,lower).drive<=0)throw Error('Missing far-foot balance')
+    for(let k=0;k<12;k++){
+      const mid=(upper+lower)/2
+      const step=hold(curl,mid)
+      if(step.drive<0){
+        upper=mid
+        row=step
+      }else lower=mid
+    }
+    const inward=start.second?row.near:row.far
+    if(inward<=0||row.drive<-.001)throw Error('Unstable arch at '+curl)
+    rows.push(row)
+  }
 }

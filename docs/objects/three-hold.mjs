@@ -13,7 +13,7 @@ const layout={
   bow:{wrist:[-107.298,-80.042,-17.682],tune:{}},
   glide:{wrist:[-105.748,-79.242,-17.682],tune:{7:-.03}},
   span:{wrist:[-110.848,-83.942,-25.582],yaw:11,tilt:-4,
-    tune:{4:-.01,7:-.088,8:.087,11:.148,12:.046,13:-.223,14:-.057,15:.008,16:-.04}}
+    tune:{4:-.01,7:-.122,8:.087,11:.148,12:.046,13:-.223,14:-.057,15:.008,16:-.04,17:-.024}}
 }
 export function grip(type,progress=0,mirror=false,close={}){
   const {wrist,yaw=0,tilt=0,tune}=layout[type]
@@ -38,7 +38,7 @@ export function grip(type,progress=0,mirror=false,close={}){
 export const closed={
   bow:{7:.03930008,11:-.06371526,15:.05154586,19:.08782382},
   glide:{7:.06490477,11:-.04255882,15:.05154586,19:.08782382},
-  span:{7:.01092657,11:-.04635713,15:.04869018,21:.10330957}
+  span:{7:-.12531788,9:.35,10:.1575,11:-.04635713,15:.0092870,17:.024,21:.10330957}
 }
 
 // In the second pose the index moves off the carrier onto the back.

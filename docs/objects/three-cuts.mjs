@@ -53,6 +53,8 @@ export function slices(type,shot,picking){
     'Through the fingertip before contact',box:[-32,-top,66,top+4].join(' '),
     mark:p.point?[0,-at[2]]:null,lines:vertical(parts,at,head,false,true)}
   if(!tunnel)return [skin,camCut]
+  if(p.block)return [skin,{title:'Second contact across the outer link',
+    box:'-22 -28 73 35',mark:[0,-p.block[2]],lines:vertical(parts,p.block,0,true,true)}]
   const near=Math.cos((angle-(p.head||0))*rad)>0
   const x=near?20.05:13.45
   return [skin,{title:near?'Outer link and foot · USB side':'Inner link and foot · reversed',

@@ -10,8 +10,11 @@ const contactLabels={
   straight:'Straight from USB',diagonal:'Hand at +22°',other:'Hand at −22°',
   skew:'Swivel at +22°',opposite:'Swivel at −22°',ajar:'Partly raised',
   high:'Above the well · stops',crosswise:'Across 90° · stops',
-  reverse:'Reversed · stops',sweep:'Reversed · turn and retry'}
-const spanLabels={diagonal:'Hand and arch at 22°',skew:'Shoulder at 30° · turns',reverse:'Reversed · opens'}
+  reverse:'Reversed · stops',sweep:'Reversed · turn and retry',
+  skim:'Finger 0.6 mm higher',offset:'Hand 5 mm to the right'}
+const spanLabels={diagonal:'Hand and arch at 22°',skew:'Shoulder at +50° · turns',
+  opposite:'Shoulder at −50° · turns',reverse:'Reversed · opens',
+  offset:'2.5 mm right · recentre',drift:'2.5 mm right · blocked'}
 const namesForHold={right:'Adjust · right hand',left:'Adjust · left hand',brace:'Four fingers braced',edge:'Index on sloping edge'}
 export const blocked=(v,path)=>path==='high'||path==='crosswise'||path==='reverse'&&v!=='span'
 export function menu(page,v,data){
@@ -31,10 +34,13 @@ export function controls(page,v,path,data){
     const {at,poses}=data[v][path],end=poses.length-1
     const buttons=[['Start',0]]
     if(path==='sweep')buttons.push(['Miss',14],['Turn',37],['Side',57],['Reach again',82])
-    if(path==='skew'&&span)buttons.push(['Turn',poses.findIndex(p=>p.steering)])
+    if((path==='skew'||path==='opposite')&&span)buttons.push(['Turn',poses.findIndex(p=>p.steering)])
     if(at===end)buttons.push(['Stop',at])
     else{
-      buttons.push(['Touch',at],['Lift',at+(span?7:5)],['Under',at+(span?18:13)],['Through',end])
+      buttons.push(['Touch',at],['Lift',at+(span?7:5)],['Under',at+(span?18:13)])
+      const through=span?poses.findIndex(p=>p.usb===spanLimit&&p.camera===spanLimit):-1
+      if(through>0&&through<end)buttons.push(['Through',through],['Curl',end])
+      else buttons.push([path==='drift'?'Stop':'Through',end])
     }
     const views=page==='pickup'?{close:'Close',rear:'Back',side:'Edge',whole:'Whole hand'}:{}
     return {start:at,slider:'Reach',step:1,end,buttons,views}
@@ -84,12 +90,20 @@ function pickupText({v,at,path},p,touch){
     'A straight low stroke fails in this orientation. A real hand could change course or turn the swivel.']
   const after=at-touch
   if(span){
+    if(p.block)return ['A neighbouring finger hits the link',
+      'The hand is 2.5 mm to the right. The middle finger drives the sleeve but another finger meets the outside arm. The reach stops here.',
+      'Try the recentred path. It starts at the same offset and moves the whole hand back to the middle during the first lift.']
+    if(p.curl)return ['Curl against the sleeve',
+      'As the middle finger bends, its pressure changes direction. The nearer feet stay at their stop. The far feet can slide back out and the sleeve follows the finger.',
+      'This assumes free tracks. The finger still needs a secure purchase on the print. Try pulling towards USB as well as out from the back.']
     if((p.usb>0&&p.camera>0)||p.usb+p.camera>=spanLimit)return ['Lift as the finger passes through',
       'The first pair has reached its stop. The back of the finger lifts the sleeve and the far feet move in. The finger straightens to clear the opening.',
       'A forward push alone can stall here. Try the final wrist angle on a backed sample.']
     return [after?'Raise the arch':'Touch the outside of the sleeve',
       'The near feet can move towards the centre while the far feet stay out. The sleeve rises and moves away from the finger.',
-      path==='diagonal'?'This diagonal keeps the hand aligned with the lane. Choose the 30° shoulder to see steering.':risk.span]
+      path==='diagonal'?'This diagonal keeps the hand aligned with the lane. Choose a 50° shoulder to see steering.':
+        path==='offset'?'Here the hand moves 2.5 mm back towards centre during the lift. The blocked example holds its line.':
+        path==='drift'?'The hand stays 2.5 mm to the right. Keep an eye on the adjacent finger.':risk.span]
   }
   if(p.fold>18)return [p.fold>80?'Curl into the hoop':'Pass under the rim',
     'The back of the finger now presses on the underside. The ring can fold freely. The hand lifts as it advances.',risk[v]]
@@ -110,7 +124,7 @@ export function guide(s,shot,data){
     const r=data[v][path]
     ;[title,text,note]=pickupText(s,p,r.at)
     read=(at+1)+' / '+r.poses.length+' · '+size(v,p)
-    if(page==='cut')hint=p.point?'Orange ring marks the touch · Sections in mm':'Between contacts · Sections in mm'
+    if(page==='cut')hint=p.block?'Two contacts · The lower cut looks across the phone':p.point?'Orange ring marks the touch · Sections in mm':'Between contacts · Sections in mm'
   }else if(page==='case'||page==='joint'){
     if(page==='case'){
       ;[title,text,note]=primers[v]

@@ -62,7 +62,18 @@ for(const t of [0,.4,4,spanLimit]){
   console.log('Span near travel, height, near slope',t,fmt(ridge(t,0).z),fmt(gain/2))
 }
 
-// One simple supported, round, straight pin with two symmetric point loads.
+// With only track end stops the closed links could go over centre.
+// Account separately for the two central lands under the sleeve ends
+// and the inner eyes. Assumes centred, aligned parts and a rigid back.
+const extension=Math.hypot(21.3,2.65)-21.3
+assert(extension<.27)
+const sleeve=3.05+2.35-.29, eye=2.92+2.35, lash=(2.15-1.75)/2
+const rise=eye-(2.75+.85)
+console.log('Span extension to flatten, lowest sleeve, inner eye, pin, eye rise over lifted foot',
+  fmt(extension),fmt(sleeve),fmt(eye),fmt(eye-lash),fmt(rise))
+assert(rise>1.6&&sleeve>5&&eye-lash>5)
+
+// One simply supported, round, straight pin with two symmetric point loads.
 // The lever measured from each support to the nearer load matters more
 // than the average shear value. N / mm² is MPa. No material allowables.
 for(const load of [2.8,8]){

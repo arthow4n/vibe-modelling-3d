@@ -18,7 +18,8 @@ All three fold level. None has a reported print or a proven suspension load.
   the camera give a flat accessory somewhere to land.
 - **[Span](span_assembled.step)** replaces the hoop with a two-ended tunnel.
   Pushing the central sleeve moves the nearer feet along their tracks and
-  raises the arch. The sleeve can turn as the finger passes under it.
+  raises the arch. The sleeve can turn as the finger passes under it. A push against a
+  curved shoulder can steer the opening if drag is low.
 
 The [existing broad plate](../pixel_pocket/README.md) remains available.
 [First contact and effort](notes/start.md) explains why that design can
@@ -42,10 +43,16 @@ Choose **Contact** at any pickup step to see the same visible finger in
 section. Tap a surface in 3D and choose **Copy for chat** to share a view.
 The movement is calculated for a chosen path with the phone stationary.
 
+Span shows why a touch by itself is insufficient. Compare [a second
+finger catching the link](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=span&path=drift&at=40)
+with [a 2.5 mm sideways correction](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=span&path=offset&at=40).
+At full reach, [curl under the sleeve](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=span&at=76)
+and look at the feet. One pair can back out.
+
 ## Start with one plate
 
 [compare.step](compare.step) carries **17 PETG parts** including three
-rigid test frames. The QIDI Q2C estimate is **92.62 g and 2 h 49 min**.
+rigid test frames. The QIDI Q2C estimate is **93.90 g and 2 h 50 min**.
 Keep the supplied layout together as a single object with multiple parts.
 The [STL](compare.stl) carries the same layout. Use the 270 × 270 mm bed,
 0.4 mm nozzle, 0.20 mm layers, four walls, 100% infill and supports off.

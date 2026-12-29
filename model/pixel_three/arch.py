@@ -134,24 +134,45 @@ def base():
     for s in (-1, 1):
         slot = c.block(21.3,23.5,-3.6,3.6,3.1,10)
         disk = disk.cut(slot if s>0 else slot.mirror('YZ'))
-    # Ramp down the unused shoulders to reduce weight and snagging.
-    for s in (-1,1):
-        taper = (cq.Workplane("XZ",origin=(0,35,0))
-                 .polyline([(s*25.55,TOP),(s*30.4,3.55),(s*35,3.55),(s*35,10),(s*25.55,10)])
-                 .close().extrude(70))
-        taper = taper.edges('|Y').filter(lambda e: .01>abs(e.Center().z-3.55) and
-                                         abs(e.Center().x)<32).fillet(2)
-        disk = disk.cut(taper)
-    # Blend the entrance out towards the rail stops.
+    return guide(disk)
+
+
+def guide(disk):
+    # The outer foot slots break the leading shoulder at about 43°.
+    # Build out from the rail. The underside follows the raised arm
+    # when the opposite foot advances and this foot is still parked.
+    inside = OUTSIDE-SHOE
+    centre,outside = (OUTSIDE+EDGE)/2,EDGE+SHOE
+    bottom = 5.57
+    roof = (cq.Workplane("XZ", origin=(0,-20,0))
+            .polyline([(inside,bottom), (centre,bottom+.8*(centre-inside)),
+                       (outside,bottom), (outside,TOP), (inside,TOP)])
+            .close().extrude(4.5))
+    # Most upright outer arm at this end of the track. Offset its upper
+    # tangent by 0.62 mm, measured normal to the arm.
+    run = FOOT-SHIFT/2
+    rise = sqrt(SHUT**2-run**2)
+    def end_y(z):
+        return -FOOT + ((z-TOE)*run - (EYE+.62)*SHUT)/rise
+    limit = (cq.Workplane("YZ", origin=(18,0,0))
+             .polyline([(-25,5),(end_y(5),5),(end_y(8),8),(-25,8)]).close().extrude(4))
+    roof = roof.intersect(limit)
+    disk = disk.union(roof.union(roof.mirror("YZ")))
+    # A circular shoulder about the pivot gives no turning moment. Use
+    # two offset cones and steeper end faces approaching the finger lane.
+    # Give the first strands of each outer vault an actual wall to
+    # grow from. A slimmer 0.56 slope left a tiny detached island.
+    offset, radius = 4.65, 27.46
+    edge = 3.55
+    cone = (cq.Workplane("XZ")
+            .polyline([(0,edge-.01), (radius+.78*(TOP-edge),edge-.01),
+                       (radius,TOP), (0,TOP)]).close()
+            .revolve(360,(0,0),(0,1)).edges(">Z").fillet(.32))
+    shoulders = c.xy(cone,offset,0).union(c.xy(cone,-offset,0))
     for side in (-1,1):
-        chute = (cq.Workplane("YZ",origin=(-33,0,0))
-                 .polyline([(side*25.55,TOP),(side*30.0,3.55),(side*36,3.55),(side*36,10),(side*25.55,10)])
+        chute = (cq.Workplane("YZ", origin=(-33,0,0))
+                 .polyline([(side*25.68,TOP), (side*27.46,edge),
+                            (side*36,edge), (side*36,10), (side*25.68,10)])
                  .close().extrude(66))
-        chute = chute.edges('|X').filter(lambda e: .01>abs(e.Center().z-3.55) and
-                                         abs(e.Center().y)<31).fillet(2)
         disk = disk.cut(chute)
-    envelope = (cq.Workplane("XZ").polyline([(0,0),(33,0),(33,3.55),
-                (32.25,3.55),(29.1,TOP),(0,TOP)]).close()
-                .revolve(360,(0,0),(0,1)))
-    # The taper only trims the visible neck.
-    return disk.intersect(envelope.union(c.disc(SEAT.flange+1,-1,1.94)))
+    return disk.intersect(shoulders.union(c.disc(SEAT.flange+1,-.01,edge)))

@@ -63,13 +63,21 @@ def archway(parts):
         for swing in (vertical-3,vertical-7,arch.position(arch.SHIFT,arch.SHIFT)[2]):
             separate(stand(swing),hub)
     print("Feet through from the back and upright",flush=True)
-    for u,v in [(0,0),(.1,0),(0,.1),(1,0),(3,0),(6,0),(9,0),(13,0),
+    vault = hub.intersect(c.block(18.181,21.919,-24,-20.30,5.49,8))
+    for u,v in [(0,0),(.1,0),(0,.1),(.25,0),(.5,0),(1,0),(2,0),(3,0),(6,0),(9,0),(13,0),
                 (arch.SHIFT,0),(arch.SHIFT,7),(arch.SHIFT,arch.SHIFT),
-                (0,arch.SHIFT),(0,8),(10,10)]:
+                (0,arch.SHIFT),(0,8),(0,12),(.5,arch.SHIFT),(10,10)]:
         objs=[hub]
         for n in ("inner","outer","roller","axle"):
             item=arch.move(parts[n],n,u,v)
             assert item.val().BoundingBox().zmin>=c.FILM-1.e-5
+            if n=="outer" and u<=6:
+                # The parked foot passes under the little guide roof.
+                tip = item.intersect(c.block(18.48,21.62,-25,-20.30,1,7))
+                if tip.val().Solids():
+                    space = tip.val().distance(vault.val())
+                    print("Foot travel",u,v,"to roof",round(space,3),flush=True)
+                    assert space>.28
             for other in objs:
                 separate(item,other)
             objs.append(item)
@@ -105,7 +113,13 @@ def mount(model, blank, phone):
                 separate(loaded,trial)
                 overlap=loaded.val().intersect(case.val()).Solids()
                 print("Rise",up,"pad overlaps (mm³)",[round(w.Volume(),4) for w in overlap],flush=True)
-                assert len(overlap)==3
+                if seat.pad_gap>0:
+                    assert not overlap
+                    for y in (.07,.19):
+                        cut = c.xy(loaded,0,y).val().intersect(case.val())
+                        assert len(cut.Solids())==int(y>seat.pad_gap)
+                else:
+                    assert len(overlap)==3
                 for cut in overlap:
                     p=cut.Center()
                     assert p.x**2+(p.y-seat.y)**2 > (seat.flange-.11)**2

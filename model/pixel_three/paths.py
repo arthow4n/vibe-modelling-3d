@@ -119,6 +119,7 @@ def check(layers):
         for y in (92.6,94.4,96.2):
             pin(layers,"Glide slot",cx,y,2.64)
         window(layers,"Span rail",87.5+16.75*sign,85,9,52,2.5,6)
+        window(layers,"Foot hood",87.5+20.05*sign,63,12,10,5.2,7.4)
     for x in (33,43):
         for y in (72,104):
             window(layers,"Link",x,y,8,30,.4,5.8)

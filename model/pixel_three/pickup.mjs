@@ -21,8 +21,11 @@ function validate(type,name,opts,density){
       if(a.angle!==state.angle&&Math.abs(a.angle-state.angle)>.00001)
         assert(hit&&prev.hit&&steering&&prev.steering&&twist*(state.angle-a.angle)>0,
           label+' unforced swivel')
-      if(['usb','camera','fold'].some(k=>(a[k]??0)!==(state[k]??0)))
-        assert(hit&&prev.hit&&drive>0&&prev.drive>0,label+' lift without contact')
+      for(const k of ['usb','camera','fold']){
+        const delta=(state[k]??0)-(a[k]??0)
+        if(delta)assert(hit&&prev.hit&&drive*delta>0&&prev.drive*delta>0,
+          label+' motion without a driving contact')
+      }
     }
     const h=reaching(state)
     const key=hit&&(hit.key??target(type))
@@ -33,10 +36,13 @@ function validate(type,name,opts,density){
     if(hit){
       worst=Math.max(worst,gap)
       if(search)assert(i<at)
-      else if(steering)minTurn=Math.min(minTurn,-twist)
+      else if(steering)minTurn=Math.min(minTurn,Math.abs(twist))
       else if(!opts.stalled){
-        assert(i>=at&&drive>0,label+' insufficient opening moment')
-        least=Math.min(least,drive)
+        assert(i>=at)
+        if(!opts.hook||!state.curl){
+          assert(drive>0,label+' insufficient opening moment')
+          least=Math.min(least,drive)
+        }
       }
     }else if(i>at)assert.fail(label+' lost support')
     return hit?{...state,contact:key,point:hit.point,force:hit.force,drive,twist,steering}:{...state}

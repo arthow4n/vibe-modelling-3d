@@ -32,11 +32,14 @@ class Seat:
     trial_min: float
     trial_max: float
     rest: float = 0.
+    pad_gap: float = -.10
 
 
 SMALL = Seat(-19.2, 21.8, 27.4, True, -60., 34.)
 TRACK = Seat(SMALL.y, SMALL.land, SMALL.flange, True, -60., 53., 6.10)
-LARGE = Seat(-20.0, 32.25, 36.5, False, -47., 43.)
+# Allow steering by a push on the outer shoulders. The TPU pads still
+# limit side play, but should contact only under load on the arch.
+LARGE = Seat(-20.0, 32.25, 36.5, False, -47., 43., pad_gap=.12)
 
 
 def xy(obj, x, y):
@@ -79,7 +82,7 @@ def mask(seat, *, rigid):
     outer = seat.flange+RADIAL
     cavity = disc(outer, BACK-SHOULDER, BACK+1)
     if not rigid:
-        stop = xy(disc(3, -1, BACK+1), seat.flange-.10+3, 0)
+        stop = xy(disc(3, -1, BACK+1), seat.flange+seat.pad_gap+3, 0)
         slit = (cq.Workplane("XY", origin=(outer+1.65, 0, BACK-SHOULDER))
                 .slot2D(10, 1.10, 90).extrude(BACK))
         for a in (90, 210, 330):
