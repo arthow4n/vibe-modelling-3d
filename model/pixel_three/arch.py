@@ -25,8 +25,10 @@ EDGE = 21.6
 SHOE = .32
 DECK = .9
 GRIP = 23.2
-RAIL = 5.94
-SIDE_SLOPE = 1.05
+# Matching the 45° stud taper leaves 0.21 mm even with the arm
+# pressed against this wall. A steeper roof pinched the tip first.
+RAIL = 5.98
+SIDE_SLOPE = 1.
 
 
 def position(usb, camera):

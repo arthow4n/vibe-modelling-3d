@@ -17,13 +17,13 @@ filament pins and any failed parts. There is no physical print report.
 
 | PETG job | Estimate | Filament | Separate automatic tree test |
 | --- | ---: | ---: | --- |
-| [All three trials](../compare.step) | 2 h 49 min 09 s | 92.65 g | Glide slots and Span sleeve |
+| [All three trials](../compare.step) | 2 h 49 min 08 s | 92.62 g | Glide slots and Span sleeve |
 | [Bow trial](../bow_trial.step) | 50 min 04 s | 27.89 g | None |
 | [Glide trial](../glide_trial.step) | 1 h 03 min 06 s | 35.92 g | Support requested |
-| [Span trial](../span_trial.step) | 59 min 58 s | 28.91 g | Support requested |
+| [Span trial](../span_trial.step) | 59 min 57 s | 28.88 g | Support requested |
 | [Bow grip](../bow.step) | 23 min 43 s | 10.95 g | None |
 | [Glide grip](../glide.step) | 29 min 20 s | 14.28 g | Support requested |
-| [Span grip](../span.step) | 37 min 25 s | 15.32 g | Support requested |
+| [Span grip](../span.step) | 37 min 24 s | 15.29 g | Support requested |
 
 ## Where to look before threading the pins
 
@@ -44,8 +44,12 @@ specific reason to try them bare.
 - **Span rails.** The first horizontal roofs crossed 18 mm with a chain
   starting in space. The tracks now build out from the side walls on
   slopes. Matching conical studs run under them. The longest single
-  interval in the checked rail regions is 1.57 mm. A side fence resists
-  spreading. Remove strings in the tracks and underneath. Check the
+  interval in the checked rail regions is 1.62 mm. In the first revision,
+  the tip of a stud came within 0.03 mm of the ceiling when the link
+  shifted 0.32 mm sideways. At matching 45° slopes the vertical clearance
+  is 0.53 mm with the link centred and 0.21 mm at that extreme. Pushing
+  the other way lets the foot lift up to 0.85 mm before the roof bears.
+  A side fence resists spreading. Remove strings in the tracks and underneath. Check the
   small studs for weak layer bonds before assembly.
 - **Glide slots.** Both roofs bridge about 3.94 mm at Z 4.0. On one side
   the next layer runs alongside that bridge. Its centreline lies outside

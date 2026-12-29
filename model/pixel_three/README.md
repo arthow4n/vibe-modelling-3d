@@ -26,7 +26,7 @@ Use the bed layouts below for printing.
 ## Start with one plate
 
 [compare.step](compare.step) carries **18 PETG parts** including three
-rigid test frames. The QIDI Q2C estimate is **92.65 g and 2 h 49 min**.
+rigid test frames. The QIDI Q2C estimate is **92.62 g and 2 h 49 min**.
 Keep the supplied layout together as a single object with multiple parts.
 The [STL](compare.stl) carries the same layout. Use the 270 × 270 mm bed,
 0.4 mm nozzle, 0.20 mm layers, four walls, 100% infill and supports off.
