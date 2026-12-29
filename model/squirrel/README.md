@@ -1,75 +1,95 @@
 # A squirrel with a removable tail
 
-The tail swings 40° either way on a vertical post. A shelf inside the tail
-catches a lug on the post. Lift at the left stop and turn farther to take
-it off. **Only the joint trial is ready to try at this stage.** The animal
-below is an early study of proportions.
+This palm-sized eastern gray squirrel holds an acorn against its nose.
+Its brush swings 40° to either side. A ledge inside the tail catches a
+lug on the body. At the left stop, lift a little and turn farther to
+take the tail off. Everything else prints in one piece.
 
-![Early side view of the sitting squirrel with a full brush and unfinished features](notes/study.webp)
+![Single-colour CAD rendering of the squirrel eating, with its tail curled over its back](../../docs/images/squirrel/feeding.webp)
+
+**Start with the 7 g joint.** The trial and full squirrel both cleared
+the CAD and slicer checks. Neither has a print report. Try the catch,
+turn and release on the short handle before committing to the tall tail.
+
+## Print files
+
+With its tail centred, the squirrel measures **95 × 45 × 90 mm**
+from nose to back, side to side and floor to crest. The full pair takes
+about 33 g of PETG. Each row below is a separate QIDI Q2C job at 100%.
+
+| Print upright | Files | OrcaSlicer estimate | Physical result |
+| --- | --- | --- | --- |
+| Joint trial, both pieces on one plate | [STEP](trial.step) · [STL](trial.stl) · [CAD](trial.py) | 7.00 g · 30 min | Unprinted |
+| Body, feet flat | [STEP](body.step) · [STL](body.stl) · [CAD](body.py) | 19.46 g · 1 h 21 min | Unprinted |
+| Tail, socket down | [STEP](tail.step) · [STL](tail.stl) · [CAD](tail.py) | 13.74 g · 1 h 28 min | Unprinted |
+
+Use the [Q2C PETG profiles](../../.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/)
+with a 0.4 mm nozzle, 0.20 mm layers, two walls and 7% adaptive cubic.
+Keep the automatic outside brim, especially on the tall tail. Leave
+supports off and the slot clear. Select the actual plate fitted to your
+machine. The diagnostic slice used Cool Plate at 60 °C, with 245 °C
+at the nozzle on the first layer and 250 °C thereafter.
+
+Let the prints cool. Remove the brim and any strings. Look into the
+opening for a first-layer lip. Leave the lug and the ledge intact.
+Stop if the joint binds, cracks, sheds plastic or pulls free at centre.
+Keep loose pieces away from young children and pets.
+
+## Fit and swing the tail
+
+Read turns from above. The squirrel's left is your left when you look
+from behind it towards the nose.
+
+1. Stand the body on its feet. Hold it around the shoulders, clear
+   of the ears. Point the curl to the squirrel's left. Line up the wide
+   slot underneath with the lug on the back of the post.
+2. Lower the tail over the post. Leave about 2.6 mm between the tail
+   and its seat. Turn clockwise about 54° until it can drop the rest
+   of the way. Turn the curl towards the nose.
+3. Try a gentle lift at centre. The ledge should catch after about
+   0.6 mm. Swing the brush both ways to its stops. It can move freely
+   within that arc. Pick up the squirrel by its body.
+4. To remove it, turn counterclockwise to the left stop. Pinch across
+   the brush and lift about 2.6 mm. Hold that gap and turn another 50°
+   counterclockwise until the curl points sideways. Shift your fingers
+   as needed. Lift straight off and stand the brush on its flat end.
+   To refit, repeat steps 1 and 2.
 
 ## Try the joint
 
-[Trial STEP](trial.step) · [STL](trial.stl) · [Plate source](trial.py) ·
-[Post and socket](lock.py) · [Checks](check_joint.py)
+Use the tab as a pointer in place of the curl. Look down at the little
+base with its lug pointing left. Point the tab away from you. Lower the
+wide slot over the lug, turn clockwise about 54°, let it drop and turn
+the tab to the right. That is centre. Check the catch and swing both ways.
+Turn counterclockwise to the stop, lift a little, turn until the tab
+points away again and lift off. Refit it several times. Check for a
+change in drag, play or retention.
 
-Print both pieces as supplied, upright in PETG at 100%. Leave the socket
-opening on the bed and keep supports out. Let the parts cool. Remove
-loose threads and check the slot for a first-layer lip.
+The [trial lug](notes/lug.svg) and [socket](notes/keeper.svg) show
+what to look for in the sliced paths. This small print checks the track.
+The tall brush has more leverage and a different cooling history.
 
-1. Look down at the base with the lug pointing left. Hold the base still.
-   Point the tab on the other piece away from you. Match the wide slot
-   underneath to the lug and lower it onto the post.
-2. At the first stop there should still be a small gap. Turn the tab
-   clockwise about 54° and let it drop the last 2.6 mm. Turn until the
-   tab points right. Check it swings both ways. A gentle straight lift
-   at centre should catch after 0.6 mm.
-3. Turn counterclockwise to the stop. Lift about 2.6 mm, turn another
-   50° until the tab points away again and lift straight off. Refit it.
-   Stop if it sticks, scrapes heavily, cracks or pulls free at centre.
+## Design and checks
 
-### What the trial covers
+The [photograph comparisons](notes/photographs.md) show how the seated
+posture, back, paws and face relate to two real squirrels. Edit the
+[body and acorn](animal.py), [facial features](anatomy.py) or
+[brush](plume.py) using the [surface controls](skin.py). The
+[post and socket](lock.py) share their dimensions with the trial.
 
-| Item | Print status | Evidence |
-| --- | --- | --- |
-| [Joint test](trial.step) | No print report | Orca estimates 7 g. Check the fit and repeat the turn and lift. |
-| Whole squirrel | Study in progress | Tail leverage, handling and clearance around the haunches still need checking. |
+[Joint choice, clearances and slice sections](notes/engineering.md) ·
+[Full motion results](notes/motion.json) · [Plate checks](notes/plates.json)
 
-The pilot has 0.22 mm radial clearance and the lug has 0.36 mm at its
-outer edge. A plain loose pin offers no positive restraint. A tight one
-would tie turning effort to pull-out force. The stepped track separates
-these two actions without a spring, flexible insert or fastener.
+The full STEP pair cleared 202 sampled positions. An attempted straight
+pull at centre and overtravel past both stops produced interference as
+intended. Only printing can settle how easily the tail turns, whether it
+rattles, how the thin relief prints or how long the catch lasts.
 
-The CAD check cleared 202 distinct positions through assembly, swing,
-removal and refitting on the trial. A straight push at centre, a pull at
-centre, overtravel at either end, too little lift and missing the release
-slot all gave solid interference. A second calculation with 0.27 mm radial
-clearance retained those blocks. Only the 0.22 mm version is exported.
+## Credits
 
-OrcaSlicer 2.4.2 accepted the centred trial STL without notices. The
-automatic tree support check at 30° generated no supports. The
-[QIDI Q2C profiles](../../.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/)
-use a 0.4 mm nozzle, 0.20 mm layers, two walls and 7% adaptive cubic.
-The diagnostic Cool Plate setting was 60 °C and the nozzle 245 °C on
-the first layer, then 250 °C. Select the bed actually fitted.
-The [lug section](notes/lug.svg) shows the rising underside and
-[the socket section](notes/keeper.svg) shows the sloping roof and open
-track in the sliced paths. Sag, drag, retention and wear remain untested.
-
-## Photographs and credits
-
-The original CadQuery study uses two full-body photographs of eastern
-gray squirrels. Both Commons records include Flickr licence checks,
-capture dates and camera metadata. The photographs remain with their
-authors under [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
-
-- [Jeff Kubina, Squirrel, 23 March 2008](https://commons.wikimedia.org/wiki/File:NorthAmericanSquirrel.jpg)
-  shows the low tail root and hocks, broad knee and short ear. The early
-  [side study](notes/study.webp) leaves too wide a gap behind the rump
-  and needs a fuller curl at the top.
-- [Bruno Nascimento, get some nuts., 31 March 2010](https://commons.wikimedia.org/wiki/File:Sciurus_carolinensis_-St_James_Park,_London,_England-8a.jpg)
-  shows the nose down against the food, elbows apart and small paws
-  coming together below it. The model still needs the paws and face.
-
-Design and checks by OpenAI Codex for Sheng-Han Su, December 2026.
-The running model's exact version and reasoning effort are unverified.
-Repository-owned source and geometry follow the [repository licence](../../LICENSE).
+Designed and checked for Sheng-Han Su by OpenAI Codex in Codex Cloud,
+December 2026. GPT-6.3 Astra was requested. Exact running model and
+reasoning effort are unverified. The geometry is original. Repository-owned
+source and geometry follow the [MIT licence](../../LICENSE).
+[Jeff Kubina and Bruno Nascimento’s photographs](notes/photos/LICENSE.md)
+retain their CC BY-SA 2.0 licences.
