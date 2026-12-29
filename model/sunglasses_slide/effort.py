@@ -61,6 +61,7 @@ def check(kind, s):
     # limiting positions. The case is treated as one body at each instant.
     if kind=='slide':
         cases = [('start','shut',v,-.8*v) for v in (10,15,20)]
+        cases += [('edge','open',v,-.35*v) for v in (5,10,15)]
         cases += [('finish','open',-v,-.05*v) for v in (5,10,15)]
     else:
         cases = [('start','shut',-v,v*ratio) for v in (3,5,8) for ratio in (.5,.7,1.0)]

@@ -1,6 +1,8 @@
 import {linkView} from './view-link.mjs'
 import {prepare} from './sunglasses-motion.mjs'
-import {product,original} from './sunglasses-use.mjs'
+import {product,original,actions as starting,position} from './sunglasses-use.mjs'
+import {support} from './sunglasses-grips.mjs'
+import {handParts} from './myohand.mjs'
 
 const $=id=>document.getElementById(id)
 const record='https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/'
@@ -27,7 +29,6 @@ const labels={
   case:'Closed',open:'Open',loaded:'Loaded',take:'Lift out',empty:'Empty',
   return:'Put back',close:'Close'
 }
-const starting={open:26,take:55,return:35,close:71}
 const frameNote='The folded frame is an example. Check your own glasses for rubbing and clearance before carrying them.'
 const handNote='One hand size is shown. Try the grip without lenses first. These poses show a path, with no measured effort or spring speed.'
 
@@ -36,7 +37,7 @@ function explain(kind,step,at) {
   if(kind==='printed')return ['Compare the closed cases',
     'Switch to either new design at this scale. Both leave room for the original lined space of 154.4 × 74.4 × 59.4 mm.',spec.note]
   if(step==='case')return slide?['Find the two grooves',
-    'Push the centre of this edge away from you. Leave 89.4 mm clear behind the well. This case is 5.72 mm shallower and 9.6 mm wider than E.',spec.note]:
+    'Start in the groove closest to you. Leave 89.4 mm clear behind the well. This case is 5.72 mm shallower and 9.6 mm wider than E.',spec.note]:
     ['Find the bar below the button',
     'Lift the case to reach under it. The wrap is as wide as E and 2.42 mm shallower. Leave about 210 mm from the base to the upright bar.',spec.note]
   if(step==='loaded')return ['Take hold of the upper rim',
@@ -50,25 +51,31 @@ function explain(kind,step,at) {
   if(step==='return')return ['Lower the folded glasses',
     'Bring the frame down with the folded arms at the back. Let go at the lining. Check that nothing sticks up before closing.',frameNote]
   if(step==='open'){
-    if(slide)return ['Push the near edge away',
-      'Support the base. Push evenly above the grooves. Both side tips spread over the first bumps and settle behind the smaller pair at the back.',spec.note]
+    if(slide&&at<=64)return ['Push in the first groove',
+      'Cradle the well in your left hand. Press the right thumb against the far slope of the nearer groove. Slide the roof away from you.',spec.note]
+    if(slide&&at<75)return ['Move the thumb back',
+      'Pause at 72 mm and keep the case level. Lift the thumb clear of the groove. The roof must stay put while you find its exposed edge.',spec.note]
+    if(slide)return ['Finish at the exposed edge',
+      'Push the near edge of the roof away, as level as you can. Lift off after the runners reach the stops. Pushing down can bind the rails.',spec.note]
     if(at<33)return ['Hook the bar from below',
-      'Hold the case off the table. Pull mostly towards you with a slight lift. The two sides of the loop have to stretch past the ears of the button.',spec.note]
+      'Hold the case off the table. Ease the right thumb under the narrow bar. Lift and pull towards you. The shallow lip may slip.',spec.note]
     if(at<67)return ['Guide the front shield up',
-      'Keep the supporting thumb low on the left. Ease off the bar as the front straightens. Watch the two thin bands.',spec.note]
+      'Keep the left thumb low. Bring the right index to the side of the tab while the thumb stays underneath. Pause as the roof starts to turn.',spec.note]
     return ['Leave room for the cover',
-      'Guide the cover as it rises. The last part assumes the material returns upright. Stop if a shield falls across the frame.',spec.note]
+      'Let the index clear the side. Follow the bar with the thumb to the top, then lift away. Check that the cover stays up before reaching in.',spec.note]
   }
   if(slide)return ['Push the far edge towards you',
-    'Press horizontally at the centre of the back edge. Pushing down on the overhang can lock the runners. Check that both front tips return.',spec.note]
+    'Use the middle finger near the centre of the far edge. Pushing down on the overhang can lock the runners. Check that both front tips return.',spec.note]
   return at<42?['Guide the roof down',
-    'Place a thumb over the outside of the soft bar. Fold the wide panel forward until it meets both ends of the cradle.',spec.note]:
+    'Place the index pad against the outside of the soft bar. Guide the wide panel forward until it meets both ends of the cradle.',spec.note]:
     ['Seat the loop over the button',
     'Turn the narrow shield over the front. Press the bar in. Check that the hole surrounds both ears before putting the case away.',spec.note]
 }
 
-function camera(kind,step,hands,side,at) {
+function camera(kind,step,hands,side,at,arms) {
   const slide=kind==='slide'
+  if(arms)return {eye:side?[-.82,.74,.91]:[.22,-.58,1.7],
+    focus:{span:929,target:[57,-155,113],aspect:1.04}}
   let eye,span,target
   if(step==='case'){
     eye=[.52,-1,.59];span=235;target=[0,0,35]
@@ -99,7 +106,7 @@ function start(models) {
   const cases=[...$('cases').querySelectorAll('a')]
   const tabs=[...$('steps').querySelectorAll('a')]
   const key=Object.keys(labels)
-  let kind,step,at,side,plain,hands,value,playing=false,request
+  let kind,step,at,side,plain,hands,arms,value,playing=false,request
   const moving=()=>Object.hasOwn(starting,step)
   function fragment(){
     const params=new URLSearchParams()
@@ -107,6 +114,7 @@ function start(models) {
     if(moving()){
       params.set('at',at)
       if(!hands)params.set('hands',0)
+      if(arms)params.set('arms',1)
     }
     if(plain&&kind!=='printed')params.set('plain',1)
     if(side)params.set('side',1)
@@ -121,17 +129,25 @@ function start(models) {
     const scene=kind==='printed'?{parts:original(models.printed)}:
       product(models[kind],kind,step,at,{hands,plain})
     value=scene.value
+    // Diagnostic overlay of the two collision capsules. Their length,
+    // endpoints and radius come from the same arm poses as the hands.
+    if(arms){
+      for(const h of [support(kind),position(kind,step,at).right]){
+        const shape={...h.arm.upper,name:h.side==='l'?'Left arm':'Right arm',i:27}
+        scene.parts.push(...handParts({shapes:[shape]},{color:'#597986'}))
+      }
+    }
     const [action,description,note]=explain(kind,step,at)
     $('action').textContent=action
     $('description').textContent=description
-    $('note').textContent=note
+    $('note').textContent=arms?'Blue shows the upper arm envelopes from one shoulder setup. The forearm outline is approximate.':note
     $('amount').textContent=value||''
     $('stroke').value=at
     $('stroke').setAttribute('aria-valuetext',labels[step]+' · '+(value||''))
-    for(const [button,state] of [['hands',hands],['side',side],['plain',plain]]){
+    for(const [button,state] of [['hands',hands],['arms',arms],['side',side],['plain',plain]]){
       $(button).setAttribute('aria-pressed',String(state))
     }
-    const angle=camera(kind,step,hands,side,at)
+    const angle=camera(kind,step,hands,side,at,arms)
     viewer.show({...scene,...angle,alt:action+'. '+description},params,keep)
   }
   function stop(){
@@ -156,6 +172,7 @@ function start(models) {
     step=!old&&key.includes(landing)?landing:'case'
     side=params.get('side')==='1'
     hands=params.get('hands')!=='0'
+    arms=moving()&&hands&&params.get('arms')==='1'
     plain=params.get('plain')==='1'
     at=Number(params.get('at')??starting[step]??0)
     if(!Number.isInteger(at)||at<0||at>100)at=starting[step]??0
@@ -172,7 +189,7 @@ function start(models) {
     $('title').textContent=spec.title
     $('lead').textContent=spec.lead
     $('steps').hidden=$('plain').hidden=old
-    $('controls').hidden=$('hands').hidden=!moving()
+    $('controls').hidden=$('hands').hidden=$('arms').hidden=$('compare').hidden=!moving()
     $('what').textContent=labels[step]
     $('run').textContent=at===100?'Replay':'Play'
     $('build').hidden=false
@@ -188,13 +205,15 @@ function start(models) {
     draw(params,previous==='case'&&step==='case'&&viewer.hasCamera()&&!params.has('eye'))
   }
 
-  for(const id of ['plain','hands','side']){
+  for(const id of ['plain','hands','arms','side']){
     $(id).onclick=()=>{
-      if(id==='hands')hands=!hands
+      const wide=arms
+      if(id==='hands'){hands=!hands;arms=false}
+      if(id==='arms'){arms=!arms;hands=true}
       if(id==='plain')plain=!plain
       if(id==='side')side=!side
       viewer.replace()
-      draw(null,id!=='side'&&viewer.hasCamera())
+      draw(null,id!=='side'&&wide===arms&&viewer.hasCamera())
     }
   }
   $('stroke').oninput=()=>{

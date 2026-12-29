@@ -37,15 +37,15 @@ def bar_arm(y, z, lift=0):
     return -dy + lift*dz
 
 
-def rail_ratio(k, mu):
+def rail_ratio(k, mu, *, y=131.7, z=69.17, opening=False):
     # Open end, pitch in the side view. Ignore weight for the incremental
     # effect of pushing harder. Downward force k for every 1 N horizontally.
     # About the rear bearing, normal reactions at the front guide bevels
     # resist pitch. Use their vertical component and one horizontal land.
-    lever = 131.7-47
-    height = 69.17-64.4
+    lever = y-47
+    height = (z-64.4) * (1 if opening else -1)
     span = 47-(slide.LEAD+slide.TRAVEL)
-    couple = max(0, (k*lever-height)/span)
+    couple = max(0, (k*lever+height)/span)
     return mu*(k+(1+hypot(1,1))*couple)
 
 
@@ -84,6 +84,11 @@ def run():
               'stored energy mJ',round((rise+extra)**2/compliance,2))
     print('Drag per N of push, 5% or 50% downward',
           *[round(rail_ratio(k,.30),2) for k in (.05,.50)])
+    for k, y, z in [(.8, -34.55, 70.4), (.45, -34.55, 70.4), (.35, -51.93, 69.69)]:
+        print('Opening near full extension, y and down ratio', y, k,
+              'drag per N for rail friction .15, .30, .45',
+              *[round(rail_ratio(k, mu, y=slide.TRAVEL+y, z=z, opening=True), 3)
+                for mu in (.15, .30, .45)])
 
     weights = json.loads(subprocess.check_output(
         ['node', Path(__file__).with_name('sites.mjs'), '--weights']))

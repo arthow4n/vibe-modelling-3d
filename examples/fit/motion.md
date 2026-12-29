@@ -10,6 +10,12 @@ open the palm side and the view along the joint. Then measure it.
 [Tests that break the grip](../../tests/action.test.mjs) ·
 [The same release with and without gravity](../../tests/test_hinge_release.py)
 
+For a complete public adapter, compare the [recorded and simulated
+grips](../../model/sunglasses_wrap/notes/comparison.md) with the
+[two case mechanisms](../../model/sunglasses_slide/action.mjs).
+See the slide for a change of grip and the wrap for a second guiding
+digit during only part of the opening.
+
 **Start here for a new action.** [Observe and compare two real presses](pump.md).
 Then follow the [fit](../../tests/test_contact_pose.py) and the
 [independent scene test](../../tests/pump.mjs). Both run offline.
@@ -103,7 +109,10 @@ cutoff for the owner's grip.
    [coordination weight](coordination.md). Never display an intermediate
    solve merely because the least-squares search stopped.
 4. For a held translation, `NativeArm.translate` moves the wrist frame
-   while solving for the arm. For rolling or regripping, solve the new
+   while solving for the arm. To compare work heights, pass a different
+   `new_setup`, an explicit `clearance` in mm and a zero translation.
+   Refit both arms and test the approach and finish as well as the grip.
+   For rolling or regripping, solve the new
    targets. `jointPath` interpolates uniformly spaced angles. Break it
    at mechanism changes, inspect its extrema and test the actual in-between
    frames. Reaching the end from an arbitrary pose says nothing about

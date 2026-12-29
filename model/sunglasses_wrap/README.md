@@ -6,9 +6,10 @@ For the owner's working design, use the [hinged case (E)](../sunglasses_case/not
 
 [Print the narrow trial](#print-one-pair-of-beds) · [Fit the shields](#assemble-it-flat-before-folding)
 
-**Grip under review.** The owner rejected the hand posture shown at
-47° of front bend. [See the failed grip and what the checks missed](notes/grip.md).
-Treat the following as the intended action.
+The owner rejected the [first grip at 47°](notes/grip.md). In the
+[revised opening](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=open&at=46)
+the index guides one side of the loop. [Compare the hand with recordings](notes/comparison.md).
+The small lip may still slip.
 
 Hold the case above the table. Catch the soft bar from below and peel
 it towards you with a slight lift. Guide the narrow shield up, then let the roof

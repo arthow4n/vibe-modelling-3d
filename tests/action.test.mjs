@@ -2,12 +2,18 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import test from 'node:test'
 import {open} from '../docs/objects/sunglasses-hands.mjs'
-import {angles,prepare,roll,wrapAt} from '../docs/objects/sunglasses-motion.mjs'
+import {angles,prepare,roll,slideAt,wrapAt} from '../docs/objects/sunglasses-motion.mjs'
+import {position} from '../docs/objects/sunglasses-use.mjs'
+import {groove} from '../model/sunglasses_slide/action.mjs'
+import {reach} from '../docs/objects/myoarm.mjs'
+import {rested} from '../docs/objects/shades.mjs'
+import {inspectPose} from '../examples/fit/scene.mjs'
+import {world} from '../examples/fit/trace.mjs'
 import {flexor,euler,rotate,product,add,apply} from '../docs/objects/myohand.mjs'
 import {forearm} from '../docs/objects/palm.mjs'
 import {subtract} from '../docs/objects/solids.mjs'
 import {fixedSurface,inspectSurface,surfaceFor,selfClear} from '../examples/fit/hand-clearance.mjs'
-import {witness,pad,follow} from '../examples/fit/action.mjs'
+import {witness,pad,follow,materialPoint} from '../examples/fit/action.mjs'
 import {grasp,scenes,stroke,unpack} from '../docs/objects/dental-cup.mjs'
 import {checkUse} from '../model/dental_cup/action.mjs'
 
@@ -96,6 +102,49 @@ test('old wrap press comes very close on the nail side',()=>{
   const hit=witness(h,skin,'thumb',loop,1)
   assert(hit.gap<.2&&hit.palmar< -14&&hit.alignment<-.59)
   assert.throws(()=>pad('old press',hit,rule),/wrong side/)
+})
+
+test('right moving part, wrong feature at 36.2 mm, then a legitimate edge push',()=>{
+  const m=prepare(asset('sunglasses-slide'))
+  function sample(at,old=false){
+    const {right,t}=position('slide','open',at)
+    if(at===45)near(t,36.23076923076923)
+    const h=old?place(open(56).local,euler([4,3,15].map(x=>x*Math.PI/180)),
+      [-43.6163296,-21.8801839+t,55.5822105]):right
+    const skin=forearm(h,old?215:'elbow'),object=world(slideAt(m,t),'roof')
+    const hit=witness(h,skin,'thumb',inspectSurface(object),.2)
+    pad('on roof',hit,rule)
+    return {skin,object,hit}
+  }
+  const inGroove=({object,hit})=>pad('groove',hit,{...rule,
+    region:()=>groove(materialPoint(hit,object,m.cap),hit.into)})
+  const a=sample(45,true)
+  follow('old roof',a,sample(46,true),{travelError:.01})
+  assert.throws(()=>inGroove(a),/wrong contact/)
+  inGroove(sample(45))
+  const stop=sample(64)
+  inGroove(stop)
+  const {right,t}=position('slide','open',69)
+  near(t,72)
+  assert.equal(inspectSurface(stop.object).closest(forearm(right,'elbow'),1),null)
+  const edge=sample(75)
+  assert.deepEqual(stop.object.points,edge.object.points)
+  assert.throws(()=>inGroove(edge),/wrong contact/)
+  follow('new edge',edge,sample(76),{travelError:.025,drive:.75})
+})
+
+test('a promising rim fit misses the visible lens but penetrates with a native shape',()=>{
+  // Rejected two-pad fit with the lens omitted from the search obstacles.
+  const q=[1.14224108,.85529774,.82529826,1.52566997,.7620127,-.10996272,.22012019,
+    -.56075645,.23606153,.27460392,.27926634,1.151713,.06019688,.51161427,.00150702,
+    .56453832,-.08916429,.56955287,.4348782,.52333416,-.12033122,.82283294,.54115115,
+    .6052969,-.16247246,.73876509,.44365279]
+  const h=reach('r',q,[70,-407,200]),skin=forearm(h,'elbow')
+  const mesh=world(rested(),'lens'),lens=inspectSurface(mesh)
+  assert.equal(lens.against(skin).length,0)
+  assert(lens.bound(h.shapes[5])< -4)
+  assert.throws(()=>inspectPose('pinch',[{mesh,name:'lens'},{mesh:skin,name:'hand'}],
+    {hand:h},.2),/lens.*bound/)
 })
 
 const build=scenes(unpack(asset('dental-cup')))

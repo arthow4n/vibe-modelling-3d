@@ -4,14 +4,23 @@ import {prepare,slideAt,wrapAt,travel,map} from '../../docs/objects/sunglasses-m
 import {support,push,close,pickup,peel,press} from '../../docs/objects/sunglasses-grips.mjs'
 import {rested} from '../../docs/objects/shades.mjs'
 import {forearm} from '../../docs/objects/palm.mjs'
+import {flexor} from '../../docs/objects/myohand.mjs'
+import {finger} from '../../examples/fit/action.mjs'
+import {meshIndex} from '../../examples/fit/hand-clearance.mjs'
 import {join,contacts} from '../../examples/fit/contact.mjs'
-import {dot,cross} from '../../docs/objects/solids.mjs'
+import {dot,cross,subtract} from '../../docs/objects/solids.mjs'
 
-const rim=join(rested().filter(p=>p.name!=='lens').map(p=>p.mesh))
+const rim=join(rested().filter(p=>p.name==='rim').map(p=>p.mesh))
+const digits=['thumb','index','middle','ring','little']
 const data={}
-function near(h,mesh,spacing=.85) {
-  return contacts(forearm(h,215),mesh,{
-    resolution:7,spacing,distance:1.25,region:([x,y,z])=>Math.abs(x)<102&&Math.abs(y)<148&&z<82
+// A deliberately restricted budget. Give no credit to a nail or to
+// unverified palm pressure. Count only the named distal pads.
+function near(h,mesh,names,spacing=.85) {
+  const skin=forearm(h,'elbow'),index=meshIndex(mesh)
+  return names.flatMap(name=>{
+    const {c,n}=flexor(h,digits.indexOf(name))
+    return contacts(finger(skin,name),index,{resolution:18,spacing,distance:1.25})
+      .filter(([p,u,g])=>dot(u,n)>0&&dot(subtract(p,c),n)>g*dot(u,n))
   })
 }
 
@@ -54,11 +63,14 @@ for(const kind of ['slide','wrap']){
     }
     continue
   }
+  const open=slide?map(m.cap,([x,y,z])=>[x,y+travel,z]):null
   data[kind]={
     shut:weights(0),open:weights(end),
-    support:near(support(kind),m.well||m.cradle,3),
-    rim:near(pickup(kind,0,0),rim),start:slide?near(push(0),m.cap):near(peel(0),m.face),
-    finish:slide?near(close(travel),map(m.cap,([x,y,z])=>[x,y+travel,z])):near(press(0),m.face)
+    support:near(support(kind),m.well||m.cradle,digits,3),
+    rim:near(pickup(kind,0,0),rim,['thumb','index']),
+    start:slide?near(push(0),m.cap,['thumb']):near(peel(0),m.face,['thumb']),
+    edge:slide?near(push(travel),open,['thumb']):null,
+    finish:slide?near(close(travel),open,['middle']):near(press(0),m.face,['index'])
   }
 }
 console.log(JSON.stringify(data))

@@ -74,6 +74,25 @@ def test_failed_reach_is_not_a_free_translation(native):
         native.translate(SETUP, 'r', q, [0, 0, 0], posture=q[:7], weights=-np.ones(7))
 
 
+@pytest.mark.parametrize('side', ['l', 'r'])
+def test_compare_working_positions_without_releasing_grip(native, side):
+    q = np.r_[np.deg2rad([67, 63, 65, 71, 30, 3, -10]), np.zeros(20)]
+    other = Setup((65., -400., 215.), .17)
+    options = dict(new_setup=other, posture=q[:7], weights=np.ones(7))
+    with pytest.raises(ValueError, match='Specify body clearance'):
+        native.translate(SETUP, side, q, [0]*3, **options)
+    x = native.translate(SETUP, side, q, [0]*3, clearance=1., **options)
+    a, b = scene([[side, values.tolist(), s.centre, s.yaw]
+                  for values, s in [(q, SETUP), (x, other)]])['hands']
+    gap, _ = native.replay(other, b)
+    assert gap > 0.999
+    np.testing.assert_array_equal(q[7:], x[7:])
+    np.testing.assert_allclose(b['P'][1:], a['P'][1:], rtol=0, atol=.0002)
+    assert np.linalg.norm(np.subtract(b['arm']['elbow'], a['arm']['elbow'])) > 5
+    with pytest.raises(ValueError, match='Unresolved'):
+        native.translate(SETUP, side, q, [0]*3, clearance=99., **options)
+
+
 def test_study_checks_every_limb_and_the_transition_between_legal_poses(native):
     q = np.r_[np.deg2rad([67, 63, 65, 71, 30, 3, -10]), np.zeros(20)]
     held = native.translate(SETUP, 'r', q, [0, 2, 1], posture=q[:7], weights=np.ones(7))

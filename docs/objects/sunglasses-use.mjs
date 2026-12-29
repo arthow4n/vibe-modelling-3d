@@ -1,31 +1,36 @@
 // The sampled handling check and the draggable poses use these same motions.
 // Distances in mm. There is no inferred spring speed or user hand size.
 import {clamp,slideAt,wrapAt,travel,angles} from './sunglasses-motion.mjs'
-import {support,push,close,pickup,peel,press} from './sunglasses-grips.mjs'
+import {support,push,close,pickup,peel,press,change} from './sunglasses-grips.mjs'
 import {forearm} from './palm.mjs'
 import {rested} from './shades.mjs'
 
 const glasses=rested()
 const ratio=(p,a,b)=>clamp((p-a)/(b-a))
 const digits=v=>Number(v.toFixed(1))+' mm'
-const hand=(name,h,color)=>({name,mesh:forearm(h,215),color})
+const hand=(name,h,color)=>({name,mesh:forearm(h,'elbow'),color})
 const rest={}
+
+export const actions={open:26,take:55,return:35,close:71}
 
 function stroke(slide,opening,at) {
   // Slow the slider near contact. Let the bar pass the ears of the
   // button before the cover rises. Watch the loop while pressing it home.
   const p=opening?at:100-at
   if(slide){
-    const t=8*ratio(p,12,30)+(travel-16)*ratio(p,30,69)+8*ratio(p,69,87)
-    const away=41*(ratio(p,12,0)+ratio(p,87,100))
-    const right=(opening?push:close)(t,away)
+    const far=travel-8
+    // Keep the original reading through step 45. Before the far ramp,
+    // leave the groove and take the newly exposed edge for a flatter push.
+    const mid=8+(travel-16)*ratio(45,30,69)
+    const t=!opening||p<=45?8*ratio(p,12,30)+(travel-16)*ratio(p,30,69)+8*ratio(p,69,87):
+      p<64?mid+(change-mid)*ratio(p,45,64):change+(far-change)*ratio(p,75,80)+8*ratio(p,80,87)
+    const away=ratio(p,12,0)+ratio(p,87,100)
+    const right=opening?push(t,away,ratio(p,64,75)):close(t,away)
     return {t,right,value:digits(t)+' open'}
   }
   const t=.07*ratio(p,12,32)+.33*ratio(p,32,55)+.6*ratio(p,67,92)
   const [back,front]=angles(t)
-  const right=opening?
-    (p<67?peel(t,30*ratio(p,12,0)+46*ratio(p,55,67)):null):
-    press(t,33*(ratio(p,12,0)+ratio(p,92,100)))
+  const right=(opening?peel:press)(t,ratio(p,12,0)+ratio(p,92,100))
   const value=back===90?Math.round(front)+'° front bend':Math.round(back)+'° rear bend'
   return {t,right,value}
 }
@@ -50,7 +55,7 @@ export function product(m,kind,step,at,{hands=true,plain=false}={}) {
   if(hands&&value){
     rest[kind]??=hand('Support',support(kind),'#c78e68')
     parts.push(rest[kind])
-    if(right)parts.push(hand('Right hand',right,'#ecba8c'))
+    parts.push(hand('Right hand',right,'#ecba8c'))
   }
   return {parts,value}
 }

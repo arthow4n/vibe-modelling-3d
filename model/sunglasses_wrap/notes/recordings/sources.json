@@ -1,0 +1,146 @@
+{
+  "source": "https://huggingface.co/datasets/freddie007/GigaHands/tree/0908ac4be5688d8c5c881807348e872c3e67cba9",
+  "rights": "CC BY-NC 4.0",
+  "poses": {
+    "p036-tea": "4c1aa3029dd3dd65857023afca41de9da1e30f44acac36bf2ddde7e896a17e4a",
+    "p039-tea": "9c8327f4187d817b0d4c7db81e40f2389683b4f5eaa2b24f7f92644f879a24a3",
+    "p041-tea": "52e6e71ad000c9e3cbb1459881ba85623a7990251b28449dcb0806c0a55907b8",
+    "p042-tea": "80bccbfe07ee58e7435f9eb8ac7fdd930540fca2b893cb12cc5dde048fde5e09",
+    "p050-tea": "7c674be63a8adb3421dc18b325869c5d44fd3fe00635fafc09d9135805bc4a6b"
+  },
+  "clips": [
+    {
+      "session": "p036-tea",
+      "sequence": 3,
+      "camera": "brics-odroid-007_cam1",
+      "member": "p036-tea/brics-odroid-007_cam1/brics-odroid-007_cam1_1727030304875703.mp4",
+      "offset": 185371136,
+      "size": 1157476,
+      "sha256": "012c108629c99b1cad2bfe9153d4a1b0f8ea750f9160befad1e85760ac92e491",
+      "crop": [
+        0,
+        72,
+        640,
+        450
+      ],
+      "frames": [
+        55,
+        75,
+        83,
+        120
+      ]
+    },
+    {
+      "session": "p036-tea",
+      "sequence": 3,
+      "camera": "brics-odroid-030_cam1",
+      "member": "p036-tea/brics-odroid-030_cam1/brics-odroid-030_cam1_1727030304871543.mp4",
+      "offset": 223491584,
+      "size": 1188128,
+      "sha256": "4adf9f53fdceae5a344d3bad84dad51f99dbaf4cfb7fb1f760eed183d3de2899",
+      "crop": [
+        36,
+        34,
+        720,
+        506
+      ],
+      "frames": [
+        56,
+        69
+      ]
+    },
+    {
+      "session": "p036-tea",
+      "sequence": 4,
+      "camera": "brics-odroid-007_cam1",
+      "member": "p036-tea/brics-odroid-007_cam1/brics-odroid-007_cam1_1727030315443700.mp4",
+      "offset": 229891584,
+      "size": 1234888,
+      "sha256": "3573d6143f1da28f2974d6cc86020dec39467ddc243735460f050e4bab5a3627",
+      "crop": [
+        0,
+        64,
+        600,
+        422
+      ],
+      "frames": [
+        48,
+        96,
+        109
+      ]
+    },
+    {
+      "session": "p039-tea",
+      "sequence": 3,
+      "camera": "brics-odroid-007_cam1",
+      "member": "p039-tea/brics-odroid-007_cam1/brics-odroid-007_cam1_1726011660204600.mp4",
+      "offset": 157772800,
+      "size": 1160881,
+      "sha256": "39e12747dc914892e9eb8ebc5b830334363f9348c2ef72873dd502b2a53567a8",
+      "crop": [
+        44,
+        155,
+        720,
+        506
+      ],
+      "frames": [
+        84
+      ]
+    },
+    {
+      "session": "p041-tea",
+      "sequence": 4,
+      "camera": "brics-odroid-007_cam1",
+      "member": "p041-tea/brics-odroid-007_cam1/brics-odroid-007_cam1_1726960608138422.mp4",
+      "offset": 847363072,
+      "size": 976213,
+      "sha256": "5f1aa1cf7889e9b01469fd7c8afbc4704b021bb2da31ed4f42485e13d6ce9ac0",
+      "crop": [
+        0,
+        72,
+        680,
+        478
+      ],
+      "frames": [
+        60
+      ]
+    },
+    {
+      "session": "p042-tea",
+      "sequence": 6,
+      "camera": "brics-odroid-024_cam1",
+      "member": "p042-tea/brics-odroid-024_cam1/brics-odroid-024_cam1_1719596815353187.mp4",
+      "offset": 293114880,
+      "size": 1655865,
+      "sha256": "417e0fb4d60052b4e261e6add5d369ecfc0d9539dace876acf56bd99d10f5a8c",
+      "crop": [
+        34,
+        0,
+        780,
+        548
+      ],
+      "frames": [
+        143,
+        150
+      ]
+    },
+    {
+      "session": "p050-tea",
+      "sequence": 3,
+      "camera": "brics-odroid-020_cam0",
+      "member": "p050-tea/brics-odroid-020_cam0/brics-odroid-020_cam0_1726242331014721.mp4",
+      "offset": 140346368,
+      "size": 757249,
+      "sha256": "35499df183e4c5422542a818ce57bd7b855fae47248ab711fba2fbf75ca1ad97",
+      "crop": [
+        212,
+        12,
+        700,
+        492
+      ],
+      "frames": [
+        26
+      ]
+    }
+  ]
+}

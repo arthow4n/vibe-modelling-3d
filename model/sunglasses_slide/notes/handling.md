@@ -53,9 +53,10 @@ shows the interference. Stop at any crack or white line.
 At full travel the roof has about 10 mm of track left. Distributing the
 slicer masses by displayed volume gives a roof and pad weighing about 0.99 N
 with a 37 N mm moment at the rear edge. With friction 0.30 the simplified
-side view gives about 3 N drag from weight alone. For every newton of push,
-a 0.05 N downward component adds about 0.01 N drag. At 0.50 N down it can
-add nearly 3 N. The latter can jam. The trial shortens the overhang.
+side view gives about 3 N drag from weight alone. For each newton pushing
+on the far edge while closing, 0.05 N down adds about 0.01 N drag.
+At 0.50 N down it can add nearly 3 N. The latter can jam. The trial
+shortens the overhang.
 
 ![The ears of the button between the two flexible sides, then the loop moving outwards](../../sunglasses_wrap/notes/button-action.svg)
 
@@ -93,44 +94,88 @@ lean grows from about 2° to 12°. A permanent fold can also pull the cover
 forward. Check after a night closed. A narrow strip cannot settle whether
 the weighted full cover stays clear.
 
-**Correction to the original hand study.** The owner rejected the
-[wrap opening at 47°](../../sunglasses_wrap/notes/grip.md). The geometry
-below established clearance at sampled poses. It missed a rigid open
-grip, a rise with no guiding hand and a nail-side press on both designs.
-Keep the original load estimates conditional on their original contacts.
+**Why change grip at 72 mm?** At full extension the roof has only
+9.7 mm between bearings. Consider another 1 N of forward push. At
+the groove the force acts about 7.85 mm beyond the rear bearing and
+6 mm above it. With 0.8 N down, the simplified pitch balance adds
+1.16 N of drag at rail friction 0.30. Pressing harder could make a jam
+worse. At 0.45 N down that falls to 0.85 N. The nearer edge with
+0.35 N down gives 0.25 N. This is the reason to pause before the last
+ramp and take the edge. Gravity alone already accounts for about
+3.1 N of estimated drag here. Check that the part can pause level,
+then restart without tipping or wedging. None of these loads is measured.
 
 ## Where the hands go
 
 [Take the frame from the slide](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=take&at=40)
 or [return it to the wrap](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=return&at=60).
-Both show a straight 80 mm lift. The [hand check](../hands.mjs) used each of
-the 101 slider positions for opening, closing and pickup, and the same poses
-in reverse for return. Both hands, wrists and 215 mm forearm surfaces cleared
-each other, the moving parts and the glasses at the sampled positions.
-The nearest sampled lens gaps at the pinch were 1.42 and 1.57 mm.
-A different thumb, frame or wrist path could put a finger on a lens.
+Both show a straight 80 mm lift. The owner rejected the
+[first wrap grip](../../sunglasses_wrap/notes/grip.md) and spotted the
+slide thumb on the wrong feature. In the [old view](rejected-slide.webp)
+the thumb rode the near edge of the moving roof. It missed the intended
+groove by about 17 mm. [Open the same view at 36.2 mm](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=open&at=45&eye=-0.56828%2C0.49758%2C1.16228)
+and [compare the new contact sequence with recorded hands](../../sunglasses_wrap/notes/comparison.md).
+
+The [hand check](../action.mjs) follows all 101 displayed positions per
+action. The left thumb and index oppose one another on the base. The
+right thumb opens the cover. An index guides the wrap on steps 43–77.
+On the slide the thumb lifts off between 64 and 75. For closure the
+index pushes the wrap and the middle finger pushes the slide. Both
+pinch the example frame with thumb and index. Two rims and a folded
+arm rest on the lining before and after the lift.
+
+The moving pads must come within 0.20 mm of the specified feature
+(0.16 for the lateral guide). The bracing pads must reach 0.26 mm.
+These are geometry checks under a small local closure assumption.
+The [surface test](../../../examples/fit/trace.mjs) follows the same
+material on each side between poses. Allow up to 0.01 mm of relative
+travel per step for pickup, 0.025 for the opening thumb and slide
+return, 0.35 for the side guide and 1.6 for the rolling index during
+wrap closure. The nearest sampled lens gap at the pinch is now
+**0.88 mm** in both. Even the 0.90 mm force calculation below could
+involve some lens contact under load. Keep that uncertainty in mind.
+
+The [eight replays](../../../docs/checks/sunglasses-carry.json) cover
+808 displayed states. The smallest gap between a native hand or arm
+shape and the product is only **0.006 mm** during wrap closure. Steps
+on the wrap reach 9.23° at a joint and 22.98 mm at a tracked point.
+Positive samples give little assurance between them. The right fingers
+also trip the [coordination screen](../../../examples/fit/coordination.md)
+at 28 of 101 steps opening the wrap and 22 closing it. Watch the free
+fingers and the high reach when trying the strip.
 
 The [contact balance](../effort.py) uses [nearby points](../sites.mjs) on
 the displayed surfaces and balances forces and moments. Assume that skin
 closes gaps up to 0.90 mm, friction is 0.40 and the glasses weigh 0.40 N.
 The two full beds total 316 g for the slide and 309 g for the wrap in Orca.
 The estimated supporting hand force below sums **normal** contact forces.
-Rim squeeze uses half that sum on the frame.
+Rim squeeze uses half that sum on the frame. Count only palmar samples
+on the named distal pads for manipulation. The support may use any
+of its five pads. Give no credit for broader palm support. The solver
+can choose different forces and points for different scenarios.
 
 | Example hold | Slide | Wrap |
 | --- | ---: | ---: |
-| Loaded, closed | 3.75 N | 8.05 N |
-| Loaded, open | 3.31 N | 6.81 N |
-| Empty, open | 2.93 N | 5.80 N |
-| Rim squeeze during pickup | 4.79 N | 3.81 N |
+| Loaded, closed | 3.89 N | 9.05 N |
+| Loaded, open | 6.68 N | 6.66 N |
+| Empty, open | 6.54 N | 5.47 N |
+| Rim squeeze during pickup | 2.52 N | 2.52 N |
 
-At 0.65 mm reach and friction 0.25 the slide grip could no longer balance
-the frame. The wrap needed 16.46 N of squeeze. Pulling its bar outward with
-5 N and up with 2.5 N needs friction of at least 0.345 at the sampled thumb.
-At 0.40 the supporting hand needs 13 N in this pose. Increasing the lift to
-5 N takes that to 33 N. These are possible load distributions at selected
-instants. Muscle effort, comfort, shoulder reach and grip while changing
-hands or releasing the bar remain open.
+At 0.65 mm reach and friction 0.25 the estimated squeeze rises to
+4.96 N. Pulling the wrap bar outward at 5 N and up at 2.5 N needs
+friction of at least 0.345 at the sampled thumb. The selected point
+on the slope requires **0.76 mm** of closure. The nearer bottom contact
+alone does not demonstrate that purchase. At friction 0.40 the support
+needs about 15 N. Increasing the lift to 5 N takes it to 31 N.
+
+On the slide a 10 N forward push with 8 N down at the groove asks about
+15 N of support at friction 0.40. At the open end a 5 N push with
+1.75 N down asks about **41 N** for the selected contact. That is a
+warning even after changing grip. At 0.25 the calculated total exceeds
+490 N. Treat the latter as a near failure of this restricted support
+model. It neither predicts a person will exert such a load nor
+establishes that a palm underneath cannot help. Test with both hands
+and no glasses. Stop if the case tips or needs a hard squeeze.
 
 ## Repeat the checks
 
@@ -139,6 +184,8 @@ Run the two fit scripts first. Then run `node model/sunglasses_slide/hands.mjs`
 and `node model/sunglasses_slide/sections.mjs` for both objects. The
 [sections](../sections.mjs) use the same surfaces as the handling page.
 Run `effort.py` and `controls.py` through the same managed launcher.
+For the full [scene and native arm replay](../../../examples/fit/motion.md)
+run `./execute.py examples/fit/check.py model/sunglasses_slide/action.mjs`.
 To repeat one stiffness case use
 `./execute.py --isolated model/sunglasses_slide/stiffness.py leg 1.3 .execution/slide-leg`
 and a fresh output directory. The six cases and their input hashes are in
@@ -162,10 +209,13 @@ browser tests on a computer. Physical phone hardware remains untested.
 | Slide | 2× · 523 frames | 1.5× · 697 frames |
 | Wrap | 1.5× · 804 frames | 2× · 603 frames |
 
-The [grips](../../../docs/objects/sunglasses-grips.mjs) adapt the
-[earlier hand poses](../../../docs/objects/sunglasses-hands.mjs). The
+The [grips](../../../docs/objects/sunglasses-grips.mjs) use
+[full arm poses](../../../docs/objects/sunglasses-reaches.mjs). The
 [MyoArm model](../../../docs/objects/myohand.mjs) checks finger and wrist
 angles against the imported limits. The [outer hand](../../../docs/objects/webxr-hand.mjs)
 uses WebXR geometry. Both sources identify the upstream revisions.
 [MyoSim licence](../../../docs/objects/myosim-license.txt) ·
 [WebXR licence](../../../docs/objects/webxr-license.txt)
+
+Revised interaction study by OpenAI GPT-6 in Codex Cloud. Reasoning
+effort unavailable. No geometry, print file or print status change.

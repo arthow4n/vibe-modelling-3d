@@ -15,7 +15,6 @@ const legacy = {
   'pixel-pocket':'1f5c6860d4bef67c339dd19d54d6f17d153878a3c79cdf51e3cbcc53ba687d14',
   'pixel-three':'ba92c7e651823f67fe3a66b2a0f4d36cc0ad8c3d95ee7cc0902ee13a9955d690',
   'sink-kit':'6ac66f97c4e8351610343da74975a3480cb3387cc0ffe15ded2de5465477800f',
-  'sunglasses-carry':'daadeb36b4fef24a8264c51426e56936d41492bec413f6346c748a9b6b252fcb',
   'sunglasses-shell':'128e5e2539f99d9273f2654173bce5f3b13ba1119a378bc66881fdf705067a63',
 }
 

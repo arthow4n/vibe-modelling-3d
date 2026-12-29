@@ -114,13 +114,16 @@ class NativeArm:
         )
         return distance, (m.geom(a).name or str(a), m.geom(b).name or str(b))
 
-    def translate(self, setup, side, q, delta, *, posture, weights):
+    def translate(self, setup, side, q, delta, *, posture, weights,
+                  new_setup=None, clearance=None):
         """Try to carry an established grip by delta mm in the world frame.
 
         Keep the digits and wrist frame fixed relative to the moving object.
         Choose among redundant arm poses by distance from seven reference
-        angles, weighted per radian. Still check collision, load, posture
-        and the actual surface contacts at every displayed pose.
+        angles, weighted per radian. To compare work heights or facing,
+        supply new_setup and a minimum native body clearance in mm. Both
+        hands must use the same new setup. Still check the complete scene
+        and actual surface contacts at every displayed pose.
         """
         delta, posture, weights = [np.asarray(v, dtype=float)
                                    for v in (delta, posture, weights)]
@@ -132,26 +135,52 @@ class NativeArm:
         wrist = self.model.body('lunate_r').id
         target = xyz[wrist] + delta
         basis = axes[wrist]
+        if new_setup is not None:
+            setup = new_setup
+            if clearance is None:
+                raise ValueError('Specify body clearance when changing the setup')
+        if clearance is not None and not 0 <= clearance < 100:
+            raise ValueError('Expected native body clearance in [0, 100) mm')
         frame = setup.frame(side)
         position, spin = np.empty((2, 3, self.model.nv))
         hand = np.asarray(q[7:])
         bounds = self.bounds[:7].T
+        rate = self.expand[:, :7]
+        segment = np.empty(6)
+
+        def violation():
+            # The two points lie on native body geometries. Differentiate
+            # their relative motion along the signed separation direction.
+            m, d = self.model, self.data
+            worst, pair = clearance, None
+            for i, j in self.pairs:
+                gap = 1000 * mj.mj_geomDistance(m, d, i, j, (clearance+.1)*.001, segment)
+                if gap < worst:
+                    worst, pair = gap, (i, j, segment.copy())
+            if pair is None or abs(worst) < 1e-10:
+                return worst-clearance, np.zeros(7)
+            i, j, points = pair
+            a, b = points.reshape(2, 3)
+            mj.mj_jac(m, d, position, None, a, m.geom_bodyid[i])
+            mj.mj_jac(m, d, spin, None, b, m.geom_bodyid[j])
+            return worst-clearance, ((b-a) * 1e6 / worst) @ (spin-position) @ rate
 
         def residual(arm):
             p, r = self.pose(setup, side, np.r_[arm, hand])
             # Compare a triad of 60 mm vectors, so orientation has a
             # comparable numerical scale to the wrist position.
-            return np.r_[p[wrist] - target, 60 * (r[wrist] - basis).ravel(),
-                         penalty * weights * (arm - posture)]
+            difference = np.r_[p[wrist] - target, 60 * (r[wrist] - basis).ravel(),
+                               penalty * weights * (arm - posture)]
+            return difference if clearance is None else np.r_[difference, violation()[0]]
 
         def jacobian(arm):
             _, r = self.pose(setup, side, np.r_[arm, hand])
             mj.mj_jacBody(self.model, self.data, position, spin, wrist)
-            rate = self.expand[:, :7]
             omega = np.linalg.det(frame) * frame @ spin @ rate
             dr = np.cross(omega.T[:, None], r[wrist].T).transpose(0, 2, 1)
-            return np.vstack([1000 * frame @ position @ rate,
-                              60 * dr.reshape(7, 9).T, np.diag(penalty * weights)])
+            jac = np.vstack([1000 * frame @ position @ rate,
+                             60 * dr.reshape(7, 9).T, np.diag(penalty * weights)])
+            return jac if clearance is None else np.vstack([jac, violation()[1]])
 
         # Find the branch near the selected posture, then remove the
         # regularizer's bias. A solver stop is no evidence of contact.
@@ -161,6 +190,8 @@ class NativeArm:
         error = np.linalg.norm(residual(x)[:12])
         if not error <= .0001:
             raise ValueError(f'Unresolved wrist target, combined error {error:.6g} mm')
+        if clearance is not None and self.body_gap()[0] < clearance - .0001:
+            raise ValueError('Unresolved native body clearance')
         return np.r_[x, hand]
 
     def _hand_geometry(self, setup, h):

@@ -6,8 +6,10 @@ the owner, use the [hinged case (E)](../sunglasses_case/notes/printing_and_desig
 
 [Test the runners first](#which-plate-to-print) · [Fit the roof and lining](#line-and-load-the-full-case)
 
-Hold the deep well under the glasses. Push the middle of the grooved edge
-away from you. The roof stays level, clears the whole lined opening and
+Hold the deep well under the glasses. [Push in the nearer groove](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=open&at=45).
+At 72 mm pause, lift the thumb and push the exposed edge away from you.
+[Compare this grip with a slider tin](../sunglasses_wrap/notes/comparison.md#changing-grip-on-a-slide).
+The roof stays level, clears the whole lined opening and
 parks behind the glasses. Take the frame by its rim. Push the middle of
 the far edge **horizontally** towards you until both sides seat. Pushing
 down on the overhang can lock the runners.

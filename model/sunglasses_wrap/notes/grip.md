@@ -3,6 +3,7 @@
 The owner rejected the hand posture at [47° front bend](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=open&at=46&eye=-0.26429%2C0.26287%2C0.6).
 The strip and full case are unprinted. This is feedback on the shown
 action. It does not settle whether a different grip could work on a print.
+[Compare the replacement grip with recordings](comparison.md).
 
 ![Rejected opening in the original shared view, from above and from below. The spread right hand hangs over the narrow shield.](rejected-grip.webp)
 
@@ -88,6 +89,6 @@ edge, and the aperture changes through the motion. Compare the old
 model's constant ratio of 1.23. The tracked points and capsule ends
 are different landmarks, the hands differ in size and triangulation
 can fail under occlusion. These values motivate a closer grip and a
-release check. They set no human limit. The footage, meshes and pose
-tracks remain with their authors. No external motion or fitted hand
-asset is included here.
+release check. They set no human limit. See the [camera excerpts and
+licence](recordings/ATTRIBUTION.md). No source mesh or motion track is
+included here.

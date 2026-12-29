@@ -1,61 +1,53 @@
-// Hand postures derived from sunglasses-hands.mjs. Joint axes and their
-// limits come from MyoArm, rendered with the shared WebXR hand surface.
-// These are prescribed placements, not a muscle simulation.
-import {hand,rotate,euler,add,apply,product} from './myohand.mjs'
-import {open,take} from './sunglasses-hands.mjs'
-import {subtract} from './solids.mjs'
-import {angles,roll} from './sunglasses-motion.mjs'
+// The two hands share a shoulder reference throughout. The case is held
+// off the table, in front of the torso. See model/sunglasses_wrap/notes/grip.md.
+import {jointPath,reach} from './myoarm.mjs'
+import {angles,travel} from './sunglasses-motion.mjs'
+import * as pose from './sunglasses-reaches.mjs'
 
-const left={"q":[-0.27531468,0.29158199,0.21880528,-0.5859173,0.63109472,-0.09146897,-0.4355644,0.03877553,-0.10564738,0.3001179,0.80249843,0.03635302,-0.20585147,0.38174715,0.33904256,0.09034839,-0.19619605,0.00803003,0.01266758,0.008,-0.14268016,0.008,0.008],"side":"l","wrist":[-60.78159029,-93.23993352,-49.66051724],"R":[[-0.68520946,0.37267033,0.62578335],[-0.46690767,-0.88417367,0.01530199],[0.55900376,-0.28169798,0.77984681]]}
-const xyz=deg=>euler(deg.map(d=>d*Math.PI/180))
-const unit=xyz([0,0,0])
-const zero=[0,0,0]
+const mix=(from,to,t)=>from.map((x,j)=>x+(to[j]-x)*t)
+const right=(kind,q)=>reach('r',q,pose[kind+'Centre'])
+const lifts={slide:jointPath(pose.slideLift),wrap:jointPath(pose.wrapLift)}
 
-export function place(h,R=unit,t=zero){
-  const vector=v=>apply(R,v),move=v=>add(t,vector(v))
-  const shapes=h.shapes.map(s=>s.a?{...s,a:move(s.a),b:move(s.b)}:
-    {...s,c:move(s.c),R:product(R,s.R)})
-  return {side:h.side,shapes,P:h.P.map(move),M:h.M.map(r=>product(R,r)),
-          J:h.J.map(j=>({axis:vector(j.axis),pos:move(j.pos)}))}
+export function support(kind){
+  return reach('l',pose[kind+'Rest'],pose[kind+'Centre'])
 }
 
-export function support(kind,dx){
-  const sliding=kind==='slide', q=left.q.slice()
-  const delta=sliding?[0,.124,0,0]:[-.04261655,-.02262842,-.24132395,-.57787649]
-  delta.forEach((v,i)=>q[3+i]+=v)
-  return hand('l',q,left.R,add(left.wrist,[dx??(sliding?22:-12),0,-.55]))
+export function pickup(kind,gap,z){
+  const fingers=mix(pose[kind+'Pinch'],pose[kind+'Reach'],gap)
+  return right(kind,[...lifts[kind](z/80),...fingers])
 }
 
-export function pickup(kind,gap,z) {
-  if(kind==='wrap')return place(take(-4*gap).upper,unit,[0,0,z])
-  const h=take(-1.7*gap).upper
-  const p=[25.5,-21.95,57.6],R=xyz([0,4,6.6])
-  return place(h,R,subtract(add(p,[12,3.844,.75+z]),apply(R,p)))
+// Approach or withdraw at a stop. A single terminal pose can't serve both
+// ends of the travel. In particular lift off the upright tab past the thumb.
+function handle(kind,path,end,free){
+  return (t,away=0)=>{
+    if(away&&t!==0&&t!==end)throw Error('Release during cover travel')
+    return right(kind,mix(path(t),free[t===0?0:1],away))
+  }
 }
 
-export function push(t,up=0) {
-  return place(open(56).local,xyz([4,3,15]),
-               [-43.6163296,-21.8801839+t-up*.64,55.5822105+up])
+function slide(rows,digits,free){
+  const arm=jointPath(rows)
+  return handle('slide',t=>[...arm(t/travel),...digits],travel,free)
 }
 
-export function close(t,up=0) {
-  return place(take(-1.7).upper,xyz([7.8993279,8.8724569,-1.6976926]),
-               [-31.6407538,96.0762421+t+up*.62,33.608903+up])
+function wrap(rows,free){
+  const front=jointPath(rows.slice(0,33)),rear=jointPath(rows.slice(32))
+  return handle('wrap',t=>{
+    const [back,bend]=angles(t)
+    const turn=180-back-bend
+    return turn<=64?front(turn/64):rear((turn-64)/116)
+  },1,free)
 }
 
-export function peel(t,away=0) {
-  const d=angles(t),move=roll(...d).flap
-  const rotateFlap=rotate([1,0,0],(d[0]+d[1]-180)*Math.PI/180)
-  const R=xyz([88.8371062,-38.7660331,29.9345156])
-  return place(open(24).local,product(rotateFlap,R),
-               move([-24.35494448,2.26930387-away*.58,17.23036506-away]))
+const groove=slide(pose.pushRows,pose.pushDigits,pose.pushAway)
+const edge=slide(pose.edgeRows,pose.edgeDigits,pose.pushAway)
+const regrip=jointPath(pose.transfer)
+export const change=72
+export function push(t,away=0,transfer=0){
+  if(t===change)return right('slide',regrip(transfer))
+  return (t<change?groove:edge)(t,away)
 }
-
-// Bear against the flat outside of the bar to fold the wrap back down.
-export function press(t,away=0) {
-  const d=angles(t),move=roll(...d).flap
-  const rotateFlap=rotate([1,0,0],(d[0]+d[1]-180)*Math.PI/180)
-  const R=xyz([121.0141492,.87039661,21.5598624])
-  return place(open(16).local,product(rotateFlap,R),
-               move([-46.0288501+away*.2,-64.5450793-away,53.48390545]))
-}
+export const close=slide(pose.closeRows,pose.closeDigits,pose.closeAway)
+export const peel=wrap(pose.peelRows,pose.peelAway)
+export const press=wrap(pose.pressRows,pose.pressAway)
