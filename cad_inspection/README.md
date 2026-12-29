@@ -167,7 +167,8 @@ PNG for a recipient without the required viewer or graphics support.
 For a copy to watch offline, choose **Video** → **Create MP4**. Pick
 portrait or landscape and adjust the speed for this copy. The silent
 720p video follows the proposed sequence with the same directions
-and fit warnings. Keep the page open. **Hide** lets you continue
+and fit warnings by default. Choose **3D view only** to omit captions,
+warnings and arrows. Keep the page open. **Hide** lets you continue
 inspecting while the browser makes the file. Choose **Save** when it
 finishes, then **Save MP4** or **Share** if available.
 
@@ -216,8 +217,9 @@ original controls at the same pose. **Back to guide** restores the paused
 guide. Use **Mark**, **Draw** or **Copy for chat** in either view.
 
 **Video** saves the whole guide or a selected step with the guide’s camera
-and instructions. From manual inspection the dialog preselects a matching
-action. Export uses the same [silent MP4 encoder](../docs/objects/mp4.mjs)
+and instructions. Choose **3D view only** to leave out the instructions.
+From manual inspection the dialog preselects a matching action.
+Export uses the same [silent MP4 encoder](../docs/objects/mp4.mjs)
 and limits as assembly, with a 2D OffscreenCanvas and WebCodecs H.264.
 
 For a new review, show one ordinary task from start to finish. Include the

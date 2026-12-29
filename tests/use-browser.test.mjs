@@ -279,6 +279,7 @@ test('product walkthroughs',{skip},async t=>{
       t.skip('No WebCodecs H.264 encoder')
       return
     }
+    assert.equal(await tab.isChecked('#canvasOnly'),false)
     assert.equal(await tab.inputValue('#movieScope'),'take')
     await tab.selectOption('#movieSpeed','4')
     await tab.selectOption('#movieShape','landscape')
@@ -306,6 +307,28 @@ test('product walkthroughs',{skip},async t=>{
     })
     assert.deepEqual(result.slice(0,3),[1280,720,1.75])
     assert.ok(result[3]>500)
+    // Decode the same action without the guide. Text in the title strip
+    // produces dark pixels even after H.264 compression.
+    async function titlePixels(){
+      return tab.locator('#videoPreview').evaluate(async video=>{
+        if(!video.readyState)await new Promise(r=>video.onloadedmetadata=r)
+        await new Promise(resolve=>{video.onseeked=resolve;video.currentTime=.1})
+        const c=document.createElement('canvas').getContext('2d')
+        c.drawImage(video,0,0,1280,80,0,0,300,80)
+        return [...c.getImageData(0,0,300,80).data].filter(x=>x<140).length
+      })
+    }
+    assert.ok(await titlePixels()>100)
+    await tab.click('#newVideo')
+    await tab.selectOption('#movieSpeed','4')
+    await tab.check('#canvasOnly')
+    assert.doesNotMatch(await tab.innerText('#movieDetails'),/Captions/)
+    await tab.click('#createVideo')
+    await tab.locator('#videoReady:visible,#movieError:visible').waitFor({timeout:0})
+    assert.equal(await tab.isVisible('#movieError'),false,await tab.textContent('#movieError'))
+    assert.equal(await titlePixels(),0)
+    assert.deepEqual(await tab.locator('#videoPreview').evaluate(v=>[v.videoWidth,v.videoHeight,v.duration]),
+      result.slice(0,3))
     await tab.click('#closeVideo')
     assert.equal(await tab.inputValue('#stroke'),'57')
     await tab.click('#playUse')

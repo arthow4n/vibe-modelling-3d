@@ -24,6 +24,19 @@ test('the published copy of an archived review has one offline editor and the sa
   assert.equal(withSketch(read('docs/reviews/pixel-grip.html'),read),read('docs/reviews/pixel-grip.html'))
 })
 
+test('archived assemblies get the same video compositor as new portable reviews',()=>{
+  const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8')
+  const compositor=s=>s.slice(s.indexOf('function moviePage('),s.indexOf('async function exportAssembly('))
+  for(const name of ['connector-439eedb43b73','squirrel-f158b69e4f67']){
+    const source=read('docs/reviews/'+name+'.html')
+    const page=withSketch(source,read)
+    assert.equal(compositor(page),compositor(read('cad_inspection/assembly_movie.js')))
+    assert.match(page,/canvasOnly:\$\('canvasOnly'\).checked,settings:/)
+    assert.match(page,/id="canvasOnly"> 3D view only/)
+    assert.equal(withSketch(page,read),page)
+  }
+})
+
 test('older use guides keep the manual controls and require fresh comparisons',()=>{
   const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8')
   const report=JSON.parse(read('docs/guide-playback.json'))

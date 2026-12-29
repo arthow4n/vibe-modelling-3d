@@ -2,9 +2,9 @@
 // surfaces lets the reviewer keep navigating while this worker is running.
 let gl,pen,model,w,h;
 const u={};
-function moviePage(output,portrait,plan,depth){
+function moviePage(output,portrait,plan,depth,canvasOnly){
   const page=output.getContext('2d',{alpha:false});
-  const width=output.width/2,height=output.height/2,top=44;
+  const width=output.width/2,height=output.height/2,top=canvasOnly?0:44;
   page.scale(2,2);
   const title=plan.route[0].assembly.title.split(' · ')[0];
   const ink='#172e32',green='#006555',alert='#963816';
@@ -51,6 +51,12 @@ function moviePage(output,portrait,plan,depth){
   }
   function paint(shot){
     const guide=plan.route[shot.index].assembly;
+    if(canvasOnly){
+      drawWalkthrough(shot,depth,guide);
+      page.fillStyle=wash;page.fillRect(0,0,w,h);
+      page.drawImage(gl.canvas,0,0,w,h);
+      return;
+    }
     const info=walkthroughLabels(plan,shot);
     // A standalone movie has no pause or inspection controls of its own.
     if(shot.kind==='kit'&&!guide.overview)shot.caption=guide.assumptions;
@@ -79,6 +85,7 @@ function moviePage(output,portrait,plan,depth){
     const shot=plan.sample(time);
     if(gl.isContextLost())throw Error('The 3D drawing surface was lost. Close other 3D tabs and try again.');
     if(shot.layers!==layers){paint(shot);layers=shot.layers}
+    if(canvasOnly)return;
     page.fillStyle='#d2dfdb';page.fillRect(x,height-22,panel,4);
     page.fillStyle=green;page.fillRect(x,height-22,panel*time/plan.duration,4);
     for(const [i,t] of plan.chapters.entries()){
@@ -89,11 +96,12 @@ function moviePage(output,portrait,plan,depth){
   };
 }
 
-async function exportAssembly({source,first,settings,rate}){
+async function exportAssembly({source,first,settings,rate,canvasOnly}){
   if(typeof OffscreenCanvas==='undefined')throw Error(unavailable);
   const portrait=settings.width<settings.height;
   const output=new OffscreenCanvas(settings.width,settings.height);
-  w=portrait?360:366;h=portrait?398:316;
+  w=canvasOnly?settings.width/2:portrait?360:366;
+  h=canvasOnly?settings.height/2:portrait?398:316;
   gl=new OffscreenCanvas(2*w,2*h).getContext('webgl2',{alpha:true,antialias:true});
   if(!gl)throw Error('Assembly video needs WebGL 2 in a worker.');
   pen=new OffscreenCanvas(2*w,2*h).getContext('2d');
@@ -110,7 +118,7 @@ async function exportAssembly({source,first,settings,rate}){
   for(const id of needed)await unpack(model.meshes[id]);
   const [lo,hi]=box(route.flatMap(s=>bounds(s.parts,s)));
   const plan=assembleTimeline(route,model.meshes,w,h);
-  const draw=moviePage(output,portrait,plan,Math.max(1,len(sub(hi,lo)))*4);
+  const draw=moviePage(output,portrait,plan,Math.max(1,len(sub(hi,lo)))*4,canvasOnly);
   return makeMovie(settings,output,plan.duration/rate,t=>draw(t*rate));
 }
 

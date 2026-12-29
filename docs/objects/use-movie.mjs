@@ -5,10 +5,10 @@ import {scenePixels} from './orbit.mjs'
 import {sequence} from './use-sequence.mjs'
 import {loadModel} from './use-model.mjs'
 
-function pageFor(output,source,guide,plan,only) {
+function pageFor(output,source,guide,plan,only,canvasOnly) {
   const page=output.getContext('2d',{alpha:false})
   const width=output.width/2,height=output.height/2,portrait=height>width
-  const w=portrait?360:366,h=portrait?366:316
+  const w=canvasOnly?width:portrait?360:366,h=canvasOnly?height:portrait?366:316
   const model=new OffscreenCanvas(w*2,h*2).getContext('2d')
   if(!page||!model)throw Error('This browser could not draw the video.')
   const x=portrait?20:w+20,panel=width-x-20
@@ -37,6 +37,12 @@ function pageFor(output,source,guide,plan,only) {
   function paint(shot){
     const pose=source.pose(shot.state)
     model.putImageData(scenePixels(pose,2*w,2*h),0,0)
+    if(canvasOnly){
+      page.fillStyle='#edf0ec'
+      page.fillRect(0,0,width,height)
+      page.drawImage(model.canvas,0,0,w,h)
+      return
+    }
     page.fillStyle='#fbfcf9'
     page.fillRect(0,0,width,height)
     label(guide.name,18,28,15,700,ink,width-115)
@@ -63,6 +69,7 @@ function pageFor(output,source,guide,plan,only) {
     const shot=plan.sample(time)
     if(shot.cue!==previous?.cue||shot.at!==previous.at)paint(shot)
     previous=shot
+    if(canvasOnly)return
     page.fillStyle='#d2dfdb'
     page.fillRect(x,height-22,panel,4)
     page.fillStyle=green
@@ -72,10 +79,10 @@ function pageFor(output,source,guide,plan,only) {
   }
 }
 
-movieWorker(async({model,guide,only,rate,settings})=>{
+movieWorker(async({model,guide,only,rate,settings,canvasOnly})=>{
   const source=await loadModel(model)
   const plan=sequence(guide,only)
   const output=new OffscreenCanvas(settings.width,settings.height)
-  const draw=pageFor(output,source,guide,plan,only)
+  const draw=pageFor(output,source,guide,plan,only,canvasOnly)
   return makeMovie(settings,output,plan.duration/rate,t=>draw(t*rate))
 })
