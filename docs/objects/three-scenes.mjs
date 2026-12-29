@@ -26,6 +26,7 @@ function reach(kit,track,at,look,plain){
   const target=pointOf(p)
   const eye=turn([1,.57,.30],p.head||0)
   const pose=look==='whole'?view(parts,[.58,1,1.42],null,null,1,alt):
+    look==='tips'?view(parts,[.08,1,.32],[0,-37,14],147,1.28,alt):
     look==='rear'?view(parts,[.04,-.26,1],[0,-24,8],171,1.08,alt):
     look==='side'?view(parts,turn([1,.0001,.004],p.head||0),[0,-33,12],142,1.36,alt):
     view(parts,eye,[target[0]*.6,target[1]*.70-9,target[2]*.74+3],82,1.3,alt)

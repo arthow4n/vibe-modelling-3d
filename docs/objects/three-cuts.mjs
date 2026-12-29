@@ -52,6 +52,23 @@ export function slices(type,shot,picking){
   const skin={title:p.point?(p.steering?'Side contact while turning':'Through the middle finger contact'):
     'Through the fingertip before contact',box:[-32,-top,66,top+4].join(' '),
     mark:p.point?[0,-at[2]]:null,lines:vertical(parts,at,head,false,true)}
+  if(p.pads){
+    if(p.pads.length===1){
+      const pad=p.pads[0].point
+      return [skin,{title:'Through the pad pressing the back',box:'-36 -30 62 35',
+        mark:[0,-pad[2]],lines:vertical(parts,pad,0,false,true)}]
+    }
+    const sides=p.pads.length===5
+    // An oblique section contains both measured contacts, even though
+    // the two neighbours need not land at the same distance from USB.
+    const [a,b]=p.pads.slice(-2).map(c=>c.point)
+    const mid=a.map((v,i)=>(v+b[i])/2)
+    const bearing=Math.atan2(b[1]-a[1],b[0]-a[0])/rad
+    const half=Math.hypot(b[0]-a[0],b[1]-a[1])/2
+    return [skin,{title:sides?'Across the thumb and little finger':'Across the index and ring fingers',
+      box:sides?'-64 -50 128 65':'-52 -40 104 53',marks:[[-half,-a[2]],[half,-b[2]]],
+      lines:vertical(parts,mid,bearing,true,true)}]
+  }
   if(p.open!==undefined)return [skin,{title:'Across the hand at the USB end',
     box:'-69 -62 137 77',lines:vertical(parts,[0,-80],0,true,true)}]
   if(!tunnel)return [skin,camCut]

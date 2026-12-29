@@ -49,6 +49,12 @@ with [a 2.5 mm sideways correction](https://arthow4n.github.io/vibe-modelling-3d
 Once through, [curl under the sleeve](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=span&at=76)
 and look at the feet. One pair can back out.
 
+Try pulling towards USB with the same hand. Follow the [middle finger](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=glide&path=pull),
+then [the neighbours](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=glide&path=pull&at=69)
+and [the case edges](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=glide&path=pull&at=80&look=tips).
+[The force check](notes/design.md#pulling-towards-usb) shows where this
+reach depends on backing from the leg or friction at the swivel.
+
 ## Start with one plate
 
 [compare.step](compare.step) carries **17 PETG parts** including three
@@ -174,7 +180,12 @@ Start completely flat. Reach in from USB without looking. Mix in diagonal,
 sideways, reversed and partly open starts. Check if the finger catches,
 slides over the top, stalls halfway or pushes the whole phone deeper.
 Note whether a small change of direction is enough and which hand position
-feels secure. Then try turning the backed sample, reaching across it and
+feels secure. As you reverse direction, does the finger stay through?
+Note when you need the other fingers of that hand and whether they
+can get to the sides before the sample clears the pocket. The rigid
+frames turn without the soft brake pads found in the complete cases.
+
+Then try turning the backed sample, reaching across it and
 holding it for a photo. Feel for pinching, pressure on the finger, drag
 and the distance the support wanders as you turn it.
 

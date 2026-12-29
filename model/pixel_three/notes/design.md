@@ -228,6 +228,66 @@ inner eye and foot levels. This check assumes a centred, straight arch
 and a flat, backed sheet. Try squeezing it shut off centre and look for
 twisting, sag and creep.
 
+## Pulling towards USB
+
+Opening a grip can push the phone deeper into the pocket. Pulling it
+back out reverses the load. Follow the same hand from first touch to
+[the pad reaching the back](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=glide&path=pull),
+[two neighbours bracing](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=glide&path=pull&at=69)
+and [the two edges](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#pickup&v=glide&path=pull&at=80&look=tips).
+Only one hand participates.
+
+The [extra reach](../pull.mjs) takes both hoops from 95 to 105° as the
+leading skin advances 8 mm. Under [Span](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#cut&v=span&path=pull)
+it advances 1.69 mm after curling. The pressure on the far feet is
+now almost neutral. The back of the finger stays against the moving
+part. Stop flexing each neighbour at its own first contact. The thumb
+and little finger close around the sides last. The full check covers
+161 positions per hoop and 211 for Span. Reversing Span and exchanging
+the feet also clears this last part of the reach.
+
+### What keeps the phone up?
+
+The [force check](../withdraw.py) holds each pose still with 2.8 N
+towards the camera. The hinge, sleeve and swivel can turn freely.
+Four points on the front lip can slide against a plane representing
+the leg. Take 0.20 N of downward drag per newton against that plane
+and a skin friction coefficient of 0.50. Allow up to 12 N normal per
+skin contact. Reserve 0.40 N of it on the grip with no shear credit
+on that portion. That way the grip has to take some load. This is a
+scenario with assumed friction and effort limits.
+
+| Contacts in the same straight reach | Bow | Glide | Span |
+| --- | ---: | ---: | ---: |
+| Middle finger alone, pressure against leg in N | No balance | No balance | 9.81 |
+| Add index and ring fingers, pressure against leg in N | 8.93 | 8.02 | 9.56 |
+| Remove leg at this stage | No balance | No balance | No balance |
+| Also take the sides, free phone, normal on grip in N | 3.11 | 2.93 | 0.61 |
+
+Each number describes **one** distribution of forces. The back of the
+middle finger pushes towards the camera as well as lifting the grip.
+The pads use friction to drag the case back towards USB. A feasible
+pull can depend heavily on rubbing against the back. Doubling clothing
+drag raises the second row to 24–29 N and defeats Span's first row.
+At skin friction 0.25 the free phone fails even with the side contacts.
+The calculation checks that Glide bears into its forward stop. On Span
+the near feet must remain against their stops and the far feet may
+resist up to 0.02 N of sliding per newton on the sleeve.
+
+The free swivel makes the first row particularly demanding. Allow up
+to 3 N mm of resisting torque and Bow admits a balance with 8.93 N
+against the leg. Glide fails there but admits one at 6 N mm with 8.25 N
+against the leg. These are sample points. Brake torque on the actual
+print is unknown. The rigid frame omits the soft pads. Too much drag
+can also prevent a sideways start from turning.
+
+In a pocket the phone can swing, and real pads press over a finite area.
+This test holds the camera down and gives no credit
+for a swinging phone, cloth helping the hand or pressure from the palm.
+It leaves the phone stationary in the review. Check on a weighted dummy
+whether the finger stays hooked during the change in direction and when
+the other fingers need to help.
+
 ## Holding and turning the phone
 
 The [loose grip study](../hold.mjs) turns the open grip 32° in either

@@ -25,7 +25,7 @@ function range(x,max,step,initial){
   if(x==null||x===''||!Number.isFinite(n)||n<0||n>max)return initial
   return +(Math.round(n/step)*step).toFixed(2)
 }
-function diagram({lines,title,box,mark}){
+function diagram({lines,title,box,mark,marks}){
   const figure=document.createElement('figure')
   const tag=document.createElement('figcaption')
   tag.textContent=title
@@ -42,8 +42,8 @@ function diagram({lines,title,box,mark}){
     if(color)path.setAttribute('fill',color)
     image.append(path)
   }
-  if(mark){
-    const ring=circle([...mark,lines.some(l=>l.role)?2:1.04])
+  for(const point of marks||(mark?[mark]:[])){
+    const ring=circle([...point,lines.some(l=>l.role)?2:marks?1.75:1.04])
     ring.setAttribute('class','contact')
     image.append(ring)
   }
@@ -190,7 +190,9 @@ function start(mesh,baseline,data){
         const track=data[target][path]
         if(track){
           const from=data[v][path],delta=at-from.at
-          const to=target===v?at:at===from.poses.length-1?track.poses.length-1:
+          const remaining=from.poses.length-1-at
+          const to=target===v?at:path==='pull'&&remaining<=29?track.poses.length-1-remaining:
+            at===from.poses.length-1?track.poses.length-1:
             Math.min(track.poses.length-1,Math.max(0,track.at+delta))
           q.set('at',to)
         }

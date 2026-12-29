@@ -4,6 +4,7 @@ import {inspectSurface} from '../../examples/fit/hand-clearance.mjs'
 import {designs} from './objects.mjs'
 import {work,surface} from './contact.mjs'
 import {arch,sequence} from './motion.mjs'
+import {pull} from './pull.mjs'
 import {redirect} from './redirect.mjs'
 
 const point=({x,y,z})=>[x,y,z]
@@ -87,18 +88,19 @@ function obstruction(opts,density){
 
 export function scenarios(type){
   const low={low:true},level={level:true,stalled:type!=='bow'}
-  const both={straight:{},low,level,diagonal:{head:22},other:{head:-22},
+  const both={straight:{},pull:{pull:true},low,level,diagonal:{head:22},other:{head:-22},
     skew:{angle:22},opposite:{angle:-22},ajar:{start:12},
     high:{gap:type==='bow'?3.4:type==='glide'?2:1.5,stalled:true},
     crosswise:{angle:90,stalled:true},reverse:{angle:180,stalled:true}}
   const skim={gap:.6}
   if(type!=='span')return {...both,sweep:{angle:180,recover:true},skim,offset:{offset:5}}
-  return {straight:{hook:true},low,level,diagonal:{head:22,angle:22},skew:{steer:50},opposite:{steer:-50},
+  return {straight:{hook:true},pull:{hook:true,pull:true},low,level,diagonal:{head:22,angle:22},skew:{steer:50},opposite:{steer:-50},
     skim,offset:{offset:2.5,realign:true},drift:{offset:2.5,stop:true},ajar:{start:4},
     high:both.high,crosswise:both.crosswise,reverse:{angle:180,hook:true},long:{long:true,hook:true}}
 }
 
 export function trace(type,opts,density=1){
+  if(opts.pull)return pull(type,sequence(type,opts,density),density)
   if(opts.stop)return obstruction(opts,density)
   if(opts.stalled||opts.recover){
     const {angle=0}=opts

@@ -159,4 +159,5 @@ node "$d/play.mjs"
 node "$d/access.mjs"
 node "$d/hold.mjs"
 ./execute.py --isolated "$d/support.py"
+./execute.py --isolated "$d/withdraw.py"
 ```

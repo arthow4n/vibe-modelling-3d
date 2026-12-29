@@ -7,7 +7,7 @@ export const pages={case:'Case',pickup:'Pickup',cut:'Contact',joint:'Joints',hol
 export const picking=page=>page==='pickup'||page==='cut'
 export const label=type=>names[types.indexOf(type)]
 const contactLabels={
-  straight:'Straight from USB',low:'Flatter hand',level:'Stay level with the back',diagonal:'Hand at +22°',other:'Hand at −22°',
+  straight:'Straight from USB',pull:'Pull towards USB',low:'Flatter hand',level:'Stay level with the back',diagonal:'Hand at +22°',other:'Hand at −22°',
   skew:'Swivel at +22°',opposite:'Swivel at −22°',ajar:'Partly raised',
   high:'Above the well · stops',crosswise:'Across 90° · stops',
   reverse:'Reversed · stops',sweep:'Reversed · turn and retry',
@@ -37,13 +37,17 @@ export function controls(page,v,path,data){
     if((path==='skew'||path==='opposite')&&span)buttons.push(['Turn',poses.findIndex(p=>p.steering)])
     if(at===end)buttons.push(['Stop',at])
     else{
-      buttons.push(['Touch',at],['Lift',at+(span?7:5)],['Under',at+(span?18:13)])
+      buttons.push(['Touch',at],['Lift',at+(span?7:5)])
+      if(path!=='pull')buttons.push(['Under',at+(span?18:13)])
       const through=span?poses.findIndex(p=>p.curl>0)-1:-1
-      if(through>0&&through<end)buttons.push(['Through',through],['Curl',end])
+      if(path==='pull')buttons.push(['Through',span?through:poses.findIndex(p=>p.fold===95)],
+        ['Pad',poses.findIndex(p=>p.pads)],['Brace',poses.findIndex(p=>p.pads?.length===3)],['Edges',end])
+      else if(through>0&&through<end)buttons.push(['Through',through],['Curl',end])
       else buttons.push([path==='drift'?'Stop':'Through',end])
     }
     const views=page==='pickup'?{close:'Close',rear:'Back',side:'Edge',whole:'Whole hand'}:{}
-    return {start:at,slider:'Reach',step:1,end,buttons,views}
+    if(page==='pickup'&&path==='pull')views.tips='Fingertips'
+    return {start:path==='pull'?poses.findIndex(p=>p.pads):at,slider:'Reach',step:1,end,buttons,views}
   }
   if(page==='compare')return {start:0,turn,buttons:[['Folded',0],['Part open',32],['Deployed',100]],views:{rear:'Rear faces',side:'Profiles'}}
   if(page==='hold')return {start:0,buttons:[],...(['right','left'].includes(path)?{
@@ -90,6 +94,22 @@ function pickupText({v,at,path},p,touch){
     'The finger hits the far slope of the well. It has not reached the loop. Try the separate turn and retry example.',
     'A straight low stroke fails in this orientation. A real hand could change course or turn the swivel.']
   const after=at-touch
+  if(path==='pull'){
+    if(p.pads?.length===5)return ['Grip the two edges',
+      'The same hand closes the thumb and little finger on the sides. The grip still bears on the middle finger. Try the cut across both edges.',
+      'With no backing this pose could balance 2.8 N at assumed friction 0.50. It failed at 0.25. Try the handover over a cushion.']
+    if(p.pads?.length===3)return ['Brace with two neighbours',
+      'The index and ring fingers now press the back. The model can balance a pull towards USB while the screen rim slides against a leg.',
+      'Lose that backing and this pose fails at assumed friction 0.50. Try taking the edges before the dummy leaves your pocket.']
+    if(p.pads)return ['Can the middle finger pull?',
+      'The finger touches twice. It presses up inside the grip and down on the back. Gravity pulls towards the camera.',
+      span?'A balance needs about 10 N against a leg in one friction example. With no backing it fails. Try Brace and Edges.':
+        'With a free swivel these contacts fail at assumed friction 0.50. Some drag can help against a leg. Try Brace and Edges.']
+    if(p.fold>95||span&&p.curl>=.5)return ['Reach for the back',
+      span?'The tip advances a little farther with the far feet almost unloaded. A little drag must hold them still.':
+        'The hoop swings another 10° as the finger reaches 8 mm farther and curls towards the back.',
+      'This assumes the phone stays put. The force tests start only when the pad touches the back.']
+  }
   if(path==='level'&&at<=touch+6)return ['Catch above the well',
     'The pad stays level with the ordinary back. Bow reaches high enough to meet it above the hinge and start turning.',
     'Try the same approach on Glide and Span. Both need the pad to follow the floor down.']
@@ -134,7 +154,7 @@ export function guide(s,shot,data){
     const r=data[v][path]
     ;[title,text,note]=pickupText(s,p,r.at)
     read=(at+1)+' / '+r.poses.length+' · '+size(v,p)
-    if(page==='cut')hint=p.block?'Two contacts · The lower cut looks across the phone':p.point?'Orange ring marks the touch · Sections in mm':'Between contacts · Sections in mm'
+    if(page==='cut')hint=p.pads?'Orange circles mark contacts · Both cuts use the visible hand':p.block?'Two contacts · The lower cut looks across the phone':p.point?'Orange ring marks the touch · Sections in mm':'Between contacts · Sections in mm'
   }else if(page==='case'||page==='joint'){
     if(page==='case'){
       ;[title,text,note]=primers[v]
