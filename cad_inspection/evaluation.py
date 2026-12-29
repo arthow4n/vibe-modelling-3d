@@ -67,7 +67,7 @@ def evaluate(registry, subject, args, report, artifacts, retained, write, error)
                 retained[name] = (inspection, prepare(inspection), checked)
             inspection, prepared, checked = retained[name]
             if name in series:
-                if checked and checked.selected_sample is not None:
+                if checked and (checked.selected_sample is not None or checked.guide):
                     raise ValueError('Use one input per series. Return a pair inspection or ordinary inspection.')
                 frame = inspection.view.camera, inspection.view.section
                 if frames.setdefault(series[name]['name'], frame) != frame:
@@ -80,6 +80,9 @@ def evaluate(registry, subject, args, report, artifacts, retained, write, error)
                        evidence=evidence, selected_sample=checked.selected_sample if checked else None)
             if name in series:
                 row['series'] = series[name]
+            if checked and checked.guide:
+                row['guide'] = checked.guide
+                row['instruction'] = checked.caption
             view = inspection.view
             # Keep drawings with details the shaded views cannot show.
             if (args.get('compare') and not view.section and not view.show_hidden

@@ -70,6 +70,72 @@ through, surfaces are opaque. A selected `result` excludes other shown objects.
 Named inspections use the specified components, cameras and colors. They may
 show different assemblies entirely. Review files are never manufacturing inputs.
 
+## Assembly from loose parts
+
+**Can the last part get in?** Try the [quarter-turn key](../examples/quarter_turn.py).
+It fits under the plate. Lower it crosswise and it collides with both
+sides of the slot. Align it, lower it, then turn.
+
+```sh
+./evaluate_model.py examples/quarter_turn.py --compare all --summary
+./evaluate_model.py model/double_ended_connector/assembly_guide.py --compare seat --compare seat-trial --summary
+```
+
+1. Make a [named configuration](../assembly_geometry/README.md#from-loose-parts-to-a-fitted-assembly)
+   of the intended fit. Include the pin, fasteners and parts installed
+   earlier. Keep the print layout separate. For a rough design try the
+   tightest join first. Use a simple section or sequence for a trivial
+   drop-in. Keep the same physical explanation even for a hand check.
+2. Describe each pickup and installation **forward**, starting clear of
+   the other unit. Each `Join` takes everything already attached to the
+   named part. Give the camera a view across the travel. Say which way
+   up, how to hold the work, and what signals a correct seat or a jam.
+   The [connector](../model/double_ended_connector/assembly_guide.py)
+   carries a stem and sleeve together. Its thread moves turn and advance
+   at the same time. The key uses two successive moves.
+
+```python
+# Given the key example's locked configuration, drop, turn and view
+from assembly_geometry import Join, PairRequirement
+from cad_inspection import AssemblyStep, assembly_inspections
+
+step = AssemblyStep(Join('key', 'plate', (drop, turn)), view, 'Insert and turn',
+                    'Align with the slot. Lower fully, then turn 90°.')
+inspections = assembly_inspections(locked, {'key': step}, title='Quarter-turn latch',
+    assumptions='Hold the plate clear of the bench. Retention untested.',
+    requirement=PairRequirement('Allow touch at the slot', max_overlap_mm3=0))
+```
+
+3. Use `--compare <step>` as you design. Try a different order or
+   approach with `trial_of='<step>'` on a second plan. Merge the returned
+   recipes with the main ones. Only that alternative join runs, named
+   `<step>-trial`. It assumes its own preceding placements. Finish with
+   `--compare all --summary`. Read `assembly.steps`, `assembly.trials` and
+   each `check`. A successful command can report a failed path. A later
+   step assumes the preceding joins can actually be made. Add
+   `--report /path/to/answer.json` for every pair, pose and probe.
+4. Inspect the board and open the HTML on a narrow screen. Each row
+   shows the start, an intermediate check and the attempted seat.
+   **Steps** shows the parts and the target. **Play** stops at the first
+   failed or unresolved sample. Drag through the motion, or use **−**
+   and **+** for checked positions. **See inside** superimposes the two
+   units. Red shows the projected CAD overlap at that check, even when
+   buried. **What was checked?** lists the pairs and limits and lets
+   you copy a link. Use the reported fragment, e.g.
+   `#view=seat-trial&sample=9`, on that revision only. Sample indices
+   start at zero. With EGL and an all-assembly review, a browser without
+   WebGL can still step through the three recorded stills per join.
+
+The checks cover the sampled rigid placements of the two units. Refine
+near thin obstacles, turns and changes of contact. The frames in between
+are for display. A known shape can justify stronger evidence, such as
+the [full cylinder swept by a straight pin](../model/pixel_pocket/fit.py).
+Test capture, tool and finger access, required flex, print variation and
+force separately. Keep any necessary interference visible. Show the
+setup, stop condition and remaining physical test in the object record.
+For moving joints within a unit or deforming parts, use
+[object-specific poses](#try-a-whole-action) with their own checks.
+
 ## Share a review on GitHub Pages
 
 For a useful public review, give the owner an ordinary link. The

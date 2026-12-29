@@ -93,6 +93,102 @@ footer code{display:block;margin-top:6px}
  header .upper{margin-bottom:7px}
  h1{font-size:20px}
 }
+/* Keep the active join and its scrubber together when a phone is held upright. */
+.assembling{grid-template-columns:1fr clamp(380px,33vw,470px)}
+.assembling aside{display:flex;flex-direction:column;min-width:0}
+.assembling aside>*{flex:none}
+.assembling header .upper{display:none}
+.assembling #story{display:none}
+.assembling #assembly{order:-2;padding:22px 0 16px}
+.assembling #feedback{order:-1}
+.assembling #drawing{padding:10px 0 22px;background:#f7f8f6}
+.assembling #assemblyWarning{color:#8e3617;background:#fef5d9;padding:5px 8px}
+.assembling #tools{flex:1}
+.assembling #inside{margin-left:auto}
+#assembly{font-size:1rem}
+#assembly button,#assembly select,.assembling nav button{min-height:40px;font-size:.875rem}
+#buildTitle{font-size:.875rem;color:var(--green);font-weight:620;letter-spacing:.01em}
+#joinNav{display:grid;grid-template-columns:1fr auto auto;gap:6px;margin:12px 0}
+#joinList{min-width:0;width:100%;background-color:#edf4f1;text-align:left}
+#joinList:before{content:'☰';margin-right:6px;color:var(--green)}
+#kit{width:min(95vw,500px);max-width:100%;max-height:92dvh;background:var(--paper);color:var(--ink);border:none;border-radius:16px;padding:0 16px 16px;box-shadow:0 10px 60px #102f3940;overscroll-behavior:contain}
+#kit::backdrop{background:#102e3680}
+#kit h2{color:var(--green);font-size:.8rem}
+#kit .heading{background:var(--paper);position:sticky;top:0;padding:12px 0;z-index:1}
+#kit button{min-height:40px;font-size:.875rem}
+#tray{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:5px;margin-bottom:8px}
+#tray div{text-align:center;background:#eaf0ee;border-radius:8px;padding:5px 0;font-size:.8rem;overflow-wrap:anywhere}
+#tray canvas{width:100%;display:block}
+#kit p{margin:8px 0}
+#contents{display:grid;gap:5px}
+#contents button{text-align:left;justify-content:space-between;display:flex;align-items:center;gap:10px}
+#contents button[aria-current]{background:#e2efea;border-color:#79ada1}
+#contents span{font-size:.8rem;color:var(--green)}
+#contents span[data-status=failed],#contents span[data-status=inconclusive]{color:#a73518}
+#joinProgress{display:flex;gap:4px;margin:0 0 16px}
+#joinProgress i{height:4px;background:#d6e0de;flex:1;border-radius:4px}
+#joinProgress .done{background:#83b4a9}
+#joinProgress .active{background:var(--green)}
+#action{font-size:1.55rem;font-weight:660;letter-spacing:-.03em;line-height:1.25}
+#instruction{margin:6px 0 12px;color:#294447}
+#moveInfo{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;font-size:.875rem;margin:10px 0 3px}
+#along{margin-left:auto;font-weight:620;font-variant-numeric:tabular-nums}
+#moving{display:flex;gap:6px;align-items:center;font-size:.875rem;color:#375354;flex-wrap:wrap}
+#moving i{width:10px;height:10px;border-radius:2px}
+#joinControls{display:flex;gap:6px;align-items:center;margin-bottom:12px}
+#joinControls button{padding:0 9px}
+#joinControls .increment{font-size:21px;width:40px;line-height:1;flex-shrink:0}
+#playJoin{min-width:68px}
+#track{flex:1;min-width:0;position:relative;margin:0 3px;height:40px}
+#scrub{height:36px;accent-color:var(--green);touch-action:pan-y}
+#checks{position:absolute;inset:auto 8px 4px;pointer-events:none}
+#checks i{position:absolute;width:3px;height:4px;background:#598c82;transform:translateX(-1px)}
+#checks [data-status=failed]{background:#be3d26;height:7px;width:5px}
+#checks [data-status=inconclusive]{background:#a87313;height:7px;width:5px}
+#joinResult{border-left:3px solid #458c81;background:#edf4f1;padding:10px 12px;font-size:.875rem;line-height:1.42}
+#joinResult[data-status=failed]{background:#fff1e9;border-color:#c44221}
+#joinResult[data-status=inconclusive]{background:#fef5d9;border-color:#946702}
+#joinResult strong{display:block;font-size:.9375rem;margin-bottom:3px}
+#joinResult p{color:#3a5256}
+#issues:not(:empty){margin-top:7px}
+#issues button,#focus{background:#fff9f6;color:#863113;border-color:#deb5a2;padding:6px 9px;min-height:36px}
+#joinResult[data-status=passed] button{background:white;color:var(--green);border-color:#add1c6}
+#focus{margin-top:7px}
+#assembly summary{cursor:pointer;font-size:.875rem;font-weight:620;color:var(--green);padding:12px 0}
+#assembly details{font-size:.875rem}
+#assembly details p{margin:0 0 8px}
+#readings{list-style:none;padding:0}
+#readings li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}
+#readings li[data-status=failed]{color:#a73518}
+#readings span{text-align:right;font-variant-numeric:tabular-nums}
+#contrast{width:100%;text-align:left;color:#1b5649;margin-top:10px}
+#physical,#earlier{font-size:.875rem;line-height:1.46}
+#earlier{font-weight:600;margin:8px 0;color:#934319}
+#referenceLink{font-size:.875rem;width:100%}
+.assembling #hint{bottom:8px}
+.assembling #hint span{font-size:.72rem}
+.assembling #parts label,.assembling footer{font-size:.875rem}
+@media(max-width:760px){
+ .assembling #stage{height:43svh;min-height:245px;max-height:490px}
+ .assembling #assembly{padding:13px 0}
+ .assembling #joinNav{margin:8px 0}
+ .assembling #joinProgress{margin-bottom:10px}
+ .assembling #action{font-size:1.35rem}
+ .assembling #instruction{margin-bottom:8px;line-height:1.36}
+ .assembling #joinControls{margin-bottom:8px}
+ .assembling nav select,.assembling nav button{font-size:.8125rem;padding:6px 8px}
+}
+@media(max-width:360px){
+ .assembling aside{padding:0 12px}
+ .assembling nav select,.assembling nav button{padding:6px;font-size:.75rem}
+ .assembling #joinNav button{padding:6px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ main.assembling{display:grid;grid-template-columns:minmax(0,1fr) 44%;height:100dvh}
+ .assembling aside{overflow:auto;padding:0 14px}
+ .assembling #stage{height:auto;max-height:none;min-height:0}
+ .assembling nav{inset:8px 7px auto}
+}
 </style>
 </head>
 <body>
@@ -109,6 +205,7 @@ footer code{display:block;margin-top:6px}
       </select>
       <button id="reset" title="Reset camera and show all parts">Reset</button>
       <button id="measure" aria-pressed="false">Measure</button>
+      <button id="inside" aria-pressed="false" hidden>See inside</button>
     </div>
     <button id="toggle" hidden>Drawing</button>
   </nav>
@@ -116,6 +213,46 @@ footer code{display:block;margin-top:6px}
   <div id="notice" role="status">Preparing the model…</div>
 </div>
 <aside>
+<section id="assembly" aria-labelledby="action" hidden>
+  <div id="buildTitle"></div>
+  <p id="assemblyWarning" role="status" hidden></p>
+  <div id="joinNav">
+    <button id="joinList" aria-haspopup="dialog" title="Parts and assembly steps"></button>
+    <button id="backJoin">Back</button>
+    <button id="nextJoin" class="primary">Next step</button>
+  </div>
+  <div id="joinProgress" aria-hidden="true"></div>
+  <div id="action" role="heading" aria-level="2"></div>
+  <p id="instruction"></p>
+  <div id="moveInfo"><span id="phase"></span><span id="moving"></span><span id="along"></span></div>
+  <div id="joinControls">
+    <button id="playJoin" class="primary">Play</button>
+    <button id="earlierPose" class="increment" aria-label="Previous checked position">−</button>
+    <div id="track">
+      <input id="scrub" type="range" min="0" step="1" aria-label="Assembly position">
+      <div id="checks" aria-hidden="true"></div>
+    </div>
+    <button id="laterPose" class="increment" aria-label="Next checked position">+</button>
+  </div>
+  <div id="joinResult">
+    <strong id="poseResult"></strong>
+    <p id="pathResult"></p>
+    <div class="row"><div class="row" id="issues"></div><button id="focus" hidden>Close up</button></div>
+  </div>
+  <button id="contrast" hidden></button>
+  <p id="earlier" hidden></p>
+  <details id="joinDetails">
+    <summary>What was checked?</summary>
+    <p id="members"></p>
+    <p id="criterion"></p>
+    <ul id="readings"></ul>
+    <p id="extent"></p>
+    <label id="pathsOption"><input type="checkbox" id="paths" checked>Show direction arrows</label>
+    <button id="shareJoin">Copy this position</button>
+    <input id="referenceLink" aria-label="Link to this position" readonly hidden>
+  </details>
+  <p id="physical"></p>
+</section>
 <header>
   <div class="upper"><svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 1 19 6v10l-9 5-9-5V6zM1 6l9 5 9-5m-9 5v10"/></svg>Model review</div>
   <h1 id="title"></h1>
@@ -183,6 +320,13 @@ footer code{display:block;margin-top:6px}
 <code id="identity"></code></footer>
 </aside>
 </main>
+<dialog id="kit" aria-labelledby="kitTitle">
+  <div class="row between heading"><h2 id="kitTitle">Parts and assembly steps</h2><button id="dismiss">Close</button></div>
+  <div id="tray"></div>
+  <p id="kitNote"></p>
+  <div id="contents"></div>
+  <p id="kitScope"></p>
+</dialog>
 <script type="application/json" id="data">REVIEW_DATA</script>
 <script>
 'use strict';
@@ -256,10 +400,15 @@ function pipeline(){
     in float exposed;
     uniform vec3 color;
     uniform vec4 cut;
-    uniform bool intersection;
+    uniform bool intersection, hit;
     out vec4 pixel;
     void main() {
       if(dot(cut.xyz,pos)>cut.w)discard;
+      if(hit){
+        float band=step(.55,fract((gl_FragCoord.x+gl_FragCoord.y)/10.));
+        pixel=vec4(mix(vec3(.84,.09,.03),vec3(1.,.34,.10),band),1.);
+        return;
+      }
       if(intersection){
         if(exposed<.9999 || !gl_FrontFacing)discard;
         float band=step(.5,fract((gl_FragCoord.x-gl_FragCoord.y)/12.));
@@ -285,7 +434,7 @@ function pipeline(){
   gl.linkProgram(program);
   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
-  for(const name of ['camera','rotation','shift','center','scale','pan','color','cut','cap','intersection'])
+  for(const name of ['camera','rotation','shift','center','scale','pan','color','cut','cap','intersection','hit'])
     u[name]=gl.getUniformLocation(program,name);
   return program;
 }
@@ -323,6 +472,7 @@ async function unpack(mesh){
 const matrix = rows => basis.flatMap((_,i)=>rows.map(row=>row[i]));
 const transform = (m,p) => m ? m.map(r=>dot(p,r)+r[3]) : p;
 function motion(s,part){
+  if(s.assembly?.moving.includes(part.name))return s.assembly.frames;
   const e=s.evidence;
   return e?.moving===part.name?e.matrices:null;
 }
@@ -356,9 +506,10 @@ function frame(useRegion=false){
   });
   pan=[0,0];zoom=1;
 }
-function refreshParts(){
+function refreshParts(animate=false){
   const place=part=>({...part,mesh:model.meshes[part.mesh],m:motion(scene,part)?.[step]||part.placement});
   items=parts().map(place);
+  if(animate)return;
   const low=[Infinity,Infinity,Infinity], high=low.map(x=>-x);
   // Full geometry of the chosen parts, in the current pose. Neither the
   // cut plane nor a contextual prop that has been hidden should size a part.
@@ -402,9 +553,17 @@ function project(v){
   const t=sub(v,center);
   return [w/2+pan[0]+dot(t,axes[0])*scale,h/2+pan[1]-dot(t,axes[1])*scale,dot(t,axes[2])];
 }
+function render(part){
+  const c=$('finish').checked?mono:part.color;
+  gl.uniform3fv(u.color,c.slice(1).match(/../g).map(x=>parseInt(x,16)/255));
+  gl.uniformMatrix3fv(u.rotation,false,matrix(part.m||basis));
+  gl.uniform3fv(u.shift,part.m?part.m.map(row=>row[3]):[0,0,0]);
+  gl.bindVertexArray(part.mesh.vao);
+  gl.drawElements(gl.TRIANGLES,part.mesh.ids.length,gl.UNSIGNED_INT,0);
+}
 function draw(){
   if(!glProgram||!w||drawing)return;
-  scale=zoom*Math.min(Math.max(10,w-40)/fit[0],Math.max(10,h-126)/fit[1]);
+  scale=zoom*Math.min(Math.max(10,w-40)/fit[0],Math.max(10,h-(scene.assembly?108:126))/fit[1]);
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.uniformMatrix3fv(u.camera,false,matrix(axes));
   gl.uniform3fv(u.center,center);
@@ -412,15 +571,31 @@ function draw(){
   gl.uniform3f(u.scale,2*scale/w,2*scale/h,-1/size);
   gl.uniform4fv(u.cut,clip||[0,0,0,0]);
   gl.uniform4fv(u.cap,$('cap').checked?scene.plane:[0,0,0,1]);
-  function render(part){
-    const c=$('finish').checked?mono:part.color;
-    gl.uniform3fv(u.color,c.slice(1).match(/../g).map(x=>parseInt(x,16)/255));
-    gl.uniformMatrix3fv(u.rotation,false,matrix(part.m||basis));
-    gl.uniform3fv(u.shift,part.m?part.m.map(row=>row[3]):[0,0,0]);
-    gl.bindVertexArray(part.mesh.vao);
-    gl.drawElements(gl.TRIANGLES,part.mesh.ids.length,gl.UNSIGNED_INT,0);
+  const inside=scene.assembly&&$('inside').getAttribute('aria-pressed')==='true';
+  const fixed=[];
+  for(const part of items)if(!hidden.has(part.name)){
+    if(inside&&scene.assembly.fixed.includes(part.name))fixed.push(part);
+    else render(part);
   }
-  for(const part of items)if(!hidden.has(part.name))render(part);
+  if(fixed.length){
+    // Superimpose the front surface of each unit. A sleeve can conceal
+    // its stationary stem just as a bearing can conceal the moving pin.
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.colorMask(false,false,false,false);
+    fixed.forEach(render);
+    gl.colorMask(true,true,true,true);
+    gl.enable(gl.BLEND);gl.blendColor(0,0,0,.43);
+    gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE_MINUS_CONSTANT_ALPHA);
+    gl.depthFunc(gl.EQUAL);fixed.forEach(render);
+    gl.depthFunc(gl.LESS);gl.disable(gl.BLEND);
+  }
+  const hits=currentCheck()?.hits.filter(hit=>!hidden.has(hit.first)&&!hidden.has(hit.second))||[];
+  if(hits.length){
+    // Project the recorded common material through the surrounding parts.
+    gl.clear(gl.DEPTH_BUFFER_BIT);gl.uniform1i(u.hit,1);
+    for(const hit of hits)render({...hit,mesh:model.meshes[hit.mesh]});
+    gl.uniform1i(u.hit,0);
+  }
   // Only for the checked pair and a positive CAD volume. Mark the common
   // area of its two visible cut faces. This does no collision detection.
   const ev=scene.evidence,r=ev?.pair||ev?.results?.[step];
@@ -438,6 +613,17 @@ function draw(){
     }
   }
   pen.clearRect(0,0,w,h);
+  if(scene.assembly&&!inside&&!hidden.size&&!clip&&!marks.length&&!measuring&&!hits.length&&$('paths').checked)
+    directionArrow();
+  if(!clip)for(const hit of hits){
+    const {low,high}=model.meshes[hit.mesh];
+    const [x,y]=project(add(low,high).map(v=>v/2));
+    const radius=scale*len(sub(high,low))*.5;
+    if(radius>42)continue;
+    pen.beginPath();pen.arc(x,y,Math.max(10,4+radius),0,Math.PI*2);
+    pen.lineWidth=4;pen.strokeStyle='#fffc';pen.stroke();
+    pen.lineWidth=2;pen.strokeStyle='#b72915';pen.stroke();
+  }
   function stroke(x,y,X,Y,color,width=1.5){
     pen.beginPath();pen.moveTo(x,y);pen.lineTo(X,Y);pen.lineWidth=width;pen.strokeStyle=color;pen.stroke();
   }
@@ -467,16 +653,18 @@ function draw(){
   const end=20+mm*scale;
   pen.fillStyle='rgba(255,255,255,.88)';
   pen.fillRect(12,h-73,end-4,36);
-  pen.beginPath();pen.arc(w-50,h-73,42,0,Math.PI*2);pen.fill();
+  const compass=scene.assembly&&w<550;
+  pen.beginPath();pen.arc(w-(compass?36:50),h-(compass?62:73),compass?30:42,0,Math.PI*2);pen.fill();
   pen.fillStyle='#253f45';
   stroke(20,h-49,end,h-49,'#345256');
   for(const x of [20,end])stroke(x,h-53,x,h-45,'#345256');
   pen.fillText(Number(mm.toPrecision(4))+' mm',(end+20)/2,h-58);
   for(const [i,color] of ['#ad4b37','#227050','#37619b'].entries()){
-    const x=axes[0][i],y=-axes[1][i],X=w-50,Y=h-73;
+    const x=axes[0][i],y=-axes[1][i],X=w-(compass?36:50),Y=h-(compass?62:73);
     if(Math.hypot(x,y)<.1)continue;
-    stroke(X,Y,X+25*x,Y+25*y,color,2);
-    pen.fillStyle=color;pen.fillText('XYZ'[i],X+34*x,Y+34*y+4);
+    const r=compass?16:25;
+    stroke(X,Y,X+r*x,Y+r*y,color,2);
+    pen.fillStyle=color;pen.fillText('XYZ'[i],X+(r+8)*x,Y+(r+8)*y+4);
   }
   const pts=marks.map(m=>project(m.point));
   if(pts.length===2){
@@ -532,7 +720,8 @@ function feedback(){
   $('points').textContent=marks.map(({name,point},i)=>'AB'[i]+' · '+name+'\nXYZ ≈ '+xyz(point)+' mm').join('\n');
   $('copy').textContent='Copy for chat';
   $('reference').hidden=true;
-  $('guide').textContent=drawing?'Original drawing · fixed pose':
+  $('guide').textContent=scene?.assembly&&drawing?'3D unavailable · selected CAD stills':drawing?'Original drawing · fixed pose':
+    scene?.assembly&&$('inside').getAttribute('aria-pressed')==='true'?'Layers superimposed · Tap to mark the front surface':
     measuring?(marks.length===1?'Pick the second surface point':'Pick two points to measure'):
     w<=760?'Drag to orbit · Pinch to zoom · Tap to mark':'Drag to orbit · Shift-drag to pan · Scroll to zoom · Click to mark';
 }
@@ -543,6 +732,7 @@ $('measure').onclick=()=>{
 };
 $('copy').onclick=async()=>{
   const text=[model.source+' · '+rev,scene.name,scene.series?$('position').textContent:'',
+    scene.assembly?(currentCheck()?joinLink():'Between checks · '+$('along').textContent):'',
     scene.evidence?.moving?$('sample').textContent:'',
     $('cap').checked?'CAD cutaway':'',clip?$('depth').textContent:'',
     $('points').textContent, marks.length===2?$('readout').textContent:'',
@@ -615,7 +805,7 @@ function partList(){
       changeVisibility(box.checked)
     };
     only.onclick=()=>{
-      hidden.clear();for(const p of items)if(p!==item)hidden.add(p.name);
+      hidden.clear();for(const p of items)if(p.name!==item.name)hidden.add(p.name);
       changeVisibility(true)
     };
     row.append(name,only);$('parts').append(row);
@@ -640,13 +830,335 @@ function showCurrent(){
     list.scrollTop=b.offsetTop-list.offsetTop-(list.clientHeight-b.offsetHeight)/2;
   }
 }
+// A step is one join. Only the indexed poses have native measurements.
+const currentCheck=()=>scene?.assembly?.poses.find(p=>p.frame===step);
+const partName=name=>name.replaceAll('_',' ');
+const readable=v=>Number(v.toPrecision(4)).toLocaleString('en',{maximumSignificantDigits:4});
+const poseNumbers=a=>a.poses.filter(p=>!drawing||typeof p.still==='string');
+function legPosition(){
+  const {poses,moves}=scene.assembly;
+  const next=poses.findIndex(v=>v.frame>step);
+  const prev=poses[next<0?poses.length-1:next-1];
+  const at=prev.frame===step?prev.at:
+    prev.at+(poses[next].at-prev.at)*(step-prev.frame)/(poses[next].frame-prev.frame);
+  const i=Math.min(Math.floor(at),moves.length-1);
+  return {i,leg:moves[i],fraction:at-i};
+}
+function directionArrow(){
+  const {leg,fraction}=legPosition();
+  if(fraction===1)return;
+  const moving=items.filter(p=>scene.assembly.moving.includes(p.name));
+  const {mesh,m}=moving[0];
+  const mid=transform(m,add(mesh.low,mesh.high).map(x=>x/2));
+  const path=[];
+  if(leg.turn_deg){
+    // Trace an arc about the declared world axis in the direction of rotation.
+    const axis=leg.axis,pivot=add(leg.pivot_mm,leg.shift_mm,fraction);
+    const origin=add(pivot,axis,dot(sub(mid,pivot),axis));
+    const side=cross(axis,axes[2]),right=len(side)>.1?unit(side):unit(cross(axis,axes[1]));
+    const front=cross(right,axis);
+    const r=Math.max(22/scale,len(sub(mesh.high,mesh.low))*.38);
+    const sign=Math.sign(leg.turn_deg);
+    for(let i=0;i<=24;i++){
+      const t=sign*(i/12-1);
+      path.push(project(add(add(origin,right,r*Math.sin(t)),front,r*Math.cos(t))));
+    }
+  }else{
+    const start=project(mid),end=project(add(mid,leg.shift_mm,1-fraction));
+    const length=Math.hypot(end[0]-start[0],end[1]-start[1]);
+    if(length<13)return;
+    path.push(start,add(start,sub(end,start),Math.min(1,63/length)));
+  }
+  const [x,y]=path.at(-1), [dx,dy]=sub(path.at(-1),path.at(-2)),n=Math.hypot(dx,dy);
+  if(n<.1)return;
+  const a=dx/n,b=dy/n;
+  pen.save();pen.lineCap='round';pen.lineJoin='round';
+  for(const [color,width] of [['#fffffff2',5.5],['#133d49',2.25]]){
+    pen.beginPath();
+    for(const [u,v] of path)pen.lineTo(u,v);
+    for(const side of [-5,5]){
+      pen.moveTo(x,y);pen.lineTo(x-9*a-side*b,y-9*b+side*a);
+    }
+    pen.strokeStyle=color;pen.lineWidth=width;pen.stroke();
+  }
+  pen.restore();
+}
+$('paths').onchange=draw;
+// Thumbnails share the exact meshes of the reviewed parts. Draw into a
+// small viewport, copy the pixels, then restore the orbit view in one turn.
+function thumbnail(part,dirs){
+  const pic=document.createElement('canvas'),mesh=model.meshes[part.mesh];
+  const W=pic.width=Math.min(210,canvas.width),H=pic.height=Math.min(135,canvas.height);
+  const [a,b]=box(bounds([part],{}).map(p=>dirs.map(d=>dot(p,d))));
+  const [x,y,z]=sub(b,a),s=Math.min((W-8)/(x||1),(H-8)/(y||1));
+  gl.viewport(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniformMatrix3fv(u.camera,false,matrix(dirs));
+  gl.uniform3fv(u.center,add(mesh.low,mesh.high).map(x=>x/2));
+  gl.uniform2f(u.pan,0,0);gl.uniform3f(u.scale,2*s/W,2*s/H,-1/(z||1));
+  gl.uniform4fv(u.cut,[0,0,0,0]);gl.uniform4fv(u.cap,[0,0,0,1]);
+  render({...part,mesh});
+  pic.getContext('2d').drawImage(canvas,0,canvas.height-H,W,H,0,0,W,H);
+  return pic;
+}
+const groupFor=name=>groups.findIndex(([s])=>s.name===name);
+$('dismiss').onclick=()=>$('kit').close();
+$('joinList').onclick=()=>{
+  pause();
+  const a=scene.assembly,list=$('contents'),tray=$('tray'),parts=new Map();
+  list.replaceChildren();tray.replaceChildren();
+  for(const name of a.steps){
+    const s=groups[groupFor(name)]?.[0];
+    if(s?.assembly)for(const part of s.parts)
+      if(!parts.has(part.name))parts.set(part.name,[part,s.axes]);
+  }
+  if(!parts.size)for(const p of scene.parts)parts.set(p.name,[p,scene.axes]);
+  for(const [name,[part,dirs]] of parts){
+    const tile=label('div',partName(name));
+    if(!drawing)tile.prepend(thumbnail(part,dirs));
+    tray.append(tile);
+  }
+  if(!drawing)resize();
+  $('kitNote').textContent=parts.size+' parts shown'+(drawing?'.':' · Each picture is sized to fit.');
+  $('kitScope').textContent=a.assumptions+' '+a.limits;
+  function button(text,n,tag,sample){
+    const b=label('button',text);
+    const state=label('span',tag);
+    state.dataset.status=groups[n][0].assembly?.status||'';
+    b.append(state);
+    if(n===index&&sample==null)b.setAttribute('aria-current','step');
+    b.onclick=()=>{$('kit').close();visitJoin(n,sample)};
+    list.append(b);
+  }
+  for(const [i,[s]] of groups.entries()){
+    const g=s.assembly;
+    const tag=!g?'View':g.trial_of?'Trial':(g.steps.indexOf(s.name)+1);
+    const status=g?.status==='passed'?'Sampled OK':g?.status==='failed'?'Failed':g?'Uncertain':'';
+    button(tag+' · '+s.title,i,status);
+  }
+  const last=groupFor(a.steps.at(-1));
+  if(last>=0&&groups[last][0].assembly)
+    button('Show the target assembly',last,'Last pose',groups[last][0].assembly.poses.at(-1).at);
+  $('kit').showModal();
+};
+function joinLink(){
+  const url=new URL(location.href);
+  const params=new URLSearchParams({view:scene.name});
+  const sample=scene.assembly.poses.indexOf(currentCheck());
+  if(sample>=0)params.set('sample',sample);
+  if($('inside').getAttribute('aria-pressed')==='true')params.set('inside','1');
+  url.hash=params.toString();return url.href;
+}
+function visitJoin(n,at){
+  $('view').selectedIndex=0;
+  selectScene(n);
+  const a=scene.assembly;
+  if(at!=null&&a){
+    const target=poseNumbers(a).find(p=>Math.abs(p.at-at)<1e-10);
+    if(target)showFrame(target.frame);
+  }
+  document.querySelector('aside').scrollTop=0;
+  if(window.scrollY)window.scrollTo(0,0);
+}
+function prepareJoin(){
+  const a=scene.assembly,number=a.steps.indexOf(scene.name),total=a.steps.length;
+  const list=$('joinList'),progress=$('joinProgress'),checks=$('checks');
+  list.textContent=a.trial_of?'Parts & steps':(number+1)+'/'+total+' · Steps';
+  list.setAttribute('aria-label',(a.trial_of?'Alternative':'Step '+(number+1)+' of '+total)+'. Show parts and steps');
+  $('focus').dataset.index=0;
+  progress.replaceChildren();checks.replaceChildren();
+  for(let i=0;i<total;i++)progress.append(label('i',''));
+  for(const [i,bar] of [...progress.children].entries())
+    bar.className=i===number?'active':i<number?'done':'';
+  progress.hidden=!!a.trial_of;
+  const before=groupFor(a.steps[number-1]),after=groupFor(a.steps[number+1]);
+  const missing=a.steps.some(name=>groupFor(name)<0);
+  $('backJoin').disabled=before<0;
+  $('backJoin').onclick=()=>visitJoin(before);
+  $('nextJoin').disabled=after<0&&(number===0||missing);
+  $('nextJoin').textContent=after<0&&!missing?'Restart':'Next step';
+  $('nextJoin').onclick=()=>visitJoin(after<0?groupFor(a.steps[0]):after);
+  $('nextJoin').hidden=$('backJoin').hidden=!!a.trial_of||total===1;
+  const alt=a.trial_of?groupFor(a.trial_of):groups.findIndex(([s])=>s.assembly?.trial_of===scene.name);
+  $('contrast').hidden=alt<0;
+  if(alt>=0){
+    $('contrast').textContent=(a.trial_of?'Back to step · ':'Compare · ')+groups[alt][0].title;
+    $('contrast').onclick=()=>{
+      const target=groups[alt][0].assembly;
+      const peak=target.maximum_sampled_overlap;
+      const problem=peak?.overlap_mm3?peak:target.first_failed||target.first_inconclusive;
+      visitJoin(alt,a.trial_of?currentCheck()?.at:problem?.at);
+    };
+  }
+  $('buildTitle').textContent=a.title;
+  $('action').textContent=scene.title;
+  $('instruction').textContent=scene.purpose;
+  $('physical').textContent=a.assumptions;
+  $('assemblyWarning').hidden=true;
+  const unresolved=a.steps.slice(0,number).find(k=>groups[groupFor(k)]?.[0].assembly?.status!=='passed');
+  $('earlier').hidden=!unresolved&&!missing||!!a.trial_of;
+  $('earlier').textContent=missing?'Partial review. Other steps are assumed.':
+    'Assumes step '+(a.steps.indexOf(unresolved)+1)+' can be completed. Its path needs attention.';
+  $('inside').setAttribute('aria-pressed','false');
+  $('pathsOption').hidden=drawing;
+  const moving=$('moving');
+  moving.replaceChildren();
+  for(const name of a.moving){
+    const swatch=label('i','');swatch.style.background=scene.parts.find(p=>p.name===name).color;
+    moving.append(swatch,partName(name));
+  }
+  $('playJoin').hidden=drawing;
+  $('playJoin').textContent='Play';
+  const available=poseNumbers(a);
+  $('scrub').max=drawing?available.length-1:a.frames.length-1;
+  for(const [i,p] of available.entries()){
+    const tick=label('i','');
+    tick.style.left=100*(drawing?i/(available.length-1):p.frame/(a.frames.length-1))+'%';
+    tick.dataset.status=p.status;checks.append(tick);
+  }
+  const req=a.requirement;
+  $('members').textContent='Move '+a.moving.map(partName).join(', ')+' against '+a.fixed.map(partName).join(', ')+'.';
+  $('criterion').textContent=req.intent+'. '+[
+    req.max_overlap_mm3==null?'':'Maximum overlap '+req.max_overlap_mm3+' mm³',
+    req.min_gap_mm==null?'':'Minimum gap '+req.min_gap_mm+' mm'
+  ].filter(Boolean).join(' · ');
+  $('extent').textContent=a.limits;
+  const issues=$('issues');
+  issues.replaceChildren();
+  function jump(text,point){
+    if(!point||!available.includes(a.poses[point.sample]))return;
+    const button=label('button',text);
+    button.onclick=()=>showFrame(a.poses[point.sample].frame);
+    issues.append(button);
+  }
+  jump('First failure',a.first_failed);
+  if(a.maximum_sampled_overlap?.overlap_mm3&&a.maximum_sampled_overlap.sample!==a.first_failed?.sample)
+    jump('Most overlap',a.maximum_sampled_overlap);
+  jump('Inconclusive',a.first_inconclusive);
+  if(!a.first_failed)jump('Smallest gap',a.minimum_sampled_gap);
+  updateJoin();
+}
+function updateJoin(){
+  const a=scene.assembly,poses=a.poses,p=currentCheck(),available=poseNumbers(a);
+  const {i,leg,fraction}=legPosition();
+  const distance=len(leg.shift_mm);
+  const phase=leg.turn_deg?(distance?'Turn & slide':'Turn'):'Slide';
+  $('phase').textContent=(a.moves.length>1?(i+1)+'/'+a.moves.length+' · ':'')+phase;
+  $('along').textContent=[
+    distance?readable(distance*(1-fraction))+' mm':'',
+    leg.turn_deg?readable(Math.abs(leg.turn_deg)*(1-fraction))+'°':''
+  ].filter(Boolean).join(' · ')+' left';
+  $('scrub').value=drawing?available.indexOf(p):step;
+  $('scrub').setAttribute('aria-valuetext',$('phase').textContent+' · '+$('along').textContent);
+  $('earlierPose').disabled=step<=0;$('laterPose').disabled=step>=a.frames.length-1;
+  if(drawing){
+    $('drawing').src='data:image/png;base64,'+p.still;
+    $('drawing').alt=scene.title+' · '+$('along').textContent;
+  }
+  $('joinResult').dataset.status=a.status;
+  $('focus').hidden=drawing||!p?.hits.length||p.hits.every(hit=>{
+    const {low,high}=model.meshes[hit.mesh];
+    return len(sub(high,low))>=size/4;
+  });
+  $('focus').textContent='Close up';
+  const worst=p?.pairs.find(pair=>pair.status==='failed')||p?.pairs.find(pair=>pair.status==='inconclusive');
+  function value(r){
+    if(r.error)return r.error;
+    return [r.overlap_mm3==null?'':readable(r.overlap_mm3)+' mm³ overlap',
+            r.gap_mm==null?'':readable(r.gap_mm)+' mm gap'].filter(Boolean).join(' · ');
+  }
+  const gap=p?.pairs.every(r=>r.gap_mm!=null)?Math.min(...p.pairs.map(r=>r.gap_mm)):null;
+  const reading=worst?(worst.error?'Inconclusive':value(worst)):
+    gap!==null?readable(gap)+' mm gap':'Within limit';
+  $('poseResult').textContent=p?'Check '+(poses.indexOf(p)+1)+' of '+poses.length+' · '+reading:
+    'Between checks · movement only';
+  const failed=a.first_failed, problem=worst?.status==='failed'?worst:failed;
+  $('pathResult').textContent=(failed?
+    (p?.hits.length?'Red marks the overlap':problem.overlap_mm3?'Overlap on this step':'Insufficient gap')+
+    ' between '+partName(problem.first)+' and '+partName(problem.second)+'.':
+    a.status==='passed'?'All sampled positions within limit. Travel between checks is untested.':'')+
+    (a.first_inconclusive?' Some checks could not finish.':'')+
+    (!a.separated_start?' Start in free space unconfirmed. Extend the approach.':'');
+  $('readings').replaceChildren();
+  if(!p)$('readings').append(label('li','Choose − or + to see an exact check.'));
+  else for(const pair of p.pairs){
+    const li=label('li',partName(pair.first)+' / '+partName(pair.second));
+    li.dataset.status=pair.status;
+    li.append(label('span',value(pair)));$('readings').append(li);
+  }
+  $('shareJoin').disabled=!p;
+  $('shareJoin').textContent='Copy this position';
+  $('referenceLink').hidden=true;
+}
+function showFrame(frame,playing=false){
+  if(!playing)pause();
+  step=frame;
+  $('linkWarning').hidden=true;
+  $('assemblyWarning').hidden=true;
+  updateJoin();
+  if(!drawing){
+    refreshParts(playing);
+    if(marks.length){marks=[];feedback()}
+    draw();
+    if(!playing)pause();
+  }
+}
+$('scrub').oninput=e=>{
+  const n=Number(e.target.value);
+  showFrame(drawing?poseNumbers(scene.assembly)[n].frame:n);
+};
+$('earlierPose').onclick=()=>showFrame(poseNumbers(scene.assembly).findLast(p=>p.frame<step).frame);
+$('laterPose').onclick=()=>showFrame(poseNumbers(scene.assembly).find(p=>p.frame>step).frame);
+$('focus').onclick=()=>{
+  pause();
+  const hits=currentCheck().hits;
+  const i=Number($('focus').dataset.index||0)%hits.length;
+  const {low,high}=model.meshes[hits[i].mesh];
+  const span=Math.min(size,Math.max(size/9,3.8*len(sub(high,low))));
+  center=add(low,high).map(v=>v/2);pan=[0,0];zoom=1;fit=[span,span];
+  $('focus').dataset.index=(i+1)%hits.length;
+  $('focus').textContent=hits.length>1?'Next spot':'Close up';
+  hidden.clear();refreshParts();partList();clearMarks();
+};
+$('inside').onclick=()=>{
+  $('inside').setAttribute('aria-pressed',String($('inside').getAttribute('aria-pressed')!=='true'));
+  clearMarks();
+};
+$('shareJoin').onclick=async()=>{
+  const url=joinLink();
+  try{
+    await navigator.clipboard.writeText(url);
+    $('shareJoin').textContent='Link copied';
+  }catch{
+    $('referenceLink').hidden=false;$('referenceLink').value=url;$('referenceLink').select();
+  }
+};
+$('playJoin').onclick=()=>{
+  if(playback!==null){pause();return}
+  const a=scene.assembly,last=a.frames.length-1;
+  if(step===last)showFrame(0);
+  const start=performance.now(),first=step;
+  const limit=[a.first_failed,a.first_inconclusive]
+    .map(r=>r&&a.poses[r.sample].frame).filter(n=>n>first);
+  const stop=Math.min(last,...limit);
+  function tick(now){
+    const frame=Math.min(stop,first+Math.max(0,Math.floor((now-start)*.03)));
+    if(frame!==step)showFrame(frame,true);
+    if(frame>=stop)pause();else playback=requestAnimationFrame(tick);
+  }
+  $('playJoin').textContent='Pause';
+  playback=requestAnimationFrame(tick);
+};
 // Follow recorded time, including irregular steps. A slow display can
 // skip frames. The slider and check links always visit the exact samples.
 let playback=null;
 function pause(){
-  if(playback!==null)cancelAnimationFrame(playback);
+  if(playback!==null){
+    cancelAnimationFrame(playback);
+    if(scene?.assembly)refreshParts();
+  }
   playback=null;
   $('play').textContent='Play';
+  $('playJoin').textContent=scene?.assembly&&step===scene.assembly.frames.length-1?'Replay':'Play';
 }
 $('play').onclick=()=>{
   if(playback!==null)return pause();
@@ -670,18 +1182,21 @@ function selectScene(n,i,{force3D=false,playing=false}={}){
   if(!playing)pause();
   $('linkWarning').hidden=true;
   const last=scene?.evidence,previous=last?.samples?.[step],original=scene;
-  const group=groups[n],keep=!!original&&(index===n||group[0].peers?.includes(original));
+  const group=groups[n],keep=!!original&&(index===n||
+    (!original.assembly&&!group[0].assembly&&group[0].peers?.includes(original)));
   if(i===undefined){
     const same=keep&&original.series&&group[0].series&&group[0].series.units;
     i=same?Math.max(0,group.findIndex(s=>s.series.value===original.series.value)):0;
   }
   scene=group[i];index=n;position=i;
+  document.querySelector('main').classList.toggle('assembling',!!scene.assembly);
+  $('assembly').hidden=$('inside').hidden=!scene.assembly;
   // An uncut exterior can hide everything the section was meant to show.
   // Still allow a direct link to a different rigid motion sample.
   const drawingOnly=s=>!!(s?.section&&!s.cut);
   if(glProgram&&!keep&&(drawingOnly(scene)||drawingOnly(original)))
     drawing=drawingOnly(scene)&&!force3D;
-  if(glProgram&&!scene.drawing)drawing=false;
+  if(glProgram&&(!scene.drawing||scene.assembly))drawing=false;
   $('travel').hidden=!scene.series;
   if(scene.series){
     const t=scene.series;
@@ -704,7 +1219,7 @@ function selectScene(n,i,{force3D=false,playing=false}={}){
   const ev=scene.evidence;
   step=!drawing&&ev?.moving&&last?.parameter===ev.parameter&&last?.units===ev.units&&
        last?.moving===ev.moving&&ev.samples.includes(previous)?ev.samples.indexOf(previous):ev?.selected??0;
-  $('title').textContent=scene.purpose?scene.title:subject;
+  $('title').textContent=scene.assembly?'Assembly review':scene.purpose?scene.title:subject;
   $('identity').textContent=model.source+' · '+rev;
   $('story').hidden=!scene.purpose;
   $('purpose').textContent=scene.purpose;
@@ -716,10 +1231,11 @@ function selectScene(n,i,{force3D=false,playing=false}={}){
   if(drawing&&scene.drawing)$('drawing').src='data:image/png;base64,'+scene.drawing;
   $('capOption').hidden=!scene.cut||drawing;
   if(!keep)$('cap').checked=!!scene.cut;
-  $('toggle').hidden=!scene.drawing||!glProgram;
+  $('toggle').hidden=!!scene.assembly||!scene.drawing||!glProgram;
   $('toggle').textContent=drawing?'3D model':'Drawing';
   for(const el of ['canvas','overlay','tools','cutbox'])$(el).hidden=drawing;
   evidence();marks=[];
+  if(scene.assembly)prepareJoin();
   if(!keep||parts().every(p=>hidden.has(p.name)))hidden.clear();
   if(!glProgram){$('objects').hidden=true;feedback();return}
   if(!keep){
@@ -754,7 +1270,11 @@ function resetView(){
   measuring=false;$('measure').setAttribute('aria-pressed','false');
   $('finish').checked=false;$('arrows').checked=true;scene=null
 }
-$('reset').onclick=()=>{resetView();selectScene(index,undefined,{force3D:true})};
+$('reset').onclick=()=>{
+  const frame=scene.assembly?step:null;
+  pause();resetView();selectScene(index,undefined,{force3D:true});
+  if(frame!=null)showFrame(frame);
+};
 function orbit(x,y){
   function rotate(axis,angle){
     const a=axes[axis],co=Math.cos(angle),si=Math.sin(angle);
@@ -808,7 +1328,7 @@ canvas.onkeydown=e=>{
 // Resolve only stored samples. Never infer a nearby pose or interpolate.
 function openView(){
   const link=new URLSearchParams(location.hash.slice(1));
-  const name=link.get('view'),at=link.get('at');
+  const name=link.get('view'),at=link.get('at'),sample=link.get('sample');
   const n=groups.findIndex(group=>group.some(s=>s.name===name));
   resetView();
   if(glProgram)drawing=false;
@@ -816,6 +1336,15 @@ function openView(){
   else selectScene(n,groups[n].findIndex(s=>s.name===name),{force3D:at!==null});
   let warning='';
   if(name!==null&&n<0)warning='Linked view unavailable. Showing the first view.';
+  else if(sample!==null){
+    const target=/^\d+$/.test(sample)&&scene.assembly?.poses[Number(sample)];
+    if(!target)warning='Linked check unavailable. Showing the start.';
+    else if(drawing&&typeof target.still!=='string')warning='This check needs 3D. Showing the start.';
+    else{
+      $('inside').setAttribute('aria-pressed',String(link.get('inside')==='1'));
+      showFrame(target.frame);feedback();
+    }
+  }
   else if(at!==null){
     const ev=scene.evidence;
     const i=at.trim()&&ev?.moving?ev.samples.indexOf(Number(at)):-1;
@@ -826,12 +1355,13 @@ function openView(){
       $('slider').oninput();
     }
   }
-  $('linkWarning').textContent=warning;
-  $('linkWarning').hidden=!warning;
+  const notice=scene.assembly?$('assemblyWarning'):$('linkWarning');
+  notice.textContent=warning;
+  notice.hidden=!warning;
 }
 async function start(){
   // A published review already has a descriptive title from the catalogue.
-  if(document.title==='Model review')document.title=subject+' · Model review';
+  if(document.title==='Model review')document.title=(model.scenes[0].assembly?.title||subject)+' · Model review';
   for(const [i,[s]] of groups.entries()){
     const b=label('button','');b.append(label('span',String(i+1).padStart(2,'0')),s.series?.parameter||s.title);
     b.onclick=()=>selectScene(i);$('steps').append(b);
@@ -845,7 +1375,10 @@ async function start(){
     $('notice').hidden=true;
   }catch(err){
     glProgram=null;
-    if(model.fallback){
+    if(model.scenes.every(s=>s.assembly?.poses.some(p=>typeof p.still==='string'))){
+      drawing=true;openView();$('notice').hidden=true;
+      $('dimensions').textContent='3D unavailable · selected stills';
+    }else if(model.fallback){
       $('notice').hidden=true;
       for(const id of ['canvas','overlay','tools','cutbox','objects','story'])$(id).hidden=true;
       $('drawing').hidden=false;
@@ -855,13 +1388,13 @@ async function start(){
       $('identity').textContent=model.source+' · '+rev;
       $('guide').textContent='Static review';
       $('dimensions').textContent='3D unavailable · selected stills';
-    }else if(model.scenes.every(s=>s.drawing)){
+    }else if(model.scenes.every(s=>s.drawing&&!s.assembly)){
       drawing=true;openView();$('notice').hidden=true;
       $('dimensions').textContent='3D unavailable · static views';
     }else $('notice').textContent='Cannot display this model. '+err.message;
-    console.error(err);
+    if(!drawing)console.error(err);
   }
-  if(glProgram||model.scenes.every(s=>s.drawing))window.addEventListener('hashchange',openView);
+  if(glProgram||drawing)window.addEventListener('hashchange',openView);
 }
 start();
 </script>

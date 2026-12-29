@@ -69,7 +69,7 @@ def frames(scenes, meshes):
     bounds = {}
     keys = []
     for i, scene in enumerate(scenes):
-        key = scene['series']['name'] if scene.get('series') else i
+        key = scene['series']['name'] if scene.get('series') else scene.get('installation', i)
         axes = np.array(scene['axes'])
         coords = np.vstack([points(p) for p in scene['parts']]) @ axes.T
         low, high = coords.min(0), coords.max(0)
@@ -93,7 +93,7 @@ def panel_scales(scenes, framing, width, height):
     common = min(fit)
     # A single uncropped pose makes the entire series a whole-object view.
     full = {s['series']['name'] for s in scenes if s.get('series') and not s.get('frame')}
-    return [f if s.get('frame') and not (s.get('series') and s['series']['name'] in full)
+    return [f if s.get('installation') or s.get('frame') and not (s.get('series') and s['series']['name'] in full)
             else common for s, f in zip(scenes, fit)]
 
 
@@ -153,6 +153,8 @@ def sheet(data):
     heights = [min(height, math.ceil(span[1]*s)+28) for (_, span), s in zip(framing, scales)]
     row_heights = [max(84, *heights[i:i+columns])
                    for i in range(0, len(framing), columns)]
+    if all(s.get('installation') for s in scenes):
+        row_heights = [height]*len(row_heights)
     bg = (247, 248, 246)
     image = Image.new('RGB', (width*columns, sum(h+62 for h in row_heights)), bg)
     draw = ImageDraw.Draw(image)
@@ -224,6 +226,19 @@ def sheet(data):
         dy = min(h, heights[i])
         pic = panel(scene, center, span, scale, dx, dy)
         arrows(pic, scene, center, scale, small)
+        # Show material shared by the two solids even when buried behind the wall.
+        for hit in scene.get('hits', ()):
+            xyz, triangles, _ = meshes[hit['mesh']]
+            points = np.array(pic.size)/2 + (xyz-center) @ np.array(scene['axes'][:2]).T * [scale, -scale]
+            marker = ImageDraw.Draw(pic)
+            for triangle in points[triangles]:
+                marker.polygon([tuple(p) for p in triangle], fill='#e73425')
+            lo, hi = points.min(0), points.max(0)
+            if max(hi-lo) < 70:
+                x, y = (lo+hi)/2
+                r = max(13, np.linalg.norm(hi-lo)/2+6)
+                marker.ellipse((x-r-2, y-r-2, x+r+2, y+r+2), outline='white', width=6)
+                marker.ellipse((x-r, y-r, x+r, y+r), outline='#b72915', width=3)
         count = min(columns, len(scenes)-row*columns)
         x, y = col*width+(columns-count)*width//2, sum(r+62 for r in row_heights[:row])
         image.paste(pic, (x+(width-dx)//2, y+54+(h-dy)//2))

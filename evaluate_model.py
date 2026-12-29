@@ -277,6 +277,13 @@ def evaluate_request(args, cache=None, progress=None):
                 before = time.monotonic()
                 inspect_views(inspections, subject, args, report, artifacts, retained, atomic_bytes, error)
                 report['timings_seconds']['inspections'] = time.monotonic()-before
+            if args.get('review') or args.get('inspect'):
+                assembly = _assembly_coverage(report.get('inspections', ()))
+                if assembly:
+                    report['assembly'] = assembly
+                elif isinstance(subject, cq.Assembly) and sum(1 for _ in subject) > 1:
+                    report['assembly'] = dict(note='No assembly path evaluated here. For separate physical parts, '
+                        'see examples/quarter_turn.py and cad_inspection/README.md#assembly-from-loose-parts.')
             if args.get('review') and not report['errors']:
                 before = time.monotonic()
                 try:
@@ -765,7 +772,7 @@ def emit_report(report, args):
     output = report
     if args.summary:
         output = {key: report[key] for key in
-                  ("ok", "file_path", "geometry", "views", "exports", "errors",
+                  ("ok", "file_path", "geometry", "views", "exports", "errors", "assembly",
                    "inspections", "inspection_sheet", "available_inspections", "review", "review_image",
                    "timings_seconds", "versions", "diagnostics", "reuse") if key in report}
         if 'inspections' in report:
@@ -784,6 +791,18 @@ def emit_report(report, args):
     print(json.dumps(output, indent=2))
 
 
+def _assembly_coverage(rows):
+    """Separate the intended route, omitted steps and deliberately rejected trials."""
+    guide = [r for r in rows if r.get('guide')]
+    if not guide:
+        return None
+    expected = dict.fromkeys(k for r in guide for k in r['guide']['steps'])
+    steps = {r['name']: r['evidence']['status'] for r in guide if not r['guide']['trial_of']}
+    trials = {r['name']: r['evidence']['status'] for r in guide if r['guide']['trial_of']}
+    return dict(steps={k: steps.get(k, 'not_evaluated') for k in expected}, trials=trials,
+                scope=guide[0]['evidence']['limits'])
+
+
 def _inspection_summary(row):
     """Image production can succeed even when a motion is obstructed."""
     keys = ('name', 'ok', 'path', 'svg_path', 'reused', 'recipe_reused', 'evidence_reused', 'selected_sample')
@@ -793,6 +812,14 @@ def _inspection_summary(row):
         if row.get('ok'):
             item['purpose'] = row['settings']['purpose']
     if answer := row.get('evidence'):
+        if 'guide' in row:
+            item['instruction'] = row['instruction']
+            item['check'] = {k: v for k, v in answer.items() if k not in ('poses', 'probes', 'limits')}
+            for key in ('first_failed', 'first_inconclusive', 'maximum_sampled_overlap', 'minimum_sampled_gap'):
+                if key in answer:
+                    detail = answer[key]
+                    item['check'][key] = dict(detail, link=f"#view={row['name']}&sample={detail['sample']}")
+            return item
         keys = ('status', 'calculation_completed', 'parameter', 'units', 'minimum_sampled_gap',
                 'maximum_sampled_overlap', 'first', 'second', 'gap_mm', 'overlap_mm3', 'error')
         check = {k: answer[k] for k in keys if answer.get(k) is not None}

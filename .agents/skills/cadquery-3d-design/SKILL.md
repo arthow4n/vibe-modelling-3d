@@ -63,6 +63,12 @@ Look again from the same angle after packaging the mechanism. Try the
 If its character or convenience is gone, change the concept. A poor
 proposal needn't be proven impossible.
 
+For a kit, [check the installation sequence](../../../cad_inspection/README.md#assembly-from-loose-parts)
+from loose parts through the last fastener. Try the tempting wrong order
+or angle. The [connector](../../../model/double_ended_connector/notes/d_model.md#how-to-assemble)
+fits with the sleeve extended at both ends of a move, yet jams in between.
+Show the owner where to start, what to hold and when to stop.
+
 ## Headless operation
 
 Use [parametric construction](references/parametric-and-edges.md). Reuse parts,

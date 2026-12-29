@@ -115,6 +115,97 @@ def call(source, *options):
                            '--review', '--summary', *options], text=True, capture_output=True)
 
 
+def test_assembly_review_publication_and_source_change(tmp_path, monkeypatch):
+    """Same endpoints, different paths. Check the actual evaluator, pictures and links."""
+    monkeypatch.setenv('ENGINEERING_DATA', str(tmp_path/'execution'))
+    source = tmp_path/'latch.py'
+    source.write_text((REPO_ROOT/'examples/quarter_turn.py').read_text())
+
+    def evaluate(*options):
+        run = call(source, '--reuse', *options)
+        assert run.returncode == 0, run.stderr+run.stdout
+        summary = json.loads(run.stdout)
+        assert summary['ok']
+        return summary, payload(Path(summary['review']['path']).read_bytes())
+
+    plain, _ = evaluate()
+    assert 'quarter_turn.py' in plain['assembly']['note']
+    receipt = tmp_path/'answer.json'
+    summary, data = evaluate('--compare', 'all', '--report', str(receipt))
+    assert summary['assembly']['steps'] == {'key': 'passed'}
+    assert summary['assembly']['trials'] == {'key-trial': 'failed'}
+    assert summary['review']['scenes'] == ['key', 'key-trial']
+    assert 'poses' not in summary['inspections'][1]['check']
+    link = summary['inspections'][1]['check']['maximum_sampled_overlap']['link']
+    good, bad = [s['assembly'] for s in data['scenes']]
+    assert bad['poses'][0]['status'] == bad['poses'][-1]['status'] == 'passed'
+    assert bad['trial_of'] == 'key' and bad['moving'] == ['key'] and bad['fixed'] == ['plate']
+    peak = bad['maximum_sampled_overlap']
+    assert link == f"#view=key-trial&sample={peak['sample']}"
+    assert peak['overlap_mm3'] == pytest.approx(132)
+    hits = bad['poses'][peak['sample']]['hits']
+    assert len(hits) == 2  # both sides of the slot, at the actual obstructed pose
+    bounds = np.vstack([points(data, hit) for hit in hits])
+    assert np.abs(bounds[:, 1]).min() == pytest.approx(3.5)
+    assert np.abs(bounds[:, 2]).max() <= 2
+    assert len(good['frames']) > len(good['poses'])
+    assert good['frames'][-1] == bad['frames'][-1]
+    for guide, row in zip((good, bad), json.loads(receipt.read_text())['inspections'], strict=True):
+        for shown, recorded in zip(guide['poses'], row['evidence']['poses'], strict=True):
+            assert guide['frames'][shown['frame']] == recorded['delta']
+            assert shown['pairs'][0]['overlap_mm3'] == recorded['pairs'][0]['overlap_mm3']
+        if 'review_image' in summary:
+            stills = [p for p in guide['poses'] if p.get('still')]
+            assert len(stills) == 3 and stills[0]['frame'] == 0
+            assert all(b64decode(p['still']).startswith(b'\x89PNG') for p in stills)
+    partial, _ = evaluate('--compare', 'key-trial')
+    assert partial['assembly']['steps'] == {'key': 'not_evaluated'}
+    assert partial['inspections'][0]['evidence_reused']
+    source.write_text(source.read_text().replace('box(20, 7, 10)', 'box(20, 4, 10)'))
+    changed, _ = evaluate('--compare', 'key')
+    assert not changed['inspections'][0]['evidence_reused']
+    assert changed['assembly']['steps'] == {'key': 'failed'}
+    assert changed['review']['revision'] != summary['review']['revision']
+
+
+def test_assembly_steps_are_lazy_complete_and_keep_world_placements(monkeypatch):
+    from cad_inspection import AssemblyStep, assembly_inspections
+    from assembly_geometry import Join, Move
+    monkeypatch.setattr(review, '_shading', lambda *_: (None, 'unavailable'))
+    part = cq.Workplane().box(1, 1, 1)
+    kit = cq.Assembly(name='kit', loc=cq.Location((12, 0, 0)))
+    for i, name in enumerate(('post', 'washer', 'screw')):
+        kit.add(part, loc=cq.Location((i*3, 0, 0)), name=name)
+    config = Configuration.explicit(kit, name='ready')
+    view = View(Camera.named('top'), colors=(('post', '#123456'),))
+    def plan(v, *, assumptions='Clamped on the bench.'):
+        move = Move((0, -6, 0), 2)
+        steps = dict(join=AssemblyStep(Join('washer', 'screw', [move]), view, 'Slide', 'Start the washer'),
+                     fit=AssemblyStep(Join('screw', 'post', [move]), v, 'Fit', 'Bring both over'))
+        return assembly_inspections(config, steps, title='Kit', assumptions=assumptions,
+                                    requirement=PairRequirement('Running fit', min_gap_mm=1))
+    with pytest.raises(ValueError, match='complete'):
+        plan(View(view.camera, components=('washer',)))
+    with pytest.raises(ValueError, match='assumptions'):
+        plan(view, assumptions='')
+    recipes = plan(view)
+    assert callable(recipes['join'])
+    step = recipes['fit']()
+    item = step.inspection
+    retained = {'fit': (item, prepare(item), step)}
+    data = payload(review.build(Path('fixture.py'), kit, [], [dict(name='fit')], retained)[0])
+    scene, = data['scenes']
+    guide = scene['assembly']
+    assert guide['fixed'] == ['post'] and guide['moving'] == ['screw', 'washer']
+    assert guide['steps'] == ['join', 'fit'] and len(guide['poses'][0]['pairs']) == 2
+    for i, name in enumerate(('post', 'washer', 'screw')):
+        mesh = next(p for p in scene['parts'] if p['name'] == name)
+        center = points(data, mesh).mean(0)
+        assert center == pytest.approx((12+3*i, 0, 0))
+        if i:
+            assert np.asarray(guide['frames'][0]) @ [*center, 1] == pytest.approx((12+3*i, 6, 0))
+
+
 @pytest.mark.parametrize('bad', [(1,), (1, 1), (2, 1), (0, float('nan')), (False, 1), '12'])
 def test_pose_series_input_is_unambiguous(bad):
     with pytest.raises(ValueError):

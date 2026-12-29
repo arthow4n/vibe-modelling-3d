@@ -2,7 +2,9 @@
 from base64 import b64encode
 import gzip
 import hashlib
+from io import BytesIO
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -14,6 +16,7 @@ import numpy as np
 from OCP.BRepClass3d import BRepClass3d
 
 from assembly_geometry import MotionResult
+from assembly_geometry.installation import matrix as _matrix
 from .render import paths, shape_digest, subject_parts, world_point
 from .spec import Arrow, Camera
 
@@ -80,13 +83,8 @@ def _result_parts(subject, shown):
             yield 'Model', part, None
 
 
-def _matrix(location):
-    transform = location.wrapped.Transformation()
-    return [[transform.Value(i, j) for j in (1, 2, 3, 4)] for i in (1, 2, 3)]
-
-
 def _evidence(checked):
-    if checked is None:
+    if checked is None or checked.guide:
         return None
     answer = checked.answer
     if not isinstance(answer, MotionResult):
@@ -100,6 +98,66 @@ def _evidence(checked):
     return dict(moving=answer.moving, selected=selected, matrices=matrices,
                 parameter=answer.parameter, units=answer.units, samples=answer.samples,
                 status=answer.status, results=[r.to_dict() for r in answer.results])
+
+
+def _assembly(checked, components):
+    """Keep the exact checkpoints. Extra display frames have no pair verdict."""
+    answer = checked.answer
+    data = dict(checked.guide, **answer.summary(), limits=answer.limits, poses=[], frames=[])
+    frames = data['frames']
+    for i, pose in enumerate(answer.poses):
+        # A pair may touch at several far-apart pads. Keep each area
+        # independently visible and addressable in the close-up.
+        hits = [dict(components([('overlap', solid, '#e73425')])[0], first=a, second=b)
+                for a, b, common in pose.overlaps for solid in common.Solids()]
+        pairs = [{k: v for k, v in r.to_dict().items() if v is not None
+                  and k not in ('limits', 'requirement', 'configuration')} for r in pose.pairs]
+        data['poses'].append(dict(at=pose.at, frame=len(frames), status=pose.status, pairs=pairs, hits=hits))
+        frames.append(pose.delta)
+        if i+1 < len(answer.poses):
+            span = answer.poses[i+1].at-pose.at
+            move = answer.step.moves[int(pose.at)]
+            count = math.ceil(span*max(72, abs(move.turn_deg)/4))
+            for j in range(1, count):
+                frames.append(_matrix(answer.step.pose(pose.at+span*j/count)))
+    return data
+
+
+def _assembly_panels(panel, guide, name):
+    """Start, a revealing sample, and the target. Fit one row per operation."""
+    poses = guide['poses']
+    middle = len(poses)//2
+    peak = guide.get('maximum_sampled_overlap')
+    if peak and peak['overlap_mm3']:
+        middle = peak['sample']
+    elif guide.get('first_failed') or guide.get('first_inconclusive'):
+        middle = (guide.get('first_failed') or guide['first_inconclusive'])['sample']
+    middle = max(1, min(middle, len(poses)-2))
+    prefix = 'Trial' if guide['trial_of'] else str(guide['steps'].index(name)+1)
+    for index, title in [(0, prefix+' · '+panel['title']), (middle, 'On the way'), (len(poses)-1, 'Target')]:
+        pose = poses[index]
+        pose['still'] = True
+        parts = [dict(p, placement=guide['frames'][pose['frame']]) if p['name'] in guide['moving'] else p
+                 for p in panel['parts']]
+        if pose['status'] != 'passed':
+            title += ' · '+('overlap' if pose['hits'] else pose['status'])
+        elif index == len(poses)-1 and guide['status'] != 'passed':
+            title += ' · path '+guide['status']
+        yield dict(panel, title=title, parts=parts, installation=name, hits=pose['hits'])
+
+
+def _assembly_stills(image, scenes):
+    """Give small screens a single legible still with its matching measurements."""
+    from PIL import Image
+    board = Image.open(BytesIO(image))
+    width, height = board.width//3, board.height//len(scenes)
+    for row, scene in enumerate(scenes):
+        poses = scene['assembly']['poses']
+        for col, pose in enumerate(p for p in poses if p.get('still')):
+            pic = board.crop((col*width+1, row*height+54, (col+1)*width-1, (row+1)*height-8))
+            buf = BytesIO()
+            pic.save(buf, 'PNG')
+            pose['still'] = b64encode(buf.getvalue()).decode()
 
 
 def _fixed_section(section, evidence):
@@ -191,7 +249,10 @@ def build(source, subject, shown, inspections, retained):
             curves = paths(displayed, planar=True, show_hidden=False)
             panel['contours'] = [(colors.get(key, '#263c40'), lines)
                                  for key, (_, lines) in curves.items()]
-        if row.get('series', {}).get('still', True):
+        guide = _assembly(checked, components) if checked and checked.guide else None
+        if guide:
+            views.extend(_assembly_panels(panel, guide, name))
+        elif row.get('series', {}).get('still', True):
             views.append(panel)
         if cut and not _fixed_section(view.section, evidence):
             cut = plane = None
@@ -201,6 +262,8 @@ def build(source, subject, shown, inspections, retained):
                            axes=axes(view.camera), parts=visible, frame=frame, cut=cut, plane=plane,
                            evidence=evidence, section=view.section.mode if view.section else None,
                            drawing=b64encode(Path(row['path']).read_bytes()).decode() if 'path' in row else None))
+        if guide:
+            scenes[-1]['assembly'] = guide
     if not scenes:
         scenes.append(dict(name='result', title='Model', purpose='', axes=axes(Camera.named('isometric')),
                            parts=components(_result_parts(subject, shown))))
@@ -208,7 +271,9 @@ def build(source, subject, shown, inspections, retained):
                  for view in ('isometric', 'top', 'front', 'right')]
     image, warning = _shading(meshes, views)
     data = dict(source=source.name, scenes=scenes, meshes=meshes)
-    if image and not all(s.get('drawing') for s in scenes):
+    if image and all(s.get('assembly') for s in scenes):
+        _assembly_stills(image, scenes)
+    elif image and not all(s.get('drawing') for s in scenes):
         data['fallback'] = b64encode(image).decode()
     payload = json.dumps(data, ensure_ascii=True, allow_nan=False, separators=(',', ':'))
     # Never parse model names, part labels, or commentary as markup or code.
@@ -218,7 +283,7 @@ def build(source, subject, shown, inspections, retained):
     contents = template.replace('REVIEW_ID', revision).replace(
         'REVIEW_DATA', payload.replace('<', r'\u003c'))
     details = dict(revision=revision, scenes=[s['name'] for s in scenes], unique_meshes=len(meshes))
-    if inspections and len(views) < len(scenes):
+    if any(not row.get('series', {}).get('still', True) for row in inspections):
         details['stills'] = [row['name'] for row in inspections if row.get('series', {}).get('still', True)]
     if warning:
         details['warning'] = warning

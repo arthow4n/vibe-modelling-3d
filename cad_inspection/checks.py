@@ -1,17 +1,60 @@
 """Fresh complete-geometry checks paired with display-only inspections."""
 from dataclasses import dataclass, replace
+from functools import partial
 
 import cadquery as cq
-from assembly_geometry import Configuration, sample_motion
-from .spec import Inspection, Arrow
+from assembly_geometry import Configuration, Join, assembly_steps, sample_motion
+from .spec import Inspection, Arrow, View, safe_name
 
 
 @dataclass(frozen=True)
 class CheckedInspection:
     inspection: Inspection
-    answer: object  # native PairResult/MotionResult; usable by engineering_evidence()
+    answer: object  # native result, usable by engineering_evidence()
     selected_sample: float | None = None
     caption: str = ''  # purpose without a snapshot-specific verdict during playback
+    guide: dict | None = None
+
+
+@dataclass(frozen=True)
+class AssemblyStep:
+    join: Join
+    view: View
+    title: str
+    instruction: str
+
+
+def assembly_inspections(configuration, steps, *, title, assumptions, requirement, trial_of=None):
+    """Make lazy recipes. A separate single-join trial can compare a rejected approach."""
+    plan = assembly_steps(configuration, {k: v.join for k, v in steps.items()}, requirement=requirement)
+    if trial_of is not None and trial_of not in steps:
+        raise ValueError('Select a named join to try in isolation')
+    recipes = {}
+    for key, step in steps.items():
+        safe_name(key)
+        if not all(isinstance(s, str) and s.strip()
+                   for s in (title, assumptions, step.title, step.instruction)):
+            raise ValueError('Name the assembly and step, give instructions and state physical assumptions')
+        view = step.view
+        if view.components or view.section or view.annotations:
+            raise ValueError('Use the complete units. Put sections or annotations in a separate inspection.')
+        if any(k not in configuration.names for k, _ in view.colors):
+            raise ValueError('Unknown assembly colour component')
+        stage = plan[key]
+        parts = stage.fixed + stage.moving
+        view = replace(view, components=parts, colors=tuple(c for c in view.colors if c[0] in parts))
+        guide = dict(title=title, assumptions=assumptions, steps=list(steps), trial_of=trial_of)
+        if trial_of is None or trial_of == key:
+            name = key if trial_of is None else key+'-trial'
+            recipes[name] = partial(_assembly_inspection, stage, view, step.title, step.instruction, guide)
+    return recipes
+
+
+def _assembly_inspection(stage, view, title, instruction, guide):
+    answer = stage.check()
+    purpose = f'{instruction} Target pose. Sampled rigid path {answer.status}.'
+    return CheckedInspection(Inspection(stage.configuration, view, purpose, title),
+                             answer, caption=instruction, guide=guide)
 
 
 def pair_inspection(configuration, first, second, requirement, *, view, purpose,

@@ -151,6 +151,14 @@ fit the mouth. The stop needed 42.5 mm of travel and the nose hit bottom at
 20.75 mm. The [later tool](../../../../model/vaseline_transfer_spatula/README.md#design-and-use)
 lost the stop to reach freely into the other container.
 
+For [first assembly](../../../../cad_inspection/README.md#assembly-from-loose-parts),
+take the finished object apart in your head. Can the last part leave?
+What must be held aside, rotated, supported or compressed? Replay the
+reverse order from open space with **all** the parts carried along.
+Check the full material of each unit. A snap can fail a rigid check
+by design. Locate that overlap, quantify the give needed and check
+access and recovery before recommending a print.
+
 [Find first touch](../../../../assembly_geometry/README.md#where-will-it-touch-first)
 and test the full stroke with neighbours installed. For [sampled movement](../../../../cad_inspection/README.md#compose-with-engineering-evidence)
 concentrate poses around contact changes. Include play, a stalled stroke

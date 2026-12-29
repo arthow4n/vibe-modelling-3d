@@ -90,11 +90,13 @@ function prepareReview(file, label, tag, description, targets) {
   let page = read(file)
   const data = page.match(/<script type="application\/json" id="data">(.*?)<\/script>/s)
   if (data) {
-    const scenes = new Set(JSON.parse(data[1]).scenes.map(scene => scene.name))
+    const scenes = new Map(JSON.parse(data[1]).scenes.map(scene => [scene.name,scene]))
     for (const url of targets) {
-      const view = new URL(url).hash.slice(1)
-      const scene = new URLSearchParams(view).get('view')
+      const state = new URLSearchParams(new URL(url).hash.slice(1))
+      const scene = state.get('view'), sample = state.get('sample')
       if (scene && !scenes.has(scene)) throw Error('Missing scene ' + url)
+      if (sample !== null && (!/^\d+$/.test(sample) || !scenes.get(scene)?.assembly?.poses[Number(sample)]))
+        throw Error('Missing assembly check ' + url)
     }
     const intro = '<!-- catalog --><h1>'+html(label)+'</h1><p>'+format(tag)+
       ' · <a href="../">Workshop</a></p><p style="margin:8px 0">'+html(description)+
@@ -131,7 +133,8 @@ function review([name,tag,description,pictures]) {
   const poses = views.map(v => v.pose).filter(Boolean)
   if (new Set(poses).size !== poses.length) throw Error('Duplicate image pose in ' + file)
   const note = notes.find(n => n.review === base)
-  prepareReview(file,label,tag,description,[url,...poses])
+  const targets = links(source).map(l => l.url).filter(u => u.split('#')[0] === base)
+  prepareReview(file,label,tag,description,[...targets,...poses])
   const heading = note?.text.match(/^\*\*([^*]+?)\.?\*\*\s*/)
   const title = '<h3><a href="'+html(target)+'">'+html(heading?.[1] || label)+'</a></h3>'
   const subject = '<small>'+format(tag)+'</small>'

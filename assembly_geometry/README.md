@@ -289,6 +289,10 @@ does not discover omitted product intent or qualify physical behavior.
 
 ## From loose parts to a fitted assembly
 
+For a [working example](../examples/quarter_turn.py) and a replay
+linked to each measurement, use the [assembly review](../cad_inspection/README.md#assembly-from-loose-parts).
+The same joins work without rendering.
+
 Start with the exact `Configuration` you want to reach. Include each
 physical part once. Describe the forward moves a person would make on the
 bench. Here a key drops through a slot, then turns under the plate.
@@ -298,7 +302,7 @@ from assembly_geometry import Join, Move, PairRequirement, assembly_steps
 
 steps = assembly_steps(locked, {
     'lock': Join('key', 'plate', (
-        Move((0, 0, -12), intervals=12),
+        Move((0, 0, -18), intervals=12),
         Move((0, 0, 0), intervals=6, turn_deg=90, axis=(0, 0, 1), pivot_mm=(0, 0, 0)),
     )),
 }, requirement=PairRequirement('Allow touch at the slot', max_overlap_mm3=0))

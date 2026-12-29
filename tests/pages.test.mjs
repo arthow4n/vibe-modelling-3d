@@ -45,7 +45,7 @@ test('Pages keeps object names and matches thumbnails by view across caption edi
   // Legacy portable pages assign their source filename on startup.
   const path = 'docs/reviews/bracket.html'
   write(path, `<title>Model review</title><h1 id="title"></h1>
-<script type="application/json" id="data">{"source":"frame.py","scenes":[{"name":"fold"}]}</script>
+<script type="application/json" id="data">{"source":"frame.py","scenes":[{"name":"fold","assembly":{"poses":[{},{}]}}]}</script>
 <script>document.title=model.source+' · Model review';</script>`)
   run('git', 'add', '.')
   build()
@@ -62,6 +62,12 @@ test('Pages keeps object names and matches thumbnails by view across caption edi
   build('--check')
   run('git', 'add', 'README.md')
   assert.throws(() => build('--check'), /Missing scene/)
+  for (const sample of ['1','2','-1','']) {
+    write('README.md', catalog.replaceAll('view=fold','view=fold&sample='+sample))
+    run('git', 'add', 'README.md')
+    if (sample==='1') build('--check')
+    else assert.throws(() => build('--check'), /Missing assembly check/)
+  }
   write('README.md', catalog.replace('side.png#view=fold','side.png'))
   run('git', 'add', 'README.md')
   assert.throws(() => build('--check'), /Missing On the bench link/)
