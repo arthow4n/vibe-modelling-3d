@@ -83,5 +83,23 @@ for(const [id,pages,orders] of reviews)test(id+' uses the review meshes for each
     assert.deepEqual(guides(model,'printed'),[])
     const readout=at=>model.pose({page:'slide',view:'return',at}).value
     assert.deepEqual([0,62,100].map(readout),['80 mm up','Release','Withdraw'])
+    const [wrap]=guides(model,'wrap')
+    assert.match(sequence(wrap,'open').sample(6.99).notice,/rejected/)
+    assert.equal(sequence(wrap,'open').sample(6.99).at,46)
+    assert.equal(sequence(wrap,'take').sample(0).notice,wrap.notice)
+    assert.match(sequence(wrap,'close').sample(0).notice,/thumb/)
+  }
+  if(id==='pixel-three'||id==='pixel-pocket'){
+    const param=id==='pixel-three'?{path:'left'}:{variant:'1'}
+    const [manual]=guides(model,'hold',new URLSearchParams({v:'glide',...param}))
+    const start=position(sequence(manual).sample(0).state)
+    start[1].set('hand',manual.hand)
+    const [restored]=guides(model,...start)
+    assert.deepEqual(restored,manual)
+    const turn=sequence(restored,'hold')
+    const {state,step}=turn.sample(turn.duration)
+    assert.match(step.title,/left hand/)
+    assert.equal(state.path||state.variant,id==='pixel-three'?'left':1)
+    assert.equal(model.pose(state).value,'32° turn')
   }
 })

@@ -56,7 +56,7 @@ function pageFor(output,source,guide,plan,only) {
     const y=block(shot.step.title,top+32,21,700,ink)
     const bottom=block(shot.caption,y+4,16,450,'#344e52')
     if(bottom>height-36)throw Error('These directions need more room. Try the other layout.')
-    label(guide.notice,x,height-35,12,650,'#8e4019',panel)
+    label(shot.notice,x,height-35,12,650,'#8e4019',panel)
   }
   let previous
   return time=>{

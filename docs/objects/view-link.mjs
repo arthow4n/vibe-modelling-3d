@@ -64,7 +64,11 @@ export function linkView({name,fragment,caption:describe,reset,ready,usage}) {
   const msg=$('message'),manual=$('manual')
   let adjusted=false
   const view=markedView(()=>{adjusted=true})
-  const player=usage&&usePlayer({source:usage,view,link:hash,adjusted:()=>adjusted})
+  const player=usage&&usePlayer({source:usage,view,link:hash,keepAngle(newCue){
+    // Let an authored camera follow the moving model again after a cut.
+    if(newCue)adjusted=false
+    return adjusted
+  }})
   const caption=()=>player?.caption()||describe()
   function show(scene,params,keep=false) {
     player?.leave()
@@ -98,7 +102,8 @@ export function linkView({name,fragment,caption:describe,reset,ready,usage}) {
     const marker=view.marker()
     const url=location.href.split('#')[0]+hash(true)
     const label=marker?' · '+(marker.part||'mark')+' at '+marker.point.join(', ')+' mm':''
-    const text=name+' · '+caption()+label+'\n'+url
+    const subject=player?.caption()||name+' · '+describe()
+    const text=subject+label+'\n'+url
     history.replaceState(null,'',url)
     try{
       await navigator.clipboard.writeText(text)

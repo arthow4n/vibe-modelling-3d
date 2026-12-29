@@ -11,9 +11,9 @@ const goal=guide=>guide.steps.at(-1).id
 
 // A manual view may be a diagnostic, an alternative pose, or a moment
 // within an ordinary action. Only preselect a clip when the action matches.
-function currentStep(guide,page,q) {
-  return guide.steps.find(({view,start,cues,field})=>{
-    if(page!==view.page||q.has('variant'))return false
+function currentStep(guide,page,q,preferred) {
+  const matches=guide.steps.filter(({view,start,cues,field})=>{
+    if(page!==view.page||Number(q.get('variant'))!==(view.variant??0))return false
     for(const key of ['view','do','path','at']){
       if(key in view&&q.has(key)&&q.get(key)!==String(view[key]))return false
       if(key in view&&!q.has(key)&&key!=='at')return false
@@ -23,6 +23,8 @@ function currentStep(guide,page,q) {
     const values=[start,...cues.map(c=>c[0])]
     return +q.get(field)>=Math.min(...values)&&+q.get(field)<=Math.max(...values)
   })
+  // Two steps can share a stop, such as the first pad contact on a Pixel.
+  return matches.find(s=>s.id===preferred)||matches[0]
 }
 
 function playerPanel() {
@@ -69,7 +71,7 @@ function playerPanel() {
 // Reuse the live stage, including its projection, picking buffer, keyboard
 // controls and sketch launcher. The original controller takes over again
 // via its ordinary pose URL on Inspect step, including camera and mark.
-export function usePlayer({source,view,link,adjusted}) {
+export function usePlayer({source,view,link,keepAngle}) {
   const bar=$('useTools'),panel=playerPanel()
   const stage=document.querySelector('.stage'),canvas=stage.querySelector('canvas')
   const slot=document.createComment('Interactive review')
@@ -97,22 +99,22 @@ export function usePlayer({source,view,link,adjusted}) {
     readTime()
   }
 
+  function route(g,step,state){
+    const pair=position(state),q=pair[1]
+    q.set('play','use')
+    if(choices.length>1)q.set('goal',goal(g))
+    if(g.hand)q.set('hand',g.hand)
+    if(step)q.set('action',step)
+    return pair
+  }
   function fragment(){
     if(!active)return
-    const pair=position(frame.state),q=pair[1]
-    q.set('play','use')
-    if(choices.length>1)q.set('goal',goal(guide))
-    if(only)q.set('action',only)
-    q.set('time',+time.toFixed(2))
+    const pair=route(guide,only,frame.state)
+    pair[1].set('time',+time.toFixed(2))
     return pair
   }
   function launch(g,step){
-    const first=sequence(g,step).sample(0)
-    const pair=position(first.state),q=pair[1]
-    q.set('play','use')
-    if(choices.length>1)q.set('goal',goal(g))
-    if(step)q.set('action',step)
-    return hash(pair)
+    return hash(route(g,step,sequence(g,step).sample(0).state))
   }
   const caption=()=>active?[guide.name,frame.step.title,scene.value].filter(Boolean).join(' · '):null
   function state(){
@@ -132,11 +134,12 @@ export function usePlayer({source,view,link,adjusted}) {
       // with live poses or allow a late image load to overwrite a frame.
       scene.still=null
       scene.alt=shot.step.title+'. '+shot.caption
-      view.show(scene,{playing,camera,keepAngle:!changed&&adjusted()})
+      view.show(scene,{playing,camera,keepAngle:keepAngle(changed&&!initial)})
       $('useReading').textContent=scene.value||''
       if(changed){
         canvas.setAttribute('aria-label',scene.alt+' Drag to turn. Tap to pause.')
         $('useCount').textContent=only?'Single step':'Step '+(shot.index+1)+' of '+plan.steps.length
+        $('useNotice').textContent=shot.notice
         $('useHeading').textContent=shot.step.title
         $('useInstruction').textContent=shot.caption
         $('usePrev').disabled=shot.index===0
@@ -215,7 +218,6 @@ export function usePlayer({source,view,link,adjusted}) {
     $('useName').hidden=choices.length>1
     $('useGoal').hidden=choices.length===1
     $('useGoal').replaceChildren(...choices.map(g=>new Option(g.name,goal(g),false,g===guide)))
-    $('useNotice').textContent=guide.notice
     $('useSingle').textContent=only?'Play all':'Play this step'
     $('usePrev').hidden=$('useNext').hidden=Boolean(only)
     const assembly=[...bar.querySelectorAll('[data-assembly]:not([hidden])')].find(
@@ -258,14 +260,14 @@ export function usePlayer({source,view,link,adjusted}) {
   }
   function update([page,q],params,camera){
     model=source()
-    choices=guides(model,page,q)
+    choices=guides(model,page,q,params)
     bar.hidden=!choices.length
-    if(!choices.length)return false
+    if(!choices.length){bookmark=null;return false}
     guide=choices.find(g=>goal(g)===params?.get('goal'))||
       choices.find(g=>g.name===bookmark?.name&&currentStep(g,page,q))||
       choices.find(g=>currentStep(g,page,q))||choices[0]
-    manual=currentStep(guide,page,q)
     if(bookmark?.name!==guide.name)bookmark=null
+    manual=currentStep(guide,page,q,bookmark?.step)
     const compare=page==='compare'&&q.get('v')
     play.textContent=bookmark?'Back to guide':compare?'Use '+compare.replace(/^./,s=>s.toUpperCase()):'How to use'
     play.href=bookmark?.url||launch(guide)
@@ -277,6 +279,7 @@ export function usePlayer({source,view,link,adjusted}) {
   play.onclick=()=>{
     $('useBack').href=link(true)
   }
+  $('useBack').onclick=()=>{bookmark=null}
   $('useGoal').onchange=e=>{location.hash=launch(choices.find(g=>goal(g)===e.target.value))}
   $('useSingle').onclick=()=>{
     playFrom=launch(guide,only?null:frame.step.id)
@@ -284,9 +287,9 @@ export function usePlayer({source,view,link,adjusted}) {
   }
   $('inspectUse').onclick=()=>{
     pause()
-    bookmark={name:guide.name,url:link(true)}
-    const q=new URLSearchParams(link(true).split('&').slice(1).join('&'))
-    for(const key of ['play','goal','action','time'])q.delete(key)
+    bookmark={name:guide.name,step:frame.step.id,url:link(true)}
+    const q=new URLSearchParams(bookmark.url.split('&').slice(1).join('&'))
+    for(const key of ['play','goal','hand','action','time'])q.delete(key)
     location.hash=hash([frame.state.page,q])
   }
   $('usePrev').onclick=()=>chapter(frame.index-1)
@@ -305,5 +308,5 @@ export function usePlayer({source,view,link,adjusted}) {
     pause()
     return {model:model.id,guide,only:active?only:manual?.id,rate:speed.value}
   },()=>playing)
-  return {leave,update,fragment,caption,pause,active:()=>active}
+  return {leave,update,fragment,caption,active:()=>active}
 }

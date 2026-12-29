@@ -83,6 +83,34 @@ test('product walkthroughs',{skip},async t=>{
     assert.equal(await preview.getAttribute('aria-label'),text.split('\nView the sketch locally')[0])
   })
 
+  await t.test('a left-hand turn survives playback and the shared pickup stop keeps its selected step',async t=>{
+    const tab=await visit(t,'pixel-three','#hold&v=glide&path=left&at=10',phone)
+    async function checkScope(id,title){
+      await tab.tap('#reviewVideo')
+      await tab.locator('#createVideo:visible,#movieError:visible').waitFor()
+      if(await tab.isVisible('#createVideo')){
+        assert.equal(await tab.inputValue('#movieScope'),id)
+        assert.match(await tab.innerText('#movieScope option:checked'),title)
+      }else assert.match(await tab.innerText('#movieError'),/cannot create MP4/)
+      await tab.tap('#closeVideo')
+    }
+    await checkScope('hold',/left hand/)
+    await tab.tap('#playUse')
+    await tab.locator('#usePlayer').waitFor()
+    assert.match(tab.url(),/path=pull.*hand=left/)
+    await tab.tap('#useChapters [value=hold]')
+    assert.match(await tab.innerText('#useHeading'),/left hand/)
+    await tab.tap('#inspectUse')
+    await tab.locator('#path').waitFor()
+    assert.equal(await tab.inputValue('#path'),'left')
+    await tab.tap('#playUse')
+    await tab.tap('#usePrev')
+    await tab.tap('#inspectUse')
+    await tab.locator('#path').waitFor()
+    assert.equal(await tab.inputValue('#path'),'pull')
+    await checkScope('brace',/Take the edges/)
+  })
+
   await t.test('a single step replays on request and the toothpaste path returns to the same pose',async t=>{
     const tab=await visit(t,'dental-packing','#pods&do=short&play=use',phone)
     assert.equal(await tab.inputValue('#useGoal'),'paste')

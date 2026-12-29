@@ -32,7 +32,7 @@ export function sequence(guide,only) {
     const u=Math.max(0,Math.min(1,((time-start)/(end-start)-.12)/.73))
     const at=Math.round(from+(to-from)*u*u*(3-2*u))
     const state={...step.view,...view,[step.field]:at}
-    return {index,step,caption,state,at,cue}
+    return {index,step,caption,state,at,cue,notice:step.notice||guide.notice}
   }
   return {steps,chapters,duration,sample}
 }

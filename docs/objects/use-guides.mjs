@@ -1,8 +1,20 @@
-// Only ordinary product actions belong here. Keep trials, cross-sections
-// and rejected approaches available in the manual inspection instead.
+// Follow the intended product route. A proposed move may have a known
+// limitation. Keep its warning with the action it concerns. Comparisons,
+// alternative starts and assembly trials stay in manual inspection.
 import {action} from './use-sequence.mjs'
 
 const use=(name,steps,notice='Proposed motion · Unprinted')=>({name,steps,notice})
+
+// The pickup is always the authored right-hand approach. The separate
+// reading-to-photo action has two real poses to choose from in inspection.
+function withPhotoHand(guide,left,view) {
+  if(!left)return guide
+  const turn=guide.steps.find(s=>s.id==='hold')
+  turn.view={...turn.view,...view}
+  turn.title='Turn in your left hand'
+  turn.cues[0][2]='Start again in a left-hand reading grip. Turn 32° for a photo. The handoff is omitted.'
+  return {...guide,hand:'left'}
+}
 
 function pocketGrip(v,data) {
   const {poses,at:touch}=data[v].pull
@@ -77,14 +89,20 @@ function detachable() {
 
 function carry(page) {
   const slide=page==='slide'
-  const move=(id,title,cues)=>action(id,title,{page,view:id},0,cues)
+  const move=(id,title,cues)=>{
+    const step=action(id,title,{page,view:id},0,cues)
+    if(id==='open'&&!slide)step.notice='Unprinted · Opening grip rejected'
+    if(id==='close')step.notice='Unprinted · Check thumb contact'
+    return step
+  }
   return use('Sunglasses · '+(slide?'Sliding roof':'Wraparound'),[
     move('open',slide?'Slide the roof back':'Peel the front open',slide?[
       [30,4,'Support the base. Push the centre of the grooved edge evenly past both bumps.'],
       [100,4.5,'Leave 89.4 mm behind the case. Keep pushing until the roof parks on the runners.']
     ]:[
       [32,4,'Hold the case above the table. Pull the bar towards you and slightly up to clear the button.'],
-      [67,4,'Guide the narrow shield up. The opening grip shown here was rejected.'],
+      [46,3,'Watch the right hand at 47° of front bend. Its fingers miss the shield.'],
+      [67,3,'As the front straightens, release the bar. The thumb moves away.'],
       [100,4,'Leave room above the base. The model assumes the released cover springs upright.']
     ]),
     move('take','Lift out the glasses',[
@@ -96,12 +114,13 @@ function carry(page) {
       [100,3,'Release the rim. Check that the arms sit below the lip.']
     ]),
     move('close',slide?'Slide the roof shut':'Fasten the loop',slide?[
-      [100,5,'Push the far edge horizontally towards you. Downward pressure can jam the runners.']
+      [60,3.5,'Push the far edge towards you. In this pose the nail side of the thumb comes closest.'],
+      [100,3,'Keep the push level. Downward pressure can jam the runners.']
     ]:[
       [42,4,'Fold the wide panel forward until it meets both ends of the cradle.'],
-      [100,4.5,'Turn the front down. Press the bar in until the loop surrounds both ears of the button.']
+      [100,4.5,'Press the bar over both ears of the button. In this pose the nail side of the thumb comes closest.']
     ])
-  ],slide?'Unprinted · Closing grip under review':'Unprinted · Opening grip rejected')
+  ])
 }
 
 function twoThumb() {
@@ -185,10 +204,13 @@ function stand(brush) {
 
 // Select the actual product, then the intended outcome. Retrieving the
 // brush and retrieving the paste start with separate, fully loaded cases.
-export function guides(source,page,params) {
+export function guides(source,page,params,options=params) {
+  const left=options?.get('hand')==='left'
   switch(source.id){
-    case 'pixel-three':return [pocketGrip(params.get('v'),source.data)]
-    case 'pixel-pocket':return [broadPlate(source.last)]
+    case 'pixel-three':return [withPhotoHand(pocketGrip(params.get('v'),source.data),
+      left||page==='hold'&&params.get('path')==='left',{path:'left'})]
+    case 'pixel-pocket':return [withPhotoHand(broadPlate(source.last),
+      left||page==='hold'&&params.get('variant')==='1',{variant:1})]
     case 'pixel-grip':return [detachable()]
     case 'sunglasses-carry':return page==='printed'?[]:[carry(page)]
     case 'sunglasses-shell':return [twoThumb()]
