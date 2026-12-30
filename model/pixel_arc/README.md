@@ -1,13 +1,14 @@
 # Arc · Pixel 11 Pro XL case and ring grip
 
-Slide a middle finger along the recess from the USB end. Lift the rounded
-bow, curl through it and take the edges of the case. The bow and both of
-its short pivots print as one piece. A disc under the rigid back lets
-the case turn around the finger.
+**Declined in design review on 30 December 2026. Skip both prints.**
+No trial or complete print was reported. With the ring folded, a flat
+power bank lands on the swivel first and can tip. The old disc example
+missed this. [See the folded edge](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-arc.html#close&at=0&eye=1.6032645196995892%2C-0.009467315990053259%2C1)
+and the [full-face check](notes/checks.md#folded-accessories).
 
-**Start with the [14.54 g PETG trial](arc_trial.step).** The trial and
-case are unprinted. Test the grip over padding with a separate catch.
-Keep a real phone out of these tests.
+A fingertip was meant to lift the bow from USB. Its integral ends turn
+under printed arches and the whole grip turns in the back. The following
+files and instructions identify the rejected proposal.
 
 [How to use](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-arc.html#lift&play=use) ·
 [Turn it in 3D](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-arc.html#lift&at=105) ·
@@ -29,6 +30,8 @@ screw, nut, magnet, insert or adhesive. The colours identify parts.
 
 ## Print files
 
+Archived setup only. Do not make Arc for use.
+
 Use one 0.4 mm nozzle and print each bed by layer at 0.20 mm, flat as
 exported. Keep the STEP in millimetres, centred at 100%. Use four walls
 for PETG, two for TPU, solid infill and no supports or brim. Check the
@@ -36,11 +39,11 @@ for PETG, two for TPU, solid infill and no supports or brim. Check the
 
 | Job | Printed? | Matching files | QIDI Q2C estimate |
 | --- | --- | --- | --- |
-| Test frame plus swivel, bow and cover | No | [Trial STEP](arc_trial.step) · [Source](arc_trial.py) | 14.54 g PETG · 32 min 20 s |
-| Back alone, to reuse the three sound parts | No | [Back STEP](arc_back.step) · [Source](arc_back.py) | 29.87 g PETG · 45 min 9 s |
-| Back, swivel, bow and cover together | No | [Full PETG STEP](arc_full.step) · [Source](arc_full.py) | 39.68 g PETG · 1 h 6 min 40 s |
-| Soft rim with camera guard and button covers | No | [Rim STEP](arc_rim.step) · [Source](arc_rim.py) | 21.23 g TPU 95A · 2 h 25 min 46 s |
-| Whole case | No | **Back alone plus three trial parts** or **full PETG set**. Add **one rim** either way. | From scratch, 60.91 g · 3 h 32 min 26 s |
+| Test frame plus swivel, bow and cover | Unknown | [Trial STEP](arc_trial.step) · [Source](arc_trial.py) | 14.54 g PETG · 32 min 20 s |
+| Back alone, to reuse the three sound parts | Unknown | [Back STEP](arc_back.step) · [Source](arc_back.py) | 29.87 g PETG · 45 min 9 s |
+| Back, swivel, bow and cover together | Unknown | [Full PETG STEP](arc_full.step) · [Source](arc_full.py) | 39.68 g PETG · 1 h 6 min 40 s |
+| Soft rim with camera guard and button covers | Unknown | [Rim STEP](arc_rim.step) · [Source](arc_rim.py) | 21.23 g TPU 95A · 2 h 25 min 46 s |
+| Whole case | Unknown | **Back alone plus three trial parts** or **full PETG set**. Add **one rim** either way. | From scratch, 60.91 g · 3 h 32 min 26 s |
 
 OrcaSlicer estimates include the selected setup. The slices used
 matching source meshes. Check the STEP import in your own slicer.

@@ -212,6 +212,23 @@ whole reaction at one seat would give 4.16 N normal before allowing
 for the moment. No measured TPU recovery or peel strength is available.
 Check all four contacts before and after the caught dummy test.
 
+## Folded accessories
+
+**Rejected in design review, 30 December 2026.** The owner identified
+a tipping risk with a flat power bank on the folded grip. There was no
+reported print. Skip Arc. The [earlier test](../../pixel_three/notes/design.md#how-the-three-grips-compare)
+included complete flat faces and off-centre support. The disc check below
+only asked whether an aligned small face could reach the back.
+
+At the proposed 3.40 mm plane, a 65 × 100 mm rectangular gauge
+intersects the swivel by 432.07 mm³ even with the marks aligned.
+Centred on the body it also overlaps the bow by 555.69 mm³, the rim by
+728.04 mm³ and the nominal camera by 248.38 mm³. Moving 15 mm towards
+USB still leaves 915.33 mm³ through the bow. At the true first contact,
+7.50 mm above glass, both arch tops lie on the USB side of either load
+centre. A flat face balances on neither. The gauge is a comparison
+envelope. The owner's power bank dimensions are unknown.
+
 ## Whole case
 
 The [reference and uncertainty ranges](../../pixel_11_pro_xl/README.md)

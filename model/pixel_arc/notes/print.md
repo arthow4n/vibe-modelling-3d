@@ -2,7 +2,7 @@
 
 [Arc](../README.md) · [Trial STEP](../arc_trial.step) · [First test](../README.md#first-test) · [Orca records](beds.json)
 
-**Print the trial first.** It keeps the full bearing, both seats, the
+**Archive only. Skip this rejected print.** It keeps the full bearing, both seats, the
 scoop and the real thin cover. If the swivel and bow move well, the
 three loose parts go straight into the [back](../arc_back.step).
 Add [one rim](../arc_rim.step). The cut-down frame is the only test

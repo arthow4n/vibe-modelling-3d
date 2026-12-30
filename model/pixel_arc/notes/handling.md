@@ -2,7 +2,7 @@
 
 [Arc](../README.md) · [Lift](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-arc.html#lift&at=16&detail=1) · [Turn](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-arc.html#turn&at=90) · [Pocket calculation](handling.json)
 
-**Try the low catch first, with the sample backed and unloaded.** The
+**Archive only. The folded accessory fit was rejected.** The
 same finger can ride over a folded bow, or turn the swivel away. Take
 the edges as well before transferring any weight on a caught dummy.
 
