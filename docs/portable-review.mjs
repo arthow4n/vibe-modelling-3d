@@ -1,7 +1,51 @@
+// Published copies of existing self-contained assembly reviews use the
+// same video settings and frame composition as new CAD exports. Leave the
+// revision, timeline, embedded meshes and live renderer untouched.
+function withVideo(page) {
+  if(!page.includes('id="assembly-movie"')||page.includes('id="canvasOnly"'))return page
+  function patch(before,after){
+    if(!page.includes(before))throw Error('Unknown assembly video template: '+before)
+    page=page.replace(before,()=>after)
+  }
+  patch("Save the full walkthrough with directions and fit warnings. Your browser makes a silent MP4 on this device.</p>",
+    `Save the full walkthrough as a silent MP4 on this device.</p>
+    <label><input type="checkbox" id="canvasOnly"> 3D view only (no captions or fit warnings)</label>`)
+  patch("Number(speed.value)>2?",
+    `!$('canvasOnly').checked&&Number(speed.value)>2?`)
+  patch("settings:formats[layout.value]",
+    `canvasOnly:$('canvasOnly').checked,settings:formats[layout.value]`)
+  patch("speed.onchange=layout.onchange=details;",
+    `$('canvasOnly').onchange=speed.onchange=layout.onchange=details;`)
+  patch("first,settings,rate}",
+    `first,settings,rate,canvasOnly}`)
+  patch("w=portrait?360:366;h=portrait?398:316;",
+    `w=canvasOnly?settings.width/2:portrait?360:366;
+  h=canvasOnly?settings.height/2:portrait?398:316;`)
+  patch("moviePage(output,portrait,plan,depth)",
+    `moviePage(output,portrait,plan,depth,canvasOnly)`)
+  patch("height=output.height/2,top=44;",
+    `height=output.height/2,top=canvasOnly?0:44;`)
+  patch("    const info=walkthroughLabels(plan,shot);",
+    `    if(canvasOnly){
+      drawWalkthrough(shot,depth,guide);
+      page.fillStyle=wash;page.fillRect(0,0,w,h);
+      page.drawImage(gl.canvas,0,0,w,h);
+      return;
+    }
+    const info=walkthroughLabels(plan,shot);`)
+  patch("if(shot.layers!==layers){paint(shot);layers=shot.layers}",
+    `if(shot.layers!==layers){paint(shot);layers=shot.layers}
+    if(canvasOnly)return;`)
+  patch("moviePage(output,portrait,plan,Math.max(1,len(sub(hi,lo)))*4)",
+    `moviePage(output,portrait,plan,Math.max(1,len(sub(hi,lo)))*4,canvasOnly)`)
+  return page
+}
+
 // Archived, revisioned HTML files remain byte-for-byte intact in Git.
 // The Pages build and the local chat reader both prepare the displayed copy.
 // Like new exports it must keep working after Save As, without a network.
 export function withSketch(page,read) {
+  page=withVideo(page)
   if (!page.includes('id="canvas"') || page.includes('id="sketch-editor"') ||
       !page.includes('<script type="application/json" id="data">')) return page
   const files=read('docs/sketch/portable.txt').trim().split(/\r?\n/)

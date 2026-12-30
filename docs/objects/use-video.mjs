@@ -14,7 +14,7 @@ function videoDialog(){
     <div class="videoTop"><h2 id="videoTitle">Export video</h2><button id="closeVideo">Close</button></div>
     <p id="videoSubject"></p>
     <div id="videoSettings">
-      <p>Save a silent MP4 with the guide’s camera and directions. Your browser makes it on this device.</p>
+      <p>Save a silent MP4 with the guide’s camera on this device.</p>
       <label>What to save<select id="movieScope"></select></label>
       <div class="fields">
         <label>Layout<select id="movieShape">
@@ -22,6 +22,7 @@ function videoDialog(){
         </select></label>
         <label>Video speed<select id="movieSpeed"></select></label>
       </div>
+      <label><input type="checkbox" id="canvasOnly"> 3D view only (no captions)</label>
       <p id="movieDetails"></p>
       <button id="createVideo">Create MP4</button>
     </div>
@@ -94,7 +95,7 @@ function setup(buttons,selection,playing) {
     const {width,height,framerate}=formats[layout.value]
     const seconds=sequence(job.guide,scope.value).duration/+speed.value
     $('movieDetails').textContent=width+' × '+height+' · '+framerate+' fps · '+seconds.toFixed(1)+' s'+
-      (+speed.value>2?' · Captions will pass quickly.':'')
+      (!$('canvasOnly').checked&&+speed.value>2?' · Captions will pass quickly.':'')
   }
   async function prepare(current){
     dispose()
@@ -159,7 +160,8 @@ function setup(buttons,selection,playing) {
           try{complete(data.file)}catch{failed('This browser could not save the video. Try another browser.')}
         }else{show('working',data.percent);priority()}
       }
-      task.postMessage({...job,only:scope.value,rate:+speed.value,settings:formats[layout.value]})
+      task.postMessage({...job,only:scope.value,rate:+speed.value,
+        canvasOnly:$('canvasOnly').checked,settings:formats[layout.value]})
     }catch{failed(unsupported)}
   }
   function open(){
@@ -169,7 +171,7 @@ function setup(buttons,selection,playing) {
     dialog.showModal()
     priority()
   }
-  speed.onchange=scope.onchange=layout.onchange=details
+  $('canvasOnly').onchange=speed.onchange=scope.onchange=layout.onchange=details
   $('closeVideo').onclick=()=>dialog.close()
   dialog.onclose=()=>{preview.pause();priority()}
   $('createVideo').onclick=start

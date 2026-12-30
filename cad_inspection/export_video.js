@@ -44,7 +44,7 @@ function videoControls(){
   function details(){
     const {width,height,framerate}=formats[layout.value];
     $('movieDetails').textContent=width+' × '+height+' · '+framerate+' fps'+
-      (Number(speed.value)>2?' · Captions will pass quickly.':'');
+      (!$('canvasOnly').checked&&Number(speed.value)>2?' · Captions will pass quickly.':'');
   }
   async function prepare(){
     dispose();show('settings');
@@ -115,12 +115,12 @@ function videoControls(){
         else{show('working',data.percent);priority()}
       };
       worker.postMessage({source:$('data').textContent,first,rate:Number(speed.value),
-        settings:formats[layout.value]});
+        canvasOnly:$('canvasOnly').checked,settings:formats[layout.value]});
     }catch{failed(unsupported)}
   }
   for(const opt of $('rate').options)speed.add(opt.cloneNode(true));
   layout.value=innerHeight>=innerWidth?'portrait':'landscape';
-  speed.onchange=layout.onchange=details;
+  $('canvasOnly').onchange=speed.onchange=layout.onchange=details;
   button.hidden=false;
   button.onclick=manual.onclick=()=>{
     if(!theater.active)pause();
