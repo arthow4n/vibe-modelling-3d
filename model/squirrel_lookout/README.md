@@ -44,6 +44,14 @@ of the muzzle and belly, and adhesion under the heel.
 
 ## Try the joint first
 
+| Clear the opening | Slide down and forwards | Rock towards the head |
+| --- | --- | --- |
+| ![Section of the printed tab with the thin brim across the slot picked out in red](../../docs/images/lookout/peel.svg) | ![The slot slides down both flats together](../../docs/images/lookout/enter.svg) | ![The brown pivot inside the gold eye with the opening turned across the flats](../../docs/images/lookout/sit.svg) |
+
+Red marks the brim in a section through the actual trial paths.
+Brown shows one fixed pivot and gold the moving tab. A single-colour
+print will need a close look.
+
 1. Let the parts cool. Peel the thin brim away from the two little
    feet of the tab **and from across the slot between them**. Hold
    the opening to the light. Check both sides, the roof of the round
@@ -55,8 +63,9 @@ of the muzzle and belly, and adhesion under the heel.
    left. Align it with both flats and slide down towards the front,
    **21° from vertical**. Keep the sides parallel. Nothing should
    bend or snap. If the edges catch, back out and adjust the angle.
-3. When the flats reach the eye, rock forward gently. Check both
-   end stops. With the block held still, try a light straight draw
+3. When the flats reach the eye, rock forward gently. Try the whole
+   arc before removal. Feel for binding just short of halfway and
+   check both stops. With the block held still, try a light straight draw
    at each stop without turning. The tab should stay on. Do not pry.
 4. From the front stop rock up **12°**, just short of halfway through
    the 28° travel. Hold that angle. Pull up and back along the slot.
@@ -66,7 +75,9 @@ of the muzzle and belly, and adhesion under the heel.
    will help distinguish a blocked opening from a loose fit.
 
 The trial uses the actual joint and print directions. It cannot test
-the long brush's leverage, balance, warping or grip.
+the long brush's leverage, balance, warping or grip. The clearance
+left between layers can be much smaller than the 0.23 mm per face
+in CAD. [Where it can bind or come off](notes/fit.md).
 
 ## Fit and play
 

@@ -72,6 +72,26 @@ centre of gravity stays at least 17.0 mm inside the four-paw hull at
 113 angles. This checks self-weight only. It leaves out hand force,
 flow variation and dynamic effects.
 
+## Look between the layers
+
+The thin red lines follow the sliced mesh. Green bands show the
+nominal widths and heights of the paths. Blue marks bridges. The
+grey strip across the bottom of the eye is the brim. Open a diagram
+to see its scale and input hashes.
+
+| Where | Section |
+| --- | --- |
+| Trial block · Both pivot ends, looking forward | ![Trial pivots](../renders/paths/trial-pivots.svg) |
+| Trial tab · Slot, lips and peaked roof | ![Trial eye](../renders/paths/trial-eye.svg) |
+| Body · The same gap between the hips | ![Studs within the body](../renders/paths/pivots.svg) |
+| Brush · The same opening in the full heel | ![Full eye](../renders/paths/eye.svg) |
+| Belly · Between the legs | ![Bridge below the belly](../renders/paths/belly.svg) |
+| Muzzle · Below the lip | ![Short runs under the mouth](../renders/paths/nose.svg) |
+
+These are sections from the centred, support-free jobs. The
+[draw test](fit.md#what-the-slicer-changes) brings pairs of these
+layers together in the playing position.
+
 ## Reproduce the beds
 
 From the repository root in the locked environment with the indicated
@@ -105,7 +125,13 @@ It says nothing about a particular printer's dimensional accuracy.
 
 ```sh
 ./execute.py "$d/bed.py" TRIAL_RUN BODY_RUN TAIL_RUN
+./execute.py "$d/sections.py"
+./execute.py "$d/layers.py"
 ```
+
+The last two commands read the kept directories from the three
+`.execution/look-*.json` reports above. Rerunning the slicer may
+change the identifiers in the plots.
 
 For earlier meshes see [recovery from the recorded input](../../../execution/README.md#recover-an-earlier-slice-input).
 The mesh and machine instructions stay out of version control.
