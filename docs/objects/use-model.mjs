@@ -10,6 +10,11 @@ export async function readModel(id) {
 
 export async function loadModel(id,read=readModel) {
   switch(id){
+    case 'glide-r2':{
+      const [{glideReview},release,family,reference]=await Promise.all([
+        import('./glide-r2.mjs'),read(id),read('pixel-three'),read('pixel-pocket')])
+      return glideReview(release,family,reference)
+    }
     case 'squirrel':{
       const [{squirrelReview},data]=await Promise.all([import('./squirrel.mjs'),read(id)])
       return squirrelReview(data)

@@ -8,7 +8,7 @@ import {grip} from '../../docs/objects/three-hold.mjs'
 import {subtract} from '../../docs/objects/solids.mjs'
 import {inspectSurface} from '../../examples/fit/hand-clearance.mjs'
 import {contacts} from '../../examples/fit/contact.mjs'
-import {designs} from './objects.mjs'
+import {designs,selected} from './objects.mjs'
 import {local,check} from './audit.mjs'
 
 const num=x=>+x.toFixed(3)
@@ -54,4 +54,4 @@ function inspect(type){
     assert(worst.wide===1&&worst.ultra===1)
   }
 }
-for(const t of process.argv.slice(2).length?process.argv.slice(2):types)inspect(t)
+for(const t of selected.length?selected:types)inspect(t)

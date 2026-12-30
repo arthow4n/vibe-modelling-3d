@@ -29,6 +29,7 @@ test('a use guide plays native stops in either direction and cuts only after a h
 
 const reviews=[
   ['squirrel',['swing'],['swing remove refit']],
+  ['glide-r2',['lift'],['lift turn close']],
   ['pixel-three',['bow','glide','span'],['pickup brace hold']],
   ['pixel-pocket',['case'],['pickup hook hold fold']],
   ['pixel-grip',['case'],['scoop swivel remove lift refit']],

@@ -1,5 +1,9 @@
 # Printing the comparison
 
+**Original comparison.** The [Glide print report](../README.md#glide-print-feedback--2026-12-30)
+rejects its filament axle. Keep the old joints unloaded. Use the
+[Glide R2 bench guide](../README.md#glide-r2) and [steel-pin evidence](glide_r2.md).
+
 [Plate and assembly order](../README.md) · [Assembly checks](#assembly-checks) · [Path checks](../paths.py) · [Solid checks](../fit.py) · [Print records](../beds.json)
 
 Keep the pieces in their supplied positions. Set the printer to a
@@ -13,7 +17,7 @@ and [PETG process](../../pixel_grip/profiles/petg.json). Four walls,
 0.20 mm layers, 100% infill, 245 °C first layer then 250 °C, 80 °C bed,
 no brim, supports off. Dry the PETG according to its maker. Allow the
 thin shields to cool before lifting them. The estimates exclude the loose
-filament pins and any failed parts. There is no physical print report.
+filament pins and any failed parts. These slice records predate the Glide print report.
 
 | PETG job | Estimate | Filament | Separate automatic tree test |
 | --- | ---: | ---: | --- |

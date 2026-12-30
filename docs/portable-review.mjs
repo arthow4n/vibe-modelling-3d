@@ -117,6 +117,27 @@ export const playback={
 export function withUse(page,file){
   const name=file.split('/').pop().replace(/\.html$/,'')
   if(!Object.hasOwn(playback,name))return page
+  // Keep the original three-way hand study and controls reproducible.
+  // Retire its print recommendation on the public and local-reader copies.
+  if(name==='pixel-three'&&!page.includes('id="useTools"')){
+    const archived=[...page.matchAll(/href="([^"]+\/pixel_three\/(glide_trial|compare)\.step)"/g)]
+      .map(([,url,id])=>'<a href="'+url+'">'+id+'.step</a>').join(' · ')
+    page=page.replace('No print reports','Archive · Filament axle risk')
+      .replace('and print all three on one PETG plate.', 'and compare the old filament hinges.')
+      .replace('Print files ↓','File archive ↓')
+      .replace('Rigid PETG trials · QIDI Q2C estimates','Original PETG trials')
+      .replace('<div class="copy">','<div class="copy"><p class="note">Archive · Keep unloaded. <a href="glide-r2.html">Glide R2 and new print files</a></p>')
+      .replace(/<p>Can you catch the folded grip[^]*?<\/p>/,
+        '<p><a href="glide-r2.html"><strong>Open Glide R2 with its captive steel pin</strong></a>. This comparison shows the rejected Glide axle. Bow and Span use filament too. Keep all three unloaded.</p>')
+      .replace(/<h2>Choose a trial<\/h2>[^]*?(?=<p>Play the rigid trials for )/,
+        '<h2>Archive · Keep unloaded</h2><p>The owner rejected the filament axle on the printed Glide. The two other filament joints are untested. Use the <a href="glide-r2.html#print">R2 files and dummy test</a>.</p>'+
+        '<details><summary>Identify the old parts · Do not reprint</summary><p>'+archived+'</p></details>')
+      .replace('Play the rigid trials for','Historical rigid trials for')
+      .replace('Use a weighted dummy over padding. Stop if a pin drifts, a rail cracks or a corner lifts. No suspension or impact rating.',
+        'These files document the old print. Keep phones out of the samples.')
+    if(!page.includes('glide-r2.html#print')||page.includes('Choose a trial')||!archived.includes('glide_trial.step'))
+      throw Error('Check the archived Glide warning and file links')
+  }
   // Keep the fingerprinted originals intact. Remove only the redundant
   // download beside the STEP for that same job in the displayed copy.
   page=page.replace(/(<a href="([^"]+)\.step"[^>]*>[^<]+<\/a>)\s*<a href="\2\.stl"[^>]*>STL(?: ↓)?<\/a>/g,'$1')

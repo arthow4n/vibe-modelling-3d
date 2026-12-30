@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; media-src blob:; img-src 'self' data:">
+<link rel="icon" href="../workshop.svg">
+<title>Glide R2 · Pixel 11 Pro XL</title>
+<meta name="description" content="Slide and fold the phone ring, inspect the captive steel pin and compare both end stops with the rejected filament axle. Dummy only.">
+<link rel="stylesheet" href="../objects/product.css">
+<link rel="stylesheet" href="../objects/use.css">
+<script type="module" src="../objects/glide-r2-ui.mjs"></script>
+<style>
+:root{--accent:#116561;--ink:#172e35;--sub:#40565a;--panel:#edf2ee;--warm:#a2364c}
+header{padding-block:15px}
+.intro h1{margin-block:5px 12px}
+.guide nav{margin:12px 0}
+#move{width:100%;margin-bottom:3px}
+#position{font-variant-numeric:tabular-nums}
+#ticks,.actions{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#ticks button{padding:7px;min-height:37px;flex:auto}
+.actions{justify-content:space-between;margin:9px 0}
+.actions label{font-size:.92em;cursor:pointer}
+#sections{background:var(--panel);padding:14px 14px 10px;border-radius:12px;margin:14px auto}
+#sections svg{display:block;width:100%;max-height:115px;fill-rule:evenodd}
+#sections figcaption{font-size:.87rem;font-weight:600;text-align:left;padding-top:0}
+#hardware{font-size:.92rem;color:var(--sub)}
+#hardware b:first-child{color:#934310}
+#hardware b:last-child{color:#9e254a}
+#sections svg+figcaption{padding-top:8px}
+.guide-links{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:.95rem;font-weight:630;margin:12px 0}
+#examples{margin-block:42px}
+#examples h2,#print h2{margin-bottom:12px}
+#examples .sequence{margin:18px 0}
+#examples figure img{width:100%;display:block;aspect-ratio:auto}
+#examples figcaption{padding:12px 16px 18px;text-align:left;font-weight:450}
+#print{margin-bottom:36px}
+#print p{margin-block:10px;max-width:75ch}
+#jobs{display:flex;flex-wrap:wrap;gap:8px;margin-block:16px}
+#jobs a{color:white;background:var(--accent);border-radius:8px;padding:10px 14px;font-weight:625}
+@media(max-width:850px){
+  .guide nav a{padding:7px;min-height:40px}
+  .intro h1{font-size:2rem}
+  .tools{bottom:auto;top:8px}
+  .status{font-size:.73rem}
+  .intro p{font-size:.95rem}
+  #useTools{margin:9px 0}
+}
+@media(max-width:620px){
+  #examples .sequence{grid-template-columns:1fr;gap:12px}
+  #examples figure{display:grid;grid-template-columns:45% 1fr;align-items:center}
+  #examples figcaption{padding:12px;font-size:.9rem;overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="../#pixel_three">← Workshop</a>
+  <span class="status">No R2 print report · Dummy only</span>
+  <a href="#print">STEP files</a>
+</header>
+<main>
+<section class="product" aria-label="Inspect the revised Glide hinge">
+  <div class="intro">
+    <small>Pixel 11 Pro XL · Fold-flat grip</small>
+    <h1>Glide R2</h1>
+    <p>A blind pocket and a separate keeper trap the steel pin inside the swivel. The ring still slides 3.6 mm and folds freely.</p>
+  </div>
+  <div class="stage">
+    <div class="scene">
+      <canvas hidden tabindex="0" aria-label="Turn the model with the arrow keys or by dragging."></canvas>
+      <img id="poster" alt="The flat R2 hoop and red keeper in the original case" src="../images/three/glide-r2.webp">
+      <div id="pin" hidden></div>
+      <div class="tools" id="tools" hidden>
+        <button id="minus" aria-label="Zoom out">−</button>
+        <button id="plus" aria-label="Zoom in">+</button>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+    <div class="under">
+      <span id="hint">Glide R2 · Folded</span>
+      <button id="share" hidden>Copy for chat</button>
+    </div>
+    <p id="message" role="status"></p>
+    <input hidden id="manual" readonly aria-label="View link for chat">
+  </div>
+  <div class="guide">
+    <div id="useTools">
+      <a data-assembly href="pixel-glide-r2-c7558ab188c4.html#play=all&amp;start=trial-hoop">Trial assembly</a>
+      <a href="pixel-glide-r2-c7558ab188c4.html#play=all">Play all · Case</a>
+    </div>
+    <nav aria-label="Grip motion and checks" hidden>
+      <a href="#lift">Lift</a><a href="#turn">Turn</a><a href="#close">Close</a>
+      <a href="#walk">Pin drift</a><a href="#fit">Keeper</a><a href="#mount">Disc</a>
+    </nav>
+    <div id="controls" hidden>
+      <div class="readout">
+        <label for="move"><span id="action">Lift</span><output id="position" for="move"></output></label>
+        <input type="range" id="move" min="0" max="110" value="0">
+        <div id="ticks"></div>
+      </div>
+      <div class="actions">
+        <button id="detail" aria-pressed="false">Closer</button>
+        <label><input type="checkbox" id="colour"> One colour</label>
+      </div>
+      <p id="cue"></p>
+      <div id="sections">
+        <figure>
+          <figcaption id="axisCaption">Along the axle · Blind end at left</figcaption>
+          <svg id="axis" viewBox="-23 -9 46 10" role="img" aria-label="Steel dowel trapped between carrier and keeper"></svg>
+        </figure>
+        <figure>
+          <figcaption id="postCaption">Through the right cheek · Both keeper heads</figcaption>
+          <svg id="posts" viewBox="-14 -7 27 8" role="img" aria-label="The steel pin slides between the stationary keeper posts"></svg>
+        </figure>
+        <p id="hardware"><b>Orange pin</b> · Teal carrier · <b>Red PETG keeper</b></p>
+      </div>
+    </div>
+    <div class="guide-links">
+      <a href="pixel-glide-r2-c7558ab188c4.html#view=trial-keeper&amp;sample=20">Inspect step</a>
+      <a href="#examples">Finger approach</a>
+      <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/notes/glide_r2.md">Load calculations</a>
+    </div>
+    <p class="note">Prescribed movement. The model omits hand forces, heat and wear. The original shell still needs a retention fix.</p>
+  </div>
+</section>
+<section id="examples">
+  <h2>Hook from the USB end</h2>
+  <p>These are the earlier right-hand positions checked against R2. Keep the dummy supported. A high or sideways start can miss.</p>
+  <div class="sequence">
+    <figure><a href="#lift&amp;detail=1"><img src="../images/three/r2-touch.webp" alt="The fingertip comes in low at the rounded edge"></a><figcaption><b>Find the lip.</b> Slide low along the well and meet the outside edge.</figcaption></figure>
+    <figure><a href="#lift&amp;at=17&amp;detail=1"><img src="../images/three/r2-lift.webp" alt="The fingertip follows the lifting edge as the pin slides"></a><figcaption><b>Lift.</b> Push towards the camera until both heels rise. Curl under the rim.</figcaption></figure>
+    <figure><a href="#turn"><img src="../images/three/r2-brace.webp" alt="Two fingers bracing beside the middle finger"></a><figcaption><b>Brace.</b> Use the neighbouring fingers and take both edges. Keep supporting the dummy.</figcaption></figure>
+  </div>
+  <p><a href="pixel-three.html#pickup&amp;v=glide&amp;path=pull">Original hand study</a> · <a href="pixel-three.html#compare">Compare the earlier grips</a>. Those views show the old filament axle. Keep them unloaded.</p>
+</section>
+<section id="print">
+  <h2>Try the hinge on a dummy</h2>
+  <p><strong>Keep real phones out.</strong> The old Glide pin was rejected. R2 needs a smooth 2 × 40 mm stainless dowel and a controlled flat staking tip. Both posts must be formed off the case with the hoop flat.</p>
+  <div id="jobs">
+    <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/glide_r2_trial.step">Trial · 6 parts · 34.74 g STEP</a>
+    <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/glide_r2_hinge.step">Hinge · 3 parts · 8.98 g STEP</a>
+    <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/glide_r2_grip.step">Grip · 5 parts · 14.01 g STEP</a>
+  </div>
+  <p>QIDI Q2C estimates for PETG at 0.20 mm, four walls, solid fill. The unsupported slot roofs need a physical check. Keep the plate together and preserve its orientation. Reuse an undamaged original trial frame, rest and shield with the hinge set.</p>
+  <p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/README.md#glide-r2">Assembly and dummy test</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/notes/glide_r2.md#q2c-paths">Slicer evidence</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/README.md#glide-print-feedback--2026-12-30">Original report</a></p>
+</section>
+</main>
+<footer><a href="../">← Workshop</a><a href="../objects/myosim-license.txt">MyoSim licence</a><a href="../objects/webxr-license.txt">WebXR licence</a></footer>
+</body>
+</html>

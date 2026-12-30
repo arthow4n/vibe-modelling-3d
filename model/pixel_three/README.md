@@ -1,27 +1,195 @@
 # Three pocket grips for the Pixel 11 Pro XL
 
-Can you pick up the phone without looking? Slide a middle finger along
-the back from the USB end. Each grip turns freely and folds flat, but
-the first push opens it a different way.
+## Glide R2
 
-**Do not rely on the current Glide ring to carry the phone.** An assembled
-Glide print was reported on 30 December: the parts fit too loosely, and the
-filament axle was judged unsuitable for a load-bearing ring. See the
-[print report](#glide-print-feedback--2026-12-30). The similar pin designs
-in Bow and Span remain untested, not proven safe. The designs below are
-retained for comparison while the axle and retention are reconsidered.
+**Use a dummy only.** The owner [rejected the original filament axle](#glide-print-feedback--2026-12-30).
+R2 traps a smooth **2 × 40 mm steel pin** inside the swivel. A blind pocket
+stops it on the left. A keyed PETG insert closes the right. The pin can
+still slide 3.6 mm to lift the hoop. Fold it flat for a 2.7 mm projection
+above the case back.
 
-- **Glide alone** · [Trial STEP](glide_trial.step) ·
-  [Play the trial assembly](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html#play=all&start=trial-hoop) ·
-  34.74 g of PETG, about an hour. Cut a 42 mm filament pin.
-- **All three on one plate** · [Comparison STEP](compare.step) ·
-  [Parts and settings](#start-with-one-plate) · 91.55 g, about 2 h 48 min.
+There is **no R2 print or strength result**. Loose case parts are a separate
+unresolved problem. Keep the phone out, even if the new hinge works. Bow
+and Span still use filament axles. Neither has a reported failure or a
+basis for carrying a phone.
 
-These are [Q2C slicer estimates](notes/build.md). Use a dummy in the rigid frames.
-**Dry fit the bare Glide carrier** before threading the pin.
-[Check the two corners](#glide-fit) if it catches.
+[Watch R2 in use](https://arthow4n.github.io/vibe-modelling-3d/reviews/glide-r2.html#lift&play=use) ·
+[Compare pin drift](https://arthow4n.github.io/vibe-modelling-3d/reviews/glide-r2.html#walk) ·
+[Play the rigid trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-r2-c7558ab188c4.html#play=all&start=trial-hoop) ·
+[Inspect the keeper step](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-r2-c7558ab188c4.html#view=trial-keeper&sample=20) ·
+[Load calculations](notes/glide_r2.md) · [Dummy test](#test-r2-over-padding)
 
-[Other single trials and cases](#individual-jobs) · [Play the assemblies](#play-the-assembly) · [Written instructions](#assemble-the-three-samples)
+Start with the **[six-part trial STEP](glide_r2_trial.step)** for a rigid
+dummy frame and the complete hinge. The three-part hinge saves plastic
+if you already have the original frame, rest and shield.
+
+| R2 job | Print status | Matching files | QIDI Q2C estimate and purpose |
+| --- | --- | --- | --- |
+| **Rigid trial** | Unknown | [Trial STEP](glide_r2_trial.step) · [Source](glide_r2_trial.py) | **34.74 g · 1 h 04 min**. All six PETG parts. Start here for a backed test. |
+| Hinge only | Unknown | [Hinge STEP](glide_r2_hinge.step) · [Source](glide_r2_hinge.py) | **8.98 g · 21 min**. Carrier, hoop and keeper. Reuse an undamaged original two-dot frame, rest and shield. |
+| Grip | Unknown | [Grip STEP](glide_r2_grip.step) · [Source](glide_r2_grip.py) | **14.01 g · 31 min**. Hinge plus rest and shield. Supply your own original trial frame. |
+| Complete R2 in the original shell | Unknown | [Assembled STEP](glide_r2_assembled.step) · [Source](glide_r2_assembled.py) | **Inspect only.** Includes the metal pin and finished heads. The [shell job](glide_case.step) is unchanged. No new case fit claim. |
+
+Choose **one** print job. The hardware is separate. Replace all three
+hinge parts together. The old hoop, carrier and 42 mm pin do not belong
+in R2. [Play all case steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-r2-c7558ab188c4.html#play=all)
+to inspect the existing interface. The guard and brake pads need flex.
+
+![An unbacked R1 pin moved 5 mm right leaves the left cheek. The R2 pin stops after 0.25 mm. A side section shows the two headed posts.](notes/r2_sections.svg)
+
+The drawing compares the loose swivels at the same scale. Orange is the
+pin. The upper view shows a possible escape path in CAD. The owner did
+not report the pin sliding out.
+
+### Before printing
+
+- Have **one straight, smooth solid 304 stainless pin** ready. Check
+  diameter **1.99–2.01 mm** along the length and finished length
+  **39.95–40.05 mm** including both ends. Use a straight measured dowel
+  or cut rod finished square and deburred. Keep each end break within
+  0.35 mm along the shaft. Check for roll, burrs, grooves and raised cut
+  edges. Reject bent, threaded or unknown stock. [Hardware examples and limits](notes/glide_r2.md#why-this-joint).
+- The keeper needs **two heat-formed heads**. Have a temperature-controlled
+  staking tool with a small flat tip, a stable perpendicular guide, depth
+  stop and a flat backing fixture. If you cannot form repeatable heads,
+  limit the test to a hand-held dry fit. Never load a loose keeper.
+  For practice, isolate the upright keeper from a second copy of the
+  hinge STEP. Preserve its orientation and inspect that new slice
+  separately. The estimates above apply to the supplied groups only.
+- Keep the supplied STEP as one multipart object in millimetres. Centre
+  the group without changing the layout. Leave the broad flange down,
+  the hoop's flat face down and the small keeper posts up. Use dry PETG,
+  Q2C 0.4 mm nozzle, 0.20 mm layers, four walls, 100% infill, by layer,
+  no brim or supports. The checked profile uses 245 °C then 250 °C
+  and an 80 °C bed. Follow the filament maker's limits.
+  [Review the slot bridges, small posts and actual Orca paths](notes/glide_r2.md#q2c-paths).
+
+### Assemble R2 off the case
+
+| [Insert the pin](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-r2-c7558ab188c4.html#view=trial-pin&sample=15) | [Close from behind](https://arthow4n.github.io/vibe-modelling-3d/reviews/glide-r2.html#fit&at=2) | [Fold flat before forming](https://arthow4n.github.io/vibe-modelling-3d/reviews/glide-r2.html#fit&at=4) |
+| --- | --- | --- |
+| ![Orange dowel entering the right cheek with the hoop upright](../../docs/images/three/r2-pin.webp) | ![Red keeper entering from the underside of the carrier](../../docs/images/three/r2-stop.webp) | ![Purple clearance gauge over one red head with the hoop folded](../../docs/images/three/r2-heads.webp) |
+
+1. **Check the channels.** Clear loose strings. Reject split or sagging
+   slot roofs, bent posts or a lifted flange. Check the carrier in the
+   empty frame. The old overhanging pad corners are already trimmed in
+   R2. Never file the stop, bearing, ramps or flange to make them fit.
+   Pass the pin through the hoop alone. Try both ends of the carrier
+   slots without the hoop. The pin must slide and turn freely.
+2. **Check capture before closing the bearing.** With just the pin in
+   the carrier, insert the keeper from behind and hold it flush in its
+   seat. Leave the centre of the pin exposed. Nudge it left and right
+   at both ends of the slot. Look for two distinct stops and a little
+   end play, nominally 0.50 mm total with the keeper fixed. Neither end
+   should leave a cheek. Stop for binding, a loose stop or a lifting
+   keeper. Remove the keeper and pin.
+3. **Fit the hoop.** Face the ramps towards you. Rest the flange on a
+   flat support. Lower the hoop upright with the bore at the near end
+   of both slots. Feed the pin from the **right** to the blind left
+   pocket. It must clear the keeper socket. Support the flange over a
+   gap. Push both straight posts through from the back. Seat the wide
+   ears. Hold the keeper in place and try several slow open, slide,
+   close and return strokes. Check that the heels rise together.
+   Withdraw the keeper from behind if anything catches.
+4. **Practise before staking.** Use a spare keeper on a heat-safe fixture
+   with the same support and post projection. Support the installed key
+   against a flat anvil under its ears. Its base sits **0.15 mm inside**
+   the back face, so pack that recess without lifting the flange. The
+   1.4 mm posts should project about **1.54 mm above the floors** of the
+   two 2.70 mm recesses. Stop if the posts do not seat equally.
+5. **Fold the hoop all the way down.** A wider tool shank can hit an
+   upright hoop. Off the case, on a ventilated bench, follow the tool's
+   heat and burn precautions. Use no flame. Centre both posts in their
+   recesses. Check the flat **2.45 mm** tip cold over each recess.
+   The [tool envelope](notes/glide_r2.md#assembly-and-motion) leaves only
+   0.125 mm radial room. Stop if the tool touches the wall. Soften just
+   the projecting PETG. Press straight down to form a head about
+   **2.34 mm across and 0.55 mm high**. Keep the key backed until
+   cool. Repeat for the second post. Temperature, force and dwell need
+   practice on this print.
+6. **Check cold.** Look closely at both heads. Aim for round, centred
+   discs **2.34 mm across and 0.23 mm below the face**, bearing on
+   both sides of each post. The two tiny inward-facing corners of each
+   hole may still show. A [tall, narrow head](notes/glide_r2.md#axial-retention)
+   can sit below the face and miss most of the seat. Reject that, a split,
+   a thin crescent, a loose key, distortion or a proud head.
+   Check the motion again. Raise the hoop, pass the swivel through
+   the two-dot frame from the dotted side and seat the flange. The hoop
+   folds towards the large well. Seat the oblong rest in the small opening,
+   wide foot inside. Fit the flat shield and its shaped apron from behind.
+
+![Look down on each head and check its height. Gold shows contact with the carrier. Reject a tall, narrow head even if it is recessed.](notes/r2_heads.svg)
+
+For release, support the dummy and take the weight with your hand. Slide
+your finger out. Guide the heels down the ramps towards USB and check
+with a straightedge that the rim lies flat. To remove the whole module,
+back it with your hand, remove the dummy, shield and rest, then push the
+raised grip out towards the inside. Keep it together. Both heads are
+permanent. Retire a damaged hinge. Do not drive the pin through a stop.
+
+### Test R2 over padding
+
+These are proposed screening steps for one build. Stop at the first
+change. A pass cannot qualify the grip for carrying or arresting a fall.
+
+1. **Record a baseline.** Photograph both heads, the back of the key,
+   slot roofs, heels and flange beside a scale. Mark the key-to-carrier
+   seam. Record the stock size, print job, material, settings, ease of
+   travel and any side play. Over a tray, turn the loose module each way
+   and check that the keeper stays seated without the shield.
+2. **Fit a rigid dummy.** Use a smooth board about **81 × 167 × 10 mm**.
+   Start the frame 4 mm above the USB end. Fill that gap with 3.4 mm of
+   card and tape the join smooth. Keep the back flat on the shield. For
+   a load check mechanically secure the frame edges to the board, clear
+   of the swivel and the full flange. Tape alone is for handling trials.
+   Secure ballast to make the **entire moving assembly 300 g**, including
+   clamps. Weigh it. Put thick padding just below it and add an independent
+   slack catch to the board so it can move only a few millimetres.
+3. **Exercise the motion.** Keep the dummy supported. Make 50 slow
+   lift, turn, return and fold cycles. Then try ten blind starts with
+   one hand from USB, including slightly off-centre strokes. Slide low,
+   catch the outer edge, then curl under. Take both sides of the dummy
+   before lifting. Record misses, pinches, one heel moving first or the
+   swivel turning instead. Stop before levering a jam. Try the flat
+   56 mm disc at several turns as a seating gauge only.
+4. **Test the joint separately.** Keep fingers and faces clear. Put a
+   soft wide webbing loop around the middle of the upright hoop. With
+   a force scale, pull slowly perpendicular to the back, letting the
+   hinge align. Raise the dummy just clear of its support for 10 seconds
+   at about **2.94 N**. Lower it gently. Repeat five times. Try the
+   strap a little off centre on both sides at the same load. Watch the
+   hoop, flange and fixture separately. No drops, swinging or shock.
+5. **Inspect and repeat.** If unchanged, work up to 500 unloaded cycles
+   and 100 gentle centred 300 g pickups in batches. Check after each 25
+   pickups. Unmount and inspect the free module as well.
+6. **With a controlled fixture only**, restrain the board on the padded
+   bench. Pull slowly to **3 N** with the scale, first straight out,
+   then about 15° towards each pin end in turn. That gives about 0.78 N
+   sideways at the hoop. Let it align freely. Watch for rocking, a
+   lifting key or a cheek opening. This checks skew handling. It cannot
+   isolate the force on the hidden pin. If unchanged, pull straight out
+   again at **3, 6, then 9 N**, 10 seconds each. Lower to zero and
+   inspect between pulls. Do not add 9 N to the hanging weight. Recheck
+   play, return and the witness marks after a day.
+7. **Stop and retire** for whitening, cracking, wear dust, any change
+   in key seating or end restraint, bent metal, a raised edge, added
+   play or drag, or any opening of the fixture. Record the first load,
+   direction and cycle where it happened. Distinguish frame lift from
+   a pin or bearing change. A hidden pin cannot be cleared by a visual
+   check alone. A rigid frame cannot establish flexible case retention.
+
+Keep metal away from wireless charging. **Remove the entire case and
+grip before charging wirelessly.** [Limits and sources](notes/glide_r2.md#handling-and-accessories).
+
+## Earlier three-grip comparison
+
+**Archive only. Keep the filament joints unloaded.** The following
+comparison, files and assembly order describe the earlier parts. The
+[printed Glide report](#glide-print-feedback--2026-12-30) supersedes the
+old advice. Use [Glide R2](#glide-r2) for the current bench test.
+
+<details>
+<summary>Original pickups, filament axles, sample layout and case files</summary>
 
 ## Which grip to try
 
@@ -302,6 +470,8 @@ dummy for repeated pulls, twisting and wear. Stop at whitening, cracks,
 pin migration, a lifting rim or loose feet. Soft shell retention, drag,
 button feel, magnetic hold, charging and heat still need physical checks.
 
+</details>
+
 ## Glide print feedback · 2026-12-30
 
 The owner reported printing Glide and reviewing its assembly instructions.
@@ -330,6 +500,17 @@ requirement. Use a weighted dummy over a cushion for any future load
 trial. Do not repeat this print unchanged.
 
 ## Credits and checks
+
+[Glide R2 geometry](steel.py) · [Assembly guide](glide_r2_guide.py) ·
+[Design, research and checks](notes/glide_r2.md) · [Q2C records](notes/glide_r2_beds.json)
+
+The R2 joint and checks were developed in OpenAI Codex Cloud with GPT-6
+by OpenAI. Reasoning effort is unavailable. The owner supplied the print
+feedback and PETG preference. The grip keeps the earlier folding path,
+hand study, reference phone and case. The hardware references in the
+design notes supplied dimensions and examples, no imported parts.
+
+### Earlier comparison
 
 [Parametric assembly](assembly.py) · [Combined CAD](compare.py) · [Case](casework.py) · [Hoops](hoops.py) · [Arch](arch.py) · [Build and evidence](notes/build.md)
 

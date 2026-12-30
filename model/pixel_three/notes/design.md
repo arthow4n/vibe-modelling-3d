@@ -1,13 +1,17 @@
 # How the three grips compare
 
+**Original comparison.** The [Glide print report](../README.md#glide-print-feedback--2026-12-30)
+rejects its filament axle. Keep the old joints unloaded. Use the
+[Glide R2 bench guide](../README.md#glide-r2) and [steel-pin evidence](glide_r2.md).
+
 [Print and assemble](../README.md) · [Q2C evidence](build.md) · [First contact with the broad plate](start.md)
 
-Try **Glide** first on the dummy. Forward pressure has a useful way to
+The earlier comparison favoured Glide on a dummy. Forward pressure has a useful way to
 raise the loop even before the finger can get under it. A flat disc has
 support independent of the slider. Two real questions could reverse
 that choice. Does the pin bind when pushed off centre? And how often
 does the finger find the wrong side? Bow makes a much simpler comparison.
-Span can open from either end. All four designs below still need a print.
+Span can open from either end. The table below predates the Glide print report.
 
 ![From left to right, the existing plate, Bow, Glide and Span folded and part open. The four models share a scale within each row.](../backs.webp)
 

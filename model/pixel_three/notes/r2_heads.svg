@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="575" viewBox="0 0 800 575">
+<title>Glide R2 · Check the spread of each cooled head</title>
+<desc>Equal-volume flat heads drawn at the same scale. In the top view gold is the contact between the head and the carrier. Only the left example has the intended spread. In the section below, both examples are recessed.</desc>
+<defs>
+  <!-- Local coordinates in mm, through the centre of one post. -->
+  <path id="hole" d="M-.88 0A.88 .88 0 0 1 .88 0V.88H-.88Z"/>
+  <clipPath id="opening"><use href="#hole"/></clipPath>
+  <g id="pocket">
+    <circle r="1.55" fill="#22716d"/>
+    <circle r="1.35" fill="#c6dfd8"/>
+    <use href="#hole" fill="#19313a"/>
+  </g>
+  <g id="section">
+    <path d="M-1.72 -.78H-1.35V0H-.88V.62H-1.72ZM1.72 -.78H1.35V0H.88V.62H1.72Z" fill="#22716d"/>
+    <path d="M-1.35 -.78H1.35" stroke="#476861" stroke-width=".017" stroke-dasharray=".07 .04"/>
+    <path d="M-.7 0H.7V.62H-.7Z" fill="#b73655"/>
+  </g>
+</defs>
+<rect width="800" height="575" rx="14" fill="#f3f6f3"/>
+<path d="M400 24V508" stroke="#bbc9c6"/>
+<g fill="#172e35" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="23">
+  <g font-weight="bold">
+    <text x="200" y="40" fill="#155749">Target · 2.34 mm</text>
+    <text x="600" y="40" fill="#98213d">Reject · 2.00 mm</text>
+  </g>
+  <g transform="translate(200 176) scale(74)">
+    <use href="#pocket"/>
+    <circle r="1.17" fill="#f5b039"/>
+    <circle r="1.17" clip-path="url(#opening)" fill="#b73655"/>
+  </g>
+  <g transform="translate(600 176) scale(74)">
+    <use href="#pocket"/>
+    <circle r="1.001928" fill="#f5b039"/>
+    <circle r="1.001928" clip-path="url(#opening)" fill="#b73655"/>
+  </g>
+  <text x="200" y="326">0.55 mm high</text>
+  <text x="600" y="326">0.75 mm high</text>
+  <g transform="translate(200 408) scale(74)">
+    <use href="#section"/>
+    <rect x="-1.17" y="-.55" width="2.34" height=".55" fill="#b73655"/>
+    <path d="M-1.17 0H-.88M.88 0H1.17" stroke="#f5b039" stroke-width=".07"/>
+  </g>
+  <g transform="translate(600 408) scale(74)">
+    <use href="#section"/>
+    <rect x="-1.001928" y="-.75" width="2.003856" height=".75" fill="#b73655"/>
+    <path d="M-1.001928 0H-.88M.88 0H1.001928" stroke="#f5b039" stroke-width=".07"/>
+  </g>
+  <text x="200" y="494">0.23 mm below face</text>
+  <text x="600" y="494">0.03 mm below face</text>
+  <rect x="90" y="533" width="20" height="20" rx="4" fill="#f5b039"/>
+  <text x="425" y="550">Gold shows where the head rests on the carrier.</text>
+</g>
+</svg>

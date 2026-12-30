@@ -1,6 +1,6 @@
 """Loose PETG parts to the backed trial or complete TPU shell, in rear-glass coordinates.
 
-Run the evaluator on bow_guide.py, glide_guide.py or span_guide.py. These are
+Run the evaluator on glide_r2_guide.py or a legacy *_guide.py. These are
 inspection assemblies only. No phone, mounting tape, hands or forming tool.
 """
 from dataclasses import replace
@@ -10,11 +10,11 @@ import cadquery as cq
 
 from assembly_geometry import Configuration, Join, Move, PairRequirement
 from cad_inspection import AssemblyStep, Camera, View, assembly_inspections
-from model.pixel_three import arch, assembly, beds, casework as c
+from model.pixel_three import arch, assembly, beds, casework as c, steel
 
 NO_CLASH = PairRequirement('Allow contact but no solid interference', max_overlap_mm3=1e-5)
 PIN_FIT = PairRequirement('Clear a straight 1.75 mm pin', min_gap_mm=.18)
-COLORS = dict(hub='#347875', ring='#ee9e36', axle='#b22e5e', inner='#dda536', inner_l='#dda536',
+COLORS = dict(hub='#347875', ring='#ee9e36', axle='#b22e5e', keeper='#7a51ae', inner='#dda536', inner_l='#dda536',
               outer='#8c73b7', outer_l='#8c73b7', roller='#ef7644', frame='#415a78',
               shell='#415a78', guard='#efac46', shield='#7cbaba', rest='#e68d4a', dummy='#c4b8a7')
 
@@ -27,7 +27,8 @@ def kit(parts, name):
 
 
 def view(parts, direction, up=(0, 0, 1)):
-    return View(Camera(direction, up=up), colors=tuple((key, COLORS[key]) for key in parts))
+    colors = dict(COLORS, ring='#c3dba7', axle='#da7c30', keeper='#b83860') if 'keeper' in parts else COLORS
+    return View(Camera(direction, up=up), colors=tuple((key, colors[key]) for key in parts))
 
 
 def hoops(parts, model):
@@ -48,6 +49,28 @@ def hoops(parts, model):
             'Keep the pin centred and the hoop upright until the frame or case captures the ends.',
             cues=('Feed 42 mm of straight 1.75 mm PETG through both cheeks and the hoop. Centre the ends.',),
             fade='fixed'))
+
+
+def glide_r2(parts):
+    """Keep the loop at the near end. Insert the pin before closing its only exit."""
+    entry = dict(parts, keeper=c.on_phone(c.TRACK, steel.gate(tool=False, formed=False)))
+    raw = Configuration.explicit(kit(entry, 'unstaked'), name='unformed_posts')
+    return dict(
+        hoop=AssemblyStep(Join('ring', 'hub', (Move((0, 0, -17), 14),)),
+            view(parts, (.54, -1, .63)), 'Stand the R2 hoop upright',
+            'Keep phones away. Rest the flange on the bench, ramps towards you. Align the bore with the near end of the slots.',
+            cues=('Face the ramps. Lower the upright loop at the near end of both slots.',)),
+        pin=AssemblyStep(Join('axle', 'hub', (Move((-54, 0, 0), 27),),
+                             PairRequirement('Straight 2 mm dowel', min_gap_mm=.15)),
+            view(parts, (.25, -1, .53)), 'Insert the smooth steel pin',
+            'Feed a deburred 2 × 40 mm stainless dowel from the open right cheek into the blind left pocket. Never force it.',
+            cues=('Feed the 2 × 40 mm stainless dowel from the right. Leave the keeper socket clear.',), fade='fixed'),
+        keeper=AssemblyStep(Join('keeper', 'hub', (Move((0, 0, 14), 28),)),
+            view(parts, (1, .40, -.68), up=(0, 1, 0)), 'Close the right end from behind',
+            'Support the flange over a gap. Push both straight posts through from the back. Hold the keeper and dry cycle first.',
+            cues=('Push the keeper in from behind, posts first. Hold it seated for a dry run.',),
+            fade='fixed', as_inserted=raw,
+            forming='Off the case, support the key. Fold flat before heat staking. Recess both heads. Cool and raise again. Tool and folds omitted.'))
 
 
 def one_head():
@@ -109,10 +132,11 @@ def dressed(hub):
 
 def guide(model, parts, *, trial, other_hub=None):
     span = model == 'span'
+    revised = model == 'glide_r2'
     target = 'frame' if trial else 'shell'
     back = view(parts, (.45, .72, -1), up=(0, 1, 0))
     outside = view(parts, (.52, -.65, 1), up=(0, 1, 0))
-    steps = tunnel(parts) if span else hoops(parts, model)
+    steps = tunnel(parts) if span else glide_r2(parts) if revised else hoops(parts, model)
     if not trial:
         # Roll about the outer end of the capture bead. Both the screen
         # return and the camera window still need to deform in this model.
@@ -125,6 +149,8 @@ def guide(model, parts, *, trial, other_hub=None):
     face = 'dotted side' if trial else 'inside'
     pads = '' if trial or span else ' Three brake pads need 0.10 mm of give. Stop if the swivel binds.'
     orient = 'Wide pair towards USB.' if span else 'Hoop upright, pin centred. Aim the fold towards the large well.'
+    if revised:
+        orient = 'Check both cold heads. Raise the hoop and aim the fold towards the large well.'
     feed = f'From the {face}, pass the raised grip through the opening. Leave room underneath.'
     snag = 'The fixed pad corners catch. Check the overhangs.' if model == 'glide' else ''
     prep = 'Dry fit first. If it catches, file only the two thin corners of the fixed pad flush with the round boss.'
@@ -138,7 +164,7 @@ def guide(model, parts, *, trial, other_hub=None):
         ' '.join(filter(None, (orient, feed, snag, 'Seat the flange in the recess.')))+pads,
         cues=(orient + ' ' + feed, (snag or 'Seat the wide flange in the recess.') + pads),
         fit_note=(snag+pads).strip(), fade='fixed')
-    if model == 'glide':
+    if model == 'glide' or revised:
         steps['rest'] = AssemblyStep(Join('rest', target, (Move((0, 0, 23), 12),)), back,
             'Add the oblong rest', 'Use the smaller opening towards the camera. Seat the wide foot on the inside.')
     steps['shield'] = AssemblyStep(Join('shield', target, (Move((0, 0, 21), 14),)), back,
@@ -153,12 +179,18 @@ def guide(model, parts, *, trial, other_hub=None):
         steps = {'trial-'+key: step for key, step in steps.items()}
     job = 'trial' if trial else 'case'
     test = dict(bow='Check the hoop swings past upright.', glide='Check that both heels climb and the pin slides back.',
+                glide_r2='Hold the dummy. Lift the loop, then guide it towards USB to fold flat. Stop if the keeper moves.',
                 span='Check the sleeve turns and both pairs of feet slide.')[model]
     assumptions = ('Unprinted. Clear strings and test the bores with scrap first. ' +
         ('Tape and card omitted. The rigid frame has no brake pads.' if trial else
          'TPU flex is untested. Support the inserts and try a dummy before fitting any phone.') +
         (' Forming and heat are untested. Support the feet until backed.' if span else pads))
     overview = 'PETG frame and grip. Use a rigid dummy only.' if trial else 'PETG grip and TPU case. Keep the phone out.'
+    if revised:
+        overview = 'Glide R2 · PETG and a 2 × 40 mm stainless pin. Dummy only.'
+        assumptions = ('Unprinted. No strength or heat test. Read the R2 bench guide before forming. ' +
+                       ('Tape and packing omitted. No brake pads on the frame.' if trial else
+                        'The TPU must flex. Case retention remains unresolved.' + pads))
     if model == 'glide':
         assumptions += (' Trial playback shows dressed corners.' if trial else ' Case playback shows the original corners.')+' '+prep
         if trial:
@@ -167,10 +199,11 @@ def guide(model, parts, *, trial, other_hub=None):
     def inspect(items, plan, compare=None):
         name = model+'_'+job
         config = Configuration.explicit(kit(items, name), name=name)
-        return assembly_inspections(config, plan, title=f'{model.title()} {job} · Pixel 11 Pro XL',
+        title = 'Glide R2' if revised else model.title()
+        return assembly_inspections(config, plan, title=f'{title} {job} · Pixel 11 Pro XL',
             overview=overview, assumptions=assumptions, requirement=NO_CLASH, trial_of=compare,
             finish_camera=outside.camera, finish_note=test +
-            (' Test over a cushion. No real phone.' if trial else ' Support the shield. Try a dummy first.'))
+            (' Test over a cushion. No real phone.' if trial or revised else ' Support the shield. Try a dummy first.'))
 
     checks = inspect(parts, steps)
     if not trial:
@@ -189,15 +222,19 @@ def guide(model, parts, *, trial, other_hub=None):
 
 
 def build(model):
-    seat = beds.SEATS[model]
-    grip = assembly.pose(model, assembly.swivel(model), fold=90, slide=0, usb=arch.SHIFT, camera=arch.SHIFT)
-    case = {**grip, **assembly.case(model)}
+    original = 'glide' if model == 'glide_r2' else model
+    seat = beds.SEATS[original]
+    if model == 'glide_r2':
+        grip = steel.pose(steel.swivel(), fold=90, slide=0)
+    else:
+        grip = assembly.pose(model, assembly.swivel(model), fold=90, slide=0, usb=arch.SHIFT, camera=arch.SHIFT)
+    case = {**grip, **assembly.case(original)}
     trial = dict(grip, frame=c.on_phone(seat, c.installed(c.frame(seat, trial=True))),
                  shield=case['shield'], dummy=c.rounded(81, -83.5, 83.5, -10, 0, 12))
     if seat.rest:
         trial['rest'] = case['rest']
     if model == 'glide':
         trial['hub'] = dressed(grip['hub'])
-    case_checks = guide(model, case, trial=False, other_hub=trial['hub'] if seat.rest else None)
-    trial_checks = guide(model, trial, trial=True, other_hub=case['hub'] if seat.rest else None)
+    case_checks = guide(model, case, trial=False, other_hub=trial['hub'] if model=='glide' else None)
+    trial_checks = guide(model, trial, trial=True, other_hub=case['hub'] if model=='glide' else None)
     return kit(case, model+'_case'), {**case_checks, **trial_checks}

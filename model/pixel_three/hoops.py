@@ -97,7 +97,7 @@ def profile(model, lo, hi):
             .close().extrude(hi-lo))
 
 
-def band(model):
+def band_blank(model):
     h = model.hinge
     blank = c.block(-OUTER, OUTER, h-model.length, h+4, 0, model.top)
     blank = blank.edges("|Z").filter(lambda e: e.Center().y<h).fillet(11.6)
@@ -123,7 +123,11 @@ def band(model):
     obj = obj.edges("|X").filter(lambda e: abs(e.Center().z-(HEIGHT-2.04))<.01
                                  and abs(e.Center().y-h+1.42)<.01).fillet(.36)
     obj = obj.faces(">Z").edges().fillet(.38)
-    return obj.cut(c.bore(h, HEIGHT, upside_down=True))
+    return obj
+
+
+def band(model):
+    return band_blank(model).cut(c.bore(model.hinge, HEIGHT, upside_down=True))
 
 
 def ramps(model):
@@ -144,7 +148,7 @@ def slot(model):
     return groove.union(c.block(-27,27,h,k,HEIGHT-r,HEIGHT+r))
 
 
-def hub(model):
+def hub_blank(model, *, play):
     land = SEAT.land
     top = model.top if model.slide else c.BACK
     solid = c.flange(SEAT).union(c.disc(land, c.FILM+.6, top))
@@ -152,11 +156,16 @@ def hub(model):
         # Only the two cheeks stand proud. The long bearing is in the bow.
         pillar = c.block(-24,24,model.hinge-2.11,model.hinge+3.1,c.BACK-.5,5.52)
         solid = solid.union(pillar.intersect(c.disc(land, 2, 6)))
-    x = OUTER+PLAY
+    x = OUTER+play
     h = model.hinge
     front = h-(11.5 if model.slide else 2.91)
     rear = h+model.slide+(5.2 if model.slide else 6.3)
     well = c.block(-x,x,front,rear,FLOOR,10).edges("|Z").fillet(.33)
+    if play < PLAY:
+        # Narrow only the loaded cheeks. The two USB-end corners run
+        # into the thrust surface and must keep the original outline.
+        x = OUTER+PLAY
+        well = well.union(c.block(-x,x,front,h-6,FLOOR,10).edges("|Z").fillet(.33))
     solid = solid.cut(well)
     if model.slide:
         # Under the outer legs, leave two small closing lands.
@@ -169,17 +178,18 @@ def hub(model):
         crest = crest.edges("|X").filter(lambda e: 0.1>abs(e.Center().z-top)
                                         and e.Center().y<-9).fillet(3.2)
         solid = solid.union(ramps(model)).union(crest)
-        tool = slot(model)
-    else:
-        tool = c.bore(h, HEIGHT, upside_down=False)
-    if model.slide:
         # Keep the shoulder over the slots. Thin the crown towards the rear.
         slope = (cq.Workplane("YZ",origin=(-24,0,0))
               .polyline([(11.8,top),(19.8,3.54),(24,3.54),(24,8),(11.8,8)])
               .close().extrude(48))
         slope = slope.edges("|X").filter(lambda e: abs(e.Center().y-19.8)<.01).fillet(3)
         solid = solid.cut(slope)
-    return solid.edges(">Z").chamfer(.31).cut(tool)
+    return solid.edges(">Z").chamfer(.31)
+
+
+def hub(model):
+    tool = slot(model) if model.slide else c.bore(model.hinge, HEIGHT, upside_down=False)
+    return hub_blank(model, play=PLAY).cut(tool)
 
 
 def print_band(model):

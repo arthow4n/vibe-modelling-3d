@@ -40,7 +40,24 @@ function pocketGrip(v,data) {
     action('hold','Turn for a photo',{page:'hold',v,path:'right',look:'rear'},0,[
       [20,6,'Start again in a reading grip. Turn the swivel through 32°. The model omits the change of grip and weight.']
     ])
-  ],'CAD study · No print report')
+  ],v==='glide'?'R1 archive · Rejected axle · No load':'Archive · Filament axle risk · No load')
+}
+
+function revisedGlide(){
+  return use('Pixel 11 Pro XL · Glide R2',[
+    action('lift','Hook from USB',{page:'lift',detail:1},0,[
+      [17,5,'Brace the dummy. Slide low from USB with your middle finger. Both heels should climb together.'],
+      [95,5,'Hook under the rim and lift freely. Take the edges before pulling. The hand is omitted.']
+    ]),
+    action('turn','Turn and return',{page:'turn'},0,[
+      [32,4,'Keep supporting the dummy as you turn the swivel for a photo.'],
+      [0,4,'Turn back until the free end points towards USB. Keep your fingertip clear of the joint.']
+    ]),
+    action('close','Fold flat',{page:'close',detail:1},95,[
+      [17,4,'Support the dummy. Withdraw your finger and lower the hoop gently.'],
+      [0,4,'Guide it towards USB down both ramps. Stop at a jam, a proud edge or any keeper movement.']
+    ])
+  ],'R2 motion study · Dummy only')
 }
 
 function broadPlate(last) {
@@ -236,6 +253,7 @@ export function guides(source,page,params,options=params) {
   const left=options?.get('hand')==='left'
   switch(source.id){
     case 'squirrel':return [tail()]
+    case 'glide-r2':return [revisedGlide()]
     case 'pixel-three':return [withPhotoHand(pocketGrip(params.get('v'),source.data),
       left||page==='hold'&&params.get('path')==='left',{path:'left'})]
     case 'pixel-pocket':return [withPhotoHand(broadPlate(source.last),

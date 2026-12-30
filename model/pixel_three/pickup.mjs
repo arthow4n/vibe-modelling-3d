@@ -1,4 +1,5 @@
 // Run from the repository root. --write records only checked poses.
+// --verify compares selected traces with the ones the viewer actually uses.
 // The UI selects those poses individually. It never interpolates a hand
 // through the bow or advances a mechanism on an independent animation.
 import fs from 'node:fs'
@@ -70,6 +71,10 @@ function validate(type,name,opts,density){
 }
 const args=process.argv.slice(2)
 const write=args.includes('--write')
+const file=new URL('../../docs/objects/three-reaches.json',import.meta.url)
+const saved=args.includes('--verify')?JSON.parse(fs.readFileSync(file)) : null
+if(saved)assert(!write&&!args.includes('--quick'),'verify the full-resolution replay without writing')
+const serial=data=>JSON.stringify(data,(key,x)=>typeof x==='number'?+x.toFixed(8):x)
 const picks=args.filter(k=>!k.startsWith('--'))
 const result={}
 for(const type of picks.length?[picks[0]]:types){
@@ -83,6 +88,7 @@ for(const type of picks.length?[picks[0]]:types){
         data.at/=2
         data.poses=data.poses.filter((_,i)=>!(i%2))
       }
+      if(saved)assert.deepEqual(JSON.parse(serial(data)),saved[type][name],type+' '+name+' changed in playback')
       result[type][name]=data
     }catch(e){
       console.error(type,name,e.stack)
@@ -92,6 +98,5 @@ for(const type of picks.length?[picks[0]]:types){
 }
 if(!process.exitCode&&write){
   assert(!args.includes('--quick')&&!picks.length,'write the entire checked set')
-  fs.writeFileSync(new URL('../../docs/objects/three-reaches.json',import.meta.url),
-    JSON.stringify(result,(key,x)=>typeof x==='number'?+x.toFixed(8):x)+'\n')
+  fs.writeFileSync(file,serial(result)+'\n')
 }

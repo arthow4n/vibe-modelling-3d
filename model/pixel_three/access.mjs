@@ -1,7 +1,7 @@
 // Folded bulk, flat gauges and the two estimated viewfinder crops.
 // These are geometric comparisons. No magnetic or charging model.
 import assert from 'node:assert/strict'
-import {designs} from './objects.mjs'
+import {designs,selected} from './objects.mjs'
 import {centre,joint,level,types,spanLimit} from '../../docs/objects/three-model.mjs'
 import {lenses,frame} from '../../docs/objects/pixel-lens.mjs'
 import {crown,gauges,inside,land,seats,standoff,support} from '../../docs/objects/three-seating.mjs'
@@ -150,7 +150,7 @@ function sight(kit){
     for(const lens of Object.values(lenses))assert(frame(kit.fixed[k],{...lens,z:2.5}).top===1)
   }
 }
-for(const type of process.argv.slice(2).length?process.argv.slice(2):types){
+for(const type of selected.length?selected:types){
   const kit=designs[type]
   bulk(kit)
   bearing(kit)
