@@ -1,5 +1,5 @@
 import {badges, bounds, colour, distance, drawBadge, drawNotes, used} from './ink.mjs'
-import {encodeSketch, linkWithInk} from './transfer.mjs'
+import {encodeSketch, linkWithInk, noteHeading} from './transfer.mjs'
 
 export function boxFor({width,height}, notes, blank=false) {
   const points=notes.flatMap(n=>n.strokes.flatMap(s=>s.points))
@@ -98,7 +98,7 @@ export function describeNote(note, index, box, sample, region) {
   if ((sample || details.length) && strokes.length>4)
     details.push('+'+(strokes.length-4)+(strokes.length===5?' more mark':' more marks'))
   const label=(index+1)+'. '+name
-  return {index,label,text:note.text.trim(),details:details.join(' / '),hint:hints.join(' · '),sampled}
+  return {index,label,text:note.text,details:details.join(' / '),hint:hints.join(' · '),sampled}
 }
 
 export function captions(source, notes) {
@@ -130,11 +130,25 @@ export function plainText(source, notes) {
 }
 
 export async function chatText(source, notes) {
-  const code=await encodeSketch(source.frame,notes)
-  const url=linkWithInk(source.url,code)
-  return plainText(source,notes)+'\n'+(source.url.startsWith('http')?
-    'View the sketch locally with node cad_inspection/read-sketch.mjs (paste this text on stdin)\n':
-    'Open this fragment in the matching review or paste into node cad_inspection/read-sketch.mjs --review FILE\n')+url
+  const help=source.url.startsWith('http')?
+    'View the sketch locally with node cad_inspection/read-sketch.mjs (paste this text on stdin)':
+    'Open this fragment in the matching review or paste into node cad_inspection/read-sketch.mjs --review FILE'
+  const lengths=notes.map(n=>n.text.length)
+  // Avoid even constructing a huge URL for a transcript. Short, compressible
+  // messages still reopen directly, including on earlier compatible viewers.
+  if (!lengths.some(Boolean) || lengths.reduce((a,b)=>a+b,0)<=32000) {
+    try {
+      const url=linkWithInk(source.url,await encodeSketch(source.frame,notes))
+      if (url.length<=4000 || !lengths.some(Boolean)) return plainText(source,notes)+'\n'+help+'\n'+url
+    } catch (error) {
+      if (!lengths.some(Boolean)) throw error
+    }
+  }
+  const marks=notes.map(({text,strokes},i)=>({strokes,text:text?'See note '+(i+1)+' in chat.':''}))
+  const code=await encodeSketch(source.frame,marks,lengths)
+  const body=notes.map(({text},i)=>text?noteHeading(i)+text:'').join('')
+  return plainText(source,marks)+'\n'+help+'\nSend this whole message. The link contains only the view and marks.'+
+    body+'\n'+linkWithInk(source.url,code)
 }
 
 function wrapText(ctx, text, width) {
@@ -174,7 +188,7 @@ export function markedFrame({image,frame},notes){
 
 // Render the legend into the image itself. Android share targets, chat apps
 // and image processors can drop filenames, captions or embedded metadata.
-export function picture(source, notes) {
+export function picture(source, notes, marksOnly=false) {
   const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d')
   const w=540, inner=w-48, box=boxFor(source.frame,notes,!source.image)
   const scale=Math.min(inner/box.width,740/box.height)
@@ -223,7 +237,7 @@ export function picture(source, notes) {
     paragraph('Enlarged detail','600 15px',25,24,'#425f60')
     illustration(detail,inner/detail.width)
   }
-  const rows=captions(source,notes)
+  const rows=marksOnly?[]:captions(source,notes)
   rows.forEach(({text,index:i})=>{
     const row=y
     paint.push(()=>drawBadge(ctx,[37,row+10],i,12))
@@ -245,7 +259,7 @@ export function picture(source, notes) {
   }
   y+=8
   const resolution=Math.min(2.5,12000/y,Math.sqrt(15000000/(w*y)))
-  if (resolution<1) throw Error('Too much text for one image. Use Copy for chat.')
+  if (resolution<1) throw RangeError('Too much text for one image. Use Copy for chat.')
   canvas.width=Math.ceil(w*resolution)
   canvas.height=Math.ceil(y*resolution)
   ctx.scale(resolution,resolution)

@@ -62,7 +62,7 @@
     }
   },
   "blobs": {
-    "cad_inspection/read-sketch.mjs": "c664c2eaa9c0503c3f04595c151637e1ed70fb8f",
+    "cad_inspection/read-sketch.mjs": "74631dd55a78f8354a5d69b090ebe8e0f061e49c",
     "docs/objects/dental-cup.json": "3d12b2124870f6af66c9b48449cfa95a82a277fd",
     "docs/objects/dental-cup.mjs": "dacfc76a944a8eaa2cc72a6f6ba943e92cf8bb76",
     "docs/objects/dental-handling.mjs": "503700dc79a45bbfef6894cc6d4cfb0de6824fdb",
@@ -126,15 +126,15 @@
     "docs/reviews/pixel-pocket.html": "fb6f99dfed547f90234251da2756914b6e00d709",
     "docs/reviews/pixel-three.html": "0d724d2399acf89c07c21d35e87c3b20c00df654",
     "docs/reviews/sunglasses-shell.html": "3713a28902ae3491df18c4763abc8a33088bfd9c",
-    "docs/sketch/editor.mjs": "bc0372344dd658430023ca14c2e92f4abf771bde",
+    "docs/sketch/editor.mjs": "307332b845d102f053e4b6cf10a134d1db13dcd4",
     "docs/sketch/image.mjs": "8e2fb085270b93a7e8d032773c5cdf8e5f51b858",
     "docs/sketch/ink.mjs": "d8f1d08739f267b8d3444d48fc0365108d647e47",
-    "docs/sketch/launch.mjs": "00c08c492e761134a89a8a4ed48b4fa716f55f98",
+    "docs/sketch/launch.mjs": "209d0b880aba1c5eba460ecd01fe794af1f1ee99",
     "docs/sketch/paper.mjs": "95a07b07e3aecd36d677bb9a0bacc5869ec32b39",
     "docs/sketch/review.mjs": "b4de1eb009452f9f8602542e2fbb84da225e87c3",
-    "docs/sketch/sheet.mjs": "1d3f5ec7e7343fc983fd9045e2b5b2e99036343a",
-    "docs/sketch/transfer.mjs": "63df08db6d674839e72156aa48b5e1e6cb34f0fc",
-    "docs/sketch/ui.mjs": "952283800f90d9e08cbf70a8106a2c90c504176e",
+    "docs/sketch/sheet.mjs": "bfd52e55fb20cfd5babdc3be8d766476878cf5e3",
+    "docs/sketch/transfer.mjs": "b2d733c28db3271b4d276474abd4ebdff629a5e6",
+    "docs/sketch/ui.mjs": "cae9bb1b4145ec5441b08e993a74543187c062f4",
     "examples/fit/check-guides.mjs": "29b0e17c6f8e163b6a5750d2ea99e1439f252168",
     "examples/fit/controls.mjs": "dbda670f94a07be2c8f09bdc33523868244ccac0"
   }

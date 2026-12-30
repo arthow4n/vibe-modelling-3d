@@ -295,8 +295,20 @@ view. **Undo** brings the whole sketch back while the editor is open.
 **Resume sketch** returns to the last drawing you edited on this page in
 this tab when session storage is available.
 
-**Copy for chat** puts the notes and drawing in one paste. Keep the whole
-link, including the part after `#`. Anyone with the link can read your notes.
+**Copy for chat** puts the notes and drawing in one paste. Send the entire
+message unchanged, including the link after the notes. Short sketches store
+the words, frame, camera and ink in the URL fragment after `#`. Compression
+and URL-safe encoding save space but anyone with that link can read it.
+Nothing is uploaded by the editor.
+
+When the URL would exceed 4,000 characters or the notes exceed 32,000 UTF-16
+units, the editor keeps the words in numbered blocks beside the link.
+The link opens the view and marks. Paste the whole message into **Restore
+notes** to edit the comments again. The local reader does this automatically.
+Detailed ink can still make a long link. If chat trims the message, send the
+paste as a text file. If the notes exceed one PNG, keep the text with the
+numbered image.
+
 For chats that take pictures, choose **Image** in the editor.
 **Frame + marks** keeps just the frame and your ink. **With notes**
 includes the margins, numbered comments and an enlarged detail for small,

@@ -8,7 +8,7 @@ import {createRequire} from 'node:module'
 import {fileURLToPath, pathToFileURL} from 'node:url'
 import {arrowHead, badges, colour} from '../docs/sketch/ink.mjs'
 import {boxFor} from '../docs/sketch/sheet.mjs'
-import {decodeSketch, sketchCode} from '../docs/sketch/transfer.mjs'
+import {decodeSketch, sketchCode, restoreNotes} from '../docs/sketch/transfer.mjs'
 import {withSketch,withUse} from '../docs/portable-review.mjs'
 
 const docs=new URL('../docs/',import.meta.url)
@@ -18,11 +18,14 @@ export async function readPaste(text) {
   const link=text.match(/(?:https?:\/\/[^\s#<>"']+)?#[^\s#<>"']*?\bsketch=1[uz][A-Za-z0-9_-]+/g)?.at(-1)
   if (!link) throw Error('Paste the full sketch link, including the fragment after #.')
   const {hash,pathname}=new URL(link.replaceAll('&amp;','&'),'https://sketch.invalid/')
-  const {frame,notes}=await decodeSketch(sketchCode(hash) || '')
+  const code=sketchCode(hash) || ''
+  const saved=await decodeSketch(code)
+  const {frame}=saved
+  const notes=saved.external?restoreNotes(text,code,saved):saved.notes
   // Some static hosts redirect public .html paths to extensionless ones.
   const name=pathname.match(/\/(sketch|reviews\/[a-zA-Z0-9_-]+)(?:\.html)?\/?$/)?.[1]
   const page=name && name+'.html'
-  return {page,hash,frame,notes}
+  return {page,hash,frame,notes,...(saved.external?{paste:text}:{})}
 }
 
 // Fallback for a checkout without a browser or the matching CAD
@@ -65,7 +68,7 @@ export function inkOnly({frame,notes,page}) {
 const mime={html:'text/html',mjs:'text/javascript',json:'application/json',css:'text/css',
   png:'image/png',webp:'image/webp',svg:'image/svg+xml',jpg:'image/jpeg'}
 
-export async function openReview(tab,{hash,page},file,{original=false}={}) {
+export async function openReview(tab,{hash,page,paste},file,{original=false}={}) {
   if (!page && !file) throw Error('Specify --review FILE for a trusted standalone review.')
   if (!file && !/^(?:sketch|reviews\/[a-zA-Z0-9_-]+)\.html$/.test(page)) throw Error('Unknown review')
   const path=file?'review.html':page
@@ -84,6 +87,13 @@ export async function openReview(tab,{hash,page},file,{original=false}={}) {
     return route.abort()
   })
   await tab.goto(origin+'/'+path+hash)
+  if (paste) {
+    // Set the value once. Simulating keyboard input for thousands of lines
+    // can time out and include the entire message in a Playwright error.
+    await tab.locator('#restore textarea').evaluate((field,value)=>{field.value=value},paste)
+    await tab.locator('#restore button').click()
+    await tab.locator('#restore').waitFor({state:'hidden'})
+  }
 }
 
 class BrowserUnavailable extends Error {}
@@ -109,6 +119,8 @@ export async function renderPaste(sketch,file) {
       if (!(el instanceof HTMLCanvasElement)) throw Error(el.textContent)
       return el.toDataURL()
     })
+    if (await tab.locator('#overflowNotes').isVisible())
+      console.error('The PNG shows the numbered marks. Read the full notes in the original paste.')
     return Buffer.from(png.split(',')[1],'base64')
   } finally { await browser.close() }
 }
