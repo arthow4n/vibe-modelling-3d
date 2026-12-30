@@ -223,6 +223,10 @@ test('inspect a live frame and take it away',{skip},async t=>{
     assert.deepEqual(await tab.evaluate(rendered),turned)
     await tap('inspectStep')
     assert.equal(await tab.inputValue('#buildChoice'),'trial-hoop')
+    const stage=await tab.locator('#canvas').boundingBox()
+    const draft=await tab.locator('#resume').boundingBox()
+    assert.ok(draft&&draft.y+draft.height<=stage.y+stage.height-92,
+      'the draft button leaves the manual orientation compass visible')
     await tap('playAll')
     await tab.waitForFunction(t=>theater.playing&&+$('timeline').value>t,raw.time)
   })

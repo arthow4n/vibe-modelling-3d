@@ -239,8 +239,13 @@ function installPortable() {
       #stage #frameImage svg,#stage #sketch svg,#stage #measure::before,#stage #measure span{display:none}
     }
     #stage .sketch-status[data-sketch-error]{position:absolute;inset:auto 10px 45px;background:#fff2df;padding:10px;z-index:3}
-    #stage #resume{position:absolute;z-index:2;right:10px;bottom:40px;min-height:42px;color:var(--green);border-color:var(--green)}
+    /* Leave the manual view's orientation compass and scale readable. */
+    #stage #resume{position:absolute;z-index:2;right:10px;bottom:122px;min-height:42px;color:var(--green);border-color:var(--green)}
     .watching #stage #resume{bottom:auto;top:10px}
+    @container(max-width:549px){
+      .assembling:not(.watching) #stage #resume{right:8px;bottom:100px;max-width:74px;
+        padding:5px 6px;font-size:.81rem;line-height:1.2}
+    }
     @container(max-width:355px){
       .watching #stage #resume,#tourTools button{padding-inline:6px;font-size:.78rem}
     }
