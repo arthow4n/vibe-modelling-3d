@@ -177,11 +177,26 @@ test('reject malformed or oversized input before it reaches canvas',async()=>{
   const uncompressed=data=>'1u'+Buffer.from(JSON.stringify(data)).toString('base64url')
   const data=[frame,[['Text',[0,24,0,0]]]]
   assert.equal((await decodeSketch(uncompressed(data))).notes[0].text,'Text')
-  for (const bad of [[frame,[]],[{width:0,height:25},data[1]],[frame,[['x'.repeat(601)]]],
+  for (const bad of [[frame,[]],[{width:0,height:25},data[1]],[frame,[[42]]],
     [frame,[['label',[1,0,5,6]]]],[frame,[['label',[1,24,5,6,7]]]],
     [frame,[['label',[2,24,5,6]]]],[frame,[['label',[0,24,5,999999]]]]]) {
     await assert.rejects(decodeSketch(uncompressed(bad)))
   }
   await assert.rejects(decodeSketch('1z'+deflateSync(Buffer.alloc(600000)).toString('base64url')))
   await assert.rejects(encodeSketch(frame,[{text:'',strokes:Array(2049).fill(dot)}]))
+})
+
+test('dictation survives direct links and compact paste with empty groups and nested links',async()=>{
+  const words='Ändra bågen 🧰.\n\n請保留這個位置。\n[Note 2]\n#sketch=1uQQ\n'
+  const groups=[newNote(),{text:words.repeat(40),strokes:[loop,arrow]},notes[1]]
+  const full=await chatText(source,groups)
+  assert.deepEqual((await readPaste(full.split('\n').at(-1))).notes,groups)
+  groups[1].text='  '+words.repeat(10000)+'  \n'
+  const text=await chatText(source,groups)
+  const link=text.split('\n').at(-1)
+  assert.ok(link.length<500)
+  assert.ok(text.includes(groups[1].text))
+  assert.deepEqual((await readPaste('See\n'+text.replaceAll('\n','\r\n')+'\nThanks')).notes,groups)
+  await assert.rejects(readPaste(link),/complete original message/)
+  await assert.rejects(readPaste(text.replace('Ändra','')),/complete original message/)
 })

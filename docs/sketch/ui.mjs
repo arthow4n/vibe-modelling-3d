@@ -102,11 +102,9 @@ button.plain{border:1px solid var(--rule);background:white}
 #sheet{background:white;padding:13px 18px max(16px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0;
   width:min(580px,100%);max-height:96%;overflow:auto;overscroll-behavior:contain;box-shadow:var(--shade)}
 #dialogTitle{font-size:1.18rem;letter-spacing:-.02em;margin:0}
-#edit textarea,#manual{resize:vertical;width:100%;display:block;min-height:94px;max-height:32dvh;line-height:1.5;
+#edit textarea,#restore textarea,#overflowNotes,#manual{resize:vertical;width:100%;display:block;min-height:94px;max-height:32dvh;line-height:1.5;
   border:1px solid #99aeab;border-radius:10px;padding:12px;background:white;margin:10px 0}
 #manual{height:225px}
-#remaining{font-size:.84rem;color:var(--small)}
-#remaining.limit{color:#aa2d24}
 #edit .row,#export .row{justify-content:space-between;flex-wrap:wrap}
 #edit .row button{flex-grow:0}
 #preview{display:block;width:100%;padding:0;max-height:64dvh;min-height:110px;overflow:auto;overscroll-behavior:contain;background:#edf1ef;
@@ -225,7 +223,6 @@ button.plain{border:1px solid var(--rule);background:white}
   <div id="panel" hidden>
     <div id="sheet" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="dialogTitle">
       <div class="row"><span id="editNumber" class="number"></span><h2 id="dialogTitle"></h2>
-        <span id="remaining" role="status" hidden></span>
         <button id="cancel" aria-label="Close panel">${icon('close')}</button></div>
       <div id="tabs" role="group" aria-label="Select a note" hidden></div>
       <form id="edit">
@@ -248,6 +245,11 @@ button.plain{border:1px solid var(--rule);background:white}
           <button id="png" class="plain" hidden>${icon('copy')} Copy image</button>
         </div>
         <small id="imageHelp"></small>
+        <textarea id="overflowNotes" hidden readonly aria-label="Full notes outside the PNG"></textarea>
+        <div id="restore" hidden>
+          <textarea aria-label="Paste full sketch message" placeholder="Paste the whole chat message to restore notes"></textarea>
+          <button type="button">Restore notes</button>
+        </div>
         <button id="back" hidden>${icon('pen')} Continue drawing</button>
       </div>
       <p id="answer" role="status"></p>

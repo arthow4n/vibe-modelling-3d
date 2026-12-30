@@ -35,7 +35,7 @@ export function sketchLauncher({capture,button,resume,status,blank=false}) {
         throw Error('This sketch belongs to a different view or revision. Ask for the PNG to see the original.')
       }
       active=openSketch(source,{
-        notes:saved?.notes,index:saved?.index,linked,
+        notes:saved?.notes,index:saved?.index,linked,external:saved?.external,
         onChange({notes,index},toast) {
           const hash=source.url.replace(/^[^#]*/,'')
           draft=notes.some(used)?{notes,index,hash,frame:source.frame}:null

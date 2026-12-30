@@ -1,11 +1,11 @@
 import {colour, historyFor, newNote, used} from './ink.mjs'
 import {chatText, markedFrame, picture, plainText} from './sheet.mjs'
 import {imageActions} from './image.mjs'
-import {maxNotes, maxText} from './transfer.mjs'
+import {maxNotes, restoreNotes, sketchCode} from './transfer.mjs'
 import {mountPaper} from './paper.mjs'
 import {editorUI} from './ui.mjs'
 
-export function openSketch(source, {notes=[newNote()],index,onChange,onExit,linked=false}={}) {
+export function openSketch(source, {notes=[newNote()],index,onChange,onExit,linked=false,external}={}) {
   const dialog=document.createElement('dialog')
   dialog.setAttribute('aria-label',source.image?'Draw on this view':'Sketch an idea')
   Object.assign(dialog.style,{position:'fixed',inset:'0',padding:0,margin:0,border:0,
@@ -42,7 +42,6 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
   $s('title').textContent=source.image?'Draw on view':'New idea'
   $s('subtitle').textContent=source.context[0] || 'Freehand sketch'
   $s('tip').textContent=(source.sample?'Draw or hold to aim':'Draw with one finger')+' · Pinch to zoom'
-  words.maxLength=maxText
   document.body.append(dialog)
   const scrollStyle=document.documentElement.style.overflow
   document.documentElement.style.overflow='hidden'
@@ -168,7 +167,6 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
     tabs.hidden=type!=='list'
     $s('export').hidden=type!=='export'
     $s('manual').hidden=true
-    $s('remaining').hidden=true
     $s('answer').textContent=''
     for (const el of ['board','dock','bar']) $s(el).inert=true
     $s('sheet').scrollTop=0
@@ -186,13 +184,6 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
     }
     dismiss()
   }
-  function showLimit() {
-    const remaining=maxText-words.value.length, label=$s('remaining')
-    label.hidden=remaining>60
-    label.classList.toggle('limit',remaining===0)
-    if (!label.hidden) label.textContent=remaining?remaining+' left':'Note full'
-  }
-  words.oninput=showLimit
   $s('explain').onclick=()=>{
     if (board.busy) return
     if (currentTool==='pick') activate('pen')
@@ -201,7 +192,6 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
     words.placeholder=source.image?'What should change or stay the same?':'What does this part do?'
     $s('remove').querySelector('span').textContent=notes.some((n,i)=>i!==index && used(n))?'Delete note':'Start over'
     visiblePanel('edit','Note '+(index+1))
-    showLimit()
     words.focus()
     words.setSelectionRange(words.value.length,words.value.length)
   }
@@ -229,7 +219,7 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
     try {
       text=await chatText(source,notes)
       await navigator.clipboard.writeText(text)
-      toast(text.length>8000?'Copied · If chat trims the link, attach Image too':'Copied with sketch · Paste into chat')
+      toast(text.split('\n').at(-1).length>8000?'Copied · If chat trims the link, attach Image too':'Copied with sketch · Paste the whole message')
     } catch (error) {
       visiblePanel('manual','Copy for chat')
       $s('answer').textContent=text?'Select and copy the text below. It includes the sketch.':
@@ -245,12 +235,13 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
   $s('copy').onclick=copy
   async function showImage(shared=false,withNotes=shared||!source.image) {
     if (board.busy) return
-    let preview
+    let preview, overflow=false
     try {
       preview=withNotes?picture(source,history.value.notes):markedFrame(source,history.value.notes)
     } catch (error) {
-      toast(error.message)
-      return
+      if (!withNotes || !(error instanceof RangeError)) return toast(error.message)
+      overflow=true
+      preview=picture(source,history.value.notes,true)
     }
     const save=$s('save'), native=$s('native'), png=$s('png'), answer=$s('answer')
     const name=!withNotes?'marked-frame.png':source.image?'design-feedback.png':'new-idea.png'
@@ -262,10 +253,15 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
     $s('withNotes').onclick=()=>showImage(shared,true)
     $s('imageHelp').textContent=withNotes?'Scroll to read the notes. Tap a detail to zoom.':
       'Original frame with ink. Choose With notes to include the margins and comments.'
+    if (overflow) $s('imageHelp').textContent='Too much text for one PNG. Image shows marks only. Use Copy for chat for all notes.'
+    $s('overflowNotes').hidden=!overflow
+    $s('restore').hidden=!external || history.value.notes!==notes
     $s('back').hidden=!shared
     $s('preview').replaceChildren(preview)
     $s('preview').setAttribute('aria-pressed','false')
-    preview.setAttribute('aria-label',plainText(source,history.value.notes))
+    const description=plainText(source,history.value.notes)
+    preview.setAttribute('aria-label',description)
+    $s('overflowNotes').value=overflow?description:''
     $s('preview').scrollTop=0
     $s('preview').scrollLeft=0
     await imageActions({preview,name,save,copy:png,native,status:answer})
@@ -280,6 +276,16 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
     // Keep the detail under the finger when enlarging a long note sheet.
     const scale=sheet.getBoundingClientRect().width/before.width
     frame.scrollBy(x*(scale-1),y*(scale-1))
+  }
+  $s('restore').querySelector('button').onclick=()=>{
+    try {
+      const paste=$s('restore').querySelector('textarea').value
+      const restored=restoreNotes(paste,sketchCode(location.hash),{notes,external})
+      external=null
+      $s('restore').querySelector('textarea').value=''
+      commit(restored)
+      showImage(true)
+    } catch (error) { $s('answer').textContent=error.message }
   }
   $s('back').onclick=dismiss
   $s('image').onclick=()=>showImage()
