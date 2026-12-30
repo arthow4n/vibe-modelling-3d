@@ -1,0 +1,134 @@
+{
+  "rigid": [
+    {
+      "z": 0.65,
+      "pad": 3.866500341715225,
+      "part": "distph3_coll_2_r",
+      "opens": true,
+      "clearance": 0.05000000000000249,
+      "skinGap": 1.7468634426033982,
+      "skinCrosses": false
+    },
+    {
+      "z": 1.15,
+      "pad": 4.366500341715225,
+      "part": "distph3_coll_2_r",
+      "opens": true,
+      "clearance": 0.5500000000000025,
+      "skinGap": 2.0809344759020503,
+      "skinCrosses": false
+    },
+    {
+      "z": 2.15,
+      "pad": 5.366500341715225,
+      "part": "distph3_coll_2_r",
+      "opens": true,
+      "clearance": 1.5500000000000025,
+      "skinGap": 2.752968137703365,
+      "skinCrosses": false
+    },
+    {
+      "z": 3.8,
+      "pad": 7.016500341715225,
+      "part": "distph3_coll_r",
+      "opens": false,
+      "clearance": 3.200000000000001,
+      "skinGap": 1.6685725474403554,
+      "skinCrosses": false
+    }
+  ],
+  "angles": [
+    -180,
+    -150,
+    -120,
+    -90,
+    -60,
+    -45,
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    20,
+    30,
+    45,
+    60,
+    90,
+    120,
+    150
+  ],
+  "survey": [
+    {
+      "x": -4.34,
+      "z": 1.15,
+      "result": [
+        "rotor",
+        "rotor",
+        "rotor",
+        "rotor",
+        "plate",
+        0.515,
+        4.138,
+        3.788,
+        4.01,
+        4.691,
+        3.372,
+        1.255,
+        -1.354,
+        "rotor",
+        "rotor",
+        "rotor",
+        "rotor",
+        "rotor"
+      ]
+    },
+    {
+      "x": 1.66,
+      "z": 1.15,
+      "result": [
+        "rotor",
+        "rotor",
+        "rotor",
+        "rotor",
+        "rotor",
+        -12.786,
+        0.528,
+        3.826,
+        4.775,
+        4.691,
+        3.963,
+        4.51,
+        2.499,
+        -1.749,
+        "rotor",
+        "rotor",
+        "rotor",
+        "rotor"
+      ]
+    },
+    {
+      "x": 7.66,
+      "z": 1.15,
+      "result": [
+        "rotor",
+        "rotor",
+        "rotor",
+        "rotor",
+        "rotor",
+        "rotor",
+        -12.879,
+        -3.12,
+        0.982,
+        4.835,
+        3.963,
+        1.37,
+        3.253,
+        2.758,
+        "plate",
+        "rotor",
+        "rotor",
+        "rotor"
+      ]
+    }
+  ]
+}

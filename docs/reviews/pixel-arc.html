@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; media-src blob:; img-src 'self' data:">
+<link rel="icon" href="../workshop.svg">
+<title>Arc · Printed ring grip for Pixel 11 Pro XL</title>
+<meta name="description" content="Test a fold-flat grip with two printed pivots. See how the dummy closes the bearing and how the ring turns.">
+<link rel="stylesheet" href="../objects/product.css">
+<link rel="stylesheet" href="../objects/use.css">
+<script type="module" src="../objects/pixel-arc-ui.mjs"></script>
+<style>
+:root{--accent:#116561;--ink:#172e35;--sub:#40565a;--panel:#edf2ee;--warm:#a2364c}
+header{padding-block:15px}
+.intro h1{margin-block:5px 12px}
+.guide nav{margin:12px 0}
+#ticks,.actions{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#ticks button{padding:7px;min-height:37px;flex:auto}
+.actions{justify-content:space-between;margin:9px 0}
+.actions label{font-size:.92em;cursor:pointer}
+#sections[hidden]{display:none}
+#sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;background:var(--panel);padding:11px 12px;border-radius:12px;margin:14px auto}
+#sections svg{display:block;width:100%;height:145px;fill-rule:evenodd}
+#sections figcaption{font-size:.83rem;font-weight:650;text-align:center;padding:0}
+#sections p{font-size:.85rem;color:var(--sub);grid-column:1/-1}
+.blocked{color:#99323e;font-weight:650}
+#limit{background:var(--panel);padding:14px;border-radius:12px;margin:12px auto}
+#examples strong{color:var(--accent)}
+#sections svg{background:#dce7e2;border-radius:9px}
+#sections figcaption{margin-bottom:5px}
+.guide-links{gap:10px 18px;font-size:.95rem;margin:12px 0}
+#examples{margin-block:42px}
+#examples .sequence{margin:18px 0}
+#examples figure img{width:100%;display:block;aspect-ratio:auto}
+#examples figcaption{padding:12px 16px 18px;text-align:left;font-weight:450}
+#print{margin-bottom:36px}
+#seat summary{color:var(--accent);font-weight:650;cursor:pointer;padding:12px 0}
+#seat img{width:min(100%,780px);display:block;height:auto}
+#print p,#examples p{margin-block:10px;max-width:76ch}
+#jobs{display:flex;flex-wrap:wrap;gap:8px;margin-block:16px}
+#jobs a{color:white;background:var(--accent);border-radius:8px;padding:10px 14px;font-weight:625}
+#jobs a:hover{background:#274c53}
+@media(max-width:850px){
+  .guide nav{margin-block:0 10px}
+  .guide nav a{min-height:40px}
+  .intro h1{font-size:2rem}
+  .status{font-size:.73rem}
+  .intro p{font-size:.95rem;margin-bottom:12px}
+  #useTools{margin:0 0 9px}
+}
+@media(max-width:620px){
+  #examples .sequence{grid-template-columns:1fr;gap:12px}
+  #examples figure{display:grid;grid-template-columns:45% 1fr;align-items:center}
+  #examples figcaption{padding:12px;font-size:.9rem;overflow-wrap:anywhere}
+  #sections svg{height:115px}
+}
+@media(min-width:851px) and (max-width:1220px){
+  #useTools{margin-top:14px}
+}
+@media(max-width:470px),(min-width:851px) and (max-width:1220px){
+  #useTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #useTools #reviewVideo{margin-left:0}
+}
+@media(max-width:370px){
+  header{font-size:.8rem;gap:4px;padding-block:10px}
+  header a{white-space:nowrap}
+  .status{font-size:.68rem;letter-spacing:0;padding:4px 6px;text-align:center;text-wrap:balance}
+  .guide nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="../#pixel_arc">← Workshop</a>
+  <span class="status">Unprinted · Dummy only</span>
+  <a href="#print">STEP files</a>
+</header>
+<main>
+<section class="product" aria-label="Inspect the Arc ring and case">
+  <div class="intro">
+    <small>Pixel 11 Pro XL · Fold-flat grip</small>
+    <h1>Arc</h1>
+    <p>Slide a finger in from USB and lift. Two short pivots turn under printed arches. A thin cover backed by the dummy keeps them there.</p>
+  </div>
+  <div class="stage">
+    <div class="scene">
+      <canvas hidden tabindex="0" aria-label="Turn the model with the arrow keys or by dragging."></canvas>
+      <img id="poster" alt="The Arc ring raised above the case" src="../images/arc/arc.webp">
+      <div id="pin" hidden></div>
+      <div class="tools" id="tools" hidden>
+        <button id="minus" aria-label="Zoom out">−</button>
+        <button id="plus" aria-label="Zoom in">+</button>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+    <div class="under">
+      <span id="hint">Arc · Printed pivots</span>
+      <button id="share" hidden>Copy for chat</button>
+    </div>
+    <p id="message" role="status"></p>
+    <input hidden id="manual" readonly aria-label="View link for chat">
+  </div>
+  <div class="guide">
+    <div id="useTools">
+      <a data-assembly href="pixel-arc-aa5ce597e6ed.html#play=all">Play all · Case</a>
+      <a href="pixel-arc-aa5ce597e6ed.html#play=all&amp;start=trial-wheel">PETG trial</a>
+    </div>
+    <nav aria-label="Use the ring" hidden>
+      <a href="#lift">Lift</a><a href="#turn">Turn</a><a href="#close">Fold</a><a href="#mount">Disc</a>
+    </nav>
+    <div id="controls" hidden>
+      <label for="move"><span id="action">Lift</span><output id="position" for="move"></output></label>
+      <input type="range" id="move" min="0" max="130" step="1" value="0">
+      <div id="ticks"></div>
+      <div class="actions">
+        <button id="detail" aria-pressed="false">Closer</button>
+        <label><input type="checkbox" id="colour"> One colour</label>
+      </div>
+      <p id="cue"></p>
+      <div id="sections">
+        <figure>
+          <figcaption>Pivot under the arch</figcaption>
+          <svg id="hinge" viewBox="-7 -8.6 14 11.6" role="img" aria-label="Cross section through the right pivot, cover and dummy"></svg>
+        </figure>
+        <figure>
+          <figcaption>Flange under the back</figcaption>
+          <svg id="flange" viewBox="-5 -6.5 13 10.77" role="img" aria-label="Section through the rotating flange and the lip of the back"></svg>
+        </figure>
+        <p>Both cuts face along the hinge. The light sheet lies between the moving parts and the grey dummy. Keep it supported until the soft rim is on.</p>
+      </div>
+      <p id="limit" hidden>The gauge assumes a centred, flat face. A 2 mm shift towards USB also causes contact in CAD. There are no added magnets. Remove the case for wireless charging until the fit and temperature are checked.</p>
+    </div>
+    <div class="guide-links">
+      <a href="pixel-arc-aa5ce597e6ed.html#view=hoop&amp;sample=15">Inspect step · Feed the bow</a>
+      <a href="#examples">How it holds</a>
+      <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_arc/README.md">Print record</a>
+    </div>
+    <p class="note">The model prescribes the movement. Hands, pocket and weight are omitted. Test with an independently caught dummy over padding.</p>
+  </div>
+</section>
+<section id="examples">
+  <h2>How the ring stays in</h2>
+  <div class="sequence">
+    <figure><a href="pixel-arc-aa5ce597e6ed.html#view=trial-hoop&amp;sample=15"><img src="../images/arc/feed.webp" alt="The bow tipped through the opening from the inside"></a><figcaption><strong>Tip it in.</strong> Feed the bow towards the scoop at about 65° to the back. A straight upright push hits the centre bridge. Keep the arms apart.</figcaption></figure>
+    <figure><a href="pixel-arc-aa5ce597e6ed.html#view=cover&amp;sample=5"><img src="../images/arc/cover.webp" alt="The thin cover lifted above the two journal seats"></a><figcaption><strong>Back both ends.</strong> The cover closes the seats. Press it flat against the dummy. The parts can come loose when you take the case off.</figcaption></figure>
+    <figure><a href="#close&amp;at=0&amp;detail=1&amp;plain=1"><img src="../images/arc/folded.webp" alt="The ring folded over the open finger scoop in one colour"></a><figcaption><strong>Park at USB.</strong> Lower the bow over the scoop. Match the marks across the seam. Lift before turning. There is no stand setting.</figcaption></figure>
+  </div>
+  <details id="seat">
+    <summary>Where the soft rim grips the case</summary>
+    <img width="780" height="528" loading="lazy" src="../images/arc/seat.svg" alt="The loose TPU pad presses 0.12 mm into the side of the rigid back. The lower ramp reaches 0.08 mm into the rounded screen edge.">
+    <p>This cut is on the right, 51 mm towards USB. Orange shows the loose rim. The solid colours assume the pads have compressed to fit. Try moving the back and the dummy separately. Stop if either rocks or clicks.</p>
+  </details>
+  <p>The swivel can turn in a pocket. A straight push at a sideways bow can close it. Support the dummy and slide a fingertip across the top of an arch to line it up again. Stop if the dummy follows. Try the low catch on the unloaded trial first.</p>
+  <p><a href="pixel-arc-aa5ce597e6ed.html#view=hoop-trial&amp;sample=7">See the upright collision</a> · <a href="#mount&amp;at=6">Try a misaligned 56 mm disc</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_arc/notes/handling.md">Hand and pocket study</a></p>
+</section>
+<section id="print">
+  <h2>Start with the small trial</h2>
+  <p>Print four PETG parts. Hold the test frame against flat, rigid scrap. Check that the ring swings and swivels smoothly without lifting out. No weight on the sample. Stop at binding, a loose seat or a distorted arch.</p>
+  <div id="jobs">
+    <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_arc/arc_trial.step">Trial · 14.54 g PETG</a>
+    <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_arc/arc_back.step">Back alone · 29.87 g PETG</a>
+    <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_arc/arc_full.step">Full set · 39.68 g PETG</a>
+    <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_arc/arc_rim.step">Soft rim · 21.23 g TPU 95A</a>
+  </div>
+  <p>For a case, reuse a sound trial ring, swivel and cover with the back alone, or print the full PETG set. Add one soft rim in either case. The five printed parts need no hardware. Eight soft pads grip the back and four ramps meet the dummy’s rounded front edges. Check for movement before a load test.</p>
+  <p>QIDI Q2C · 0.4 mm nozzle · 0.20 mm layers. Orca estimates about 32 min for the trial, 45 min for the back alone, 1 h 07 min for the full PETG set and 2 h 26 min for the rim. The checks used matching source meshes. Check your STEP import before printing.</p>
+  <p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_arc/README.md#first-test">First test</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_arc/notes/checks.md">Fit and load assumptions</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_arc/notes/print.md">Q2C paths and setup</a></p>
+</section>
+</main>
+<footer><a href="../">← Workshop</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_arc/README.md">Arc · Print record</a></footer>
+</body>
+</html>

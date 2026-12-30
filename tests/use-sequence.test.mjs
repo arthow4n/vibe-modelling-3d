@@ -28,6 +28,7 @@ test('a use guide plays native stops in either direction and cuts only after a h
 })
 
 const reviews=[
+  ['pixel-arc',['lift','turn','close'],['lift turn close']],
   ['squirrel',['swing'],['swing remove refit']],
   ['glide-r2',['lift'],['lift turn close']],
   ['glide-r3',['remove'],['remove refit lift turn close']],

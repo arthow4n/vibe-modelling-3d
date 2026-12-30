@@ -1,5 +1,8 @@
 # Glide R3 · What holds the empty back together?
 
+**Archive · Declined before printing.** [Review decision](../README.md#glide-r3).
+Skip this build. The instructions below document the proposal.
+
 [Print and fit one corner](../README.md#glide-r3) ·
 [Take the case apart](https://arthow4n.github.io/vibe-modelling-3d/reviews/glide-r3.html#remove&play=use) ·
 [Try a blocked shortcut](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-r3-b673eb2b685d.html#view=coupon-trap-tr-trial&sample=16) ·

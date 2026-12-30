@@ -1,8 +1,8 @@
 # Which surface does the finger actually push?
 
 **Original comparison.** The [Glide print report](../README.md#glide-print-feedback--2026-12-30)
-rejects its filament axle. Keep the old joints unloaded. Use the
-[Glide R2 bench guide](../README.md#glide-r2) and [steel-pin evidence](glide_r2.md).
+rejects its filament axle. Keep the old joints unloaded. The
+[steel-pin proposal](glide_r2.md) is archived too.
 
 [Comparison](../README.md) · [Watch the original lift](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pocket.html#pad&variant=1&at=15) · [Original print and assembly](../../pixel_pocket/README.md)
 
