@@ -2,12 +2,24 @@
 
 ## Glide R3
 
-**Test one corner first. Keep real phones out.** The owner found the
-[printed Glide loose](#glide-print-feedback--2026-12-30). In R3, six
-short screws hold a rigid PETG back together even when the screen rim
-and dummy are off. Four long screws release the rim separately. The
-[R2 steel-pin grip](#glide-r2) still slides, swivels and folds flat.
-There is no stand setting. R3 has no physical fit, load or wear result.
+**Archive · Declined before printing on 30 December 2026. Skip both
+the corner and case.** R3 carried over the R2 steel pivot and added
+M2 screws and nuts to keep the empty case together. Neither hardware
+choice was approved or physically tested. The case rarely comes off.
+What matters is a firm fit with the phone installed, a secure folding
+ring and a swivel that moves freely. The replacement needs to print
+in full on the Q2C with a 0.4 mm nozzle.
+
+Only the [original Glide](#glide-print-feedback--2026-12-30) has a
+reported print. Its loose fit and unsuitable filament axle remain
+physical feedback. The R3 decision was a design review.
+
+<details>
+<summary>Archived R3 design, parts, setup and proposed tests</summary>
+
+Six short screws held the proposed PETG back together with the screen
+rim and dummy off. Four long screws released the rim separately. The
+[R2 steel-pin grip](#glide-r2) could slide, swivel and fold flat in CAD.
 
 [Take the case apart and use the ring](https://arthow4n.github.io/vibe-modelling-3d/reviews/glide-r3.html#remove&play=use) ·
 [Turn over the empty back](https://arthow4n.github.io/vibe-modelling-3d/reviews/glide-r3.html#remove&at=500) ·
@@ -53,9 +65,9 @@ Reuse sound sample hardware after inspection.
 
 | Job | Print status | Matching files | QIDI Q2C PETG estimate |
 | --- | --- | --- | --- |
-| **Corner sample** | Unknown | [Corner STEP](glide_r3_coupon.step) · [Source](glide_r3_coupon.py) | **2.54 g · 12 min 45 s**, three pieces |
-| Case for a complete R2 swivel | Unknown | [Case STEP](glide_r3_case.step) · [Source](glide_r3_case.py) | **48.10 g · 1 h 40 min 36 s**, tray, shield, rest and screen rim |
-| Case with all printed hinge parts | Unknown | [Full STEP](glide_r3_full.step) · [Source](glide_r3_full.py) | **57.02 g · 2 h 00 min 36 s**, seven pieces |
+| **Corner sample** | No | [Corner STEP](glide_r3_coupon.step) · [Source](glide_r3_coupon.py) | **2.54 g · 12 min 45 s**, three pieces |
+| Case for a complete R2 swivel | No | [Case STEP](glide_r3_case.step) · [Source](glide_r3_case.py) | **48.10 g · 1 h 40 min 36 s**, tray, shield, rest and screen rim |
+| Case with all printed hinge parts | No | [Full STEP](glide_r3_full.step) · [Source](glide_r3_full.py) | **57.02 g · 2 h 00 min 36 s**, seven pieces |
 | Complete assembly | N/A | [Assembled STEP](glide_r3_assembled.step) · [Source](glide_r3_assembled.py) | **Inspect only.** Includes metal and formed heads. Dummy omitted. |
 
 After the sample, choose **one** case job. Use the matching R3 tray,
@@ -171,7 +183,16 @@ check long-part shrinkage, shield bow, swivel freedom or phone fit.
   security or safe phone use. Keep the case off wireless chargers.
   A flat 56 mm disc checks seating only. Magnetic hold is unknown.
 
+</details>
+
 ## Glide R2
+
+**Archive · Skip this steel-pin proposal.** No R2 print or physical
+test has been reported. The pivot and staking setup are outside the
+approved materials and tools for this case.
+
+<details>
+<summary>Archived R2 grip, parts, setup and proposed tests</summary>
 
 **Use a dummy only.** The owner [rejected the original filament axle](#glide-print-feedback--2026-12-30).
 R2 traps a smooth **2 × 40 mm steel pin** inside the swivel. A blind pocket
@@ -352,12 +373,14 @@ change. A pass cannot qualify the grip for carrying or arresting a fall.
 Keep metal away from wireless charging. **Remove the entire case and
 grip before charging wirelessly.** [Limits and sources](notes/glide_r2.md#handling-and-accessories).
 
+</details>
+
 ## Earlier three-grip comparison
 
 **Archive only. Keep the filament joints unloaded.** The following
 comparison, files and assembly order describe the earlier parts. The
 [printed Glide report](#glide-print-feedback--2026-12-30) supersedes the
-old advice. Use [Glide R2](#glide-r2) for the current bench test.
+old advice. The [R2](#glide-r2) and [R3](#glide-r3) proposals are archived too.
 
 <details>
 <summary>Original pickups, filament axles, sample layout and case files</summary>
@@ -664,11 +687,9 @@ The assembly design reviewed used a 42 mm length of 1.75 mm PETG filament
 as the Glide axle. These observations concern assembly and intended
 retention, not measured strength, fatigue, or comfort.
 
-Next: investigate a captive, mechanically credible axle and a reliable
-fit/retention system. Preserve rotational freedom and the fold-flat
-function. Permanent adhesive is an option to evaluate, not an assumed
-requirement. Use a weighted dummy over a cushion for any future load
-trial. Do not repeat this print unchanged.
+The [later review](#glide-r3) clarified that separation during removal
+is acceptable. Test for looseness with the case installed. Do not
+repeat the original print unchanged.
 
 ## Credits and checks
 

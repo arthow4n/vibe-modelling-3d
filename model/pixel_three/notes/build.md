@@ -1,8 +1,8 @@
 # Printing the comparison
 
 **Original comparison.** The [Glide print report](../README.md#glide-print-feedback--2026-12-30)
-rejects its filament axle. Keep the old joints unloaded. Use the
-[Glide R2 bench guide](../README.md#glide-r2) and [steel-pin evidence](glide_r2.md).
+rejects its filament axle. Keep the old joints unloaded. The
+[steel-pin proposal](glide_r2.md) is archived too.
 
 [Plate and assembly order](../README.md) · [Assembly checks](#assembly-checks) · [Path checks](../paths.py) · [Solid checks](../fit.py) · [Print records](../beds.json)
 

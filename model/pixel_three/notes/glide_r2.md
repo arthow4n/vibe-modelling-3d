@@ -1,5 +1,8 @@
 # Glide R2 · What keeps the pin in?
 
+**Archive · Steel pivot untested.** [Review decision](../README.md#glide-r3).
+Skip this build. The instructions below document the proposal.
+
 [Print and assemble](../README.md#glide-r2) ·
 [Try to move the pin out](https://arthow4n.github.io/vibe-modelling-3d/reviews/glide-r2.html#walk) ·
 [Inspect a section during lift](https://arthow4n.github.io/vibe-modelling-3d/reviews/glide-r2.html#lift&at=17&detail=1) ·

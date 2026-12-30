@@ -52,6 +52,11 @@ When fasteners help, discuss fully printed versus stock hardware unless already
 settled. In autonomous work this [Jula 002837 assortment](https://www.jula.se/catalog/bygg-och-farg/infastning/sortimentsatser/skruvsatser/skruv-muttersats-002837/)
 is available. Quantities describe the original kit.
 
+Discuss other materials or hardware with the owner before making them
+necessary. A supplier listing does not establish approval or availability.
+The [declined Glide revisions](../../../../model/pixel_three/README.md#glide-r3)
+needed a steel pin and M2 hardware absent from this kit.
+
 | Metric | Screw length in mm × count | Nuts |
 | --- | --- | ---: |
 | M3 | 10 × 60, 12 × 60 | 120 |
