@@ -4,8 +4,8 @@ The brush lifts from low between the hips and folds forward over the
 back. The aim is to rock the rigid brush with two fingers and take it
 off without leaving a post behind.
 
-**Shape study · Unprinted.** See the [actual animal in motion](notes/field/README.md)
-and [two joint options with a first reach test](notes/concepts.md).
+**Shape study · Unprinted.** See the [film beside the CAD and the tail-off view](notes/field/choice.md),
+[reference photographs](notes/field/README.md) and [first reach test](notes/concepts.md).
 The [earlier feeding pose](../squirrel/README.md) was declined before
 printing.
 
