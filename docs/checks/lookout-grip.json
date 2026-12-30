@@ -1,0 +1,337 @@
+{
+  "page": "docs/reviews/lookout-grip.html",
+  "adapter": "model/squirrel_lookout/action.mjs",
+  "assets": [
+    "docs/objects/lookout-grip.json",
+    "docs/objects/lookout-hands.json",
+    "docs/objects/myosim-license.txt",
+    "docs/objects/webxr-license.txt",
+    "model/dental_pods/notes/recordings/ATTRIBUTION.md",
+    "model/dental_pods/notes/recordings/LICENSE",
+    "model/dental_pods/notes/recordings/sources.json",
+    "model/squirrel_lookout/beds.json",
+    "model/squirrel_lookout/broken-grip.mjs",
+    "model/squirrel_lookout/fit.py",
+    "model/squirrel_lookout/lower.py",
+    "model/squirrel_lookout/notes/lower-table.json",
+    "model/squirrel_lookout/notes/purchase.json",
+    "model/squirrel_lookout/purchase.mjs",
+    "model/sunglasses_wrap/notes/recordings/ATTRIBUTION.md",
+    "model/sunglasses_wrap/notes/recordings/LICENSE",
+    "model/sunglasses_wrap/notes/recordings/sources.json"
+  ],
+  "records": [
+    "model/squirrel_lookout/notes/grip.md",
+    "model/squirrel_lookout/notes/grip/align.webp",
+    "model/squirrel_lookout/notes/grip/line.webp",
+    "model/squirrel_lookout/notes/grip/pinch.webp",
+    "model/squirrel_lookout/notes/grip/separate.webp",
+    "model/squirrel_lookout/notes/grip/turn.webp"
+  ],
+  "step": {
+    "degrees": 4,
+    "mm": 7,
+    "surface": 5
+  },
+  "controls": {
+    "Brush": {
+      "route": "#pinch",
+      "start": 0,
+      "end": 124,
+      "digest": "997bff66c7a64c125e84c1c48bfa8eb37b9aedc3e25de544a8f65826c50d2a07"
+    }
+  },
+  "tasks": [
+    {
+      "actions": [
+        "Brush"
+      ],
+      "record": "model/squirrel_lookout/notes/grip.md",
+      "chosen": "Shoulders 260 mm above table",
+      "alternative": "Lower table by 80 mm",
+      "posture": {
+        "l": {
+          "wristMM": 0.0,
+          "elbowMM": 0.0,
+          "pronation": [
+            74.28,
+            74.28
+          ],
+          "deviation": [
+            0.7,
+            0.7
+          ],
+          "flexion": [
+            19.5,
+            19.5
+          ],
+          "finalWrist": [
+            74.28,
+            0.7,
+            19.5
+          ]
+        },
+        "r": {
+          "wristMM": 292.25,
+          "elbowMM": 159.62,
+          "pronation": [
+            45.76,
+            66.35
+          ],
+          "deviation": [
+            -2.87,
+            8.51
+          ],
+          "flexion": [
+            10.57,
+            29.67
+          ],
+          "finalWrist": [
+            64.42,
+            -2.87,
+            29.67
+          ]
+        }
+      }
+    }
+  ],
+  "results": {
+    "Brush": {
+      "acquire": 18,
+      "release": 106,
+      "poses": 257,
+      "moves": 180,
+      "maxGap": 0.20046354167897684,
+      "slip": 0.001582403126362129,
+      "maxOpposition": -0.9107404304557727,
+      "actor": "Tail hand",
+      "side": "r",
+      "object": "Tail",
+      "digits": [
+        "thumb",
+        "index"
+      ],
+      "followers": {},
+      "refinement": {
+        "extra": 132,
+        "maxSurfaceStep": 2.4611697780746673
+      },
+      "support": {
+        "actor": "Shoulder hand",
+        "side": "l",
+        "object": "Body",
+        "digits": [
+          "thumb",
+          "index"
+        ],
+        "maxGap": 0.1578807563904545,
+        "maxOpposition": -0.8410252766304492,
+        "maxSlip": 0,
+        "travelError": 0.001
+      },
+      "self": 0.9112113925455745,
+      "other": 9.540334595070757,
+      "clearance": 0.15511884219981553,
+      "views": [
+        {
+          "record": "model/squirrel_lookout/notes/grip.md",
+          "at": 18,
+          "file": "model/squirrel_lookout/notes/grip/pinch.webp",
+          "reference": "https://github.com/arthow4n/vibe-modelling-3d/blob/fe4868566073bbc22cf019b6822b7d20168adf5f/model/sunglasses_wrap/notes/recordings/036-3-007_cam1-55.jpg",
+          "frame": "036/003 · 007_cam1 · 55"
+        },
+        {
+          "record": "model/squirrel_lookout/notes/grip.md",
+          "at": 39,
+          "file": "model/squirrel_lookout/notes/grip/turn.webp",
+          "reference": "https://github.com/arthow4n/vibe-modelling-3d/blob/fe4868566073bbc22cf019b6822b7d20168adf5f/model/sunglasses_wrap/notes/recordings/036-3-007_cam1-83.jpg",
+          "frame": "036/003 · 007_cam1 · 83"
+        },
+        {
+          "record": "model/squirrel_lookout/notes/grip.md",
+          "at": 69,
+          "file": "model/squirrel_lookout/notes/grip/align.webp",
+          "reference": "https://github.com/arthow4n/vibe-modelling-3d/blob/fe4868566073bbc22cf019b6822b7d20168adf5f/model/dental_pods/notes/recordings/036-12-009_cam1-48.jpg",
+          "frame": "036/012 · 009_cam1 · 48"
+        },
+        {
+          "record": "model/squirrel_lookout/notes/grip.md",
+          "at": 83,
+          "file": "model/squirrel_lookout/notes/grip/separate.webp",
+          "reference": "https://github.com/arthow4n/vibe-modelling-3d/blob/fe4868566073bbc22cf019b6822b7d20168adf5f/model/dental_pods/notes/recordings/036-12-009_cam1-104.jpg",
+          "frame": "036/012 · 009_cam1 · 104"
+        },
+        {
+          "record": "model/squirrel_lookout/notes/grip.md",
+          "at": 73,
+          "file": "model/squirrel_lookout/notes/grip/line.webp",
+          "reference": "https://documents.cdn.ifixit.com/pdf/ifixit/guide_181033_en.pdf#page=3",
+          "frame": "Step 1 · second photo"
+        }
+      ],
+      "native": {
+        "poses": 514,
+        "bodyGap": 0.4999999865879512,
+        "degrees": 2.560656551778788,
+        "mm": 2.4318577730069966,
+        "coordination": {
+          "l": {
+            "peak": 8.274814288412738,
+            "at": 0,
+            "flagged": 257,
+            "review": "Brush l at 0 (257 flagged)"
+          },
+          "r": {
+            "peak": 8.32954992468747,
+            "at": 18,
+            "flagged": 257,
+            "review": "Brush r at 18 (257 flagged)"
+          }
+        },
+        "loadedWrist": [
+          {
+            "acquire": 18,
+            "release": 106,
+            "first": [
+              66.35,
+              0.42,
+              22.98
+            ],
+            "last": [
+              66.35,
+              0.42,
+              22.98
+            ],
+            "peak": [
+              66.35,
+              8.51,
+              22.98
+            ],
+            "at": [
+              18,
+              39,
+              18
+            ],
+            "nearest": {
+              "arm": {
+                "joint": "shoulder_elv",
+                "at": 39,
+                "stop": "low",
+                "degrees": 16.474
+              },
+              "wrist": {
+                "joint": "deviation",
+                "at": 18,
+                "stop": "low",
+                "degrees": 10.418
+              },
+              "thumb": {
+                "joint": "ip_flexion",
+                "at": 18,
+                "stop": "high",
+                "degrees": 8.863
+              },
+              "index": {
+                "joint": "pm2_flexion",
+                "at": 18,
+                "stop": "low",
+                "degrees": 1.601
+              }
+            }
+          }
+        ],
+        "supportLimits": {
+          "arm": {
+            "joint": "shoulder_elv",
+            "at": 0,
+            "stop": "low",
+            "degrees": 19.939
+          },
+          "wrist": {
+            "joint": "deviation",
+            "at": 0,
+            "stop": "low",
+            "degrees": 10.696
+          },
+          "thumb": {
+            "joint": "cmc_abduction",
+            "at": 0,
+            "stop": "high",
+            "degrees": 20.133
+          },
+          "index": {
+            "joint": "md2_flexion",
+            "at": 0,
+            "stop": "low",
+            "degrees": 1.604
+          }
+        }
+      }
+    }
+  },
+  "blobs": {
+    "cad_inspection/read-sketch.mjs": "74631dd55a78f8354a5d69b090ebe8e0f061e49c",
+    "docs/interaction-proof.mjs": "550fa56e804c3a8411e3a602899b94a7359c39d1",
+    "docs/objects/lookout-grip.json": "7fb04b1b6ac6fed304afc780894f2e2bb0b227e1",
+    "docs/objects/lookout-grip.mjs": "b16774f04f4f123bc7b7b7f068ba7221942b4727",
+    "docs/objects/lookout-hands.json": "ebd885c4834c6aacf801fa663ca13597ad2f5a74",
+    "docs/objects/lookout-hold.mjs": "f46a17182c28778a90543f48ebc7e622c9ff743d",
+    "docs/objects/lookout.mjs": "fa0d7e27928aa2cf5db1f6d08afce9336a5a2add",
+    "docs/objects/myoarm.mjs": "29889bf534af5354a1b5fdb7702f143f9e5be0fc",
+    "docs/objects/myohand.mjs": "ddb4f63436bb7967a13cd120ee227d0817ca420f",
+    "docs/objects/myosim-license.txt": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "docs/objects/orbit.mjs": "15b7d5060422fe05102dce9a5a9c55d2c4a8b09c",
+    "docs/objects/palm.mjs": "d0a442bf7fba324df84238c1d89a16be321eae18",
+    "docs/objects/sections.mjs": "9c70e8a152075e4628fbfdf1f3536afeb96ecf55",
+    "docs/objects/solids.mjs": "8346d7e8e746299ffc8b2255d9f55da78ed0eef0",
+    "docs/objects/view-link.mjs": "103a5a25df5bf8451852a1cdff17c000329889d1",
+    "docs/objects/webxr-hand.mjs": "a82bf141942c73992397d19211de999a01033b9c",
+    "docs/objects/webxr-license.txt": "af9f7946cf9dac966b43c2d3d7dbd6144e7661fc",
+    "docs/portable-review.mjs": "06dafe71be699e4011cd85908863b7e28006c55d",
+    "docs/reviews/lookout-grip.html": "1c07beea296621b58310fe736b7460934d8b927e",
+    "docs/sketch/editor.mjs": "307332b845d102f053e4b6cf10a134d1db13dcd4",
+    "docs/sketch/image.mjs": "8e2fb085270b93a7e8d032773c5cdf8e5f51b858",
+    "docs/sketch/ink.mjs": "d8f1d08739f267b8d3444d48fc0365108d647e47",
+    "docs/sketch/launch.mjs": "209d0b880aba1c5eba460ecd01fe794af1f1ee99",
+    "docs/sketch/paper.mjs": "95a07b07e3aecd36d677bb9a0bacc5869ec32b39",
+    "docs/sketch/review.mjs": "b4de1eb009452f9f8602542e2fbb84da225e87c3",
+    "docs/sketch/sheet.mjs": "bfd52e55fb20cfd5babdc3be8d766476878cf5e3",
+    "docs/sketch/transfer.mjs": "b2d733c28db3271b4d276474abd4ebdff629a5e6",
+    "docs/sketch/ui.mjs": "cae9bb1b4145ec5441b08e993a74543187c062f4",
+    "examples/fit/action.mjs": "81551a28a770740c6faa3ae944738899bf86a445",
+    "examples/fit/arm.py": "18403bd2199af5c972d97a78f7b3c130843053f2",
+    "examples/fit/check.py": "1903a57dce1f1fabe2b27199fbe1484cecd63a65",
+    "examples/fit/comparison.mjs": "6b0de55eaa5b9468f61dc70c2e94ddf533ac8dcf",
+    "examples/fit/comparison.py": "25ef24bece6294cbda2958f3e605afda469f0d63",
+    "examples/fit/contact.mjs": "4c944875d6ccf88dee506ef962a3314b7e067f7e",
+    "examples/fit/controls.mjs": "dbda670f94a07be2c8f09bdc33523868244ccac0",
+    "examples/fit/coordination.json": "ef73ab2c5c83b52a488bb8d21c8380508cff0d4b",
+    "examples/fit/coordination.py": "9762929ba9c178fcc95a60c9456f088d2b00bc13",
+    "examples/fit/hand-clearance.mjs": "76de9c48a7205ababbff146165f4869c390892b7",
+    "examples/fit/refine.mjs": "f50aa7c855dd4bf5c8832226a344f257bee489ae",
+    "examples/fit/review.mjs": "9086a501594d9d05619468895847e2762b0eed51",
+    "examples/fit/scene.mjs": "542622130e4958a89974ccd3dfc7f91f391cedc1",
+    "examples/fit/trace.mjs": "ac4c4225d7f66f2f05d32939d9e5022525899ed9",
+    "examples/fit/trajectory.py": "fdc81c67b085c144c08303d463a1ed6d031a3a8f",
+    "model/dental_pods/notes/recordings/ATTRIBUTION.md": "443069f543b6a6883b8c3f2d56e00e3ff758c49d",
+    "model/dental_pods/notes/recordings/LICENSE": "7cca66638e864a3b1a9ff6e228de1e5ffd415ba0",
+    "model/dental_pods/notes/recordings/sources.json": "851838b2efbbc1dcc3e42b03e666a6aced5ab1d0",
+    "model/squirrel_lookout/action.mjs": "6d33062f2fec03516c4058c17733490187cd53b5",
+    "model/squirrel_lookout/beds.json": "fa341288a491d7e49c6c9cce1274c50cc32d52f3",
+    "model/squirrel_lookout/broken-grip.mjs": "978fcfa74037b5f1a1bc0d466bbc5156d300b402",
+    "model/squirrel_lookout/fit.py": "469d36a7b46bd767058ce6a54057f0c09a5d776c",
+    "model/squirrel_lookout/lower.py": "05304085e58b1ab2c23b01b6acf94585206d6913",
+    "model/squirrel_lookout/notes/grip.md": "c1e10a256cb066773a4ac98477161ef895bc0f86",
+    "model/squirrel_lookout/notes/grip/align.webp": "d19c7dfdada1c5e9b02a57e60e629a3773c9d217",
+    "model/squirrel_lookout/notes/grip/line.webp": "c68b24e60c3287b241a2dd6f1af0f6a107b1fd68",
+    "model/squirrel_lookout/notes/grip/pinch.webp": "99773de717ca3340f02b66fdd1eab1109d22ce77",
+    "model/squirrel_lookout/notes/grip/separate.webp": "ac03c236706b9e16f6430cedc5b5e159744cffcc",
+    "model/squirrel_lookout/notes/grip/turn.webp": "891c9ddde339b723eb454b6f2cc9085f5e9ecfff",
+    "model/squirrel_lookout/notes/lower-table.json": "6063345d6fad6093b6c321632df5436cb824e024",
+    "model/squirrel_lookout/notes/purchase.json": "15c20bbb963cb9ff0c714ebb93c3b198f68c3f92",
+    "model/squirrel_lookout/purchase.mjs": "8da7a22ae57e9881b272fc3d9d37a419c986b5c3",
+    "model/sunglasses_wrap/notes/recordings/ATTRIBUTION.md": "8dcdf4a7fb0378ed8bc198e5b178c6b2db28aa3c",
+    "model/sunglasses_wrap/notes/recordings/LICENSE": "7cca66638e864a3b1a9ff6e228de1e5ffd415ba0",
+    "model/sunglasses_wrap/notes/recordings/sources.json": "b9e9714888f3af17dc2614b7b753df4bc06ea23e"
+  }
+}

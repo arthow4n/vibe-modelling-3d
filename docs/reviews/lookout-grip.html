@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:">
+<link rel="icon" href="../workshop.svg">
+<title>Lookout · Working the brush</title>
+<meta name="description" content="Watch both hands lift, remove and replace the squirrel's rigid brush on a table.">
+<link rel="stylesheet" href="../objects/product.css">
+<link rel="stylesheet" href="../objects/lookout-grip.css">
+<script type="module" src="../objects/lookout-grip.mjs"></script>
+</head>
+<body>
+<header>
+  <a href="squirrel-lookout.html#lift">← Lookout</a>
+  <span class="status">Hand study</span>
+  <a href="squirrel-lookout.html#print">Print files</a>
+</header>
+<main>
+<section class="product" aria-label="Hand motion">
+  <div class="intro">
+    <small>Lookout · Two hands</small>
+    <h1>One pinch</h1>
+    <p>Rest the paws on a table. Steady the shoulders with one hand. Rock the brush, lift it free and put it back with the other.</p>
+  </div>
+  <div class="stage">
+    <div class="scene">
+      <canvas hidden tabindex="0" aria-label="Drag or use arrow keys to turn"></canvas>
+      <img id="poster" alt="Lookout with the brush raised" src="../images/lookout/raised.webp">
+      <div id="pin" hidden></div>
+      <div class="tools" id="tools" hidden>
+        <button id="minus" aria-label="Zoom out">−</button>
+        <button id="plus" aria-label="Zoom in">+</button>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+    <div class="under">
+      <span id="hint">Loading both hands…</span>
+      <button id="share" hidden>Copy for chat</button>
+    </div>
+    <p id="message" role="status"></p>
+    <input hidden id="manual" readonly aria-label="View link for chat">
+  </div>
+  <div class="guide">
+    <nav aria-label="Gesture"><a href="#pinch" id="begin">Show both hands</a></nav>
+    <div id="controls" hidden>
+      <div class="bar"><button id="run">Play</button><output for="stroke" id="position"></output></div>
+      <input type="range" id="stroke" min="0" max="124" step="1" value="0" aria-label="Gesture">
+      <div class="ticks">
+        <button data-at="0">Reach</button>
+        <button data-at="18">Pinch</button>
+        <button data-at="39">Raised</button>
+        <button data-at="69">Align</button>
+        <button data-at="83">Loose</button>
+        <button data-at="106">Rest</button>
+      </div>
+      <p id="cue"></p>
+      <div class="actions">
+        <button id="side" aria-pressed="false">Other side</button>
+        <button id="rear" aria-pressed="false">Close up</button>
+        <button id="arms" aria-pressed="false">Both arms</button>
+      </div>
+    </div>
+    <p class="note">The left hand stays in place. Both index fingers are unusually straight in this simulation. Use a clear table. The print, grip and comfort are untested.</p>
+    <div class="guide-links">
+      <a href="squirrel-lookout.html#lift&amp;play=use">How to use</a>
+      <a href="squirrel-lookout-88bfadbc2cbd.html#play=all">Play all</a>
+      <a href="squirrel-lookout-88bfadbc2cbd.html#view=seat&amp;sample=10">Inspect step</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/squirrel_lookout/notes/grip.md">Reference actions and checks</a>
+  <a href="https://github.com/arthow4n/vibe-modelling-3d#hand-models-in-interactive-reviews">Hand models and credits</a>
+</footer>
+</body>
+</html>

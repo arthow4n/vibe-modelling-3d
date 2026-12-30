@@ -1,5 +1,9 @@
 # How to lose the post
 
+These are the first two trials on paper. I dropped the bar after
+checking the [film and the rear silhouette](field/choice.md#what-stays-on-the-animal).
+The [finished joint](fit.md) uses two short inward-facing pivots.
+
 In [the declined design](../../squirrel/README.md) the rump stopped
 before the hinge. A post stayed outside the body. Removing the brush
 made this especially obvious. The question this time was where to put

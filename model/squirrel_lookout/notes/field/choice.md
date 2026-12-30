@@ -86,8 +86,57 @@ bend should stay out of a rigid replay.
 | ![Uninterrupted side profile](../../renders/concepts/g-off.webp) | ![Folded connection](../../renders/concepts/g-root.webp) | ![Raised connection](../../renders/concepts/g-high.webp) |
 
 The two inside pivots preserve the transverse motion without a visible
-bar. The root needs a narrow neck and a rounded underside to avoid a
-square step at the base. The shell still has to print around the opening.
-The stud ends must carry the load, leave enough room to turn and prevent
-release in the middle of the stroke. This comparison selects a direction
-for those tests.
+bar. The root needed a narrow neck and a rounded underside to avoid a
+square step at the base. At this stage the outstanding questions were
+how to print the opening and how to keep the brush on while playing.
+
+## The finished brush
+
+[Play the toy](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout.html#lift&play=use) · [Watch the lift and return](https://upload.wikimedia.org/wikipedia/commons/e/e1/Squirrel_squealing.ogv#t=42.8,44.4)
+
+| Film and toy | 42.80 s · 0° | 42.88 s · 8° | 42.96 s · 28° |
+| --- | --- | --- | --- |
+| Doug Coldwell · crops as credited above | ![Initial frame](frame-1070.jpg) | ![The tip rises](frame-1072.jpg) | ![The end starts to turn](frame-1074.jpg) |
+| Side view from the finished bed geometry | ![Tail at rest](../../../../docs/images/lookout/side-0.webp) | ![The first daylight](../../../../docs/images/lookout/side-8.webp) | ![Rear stop](../../../../docs/images/lookout/side-28.webp) |
+| Slow player | 0 s | 2.1 s | 4.5 s |
+
+The toy can play the rise and the return to a canopy over the back.
+In the film the lower curve stays remarkably still as the tip lifts.
+In the toy the low fur *drops* while the tip rises. Every tuft turns
+by exactly the same angle. The animal goes more upright, then reverses
+the tip. That reversal is missing here. The real tail has no visible
+fixed axle. A transverse axis inside the rump approximates just the
+side-view rotation. Depth, vertebral angles and the precise location
+of the skeleton cannot be recovered from this film.
+
+I followed four vertices of the final visible brush relative to the
+body, in millimetres. Each entry gives rearward change, then change
+in height since rest. The first point is on the outside of the root,
+about 12 mm from the axis in side view. The axis itself stays put.
+
+| Player | Low outer fur | Lower sweep | Middle | Tip |
+| --- | --- | --- | --- | --- |
+| 8° | +0.50, −1.65 | +3.41, −0.80 | +4.76, +0.69 | +5.41, +7.50 |
+| 28° | +0.73, −5.93 | +11.18, −4.77 | +16.66, −0.52 | +23.00, +22.36 |
+| Return at 7.3 s | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
+
+[Replay check](replay.mjs) compares the player's vertices with the
+rotation and straight withdrawal used in CAD at 307 instants including
+the ends of the 20.4 s guide. It also checks the stops, removal and
+refit at the cue changes. The model stays planted. This is slow hand
+play, with no attempt to match the animal's speed.
+
+| Joint at the removal angle | Body alone |
+| --- | --- |
+| ![Close view of the root behind the hips](../../../../docs/images/lookout/root.webp) | ![The visible recess stays inside the rounded haunch](../../../../docs/images/lookout/off.webp) |
+
+The two short ends are inside the hips. The root fills the recess in
+play. Off the toy it leaves a narrow opening, visible from behind.
+The tail-off silhouette is a design judgement about where the hips
+would end, with the rounded haunch in the photographs as a guide.
+I have no equivalent film of this animal without its tail.
+
+One tradeoff changed after the first sketch. A permanently closed eye
+would need a separate fastener or a snap fit. The finished eye has
+a slot. At 12° the brush can come free if pulled up and back. Keep it
+seated while rocking. [See how to test the fit](../../README.md#try-the-joint-first).

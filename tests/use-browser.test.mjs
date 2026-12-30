@@ -136,6 +136,7 @@ test('product walkthroughs',{skip},async t=>{
   await t.test('a slow playback tick shows the pose on the slider immediately',async t=>{
     for(const [name,hash,run,slider] of [
       ['sunglasses-carry','#slide&view=open&at=45','run','stroke'],
+      ['squirrel-lookout','#lift','play','move'],
       ['squirrel','#swing','play','move']
     ]){
       const tab=await visit(t,name,hash,phone)

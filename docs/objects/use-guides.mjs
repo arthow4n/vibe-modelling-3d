@@ -229,6 +229,25 @@ function frontOpening() {
   ])
 }
 
+function lookout(){
+  const path=(page,title,cues)=>({...action(page,title,{page,look:'side'},0,cues),scale:100})
+  return use('Lookout · Rigid tail',[
+    path('lift','Lift and settle',[
+      [8,2.1,'Brace the shoulders. Pinch the sides of the brush and ease it away from the back.'],
+      [28,2.4,'Rock it up and back. Stop at the rear seat. The rigid tip cannot flick on its own.'],
+      [0,2.8,'Guide the brush back towards the ears. Keep the four paws down.']
+    ]),
+    path('remove','Lift the tail free',[
+      [1,2.7,'Rock up to 12°, just short of halfway. Keep the same grip and hold that angle.'],
+      [2,3.8,'Lift up and back, 21° from vertical. Keep hold of both parts. If it catches, return to 12°.']
+    ]),
+    path('refit','Slide it back in',[
+      [1,3.8,'Point the tip towards the ears. Slide down and forwards at the same angle. Do not force it.'],
+      [2,2.8,'Rock towards the head until it rests. Pick up the squirrel by its body.',{look:'portrait'}]
+    ])
+  ],'Unprinted PETG · Slow demonstration')
+}
+
 function tail() {
   // Removal and refitting each follow a four-leg path, with 100 slider
   // increments per leg. Only the free swing is measured in whole degrees.
@@ -252,7 +271,7 @@ function tail() {
       [3,3,'Let the tail settle onto the flat seat.',post],
       [4,4,'Turn back to centre. Check the catch with a gentle lift over a soft surface.']
     ])
-  ],'Unprinted prototype · Try the joint first')
+  ],'Archive · Declined before printing')
 }
 
 function stand(brush) {
@@ -278,6 +297,7 @@ export function guides(source,page,params,options=params) {
   const left=options?.get('hand')==='left'
   switch(source.id){
     case 'pixel-arc':return [source.guide]
+    case 'lookout':return [lookout()]
     case 'squirrel':return [tail()]
     case 'glide-r3':return [retainedGlide()]
     case 'glide-r2':return [revisedGlide()]

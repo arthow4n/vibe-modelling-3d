@@ -29,6 +29,7 @@ test('a use guide plays native stops in either direction and cuts only after a h
 
 const reviews=[
   ['pixel-arc',['lift','turn','close'],['lift turn close']],
+  ['lookout',['lift'],['lift remove refit']],
   ['squirrel',['swing'],['swing remove refit']],
   ['glide-r2',['lift'],['lift turn close']],
   ['glide-r3',['remove'],['remove refit lift turn close']],
@@ -59,7 +60,9 @@ for(const [id,pages,orders] of reviews)test(id+' uses the review meshes for each
       for(const [i,step] of guide.steps.entries()){
         const clip=sequence(structuredClone(guide),step.id)
         const start=full.chapters[i]
-        assert.equal(clip.duration,(full.chapters[i+1]??full.duration)-start)
+        // Decimal cue times accumulate differently on the whole timeline.
+        const span=(full.chapters[i+1]??full.duration)-start
+        assert.ok(Math.abs(clip.duration-span)<1e-12)
         assert.equal(clip.sample(0).at,step.start)
         let changed=false,elapsed=0
         const first=locations(model.pose(clip.sample(0).state).parts)
@@ -82,6 +85,22 @@ for(const [id,pages,orders] of reviews)test(id+' uses the review meshes for each
         assert.ok(changed,guide.name+' · '+step.id)
       }
     }
+  }
+  if(id==='lookout'){
+    const [guide]=guides(model,'lift')
+    const view=(page,at)=>model.pose({page,at})
+    const folded=view('lift',0),raised=view('lift',28)
+    assert.deepEqual(locations(folded.parts)[0],locations(raised.parts)[0])
+    assert.deepEqual(folded.parts[1].shift,raised.parts[1].shift)
+    assert.deepEqual(view('off',0).parts.map(p=>p.name),['Body'])
+    assert.deepEqual(locations(view('remove',1).parts),locations(view('lift',12).parts))
+    for(const at of [0,.5,1,1.25,1.5,2])
+      assert.deepEqual(locations(view('remove',at).parts),locations(view('refit',2-at).parts))
+    const [x,y,z]=view('remove',2).parts[1].shift
+    assert.ok(Math.abs(x-23.3-25*Math.sin(21*Math.PI/180))<1e-8)
+    assert.equal(y,0)
+    assert.ok(Math.abs(z-17.8-25*Math.cos(21*Math.PI/180))<1e-8)
+    assert.equal(model.pose(sequence(guide).sample(10).state).value,'12°')
   }
   if(id==='squirrel'){
     const [guide]=guides(model,'swing')

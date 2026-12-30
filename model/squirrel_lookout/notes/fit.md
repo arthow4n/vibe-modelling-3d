@@ -191,3 +191,40 @@ bump or resist a hand pulling it off.
 ```sh
 ./execute.py model/squirrel_lookout/balance.py model/squirrel_lookout/beds.json
 ```
+
+## Assembly and replay
+
+[Play all](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-88bfadbc2cbd.html#play=all)
+starts with the brush 43 mm out on the 12° release line. The approach
+comes from above the head. [Inspect step](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-88bfadbc2cbd.html#view=seat&sample=10)
+pauses 4 mm from the seat. The [trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-88bfadbc2cbd.html#play=all&start=practice)
+starts 25 mm out. The [assembly plan](../assembly_guide.py) checks 23
+poses per pair, including the final turn towards the head. Start with
+the pieces in hand, oriented as shown. The animation assumes the
+supporting hand keeps the block or body still.
+
+[Normal use](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout.html#lift&play=use)
+starts on all four paws. It includes a shorter 25 mm withdrawal that
+still clears the animal, then refitting and returning to rest. Compare
+the [film and final player](field/choice.md#the-finished-brush) and
+the [loaded and unloaded hand poses](grip.md).
+
+The web meshes trade resolution for speed. I checked the reduced
+surfaces for paired edges and compared vertices of each mesh to the
+other surface in both directions. The largest sampled distances
+on body and tail were about 0.049 and 0.031 mm in the product view
+and 0.303 and 0.117 mm in the hand view. Use the reopened beds for
+fit checks.
+
+```sh
+d=model/squirrel_lookout
+./evaluate_model.py "$d/assembly_guide.py" --compare all --summary --report .execution/look-assembly.json
+./execute.py "$d/meshes.py"
+node "$d/clean.mjs"
+node "$d/notes/field/replay.mjs"
+node "$d/browser.mjs" .execution/lookout-browser use build video tour
+```
+
+Generate the meshes after the [bed exports](printing.md#reproduce-the-beds).
+The browser exercise uses a Chromium build with an H.264 encoder. It
+keeps local screenshots and captioned silent exports for inspection.

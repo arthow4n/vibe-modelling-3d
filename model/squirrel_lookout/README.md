@@ -15,12 +15,15 @@ slip off. Carry by the body.
 | --- | --- |
 | ![One-colour CAD with the brush raised](../../docs/images/lookout/raised.webp) | ![The slot and two short pivot ends seen from behind](../../docs/images/lookout/off.webp) |
 
+[Lift the brush](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout.html#lift) · [How to use](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout.html#lift&play=use) · [Play all](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-88bfadbc2cbd.html#play=all) · [Inspect step](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-88bfadbc2cbd.html#view=seat&sample=10) · [Fit the trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-88bfadbc2cbd.html#play=all&start=practice) · [Both hands](https://arthow4n.github.io/vibe-modelling-3d/reviews/lookout-grip.html#pinch)
+
 At rest the toy is about **89 × 44 × 68 mm**. Raised, allow
 **102 × 44 × 80 mm**. The four-paw stance comes from
 [real squirrels](notes/field/README.md). In the [film](https://upload.wikimedia.org/wikipedia/commons/e/e1/Squirrel_squealing.ogv#t=42.8,44.4)
 the tip rises first, then changes direction. The toy plays the rise
 and return with one moving part. It cannot straighten the brush,
 delay the tip or flick it backwards independently.
+[Compare three film frames with the finished toy](notes/field/choice.md#the-finished-brush).
 
 ## Print files
 
@@ -90,6 +93,11 @@ support both pieces throughout. The slot is open near 12°. A pull there
 can release the brush unintentionally. Keep loose parts away from small
 children.
 
+The [two-hand study](notes/grip.md) shows one way to keep the same
+pinch during removal and refitting. The simulated fingers stay unusually
+straight. Check whether your pads can control the brush without slipping
+and whether the free fingers have enough room above the table.
+
 ## Status and credits
 
 | Item | Print status | What a print needs to tell us |
@@ -101,6 +109,7 @@ The owner declined the [original feeding squirrel](../squirrel/README.md)
 before printing. The marked base and sideways swing prompted this new
 pose, shape and mechanism. [First hand and joint studies](notes/concepts.md)
 · [Film, photographs and licences](notes/field/README.md)
+· [Reproduce assembly and use](notes/fit.md#assembly-and-replay)
 
 OpenAI Codex Cloud, GPT-6 family. Exact model variant and reasoning
 effort unknown. Original geometry under the [repository licence](../../LICENSE),

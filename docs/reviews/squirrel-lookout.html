@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; media-src blob:; img-src 'self' data:">
+<link rel="icon" href="../workshop.svg">
+<title>Lookout · A squirrel on four paws</title>
+<meta name="description" content="Lift the rigid brush over the back. Slide it out just short of halfway to see the rounded hips. Two printable PETG parts and a small joint trial.">
+<link rel="stylesheet" href="../objects/product.css">
+<link rel="stylesheet" href="../objects/squirrel.css">
+<link rel="stylesheet" href="../objects/use.css">
+<link rel="stylesheet" href="../objects/lookout.css">
+<script type="module" src="../objects/lookout-ui.mjs"></script>
+</head>
+<body>
+<header>
+  <a href="../#squirrel_lookout">← Workshop</a>
+  <span class="status">Unprinted</span>
+  <a href="#print">Print files</a>
+</header>
+<main>
+<section class="product" aria-label="Try the brush">
+  <div class="intro">
+    <small>Eastern grey squirrel · Two PETG pieces</small>
+    <h1>Lookout</h1>
+    <p>Lift the brush away from the ears. It turns low between the hips. Pause just short of halfway to take it off.</p>
+  </div>
+  <div class="stage">
+    <div class="scene">
+      <canvas hidden tabindex="0" aria-label="Drag or use the arrow keys to turn the squirrel."></canvas>
+      <img id="poster" alt="One-colour CAD view of a squirrel standing on four paws, brush folded over its back" src="../images/lookout/folded.webp">
+      <div id="pin" hidden></div>
+      <div class="tools" id="tools" hidden>
+        <button id="minus" aria-label="Zoom out">−</button>
+        <button id="plus" aria-label="Zoom in">+</button>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+    <div class="under">
+      <span id="hint">See the film below.</span>
+      <button id="share" hidden>Copy for chat</button>
+    </div>
+    <p id="message" role="status"></p>
+    <input hidden id="manual" readonly aria-label="View link for chat">
+  </div>
+  <div class="guide">
+    <div id="useTools"><a data-assembly href="squirrel-lookout-88bfadbc2cbd.html#play=all">Play all</a></div>
+    <nav aria-label="Tail actions" hidden>
+      <a href="#lift" aria-current="page">Lift</a>
+      <a href="#remove">Take off</a>
+      <a href="#refit">Put back</a>
+      <a href="#off">Body alone</a>
+    </nav>
+    <div id="controls" hidden>
+      <div id="motion">
+        <label for="move"><span id="action">Lift</span><output id="position" for="move"></output></label>
+        <input type="range" id="move" min="0" max="28" value="0" step=".01">
+        <div class="ticks" id="ticks"></div>
+      </div>
+      <div class="actions">
+        <button id="play">Replay</button>
+        <a id="putBack" href="#refit" hidden>Reinstall the brush</a>
+        <div id="looks" hidden role="group" aria-label="Views">
+          <button data-look="portrait">Whole</button>
+          <button data-look="side">Side</button>
+          <button data-look="root">Root</button>
+        </div>
+        <label class="width"><input type="checkbox" id="plain">One colour</label>
+      </div>
+      <p id="cue"></p>
+      <figure id="window">
+        <svg viewBox="-13 -15 28 26" role="img" aria-label="Side section through a short pivot and the slotted eye in the tail. The dotted line appears at the release angle.">
+          <g transform="scale(1,-1)" fill-rule="evenodd">
+            <path id="root"></path>
+            <path id="socket"></path>
+            <path id="axis" d="M-19 0H44" stroke="#1b3932" stroke-width=".34" stroke-dasharray=".8 .65"></path>
+          </g>
+        </svg>
+        <figcaption>
+          <h3 id="sectionLabel">Through one pivot</h3>
+          <p id="sectionCue">The slot turns with the brush.</p>
+          <div class="key"><span>Body</span><span>Tail</span></div>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="guide-links">
+      <a href="squirrel-lookout-88bfadbc2cbd.html#view=seat&amp;sample=10">Inspect step</a>
+      <a href="squirrel-lookout-88bfadbc2cbd.html#play=all&amp;start=practice">Assemble the trial</a>
+      <a href="lookout-grip.html#pinch">Try the grip</a>
+    </div>
+    <p class="note">The colours separate the pieces. Only the tail moves. Carry the toy by its body.</p>
+  </div>
+</section>
+<section id="evidence">
+  <small>Watch the gap over the back</small>
+  <h2>Three moments in a lift</h2>
+  <p>In <a href="https://upload.wikimedia.org/wikipedia/commons/e/e1/Squirrel_squealing.ogv#t=42.8,44.4">the original film</a> the tip rises first. The fur close to the rump hardly moves. The toy turns the whole brush together. Tap a pose to compare.</p>
+  <div class="sequence">
+    <figure>
+      <img src="../images/lookout/1070.jpg" loading="lazy" alt="A squirrel crouches with its brush folded just above the ears">
+      <img src="../images/lookout/side-0.webp" loading="lazy" alt="The printed shape in CAD at its forward stop">
+      <figcaption><a href="#lift&amp;look=side">42.80 s · Folded</a><p>The brush rises behind the hips and turns forward.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="../images/lookout/1072.jpg" loading="lazy" alt="A little daylight appears over the shoulders">
+      <img src="../images/lookout/side-8.webp" loading="lazy" alt="The CAD brush after eight degrees of lift">
+      <figcaption><a href="#lift&amp;at=8&amp;look=side">42.88 s · First lift</a><p>At 8° the tip clears the ears. The toy’s lower curve has already turned too.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="../images/lookout/1074.jpg" loading="lazy" alt="The squirrel raises its brush almost upright">
+      <img src="../images/lookout/side-28.webp" loading="lazy" alt="The CAD brush at its raised stop">
+      <figcaption><a href="#lift&amp;at=28&amp;look=side">42.96 s · Raised</a><p>The toy stops at 28°. The animal reaches higher and can bend the tip back.</p></figcaption>
+    </figure>
+  </div>
+  <p class="credits">Film frames cropped from <a href="https://commons.wikimedia.org/wiki/File:Squirrel_squealing.ogv">Squirrel squealing</a>, Doug Coldwell, 21 September 2006. JPEG crops under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="https://en.wikipedia.org/wiki/Wikipedia:General_disclaimer">Source disclaimer</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/squirrel_lookout/notes/field/README.md">Photographs and later frames</a>. Replay is slowed for handling.</p>
+</section>
+<section id="hips">
+  <div>
+    <small>At the root</small>
+    <h2>The pivots stay inside</h2>
+    <p>At 12°, just short of halfway, the two flats line up with the slot. Hold that angle and lift up and back. If it catches, lower it and rock gently to find the opening. Prying one side can damage the pivots.</p>
+    <p>A narrow recess is visible from behind. No shelf or pin projects beyond the rounded hips.</p>
+    <div class="guide-links"><a href="#remove&amp;at=1&amp;look=root">See the release</a><a href="#off">Body alone</a></div>
+  </div>
+  <img loading="lazy" src="../images/lookout/off.webp" alt="Rear view with tail removed showing the recess between the thighs">
+</section>
+<section class="print" id="print">
+  <small>QIDI Q2C · 0.4 mm nozzle · PETG</small>
+  <h2>Try the joint first</h2>
+  <p>Keep both trial pieces separate on the bed. The slot opens down. Let the parts cool. Look through the eye from both sides and check the two flat pivots before you fit the tab.</p>
+  <div class="sequence" id="cleanup">
+    <figure>
+      <img loading="lazy" src="../images/lookout/peel.svg" alt="Layer section through the trial heel. The red line across the slot is part of the brim.">
+      <figcaption><strong>1 · Clear the slot</strong>Peel off the thin red strip and the rest of the brim. Keep the two gold lips intact.</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="../images/lookout/enter.svg" alt="Section through one brown pivot as the gold slot slides down and left over the flat.">
+      <figcaption><strong>2 · Line up both flats</strong>Flat cut on the left. Slide the tab down and left, 21° from vertical. Back out if it catches.</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="../images/lookout/sit.svg" alt="Gold brush rocked forwards until its opening turns across the two pivots.">
+      <figcaption><strong>3 · Rock forwards</strong>Try both stops. Return to 12°, lift up and back, then refit along the same line.</figcaption>
+    </figure>
+  </div>
+  <p>The tab should stay on at both stops and lift out near 12°. If it slips off, binds or needs force, stop at the trial. A little extra plastic can <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/squirrel_lookout/notes/fit.md">close the clearance</a>.</p>
+  <div class="jobs">
+    <div><h3>Joint · 5.34 g</h3><p>34 min 11 s · Both cuts</p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/squirrel_lookout/trial.step">Trial STEP</a></div>
+    <div><h3>Body · 16.03 g</h3><p>58 min 35 s · Paws down</p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/squirrel_lookout/body.step">Body STEP</a></div>
+    <div><h3>Tail · 10.29 g</h3><p>1 h 4 min 37 s · Heel down</p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/squirrel_lookout/tail.step">Tail STEP</a></div>
+  </div>
+  <p><strong>Full toy · 2 h 03 min 12 s · 26.32 g.</strong> OrcaSlicer estimates from separate beds with the matching meshes. High Temp Plate, 0.20 mm layers, two walls, 7% adaptive cubic and the automatic brim. Supports are off. The support probe flagged each job. Check the bridge in the eye, under the belly and at the mouth. The tail stands tall on a small heel.</p>
+  <p>The print, feel and durability are untested. Keep the loose pieces away from small children.</p>
+  <a class="record" href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/squirrel_lookout">Editable CAD, checks and print notes →</a>
+</section>
+</main>
+<footer>
+  <a href="squirrel.html#swing">Original feeding pose · Declined before printing</a>
+  <a href="../#squirrel_lookout">Back to workshop ↑</a>
+</footer>
+</body>
+</html>
