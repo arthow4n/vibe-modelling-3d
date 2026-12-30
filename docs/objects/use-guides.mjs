@@ -297,6 +297,7 @@ export function guides(source,page,params,options=params) {
   const left=options?.get('hand')==='left'
   switch(source.id){
     case 'pixel-arc':return [source.guide]
+    case 'flick':return [source.guide]
     case 'lookout':return [lookout()]
     case 'squirrel':return [tail()]
     case 'glide-r3':return [retainedGlide()]

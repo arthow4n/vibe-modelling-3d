@@ -1,0 +1,38 @@
+{
+  "pin_1": {
+    "count": 106,
+    "min_gap_top_z_side": [
+      0.4497,
+      10.6,
+      1.0
+    ],
+    "max_gap_mm": 0.7659
+  },
+  "trial": {
+    "count": 106,
+    "min_gap_top_z_side": [
+      0.4497,
+      10.6,
+      1.0
+    ],
+    "max_gap_mm": 0.7638
+  },
+  "pin_2": {
+    "count": 106,
+    "min_gap_top_z_side": [
+      0.4507,
+      9.2,
+      -1.0
+    ],
+    "max_gap_mm": 0.7622
+  },
+  "pin_3": {
+    "count": 106,
+    "min_gap_top_z_side": [
+      0.4507,
+      0.4,
+      1.0
+    ],
+    "max_gap_mm": 0.7652
+  }
+}

@@ -137,6 +137,7 @@ test('product walkthroughs',{skip},async t=>{
     for(const [name,hash,run,slider] of [
       ['sunglasses-carry','#slide&view=open&at=45','run','stroke'],
       ['squirrel-lookout','#lift','play','move'],
+      ['squirrel-flick','#flick','play','move'],
       ['squirrel','#swing','play','move']
     ]){
       const tab=await visit(t,name,hash,phone)
@@ -159,6 +160,54 @@ test('product walkthroughs',{skip},async t=>{
       },{run,slider})
       assert.deepEqual(result,{advanced:true,changed:true,matches:true},name)
     }
+  })
+
+  await t.test('Flick keeps the hook, free links and seated key on the painted meshes',async t=>{
+    const tab=await visit(t,'squirrel-flick','#flick',phone)
+    const parts=async()=>{
+      await settle(tab)
+      return tab.evaluate(async()=>{
+        const {lastPaint}=await import(new URL('../objects/orbit.mjs',location.href))
+        return lastPaint(document.querySelector('canvas')).parts.map(({name,mesh,shift})=>
+          [name,mesh.points[0],mesh.points.at(-1),shift])
+      })
+    }
+    const start=await parts()
+    assert.deepEqual(start.map(p=>p[0]),['Body','Stem','Lower','Middle','Tip'])
+    await tab.locator('#ticks').getByText('Hook').tap()
+    const hook=await parts()
+    assert.deepEqual(hook.slice(0,2),start.slice(0,2))
+    for(let i=2;i<5;i++)assert.notDeepEqual(hook[i],start[i])
+    await tab.tap('nav [href="#bend"]')
+    assert.deepEqual(await parts(),start)
+    for(const [id,n,index] of [['tip',131,4],['middle',82,3],['lower',9,2]]){
+      const before=await parts()
+      await tab.locator('#'+id).fill(String(n))
+      const after=await parts()
+      assert.deepEqual(after.slice(0,index),before.slice(0,index))
+      for(let i=index;i<5;i++)assert.notDeepEqual(after[i],before[i])
+    }
+    assert.deepEqual(await parts(),hook)
+    await tab.tap('nav [href="#flick"]')
+    await tab.tap('#playUse')
+    await tab.locator('#usePlayer').waitFor()
+    await tab.locator('#useTime').fill('7')
+    assert.deepEqual(await parts(),hook)
+    await tab.tap('#inspectUse')
+    await tab.locator('#move').waitFor()
+    assert.deepEqual(await parts(),hook)
+    await tab.tap('nav [href="#remove"]')
+    for(const [at,x] of [[1,0],[1.5,12],[2,24]]){
+      await tab.locator('#move').fill(String(at))
+      const lifted=await parts()
+      assert.deepEqual(lifted[0],start[0])
+      for(let i=1;i<5;i++)assert.deepEqual(lifted[i],[...start[i].slice(0,3),[x,0,4.2]])
+    }
+    await tab.locator('a[href="#off"]').first().tap()
+    assert.deepEqual(await parts(),start.slice(0,1))
+    await tab.tap('#putBack')
+    await tab.locator('#ticks').getByText('Seated').tap()
+    assert.deepEqual(await parts(),start)
   })
 
   await t.test('a lifted squirrel tail keeps its exact slot and view on inspection',async t=>{

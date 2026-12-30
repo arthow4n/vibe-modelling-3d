@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; media-src blob:; img-src 'self' data:">
+<link rel="icon" href="../workshop.svg">
+<title>Flick · A squirrel with three tail joints</title>
+<meta name="description" content="Guide three bends up and over the back. Compare the toy with a filmed squirrel, lift out the tail and try the print-in-place first joint.">
+<link rel="stylesheet" href="../objects/product.css">
+<link rel="stylesheet" href="../objects/squirrel.css">
+<link rel="stylesheet" href="../objects/use.css">
+<link rel="stylesheet" href="../objects/lookout.css">
+<link rel="stylesheet" href="../objects/flick.css">
+<script type="module" src="../objects/flick-ui.mjs"></script>
+</head>
+<body>
+<header>
+  <a href="../#squirrel_flick">← Workshop</a>
+  <span class="status">Unprinted</span>
+  <a href="#print">Print files</a>
+</header>
+<main>
+<section class="product" aria-label="Try the brush">
+  <div class="intro">
+    <small>Eastern grey squirrel · Two PETG prints</small>
+    <h1>Flick</h1>
+    <p>Lift the brush, then curl the tip while the base stays low. Turn each joint by hand or replay a <a href="#evidence">filmed flick</a> in slow motion.</p>
+  </div>
+  <div class="stage">
+    <div class="scene">
+      <canvas hidden tabindex="0" aria-label="Drag or use the arrow keys to turn the squirrel."></canvas>
+      <img id="poster" alt="One-colour CAD view of a squirrel crouching low, brush folded over its back" src="../images/flick/folded.webp">
+      <div id="pin" hidden></div>
+      <div class="tools" id="tools" hidden>
+        <button id="minus" aria-label="Zoom out">−</button>
+        <button id="plus" aria-label="Zoom in">+</button>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+    <div class="under">
+      <span id="hint">See the film below.</span>
+      <button id="share" hidden>Copy for chat</button>
+    </div>
+    <p id="message" role="status"></p>
+    <input hidden id="manual" readonly aria-label="View link for chat">
+  </div>
+  <div class="guide">
+    <div id="useTools"><a data-assembly href="squirrel-flick-f8e95f0e1c20.html#play=all">Play all</a></div>
+    <nav aria-label="Tail actions" hidden>
+      <a href="#flick" aria-current="page">Flick</a>
+      <a href="#bend">Bend</a>
+      <a href="#remove">Take off</a>
+      <a href="#refit">Refit</a>
+      <a href="#off">Body alone</a>
+    </nav>
+    <div id="controls" hidden>
+      <div id="motion">
+        <label for="move"><span id="action">Flick</span><output id="position" for="move"></output></label>
+        <input type="range" id="move" min="0" max="20" value="0" step=".04">
+        <div class="ticks" id="ticks"></div>
+      </div>
+      <div id="joints" hidden>
+        <label for="lower">Lower</label><input id="lower" type="range" min="0" value="0"><output id="lowerValue" for="lower"></output>
+        <label for="middle">Middle</label><input id="middle" type="range" min="0" value="0"><output id="middleValue" for="middle"></output>
+        <label for="tip">Tip</label><input id="tip" type="range" min="0" value="0"><output id="tipValue" for="tip"></output>
+      </div>
+      <div class="actions">
+        <button id="play">Replay</button>
+        <a id="putBack" href="#refit" hidden>Refit the tail</a>
+        <div id="looks" hidden role="group" aria-label="Views">
+          <button data-look="portrait">Whole</button>
+          <button data-look="side">Side</button>
+          <button data-look="back">Back</button>
+          <button data-look="root">Root</button>
+        </div>
+        <label class="width"><input type="checkbox" id="plain">One colour</label>
+      </div>
+      <p id="cue"></p>
+      <figure id="follow">
+        <img id="followImage" src="../images/flick/field-1070.jpg" width="286" height="270" alt="Matching moment in the film">
+        <figcaption>
+          <h3 id="followLabel">Film · 42.80 s</h3>
+          <p>Lower, middle and tip angles on the toy</p>
+          <strong id="turns">0° / 0° / 0°</strong>
+          <a href="#evidence">Compare both views ↓</a>
+          <a class="source" href="#credits">Doug Coldwell · CC BY-SA 3.0</a>
+        </figcaption>
+      </figure>
+      <figure id="window" hidden>
+        <svg viewBox="10 -25 27 24" role="img" aria-label="Section through the removable key and the lower pocket behind the lip.">
+          <g transform="scale(1,-1)" fill-rule="evenodd">
+            <path id="root"></path>
+            <path id="socket"></path>
+          </g>
+        </svg>
+        <figcaption>
+          <h3 id="sectionLabel">Behind the lip</h3>
+          <p id="sectionCue">Lift before sliding out.</p>
+          <div class="key"><span>Body</span><span>Tail</span></div>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="guide-links">
+      <a href="squirrel-flick-f8e95f0e1c20.html#view=seat&amp;sample=8">Inspect step</a>
+      <a href="squirrel-flick-f8e95f0e1c20.html#play=all&amp;start=practice">Assemble the trial</a>
+    </div>
+    <p class="note">The gold pieces print together. No spring holds a pose or drives the motion. Support the brush and carry the toy by its body.</p>
+  </div>
+</section>
+<section id="evidence">
+  <small>17 frames · 0.64 seconds</small>
+  <h2>Follow the last bend</h2>
+  <p>The lowest curve hardly shifts at first. The tip lifts, turns to the right, then drops while the lower section starts moving back. Watch the end rise a second time.</p>
+  <div class="pair">
+    <figure>
+      <img id="field" src="../images/flick/field-1070.jpg" width="286" height="270" alt="The real squirrel in the selected frame">
+      <figcaption>Film · Doug Coldwell</figcaption>
+    </figure>
+    <figure>
+      <img id="sample" src="../images/flick/cad-1070.webp" width="572" height="540" alt="The corresponding pose of the printed shape in CAD">
+      <figcaption>Flick · CAD</figcaption>
+    </figure>
+  </div>
+  <div id="compareTools" hidden>
+    <div class="compareHead">
+      <button id="watch">Play pair</button>
+      <output id="stamp" for="frames">42.80 s · 1070</output>
+      <a id="inspectPair" href="#flick&amp;look=side">Inspect in 3D ↑</a>
+    </div>
+    <input id="frames" type="range" min="0" max="16" value="0" aria-label="Film and model together">
+    <div class="ticks">
+      <button data-time="0">Rest</button><button data-time="4">Lift</button>
+      <button data-time="7">Turn</button><button data-time="8">Hook</button>
+      <button data-time="13">Again</button><button data-time="16">Curl</button>
+    </div>
+  </div>
+  <p>Both views run at 2 frames per second, 12½ times slower than the film. The squirrel also turns in depth. Flick bends in one plane and keeps a fixed lower stem. The hook stays more open and the tip higher. The angles describe <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/squirrel_flick/notes/field.md">the toy’s fit to visible fur</a>.</p>
+  <details class="trace">
+    <summary>How close is the hook?</summary>
+    <div>
+      <img loading="lazy" src="../images/flick/turn.svg" width="684" height="486" alt="At 43.08 seconds both tips point up. At 43.12 both point down, with the real tip steeper. At 43.32 both rise again.">
+      <p>The green dots estimate the middle of the fur, starting near the hip. The orange rings are the toy’s bearings. Only the three moving links are drawn. In 40 milliseconds the tip drops about 60 pixels while the lowest curve shifts just one. The toy follows the change of direction and leaves its tip about 5 mm too high at this scale.</p>
+    </div>
+  </details>
+  <p class="credits" id="credits">Frames 1070–1086 of <a href="https://commons.wikimedia.org/wiki/File:Squirrel_squealing.ogv"><i>Squirrel squealing.ogv</i></a> by Doug Coldwell, 21 September 2006. Cropped and converted to JPEG under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="https://en.wikipedia.org/wiki/Wikipedia:General_disclaimer">Original disclaimer</a> · <a href="https://upload.wikimedia.org/wikipedia/commons/e/e1/Squirrel_squealing.ogv#t=42.8,43.48">Original at 42.8 s</a></p>
+</section>
+<section id="hips">
+  <div>
+    <small>At the root</small>
+    <h2>The hook leaves with the tail</h2>
+    <p>The short stem turns up from a slot between the haunches. Its toe sits behind a lip inside the rump. The opening remains visible from behind.</p>
+    <p>Hold the shoulders down. Lift the stem 4.2 mm, then draw it straight back. Slide in above the lip and lower to refit. Stop if it catches.</p>
+    <div class="guide-links"><a href="#remove&amp;at=1&amp;look=root">See the lift</a><a href="#off">Body alone</a></div>
+  </div>
+  <img loading="lazy" src="../images/flick/off.webp" alt="Rounded hips with an opening near the back and no projecting tail hardware">
+  <div class="fit" aria-label="Look inside the slot">
+    <a href="#refit&amp;at=0.55&amp;look=root"><img loading="lazy" src="../images/flick/enter.svg" alt="The golden toe clears the brown sill">Slide in</a>
+    <a href="#refit&amp;at=1&amp;look=root"><img loading="lazy" src="../images/flick/lower.svg" alt="The toe sits directly above the pocket">Lower 4.2 mm</a>
+    <a href="#refit&amp;at=2&amp;look=root"><img loading="lazy" src="../images/flick/catch.svg" alt="The downturned tip sits behind the lip">Seated</a>
+  </div>
+</section>
+<section class="print" id="print">
+  <small>QIDI Q2C · 0.4 mm nozzle · PETG</small>
+  <h2>Try one bearing first</h2>
+  <p>The trial keeps the real slot, toe, first bearing and stops. Print at 100% in the supplied orientation. Leave the two moving pieces nested. After cooling, clear the brim and inspect both sides for threads or a fused seam.</p>
+  <div class="sequence" id="cleanup">
+    <figure>
+      <img loading="lazy" src="../images/flick/trial.webp" alt="Trial receiver and first two captive pieces laid flat on the bed">
+      <figcaption><strong>1 · Bend and return</strong>Hold the stem and turn the short end gently between its stops. Guide it back by hand. It should stay captive.</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="../images/flick/over.webp" alt="The folded brush lifted with the toe above the lip">
+      <figcaption><strong>2 · Check the seat</strong>Slide the toe over the lip and lower. Try a light pull back. Lift before pulling again to remove. Repeat the fit.</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="../images/flick/plate.webp" alt="The complete tail as one nested print on its broad side">
+      <figcaption><strong>3 · Keep the links together</strong>Print the full tail flat. Leave all four solids in place as one object. Keep supports out of every bearing.</figcaption>
+    </figure>
+  </div>
+  <details class="practice">
+    <summary>How far should the trial turn?</summary>
+    <ol>
+      <li><img loading="lazy" src="../images/flick/stop-0.webp" width="396" height="546" alt="The short end is folded towards the toe">Folded · 0°</li>
+      <li><img loading="lazy" src="../images/flick/stop-15.webp" width="396" height="546" alt="The printed position lies between the stops">On bed · 15°</li>
+      <li><img loading="lazy" src="../images/flick/stop-34.webp" width="396" height="546" alt="The end is now closer to upright">Raised · 34°</li>
+    </ol>
+    <p>Rest the short brush flat after cleanup, with the toe pointing left. Hold the lower stem still. Turn the short end anticlockwise to the folded stop, then clockwise through the whole arc. Guide it back by hand. The colours show the moving seam. One colour of PETG is enough. Try ten slow cycles, checking for binding, white marks or damage.</p>
+  </details>
+  <p>If the joint binds, cracks, pulls apart or slips out of the seat, stop at the trial. A short end cannot test the weight of the whole brush. <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/squirrel_flick/notes/printing.md">Inspect the sliced layers and fit limits.</a></p>
+  <div class="jobs">
+    <div><h3>Trial · 10.88 g</h3><p>36 min 54 s · Supports off</p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/squirrel_flick/trial.step">Trial STEP</a></div>
+    <div><h3>Body · 18.25 g</h3><p>1 h 3 min 32 s · Paws down</p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/squirrel_flick/body.step">Body STEP</a></div>
+    <div><h3>Tail · 17.40 g</h3><p>48 min 36 s · Supports off</p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/squirrel_flick/tail.step">Tail STEP</a></div>
+  </div>
+  <p><strong>Full toy · 1 h 52 min 8 s · 35.65 g.</strong> OrcaSlicer estimates from two separate matching meshes. Generic PETG, High Temp Plate, 0.20 mm layers, two walls, 7% adaptive cubic and automatic brim. Enable automatic tree supports only for the body. Remove them under the face and chest. Confirm the socket is clear.</p>
+  <p>The print, joint friction, grip and wear are untested. Check for rocking with the whole brush. A deliberate lean in CAD shifted the end piece about 6.5 mm sideways. Keep fingers out of closing seams and loose pieces away from small children.</p>
+  <p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/squirrel_flick/notes/grip.md">See the two-hand study</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/squirrel_flick/notes/fit.md">Inspect joint play and travel</a></p>
+  <a class="record" href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/squirrel_flick">Editable CAD, checks and print notes →</a>
+</section>
+</main>
+<footer>
+  <a href="squirrel-lookout.html#lift">Lookout · Rigid brush</a>
+  <a href="squirrel.html#swing">Original feeding pose</a>
+  <a href="../#squirrel_flick">Back to workshop ↑</a>
+</footer>
+</body>
+</html>

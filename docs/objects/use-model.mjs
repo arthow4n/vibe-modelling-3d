@@ -23,6 +23,10 @@ export async function loadModel(id,read=readModel) {
         import('./glide-r2.mjs'),read(id),read('pixel-three'),read('pixel-pocket')])
       return glideReview(release,family,reference)
     }
+    case 'flick':{
+      const [{flickReview},data]=await Promise.all([import('./flick.mjs'),read(id)])
+      return flickReview(data)
+    }
     case 'lookout':{
       const [{lookoutReview},data]=await Promise.all([import('./lookout.mjs'),read(id)])
       return lookoutReview(data)

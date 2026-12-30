@@ -1,0 +1,203 @@
+{
+  "trial_root": {
+    "draw": [
+      0,
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.85,
+      0.9,
+      1,
+      1.05,
+      1.11,
+      1.2,
+      1.35,
+      1.5,
+      1.7,
+      2
+    ],
+    "entry_mm": 0.26,
+    "loose_mm": 9.108,
+    "blocked_mm3": {
+      "pull_first": 44.2008,
+      "miss_side": 24.11019,
+      "overlift": 0.51528,
+      "short_lift": 14.152
+    }
+  },
+  "trial_pin": {
+    "lower": {
+      "gap_as_printed_mm": 0.341915,
+      "stops_deg": [
+        0,
+        34
+      ],
+      "intermediate_deg": [
+        2,
+        8,
+        9,
+        12,
+        18,
+        19,
+        20,
+        22,
+        23
+      ],
+      "blocked_mm3": {
+        "below": 0.99694,
+        "above": 2.62745,
+        "through_bed": 242.30577,
+        "out_of_ring": 17.92568
+      }
+    }
+  },
+  "whole_root": {
+    "draw": [
+      0,
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.85,
+      0.9,
+      1,
+      1.05,
+      1.11,
+      1.2,
+      1.35,
+      1.5,
+      1.7,
+      2
+    ],
+    "entry_mm": 0.26,
+    "loose_mm": 9.108,
+    "blocked_mm3": {
+      "pull_first": 44.2008,
+      "miss_side": 24.11019,
+      "overlift": 0.51528,
+      "short_lift": 14.152
+    }
+  },
+  "bearings": {
+    "lower": {
+      "gap_as_printed_mm": 0.341915,
+      "stops_deg": [
+        0,
+        34
+      ],
+      "intermediate_deg": [
+        2,
+        8,
+        9,
+        12,
+        18,
+        19,
+        20,
+        22,
+        23
+      ],
+      "blocked_mm3": {
+        "below": 0.99694,
+        "above": 2.62745,
+        "through_bed": 242.30577,
+        "out_of_ring": 17.92568
+      }
+    },
+    "middle": {
+      "gap_as_printed_mm": 0.341915,
+      "stops_deg": [
+        0,
+        88
+      ],
+      "intermediate_deg": [
+        4,
+        7,
+        35,
+        47,
+        48,
+        51,
+        63,
+        66,
+        70,
+        82
+      ],
+      "blocked_mm3": {
+        "below": 3.30051,
+        "above": 5.10077,
+        "through_bed": 242.30577,
+        "out_of_ring": 17.92568
+      }
+    },
+    "tip": {
+      "gap_as_printed_mm": 0.341915,
+      "stops_deg": [
+        0,
+        132
+      ],
+      "intermediate_deg": [
+        1,
+        4,
+        30,
+        41,
+        49,
+        67,
+        84,
+        106,
+        122,
+        131
+      ],
+      "blocked_mm3": {
+        "below": 2.76916,
+        "above": 13.80132,
+        "through_bed": 242.30577,
+        "out_of_ring": 17.92568
+      }
+    }
+  },
+  "other_pairs": {
+    "poses": [
+      "1070",
+      "1071",
+      "1072",
+      "1074",
+      "1075",
+      "1076",
+      "1077",
+      "1078",
+      "1081",
+      "1083",
+      "1086",
+      "limits",
+      "lift",
+      "slide",
+      "clear"
+    ],
+    "minimum_mm_at": {
+      "body to lower": [
+        5.3277,
+        "1070"
+      ],
+      "body to middle": [
+        5.8655,
+        "1070"
+      ],
+      "body to tip": [
+        8.4639,
+        "1070"
+      ],
+      "stem to middle": [
+        3.3838,
+        "1070"
+      ],
+      "stem to tip": [
+        10.165,
+        "limits"
+      ],
+      "lower to tip": [
+        3.3838,
+        "1070"
+      ]
+    }
+  }
+}

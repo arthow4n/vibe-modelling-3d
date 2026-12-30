@@ -30,6 +30,7 @@ test('a use guide plays native stops in either direction and cuts only after a h
 const reviews=[
   ['pixel-arc',['lift','turn','close'],['lift turn close']],
   ['lookout',['lift'],['lift remove refit']],
+  ['flick',['flick'],['flick remove refit']],
   ['squirrel',['swing'],['swing remove refit']],
   ['glide-r2',['lift'],['lift turn close']],
   ['glide-r3',['remove'],['remove refit lift turn close']],
@@ -84,6 +85,33 @@ for(const [id,pages,orders] of reviews)test(id+' uses the review meshes for each
         }
         assert.ok(changed,guide.name+' · '+step.id)
       }
+    }
+  }
+  if(id==='flick'){
+    const [guide]=guides(model,'flick')
+    const view=(page,at)=>model.pose({page,at})
+    const folded=view('flick',0),turn=view('flick',7),hook=view('flick',8)
+    assert.deepEqual(locations(folded.parts.slice(0,2)),locations(hook.parts.slice(0,2)))
+    assert.deepEqual(turn.angles,[19,63,67])
+    assert.deepEqual(hook.angles,[9,82,131])
+    assert.equal(model.pose(sequence(guide).sample(7).state).value,'43.12 s in film')
+    assert.deepEqual(locations(folded.parts),locations(view('flick',20).parts))
+    assert.deepEqual(locations(view('remove',0).parts),locations(folded.parts))
+    assert.deepEqual(view('off',0).parts.map(p=>p.name),['Body'])
+    for(const at of [0,.5,1,1.25,1.5,2]){
+      const {parts}=view('remove',at)
+      assert.deepEqual(locations(parts),locations(view('refit',2-at).parts))
+      for(const {shift} of parts.slice(1))
+        assert.deepEqual(shift,[Math.max(0,at-1)*24,0,Math.min(1,at)*4.2])
+    }
+    const bend=bends=>model.pose({page:'bend',bends})
+    assert.deepEqual(bend([90,120,190]).angles,[34,88,132])
+    assert.deepEqual(bend([-6,NaN]).angles,[0,0,0])
+    for(let i=0;i<3;i++){
+      const single=bend([0,1,2].map(j=>i===j?15:0))
+      const before=locations(folded.parts),after=locations(single.parts)
+      assert.deepEqual(before.slice(0,2+i),after.slice(0,2+i))
+      assert.notDeepEqual(before[2+i],after[2+i])
     }
   }
   if(id==='lookout'){

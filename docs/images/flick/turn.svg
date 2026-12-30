@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="684" height="486" viewBox="0 0 342 243">
+<title>The first turn, drop and next lift</title>
+<desc>Green dots follow the fur. Orange rings show the three pivots. The final orange segment stays too open during the drop.</desc>
+<rect width="342" height="243" rx="9" fill="#faf7ef"/>
+<g font-family="system-ui,sans-serif" font-weight="600" font-size="12" fill="#162f30">
+<polyline points="33.00,17.00 56.00,17.00" fill="none" stroke="#155744" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="44.00" cy="17.00" r="1.6" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<polyline points="172.00,17.00 195.00,17.00" fill="none" stroke="#b55012" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="183.00" cy="17.00" r="3.1" stroke="#b55012" stroke-width="1.7" fill="#fff"/>
+<text x="64" y="21">Fur estimate</text>
+<text x="203" y="21">Flick links</text>
+<polyline points="57.00,213.00 72.93,191.76 77.18,168.40 68.68,145.03 50.63,122.73 32.57,104.68 37.88,78.13 76.12,46.27" fill="none" stroke="#155744" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="57.00" cy="213.00" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="72.93" cy="191.76" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="77.18" cy="168.40" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="68.68" cy="145.03" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="50.63" cy="122.73" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="32.57" cy="104.68" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="37.88" cy="78.13" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="76.12" cy="46.27" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<polyline points="72.93,146.62 45.69,116.37 42.85,75.76 71.79,49.70" fill="none" stroke="#b55012" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="72.93" cy="146.62" r="3.2" stroke="#b55012" stroke-width="1.7" fill="#fff"/>
+<circle cx="45.69" cy="116.37" r="3.2" stroke="#b55012" stroke-width="1.7" fill="#fff"/>
+<circle cx="42.85" cy="75.76" r="3.2" stroke="#b55012" stroke-width="1.7" fill="#fff"/>
+<circle cx="71.79" cy="49.70" r="1.8" stroke="#b55012" stroke-width="1.7" fill="#b55012"/>
+<text x="57" y="234" text-anchor="middle">43.08 s</text>
+<polyline points="114.00,41.00 114.00,215.00" fill="none" stroke="#ddd7c9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="171.00,213.00 189.05,191.76 192.24,168.40 180.56,146.09 152.95,126.98 131.71,111.05 137.02,85.56 156.13,73.88 177.37,83.44 197.55,109.99" fill="none" stroke="#155744" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="171.00" cy="213.00" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="189.05" cy="191.76" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="192.24" cy="168.40" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="180.56" cy="146.09" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="152.95" cy="126.98" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="131.71" cy="111.05" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="137.02" cy="85.56" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="156.13" cy="73.88" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="177.37" cy="83.44" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="197.55" cy="109.99" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<polyline points="186.93,146.62 154.85,121.56 158.40,81.01 191.78,101.06" fill="none" stroke="#b55012" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="186.93" cy="146.62" r="3.2" stroke="#b55012" stroke-width="1.7" fill="#fff"/>
+<circle cx="154.85" cy="121.56" r="3.2" stroke="#b55012" stroke-width="1.7" fill="#fff"/>
+<circle cx="158.40" cy="81.01" r="3.2" stroke="#b55012" stroke-width="1.7" fill="#fff"/>
+<circle cx="191.78" cy="101.06" r="1.8" stroke="#b55012" stroke-width="1.7" fill="#b55012"/>
+<text x="171" y="234" text-anchor="middle">43.12 s</text>
+<polyline points="228.00,41.00 228.00,215.00" fill="none" stroke="#ddd7c9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="285.00,213.00 310.49,189.64 315.80,165.21 304.12,137.60 269.07,116.36 248.89,95.12 253.14,69.63 272.26,56.89 299.87,51.58" fill="none" stroke="#155744" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="285.00" cy="213.00" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="310.49" cy="189.64" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="315.80" cy="165.21" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="304.12" cy="137.60" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="269.07" cy="116.36" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="248.89" cy="95.12" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="253.14" cy="69.63" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="272.26" cy="56.89" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<circle cx="299.87" cy="51.58" r="1.4" stroke="#155744" stroke-width="1.7" fill="#155744"/>
+<polyline points="300.93,146.62 274.22,115.90 260.97,77.41 290.80,52.38" fill="none" stroke="#b55012" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="300.93" cy="146.62" r="3.2" stroke="#b55012" stroke-width="1.7" fill="#fff"/>
+<circle cx="274.22" cy="115.90" r="3.2" stroke="#b55012" stroke-width="1.7" fill="#fff"/>
+<circle cx="260.97" cy="77.41" r="3.2" stroke="#b55012" stroke-width="1.7" fill="#fff"/>
+<circle cx="290.80" cy="52.38" r="1.8" stroke="#b55012" stroke-width="1.7" fill="#b55012"/>
+<text x="285" y="234" text-anchor="middle">43.32 s</text>
+</g>
+</svg>

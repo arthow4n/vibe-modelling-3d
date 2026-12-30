@@ -1,0 +1,80 @@
+{
+  "margin_mm": 1.5,
+  "seated": {
+    "body / lower": {
+      "accepted": 2,
+      "least_bound_mm": 1.7238128819275973,
+      "sampled_mm": 6.63003695492322,
+      "angles_deg": [
+        8.5,
+        0.0,
+        0.0
+      ]
+    },
+    "body / middle": {
+      "accepted": 17,
+      "least_bound_mm": 2.311575956178422,
+      "sampled_mm": 7.568251828961415,
+      "angles_deg": [
+        2.125,
+        5.5,
+        0.0
+      ]
+    },
+    "stem / middle": {
+      "accepted": 2048,
+      "least_bound_mm": 1.8699496690509751,
+      "sampled_mm": 2.787278351106618,
+      "angles_deg": [
+        23.90625,
+        51.5625,
+        0.0
+      ]
+    },
+    "body / tip": {
+      "accepted": 46,
+      "least_bound_mm": 1.5392149749461836,
+      "sampled_mm": 8.53478270447581,
+      "angles_deg": [
+        2.125,
+        2.75,
+        4.125
+      ]
+    },
+    "stem / tip": {
+      "accepted": 81,
+      "least_bound_mm": 1.700844721295237,
+      "sampled_mm": 14.65866571154342,
+      "angles_deg": [
+        29.75,
+        82.5,
+        123.75
+      ]
+    },
+    "lower / tip": {
+      "accepted": 4096,
+      "least_bound_mm": 1.7779303846415104,
+      "sampled_mm": 2.7301235111441926,
+      "angles_deg": [
+        0.0,
+        33.6875,
+        130.96875
+      ]
+    }
+  },
+  "removal": [
+    [
+      4.9261,
+      8.6345
+    ],
+    [
+      5.3442,
+      9.534
+    ],
+    [
+      5.1723,
+      9.3621
+    ]
+  ],
+  "rejected_obstructed_pivot": true
+}
