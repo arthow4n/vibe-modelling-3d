@@ -54,7 +54,7 @@ is available. Quantities describe the original kit.
 
 Discuss other materials or hardware with the owner before making them
 necessary. A supplier listing does not establish approval or availability.
-The [declined Glide revisions](../../../../model/pixel_three/README.md#glide-r3)
+The [declined Glide R3 proposal](../../../../model/pixel_three/README.md#glide-r3)
 needed a steel pin and M2 hardware absent from this kit.
 
 | Metric | Screw length in mm × count | Nuts |

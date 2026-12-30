@@ -277,6 +277,7 @@ function stand(brush) {
 export function guides(source,page,params,options=params) {
   const left=options?.get('hand')==='left'
   switch(source.id){
+    case 'pixel-arc':return [source.guide]
     case 'squirrel':return [tail()]
     case 'glide-r3':return [retainedGlide()]
     case 'glide-r2':return [revisedGlide()]

@@ -1,5 +1,7 @@
 # Three pocket grips for the Pixel 11 Pro XL
 
+**Current design** · [Arc, a fully printed grip with two integral pivots](../pixel_arc/README.md)
+
 ## Glide R3
 
 **Archive · Declined before printing on 30 December 2026. Skip both

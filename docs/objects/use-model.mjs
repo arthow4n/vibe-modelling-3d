@@ -10,6 +10,10 @@ export async function readModel(id) {
 
 export async function loadModel(id,read=readModel) {
   switch(id){
+    case 'pixel-arc':{
+      const [{arc},data]=await Promise.all([import('./pixel-arc.mjs'),read(id)])
+      return arc(data)
+    }
     case 'glide-r3':{
       const {loadRetained}=await import('./glide-r3.mjs')
       return loadRetained(read)
