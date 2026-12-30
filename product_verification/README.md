@@ -125,6 +125,18 @@ No detailed MotionResult/solver trace is duplicated by default; linked existing
 checks/native records own their diagnostics. Python checker/factory output is
 redirected to stderr, preserving JSON stdout. Saved receipts are not result caches.
 
+## When a missing check must block delivery
+
+The [Pixel case](../model/pixel_bridge/notes/contract.md) has a separate
+release command. Its reviewed inventory fixes both user intent and
+engineering questions across candidates. The opt-in
+[Contract.assess](contract.py) compares that inventory to the plan,
+requires exact evidence scope, runs the full plan and returns the
+report and denied targets. Invalid plans raise. A stale answer alongside
+a passing one still blocks that question. The product owns its release
+stages and must stop on errors. Keep using the normal CLI for iteration.
+No other consumer changes behaviour.
+
 ## Composition and outcomes
 
 `Plan` receives requirements, current questions, candidate scope, ordinary `Check`

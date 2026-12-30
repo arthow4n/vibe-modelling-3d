@@ -1,0 +1,99 @@
+{
+  "edition": "pixel-case-2026-12-30",
+  "user_requirements": [
+    {
+      "id": "pixel.seat",
+      "text": "A complete flat accessory must sit level and stable on the fitted case with the ring attached and folded.",
+      "source": {"reference": "model/pixel_arc/notes/checks.md#folded-accessories", "statement": "The owner rejected tipping under a flat power bank, and the omission of that test. Earlier use included flat chargers and mounts."},
+      "acceptance_criteria": ["No tipping under the intended load.", "No special folded swivel alignment, removal or separate fitting step."]
+    },
+    {
+      "id": "pixel.pickup",
+      "text": "A middle finger can find and open the ring by feel from the USB end or diagonally and the same hand can lift the phone out of a pocket.",
+      "source": {"reference": "model/pixel_grip/feedback.md", "statement": "Camera end in first. The hand reaches from below, often at an angle. A flat recess or needing the other hand to raise the grip defeated the action."},
+      "acceptance_criteria": ["One hand, without looking or prying with a nail."]
+    },
+    {
+      "id": "pixel.motion",
+      "text": "A useful single-finger ring folds freely and turns around the grip while remaining securely captured.",
+      "source": {"reference": "model/pixel_three/README.md#glide-print-feedback--2026-12-30", "statement": "Free folding is welcome. Ring play and an unreliable axle were objectionable. The grip has to stay together in use."},
+      "acceptance_criteria": ["Rotation and folding must not unlock the grip."]
+    },
+    {
+      "id": "pixel.profile",
+      "text": "Keep the ring seat and base slim enough for everyday use.",
+      "source": {"reference": "model/pixel_grip/feedback.md", "statement": "The bulky dial and its seat were unacceptable even if printed cleanly."},
+      "acceptance_criteria": []
+    },
+    {
+      "id": "pixel.fit",
+      "text": "The fitted case holds the handset and backing stably through assembly, grip and release.",
+      "source": {"reference": "model/pixel_arc/notes/checks.md#two-different-fits", "statement": "The phone normally stays in the case. Keeping the empty parts locked together is unnecessary."},
+      "acceptance_criteria": ["Check with the phone fitted."]
+    },
+    {
+      "id": "pixel.protect",
+      "text": "Protect the screen, camera and buttons while preserving access to the controls, cameras, audio and USB.",
+      "source": {"reference": "model/pixel_grip/case.md", "statement": "Keep the raised edges, usable camera opening and covered buttons. Leave room for the plug and the openings."},
+      "acceptance_criteria": []
+    },
+    {
+      "id": "pixel.make",
+      "text": "Make the complete case and grip printable and practical to assemble on the owner's equipment.",
+      "source": {"reference": "model/pixel_arc/notes/checks.md#what-changed-the-design", "statement": "Use the approved polymers and a printable axis. The loose filament axle and proposed pin, screws and nuts were declined."},
+      "acceptance_criteria": ["QIDI Q2C with 0.4 mm nozzle.", "PETG and TPU 95A. No filament axle or added hardware."]
+    },
+    {
+      "id": "pixel.review",
+      "text": "Show the complete power-bank fit and actual assembly and use. Deny delivery if an invariant lacks valid evidence.",
+      "source": {"reference": "model/pixel_arc/notes/checks.md#folded-accessories", "statement": "The owner flagged the missing power-bank simulation in the folded view and required denial on missing verification."},
+      "acceptance_criteria": ["All applicable invariants must have current, conclusive passing evidence."]
+    }
+  ],
+  "digital": [
+    ["pixel.seat","bank","CAD","Full 65 × 100 mm bank at body centre and 15 mm USB-ward, smaller and larger reference rectangles, placement variation and every folded swivel angle. No intrusion or alignment step."],
+    ["pixel.seat","discs","CAD","Full Ø40 and Ø56 faces including placement variation and every folded swivel angle. No intrusion or alignment step."],
+    ["pixel.seat","balance","statics","At the actual first plane require positive contact area and at least 2 mm residual support margin at every allowed load on fixed material alone. No nominal tilt or rocking."],
+    ["pixel.seat","height","statics","Include the camera and grip under combined play and height errors. Test differential land heights and load reversals, with no contact on unintended parts, no gross tipping and bounded tilt."],
+    ["pixel.pickup","approach","kinematics","Whole hand, actual folded grip. A low USB approach and both 15 degree diagonals open it from contact. Check off-centre aim, a high miss and recovery after drift."],
+    ["pixel.pickup","transfer","kinematics","Continuous skin and both arms through lift, edge grip, withdrawal and release. Positive opening drive, no forbidden crossings, reach checked, and a lost-contact control. Compare the alternate rigid fingers independently."],
+    ["pixel.pickup","hold","statics","Balance 2.943 N in a one-handed grip with the pocket backing and after leaving it, at friction 0.50 or less and at most 12 N per contact, with both axes free. Try losing the side grip."],
+    ["pixel.motion","sweep","CAD","Demonstrate free swivel through 360 degrees, fold through 0–130 degrees, the supported turn with a finger through and an obstructed overtravel control."],
+    ["pixel.motion","capture","CAD","Prove both pivot ends and the swivel are mechanically trapped when backed. Bound pull-out, pinch and lift with bearing play and dimensional uncertainty."],
+    ["pixel.motion","sections","analytical","Check printed structural sections along the load path including the weaker pivot direction, one-sided loading, roof and retaining lip. Keep a substantial advantage over the rejected 1.75 mm axle."],
+    ["pixel.profile","bulk","CAD","No thicker than 17.6 mm folded including screen lip. Limit rigid material above the 3.40 mm back to 5.11 cm³ including all added bearing lands. Retain at least 23 mm usable finger width."],
+    ["pixel.fit","stack","CAD","One solid per part, no fitted intersections, backed cover, registration at both edges, front retention and rattle sensitivity. Compare the actual uncompressed rim."],
+    ["pixel.fit","build","CAD","Check every loose-part move against prior parts, including intermediate poses, required TPU displacement and a blocked wrong move. All pieces must be accounted for."],
+    ["pixel.protect","faces","CAD","At least 1.2 mm front and 0.5 mm rear guard over the 4.60 mm island. Check the uncertain island and lens fields against the rim, back and moving grip."],
+    ["pixel.protect","controls","CAD","Three independent covered presses with return space, both USB housing gauges including offsets, upper mic and both lower audio gauges."],
+    ["pixel.make","kit","CAD","Only printed rigid PETG parts and TPU 95A rim. No extra axle, hardware, gluing or loose print aids. Match the complete kit to printable STEP solids."],
+    ["pixel.make","slice","manufacturing","Real Q2C 0.4 mm, 0.20 mm two-material job set, matching source meshes and STEP, correct profiles and bed fit. Review automatic supports, starts, bridges, axial and radial running rooms and critical sections from commands."],
+    ["pixel.review","use","browser","Check the actual review, assembly and use playback, free inspection and sharing. Exercise the full gauge and failed comparison, swivel, sections and the controls on a narrow screen."],
+    ["pixel.review","regression","negative controls","The same verifier must reject Arc, unstable contact, undersized gauge coverage and omitted, stale, inconclusive or failed obligations."]
+  ],
+  "physical": [
+    ["pixel.seat","printed","A real power bank and discs lie flat without rocking when pressed alternately. Check actual alignment, dimensions, play and surface flatness."],
+    ["pixel.pickup","blind","Blind one-handed pocket pickup and return work straight and diagonally, including drift. Confirm purchase, comfort, effort and fabric clearance."],
+    ["pixel.motion","wear","The printed assembly turns freely and stays captured under use, pull, wear and repeated folding."],
+    ["pixel.profile","carry","The owner finds the fitted profile and ring comfortable in use and in a pocket."],
+    ["pixel.fit","device","The real phone and back fit securely without click, peel or distortion."],
+    ["pixel.protect","device","Actual camera field, guard, glass, keys, audio and plugs work."],
+    ["pixel.make","print","The complete kit actually prints cleanly and assembles without damage."]
+  ],
+  "gauges": {
+    "rectangles_mm": [[60,95],[65,100],[70,110]],
+    "disc_diameters_mm": [40,56],
+    "rectangle_centres_y_mm": [0,-15],
+    "xy_offsets_mm": [-5,0,5],
+    "bank_yaw_deg": [-5,0,5],
+    "swivel_step_deg": 5,
+    "bank_load_radius_mm": 8,
+    "disc_load_radius_mm": 4,
+    "edge_reserve_mm": 0.5,
+    "residual_margin_mm": 2,
+    "height_each_mm": 0.20,
+    "land_spread_mm": 0.20,
+    "max_tilt_deg": 0.5,
+    "max_face_rise_mm": 0.65
+  }
+}
