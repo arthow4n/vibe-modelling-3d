@@ -2,7 +2,7 @@
 // supplies the stage and its link after the review has installed its controls.
 // In particular, Inspect step must still resolve through the old URL handler.
 import {registerUseTools} from '../sketch/review.mjs'
-import {viewHash,copyView} from './view-link.mjs'
+import {viewHash,copyView,viewCamera} from './view-link.mjs'
 import {usePlayer} from './use-player.mjs'
 import {loadModel} from './use-model.mjs'
 
@@ -29,7 +29,16 @@ registerUseTools(async({view,fragment,caption,ready})=>{
 
   let source,adjusted=false,serial=0
   const models=new Map()
-  const link=()=>player.active()?viewHash(player.fragment(),view):fragment()
+  // The cup predates linkView. Its manual controller only accepts and
+  // emits a three-number eye. Preserve its route and the separate pan
+  // through Inspect step, manual sharing, sketches and Back to guide.
+  const oldCamera=name==='dental-cup'
+  const panned=()=>oldCamera&&!canvas.hidden&&view.camera()?.length===5
+  function link(){
+    if(player.active())return viewHash(player.fragment(),view)
+    const raw=fragment()
+    return panned()?viewHash(parse(raw),view):raw
+  }
   const player=usePlayer({source:()=>source,view,link,keepAngle(cut){
     if(cut)adjusted=false
     return adjusted
@@ -46,9 +55,10 @@ registerUseTools(async({view,fragment,caption,ready})=>{
     if(stamp!==serial)return
     source=next
     const [,params]=parse(location.hash)
-    const camera=params.has('eye')?view.camera():null
+    const camera=viewCamera(params)
     adjusted=Boolean(camera)
-    player.update([page,q],params,camera)
+    const inGuide=player.update([page,q],params,camera)
+    if(!inGuide&&oldCamera&&!canvas.hidden&&camera?.length===5)view.restoreCamera(camera)
   }
   await navigate()
   window.addEventListener('hashchange',navigate)
@@ -57,19 +67,20 @@ registerUseTools(async({view,fragment,caption,ready})=>{
     if(!player.active()&&e.target.closest('.product, #work')&&!e.target.closest('#useTools'))
       player.update(parse(fragment()))
   })
-  // Only the guide takes over these controls. Mark, Draw and zoom already
-  // operate on the shared stage, in both modes.
+  // Keep the manual Reset and the shared Mark, Draw and zoom controls.
+  // Only intercept manual sharing when the old link would drop a pan.
   document.addEventListener('click',e=>{
-    if(!player.active())return
     const id=e.target.closest('button')?.id
+    if(!player.active()&&!(id==='share'&&panned()))return
     if(id==='minus'||id==='plus')adjusted=true
     if(id==='share'||id==='reset'){
       e.stopPropagation()
-      if(id==='share')copyView(view,link(),player.caption())
+      if(id==='share')copyView(view,link(),player.caption()||document.title+' · '+caption())
       else {adjusted=false;view.reset()}
     }
   },true)
   canvas.addEventListener('pointermove',e=>{if(e.buttons)adjusted=true})
+  canvas.addEventListener('wheel',()=>{adjusted=true})
   canvas.addEventListener('keydown',e=>{
     if(!player.active())return
     if(e.key.startsWith('Arrow'))adjusted=true

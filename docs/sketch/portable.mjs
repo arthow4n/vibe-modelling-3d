@@ -4,6 +4,7 @@
 import {sketchLauncher} from './launch.mjs'
 import {sourceURL} from './transfer.mjs'
 import {icon} from './ui.mjs'
+import {imageButton} from './image.mjs'
 
 const option=id=>document.getElementById(id)
 const joinState=()=>scene?.assembly?{
@@ -26,6 +27,44 @@ function validView(s) {
        s.clip.slice(0,3).every(Number.isInteger))) &&
     Array.isArray(s.hidden) && s.hidden.length<=scene.parts.length && s.hidden.every(known) &&
     Array.isArray(s.marks) && s.marks.length<=2 && s.marks.every(m=>known(m.name) && vector(m.point,3))
+}
+
+// Match the stage's elliptical CSS wash behind the transparent WebGL
+// surface and its direction arrows, measurements and surface marker.
+function composite(ctx,tour){
+  const {width,height}=ctx.canvas
+  ctx.save()
+  ctx.scale(width,height)
+  const wash=ctx.createRadialGradient(.42,.42,0,.42,.42,.58*Math.SQRT2)
+  wash.addColorStop(0,'#fafbf9')
+  wash.addColorStop(1,tour?'#e5eceb':'#e6ebeb')
+  ctx.fillStyle=wash
+  ctx.fillRect(0,0,1,1)
+  ctx.restore()
+  ctx.drawImage(canvas,0,0,width,height)
+  ctx.drawImage(overlay,0,0,width,height)
+}
+
+function currentImage(){
+  const image=document.createElement('canvas'),ctx=image.getContext('2d')
+  const still=option('drawing')
+  if(!still.hidden){
+    if(!still.complete||!still.naturalWidth)throw Error('Still loading')
+    image.width=still.naturalWidth
+    image.height=still.naturalHeight
+    ctx.drawImage(still,0,0)
+    return image
+  }
+  if(!glProgram||gl.isContextLost())throw Error('3D unavailable')
+  // WebGL discards the buffer after presentation. Repaint the exact live
+  // shot synchronously without sampling the clock or resizing either canvas.
+  const tour=typeof theater!=='undefined'&&theater?.active
+  if(tour)theater.redraw()
+  else draw()
+  image.width=canvas.width
+  image.height=canvas.height
+  composite(ctx,tour)
+  return image
 }
 
 // Re-render at the author's aspect ratio, before WebGL discards the frame.
@@ -60,23 +99,11 @@ function renderFrame(s,tour) {
     gl.viewport(0,0,canvas.width,canvas.height)
     if (tour) drawWalkthrough(tour.shot,tour.depth,tour.scene.assembly)
     else draw()
-    ctx.fillStyle='#f3f5f3'
-    ctx.fillRect(0,0,image.width,image.height)
-    ctx.drawImage(canvas,0,0)
-    ctx.drawImage(overlay,0,0)
-    let inputs={w,h,pan,scale,axes,center,items,hidden:new Set(hidden),clip}
-    if (tour) {
-      // Fades and layout changes show several layers. Do not assign their
-      // marks a spurious position in the fitted part's coordinate system.
-      const {layers,kind}=tour.shot
-      if (layers.length!==1 || ['kit','setup','pan','issue'].includes(kind)) return {image}
-      const {camera,parts}=layers[0]
-      inputs={w,h,...camera,pan:[0,0],hidden:new Set(),clip:null,
-        items:parts.map(p=>({...p,mesh:model.meshes[p.mesh]}))}
-    }
+    composite(ctx,Boolean(tour))
+    const inputs={w,h,pan,scale,axes,center,items,hidden:new Set(hidden),clip}
     function sample(x,y) {
       if (x<0 || y<0 || x>=inputs.w || y>=inputs.h) return
-      const hit=surfaceAt(inputs,x,y)
+      const hit=tour?tourSurface(tour.shot,inputs.w,inputs.h,x,y):surfaceAt(inputs,x,y)
       if (hit) return {part:hit.name,point:hit.point}
     }
     return {image,sample}
@@ -114,13 +141,16 @@ function captureTour(saved,wrong) {
   if (!glProgram || drawing || gl.isContextLost()) throw Error('This sketch needs the 3D player. Ask for the PNG.')
   const width=saved?.width??w, height=saved?.height??h
   const tour=theater.freeze(width,height)
-  const {first,time,shot,labels,scene:s}=tour
+  const {first,time,shot,labels,params,scene:s}=tour
   const frame={rev,kind:'tour',first,time,width,height,name:s.name}
+  if(params.has('free'))frame.free=params.get('free')
+  if(params.has('pin'))frame.pin=params.get('pin')
   if (saved && JSON.stringify(saved)!==JSON.stringify(frame)) throw Error(wrong)
-  const params=new URLSearchParams({play:'all',start:first,t:time})
   const context=[labels.label+' · '+shot.title,
     [time.toFixed(2)+' s on timeline',labels.detail,labels.flag].filter(Boolean).join(' · ')]
   if (labels.issue) context.push(shot.caption)
+  if (shot.mark) context.push('Marked '+partName(shot.mark.name)+' ≈ ('+xyz(shot.mark.point)+') mm')
+  if (['kit','setup','pan'].includes(shot.kind)) context.push('Display layout · positions are approximate')
   return {frame,title:s.assembly.title,url:sourceURL('#'+params),context,
     reference:[model.source,rev,s.name].join(' · '),...renderFrame(frame,tour)}
 }
@@ -199,8 +229,21 @@ function installPortable() {
   style.textContent=`
     #stage nav button,#stage nav select{min-height:42px}
     #sketch{display:inline-flex;align-items:center;gap:4px}
+    #frameImage,#tourImage{display:inline-flex;align-items:center;justify-content:center;gap:4px}
     #tourDraw{min-height:40px;color:var(--green);flex-shrink:0}
+    #stage{container-type:inline-size}
+    #stage #view{min-width:0}
+    @container(max-width:550px){
+      #stage nav,#stage #tools{gap:4px;flex-wrap:nowrap;min-width:0}
+      #stage nav button{flex-shrink:0;padding-inline:5px}
+      #stage #frameImage svg,#stage #sketch svg,#stage #measure::before,#stage #measure span{display:none}
+    }
     #stage .sketch-status[data-sketch-error]{position:absolute;inset:auto 10px 45px;background:#fff2df;padding:10px;z-index:3}
+    #stage #resume{position:absolute;z-index:2;right:10px;bottom:40px;min-height:42px;color:var(--green);border-color:var(--green)}
+    .watching #stage #resume{bottom:auto;top:10px}
+    @container(max-width:355px){
+      .watching #stage #resume,#tourTools button{padding-inline:6px;font-size:.78rem}
+    }
     .assembling #stage nav,.assembling #stage #tools{flex-wrap:nowrap;min-width:0}
     .assembling #view{min-width:0;flex-shrink:1}
     .assembling #stage nav button{flex-shrink:0}
@@ -249,6 +292,10 @@ function installPortable() {
     }
     @media(max-width:350px){
       #stage nav #measure{max-width:68px;line-height:1.15;padding-block:4px}
+    }
+    @container(max-width:370px){
+      #stage nav button,#stage nav select{padding-inline:4px;font-size:.73rem}
+      #stage #measure{max-width:65px;line-height:1.15;padding-block:4px}
     }`
   document.head.append(style)
   button.id='sketch'
@@ -261,11 +308,15 @@ function installPortable() {
   resume.textContent='Resume sketch'
   status.setAttribute('role','status')
   option('toggle').after(button)
-  option('linkWarning').after(resume)
+  button.after(imageButton(currentImage))
+  const measure=option('measure')
+  measure.setAttribute('aria-label','Mark / measure')
+  measure.innerHTML='Mark<span> / measure</span>'
   if (model.walkthroughs) {
-    const measure=option('measure')
-    measure.setAttribute('aria-label','Mark / measure')
-    measure.innerHTML='Mark<span> / measure</span>'
+    // The sidebar disappears in the player. Keep the draft with its canvas
+    // in the standalone file, the local reader and the published copy.
+    option('stage').append(resume)
+    option('tourVideo').before(imageButton(currentImage,'tourImage'))
     status.className='sketch-status'
     option('stage').append(status)
     if (glProgram && typeof theater!=='undefined' && theater?.freeze) {
@@ -274,9 +325,9 @@ function installPortable() {
       draw.textContent='Draw'
       draw.title='Pause and draw on this frame'
       draw.onclick=()=>button.click()
-      option('inspectStep').before(draw)
+      option('tourImage').before(draw)
     }
-  } else resume.after(status)
+  } else option('linkWarning').after(resume,status)
   sketchLauncher({capture:portableCapture,button,resume,status})
 }
 

@@ -158,6 +158,20 @@ function wrapText(ctx, text, width) {
   return lines
 }
 
+// Keep the full original frame at its own pixel resolution. Ink coordinates
+// are in the author's logical pixels, independent of editor pan and zoom.
+export function markedFrame({image,frame},notes){
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
+  canvas.width=image.naturalWidth||image.width
+  canvas.height=image.naturalHeight||image.height
+  ctx.drawImage(image,0,0)
+  const {width,height}=frame
+  ctx.scale(canvas.width/width,canvas.height/height)
+  const radius=Math.min(12,Math.max(6,Math.min(width,height)/30))
+  drawNotes(ctx,notes,badges(notes,radius,{x:0,y:0,width,height}),radius)
+  return canvas
+}
+
 // Render the legend into the image itself. Android share targets, chat apps
 // and image processors can drop filenames, captions or embedded metadata.
 export function picture(source, notes) {

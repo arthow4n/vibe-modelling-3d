@@ -1,5 +1,6 @@
 import {colour, historyFor, newNote, used} from './ink.mjs'
-import {chatText, picture, plainText} from './sheet.mjs'
+import {chatText, markedFrame, picture, plainText} from './sheet.mjs'
+import {imageActions} from './image.mjs'
 import {maxNotes, maxText} from './transfer.mjs'
 import {mountPaper} from './paper.mjs'
 import {editorUI} from './ui.mjs'
@@ -94,7 +95,8 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
     list.querySelector('span').textContent=count+' notes'
     list.setAttribute('aria-label','View all '+count+' notes')
     showPick()
-    $s('clearAll').disabled=$s('copy').disabled=$s('image').disabled=!notes.some(used)
+    $s('clearAll').disabled=$s('copy').disabled=!notes.some(used)
+    $s('image').disabled=!source.image&&!notes.some(used)
     board.redraw()
     if (changed) onChange?.(history.value,toast)
   }
@@ -241,55 +243,32 @@ export function openSketch(source, {notes=[newNote()],index,onChange,onExit,link
     }
   }
   $s('copy').onclick=copy
-  async function showImage(shared=false) {
+  async function showImage(shared=false,withNotes=shared||!source.image) {
     if (board.busy) return
     let preview
     try {
-      preview=picture(source,history.value.notes)
+      preview=withNotes?picture(source,history.value.notes):markedFrame(source,history.value.notes)
     } catch (error) {
       toast(error.message)
       return
     }
     const save=$s('save'), native=$s('native'), png=$s('png'), answer=$s('answer')
-    const name=source.image?'design-feedback.png':'new-idea.png'
-    visiblePanel('export',shared?'Shared sketch':'Image for chat')
+    const name=!withNotes?'marked-frame.png':source.image?'design-feedback.png':'new-idea.png'
+    visiblePanel('export',shared?'Shared sketch':'Save image')
+    $s('imageKind').hidden=!source.image
+    $s('frameOnly').setAttribute('aria-pressed',String(!withNotes))
+    $s('withNotes').setAttribute('aria-pressed',String(withNotes))
+    $s('frameOnly').onclick=()=>showImage(shared,false)
+    $s('withNotes').onclick=()=>showImage(shared,true)
+    $s('imageHelp').textContent=withNotes?'Scroll to read the notes. Tap a detail to zoom.':
+      'Original frame with ink. Choose With notes to include the margins and comments.'
     $s('back').hidden=!shared
     $s('preview').replaceChildren(preview)
     $s('preview').setAttribute('aria-pressed','false')
     preview.setAttribute('aria-label',plainText(source,history.value.notes))
     $s('preview').scrollTop=0
     $s('preview').scrollLeft=0
-    native.hidden=png.hidden=true
-    save.disabled=true
-    const blob=await new Promise(resolve=>preview.toBlob(resolve))
-    if (!preview.isConnected) return
-    if (!blob) { answer.textContent='Cannot save this image. Try Copy for chat.'; return }
-    save.disabled=false
-    save.onclick=()=>{
-      const a=document.createElement('a')
-      a.href=URL.createObjectURL(blob)
-      a.download=name
-      a.click()
-      setTimeout(()=>URL.revokeObjectURL(a.href),30000)
-      answer.textContent='Attach '+name+' from Downloads.'
-    }
-    if (navigator.clipboard?.write && window.ClipboardItem) {
-      png.hidden=false
-      png.onclick=async()=>{
-        try {
-          await navigator.clipboard.write([new ClipboardItem({'image/png':blob})])
-          answer.textContent='Image copied. If it won’t paste, use Save PNG.'
-        } catch { answer.textContent='Image copy unavailable. Use Save PNG.' }
-      }
-    }
-    const share={files:[new File([blob],name,{type:'image/png'})]}
-    if (navigator.share && navigator.canShare?.(share)) {
-      native.hidden=false
-      native.onclick=async()=>{
-        try { await navigator.share(share) }
-        catch (e) { if (e.name!=='AbortError') answer.textContent='Sharing unavailable. Use Save PNG.' }
-      }
-    }
+    await imageActions({preview,name,save,copy:png,native,status:answer})
   }
   $s('preview').onclick=e=>{
     const frame=$s('preview')

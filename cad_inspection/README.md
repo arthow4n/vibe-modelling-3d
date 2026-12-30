@@ -125,8 +125,10 @@ inspections = assembly_inspections(locked, {'key': step}, title='Quarter-turn la
    follows each join in assembly order and shows the target at the end.
    Rejected trials stay in the manual comparison. A failed check gets
    a closer look. Playback continues **assuming that step can be made**.
-   Tap to pause, change speed or scrub across the whole build. Use
-   **Inspect step** to take over, then **Resume all** to return.
+   Tap to pause, change speed or scrub across the whole build.
+   **Free view** holds the exact frame, even halfway through a move.
+   **Inspect step** opens the step controls and fit checks.
+   Choose **Resume all** to return to the walkthrough.
    The walkthrough and single steps share a speed from 0.5× to 8×.
    Both start at 1.5×. Choosing a speed saves just that number for
    the other assembly pages and tabs on the same origin, under
@@ -158,11 +160,17 @@ finished shape against every receiver, and the next join must carry the
 finished part. The report lists these separate checks in `formed_fit`.
 The change of shape itself, heat and tool access remain untested.
 
-In new assembly guides, **Draw** pauses the walkthrough. A copied
-sketch carries the build, step, time and view size. **Inspect step**
-also lets you **Mark** a surface or **Draw** on a measured or intermediate
-pose. Between checks the label says that only motion is shown. Use a
-PNG for a recipient without the required viewer or graphics support.
+To look under a part, choose **Free view** or drag the moving model.
+Drag to turn it. Use two fingers to pan and pinch to zoom. On a computer,
+Shift-drag to pan and scroll to zoom. Choose **Mark**, tap a surface
+and use **Copy link** to share the frame, camera and point. **Draw** lets
+you sketch directly on that frame. Use **Copy for chat** in the editor to
+include your marks and notes in the link. **Guide view** restores the
+guide camera at the same instant. **Play** resumes with that camera.
+
+Free view needs WebGL 2. A point on the opening layout or a transition
+describes the displayed arrangement. For measured fit, use **Inspect step**
+and choose a checked position.
 
 For a copy to watch offline, choose **Video** → **Create MP4**. Pick
 portrait or landscape and adjust the speed for this copy. The silent
@@ -214,7 +222,10 @@ Choose **How to use** beside the model or in its assembly guide. For example,
 lift out the glasses, return them and close the case. Pick a step to pause
 there. **Play this step** isolates the action. **Inspect step** opens the
 original controls at the same pose. **Back to guide** restores the paused
-guide. Use **Mark**, **Draw** or **Copy for chat** in either view.
+guide. Drag to pause and turn the object. Pan with two fingers or
+Shift-drag, then pinch or scroll to zoom. **Copy for chat** keeps this
+view. **Play** returns to the guide camera. Use **Mark** or **Draw** in
+either view.
 
 **Video** saves the whole guide or a selected step with the guide’s camera
 and instructions. Choose **3D view only** to leave out the instructions.
@@ -249,6 +260,14 @@ reviews when preparing the displayed copy. Their checked-in HTML and
 private controls stay frozen. See [the playback comparison](../examples/fit/motion.md#playback-on-older-reviews)
 for the browser checks that keep the guide and manual poses together.
 
+## Save an image
+
+Choose **Image** to capture the model as it appears when you tap, including
+visible surface marks. The PNG leaves out the player controls. Playback
+can continue while you look at the preview. Use **Copy image** to paste
+it into a chat or **Download image** to keep the file. If your browser
+blocks clipboard access, download the PNG and attach it instead.
+
 ## Share a sketch
 
 Start with **Sketch an idea** in the workshop or **Draw** beside a model.
@@ -278,10 +297,11 @@ this tab when session storage is available.
 
 **Copy for chat** puts the notes and drawing in one paste. Keep the whole
 link, including the part after `#`. Anyone with the link can read your notes.
-For chats that take pictures, **Image** puts the design and numbered notes
-in a single PNG. Share it directly when available or save it and attach
-it from Downloads. For small, tightly grouped marks, the image includes
-an enlarged detail. It preserves the original even after a model changes.
+For chats that take pictures, choose **Image** in the editor.
+**Frame + marks** keeps just the frame and your ink. **With notes**
+includes the margins, numbered comments and an enlarged detail for small,
+tightly grouped marks. Copy, download or share the PNG. It preserves the
+original even after a model changes.
 
 ### Receive a sketch
 

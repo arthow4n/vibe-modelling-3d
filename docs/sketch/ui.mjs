@@ -112,12 +112,17 @@ button.plain{border:1px solid var(--rule);background:white}
 #preview{display:block;width:100%;padding:0;max-height:64dvh;min-height:110px;overflow:auto;overscroll-behavior:contain;background:#edf1ef;
   border:1px solid var(--rule);border-radius:12px;margin:6px auto 12px;cursor:zoom-in}
 #preview canvas{width:100%;height:auto;display:block}
+#imageKind:has(#frameOnly[aria-pressed=true])+#preview[aria-pressed=false] canvas{
+  max-height:inherit;object-fit:contain}
 #preview[aria-pressed=true]{cursor:zoom-out}
 #preview[aria-pressed=true] canvas{width:165%}
 #sheet:has(#export:not([hidden])){display:flex;flex-direction:column}
 #export{display:flex;flex-direction:column;min-height:0}
 #sheet>.row,#export>:not(#preview),#answer{flex-shrink:0}
 #export .row button{flex:1}
+#imageKind{border-radius:10px;display:flex;background:#edf1ef;padding:3px;gap:3px;margin-top:6px}
+#imageKind button{flex:1;min-height:40px;font-size:.86rem}
+#imageKind button[aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 3px #142f3220}
 @media(max-width:470px){
   #clearAll svg,#copy svg{display:none}
   #copy{padding-inline:12px}
@@ -182,7 +187,9 @@ button.plain{border:1px solid var(--rule);background:white}
   }
   #sheet:has(#export:not([hidden]))>*{grid-column:2}
   #export{display:contents}
-  #preview{grid-column:1;grid-row:1/6;max-height:calc(100dvh - 22px);margin:0}
+  #preview{grid-column:1;grid-row:1/7;max-height:calc(100dvh - 22px);margin:0}
+  #imageKind{grid-column:2}
+  #imageKind button{padding-inline:3px;font-size:.78rem}
   #export .row{grid-column:2;flex-direction:column;align-items:stretch}
   #back,#answer{grid-column:2;margin:0}
   #export small{display:none}
@@ -230,13 +237,17 @@ button.plain{border:1px solid var(--rule);background:white}
         <button type="button" class="plain" id="borrow">Pick marks from other notes</button>
       </form>
       <div id="export" hidden>
+        <div id="imageKind" role="group" aria-label="Image content" hidden>
+          <button id="frameOnly">Frame + marks</button>
+          <button id="withNotes">With notes</button>
+        </div>
         <button id="preview" title="Enlarge image" aria-pressed="false"></button>
         <div class="row">
           <button id="native" class="primary" hidden>${icon('share')} Share</button>
-          <button id="save" class="plain">${icon('download')} Save PNG</button>
+          <button id="save" class="plain">${icon('download')} Download image</button>
           <button id="png" class="plain" hidden>${icon('copy')} Copy image</button>
         </div>
-        <small>Scroll to read the notes. Tap a detail to zoom.</small>
+        <small id="imageHelp"></small>
         <button id="back" hidden>${icon('pen')} Continue drawing</button>
       </div>
       <p id="answer" role="status"></p>

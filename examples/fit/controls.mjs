@@ -42,9 +42,33 @@ async function explore(){
     return hex(await crypto.subtle.digest('SHA-256',data))
   }
   const queue=new Set(['']),found=[],runs=[],played=new Set(),guides=new Set()
+  // The image dialog must show the painted hand and object without
+  // advancing the action, moving the camera or changing the share link.
+  async function checkImage(control){
+    if(!control.matches('button#frameImage[aria-haspopup="dialog"]'))return false
+    const url=location.href,frame=await capture(),eye=JSON.stringify(current().angle)
+    const pixels=c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data
+    const source=pixels(canvas)
+    control.click()
+    await next()
+    const [preview]=visible('#frameDialog canvas')
+    if(!preview||preview.width!==canvas.width||preview.height!==canvas.height||
+       !visible('#downloadImage').length||!visible('#copyImage').length)
+      throw Error('Missing frame preview or image controls at '+url)
+    const image=pixels(preview)
+    for(let i=0;i<source.length;i+=4){
+      if(source[i+3]===255&&(source[i]!==image[i]||source[i+1]!==image[i+1]||
+          source[i+2]!==image[i+2]||image[i+3]!==255))throw Error('Image changed a surface at '+url)
+    }
+    document.getElementById('closeImage').click()
+    await next()
+    if(location.href!==url||JSON.stringify(current().angle)!==eye||await capture()!==frame)
+      throw Error('Image changed the scene at '+url)
+    return true
+  }
   // A local fragment naming a section of the document (print files,
   // assembly notes, etc.) is not an interaction.
-  function discover(){
+  async function discover(){
     for(const a of visible('nav a[href^="#"], .product a[href^="#"]')){
       if(a.id==='playUse')continue
       if(a.hash&&!document.getElementById(a.hash.slice(1)))queue.add(a.hash)
@@ -55,6 +79,7 @@ async function explore(){
       guides.add(tour.hash)
     }
     for(const control of visible('button,select,input:not([type=range])')){
+      if(await checkImage(control))continue
       if(tour&&control.id==='reviewVideo'&&control.getAttribute('aria-haspopup')==='dialog')continue
       if(!['minus','plus','reset','mark','share','hands','arms','side','plain','run','sequence',
            'sketch','rear'].includes(control.id)&&!control.hasAttribute('data-at'))
@@ -95,7 +120,7 @@ async function explore(){
       await next()
       if(!current()||before===current())throw Error('No scene for '+route)
     }
-    discover()
+    await discover()
     const sliders=visible('input[type=range]')
     if(!sliders.length){
       if(current().parts.some(({mesh})=>window.hasHand(mesh)))
@@ -207,6 +232,7 @@ async function explore(){
     const [seek]=visible('#useTime')
     if(!seek||!visible('#inspectUse').length)throw Error('No guide for '+guide)
     for(const control of visible('button,select,input')){
+      if(await checkImage(control))continue
       if(!['minus','plus','reset','mark','share','sketch','useVideo','useTime','usePrev',
            'useToggle','useNext','useRate','inspectUse','useSingle'].includes(control.id)&&
           !control.matches('#useChapters button'))throw Error('Unexamined guide control '+control.outerHTML.slice(0,120))

@@ -145,20 +145,28 @@ function angleOf({eye:[x,y,z],zoom=1}) {
   return [Math.atan2(x,-y),Math.atan2(z,Math.hypot(x,y)),zoom]
 }
 
-export function scenePixels(scene,width,height,[a,t,z]=angleOf(scene),buffer) {
+export function scenePixels(scene,width,height,[a,t,z,x=0,y=0]=angleOf(scene),buffer) {
   const {parts,focus}=scene
   const eye=[Math.sin(a)*Math.cos(t),-Math.cos(a)*Math.cos(t),Math.sin(t)]
   const camera=focus ?
     {target:focus.target,span:focus.span*Math.max(1,width/height/(focus.aspect||1.53))} :
     frame(parts,width,height,eye)
   camera.span/=z
+  if(x||y){
+    const {right,up}=projection(eye)
+    const unit=camera.span*Math.min(1,height/width)
+    camera.target=camera.target.map((p,i)=>p+unit*(y*up[i]-x*right[i]))
+  }
   return new ImageData(raster(parts,width,height,eye,camera,buffer),width,height)
 }
 
 // Named viewpoints may use a still from the same model. Dragging, zooming
 // or moving a part immediately switches to the live geometry.
-function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
+function viewer(canvas,poster,{onDraw,onTap,onMove,canPan=false}={}) {
   let parts=[], zoom=1, azimuth=0, tilt=0, current, request
+  let dx=0,dy=0
+  const angle=()=>dx||dy?[azimuth,tilt,zoom,dx,dy]:[azimuth,tilt,zoom]
+  function setAngle(values){ [azimuth,tilt,zoom,dx=0,dy=0]=values }
   const fingers=new Map()
   let tap, moving=false, pinching=false
   let awaitingStill=false
@@ -172,8 +180,8 @@ function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
     const height = Math.round(width*(canvas.clientHeight||410)/(canvas.clientWidth||660))
     if (canvas.width!==width) canvas.width=width
     if (canvas.height!==height) canvas.height=height
-    context.putImageData(scenePixels(current,width,height,[azimuth,tilt,zoom],hit),0,0)
-    paints.set(canvas,{parts,angle:[azimuth,tilt,zoom]})
+    context.putImageData(scenePixels(current,width,height,angle(),hit),0,0)
+    paints.set(canvas,{parts,angle:angle()})
     poster.hidden=true
     onDraw?.()
     canvas.dispatchEvent(new Event('orbitpaint'))
@@ -184,7 +192,7 @@ function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
     request=requestAnimationFrame(() => render(moving))
   }
   function reset() {
-    ;[azimuth,tilt,zoom]=angleOf(current)
+    setAngle(angleOf(current))
     cancelAnimationFrame(request)
     if (current.still) {
       // From a cold cache the new photo may arrive after the next turn.
@@ -196,6 +204,10 @@ function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
       else poster.hidden=false
     } else draw()
   }
+  function restoreCamera(camera){
+    setAngle(camera)
+    draw()
+  }
   function show(view, {keepAngle=false, camera=null, playing=false, immediate=playing}={}) {
     current=view
     parts=view.parts
@@ -205,12 +217,10 @@ function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
       // Only the guide opts into a smaller buffer during continuous play.
       cancelAnimationFrame(request)
       awaitingStill=false
-      if (!keepAngle) [azimuth,tilt,zoom]=camera||angleOf(current)
+      if (!keepAngle) setAngle(camera||angleOf(current))
       render(playing)
-    } else if (camera) {
-      [azimuth,tilt,zoom]=camera
-      draw()
-    } else if (keepAngle) draw()
+    } else if (camera) restoreCamera(camera)
+    else if (keepAngle) draw()
     else reset()
   }
   function turn(dx,dy) {
@@ -218,10 +228,28 @@ function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
     tilt=Math.max(-1.55,Math.min(1.55,tilt+dy))
     draw()
   }
-  function magnify(ratio) {
-    zoom=Math.max(.6,Math.min(3,zoom*ratio))
+  // Store translation in fractions of the short side of the view. Zoom
+  // about the pointer or pinch centre while the two fingers also pan.
+  function magnify(ratio,shiftX=0,shiftY=0,x,y) {
+    const next=Math.max(.6,Math.min(3,zoom*ratio))
+    if(canPan){
+      const box=canvas.getBoundingClientRect(),side=Math.min(box.width,box.height)
+      if(side){
+        const k=next/zoom
+        dx=(dx+shiftX/side)*k+(x===undefined?0:(x-box.left-box.width/2)/side*(1-k))
+        dy=(dy+shiftY/side)*k+(y===undefined?0:(y-box.top-box.height/2)/side*(1-k))
+      }
+    }
+    zoom=next
     draw()
   }
+  canvas.addEventListener('contextmenu',e=>{if(canPan)e.preventDefault()})
+  canvas.addEventListener('wheel',e=>{
+    if(!canPan)return
+    e.preventDefault()
+    onMove?.()
+    magnify(Math.exp(-e.deltaY*.0016),0,0,e.clientX,e.clientY)
+  },{passive:false})
   // Pointer events own the gesture. A native fling after a quick orbit
   // otherwise consumes the next tap on Draw or another review control.
   canvas.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})
@@ -229,7 +257,7 @@ function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
     canvas.setPointerCapture(e.pointerId)
     fingers.set(e.pointerId,[e.clientX,e.clientY])
     pinching=fingers.size>1
-    tap=fingers.size===1 && e.button===0?fingers.get(e.pointerId):null
+    tap=fingers.size===1 && e.button===0 && !e.shiftKey?fingers.get(e.pointerId):null
   })
   canvas.addEventListener('pointermove',e => {
     const before=fingers.get(e.pointerId)
@@ -244,8 +272,10 @@ function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
     onMove?.()
     if (fingers.size===2) {
       const [, [x,y]]=[...fingers].find(([id])=>id!==e.pointerId)
-      magnify(Math.hypot(x-e.clientX,y-e.clientY)/Math.max(1,Math.hypot(x-before[0],y-before[1])))
-    } else turn((before[0]-e.clientX)*.009,(e.clientY-before[1])*.009)
+      magnify(Math.hypot(x-e.clientX,y-e.clientY)/Math.max(1,Math.hypot(x-before[0],y-before[1])),
+        (e.clientX-before[0])/2,(e.clientY-before[1])/2,(x+e.clientX)/2,(y+e.clientY)/2)
+    } else if(canPan&&(e.shiftKey||e.buttons&6))magnify(1,e.clientX-before[0],e.clientY-before[1])
+    else turn((before[0]-e.clientX)*.009,(e.clientY-before[1])*.009)
   })
   function release(e) {
     if (!fingers.delete(e.pointerId)) return
@@ -279,7 +309,7 @@ function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
   // Keep the inspection angle across a mechanism stroke. A shared
   // link can now bring a reader back to this exact side of the object.
   function camera() {
-    return poster.hidden ? [azimuth,tilt,zoom].map(x=>+x.toFixed(5)) : null
+    return poster.hidden ? angle() : null
   }
   // Only reviews with a marker request the depth buffer. Pixel centres
   // follow the same orthographic transform as raster(), in assembly mm.
@@ -321,7 +351,7 @@ function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
   // ratio. Rotating the phone or resizing the live view cannot move a mark.
   function snapshot(width,height) {
     const visible=parts, buffer={}
-    const angle=[azimuth,tilt,zoom].map(x=>+x.toFixed(5))
+    const angle=camera()||[azimuth,tilt,zoom].map(x=>+x.toFixed(5))
     const image=document.createElement('canvas')
     image.width=width
     image.height=height
@@ -339,7 +369,7 @@ function viewer(canvas,poster,{onDraw,onTap,onMove}={}) {
     return {image, angle, stamp, sample:(u,v)=>sample(buffer,visible,u,v),
       project:p=>screenPoint(buffer,p)}
   }
-  return {show,reset,magnify,turn,camera,pick,project,snapshot}
+  return {show,reset,magnify,turn,camera,restoreCamera,pick,project,snapshot}
 }
 
 // A named, indexed GLB mesh per visible part. Right-handed Z-up mm to Y-up m.

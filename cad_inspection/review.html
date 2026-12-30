@@ -215,7 +215,7 @@ main.watching{position:fixed;inset:0;z-index:5;height:100dvh;display:grid;grid-t
   padding-block:max(8px,env(safe-area-inset-top)) 8px;border-bottom:1px solid var(--line);font-size:.9rem;font-weight:650}
 #tourName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.02em}
 #tourVideo{display:flex;align-items:center;justify-content:center;gap:6px;min-width:80px;
-  margin-left:auto;flex-shrink:0;color:#155749;padding:8px;min-height:40px}
+  flex-shrink:0;color:#155749;padding:8px;min-height:40px}
 #tourVideo[data-state=ready],#manualVideo[data-state=ready]{background:#006555;color:white}
 #manualVideo{margin-top:12px;color:#155749}
 #videoDialog{width:min(94vw,420px);max-width:100%;max-height:92dvh;overscroll-behavior:contain;
@@ -307,6 +307,32 @@ main.watching{position:fixed;inset:0;z-index:5;height:100dvh;display:grid;grid-t
  #tourPanel{padding-block:4px}
  #tourHeading{margin-block:3px}
 }
+/* Frame controls */
+.tourActions,#tourTools .row{display:flex;gap:6px;align-items:center}
+.tourActions{margin-left:auto;flex:none}
+#tourHead .tourActions button,#tourTools button{min-height:42px;white-space:nowrap}
+.tourActions button:not([aria-pressed=true]),#tourTools button:not([aria-pressed=true]){color:var(--green)}
+#tourFree{border-color:var(--green);min-width:100px}
+#tourTools{position:absolute;inset:10px 12px auto;pointer-events:none}
+#tourTools button,#tourURL{pointer-events:auto}
+#tourURL{display:block;width:100%;margin-top:5px;font:1rem system-ui;padding:6px}
+#tourHint{display:block;width:fit-content;margin-top:5px;background:#ffffffed;
+  color:#254a49;font-size:.81rem;padding:4px 8px;border-radius:6px}
+#stage:has(#tourMark[aria-pressed=true]) #canvas{cursor:crosshair}
+#tourHead .tourLinks{row-gap:0}
+@media(max-width:760px){
+ #tourHead{flex-wrap:wrap;gap:4px;padding:5px max(8px,env(safe-area-inset-left))}
+ #tourHead .tourLinks{width:100%;justify-content:space-between;gap:0 6px;font-size:.82rem}
+ .tourActions{width:100%;gap:4px}
+ #tourHead .tourActions button{flex:auto;min-width:0;padding:7px 5px}
+ #tourHead .tourActions svg{display:none}
+}
+@media(max-width:370px){
+ #tourHead .tourActions button{font-size:.76rem;padding-inline:3px}
+ #tourHead #tourFree{flex-shrink:0}
+ #tourHead .tourActions{gap:3px}
+}
+/* End frame controls */
 </style>
 </head>
 <body>
@@ -329,6 +355,14 @@ main.watching{position:fixed;inset:0;z-index:5;height:100dvh;display:grid;grid-t
   </nav>
   <div id="hint"><span id="guide"></span></div>
   <button id="tourStage" tabindex="-1" aria-label="Pause walkthrough"></button>
+  <div id="tourTools" hidden>
+    <div class="row">
+      <button id="tourMark" aria-pressed="false">Mark</button>
+      <button id="tourLink">Copy link</button>
+    </div>
+    <span id="tourHint" role="status"></span>
+    <input id="tourURL" readonly hidden aria-label="Link to this frame">
+  </div>
   <div id="lens" hidden><i></i><span></span></div>
   <div id="notice" role="status">Preparing the model…</div>
 </div>
@@ -448,6 +482,8 @@ main.watching{position:fixed;inset:0;z-index:5;height:100dvh;display:grid;grid-t
 <section id="cinema" aria-label="Assembly walkthrough" hidden>
   <div id="tourHead">
     <span id="tourName"></span>
+    <div class="tourActions">
+    <button id="tourFree" aria-pressed="false" title="Pause here and turn the model" hidden>Free view</button>
     <button id="tourVideo" hidden aria-haspopup="dialog" aria-label="Export video">
       <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor"
            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -459,6 +495,7 @@ main.watching{position:fixed;inset:0;z-index:5;height:100dvh;display:grid;grid-t
         <circle cx="8" cy="8" r="6"/><path d="M12.5 12.5 18 18"/>
       </svg>Inspect step
     </button>
+    </div>
   </div>
   <div id="tourPanel">
     <div id="tourCaption" aria-live="polite" aria-atomic="true">
@@ -1528,19 +1565,23 @@ $('reset').onclick=()=>{
   pause();resetView();selectScene(index,undefined,{force3D:true});
   if(frame!=null)showFrame(frame);
 };
-function orbit(x,y){
+// Manual inspection and the walkthrough use the same camera gestures.
+function moveCamera({axes,zoom,pan},{turn,shift,factor=1,at=[w/2,h/2]}){
   function rotate(axis,angle){
     const a=axes[axis],co=Math.cos(angle),si=Math.sin(angle);
     axes=axes.map(v=>add(add(v.map(t=>t*co),cross(a,v),si),a,dot(a,v)*(1-co)));
   }
-  rotate(1,-x*.009);rotate(0,-y*.009);draw();
+  if(turn){rotate(1,-turn[0]*.009);rotate(0,-turn[1]*.009)}
+  if(shift)pan=add(pan,shift);
+  const next=Math.min(60,Math.max(.15,zoom*factor)),f=next/zoom;
+  pan=pan.map((p,i)=>p*f+([at[0]-w/2,at[1]-h/2][i])*(1-f));
+  return {axes,zoom:next,pan};
 }
-function zoomAt(f,x,y){
-  const next=Math.min(60,Math.max(.15,zoom*f));
-  f=next/zoom;zoom=next;
-  pan=pan.map((p,i)=>p*f+([x-w/2,y-h/2][i])*(1-f));draw();
+function navigate(gesture){
+  if(theater?.active)return theater.move(gesture);
+  ({axes,zoom,pan}=moveCamera({axes,zoom,pan},gesture));draw();
 }
-canvas.onwheel=e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*.0016),e.offsetX,e.offsetY)};
+canvas.onwheel=e=>{e.preventDefault();navigate({factor:Math.exp(-e.deltaY*.0016),at:pos(e)})};
 canvas.oncontextmenu=e=>e.preventDefault();
 const fingers=new Map();
 let click=null;
@@ -1549,31 +1590,38 @@ function pos(e){
 }
 canvas.onpointerdown=e=>{
   pause();
+  const playing=theater?.playing;
+  if(playing)theater.hold();
   canvas.setPointerCapture(e.pointerId);fingers.set(e.pointerId,pos(e));
-  click=fingers.size===1&&e.button===0&&!e.shiftKey?pos(e):null;
+  click=fingers.size===1&&e.button===0&&!e.shiftKey?{start:pos(e),playing}:null;
 };
 canvas.onpointermove=e=>{
   const before=fingers.get(e.pointerId);if(!before)return;
   const after=pos(e),d=sub(after,before);
+  if(click&&len(sub(after,click.start))<=4)return;
+  click=null;
   fingers.set(e.pointerId,after);
-  if(click&&len(sub(after,click))>4)click=null;
-  if(fingers.size>1){
+  if(fingers.size===2){
     const other=[...fingers.entries()].find(([id])=>id!==e.pointerId)[1];
-    pan=add(pan,d,.5);
-    zoomAt(len(sub(after,other))/Math.max(len(sub(before,other)),1),...add(after,other).map(x=>x/2));
-  }else if(!click){
-    if(e.shiftKey||e.buttons&6){pan=add(pan,d);draw()}
-    else orbit(...d);
-  }
+    navigate({shift:d.map(x=>x/2),at:add(after,other).map(x=>x/2),
+      factor:len(sub(after,other))/Math.max(len(sub(before,other)),1)});
+  }else if(fingers.size===1)navigate(e.shiftKey||e.buttons&6?{shift:d}:{turn:d});
 };
 canvas.onpointerup=e=>{
-  if(click&&fingers.has(e.pointerId))pick(...pos(e));
+  if(click&&fingers.has(e.pointerId)){
+    if(!theater?.active)pick(...pos(e));
+    else if(!click.playing)theater.tap(...pos(e));
+  }
   click=null;fingers.delete(e.pointerId);
 };
 canvas.onpointercancel=canvas.onlostpointercapture=e=>{click=null;fingers.delete(e.pointerId)};
 canvas.onkeydown=e=>{
   const d={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];
-  if(d){e.preventDefault();orbit(...d)}
+  if(d){e.preventDefault();navigate({turn:d})}
+  if(theater?.active){
+    if(e.key==='Home'){e.preventDefault();theater.guided()}
+    return;
+  }
   if(e.key==='Home')$('reset').click();
   if(e.key==='Escape')clearMarks();
 };
@@ -1638,9 +1686,10 @@ function openView(){
   notice.textContent=warning;
   notice.hidden=!warning;
   if(watch){
-    if(!route||!theater?.start(true,link.get('t'))){
+    if(!route||!theater?.start(true,link.get('t'),link)){
       notice.hidden=false;
-      notice.textContent='The full assembly is unavailable in this review.';
+      notice.textContent=link.has('free')?'This frame needs the original 3D guide and a complete link.':
+        'The full assembly is unavailable in this review.';
     }
   }
 }

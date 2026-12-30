@@ -1,6 +1,7 @@
 import {sketchLauncher} from './launch.mjs'
 import {sourceURL} from './transfer.mjs'
 import {icon} from './ui.mjs'
+import {imageButton} from './image.mjs'
 
 // A few reviews combine the orbit view with live SVG sections, or switch
 // entirely to drawings. Keep their geometry, layout and captions together.
@@ -56,17 +57,21 @@ function validBox(box,width,height) {
     box[0]+box[2]<=width+2 && box[1]+box[3]<=height+2
 }
 
-async function freeze(stage,view,marker,saved) {
+async function freeze(stage,view,marker,saved,live=false) {
   const width=saved?.width || stage.clientWidth, height=saved?.height || stage.clientHeight
   const nodes=[...stage.querySelectorAll('canvas, svg, .photo img, figcaption, #clipped')]
     .filter(n=>n.getBoundingClientRect().width && !n.closest('button'))
   const boxes=saved?.boxes || layout(stage,nodes)
   if (nodes.length!==boxes.length || !nodes.length || !boxes.every(b=>validBox(b,width,height)))
     throw Error('This view has changed. Open the original review or use the PNG.')
+  // A live image copies the displayed raster, including a lower resolution
+  // frame during playback. A replayable sketch needs its own depth buffer.
+  const raster=live&&nodes.length===1&&nodes[0] instanceof HTMLCanvasElement&&
+    stage.querySelector('#poster, #still')?.hidden&&nodes[0]
   const ratio=Math.min(3,1800/Math.max(width,height))
   const image=document.createElement('canvas'), ctx=image.getContext('2d')
-  image.width=Math.round(width*ratio)
-  image.height=Math.round(height*ratio)
+  image.width=raster?.width||Math.round(width*ratio)
+  image.height=raster?.height||Math.round(height*ratio)
   ctx.scale(image.width/width,image.height/height)
   ctx.fillStyle=getComputedStyle(stage).backgroundColor
   ctx.fillRect(0,0,width,height)
@@ -76,6 +81,8 @@ async function freeze(stage,view,marker,saved) {
   for (const [i,node] of nodes.entries()) {
     let [x,y,w,h]=boxes[i]
     if (node instanceof HTMLCanvasElement) {
+      // Fractional CSS widths must not resample a full-canvas frame.
+      if(raster)[x,y,w,h]=[0,0,width,height]
       // Named views use object-fit:contain. The Pixel hand views also
       // scale overscan around the centre to fill a wide or tall stage.
       const poster=stage.querySelector('#poster, #still')
@@ -91,7 +98,7 @@ async function freeze(stage,view,marker,saved) {
         if (zoom===1) [x,y,w,h]=photo
         else frame.overscan=zoom
       }
-      const shot=view.snapshot(Math.max(1,Math.round(w*ratio)),Math.max(1,Math.round(h*ratio)))
+      const shot=live?null:view.snapshot(Math.max(1,Math.round(w*ratio)),Math.max(1,Math.round(h*ratio)))
       if (photo) {
         ctx.save()
         ctx.beginPath()
@@ -99,7 +106,25 @@ async function freeze(stage,view,marker,saved) {
         ctx.clip()
         ctx.drawImage(poster,...photo)
         ctx.restore()
-      } else ctx.drawImage(shot.image,x,y,w,h)
+      } else ctx.drawImage(shot?.image||node,x,y,w,h)
+      if(live){
+        const pin=stage.querySelector('#pin:not([hidden])')
+        if(pin){
+          const [px,py,pw,ph]=layout(stage,[pin])[0]
+          const style=getComputedStyle(pin)
+          ctx.beginPath()
+          ctx.arc(px+pw/2,py+ph/2,pw/2,0,Math.PI*2)
+          ctx.fillStyle=style.borderColor
+          ctx.fill()
+          ctx.strokeStyle=getComputedStyle(stage).getPropertyValue('--ink')
+          ctx.stroke()
+          ctx.beginPath()
+          ctx.arc(px+pw/2,py+ph/2,pw/2-parseFloat(style.borderWidth),0,Math.PI*2)
+          ctx.fillStyle=style.backgroundColor
+          ctx.fill()
+        }
+        continue
+      }
       frame.eye=shot.angle
       frame.model=shot.stamp
       sample=(u,v)=>{
@@ -168,6 +193,7 @@ export async function reviewSketch(review) {
   status.before(resume)
   if (share) share.before(button)
   else document.getElementById('reset').after(button)
+  button.after(imageButton(async()=> (await freeze(stage,view,null,null,true)).image))
   sketchLauncher({button,resume,status,async capture(saved) {
     view.cancelMark?.()
     await ready?.()
@@ -178,7 +204,7 @@ export async function reviewSketch(review) {
     const result=await freeze(stage,view,marker?.(),saved)
     const url=sourceURL(fragment())
     const file=location.pathname.split('/').filter(Boolean).pop().replace(/\.html$/,'')+'.html'
-    const reference=file+'#'+url.split('#')[1].replace(/&(?:eye|mark)=[^&]*/g,'')
+    const reference=file+'#'+url.split('#')[1].replace(/&(?:eye|pan|mark)=[^&]*/g,'')
     return {...result,title,context:[pose,...result.extra],reference,url}
   }})
 }

@@ -320,6 +320,51 @@ function assembleTimeline(route,meshes,width,height,stills=false){
   return plan();
 }
 
+// The live camera is a change of basis on the authored shot, never a new
+// pose. Keep each layer's original pivot, fade, slide and CAD transforms.
+// The kit layout depends on the author's viewport, even at the same time.
+function freeShot(shot,{width,height,axes,zoom,pan,mark=null},w,h){
+  const ratio=Math.min(w/width,h/height);
+  const layers=shot.layers.map(layer=>{
+    const c=layer.camera;
+    const turned=axes.map(row=>basis.map((_,j)=>dot(row,c.axes.map(axis=>axis[j]))));
+    const offset=[pan[0]+width*layer.slide*zoom,pan[1]].map(v=>ratio*v);
+    return {...layer,slide:0,camera:{...c,axes:turned,scale:c.scale*zoom*ratio,pan:offset}};
+  });
+  return {...shot,layers,mark};
+}
+
+function frameCamera(text){
+  if(!text||text.length>500)return;
+  const fields=text.split(',');
+  if(fields.length!==14||fields.some(v=>!v.trim()||!Number.isFinite(+v)))return;
+  const [width,height,zoom,x,y,...a]=fields.map(Number);
+  const axes=[a.slice(0,3),a.slice(3,6),a.slice(6)];
+  if(![width,height].every(n=>Number.isInteger(n)&&n>=1&&n<=8192)||
+     zoom<.15||zoom>60||Math.abs(x)>1e8||Math.abs(y)>1e8||
+     axes.some(row=>Math.abs(len(row)-1)>1e-6)||Math.abs(dot(axes[0],axes[1]))>1e-6||
+     len(sub(cross(axes[0],axes[1]),axes[2]))>1e-6)return;
+  return {width,height,axes,zoom,pan:[x,y]};
+}
+
+// Use exactly the projected triangles, offsets and depth order used for
+// drawing. Some dissolves combine two parts, each with a different camera.
+function tourSurface(shot,w,h,x,y){
+  let front=-Infinity,hit;
+  for(const [layer,{camera,parts,alpha,slide}] of shot.layers.entries()){
+    if(alpha<=0||!parts.length)continue;
+    const items=parts.map(p=>({...p,mesh:model.meshes[p.mesh]}));
+    const pick=surfaceAt({w,h,...camera,pan:camera.pan||[slide*w,0],items,hidden:new Set(),clip:null},x,y);
+    if(!pick)continue;
+    const z=dot(sub(pick.point,camera.center),camera.axes[2]);
+    if(z>front){
+      front=z;
+      hit={...pick,layer,part:parts.findIndex(p=>p.name===pick.name)};
+    }
+  }
+  return hit;
+}
+
 // Render a dissolving unit at its true starting pose. A depth prepass keeps
 // the far side and internal faces from accumulating opacity.
 function drawWalkthrough(shot,depth,guide){
@@ -332,7 +377,8 @@ function drawWalkthrough(shot,depth,guide){
     gl.uniformMatrix3fv(u.camera,false,matrix(camera.axes));
     gl.uniform3fv(u.center,camera.center);
     gl.uniform3f(u.scale,2*camera.scale/w,2*camera.scale/h,-1/depth);
-    gl.uniform2f(u.pan,slide*2,0);
+    const [x,y]=camera.pan||[slide*w,0];
+    gl.uniform2f(u.pan,2*x/w,-2*y/h);
     if(alpha>=1){parts.forEach(drawPart);continue}
     gl.colorMask(false,false,false,false);parts.forEach(drawPart);
     gl.colorMask(true,true,true,true);
@@ -342,29 +388,38 @@ function drawWalkthrough(shot,depth,guide){
     gl.depthFunc(gl.LESS);gl.disable(gl.BLEND);
   }
   pen.clearRect(0,0,w,h);
+  const screen=(c,p)=>{
+    const v=sub(p,c.center),[x,y]=c.pan||[0,0];
+    return [w/2+x+dot(v,c.axes[0])*c.scale,h/2+y-dot(v,c.axes[1])*c.scale];
+  };
   const leg=guide.moves[shot.move];
   if(leg?.turn_deg){
     const c=shot.layers[0].camera,fraction=shot.at-shot.move;
     const part=shot.layers.flatMap(layer=>layer.parts).find(p=>p.name===guide.moving[0]);
-    const project=p=>{
-      const v=sub(p,c.center);
-      return [w/2+dot(v,c.axes[0])*c.scale,h/2-dot(v,c.axes[1])*c.scale];
-    };
+    const project=p=>screen(c,p);
     pen.save();pen.globalAlpha=Math.min(1,12*fraction,12*(1-fraction));
     directionArrow({leg,fraction},{...part,mesh:model.meshes[part.mesh]},c.axes,c.scale,project);
     pen.restore();
   }
-  if(!shot.hits?.length)return;
-  gl.clear(gl.DEPTH_BUFFER_BIT);gl.uniform1i(u.hit,1);
-  shot.hits.forEach(drawPart);gl.uniform1i(u.hit,0);
-  const c=shot.layers[0].camera;
-  for(const {mesh} of shot.hits){
-    const {low,high}=model.meshes[mesh],r=len(sub(high,low))*c.scale/2;
-    if(r>42)continue;
-    const v=sub(add(low,high).map(n=>n/2),c.center);
-    pen.beginPath();pen.arc(w/2+dot(v,c.axes[0])*c.scale,h/2-dot(v,c.axes[1])*c.scale,Math.max(11,r+5),0,2*Math.PI);
-    pen.lineWidth=5;pen.strokeStyle='#fffd';pen.stroke();
-    pen.lineWidth=2;pen.strokeStyle='#ba3816';pen.stroke();
+  if(shot.hits?.length){
+    gl.clear(gl.DEPTH_BUFFER_BIT);gl.uniform1i(u.hit,1);
+    shot.hits.forEach(drawPart);gl.uniform1i(u.hit,0);
+    const c=shot.layers[0].camera;
+    for(const {mesh} of shot.hits){
+      const {low,high}=model.meshes[mesh],r=len(sub(high,low))*c.scale/2;
+      if(r>42)continue;
+      const [x,y]=screen(c,add(low,high).map(n=>n/2));
+      pen.beginPath();pen.arc(x,y,Math.max(11,r+5),0,2*Math.PI);
+      pen.lineWidth=5;pen.strokeStyle='#fffd';pen.stroke();
+      pen.lineWidth=2;pen.strokeStyle='#ba3816';pen.stroke();
+    }
+  }
+  if(shot.mark){
+    const {layer,point}=shot.mark;
+    const [x,y]=screen(shot.layers[layer].camera,point);
+    pen.beginPath();pen.arc(x,y,8,0,Math.PI*2);
+    pen.fillStyle='#b33c13';pen.fill();
+    pen.lineWidth=3;pen.strokeStyle='white';pen.stroke();
   }
 }
 
@@ -389,9 +444,12 @@ function walkthroughLabels(plan,shot){
 
 function assemblyPlayer(){
   const main=document.querySelector('main'),rail=$('rail'),range=$('timeline');
+  const unlock=$('tourFree'),tools=$('tourTools'),marker=$('tourMark'),hint=$('tourHint'),url=$('tourURL');
+  const manualLabel=canvas.getAttribute('aria-label');
   const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
   const set=(node,text)=>{if(node.textContent!==text)node.textContent=text};
   let active=false,route,plan,depth,shot,time=0,stamp,request=null,previousStill=null;
+  let free,source,marking=false;
   let density=Infinity,slow=0;
   // Reduce only the live WebGL drawing buffer on a struggling device. Labels,
   // callouts, paused frames and manual inspections retain their full resolution.
@@ -405,7 +463,8 @@ function assemblyPlayer(){
   }
   function paint(){
     if(!active)return;
-    const next=plan.sample(time),s=route[next.index],a=s.assembly;
+    const next=free?freeShot(source.sample(time),free,w,h):plan.sample(time);
+    const s=route[next.index],a=s.assembly;
     const {label,flag,clear,issue,detail,color}=walkthroughLabels(plan,next);
     if(shot?.index!==next.index||shot?.kind!==next.kind||shot?.caption!==next.caption){
       set($('tourLabel'),label);set($('tourFlag'),flag);
@@ -457,6 +516,10 @@ function assemblyPlayer(){
     const action=playing?'Pause':time>=plan.duration?'Replay':'Play';
     $('runTour').setAttribute('aria-label',action);
     $('tourStage').setAttribute('aria-label',action+' walkthrough');
+    $('tourStage').hidden=!drawing;
+    unlock.hidden=drawing;
+    if(!drawing)canvas.setAttribute('aria-label',free?'Free view. Drag or use arrow keys to turn.':
+      action+' walkthrough with a tap. Drag to turn this frame.');
     $('runSymbol').setAttribute('d',playing?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 3.5 21 12 6 20.5z');
   }
   function stop(){
@@ -487,6 +550,7 @@ function assemblyPlayer(){
   }
   function toggle(){
     if(request!==null)return stop();
+    guided();
     if(time>=plan.duration){time=0;paint()}
     if(resolution(Math.min(dpr,density)))drawWalkthrough(shot,depth,route[shot.index].assembly);
     stamp=performance.now();request=requestAnimationFrame(tick);controls();
@@ -494,6 +558,7 @@ function assemblyPlayer(){
   function seek(t){
     // A native range can round its maximum down when converting to text.
     time=t>=plan.duration-1e-6?plan.duration:Math.max(0,t);
+    if(free){free.mark=null;marking=false;instructions()}
     paint();
     if(time===plan.duration)stop();
     else controls();
@@ -508,7 +573,7 @@ function assemblyPlayer(){
     $('manualVideo').hidden=!ordered;
     $('playAll').textContent=ordered&&route?.[0]===ordered[0]&&time>0&&time<plan.duration?'Resume all':'Play all';
   }
-  function start(link=false,position=null){
+  function start(link=false,position=null,params){
     const ordered=orderedSteps(scene?.assembly,model);
     if(!ordered)return false;
     pause();
@@ -523,17 +588,22 @@ function assemblyPlayer(){
     $('cinema').hidden=false;main.classList.add('watching');active=true;
     if(drawing)fitScreen();else resize();
     controls();
+    if(params?.has('free')&&(drawing||position===null)){close();if(!drawing)resize();return false}
     if(position!==null){
       if(!position.trim()||!Number.isFinite(+position)||+position<0||+position>plan.duration+1e-6){
-        close();resize();return false;
+        close();if(!drawing)resize();return false;
       }
-      seek(+position);
+      time=Math.min(plan.duration,+position);
+      if(params?.has('free')&&!restore(params)){close();resize();return false}
+      paint();controls();
     }else if(!link||!matchMedia('(prefers-reduced-motion: reduce)').matches)toggle();
     if(!link)$('runTour').focus({preventScroll:true});
     return true;
   }
   function close(){
     stop();active=false;
+    free=source=null;marking=false;instructions();
+    canvas.setAttribute('aria-label',manualLabel);
     main.classList.remove('watching');$('cinema').hidden=$('lens').hidden=true;
     shot=previousStill=null;
   }
@@ -556,6 +626,90 @@ function assemblyPlayer(){
   $('prevStep').onclick=()=>skip(-1);
   $('nextStep').onclick=()=>skip(1);
   $('inspectStep').onclick=inspect;
+  function instructions(showHelp=true){
+    tools.hidden=!free;url.hidden=true;
+    unlock.setAttribute('aria-pressed',String(!!free));
+    unlock.textContent=free?'Guide view':'Free view';
+    unlock.title=free?'Return to the guide camera at this frame':'Pause here and turn the model';
+    marker.textContent=marking?'Cancel':free?.mark?'Clear mark':'Mark';
+    marker.setAttribute('aria-pressed',String(marking));
+    if(!free)return;
+    const point=free.mark;
+    hint.hidden=!showHelp&&!point&&!marking;
+    hint.textContent=marking?'Tap a surface to mark it':point?
+      partName(point.name)+' · XYZ ≈ '+xyz(point.point)+' mm':
+      matchMedia('(pointer:coarse)').matches?'Drag to turn · Use two fingers to pan or zoom':
+      'Drag to turn · Shift-drag to pan · Scroll to zoom';
+  }
+  function unlockFrame(){
+    if(free)return;
+    stop();
+    source=plan;
+    free={width:w,height:h,axes:basis,zoom:1,pan:[0,0]};
+    instructions();controls();
+  }
+  function guided(){
+    if(!free)return;
+    free=source=null;marking=false;
+    instructions();paint();controls();
+  }
+  unlock.onclick=()=>{if(free)guided();else if(active&&!drawing)unlockFrame()};
+  function move(gesture){
+    unlockFrame();
+    const ratio=Math.min(w/free.width,h/free.height);
+    const camera=moveCamera({...free,pan:free.pan.map(x=>x*ratio)},gesture);
+    Object.assign(free,camera,{pan:camera.pan.map(x=>x/ratio)});
+    instructions(false);paint();
+  }
+  marker.onclick=()=>{
+    if(free.mark)free.mark=null;
+    else marking=!marking;
+    instructions();paint();
+  };
+  function tap(x,y){
+    if(!free)return toggle();
+    if(!marking)return;
+    const hit=tourSurface(shot,w,h,x,y);
+    if(!hit){set(hint,'No surface here. Tap the model or cancel.');return}
+    free.mark=hit;marking=false;instructions();paint();
+  }
+  function parameters(){
+    const params=new URLSearchParams({play:'all',start:route[0].name,t:time});
+    if(free){
+      const {width,height,zoom,pan,axes,mark}=free;
+      params.set('free',[width,height,zoom,...pan,...axes.flat()].join(','));
+      if(mark)params.set('pin',[mark.layer,mark.part,...mark.point].join(','));
+    }
+    return params;
+  }
+  function restore(params){
+    const camera=frameCamera(params.get('free'));
+    if(!camera)return false;
+    const {width,height}=camera;
+    const saved=width===w&&height===h?plan:assembleTimeline(route,model.meshes,width,height);
+    if(params.has('pin')){
+      const fields=params.get('pin').split(',');
+      const [layer,part,...point]=fields.map(Number);
+      const unit=saved.sample(time).layers[layer];
+      if(fields.length!==5||fields.some(v=>!v.trim()||!Number.isFinite(+v)||Math.abs(+v)>1e8)||
+         !Number.isInteger(layer)||!Number.isInteger(part)||!unit?.alpha||!unit.parts[part])return false;
+      camera.mark={layer,part,point,name:unit.parts[part].name};
+    }
+    free=camera;source=saved;instructions(false);
+    return true;
+  }
+  $('tourLink').onclick=async()=>{
+    hint.hidden=false;
+    const path=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'';
+    const link=path+'#'+parameters();
+    try{
+      await navigator.clipboard.writeText(link);
+      set(hint,path?'Link copied with this frame and view.':'Frame copied. Open it in the same review file.');
+    }catch{
+      url.value=link;url.hidden=false;url.select();
+      set(hint,'Copy the selected link to share this frame.');
+    }
+  };
   range.oninput=()=>seek(Number(range.value));
   let resume=false;
   range.onpointerdown=()=>{resume=request!==null;stop()};
@@ -565,8 +719,13 @@ function assemblyPlayer(){
   };
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   document.addEventListener('keydown',e=>{
-    if(!active||document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='SELECT')return;
-    if(e.key==='Escape')inspect();
+    if(!active||e.defaultPrevented||document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey||
+       e.target.tagName==='SELECT'||e.target===url)return;
+    if(e.key==='Escape'){
+      if(marking){marking=false;instructions()}
+      else if(free)guided();
+      else inspect();
+    }
     else if(e.code==='Space'&&e.target.tagName!=='BUTTON')toggle();
     else if(e.key==='ArrowRight'&&e.target!==range)skip(1);
     else if(e.key==='ArrowLeft'&&e.target!==range)skip(-1);
@@ -579,15 +738,18 @@ function assemblyPlayer(){
     stop();
     return ()=>{if(active&&route===current&&request===null&&!document.hidden)toggle()};
   }
-  // Recreate a paused shot using the sketch author's viewport. Only the
-  // route and clock position go in the link, never arbitrary mesh data.
+  // Recreate a paused shot using the sketch author's viewport. Always
+  // recover geometry from this review's own timeline and meshes.
   function freeze(width,height){
     stop();
-    const saved=width===w&&height===h?plan:assembleTimeline(route,model.meshes,width,height);
-    const snap=saved.sample(time);
-    return {first:route[0].name,time,depth,shot:snap,scene:route[snap.index],labels:walkthroughLabels(saved,snap)};
+    const saved=free?source:width===w&&height===h?plan:assembleTimeline(route,model.meshes,width,height);
+    const snap=free?freeShot(saved.sample(time),free,width,height):saved.sample(time);
+    return {first:route[0].name,time,depth,shot:snap,params:parameters(),scene:route[snap.index],
+      labels:walkthroughLabels(saved,snap)};
   }
-  return {get active(){return active},get playing(){return request!==null},start,offer,hold,freeze,resize:fitScreen,reset(){
+  function redraw(){drawWalkthrough(shot,depth,route[shot.index].assembly)}
+  return {get active(){return active},get playing(){return request!==null},start,offer,hold,freeze,
+    move,tap,guided,redraw,resize:fitScreen,reset(){
     if(active)close();
     route=plan=null;time=0;density=Infinity;slow=0;
   }};

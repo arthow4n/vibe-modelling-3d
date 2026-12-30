@@ -6,8 +6,8 @@ import {runInNewContext} from 'node:vm'
 
 const read = name => readFileSync(new URL('../cad_inspection/'+name, import.meta.url),'utf8')
 const math = read('review.html').match(/<script id="review-math">([\s\S]*?)<\/script>/)[1]
-const {orderedSteps,assembleTimeline,walkthroughLabels,transform} = runInNewContext(
-  math+'\n'+read('walkthrough.js')+'\n;({orderedSteps,assembleTimeline,walkthroughLabels,transform})')
+const {orderedSteps,assembleTimeline,walkthroughLabels,transform,freeShot,frameCamera} = runInNewContext(
+  math+'\n'+read('walkthrough.js')+'\n;({orderedSteps,assembleTimeline,walkthroughLabels,transform,freeShot,frameCamera})')
 const axes = [[1,0,0],[0,1,0],[0,0,1]]
 const shift = (x,y,z) => axes.map((row,i)=>[...row,[x,y,z][i]])
 const meshes = Array.from({length:5},(_,i)=>({p:[i,0,0, i+1,1,1, i+1,0,-1]}))
@@ -27,6 +27,44 @@ function bench(){
   carry.axes=[[1,0,0],[0,-1,0],[0,0,-1]]
   return [first,second,carry]
 }
+
+test('a free camera preserves every kit, dissolve, move and handoff layer without touching the guide',()=>{
+  const route=bench()
+  route[0].assembly.fade='moving'
+  const plan=assembleTimeline(route,meshes,390,530)
+  const base=frameCamera([390,530,1,0,0,...axes.flat()].join(','))
+  const offset=frameCamera([390,530,2,12,-7,0,1,0,-1,0,0,0,0,1].join(','))
+  const kinds=new Set()
+  for(const clip of plan.clips){
+    const time=clip.start+clip.seconds*.471
+    const guide=plan.sample(time),before=JSON.stringify(guide)
+    const held=freeShot(guide,base,390,530)
+    const moved=freeShot(guide,offset,1170,1060)
+    kinds.add(guide.kind)
+    assert.equal(moved.at,guide.at)
+    for(const [i,{parts,alpha,slide,camera}] of guide.layers.entries()){
+      const {camera:unchanged}=held.layers[i],layer=moved.layers[i]
+      assert.equal(JSON.stringify(unchanged.axes),JSON.stringify(camera.axes))
+      assert.equal(unchanged.scale,camera.scale)
+      assert.equal(unchanged.pan[0],390*slide)
+      assert.equal(layer.parts,parts)
+      assert.equal(layer.alpha,alpha)
+      assert.equal(layer.camera.center,camera.center)
+      assert.equal(layer.camera.scale,4*camera.scale)
+      assert.equal(layer.camera.pan[0],2*(12+780*slide))
+      assert.equal(layer.camera.pan[1],-14)
+      assert.equal(JSON.stringify(layer.camera.axes[0]),JSON.stringify(camera.axes[1]))
+    }
+    assert.equal(JSON.stringify(plan.sample(time)),before)
+  }
+  for(const kind of ['kit','setup','pan','move','finish'])assert.ok(kinds.has(kind))
+})
+
+test('reject a broken viewport, zoom, translation or camera basis before restoring a link',()=>{
+  const params=[390,530,1,0,0,...axes.flat()]
+  for(const bad of [null,'','1,2',...[ [0,0],[1,1e9],[2,-1],[3,Infinity],[4,''],[5,NaN],[13,-1],[6,.2] ]
+    .map(([i,v])=>params.with(i,v).join(','))])assert.equal(frameCamera(bad),undefined)
+})
 
 test('Play all uses the exported order even from a rejected trial or a reordered selection',()=>{
   const [a,b,c]=bench(),trial=join('wrong',['1'],['0'],-4)

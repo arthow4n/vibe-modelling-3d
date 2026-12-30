@@ -3,12 +3,18 @@
 import {viewer} from './orbit.mjs'
 
 const $=id=>document.getElementById(id)
-function vector(value,limit=1e4) {
+function vector(value,count=3) {
   if(!value)return
   const fields=value.split(',')
-  if(fields.length!==3||fields.some(s=>!s.trim()))return
+  if(fields.length!==count||fields.some(s=>!s.trim()))return
   const v=fields.map(Number)
-  if(v.every(n=>Number.isFinite(n)&&Math.abs(n)<=limit))return v
+  if(v.every(n=>Number.isFinite(n)&&Math.abs(n)<=1e4))return v
+}
+
+export function viewCamera(params){
+  const eye=vector(params?.get('eye'))
+  if(!eye||Math.abs(eye[1])>1.571||eye[2]<.6||eye[2]>3)return null
+  return eye.concat(vector(params.get('pan'),2)||[])
 }
 
 // A tap in the normal viewer is harmless. Mark arms one selection and
@@ -39,7 +45,7 @@ export function markedView(onMove) {
     msg.textContent=armed?'Tap a surface to mark it.':marker?
       'Marked '+(marker.part?marker.part+' · ':'at ')+marker.point.join(', ')+' mm':''
   }
-  const view=viewer(canvas,poster,{onDraw:locate,onMove,onTap(x,y){
+  const view=viewer(canvas,poster,{onDraw:locate,onMove,canPan:true,onTap(x,y){
     if (!armed) return
     const hit=view.pick(x,y)
     if (hit) {
@@ -80,7 +86,8 @@ export async function copyView(view,hash,subject){
 
 export function viewHash([page,params],view){
   const eye=view?.camera()
-  if(eye)params.set('eye',eye.join(','))
+  if(eye)params.set('eye',eye.slice(0,3).join(','))
+  if(eye?.length===5)params.set('pan',eye.slice(3).join(','))
   const marker=view?.marker()
   if(eye&&marker)params.set('mark',marker.point.join(','))
   return '#'+page+(params.size?'&'+params:'')
@@ -98,8 +105,7 @@ export function linkView({name,fragment,caption:describe,reset,ready,usage,usePl
   const caption=()=>player?.caption()||describe()
   function show(scene,params,keep=false,immediate=false) {
     player?.leave()
-    const eye=vector(params?.get('eye'))
-    const camera=eye&&Math.abs(eye[1])<=1.571&&eye[2]>=.6&&eye[2]<=3?eye:null
+    const camera=viewCamera(params)
     const point=vector(params?.get('mark'))
     view.setMark(scene&&point&&camera?{point}:null)
     canvas.hidden=$('tools').hidden=!scene

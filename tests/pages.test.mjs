@@ -37,6 +37,24 @@ test('archived assemblies get the same video compositor as new portable reviews'
   }
 })
 
+test('both generations of portable guide share the live player and editor without changing their timeline',()=>{
+  const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8')
+  const timeline=page=>page.slice(page.indexOf('function assembleTimeline('),page.indexOf('// Render a dissolving unit'))
+  const data=page=>page.split('id="data">')[1].split('</script>')[0]
+  for(const name of ['pixel-assembly-e30c66c42c28','pixel-glide-23c9e596ca3b','squirrel-f158b69e4f67']){
+    const source=read('docs/reviews/'+name+'.html')
+    const page=withSketch(source,read)
+    assert.equal(data(page),data(source))
+    assert.ok(page.includes(timeline(source)))
+    assert.ok(page.includes(read('cad_inspection/walkthrough.js').split('function assemblyPlayer(){')[1].trim()))
+    assert.equal(page.match(/function imageButton\(/g).length,1)
+    assert.equal(page.match(/id="tourFree"/g).length,1)
+    assert.equal(page.match(/id="sketch-editor"/g).length,1)
+    assert.doesNotMatch(page,/\nimport |<script src=/)
+    assert.equal(withSketch(page,read),page)
+  }
+})
+
 test('older use guides keep the manual controls and require fresh comparisons',()=>{
   const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8')
   const report=JSON.parse(read('docs/guide-playback.json'))

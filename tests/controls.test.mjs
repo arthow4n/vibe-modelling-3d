@@ -152,8 +152,13 @@ test('a shared pause keeps the same task framing until Reset',{skip},async t=>{
     return document.querySelector('canvas').toDataURL()
   })
   const frame=await pixels()
+  const at=await tab.inputValue('#stroke')
   assert.match(tab.url(),/eye=-0.26429%2C0.26287%2C0.6/)
   await tab.reload({waitUntil:'networkidle'})
+  // A quiet network can precede model setup. Orbit hides the poster
+  // after painting the requested pose into the visible canvas.
+  await tab.locator('.scene:has(#poster[hidden]) canvas').waitFor()
+  assert.equal(await tab.inputValue('#stroke'),at)
   assert(frame===await pixels(),'The paused canvas changed on reopening its shared link')
   await tab.locator('#reset').click()
   assert.doesNotMatch(tab.url(),/overview=|eye=/)

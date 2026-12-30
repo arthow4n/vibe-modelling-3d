@@ -48,6 +48,14 @@ canvas:focus-visible{outline-offset:-4px}
 .under button,#reverse{color:var(--accent);background:none;border:none;text-decoration:underline;text-underline-offset:4px;padding:3px 1px;flex:none}
 .under #sketch{background:var(--accent);color:white;gap:6px;padding:7px 13px;text-decoration:none;min-height:44px}
 .under #mark{border:1px solid var(--line);padding:7px 11px;text-decoration:none;min-height:44px}
+.under #frameImage{border:1px solid var(--line);padding:7px 10px;gap:5px;text-decoration:none;min-height:44px}
+.stage{container-type:inline-size}
+@container(max-width:510px){
+  .under #frameImage svg,.under #sketch svg{display:none}
+  .stage .under{flex-wrap:wrap;gap:4px}
+  .stage .under #hint{flex:1 0 100%}
+  .stage .under #frameImage,.stage .under #sketch,.stage .under #mark{padding-inline:7px}
+}
 .under #mark[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
 .stage:has(canvas[hidden]) #mark{display:none}
 .under #share{min-height:44px}

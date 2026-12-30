@@ -47,7 +47,7 @@ body.in-use{padding:0;max-width:none}
 #useScreen .stage{position:static;width:100%}
 #useScreen .scene{height:clamp(340px,calc(100svh - 184px),930px);background:#edf0ec}
 #useScreen :is(#rear,#hint,#assemblyGuide){display:none}
-#useScreen .under{justify-content:center;gap:clamp(12px,4vw,36px);flex-wrap:nowrap}
+#useScreen .under{justify-content:center;gap:clamp(6px,2vw,24px);flex-wrap:wrap}
 #useScreen #share,#usePlayer #useSingle{border:none;text-decoration:underline;text-underline-offset:.2em;background:none}
 #useScreen #sketch{background:var(--accent);color:white}
 #useScreen #mark[aria-pressed=true]{background:var(--ink);color:white}
@@ -139,6 +139,7 @@ body.in-use{padding:0;max-width:none}
   #useTools>a,#useTools>button,#useTools #walks a,#useTools #walks strong{font-size:.79rem;padding-inline:7px}
   #useTools #walks{padding:0;gap:1px}
   #useScreen .under button{font-size:.8rem;padding-inline:7px}
+  #useScreen .under #share{padding-inline:1px}
   #usePlayer #useRate{font-size:.84rem;padding-inline:3px}
   #useClock{font-size:.73rem}
   #usePlayer :is(#usePrev,#useNext){min-width:36px}

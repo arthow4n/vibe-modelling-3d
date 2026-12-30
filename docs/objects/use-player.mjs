@@ -138,7 +138,7 @@ export function usePlayer({source,view,link,keepAngle}) {
       view.show(scene,{playing,camera,keepAngle:keepAngle(changed&&!initial)})
       $('useReading').textContent=scene.value||''
       if(changed){
-        canvas.setAttribute('aria-label',scene.alt+' Drag to turn. Tap to pause.')
+        canvas.setAttribute('aria-label',scene.alt+' Tap to pause. Drag to turn. Pan with two fingers or Shift-drag. Pinch or scroll to zoom.')
         $('useCount').textContent=only?'Single step':'Step '+(shot.index+1)+' of '+plan.steps.length
         $('useNotice').textContent=shot.notice
         $('useHeading').textContent=shot.step.title
@@ -188,6 +188,10 @@ export function usePlayer({source,view,link,keepAngle}) {
     if(playing)return
     view.setMark(null)
     if(time>=plan.duration)paint(0)
+    if(keepAngle(false)){
+      keepAngle(true)
+      view.show(scene,{playing:true})
+    }
     playing=true
     last=performance.now()
     state()
@@ -316,7 +320,9 @@ export function usePlayer({source,view,link,keepAngle}) {
   $('useNext').onclick=()=>chapter(frame.index+1)
   slider.oninput=()=>seek(+slider.value)
   toggle.onclick=()=>playing?pause():start()
-  for(const type of ['pointerdown','keydown','click'])stage.addEventListener(type,pause,true)
+  for(const type of ['pointerdown','keydown','click','wheel'])stage.addEventListener(type,e=>{
+    if(!e.target.closest('#frameImage'))pause()
+  },true)
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
   window.addEventListener('pagehide',pause)
   panel.addEventListener('keydown',e=>{

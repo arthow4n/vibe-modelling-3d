@@ -1,6 +1,6 @@
 // The root catalog is also the Pages catalog. Render only the small Markdown
 // subset used in the tables. Keep arbitrary HTML and scripts out of the input.
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { withSketch, withUse } from './portable-review.mjs'
 import { checkActions } from './interaction-proof.mjs'
@@ -10,7 +10,9 @@ const repo = 'https://github.com/arthow4n/vibe-modelling-3d/blob/master/'
 // The catalog and the tracked file list must describe the same commit, even
 // when another round of edits is already in the working tree.
 const check = process.argv.includes('--check')
-const read = file => check
+// Pages checks out docs/ only. Read the shared portable player from the
+// same Git index in a sparse checkout, and from disk in a local build.
+const read = file => check || (file.startsWith('cad_inspection/') && !existsSync(file))
   ? execFileSync('git', ['show', ':'+file], {encoding:'utf8', maxBuffer:32 * 1024 * 1024})
   : readFileSync(file, 'utf8')
 const source = read('README.md')
@@ -148,9 +150,6 @@ function prepareReview(file, label, tag, description, targets, views) {
       page = page.replace('<span id="tourName"></span>', () => tour)
         .replace("set($('tourName'),route[0].assembly.title", "set($('tourName'),$('tourName').dataset.label||route[0].assembly.title")
         .replace('<div class="row between" id="buildLabel">',m=>'<div class="row between guideLinks">'+back+how+files+'</div>'+m)
-        // The sidebar is hidden in playback. Keep a saved sketch reachable
-        // in either mode, next to the canvas that it came from.
-        .replace("option('linkWarning').after(resume)", "option('stage').append(resume)")
         .replace('</head>',`<style>
           .tourLinks{min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:0 18px}
           .tourLinks a,.guideLinks a{color:var(--green);text-underline-offset:3px;min-height:26px;padding-block:4px}
@@ -159,8 +158,6 @@ function prepareReview(file, label, tag, description, targets, views) {
           .guideLinks{margin-bottom:8px;font-size:.92rem}
           .guideLinks #reviewReturn{margin:0;font-size:inherit}
           .assembling #feedback{order:-3}
-          #stage #resume{position:absolute;z-index:2;right:10px;bottom:40px;color:var(--green);border-color:var(--green)}
-          .watching #stage #resume{bottom:auto;top:10px}
         </style></head>`)
       // The short player label drops everything after the middle dot.
       // Keep e.g. “Sunglasses case · sliding roof” in the export dialog,

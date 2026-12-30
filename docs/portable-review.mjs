@@ -41,18 +41,49 @@ function withVideo(page) {
   return page
 }
 
+// Keep each revision's timeline (including its original kit layout),
+// mesh renderer and movie worker. Share the camera and routing code with
+// new exports. Only the two known assembly templates have these boundaries.
+function withPlayer(page,read){
+  if(!page.includes('id="assembly-player"')||!page.includes('function assemblyPlayer()')||
+     page.includes('id="tourFree"'))return page
+  const template=read('cad_inspection/review.html')
+  const player=read('cad_inspection/walkthrough.js')
+  function section(text,from,to){
+    const start=text.indexOf(from),end=text.indexOf(to,start)
+    if(start<0||end<=start)throw Error('Unknown portable player section '+from)
+    return text.slice(start,end)
+  }
+  function upgrade(from,to,newStart=from){
+    page=page.replace(section(page,from,to),()=>section(template,newStart,to))
+  }
+  upgrade('<button id="tourStage"','<div id="lens"')
+  upgrade('<span id="tourName"','<div id="tourPanel"')
+  upgrade('function orbit(','\n</script>','function moveCamera(')
+  upgrade('function openView()', 'async function start()')
+  const start=player.indexOf('function freeShot(')
+  if(start<0)throw Error('Missing frame controls in walkthrough.js')
+  page=page.replace(section(page,'// Render a dissolving unit','\n</script>'),()=>player.slice(start))
+  return page.replace('</style>',()=>section(template,'/* Frame controls */','/* End frame controls */')+'</style>')
+}
+
 // Archived, revisioned HTML files remain byte-for-byte intact in Git.
 // The Pages build and the local chat reader both prepare the displayed copy.
 // Like new exports it must keep working after Save As, without a network.
 export function withSketch(page,read) {
-  page=withVideo(page)
-  if (!page.includes('id="canvas"') || page.includes('id="sketch-editor"') ||
+  if (!page.includes('id="canvas"') ||
       !page.includes('<script type="application/json" id="data">')) return page
+  page=withPlayer(withVideo(page),read)
   const files=read('docs/sketch/portable.txt').trim().split(/\r?\n/)
   const selection=read('docs/sketch/selection.js')
   const script=files.map(name=>read('docs/sketch/'+name)).join('\n')
     .replace(/^import \{[^}]+\} from '\.\/[\w-]+\.mjs'$/gm,'')
   if (/<\/script/i.test(script+selection) || /^import\b/m.test(script)) throw Error('Cannot inline the sketch editor')
+  const editor='<script type="module" id="sketch-editor">\n'+script+'\n</script>'
+  // Some releases already embedded an earlier editor. Upgrade those copies
+  // too, so both a downloaded page and the chat reader use the same adapter.
+  if (page.includes('id="sketch-editor"'))
+    return page.replace(/<script type="module" id="sketch-editor">[\s\S]*?<\/script>/,()=>editor)
 
   // Expose the pure half of the existing picker with its own frozen inputs.
   // Limit this compatibility shim to the known archived viewer.
@@ -69,7 +100,7 @@ export function withSketch(page,read) {
     .replace('Click a surface to mark a point.', 'Choose Mark / measure to select points.')
     .replace('>Measure</button>', '>Mark / measure</button>')
     .replace("drawing?'3D model':'Drawing'", "drawing?'3D model':'Sheet'")
-    .replace('</body>',()=>'<script type="module" id="sketch-editor">\n'+script+'\n</script>\n</body>')
+    .replace('</body>',()=>editor+'\n</body>')
 }
 
 // Keep the six pre-study reviews and their private controls frozen. As for
