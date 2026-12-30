@@ -73,9 +73,10 @@ def make_plan(variant):
 
         def run():
             try:
-                passed, measurement = check()
+                status, measurement = check()
+                if not isinstance(status, Status):
+                    raise ValueError(f'No explicit evidence status from {name}')
                 summary = json.dumps(measurement, sort_keys=True, allow_nan=False)
-                status = Status.PASS if passed else Status.FAIL
             except AssertionError as exc:
                 frame = traceback.extract_tb(exc.__traceback__)[-1]
                 status = Status.FAIL
@@ -103,7 +104,7 @@ def make_plan(variant):
             detail = dict(cases=study['height_cases'], grid_cases=study['grid_cases'],
                           off_grid=study['off_grid'], patches=study['patches'],
                           extremes=study['height'], gaps_mm=study['worst_gap_mm'], play_mm=study['play_mm'])
-        return judge(study)[key], detail
+        return (Status.PASS if judge(study)[key] else Status.FAIL), detail
 
     for key in ('bank', 'discs', 'balance', 'height'):
         add('pixel.seat', key, lambda k=key: test_face(k), B+'seating.py')
@@ -124,13 +125,16 @@ def make_plan(variant):
                 ('protect','faces',lambda:fit.faces(fitted()[1])),
                 ('protect','controls',lambda:fit.controls(fitted()[1])),
                 ('make','kit',lambda:fit.kit(fitted()[1],loose()))):
-            add('pixel.'+parent, key, lambda t=test:(True,t()), B+'fit.py')
+            add('pixel.'+parent, key, lambda t=test:(Status.PASS,t()), B+'fit.py')
+        # A completed motion study can contain both a valid skin contact
+        # and a failed independent pose check. Preserve its own verdict.
+        for key, test in (('approach',tests.approach), ('transfer',tests.transfer),
+                          ('hold',tests.hold)):
+            add('pixel.pickup', key, test, B+'assessments.py')
         for parent, key, test in (
-                ('pickup','approach',tests.approach), ('pickup','transfer',tests.transfer),
-                ('pickup','hold',tests.hold), ('fit','build',tests.build),
-                ('make','slice',tests.slice_check), ('review','use',tests.use),
+                ('fit','build',tests.build), ('make','slice',tests.slice_check), ('review','use',tests.use),
                 ('review','regression',tests.regression)):
-            add('pixel.'+parent, key, lambda t=test:(True,t()), B+'assessments.py')
+            add('pixel.'+parent, key, lambda t=test:(Status.PASS,t()), B+'assessments.py')
     return Plan(variant, contract.requirements, scope, checks=tuple(checks), questions=contract.questions)
 
 

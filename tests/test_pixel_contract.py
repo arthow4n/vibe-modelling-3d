@@ -184,3 +184,68 @@ def test_intermediate_positions_and_continuous_balance_bound():
     result = continuous(broad)
     assert result['bank']['covered'] == 250 and result['discs']['covered'] == 100
     assert result['bank']['residual_mm'] < 2
+
+
+def test_missing_diagonal_or_unseen_collision_denies_the_real_pickup(monkeypatch):
+    """Isolate a single failure by making every other answer synthetic green."""
+    from model.pixel_bridge import assessments, receipts
+    from model.pixel_bridge.verification import make_plan
+    launch = make_plan('bridge')
+    step, = [c for c in launch.checks if c.id == 'pixel.pickup.approach']
+    retained = tuple(replace(e, scope=launch.scope) for e in complete().retained
+                     if e.targets != step.targets)
+    plan = replace(launch, checks=(step,), retained=retained)
+    primary = receipts.read('handling')
+    reach = primary['reach']
+    reach.update(open=.1, strict=None)
+    reach['steering']['alternate'] = .1
+    original = [dict(row, strict=None) for row in receipts.read('entry')]
+    def run(rows):
+        records = {'entry': rows, 'handling': primary}
+        monkeypatch.setattr(assessments, 'read', lambda k:records[k] if k in records else receipts.read(k))
+        return decide(plan, variant='bridge', stage='digital')
+    assert run(original)['decision'] == 'PASS'
+    assert run(original[:-1])['decision'] == 'DENY'
+    for update in ({'nail_mm':0.}, {'bound':-.01}, {'crossings':1}, {'drive':0.},
+                   {'strict':'r against plate skin crosses surface'}):
+        verdict = run([*original[:-1], {**original[-1], **update}])
+        assert verdict['decision'] == 'DENY'
+        assert verdict['digital_denials'] == {'pixel.pickup/approach':'FAIL'}
+
+
+def test_loaded_grip_denied_despite_positive_skin_and_equilibrium_results(monkeypatch):
+    """Opposing evidence from the very same pose must deny both stages."""
+    import json
+    from model.pixel_bridge import assessments, receipts
+    from model.pixel_bridge.verification import make_plan
+    # Pin the adverse observations from c3bf550f. A future corrected
+    # carry must still reject this control without having to collide itself.
+    sample = receipts.read('handling')
+    sample['reach'].update(count=533, crossings=308, open=-2.6665004859290047,
+                           clamped=-3.335870374600784, bound=-3.335870377789096,
+                           worst=dict(label='raise 354', key='plate', part='distph3_coll_r'))
+    sample['reach']['steering']['alternate'] = -3.0507750936463367
+    monkeypatch.setattr(assessments, 'read', lambda k:sample if k == 'handling' else receipts.read(k))
+    launch = make_plan('bridge')
+    pickup = tuple(c for c in launch.checks if c.id.startswith('pixel.pickup.'))
+    assert len(pickup) == 3
+    # Give every question an additional PASS in the current scope.
+    retained = tuple(replace(e, scope=launch.scope) for e in complete().retained)
+    plan = replace(launch, checks=pickup, retained=retained)
+    for stage in ('digital','product'):
+        verdict = decide(plan, variant='bridge', stage=stage)
+        assert verdict['decision'] == verdict['product'] == 'DENY'
+        assert verdict['digital_denials'] == {
+            'pixel.pickup/approach':'FAIL', 'pixel.pickup/transfer':'FAIL',
+            'pixel.pickup/hold':'INCONCLUSIVE'}
+        facts = {e['id']:json.loads(e['summary']) for e in verdict['report']['evidence']
+                 if e['id'].startswith('pixel.pickup.')}
+        approach = facts['pixel.pickup.approach']
+        assert approach['conflicts']['first_touch_mm'] < -2.66
+        assert approach['conflicts']['swivel_recovery_mm'] < -3
+        assert all(r['crossings'] == 0 for r in approach['bent_entries'])
+        transfer = facts['pixel.pickup.transfer']['articulated_skin']
+        assert transfer['count'] == 533 and transfer['crossings'] == 308
+        assert transfer['worst']['key'] == 'plate' and transfer['bound'] < -3.33
+        hold = facts['pixel.pickup.hold']
+        assert hold['loaded_pose_gap_mm'] < -3.33 and len(hold['backing']) == 2

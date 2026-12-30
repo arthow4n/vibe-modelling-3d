@@ -3,8 +3,9 @@
 [Case and assembly](../README.md) · [Print placement](../prints.py) ·
 [Slice receipts](beds.json) · [Command checks](../paths.py)
 
-**Unprinted. Product release denied.** These are measured jobs for an
-engineering trial. The tiny positive gaps in the commanded paths leave
+**Unprinted. Digital and product release denied.** Skip these jobs
+until the [grip failure](checks.md#why-the-grip-is-denied) is resolved.
+The tiny positive gaps in the commanded paths leave
 little room for real overextrusion, sag, strings or a warped bed.
 A changed packing, STEP tessellation or slicer preset can change them.
 
@@ -105,6 +106,7 @@ done
 node model/pixel_bridge/views.mjs
 ./execute.py --threads 1 model/pixel_bridge/handling.py "$out/handling.json" --images
 node model/pixel_bridge/contact.mjs "$out/contact.json"
+./execute.py --threads 1 model/pixel_bridge/entry.py "$out/entry.json" --images
 node model/pixel_bridge/movie.mjs "$out"
 ```
 
@@ -116,7 +118,7 @@ scratch. The receipts command condenses the new raw runs. Run it
 only after reviewing those runs against the same inputs.
 
 ```sh
-./execute.py --threads 1 model/pixel_bridge/receipts.py .execution/pixel assembly beds handling contact movies
+./execute.py --threads 1 model/pixel_bridge/receipts.py .execution/pixel assembly beds handling contact entry movies
 ./execute.py --threads 1 model/pixel_bridge/release.py --variant bridge --stage digital
 ./execute.py --threads 1 model/pixel_bridge/release.py --variant bridge --stage product
 ```

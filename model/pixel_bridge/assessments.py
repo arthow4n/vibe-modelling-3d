@@ -6,6 +6,7 @@ import sys
 
 from model.pixel_bridge.contract import ROOT
 from model.pixel_bridge.receipts import ASSEMBLY, B, PROFILES, digest, read
+from product_verification import Status
 
 
 def build():
@@ -51,15 +52,36 @@ def approach():
     aim = [row['result'][low['angles'].index(0)] for row in low['survey']]
     assert min(aim) > 0
     assert all(row['result'][low['angles'].index(-180)] == 'rotor' for row in low['survey'])
-    steer = record['reach']['steering']
+    reach = record['reach']
+    steer = reach['steering']
     assert steer['count'] >= 91 and steer['palmar'] > 0 and steer['twist'] < 0
     both = read('contact')
     assert both['poses'] == 136 and both['tilt'] == 8
     assert both['driverError'] < .001 and both['largestStep'] < 1.2
     assert min(both['fixedGap'], both['minSkinDrive']) > 0
     assert [i for r in both['ranges'] for i in range(r['from'],r['end']+1)] == list(range(96))
-    return dict(trials=record['first'], straight_drives=aim, diagonals=diagonal,
-                conditional_steering=steer, first_of_either_envelope=both)
+    bent = read('entry')
+    assert [row['heading'] for row in bent] == [0,-15,15]
+    for row in bent:
+        assert row['count'] == 136 and row['contacts'] == 96 and row['crossings'] == 0
+        assert min(row[k] for k in ('bound','drive','opposite','body_gap_mm','joint_stop_deg',
+                                     'back','nail_mm')) > 0
+        assert row['error'] <= .001 and row['largest_arm_step_deg'] < 7
+        assert row['first']['nailGap'] >= row['nail_mm'] and row['first']['drive'] > 0
+    conflicts = {}
+    if reach['open'] < 0:
+        conflicts['first_touch_mm'] = reach['open']
+    if steer['alternate'] < 0:
+        conflicts['swivel_recovery_mm'] = steer['alternate']
+    if reach.get('strict'):
+        conflicts['first_scene'] = reach['strict']
+    flags = [row['strict'] for row in bent if row.get('strict')]
+    if flags:
+        conflicts['bent_scenes'] = flags
+    status = Status.FAIL if conflicts else Status.PASS
+    return status, dict(conflicts=conflicts, trials=record['first'], straight_drives=aim,
+                        diagonals=diagonal, conditional_steering=steer,
+                        first_of_either_envelope=both, bent_entries=bent)
 
 
 def transfer():
@@ -70,8 +92,6 @@ def transfer():
     assert min(reach[k] for k in ('drive','opposite','body_gap_mm','joint_stop_deg','back')) > 0
     assert reach['error'] <= .001 and reach['largest_arm_step_deg'] < 7
     assert reach['free']['margin'] > 0 and reach['free']['drive'] > 0
-    # The second set of shapes is a separate comparison. Retain the
-    # disagreement at identical joint angles prominently in the report.
     assert 0 <= reach['crossings'] <= reach['count']
     assert (reach['bound'] < 0) == bool(reach['crossings'])
     rigid = [probes['straight']['rigid'], probes['inclined']]
@@ -79,12 +99,19 @@ def transfer():
         assert [row['z'] for row in trials] == [.65,1.15,2.15,3.8]
         assert all(row['clearance'] > 0 and not row['skinCrosses'] for row in trials)
         assert trials[0]['opens'] and not trials[-1]['opens']
-    return dict(articulated_skin=reach, alternate_fingers=rigid, lost_contact_mm=record['lost_mm'],
-                limit='A sampled skin trajectory. The rigid finger envelopes disagree at the same wrist poses.')
+    # Neither a re-seated finger nor a different opening ending at 95°
+    # can certify a collision during the actual load transfer.
+    blocked = (reach['crossings'] or min(reach['open'],reach['clamped'],reach['bound']) < 0
+               or reach.get('strict'))
+    status = Status.FAIL if blocked else Status.PASS
+    return status, dict(articulated_skin=reach, alternate_fingers=rigid,
+                        lost_contact_mm=record['lost_mm'],
+                        reason='Conflicting hand geometry on the complete carry path' if blocked else None)
 
 
 def hold():
-    loads = read('handling')['loads']
+    record = read('handling')
+    loads = record['loads']
     result = {}
     for drag in ('None','0.15'):
         poor, grip, _ = loads['6_contacts_drag_'+drag]
@@ -93,8 +120,14 @@ def hold():
         assert min(grip['contact_N']) >= -.00001 and grip['contact_N'][0] >= .4
         assert (grip['backing_N'] > 0) == (drag == '0.15')
         result[drag] = grip
-    return dict(weight_N=2.943, friction=.50, free_joints=2,
-                lost_sides='impossible', friction_025='impossible', backing=result)
+    # The statics solver was supplied contacts from the six-point side
+    # grip. Equilibrium on overlapping bodies cannot qualify that hold.
+    gap = record['reach']['clamped']
+    status = Status.INCONCLUSIVE if gap < 0 else Status.PASS
+    return status, dict(weight_N=2.943, friction=.50, free_joints=2,
+                        lost_sides='impossible', friction_025='impossible', backing=result,
+                        loaded_pose_gap_mm=gap,
+                        reason='Load-bearing pose intersects the case' if gap < 0 else None)
 
 
 def slice_check():
@@ -179,5 +212,5 @@ def regression():
     assert balance['at_zero'][0]['land']['centre_mm'] < -25
     assert balance['tilt'][-1]['tilt_deg'] > 1.9
     output = run_tests([sys.executable,'-m','pytest','-q','tests/test_pixel_contract.py'],
-                       [r'\b14 passed\b'])
+                       [r'\b16 passed\b'])
     return dict(arc=balance, spin_mm3=turns, shifted_mm3=shifted, controls=output.splitlines()[-1])

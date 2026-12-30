@@ -4,7 +4,9 @@
 [Decision rule](contract.md) · [Live checks](../verification.py) ·
 [Digital result](digital.json)
 
-**Product release denied.** No physical evidence for the seven
+**Digital and product release denied.** The loaded grip intersects the
+plate. The three pickup verdicts below block release even if every other
+answer passes. There is also no physical evidence for the seven
 print, fit, protection, wear, comfort, blind pickup and accessory
 trials. This is a geometric and static comparison on a provisional
 phone. All lengths are in millimetres. Look at the back with USB below.
@@ -142,12 +144,22 @@ contact with the ring. Magnetic force and charging are unmeasured.
 | `pixel.protect/faces` | 1.50 screen lip and 0.60 over the tall 4.60 island. Estimated wide and ultrawide fields use 82° and 123° plus a 1.20 radial reserve. Fixed clearance at least 2.24. Moving grip bound at least 1.80 at all angles. | Test real lenses, corner shape, flash, flare and any glass protector. Camera centres are estimates. |
 | `pixel.protect/controls` | Three distinct covered strikes return through 0.22 air. Power and both volume positions are probed across each face. Check nominal and shifted 12.35 × 6.50 and 14 × 8 housings, upper mic and both lower openings. | Minimum USB, mic and lower gaps 0.60, 0.67 and 1.35. Island extremes leave 0.269. The test stops at button contact. Actual switch travel, return force and acoustic behaviour remain unmeasured. |
 
-## Other obligations
+## Why the grip is denied
 
-- **`pixel.pickup/approach`, `transfer`, `hold`**.
-  [First drive, missed strokes, alternate fingers, arm motion and forces](handling.md).
-  The public player shows the mechanical action. The strict finger
-  conflict at identical wrist poses is retained.
+| Obligation | Decision | Contrary evidence at the tested poses |
+| --- | --- | --- |
+| `pixel.pickup/approach` | **FAIL** | The rigid finger crosses the cover by 2.67 mm at first touch. Recovery after swivel drift reaches 3.05 mm overlap. The second stroke clears the rigid shapes but flags nail-side contact in all three approaches. |
+| `pixel.pickup/transfer` | **FAIL** | 308 of 533 poses intersect. The worst is the distal middle finger 3.34 mm into the plate while raising the dummy. A separate 95° opening ends before the loaded motion. |
+| `pixel.pickup/hold` | **INCONCLUSIVE** | The force equations balance 2.943 N using contacts on the interfering pose. There is no verified weight-bearing grip at those contacts. |
+
+[First drive, missed strokes, alternate fingers, arm motion and forces](handling.md).
+The public player shows the mechanical action. A revision needs a
+continuous, collision-free path through steering, opening, capture by the
+same hand, withdrawal and release. Take new contact normals on the
+actual loaded pose and recompute equilibrium. Preserve the supported
+turn and recheck the full flat faces if the hardware-free joint changes.
+
+## Other obligations
 - **`pixel.make/kit`, `slice`**.
   [Five reimported parts on two Q2C beds](print.md).
   Toolpath margins do not establish physical clearance.
@@ -161,7 +173,8 @@ contact with the ring. Magnetic force and charging are unmeasured.
 - **`pixel.review/regression`**.
   [Mutations](../../../tests/test_pixel_contract.py) drop each digital
   answer, stale the scope, contradict a pass, substitute a smaller
-  tool, drop a pose and exercise rocking. The gate reruns Arc through
+  tool, drop a pose and exercise rocking. Additional passing evidence
+  cannot override the failing carry poses. The gate reruns Arc through
   the same four accessory questions and checks the measured failures.
   The standard reporting command can still finish with unresolved
   questions. Run the [release command](contract.md#make-the-decision)

@@ -4,11 +4,12 @@
 [Turn](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-bridge.html#turn&at=90) ·
 [Measurements](handling.json)
 
-**Two hand representations disagree.** One continuous outer skin clears
+**Approach and transfer fail. The hold is inconclusive.** One continuous outer skin clears
 the case through the sampled motion. Larger rigid fingers in the same
 poses hit the ring or case in 308 of 533 positions. The independent
-scene check rejects that first touch. The public player shows the
-mechanism. Treat the hand views below as offline diagnostics. A blind
+scene check rejects that first touch. A [second opening](#more-curl-at-entry)
+uses a more bent finger and tests the two surfaces together. The
+public player shows the mechanism. Treat the hand views below as offline diagnostics. A blind
 pickup, especially in tight clothing, still needs a real test.
 
 ## Start with the camera down
@@ -61,9 +62,9 @@ available force nor static friction in a real hinge is known.
 | Straight, high at 3.80 mm | −21.92 N mm/N. Move down the scoop and try again. |
 | Lose contact at 25° | Pulling back 2 mm opens a 0.98 mm gap. The finger can no longer drive the bow. |
 
-The full arm replay follows the straight approach. The two diagonal
-entries check the whole hand to the common path. Their different
-shoulder paths have not been solved independently.
+In this lower stroke the full arm replay follows the straight approach.
+The two diagonal entries check the whole hand to the common path.
+Their different shoulder paths have not been solved independently.
 
 | Reset a backward ring | Leave the grip |
 | --- | --- |
@@ -73,7 +74,9 @@ Direct lifting fails at many swivel angles. In the 180° reversal the
 finger meets the rotor first at all three aim points. The recovery
 follows one spot on an arch for 91 positions at 2° spacing. This
 assumes a sticking fingertip, a free swivel and support from the
-pocket. A normal push alone cannot supply the turn. The swipe can
+pocket. At the same wrist poses the rigid envelope reaches 3.05 mm
+into the assembly. Recovery therefore fails. A normal push alone
+cannot supply the turn. The swipe can
 also move the entire case. No such alignment is needed to seat a bank.
 
 With the pocket mouth level with USB the sampled skin needs about
@@ -132,6 +135,41 @@ is a conservative construction. It cannot represent a real compliant
 finger, prove nail-free opening or substitute for replaying the arms.
 It ends before the loaded grip, where the representations still disagree.
 
+### More curl at entry
+
+| Both arms at the same shoulder positions | Middle finger above the scoop |
+| --- | --- |
+| ![Supported dummy on the thigh and the idle arm](bent-reach.webp) | ![The bent finger reaching in from USB](bent-hook.webp) |
+| ![The bow under the bent finger with the case hidden](bent-palm.webp) | ![First contact from the edge](bent-edge.webp) |
+
+The [alternate stroke](../entry.mjs) bends the middle and index fingers
+more at the start. Slide towards the bow from below or diagonally,
+keeping the fingertips facing the bow. Ease the curl up to 30° of lift,
+then roll the wrist. The leading skin drives the bow. Check every
+rigid shape as well as that skin. In an earlier trial rotating the hand
+to match the −15° diagonal left an unresolved wrist target with 0.339 mm
+combined error. A failed arm solve does not establish impossibility.
+
+The [two-arm replay](../entry.py) solves each approach separately on the
+same torso. The fingertip paths coincide after 15°. The upright hand
+images above are diagnostics from the straight path.
+
+The [three results](entry.json) cover straight entry and both 15°
+diagonals. Each has 40 approach points and 96 opening poses. All 408
+keep both envelopes outside the solids. The smallest measured rigid
+gap is only **0.075 mm** during the +15° entry. The nail ellipsoid
+clears the bow by 2.19 mm at first skin contact and at least 0.232 mm
+through lift. The minimum drive is +2.90 N mm/N. At first contact the
+swivel moment magnitude is 3.84–4.23 N mm/N, so the swivel could turn
+away first. Pocket space increases to 54 mm above the back at first
+touch and 56 mm during lift.
+
+The [generic hand check](../../../examples/fit/trace.mjs) flags
+contact on the nail side of the finger even when the rigid nail itself
+has room. The model cannot show whether a particular nail, knuckle or
+finger pad would actually take the force. This test ends at 95°.
+It supplies no second solution for the loaded transfer or exit.
+
 ## Transfer the weight
 
 [The equilibrium calculation](../../pixel_arc/handling.py) uses 2.943 N
@@ -148,6 +186,8 @@ and its neighbour neither works. At friction 0.25 the free grip fails
 even at six contacts. The other five gravity directions at 0.50 admit
 solutions up to 5.10 N. Feasible static forces cannot predict skin
 pressure, required effort, motion through cloth, shock or comfort.
+The six-contact posture has **3.34 mm of overlap** on the alternate
+geometry. The force result alone leaves the hold inconclusive.
 
 ## Reproduce
 
@@ -157,6 +197,7 @@ Run from the root with the repository environment and Node installed.
 ./execute.py --threads 1 model/pixel_bridge/handling.py .execution/pixel/handling.json --images
 node model/pixel_bridge/pickup.mjs
 node model/pixel_bridge/contact.mjs .execution/pixel/contact.json
+./execute.py --threads 1 model/pixel_bridge/entry.py .execution/pixel/entry.json --images
 ```
 
 [Native replay](../../../examples/fit/arm.py) uses Vikash Kumar and

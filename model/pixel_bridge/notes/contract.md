@@ -135,7 +135,8 @@ The 9 mm thick rectangular and round gauges have unbroken undersides.
 
 Run from the root. The first command is for diagnosis. Its successful
 exit means a report exists. The other commands are fresh gates. A
-denial exits nonzero. Arc must be denied.
+denial exits nonzero. Both current designs must be denied. Arc fails
+the accessory checks. Bridge fails the pickup checks.
 
 ```sh
 ./execute.py --threads 1 model/pixel_bridge/verification.py --variant bridge
@@ -155,6 +156,15 @@ The digital stage alone never qualifies the product. Real print, actual
 device fit, blind pickup, acceptance of the profile, attachment, strength
 and wear remain separate physical questions. No evidence transfers from
 a rejected design or from a successful simulation.
+
+The initial Bridge report at `c3bf550f` is superseded. The motion
+checker recorded conflicting measurements but returned a pass on
+completion of the skin study. The release plan now uses explicit
+verdicts from each of the three pickup checks. First contact and
+transfer fail. The static hold is inconclusive because it assumes
+an overlapping grip. The frozen criteria are unchanged. The regression
+test puts an extra passing answer beside each of the conflicts and
+requires both release stages to deny the design.
 
 
 The [assembly, hand, movie and path records](../receipts.py) are

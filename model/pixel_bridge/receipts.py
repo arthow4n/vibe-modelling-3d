@@ -48,6 +48,9 @@ SOURCES = {
 
 
 SOURCES['contact'] = [*SOURCES['handling'], B+'contact.mjs']
+SOURCES['entry'] = [*SOURCES['handling'], B+'entry.mjs', B+'entry.py',
+                    'examples/fit/trace.mjs', 'examples/fit/refine.mjs',
+                    *[B+'notes/bent-'+name+'.webp' for name in ('edge','hook','palm','reach')]]
 
 
 class StaleReceipt(ValueError):

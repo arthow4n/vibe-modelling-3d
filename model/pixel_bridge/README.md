@@ -5,9 +5,16 @@ attached below them at any swivel angle. A low opening from USB lets
 a middle finger reach the rounded bow. Both ends of the bow are part
 of the print. The inner back closes their seats and captures the swivel.
 
-**Unprinted design trial. Product release denied.** The gap
+**Rejected digital experiment. Product release denied. Unprinted.**
+The rigid hand crosses the case in **308 of 533 poses**, including
+the loaded grip by 3.34 mm. A second stroke reaches 95° and stops
+before the hand takes the weight. The [release check](notes/digital.json)
+denies approach, transfer and hold. Skip printing this revision.
+
+The gap
 above the folded grip can be as small as **0.087 mm** in the combined
-height test. Two hand models disagree on first contact. The
+height test. Uneven supports still allow up to 0.585 mm of simulated
+edge motion. Reject any real rocking. The
 [phone dimensions](../pixel_11_pro_xl/README.md) are provisional.
 Keep a real phone out of the trial. A simulation cannot establish
 a level print, strength, wear, a blind pickup or fit to your handset.
@@ -101,7 +108,8 @@ normally closes the stack. Loose parts may fall out on removal.
   around both edges before lifting. If the swivel strays, feel for an
   arch, turn it back with the pad and try again. A high fingertip can
   ride over. Needing a nail, another hand or a visual reset fails the
-  trial. [Hand comparison and force limits](notes/handling.md)
+  trial. [Hand comparison and force limits](notes/handling.md) ·
+  [Bent finger and extra pocket space](notes/handling.md#more-curl-at-entry)
 - **Turn.** Support the dummy before changing grip. Ease the sides and
   slide back slightly, keeping one finger through. Turn the case to
   [landscape](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-bridge.html#turn&at=90)

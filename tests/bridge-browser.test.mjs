@@ -52,6 +52,8 @@ test('Bridge on a phone',{skip},async t=>{
     const tab=await visit(t,'reviews/pixel-arc.html','#close&at=0&eye='+eye)
     await tab.tap('.intro a[href^="pixel-bridge"]')
     await tab.locator('#balance').waitFor()
+    assert.match(await tab.innerText('.status'),/Pickup failed · Release denied/)
+    assert.match(await tab.innerText('.guide .note'),/308 of 533 poses/)
     assert(tab.url().endsWith('#failure&at=0&eye='+eye))
     assert.equal(await tab.innerText('#balance'),'25.5 mm outside')
     const first=(await painted(tab)).at(-1)
