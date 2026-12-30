@@ -7,9 +7,11 @@ between the hips. Bring it forward again to rest over the shoulders.
 The whole brush is one rigid piece. Take it off and two small pivots
 stay inside the rounded rump.
 
-**Try the 5.34 g joint before printing the squirrel.** The fit is
-unproven. Too much material can trap the tail. Too little can let it
-slip off. Carry by the body.
+**Printed successfully.** On 30 December 2026 the owner reported that
+Lookout R1 printed without problems and worked quite well in initial use.
+The 5.34 g joint trial remains available if you want to check fit on
+another printer or material. Carry by the body; long-term retention and
+wear have not been tested.
 
 | Raised | Tail removed |
 | --- | --- |
@@ -102,8 +104,15 @@ and whether the free fingers have enough room above the table.
 
 | Item | Print status | What a print needs to tell us |
 | --- | --- | --- |
-| [Joint](trial.step) | No print reported | Can both flats enter, rock, stay on at the stops and come out together? |
-| [Body](body.step) and [brush](tail.step) | No print reported | Does the heel stay down during printing? Can the pads control the brush without slipping? Will the short studs last? |
+| [Joint](trial.step) | No separate trial reported | Separate trial outcome unknown. |
+| [Body](body.step) and [brush](tail.step) | Full toy printed; initial use satisfactory | Long-term wear, pull force and repeat fit are unknown. |
+
+### Print feedback · 2026-12-30
+
+The report refers to Lookout R1 (the released body and tail; model
+revision `2c3884e`). Exact printed file hashes, material, settings and
+orientation were not supplied. Preserve the working design. The existing
+fit and slicer notes are pre-print studies, not measurements of this print.
 
 The owner declined the [original feeding squirrel](../squirrel/README.md)
 before printing. The marked base and sideways swing prompted this new

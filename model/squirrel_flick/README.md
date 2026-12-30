@@ -9,9 +9,12 @@ into a brush. Three joints let the end curl over while the lower bend
 is already moving back. Lift the stem and slide it out. The hook comes
 away with the tail, leaving a small opening in the rounded rump.
 
-**Unprinted. Try the [10.88 g trial](trial.step) first.** It tests the
-actual hook, socket, first captive joint and stops on a single bed.
-Friction, wear and the ability to hold the whole brush remain open.
+**Printed; the removable root joint is too easy to release.** On 30
+December 2026 the owner reported that the overall design works for them,
+but the tail can fall off under its own weight when raised. Support the
+brush throughout; do not rely on the current catch to retain an upright
+tail. The [10.88 g trial](trial.step) is still useful for inspecting the
+first bearing, but it does not reproduce the full brush’s leverage.
 
 | Raise | Turn the end down | Take it off |
 | --- | --- | --- |
@@ -104,9 +107,21 @@ the hook. Keep loose or broken parts away from small children.
 
 | Item | Status | What to check on a real print |
 | --- | --- | --- |
-| Joint trial | No print reported | Can the actual pin turn and return, stay captive and come off the block only after the lift? |
-| Body | No print reported | Can you clear the trees, stand it evenly and see into the lower pocket? |
-| Full brush | No print reported | Do all three joints move? Does the loaded stem rock or lift out? Does the folded tip stay clear? |
+| [Joint trial](trial.step) | No separate trial reported | Separate trial outcome unknown. |
+| [Body](body.step) and [full brush](tail.step) | Full toy printed; attachment fails to retain raised tail reliably | The tail releases easily under its weight. Friction, wear and repeatability remain unknown. |
+
+### Print feedback · 2026-12-30
+
+The report refers to Flick (Flex 1, the released body and articulated
+tail; model revision `fae1b65`). Exact printed file hashes, material,
+settings and orientation were not supplied. The owner considers the
+overall design correct, but wants the removable tail to stay securely
+attached during play and to be substantially harder to remove accidentally.
+The precise release mechanism was not measured. The original rigid-motion
+checks and short trial did not establish retention under the weight and
+leverage of the raised full brush. A future low-priority revision should
+preserve the articulated action and deliberate removal while addressing
+that failure; it is not yet a new printable design.
 
 [Film, photos and credits](notes/field.md) · [Root and joint checks](notes/fit.md) · [Two hands on the stem](notes/grip.md) · [Q2C print study](notes/printing.md) · [Assembly and replay](notes/fit.md#assembly-and-replay)
 
