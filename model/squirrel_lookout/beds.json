@@ -1,0 +1,679 @@
+{
+  "plates": {
+    "trial": {
+      "name": "trial",
+      "step_sha256": "6ea04d4c840b3cd7f1128b7dd7935dff260f0e48f8fa37be59e0900de796564a",
+      "stl_sha256": "57f2f1b5b7634bb2bd9bafd569cd5b8dca49a8d9596e620e45408c4b669187e3",
+      "solids": 2,
+      "enclosed_voids": 0,
+      "triangles": 117088,
+      "step_mm3": 11507.2591,
+      "stl_mm3": 11522.3642,
+      "max_coordinate_error_mm": 0.015226,
+      "max_relative_volume_error": 0.0029356,
+      "orca": {
+        "slicer_version": "2.4.2",
+        "placement": "center",
+        "temperatures": {
+          "requested": "High Temp Plate",
+          "bed_type": "High Temp Plate",
+          "bed_initial_c": [
+            "80"
+          ],
+          "bed_c": [
+            "80"
+          ],
+          "nozzle_initial_c": [
+            "245"
+          ],
+          "nozzle_c": [
+            "250"
+          ],
+          "q2c_starts": [
+            {
+              "plate": 1,
+              "print_start": {
+                "bed_c": 80,
+                "hotend_c": 245
+              },
+              "verified": true
+            }
+          ]
+        },
+        "plate_estimates": [
+          {
+            "plate": 1,
+            "filament_g": 5.34,
+            "normal_time": "34m 11s"
+          }
+        ],
+        "review_required": true,
+        "primary_gcode_sha256": {
+          "plate_1.gcode": "2defb5b62be196c4bab73e27e757d598080548b64013ab8a0d837789f19c4ff2"
+        },
+        "notice_count": 0,
+        "support_probe": {
+          "ok": true,
+          "generated": true,
+          "supported_plates": [
+            {
+              "plate": 1,
+              "roles": [
+                "Support"
+              ]
+            }
+          ],
+          "effective_support_type": "tree(auto)",
+          "effective_support_threshold_angle": "30",
+          "effective_max_bridge_length_mm": "10"
+        },
+        "profiles": {
+          "printer": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json",
+            "sha256": "9c90ce4b621cbdea40fcc457361ecbab7734c6fbd2be56fdcb8e15a69a767cfd"
+          },
+          "process": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.20-standard-adaptive-cubic-7.json",
+            "sha256": "d0ff4d67939b4f75dc4146f331ec6cf1a70cb076034da8ebc8dc4efbdf0b25f3"
+          },
+          "filament": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json",
+            "sha256": "186159c2b3f1e046f0004e86bdf99722da291e31cc6472be277302767113e2db"
+          }
+        },
+        "cad": {
+          "source_sha256": "350cadabf60d6232483672c11eb8108a0ad9115ec323a8731a98fb48fb80a6dc",
+          "versions": {
+            "python": "3.14.11",
+            "cadquery": "2.8.0",
+            "ocp": "7.9.3.1"
+          },
+          "artifact_identity": "3c4427716d3da9ac873242d0f393525ec9452dbc9df8bd564b2f71ce6a26ff2c",
+          "step_sha256": "6ea04d4c840b3cd7f1128b7dd7935dff260f0e48f8fa37be59e0900de796564a",
+          "stl_sha256": "57f2f1b5b7634bb2bd9bafd569cd5b8dca49a8d9596e620e45408c4b669187e3",
+          "tessellation": {
+            "linear_mm": 0.003,
+            "angular_rad": 0.5,
+            "relative": false
+          }
+        }
+      },
+      "adaptive": [
+        {
+          "volume_mm3": 6176.187,
+          "volume_difference_fraction": 8.59e-05,
+          "centre_difference_mm": 0.000583,
+          "box_difference_mm": 0.000939,
+          "size_mm": [
+            17.207,
+            15.0,
+            33.0
+          ]
+        },
+        {
+          "volume_mm3": 5347.139,
+          "volume_difference_fraction": 8.064e-05,
+          "centre_difference_mm": 0.000252,
+          "box_difference_mm": 0.000812,
+          "size_mm": [
+            35.657,
+            22.953,
+            24.0
+          ]
+        }
+      ],
+      "settings": {
+        "printer_model": "Qidi Q2C",
+        "printer_variant": "0.4",
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "printable_area": [
+          "0x0",
+          "270x0",
+          "270x270",
+          "0x270"
+        ],
+        "printable_height": "256",
+        "bed_exclude_area": [
+          "0x0",
+          "11x0",
+          "11x16",
+          "0x16"
+        ],
+        "filament_type": [
+          "PETG"
+        ],
+        "filament_settings_id": [
+          "Generic PETG @Qidi Q2C 0.4 nozzle"
+        ],
+        "nozzle_temperature": [
+          "250"
+        ],
+        "nozzle_temperature_initial_layer": [
+          "245"
+        ],
+        "hot_plate_temp": [
+          "80"
+        ],
+        "hot_plate_temp_initial_layer": [
+          "80"
+        ],
+        "print_settings_id": "0.20mm Standard 7% Adaptive Cubic @Qidi Q2C",
+        "layer_height": "0.2",
+        "wall_loops": "2",
+        "line_width": "0.42",
+        "outer_wall_line_width": "0.42",
+        "inner_wall_line_width": "0.45",
+        "initial_layer_line_width": "0.5",
+        "brim_type": "auto_brim",
+        "brim_width": "5",
+        "brim_object_gap": "0.1",
+        "enable_support": "0",
+        "support_type": "tree(auto)",
+        "support_threshold_angle": "30",
+        "bridge_no_support": "0",
+        "max_bridge_length": "10",
+        "filament_flow_ratio": [
+          "0.95"
+        ],
+        "enable_arc_fitting": "0",
+        "sparse_infill_density": "7%",
+        "sparse_infill_pattern": "adaptivecubic",
+        "curr_bed_type": "High Temp Plate"
+      },
+      "wall_screen": {
+        "max_flag_mm": 0.006,
+        "xyz_mm": [
+          14.713,
+          -0.112,
+          0.4
+        ]
+      },
+      "longest_bridge_length_and_xyxy_z": [
+        2.477,
+        0.983,
+        -0.893,
+        -1.494,
+        -0.895,
+        8.6
+      ],
+      "support_bounds_mm": {
+        "Support": [
+          [
+            -6.72,
+            -6.52,
+            0.2
+          ],
+          [
+            0.95,
+            6.52,
+            7.2
+          ]
+        ]
+      },
+      "probe_sha256": "bae44dd641c8d4e75a01a675db7338ceaf3f4a61ac9a0614bc9349d1745d5943",
+      "build": [
+        {
+          "layers": 165,
+          "path_centre_mm": [
+            -20.0061,
+            0.0714,
+            15.8315
+          ],
+          "least_build_margin_mm": 4.581
+        },
+        {
+          "layers": 120,
+          "path_centre_mm": [
+            12.6805,
+            0.0547,
+            14.9621
+          ],
+          "least_build_margin_mm": 1.513
+        }
+      ]
+    },
+    "body": {
+      "name": "body",
+      "step_sha256": "778f3f8a6629bce680420b4700a940e3e156c683ce778b84ba34f3b72fa61388",
+      "stl_sha256": "006690878cbb9cbdfdaa1eff93170f683321f1f5686541423c0ad60256dbd00e",
+      "solids": 1,
+      "enclosed_voids": 0,
+      "triangles": 787860,
+      "step_mm3": 59105.57,
+      "stl_mm3": 59181.0496,
+      "max_coordinate_error_mm": 0.045217,
+      "max_relative_volume_error": 0.00127703,
+      "orca": {
+        "slicer_version": "2.4.2",
+        "placement": "center",
+        "temperatures": {
+          "requested": "High Temp Plate",
+          "bed_type": "High Temp Plate",
+          "bed_initial_c": [
+            "80"
+          ],
+          "bed_c": [
+            "80"
+          ],
+          "nozzle_initial_c": [
+            "245"
+          ],
+          "nozzle_c": [
+            "250"
+          ],
+          "q2c_starts": [
+            {
+              "plate": 1,
+              "print_start": {
+                "bed_c": 80,
+                "hotend_c": 245
+              },
+              "verified": true
+            }
+          ]
+        },
+        "plate_estimates": [
+          {
+            "plate": 1,
+            "filament_g": 16.03,
+            "normal_time": "58m 35s"
+          }
+        ],
+        "review_required": true,
+        "primary_gcode_sha256": {
+          "plate_1.gcode": "63d8d3895a3dfcb400bfdb7f66b4c28f96b979563fd83c954134cc8b3b530a25"
+        },
+        "notice_count": 0,
+        "support_probe": {
+          "ok": true,
+          "generated": true,
+          "supported_plates": [
+            {
+              "plate": 1,
+              "roles": [
+                "Support"
+              ]
+            }
+          ],
+          "effective_support_type": "tree(auto)",
+          "effective_support_threshold_angle": "30",
+          "effective_max_bridge_length_mm": "10"
+        },
+        "profiles": {
+          "printer": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json",
+            "sha256": "9c90ce4b621cbdea40fcc457361ecbab7734c6fbd2be56fdcb8e15a69a767cfd"
+          },
+          "process": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.20-standard-adaptive-cubic-7.json",
+            "sha256": "d0ff4d67939b4f75dc4146f331ec6cf1a70cb076034da8ebc8dc4efbdf0b25f3"
+          },
+          "filament": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json",
+            "sha256": "186159c2b3f1e046f0004e86bdf99722da291e31cc6472be277302767113e2db"
+          }
+        },
+        "cad": {
+          "source_sha256": "d531e88f3d1661dffe06ad452b4c9fcc8804b9b61fe43eed6e6c458c2ee69291",
+          "versions": {
+            "python": "3.14.11",
+            "cadquery": "2.8.0",
+            "ocp": "7.9.3.1"
+          },
+          "artifact_identity": "9d34e1bb461e9979c686c2cdb5246059bd45f971c21e83aff05e3b63f1792c68",
+          "step_sha256": "778f3f8a6629bce680420b4700a940e3e156c683ce778b84ba34f3b72fa61388",
+          "stl_sha256": "006690878cbb9cbdfdaa1eff93170f683321f1f5686541423c0ad60256dbd00e",
+          "tessellation": {
+            "linear_mm": 0.003,
+            "angular_rad": 0.5,
+            "relative": false
+          }
+        }
+      },
+      "adaptive": [
+        {
+          "volume_mm3": 59187.404,
+          "volume_difference_fraction": 0.00010737,
+          "centre_difference_mm": 0.000372,
+          "box_difference_mm": 0.000979,
+          "size_mm": [
+            78.213,
+            43.593,
+            44.1
+          ]
+        }
+      ],
+      "settings": {
+        "printer_model": "Qidi Q2C",
+        "printer_variant": "0.4",
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "printable_area": [
+          "0x0",
+          "270x0",
+          "270x270",
+          "0x270"
+        ],
+        "printable_height": "256",
+        "bed_exclude_area": [
+          "0x0",
+          "11x0",
+          "11x16",
+          "0x16"
+        ],
+        "filament_type": [
+          "PETG"
+        ],
+        "filament_settings_id": [
+          "Generic PETG @Qidi Q2C 0.4 nozzle"
+        ],
+        "nozzle_temperature": [
+          "250"
+        ],
+        "nozzle_temperature_initial_layer": [
+          "245"
+        ],
+        "hot_plate_temp": [
+          "80"
+        ],
+        "hot_plate_temp_initial_layer": [
+          "80"
+        ],
+        "print_settings_id": "0.20mm Standard 7% Adaptive Cubic @Qidi Q2C",
+        "layer_height": "0.2",
+        "wall_loops": "2",
+        "line_width": "0.42",
+        "outer_wall_line_width": "0.42",
+        "inner_wall_line_width": "0.45",
+        "initial_layer_line_width": "0.5",
+        "brim_type": "auto_brim",
+        "brim_width": "5",
+        "brim_object_gap": "0.1",
+        "enable_support": "0",
+        "support_type": "tree(auto)",
+        "support_threshold_angle": "30",
+        "bridge_no_support": "0",
+        "max_bridge_length": "10",
+        "filament_flow_ratio": [
+          "0.95"
+        ],
+        "enable_arc_fitting": "0",
+        "sparse_infill_density": "7%",
+        "sparse_infill_pattern": "adaptivecubic",
+        "curr_bed_type": "High Temp Plate"
+      },
+      "wall_screen": {
+        "max_flag_mm": 0.672,
+        "xyz_mm": [
+          -12.109,
+          -0.994,
+          12.4
+        ]
+      },
+      "longest_bridge_length_and_xyxy_z": [
+        3.801,
+        -14.029,
+        0.231,
+        -10.228,
+        0.183,
+        12.4
+      ],
+      "support_bounds_mm": {
+        "Support": [
+          [
+            -48.22,
+            -10.36,
+            0.2
+          ],
+          [
+            -7.12,
+            5.4,
+            21.6
+          ]
+        ]
+      },
+      "probe_sha256": "aefccba27bba0d4b259a3fbb73a9a867457b69001b1fbbc98ef4eaefff6306d3",
+      "build": [
+        {
+          "layers": 220,
+          "path_centre_mm": [
+            -5.1183,
+            -0.2211,
+            17.8137
+          ],
+          "least_build_margin_mm": 18.886
+        }
+      ]
+    },
+    "tail": {
+      "name": "tail",
+      "step_sha256": "e0ee778e40f3a97998df06e40c8caaf0ac087b545613b9da6de672e8665831ba",
+      "stl_sha256": "23a0d69709a5eedef29866c46606f3b534eb2a84864aeb43b5e06944feed3471",
+      "solids": 1,
+      "enclosed_voids": 0,
+      "triangles": 756090,
+      "step_mm3": 38400.5313,
+      "stl_mm3": 38359.188,
+      "max_coordinate_error_mm": 0.018918,
+      "max_relative_volume_error": 0.00107663,
+      "orca": {
+        "slicer_version": "2.4.2",
+        "placement": "center",
+        "temperatures": {
+          "requested": "High Temp Plate",
+          "bed_type": "High Temp Plate",
+          "bed_initial_c": [
+            "80"
+          ],
+          "bed_c": [
+            "80"
+          ],
+          "nozzle_initial_c": [
+            "245"
+          ],
+          "nozzle_c": [
+            "250"
+          ],
+          "q2c_starts": [
+            {
+              "plate": 1,
+              "print_start": {
+                "bed_c": 80,
+                "hotend_c": 245
+              },
+              "verified": true
+            }
+          ]
+        },
+        "plate_estimates": [
+          {
+            "plate": 1,
+            "filament_g": 10.29,
+            "normal_time": "1h 4m 37s"
+          }
+        ],
+        "review_required": true,
+        "primary_gcode_sha256": {
+          "plate_1.gcode": "6cb558d1cf2840caf04eb200286fa77496d526e7c7185cceb632ba803a21ca44"
+        },
+        "notice_count": 0,
+        "support_probe": {
+          "ok": true,
+          "generated": true,
+          "supported_plates": [
+            {
+              "plate": 1,
+              "roles": [
+                "Support"
+              ]
+            }
+          ],
+          "effective_support_type": "tree(auto)",
+          "effective_support_threshold_angle": "30",
+          "effective_max_bridge_length_mm": "10"
+        },
+        "profiles": {
+          "printer": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json",
+            "sha256": "9c90ce4b621cbdea40fcc457361ecbab7734c6fbd2be56fdcb8e15a69a767cfd"
+          },
+          "process": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.20-standard-adaptive-cubic-7.json",
+            "sha256": "d0ff4d67939b4f75dc4146f331ec6cf1a70cb076034da8ebc8dc4efbdf0b25f3"
+          },
+          "filament": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json",
+            "sha256": "186159c2b3f1e046f0004e86bdf99722da291e31cc6472be277302767113e2db"
+          }
+        },
+        "cad": {
+          "source_sha256": "9a6d68ec91cdea9318a630e4e541891b762d1d2ea2ea6bcb96be3a5011f3c310",
+          "versions": {
+            "python": "3.14.11",
+            "cadquery": "2.8.0",
+            "ocp": "7.9.3.1"
+          },
+          "artifact_identity": "8ba9c3aae745e38eb399ea8acf22cc2535506effbc7a9785361feefba238df8b",
+          "step_sha256": "e0ee778e40f3a97998df06e40c8caaf0ac087b545613b9da6de672e8665831ba",
+          "stl_sha256": "23a0d69709a5eedef29866c46606f3b534eb2a84864aeb43b5e06944feed3471",
+          "tessellation": {
+            "linear_mm": 0.003,
+            "angular_rad": 0.5,
+            "relative": false
+          }
+        }
+      },
+      "adaptive": [
+        {
+          "volume_mm3": 38361.397,
+          "volume_difference_fraction": 5.758e-05,
+          "centre_difference_mm": 0.000132,
+          "box_difference_mm": 0.000302,
+          "size_mm": [
+            63.253,
+            33.119,
+            66.279
+          ]
+        }
+      ],
+      "settings": {
+        "printer_model": "Qidi Q2C",
+        "printer_variant": "0.4",
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "printable_area": [
+          "0x0",
+          "270x0",
+          "270x270",
+          "0x270"
+        ],
+        "printable_height": "256",
+        "bed_exclude_area": [
+          "0x0",
+          "11x0",
+          "11x16",
+          "0x16"
+        ],
+        "filament_type": [
+          "PETG"
+        ],
+        "filament_settings_id": [
+          "Generic PETG @Qidi Q2C 0.4 nozzle"
+        ],
+        "nozzle_temperature": [
+          "250"
+        ],
+        "nozzle_temperature_initial_layer": [
+          "245"
+        ],
+        "hot_plate_temp": [
+          "80"
+        ],
+        "hot_plate_temp_initial_layer": [
+          "80"
+        ],
+        "print_settings_id": "0.20mm Standard 7% Adaptive Cubic @Qidi Q2C",
+        "layer_height": "0.2",
+        "wall_loops": "2",
+        "line_width": "0.42",
+        "outer_wall_line_width": "0.42",
+        "inner_wall_line_width": "0.45",
+        "initial_layer_line_width": "0.5",
+        "brim_type": "auto_brim",
+        "brim_width": "5",
+        "brim_object_gap": "0.1",
+        "enable_support": "0",
+        "support_type": "tree(auto)",
+        "support_threshold_angle": "30",
+        "bridge_no_support": "0",
+        "max_bridge_length": "10",
+        "filament_flow_ratio": [
+          "0.95"
+        ],
+        "enable_arc_fitting": "0",
+        "sparse_infill_density": "7%",
+        "sparse_infill_pattern": "adaptivecubic",
+        "curr_bed_type": "High Temp Plate"
+      },
+      "wall_screen": {
+        "max_flag_mm": 0.008,
+        "xyz_mm": [
+          14.702,
+          0.243,
+          0.4
+        ]
+      },
+      "longest_bridge_length_and_xyxy_z": [
+        2.477,
+        -1.334,
+        -0.69,
+        1.143,
+        -0.688,
+        8.6
+      ],
+      "support_bounds_mm": {
+        "Support": [
+          [
+            -6.72,
+            -6.52,
+            0.2
+          ],
+          [
+            0.96,
+            6.52,
+            7.2
+          ]
+        ]
+      },
+      "probe_sha256": "e0c8630c4452e120e968317b8c6c0a35bbd1928dbd598e8188b9e70c75cae97c",
+      "build": [
+        {
+          "layers": 331,
+          "path_centre_mm": [
+            1.9008,
+            0.1524,
+            40.3916
+          ],
+          "least_build_margin_mm": 1.697
+        }
+      ]
+    }
+  },
+  "least_paw_margin_mm": 17.045,
+  "brush_centres_from_axis_mm": [
+    [
+      -15.0309,
+      0.1524,
+      32.3178
+    ],
+    [
+      1.9008,
+      0.1524,
+      35.5916
+    ]
+  ]
+}

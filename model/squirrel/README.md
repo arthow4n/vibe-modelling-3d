@@ -3,6 +3,7 @@
 **Archived · Declined before printing.** The owner rejected the separate
 base and the sideways swing. With the tail off, both the shelf and the
 post remain behind the feet. Skip these prints, including the 7 g trial.
+See [Lookout](../squirrel_lookout/README.md) for the new four-paw pose and lift at the hips.
 
 In the centred view the owner marked the body near (−26.8, −10.9, 4.3) mm.
 That point is about 0.05 mm from the side of the seat on [the original
