@@ -4,10 +4,12 @@ Can you pick up the phone without looking? Slide a middle finger along
 the back from the USB end. Each grip turns freely and folds flat, but
 the first push opens it a different way.
 
-**Try Glide first for lift.** Its hoop climbs two ramps and gives the
-most initial lift in the calculation. Check whether a push on one side
-jams it. Bow, Glide and Span have **no print report** for either the
-trial or the full case. The choice is still open.
+**Do not rely on the current Glide ring to carry the phone.** An assembled
+Glide print was reported on 30 December: the parts fit too loosely, and the
+filament axle was judged unsuitable for a load-bearing ring. See the
+[print report](#glide-print-feedback--2026-12-30). The similar pin designs
+in Bow and Span remain untested, not proven safe. The designs below are
+retained for comparison while the axle and retention are reconsidered.
 
 - **Glide alone** · [Trial STEP](glide_trial.step) · [STL](glide_trial.stl) ·
   [Play the trial assembly](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html#play=all&start=trial-hoop) ·
@@ -299,6 +301,33 @@ angles. Tap the edges for rocking. This tests seating only. Keep the
 dummy for repeated pulls, twisting and wear. Stop at whitening, cracks,
 pin migration, a lifting rim or loose feet. Soft shell retention, drag,
 button feel, magnetic hold, charging and heat still need physical checks.
+
+## Glide print feedback · 2026-12-30
+
+The owner reported printing Glide and reviewing its assembly instructions.
+The assembled printed parts fit too loosely to stay together reliably.
+They may come apart when the case is removed; whether removal actually
+caused separation is not established. The owner judged the specified
+1.75 mm filament axle too unstable for a phone ring. No axle fracture or
+load test was reported. Do not rely on it to support a real phone.
+
+| Item | Print status | Files | Observation |
+| --- | --- | --- | --- |
+| Glide trial | Unknown | [glide_trial.step](glide_trial.step) | No separate trial reported. |
+| Glide case and grip | Yes (Glide print reported; exact parts and revision not confirmed) | [glide_case.step](glide_case.step), [glide.step](glide.step) | Loose assembled fit; filament axle rejected for carrying. |
+| Bow and Span trials and complete cases | Unknown | [Individual files](#individual-jobs) | No separate print reports. Shared filament-pin assumption is a risk, not a reported failure. |
+
+The earlier intended material was PETG for the case and grip; the actual
+print material, orientation, settings and file hash were not confirmed.
+The assembly design reviewed used a 42 mm length of 1.75 mm PETG filament
+as the Glide axle. These observations concern assembly and intended
+retention, not measured strength, fatigue, or comfort.
+
+Next: investigate a captive, mechanically credible axle and a reliable
+fit/retention system. Preserve rotational freedom and the fold-flat
+function. Permanent adhesive is an option to evaluate, not an assumed
+requirement. Use a weighted dummy over a cushion for any future load
+trial. Do not repeat this print unchanged.
 
 ## Credits and checks
 
