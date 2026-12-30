@@ -35,12 +35,12 @@ The blue cover stays still while the orange collar turns underneath it.
 The grip lifts out in one piece. The soft lip is designed to sit flush
 with the case. The first two plates form the sample. Keep the phone supported.
 
-| Order • QIDI Q2C 0.4 mm | STEP | Mesh | Estimate |
-|---|---|---|---|
-| 1. TPU 95A socket | [covered_trial.step](covered_trial.step) | [STL](covered_trial.stl) | 60 min |
-| 2. PETG cover and collar | [covered_pair.step](covered_pair.step) | [STL](covered_pair.stl) | 28 min |
-| 3. Complete PETG grip | [covered_ring.step](covered_ring.step) | [STL](covered_ring.stl) | 58 min |
-| 4. TPU case and guard | [covered_case.step](covered_case.step) | [STL](covered_case.stl) | 4 h 21 min |
+| Order • QIDI Q2C 0.4 mm | STEP | Estimate |
+|---|---|---|
+| 1. TPU 95A socket | [covered_trial.step](covered_trial.step) | 60 min |
+| 2. PETG cover and collar | [covered_pair.step](covered_pair.step) | 28 min |
+| 3. Complete PETG grip | [covered_ring.step](covered_ring.step) | 58 min |
+| 4. TPU case and guard | [covered_case.step](covered_case.step) | 4 h 21 min |
 
 Use four separate centred plates at 100%, grouped as supplied. Print TPU outside down. The two PETG layouts each include four temporary support pieces. Orca flags a floating cantilever on both PETG plates. The TPU groove also has tangential bridge paths up to 19.22 mm over the recess. Inspect it for sag before inserting the skirt. Inspect the first cover layers over these supports in Preview. Leave automatic support off to protect the moving joints. The colours below identify parts of one PETG print. [Settings, dimensions and evidence](notes/covered.md)
 

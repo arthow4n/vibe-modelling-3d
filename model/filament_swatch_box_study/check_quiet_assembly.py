@@ -9,6 +9,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+from execution.print_mesh import artifact_bytes
 import cadquery as cq
 from assembly_geometry import PairRequirement, check_pair
 import quiet_q1
@@ -132,7 +133,7 @@ def qualify(model, report):
         native_pose_and_print_selection_regressions=True,
         negatives=[negative.to_dict(),absent.to_dict(),floating.to_dict()],
         required_retention_witness=positive.to_dict(),
-        preserved_print_artifact_sha256={path.name:hashlib.sha256(path.read_bytes()).hexdigest()
+        preserved_print_artifact_sha256={path.name:hashlib.sha256(artifact_bytes(path)).hexdigest()
             for stem in (('quiet_q1_flush_base_15','quiet_q1_flush_jacket_95a','cap_g_hood_5')
                          if q is quiet_q1_flush else ('quiet_q1_base_15','quiet_q1_jacket_95a','quiet_q1_hood'))
             for path in [ROOT/(stem+suffix) for suffix in ('.step','.stl')]})

@@ -74,8 +74,9 @@ Inspect the final geometry against the intended print plan. Give concise
 rationale for placement, fit, supports or cleanup and material direction.
 [Smoke-slice](../../orca-slicer-printability/SKILL.md#run-the-review) each
 final model or sample mesh with the agreed profiles when available. For a
-normal entry, `--slice --views none --summary` exports the pair and checks the
-STL. Reuse matching evidence. Keep STEP primary. Take dimensions, orientation
+normal entry, `--slice --views none --summary` exports STEP and checks a
+local mesh. Commit the source, STEP and appropriate evidence. Retain the
+mesh hash and export settings. Reuse matching evidence. Take dimensions, orientation
 and relative placement from the model. Skip desktop imports for routine
 exports. Reserve an [import check by index](../../../../cad_inspection/README.md#check-a-step-import-in-orca)
 for a specific importer problem that could change the file or fix you

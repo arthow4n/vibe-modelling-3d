@@ -10,6 +10,7 @@ from collections import defaultdict
 from hashlib import sha256
 from math import atan2, degrees, hypot
 from pathlib import Path
+from execution.print_mesh import artifact_bytes
 
 import numpy as np
 
@@ -173,7 +174,7 @@ def retained(report, stem):
     result = json.loads(Path(report).read_text())["slice"]
     assert result["ok"] and result["placement"] == "center"
     root = Path(result["kept_run_directory"])
-    stl = Path(__file__).with_name(stem + ".stl").read_bytes()
+    stl = artifact_bytes(Path(__file__).with_name(stem + ".stl"))
     assert (root / "input.stl").read_bytes() == stl and sha256(stl).hexdigest() == result[
         "input_sha256"
     ]

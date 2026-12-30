@@ -183,15 +183,15 @@ The geometry helper is [tie_surface_design.py](../../tie_surface_design.py);
 N2's native curves are in [n2_surface_design.py](../../n2_surface_design.py).
 STEP archives are lossless gzip copies of each native paired export; these rough
 CAD studies have large repeated curved boundaries. Native receipts name the
-original `.step`; extracting the archive restores that same file. STL files are
-retained unchanged as the actual slice inputs. These are diagnostic studies,
+original `.step`; extracting the archive restores that same file. The [paired Git tree](../../../../execution/README.md#recover-an-earlier-slice-input)
+retains the actual slice inputs. These are diagnostic studies,
 not a recommended printable batch.
 
-| Study plate | Entry point / slice input / native CAD archive | Native evidence |
+| Study plate | Entry point / native CAD archive | Native evidence |
 | --- | --- | --- |
-| Initial seven | [Python](../../tie_surface_study.py) · [STL](../../tie_surface_study.stl) · [STEP.gz](../../tie_surface_study.step.gz) | [Geometry](geometry.json) · [P2](P2_review.json) · [P3](P3_review.json) · [P3IOI](P3IOI_review.json) |
-| Refined five | [Python](../../tie_surface_refined.py) · [STL](../../tie_surface_refined.stl) · [STEP.gz](../../tie_surface_refined.step.gz) | [Geometry](refined_geometry.json) · [P2](refined_P2_review.json) · [P3IOI](refined_P3IOI_review.json) |
-| Native N2 pair | [Python](../../tie_surface_n2_blend.py) · [STL](../../tie_surface_n2_blend.stl) · [STEP.gz](../../tie_surface_n2_blend.step.gz) | [Geometry](n2_blend_geometry.json) · [P2](n2_blend_review.json) |
+| Initial seven | [Python](../../tie_surface_study.py) · [STEP.gz](../../tie_surface_study.step.gz) | [Geometry](geometry.json) · [P2](P2_review.json) · [P3](P3_review.json) · [P3IOI](P3IOI_review.json) |
+| Refined five | [Python](../../tie_surface_refined.py) · [STEP.gz](../../tie_surface_refined.step.gz) | [Geometry](refined_geometry.json) · [P2](refined_P2_review.json) · [P3IOI](refined_P3IOI_review.json) |
+| Native N2 pair | [Python](../../tie_surface_n2_blend.py) · [STEP.gz](../../tie_surface_n2_blend.step.gz) | [Geometry](n2_blend_geometry.json) · [P2](n2_blend_review.json) |
 
 Full G-code: [initial P2](P2_paths.gcode.gz), [initial P3](P3_paths.gcode.gz),
 [initial P3IOI](P3IOI_paths.gcode.gz), [refined P2](R_P2_paths.gcode.gz),
@@ -200,33 +200,37 @@ Views show actual deposited centerlines; travel/retraction moves remain in these
 archives. Tint marks nominal skins; path colors are slicer roles, **all TPU black**.
 The new study processes retain the [upstream profile attribution](../../profiles/ATTRIBUTION.md).
 
-Build each named entry point with the root `./evaluate_model.py ... --export`.
-For the initial plate, reproduce each process using this P2 example:
+To repeat these historical trials, use a scratch checkout. The original
+reader writes reports and archives, and verifies the B08 control too.
+Restore the original meshes from the repository root. The P2 example
+uses the initial layout.
 
 ```sh
-./evaluate_model.py model/tpu_damping_box/tie_surface_study.py --export \
-  --report model/tpu_damping_box/notes/tie_surface_study/geometry.json --summary
+d=model/tpu_damping_box
+uv run --locked python -m execution.print_mesh "$d"/tie_surface*.step.gz "$d/support_B08.step"
 ./evaluate_model.py --slice-existing model/tpu_damping_box/tie_surface_study.stl \
   --slice-printer .codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json \
   --slice-process model/tpu_damping_box/notes/tie_surface_study/P2_process.json \
   --slice-filament model/tpu_damping_box/profiles/tpu95a.json \
   --slice-placement preserve --slice-keep-run \
   --report model/tpu_damping_box/notes/tie_surface_study/P2_review.json --summary
-./execute.py model/tpu_damping_box/review_tie_surface_study.py
 ```
 
 Substitute the other plate/process/report combinations listed above before
-running the reader. The reader verifies STL/raw-process identities and effective
+running `./execute.py model/tpu_damping_box/review_tie_surface_study.py`.
+The reader verifies STL/raw-process identities and effective
 settings, reuses the shared deposition parser, archives G-code and generates the
 views. Retained raw directories are needed for rerendering; after cleanup,
-regenerate the listed slices. The archived G-code remains directly inspectable.
+regenerate the listed slices. The B08 control needs the exact original
+G-code from `approved_B08_paths.gcode.gz` at the location named in its
+receipt. The archived G-code remains directly inspectable.
 Orca's [wall-order documentation](https://github.com/OrcaSlicer/OrcaSlicer/wiki/quality_settings_wall_and_surfaces/644ec80f411f679697a02a98b6efae836beb2ad8)
 helps interpret loop/order settings; these decisions rely on the actual paths,
 not an assumed outcome from a setting name.
 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
-| Diagnostic wall probes | Unknown | Sources, slice-input STLs, lossless STEP archives, six slices and actual path SVGs | No physical print reported or recommended as a batch; finish/strength/damping unmeasured. |
+| Diagnostic wall probes | Unknown | Sources, archived slice inputs, lossless STEP archives, six slices and actual path SVGs | No physical print reported or recommended as a batch; finish/strength/damping unmeasured. |
 | Final printable liner | N/A | None new | Full corner/floor/pad design and physical comparison remain outside this study. |
 
 Attribution, 2026-10-21: GPT-6 family; exact runtime identifier/reasoning effort

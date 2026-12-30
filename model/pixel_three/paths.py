@@ -9,6 +9,7 @@ from hashlib import sha256
 import json
 from math import hypot
 from pathlib import Path
+from execution.print_mesh import artifact_bytes
 import sys
 
 from model.pixel_grip.paths import clear_span, start_margin
@@ -22,7 +23,7 @@ def read(report):
     data = json.loads(Path(report).read_text())["slice"]
     assert data["ok"] and data["placement"]=="preserve"
     root = Path(data["kept_run_directory"])
-    assert sha256((HERE/"compare.stl").read_bytes()).hexdigest()==data["input_sha256"]
+    assert sha256(artifact_bytes(HERE/"compare.stl")).hexdigest()==data["input_sha256"]
     path = root/"plate_1.gcode"
     assert sha256(path.read_bytes()).hexdigest()==data["primary_gcode_sha256"][path.name]
     layers = defaultdict(list)

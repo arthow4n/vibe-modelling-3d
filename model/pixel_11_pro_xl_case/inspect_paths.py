@@ -2,6 +2,7 @@
 from collections import defaultdict
 import json
 from pathlib import Path
+from execution.print_mesh import artifact_bytes
 import sys
 
 from physical_analysis.manufacturing import orca_linear_paths
@@ -13,7 +14,7 @@ def read(report, stem):
     job = json.loads(Path(report).read_text())["slice"]
     assert job["ok"] and job["placement"] == "center"
     run = Path(job["kept_run_directory"])
-    assert (run/"input.stl").read_bytes() == (ROOT/(stem+".stl")).read_bytes()
+    assert (run/"input.stl").read_bytes() == artifact_bytes(ROOT/(stem+".stl"))
     paths = list(orca_linear_paths(run/"plate_1.gcode"))
     assert not any("Support" in r for *_, r in paths)
     return paths

@@ -30,6 +30,7 @@ if __name__=='__main__':
 
 from execution.telemetry import operation, span, child_environment
 from execution.process import run as run_command
+from execution.print_mesh import mesh_path, mesh_record
 
 # Kept lightweight until a CAD worker imports the rendering package.
 VIEWS = {
@@ -40,6 +41,8 @@ VIEWS = {
 }
 STL_LINEAR_TOLERANCE_MM = 0.003
 STL_ANGULAR_TOLERANCE_RAD = 0.5
+TESSELLATION = {"linear_mm": STL_LINEAR_TOLERANCE_MM,
+                "angular_rad": STL_ANGULAR_TOLERANCE_RAD, "relative": False}
 REPO_ROOT = Path(__file__).resolve().parent
 PROFILE_DIR = Path(".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg")
 DEFAULTS = {
@@ -100,7 +103,7 @@ def export(shape, item):
         temporary = Path(file.name)
     try:
         if item["format"] == "STL":
-            # Orca's GUI STEP import meshes with the same absolute deflection settings.
+            # Matching nominal tolerances cannot guarantee a GUI STEP import.
             if not shape.exportStl(str(temporary), tolerance=STL_LINEAR_TOLERANCE_MM,
                                    angularTolerance=STL_ANGULAR_TOLERANCE_RAD,
                                    relative=False):
@@ -111,6 +114,24 @@ def export(shape, item):
         return {"path": str(path), "ok": True}
     finally:
         temporary.unlink(missing_ok=True)
+
+
+def cad_versions():
+    import cadquery as cq
+    import OCP
+    return {"python": sys.version.split()[0], "cadquery": cq.__version__, "ocp": OCP.__version__}
+
+
+def diagnostic_mesh(shape, step, exporter):
+    """Mesh a custom print layout for a local check, using the evaluator settings."""
+    from execution.identity import digest
+
+    path = mesh_path(step)
+    export(selected_shape(shape), {"format": "STL", "path": str(path)})
+    record = {"step_sha256": digest(step), "stl_sha256": digest(path), "tessellation": TESSELLATION,
+              "exporter_sha256": digest(Path(exporter)), "versions": cad_versions()}
+    atomic_bytes(path.with_suffix(".mesh.json"), json.dumps(record, indent=2).encode())
+    return path
 
 
 def view_up(view):
@@ -152,7 +173,8 @@ def evaluate_request(args, cache=None, progress=None):
     root = path.parent
     report = {"ok": False, "file_path": str(path), "errors": [],
               "views": [], "exports": [], "timings_seconds": {},
-              "versions": {"python": sys.version.split()[0], "cadquery": cq.__version__}}
+              "versions": cad_versions(),
+              "source_sha256": digest(path)}
     report["timings_seconds"]["dependency_initialization"] = time.monotonic()-dependency_started
     log = io.StringIO()
 
@@ -244,6 +266,9 @@ def evaluate_request(args, cache=None, progress=None):
                     else:
                         status={**export(shape,item),"reused":False}
                         if not args.get('fresh'):artifacts.store(key,Path(item["path"]).read_bytes())
+                    status.update(format=item["format"], sha256=digest(item["path"]))
+                    if item["format"] == "STL":
+                        status.update(role="diagnostic", tessellation=TESSELLATION)
                     report["exports"].append(status)
                     report["timings_seconds"]["export_"+item["format"].lower()]=time.monotonic()-before
                 except Exception as exc:
@@ -731,7 +756,7 @@ def add_slice_review(report, model, args):
             "setup_selection": {
                 "profiles": "supplied" if args.slice_printer else "diagnostic_reference",
                 "placement": "explicit" if args.slice_placement else "default_center",
-                "scope": "Selected-profile slice acceptance only; production setup agreement and physical print behavior are not established"}}
+                "scope": "Selected-profile slice of the supplied mesh or project only. GUI STEP import, production setup and physical print behavior are unverified."}}
     except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as exc:
         report["slice"] = {"ok": False, "message": str(exc)}
         report["errors"].append({"stage": "slice", "message": str(exc)})
@@ -745,7 +770,8 @@ def emit_report(report, args):
         try:
             from execution.artifacts import destinations, validate_output_paths
             from execution.identity import cad_identity, digest
-            with destinations([args.report]):
+            exports = [item for item in report.get("exports", []) if item.get("ok")]
+            with destinations([args.report, *(item["path"] for item in exports)]):
                 publication=getattr(args,'_publication',None)
                 if publication:
                     validate_output_paths([args.report], [publication[0], *publication[1]])
@@ -755,6 +781,8 @@ def emit_report(report, args):
                 expected=report.get('slice',{}).get('input_sha256')
                 if existing and expected and digest(existing)!=expected:
                     raise RuntimeError('Slice input changed before report publication; previous report preserved')
+                if any(digest(Path(item["path"])) != item["sha256"] for item in exports):
+                    raise RuntimeError("Export changed before report publication. Previous report preserved.")
                 args.report.parent.mkdir(parents=True, exist_ok=True)
                 # A failed write must not truncate an earlier useful report.
                 with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=args.report.parent,
@@ -772,7 +800,7 @@ def emit_report(report, args):
     output = report
     if args.summary:
         output = {key: report[key] for key in
-                  ("ok", "file_path", "geometry", "views", "exports", "errors", "assembly",
+                  ("ok", "file_path", "source_sha256", "geometry", "views", "exports", "errors", "assembly",
                    "inspections", "inspection_sheet", "available_inspections", "review", "review_image",
                    "timings_seconds", "versions", "diagnostics", "reuse") if key in report}
         if 'inspections' in report:
@@ -783,7 +811,7 @@ def emit_report(report, args):
                 or row.get('series', {}).get('still', True)]
         if "slice" in report:
             output["slice"] = {key: report["slice"][key] for key in
-                               ("ok", "message", "review_required", "support_probe", "log_notices",
+                               ("ok", "message", "input_sha256", "review_required", "support_probe", "log_notices",
                                 "plate_estimates", "temperatures", "reused", "identity", "setup_selection", "kept_run_directory")
                                if key in report["slice"]}
         if args.report and not any(error.get("stage") == "report" for error in report.get("errors", [])):
@@ -845,7 +873,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         description=f"{__doc__}\nFor valid evaluations, stdout always contains one JSON object. "
                     "Model, view, and export paths in the report are absolute.\n"
-                    f"STL exports use {STL_LINEAR_TOLERANCE_MM} mm absolute linear and "
+                    f"Diagnostic meshes use {STL_LINEAR_TOLERANCE_MM} mm absolute linear and "
                     f"{STL_ANGULAR_TOLERANCE_RAD} rad angular tessellation tolerances.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter)
     parser.add_argument("file_path", type=Path, nargs="?", help="Trusted CadQuery Python entry point")
@@ -872,9 +900,11 @@ def main(argv=None):
     parser.add_argument('--view-spec', type=Path, action='append', default=[], metavar='JSON',
                         help='Additional named inspection recipes on result geometry; see cad_inspection/README.md')
     parser.add_argument("--export", action="store_true",
-                        help="Export matching STEP and STL beside the source, using its stem")
+                        help="Export STEP beside the source, using its stem")
+    parser.add_argument("--mesh", action="store_true",
+                        help="Also generate the matching diagnostic STL under .execution/ (implies --export)")
     parser.add_argument("--slice", action="store_true",
-                        help="Export the pair, smoke-slice its STL and probe Orca automatic supports")
+                        help="Export STEP, smoke-slice the diagnostic mesh and probe Orca automatic supports")
     parser.add_argument("--slice-existing", type=Path, metavar="STL_OR_3MF",
                         help="Review an existing STL or 3MF without rebuilding CAD")
     parser.add_argument("--slice-printer", type=Path,
@@ -953,8 +983,8 @@ def main(argv=None):
                 protected.append(Path(value).expanduser().resolve())
         if any(path and args.report == path.resolve() for path in protected):
             parser.error("Report path must be distinct from model input and slice profiles")
-    if args.slice_existing and (args.file_path or args.slice or args.export):
-        parser.error("--slice-existing takes an STL or 3MF instead of a CAD source or --slice/--export")
+    if args.slice_existing and (args.file_path or args.slice or args.export or args.mesh):
+        parser.error("--slice-existing takes an STL or 3MF instead of a CAD source or --slice/--export/--mesh")
     if args.slice_existing and (args.views != "none"
                                 or args.inspect or args.list_inspections or args.view_spec or args.review
                                 or args.output_dir != "renders/scratch" or args.show_hidden
@@ -1002,13 +1032,20 @@ def main(argv=None):
     output_dir = (root / args.output_dir).resolve()
     exports = []
     paths = {source}
-    if args.export or args.slice:
-        for name, suffix in (("STEP", ".step"), ("STL", ".stl")):
-            path = root / f"{source.stem}{suffix}"
-            if path in paths:
-                parser.error(f"{name} output path must be distinct from the source")
-            paths.add(path)
-            exports.append({"path": str(path), "format": name})
+    mesh = mesh_path(source)
+    if args.export or args.mesh or args.slice:
+        exports.append({"path": str(source.with_suffix(".step")), "format": "STEP"})
+    if args.mesh or args.slice:
+        exports.append({"path": str(mesh), "format": "STL"})
+        record = mesh.with_suffix(".mesh.json")
+        if args.report == record.resolve() or any(p and p.resolve() == record.resolve() for p in profile_choices):
+            parser.error("Diagnostic mesh record must be distinct from the report and slice profiles")
+        paths.add(record)
+    for item in exports:
+        path = Path(item["path"])
+        if path in paths:
+            parser.error(f"{item['format']} output path must be distinct from the source")
+        paths.add(path)
     destinations = {output_dir / f"{source.stem}_{view}.png" for view in views}
     if args.review:
         args.dependency.extend(REPO_ROOT / 'cad_inspection' / filename for filename in
@@ -1021,7 +1058,7 @@ def main(argv=None):
         parser.error("Source, view and export paths must be distinct")
     from execution.artifacts import validate_output_paths
     try:
-        validate_output_paths([*destinations, *(item['path'] for item in exports),
+        validate_output_paths([*destinations, *(paths - {source}),
                                *([args.report] if args.report else [])],
                               [source, *args.dependency])
     except ValueError as exc:
@@ -1029,6 +1066,8 @@ def main(argv=None):
     request = {"file_path": str(source), "views": views, "output_dir": str(output_dir),
                "width": args.width, "height": args.height,
                "show_hidden": args.show_hidden, "exports": exports,"fresh":args.fresh}
+    if args.mesh or args.slice:
+        request["mesh_record"] = str(record)
     request.update(inspect=args.inspect, compare=bool(args.compare),
                    list_inspections=args.list_inspections, review=args.review,
                    inspection_specs=inspection_specs)
@@ -1056,13 +1095,13 @@ def main(argv=None):
         if not slice_executor or slice_future is not None:return
         entry=next((e for e in event['exports'] if e['path'].endswith('.stl') and e['ok']),None)
         if not entry:return
-        snapshot=Path(slice_temporary.name)/'input.stl';snapshot.write_bytes(Path(entry['path']).read_bytes())
+        snapshot=Path(slice_temporary.name)/mesh.name;snapshot.write_bytes(Path(entry['path']).read_bytes())
         slice_report={'ok':True,'errors':[]}
         import contextvars
         context=contextvars.copy_context()
         def slice_work():
             add_slice_review(slice_report,snapshot,args)
-            if 'slice' in slice_report:slice_report['slice']['model']=str(root/f'{source.stem}.stl')
+            if 'slice' in slice_report:slice_report['slice']['model']=str(mesh)
             return slice_report
         slice_future=slice_executor.submit(context.run,slice_work)
     try:
@@ -1089,7 +1128,24 @@ def main(argv=None):
                 report['slice']=sliced['slice'];report['errors'].extend(sliced['errors'])
                 report['ok'] &= sliced['ok']
                 report['timings_seconds']['slice']=sliced['timings_seconds']['slice']
-            else:add_slice_review(report, root / f"{source.stem}.stl", args)
+            else:
+                add_slice_review(report, mesh, args)
+            if report["slice"]["ok"]:
+                # An overlapping review consumes a staged snapshot. A serial
+                # review can race another publication at the same destination.
+                diagnostic = next(e for e in report["exports"] if e["format"] == "STL")
+                if report["slice"]["input_sha256"] != diagnostic["sha256"]:
+                    message = "Orca input differs from the exported diagnostic mesh"
+                    report["errors"].append({"stage": "slice", "message": message})
+                    report["slice"].update(ok=False, message=message)
+                    report["ok"] = False
+                elif args.slice_keep_run:
+                    try:
+                        run = Path(report["slice"]["kept_run_directory"])
+                        atomic_bytes(run / "cad.json", json.dumps(mesh_record(report), indent=2).encode())
+                    except OSError as exc:
+                        report["errors"].append({"stage": "slice", "message": str(exc)})
+                        report["ok"] = False
             report["timings_seconds"]["total"] = time.monotonic() - started
     finally:
         slice_cancelled.set()

@@ -1,5 +1,6 @@
 """Evaluate through the shared CadQuery command; verify actual D/E STEP and STL exports."""
 from pathlib import Path
+from execution.print_mesh import artifact_bytes
 from collections import Counter, defaultdict
 import hashlib
 import json
@@ -8,7 +9,7 @@ import cadquery as cq
 from OCP.Bnd import Bnd_Box
 from OCP.BRepBndLib import BRepBndLib
 
-ROOT=Path(globals().get('__file__','/home/hevar/git/vibe-modelling-3d/model/sunglasses_case/verify_keeper_exports.py')).resolve().parent
+ROOT = Path(__file__).resolve().parent
 checks={}
 def exact_bounds(shape):
     bounds=Bnd_Box()
@@ -21,7 +22,7 @@ for name in ('D_firm_side_printed_keeper','E_extra_firm_side_printed_keeper'):
     assert len(solids)==3 and all(s.isValid() for s in solids)
     order=lambda b: tuple(round(v,2) for v in b[:2])
     step_bounds=sorted([exact_bounds(s) for s in solids],key=order)
-    raw=(ROOT/(name+'.stl')).read_bytes()
+    raw=artifact_bytes(ROOT/(name+'.stl'))
     count=struct.unpack_from('<I',raw,80)[0]
     assert len(raw)==84+50*count
     edges=Counter(); owners=defaultdict(list); triangles=[]; parent=list(range(count))

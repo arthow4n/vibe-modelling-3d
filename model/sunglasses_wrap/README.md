@@ -51,13 +51,13 @@ fold. The shape the material takes after a day closed is unknown.
 and both folds](#what-changes-the-decision) after a night closed.
 All weights and times are OrcaSlicer estimates for the QIDI Q2C.
 
-- Trial cradle and shields in PETG · [STEP](button_trial.step) · [STL](button_trial.stl) · [Source](button_trial.py) · 48.66 g, 1 h 49 min
-- Trial wrap in TPU 95A · [STEP](loop_trial.step) · [STL](loop_trial.stl) · [Source](loop_trial.py) · 22.87 g, 3 h 27 min
+- Trial cradle and shields in PETG · [STEP](button_trial.step) · [Source](button_trial.py) · 48.66 g, 1 h 49 min
+- Trial wrap in TPU 95A · [STEP](loop_trial.step) · [Source](loop_trial.py) · 22.87 g, 3 h 27 min
 
 **Full case.** Make this pair only if the narrow strip works.
 
-- Cradle and shields in PETG · [STEP](sunglasses_wrap.step) · [STL](sunglasses_wrap.stl) · [Layout](sunglasses_wrap.py) · 180.05 g, 4 h 28 min
-- Wrap and cup in TPU 95A · [STEP](wrap_lining.step) · [STL](wrap_lining.stl) · [Layout](wrap_lining.py) · 129.14 g, 19 h 53 min
+- Cradle and shields in PETG · [STEP](sunglasses_wrap.step) · [Layout](sunglasses_wrap.py) · 180.05 g, 4 h 28 min
+- Wrap and cup in TPU 95A · [STEP](wrap_lining.step) · [Layout](wrap_lining.py) · 129.14 g, 19 h 53 min
 
 [Part geometry](wrap.py) · [Prescribed fold](roll.py) · [Assembly route](assembly_guide.py)
 · [File checks and settings](beds.json) · [Sections through the actual print paths](notes/printing.md)

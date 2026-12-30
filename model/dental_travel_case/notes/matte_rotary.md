@@ -7,7 +7,7 @@ bolt](light_slide.md) that followed was rejected for appearance. The
 [current upright toothbrush case](../../dental_cup/README.md) uses a push button.
 
 The following setup documents the matching **wheel facecap and screw**
-([STEP](../rotary_matte_repair.step) · [STL](../rotary_matte_repair.stl) ·
+([STEP](../rotary_matte_repair.step) ·
 [Python](../rotary_matte_repair.py)). The repair reused the existing body,
 lid, keyed wheel and printed nut without metal hardware.
 

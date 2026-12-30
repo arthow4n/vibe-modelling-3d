@@ -18,9 +18,9 @@ the same cover and connector, but the cards can still tilt.
 
 | Part | Files | How to use it |
 | --- | --- | --- |
-| Walled base (R2 A) | [STEP](archive_r2_walled_15.step) · [STL](archive_r2_walled_15.stl) · [Source](archive_r2_walled_15.py) | Print floor down. The 40 mm walls leave the top half of each card exposed. |
-| Lift-off cover (G) | [STEP](cap_g_hood_5.step) · [STL](cap_g_hood_5.stl) | Print roof down. Use clear or translucent PETG to see the cards. |
-| Optional joining key (I3) | [STEP](cap_i_grip_keys.step) · [STL](cap_i_grip_keys.stl) | Print flat. Use key 3 from the set to connect two bases. |
+| Walled base (R2 A) | [STEP](archive_r2_walled_15.step) · [Source](archive_r2_walled_15.py) | Print floor down. The 40 mm walls leave the top half of each card exposed. |
+| Lift-off cover (G) | [STEP](cap_g_hood_5.step) | Print roof down. Use clear or translucent PETG to see the cards. |
+| Optional joining key (I3) | [STEP](cap_i_grip_keys.step) | Print flat. Use key 3 from the set to connect two bases. |
 
 Use PETG, a 0.4 mm nozzle, 0.2 mm layers, two walls, 7% adaptive cubic
 infill and no supports. Stand the 50 × 80 × 2 mm cards notch up in the
@@ -41,12 +41,12 @@ parts. The actual settings, file hashes and key number were not reconfirmed.
 The owner rejected the first design’s deep side cutouts before printing.
 The four replacements share the 64 × 44.8 mm footprint. Only A was printed.
 
-| Variant | Retaining Geometry | Status | Files (`.py` / `.step` / `.stl`) |
+| Variant | Retaining Geometry | Status | Files (`.py` / `.step`) |
 | --- | --- | --- | --- |
 | A — Walled | Continuous 40 mm walls | Printed | See the walled base above |
-| `B` — Slim | Four L-corners (`4 × 3 mm` returns) | Unprinted alternative | [`archive_r2_slim_15.py`](archive_r2_slim_15.py) · [`archive_r2_slim_15.step`](archive_r2_slim_15.step) · [`archive_r2_slim_15.stl`](archive_r2_slim_15.stl) |
-| `C` — Corner | Four L-corners (`8 × 6 mm` returns) | Unprinted alternative | [`archive_r2_corner_15.py`](archive_r2_corner_15.py) · [`archive_r2_corner_15.step`](archive_r2_corner_15.step) · [`archive_r2_corner_15.stl`](archive_r2_corner_15.stl) |
-| `D` — Side guides | Two side cheeks (`8 mm` returns) | Unprinted alternative | [`archive_r2_side_guides_15.py`](archive_r2_side_guides_15.py) · [`archive_r2_side_guides_15.step`](archive_r2_side_guides_15.step) · [`archive_r2_side_guides_15.stl`](archive_r2_side_guides_15.stl) |
+| `B` — Slim | Four L-corners (`4 × 3 mm` returns) | Unprinted alternative | [`archive_r2_slim_15.py`](archive_r2_slim_15.py) · [`archive_r2_slim_15.step`](archive_r2_slim_15.step) |
+| `C` — Corner | Four L-corners (`8 × 6 mm` returns) | Unprinted alternative | [`archive_r2_corner_15.py`](archive_r2_corner_15.py) · [`archive_r2_corner_15.step`](archive_r2_corner_15.step) |
+| `D` — Side guides | Two side cheeks (`8 mm` returns) | Unprinted alternative | [`archive_r2_side_guides_15.py`](archive_r2_side_guides_15.py) · [`archive_r2_side_guides_15.step`](archive_r2_side_guides_15.step) |
 
 - **Visuals & receipts:** [Comparison SVG](renders/concepts/archive_structure_options.svg) ([PNG](renders/concepts/archive_structure_options.png)) · [CAD checks](notes/archive_r2_checks.json) · [Corner support study](notes/archive_corner_support.json) · [Slice receipt A](notes/archive_r2_walled_review.json) ([B](notes/archive_r2_slim_review.json), [C](notes/archive_r2_corner_review.json), [D](notes/archive_r2_side_guides_review.json)).
 
@@ -67,8 +67,8 @@ The owner [deferred both fixes](notes/cap_comparison.md#j4k4-print-report--2026-
 ![Closed appearance of J4/K4 with upward-facing side grip recesses](renders/recessed_grip_assembled/inspect_recessed_grip_isometric.png)
 
 - **Files:**
-  - **`J4` (Preferred — broad spring follower):** [`cap_j4_base_5.step`](cap_j4_base_5.step) · [`cap_j4_base_5.stl`](cap_j4_base_5.stl) · [`cap_j4_base_5.py`](cap_j4_base_5.py)
-  - **`K4` (Domed shoulder follower):** [`cap_k4_base_5.step`](cap_k4_base_5.step) · [`cap_k4_base_5.stl`](cap_k4_base_5.stl) · [`cap_k4_base_5.py`](cap_k4_base_5.py)
+  - **`J4` (Preferred — broad spring follower):** [`cap_j4_base_5.step`](cap_j4_base_5.step) · [`cap_j4_base_5.py`](cap_j4_base_5.py)
+  - **`K4` (Domed shoulder follower):** [`cap_k4_base_5.step`](cap_k4_base_5.step) · [`cap_k4_base_5.py`](cap_k4_base_5.py)
 - **How the recessed grip works:** Two `18 mm` long × `2.2 mm` deep side recesses sit inside the `64 × 44.8 mm` footprint above a `2 mm` floor. Reach a fingertip edge into the `3 mm` side gap below the closed `G` hood to hold the base down while lifting the hood ([access cross-section](renders/recessed_grip_section/inspect_recessed_grip_section_front.png)).
 
 <a id="requirements-to-preserve"></a>
@@ -97,6 +97,11 @@ The owner [deferred both fixes](notes/cap_comparison.md#j4k4-print-report--2026-
   too loud and distorted near the top. The owner ended this work.
 
 <a id="product-verification"></a>
+
+The older cap and vase path scripts use the original slice inputs.
+To repeat a path check, [recover the matching mesh](../../execution/README.md#recover-an-earlier-slice-input)
+first, for example
+`uv run --locked python -m execution.print_mesh model/filament_swatch_box_study/cap_d_snap_5.step`.
 
 ### Automated Product Verification
 To reproduce the discontinued TPU trials, run

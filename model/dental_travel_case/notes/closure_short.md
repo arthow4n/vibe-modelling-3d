@@ -38,12 +38,12 @@ remain unchanged; this phase does not adopt a new full box.
 [CAD evidence and volume comparison](closure_short/cad.json) ·
 [Earlier long-shell force estimates and limitations](closure_pull.md)
 
-| Short trial | Source | STEP pair — preferred | Matching STL |
-| --- | --- | --- | --- |
-| R1-S broad-wall snaps | [Python](../shell_broad_short_test.py) | [R1-S](../shell_broad_short_test.step) | [R1-S](../shell_broad_short_test.stl) |
-| R2-S end-wall snaps | [Python](../shell_end_short_test.py) | [R2-S](../shell_end_short_test.step) | [R2-S](../shell_end_short_test.stl) |
-| R3-S continuous bead | [Python](../perimeter_bead_short_test.py) | [R3-S](../perimeter_bead_short_test.step) | [R3-S](../perimeter_bead_short_test.stl) |
-| R4-S shallow sliding frame | [Python](../slide_wall_short_test.py) | [R4-S](../slide_wall_short_test.step) | [R4-S](../slide_wall_short_test.stl) |
+| Short trial | Source | STEP pair |
+| --- | --- | --- |
+| R1-S broad-wall snaps | [Python](../shell_broad_short_test.py) | [R1-S](../shell_broad_short_test.step) |
+| R2-S end-wall snaps | [Python](../shell_end_short_test.py) | [R2-S](../shell_end_short_test.step) |
+| R3-S continuous bead | [Python](../perimeter_bead_short_test.py) | [R3-S](../perimeter_bead_short_test.step) |
+| R4-S shallow sliding frame | [Python](../slide_wall_short_test.py) | [R4-S](../slide_wall_short_test.step) |
 
 [R1-S print layout](../renders/tests/closure_short/shell_broad_short_test_isometric.png) ·
 [R4-S print layout](../renders/tests/closure_short/slide_wall_short_test_isometric.png)

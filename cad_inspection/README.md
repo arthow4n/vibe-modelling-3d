@@ -683,7 +683,7 @@ Existing simulator outline/deformation plots remain appropriate.
 ## Compare a slice with the exported wall
 
 When a spring root, skin or small gap drives the decision, compare it in the
-same coordinates as the exported STL. Keep the primary slice once with
+same coordinates as the diagnostic STL. Keep the primary slice once with
 [`--slice-keep-run --summary`](../.agents/skills/orca-slicer-printability/SKILL.md#run-the-review).
 Pass `slice.kept_run_directory` to a scratch script via `./execute.py script.py RUN`.
 Place the vertical cut across the feature using two XY points and a height
@@ -772,7 +772,13 @@ model variant/reasoning effort is not exposed.
 
 ## Check an exported bed
 
-For a STEP and binary STL made together, reopen the actual files. For example,
+For new work, use `./evaluate_model.py model/object/part.py --mesh` or
+`--slice`. Reopen the STEP and the private binary STL generated together.
+A stale private pair or conflicting sibling fails the check. For a separate
+mesh, pass `--mesh PATH` to the exchange command with a single STEP.
+For unchanged earlier layouts the check can read the
+[original mesh from Git](../execution/README.md#recover-an-earlier-slice-input)
+without writing anything. For example,
 the following uses a 0.04 mm mesh comparison budget per bound and centroid
 coordinate and 0.2% per signed volume. Choose these for the export resolution,
 independently of fit or printer tolerance.
@@ -787,11 +793,11 @@ matches each separately, checks oriented triangle edges and reports both
 hashes. With evaluator JSON in hand, call `compare(step, mm=.04, fraction=.002,
 sliced_sha256=report["slice"]["input_sha256"])` to reject a stale slice.
 
-For a print record, add `--slice-run` with the folder from
-`--slice-existing … --slice-placement center --slice-keep-run`. Use one STEP,
-one matching STL and presets inside the repository. This compares the
+For a print record, add `--slice-run` with the folder from a centred
+`--slice` or `--slice-existing` review with `--slice-keep-run`. Use one STEP,
+its diagnostic mesh and presets inside the repository. This compares the
 retained mesh, G-code and three preset copies to their hashes or source
-files. Try this after the [Pixel slices](../model/pixel_grip/paths.md#reproduce-from-the-root).
+files. When the run includes `cad.json`, both export hashes must match. Try this after the [Pixel slices](../model/pixel_grip/paths.md#reproduce-from-the-root).
 
 ```sh
 run=$(python -c 'import json; print(json.load(open(".execution/pixel_case.json"))["slice"]["kept_run_directory"])')

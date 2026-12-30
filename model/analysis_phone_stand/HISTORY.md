@@ -272,16 +272,16 @@ creep, spring recovery and durability remain untested; this is not a tablet rati
 ## Historical files and printing
 
 Use [analysis_phone_stand.step](analysis_phone_stand.step) as the primary complete
-print layout, or the matching [STL](analysis_phone_stand.stl). Preserve the supplied
+print layout. Preserve the supplied
 part orientations. STEP contains four separate solids; split them into objects
 only if needed for individual settings, then preserve their orientations.
 
-| Part | Editable entry point | STEP | STL | Orientation |
-| --- | --- | --- | --- | --- |
-| Base | [stand_base.py](stand_base.py) | [STEP](stand_base.step) | [STL](stand_base.stl) | Broad base down |
-| Toothed support arm | [stand_arm.py](stand_arm.py) | [STEP](stand_arm.step) | [STL](stand_arm.stl) | Broad side down; pivot bore vertical |
-| Phone cradle | [stand_cradle.py](stand_cradle.py) | [STEP](stand_cradle.step) | [STL](stand_cradle.stl) | Upright on the seat/bottom edge |
-| Spring catch | [stand_latch.py](stand_latch.py) | [STEP](stand_latch.step) | [STL](stand_latch.stl) | Flat underside down |
+| Part | Editable entry point | STEP | Orientation |
+| --- | --- | --- | --- |
+| Base | [stand_base.py](stand_base.py) | [STEP](stand_base.step) | Broad base down |
+| Toothed support arm | [stand_arm.py](stand_arm.py) | [STEP](stand_arm.step) | Broad side down; pivot bore vertical |
+| Phone cradle | [stand_cradle.py](stand_cradle.py) | [STEP](stand_cradle.step) | Upright on the seat/bottom edge |
+| Spring catch | [stand_latch.py](stand_latch.py) | [STEP](stand_latch.step) | Flat underside down |
 
 The shared dimensions/builders live in [components.py](components.py); the complete
 layout is [analysis_phone_stand.py](analysis_phone_stand.py).

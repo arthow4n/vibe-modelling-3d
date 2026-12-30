@@ -2,6 +2,7 @@
 import json
 import hashlib
 from pathlib import Path
+from execution.print_mesh import artifact_bytes
 import cap_i_grip_keys as i
 from physical_analysis.manufacturing import orca_linear_paths, section_coverage
 
@@ -37,7 +38,7 @@ for number,(ax,ay) in enumerate(i.PRINT_CENTRES,1):
                         arm=arm,relief=relief))
 record=dict(sections=sections,profile=slice['profiles'],slicer_version=slice['slicer_version'],
     gcode_sha256=hashlib.sha256(gcodes[0].read_bytes()).hexdigest(),
-    stl_sha256=hashlib.sha256((directory/'cap_i_grip_keys.stl').read_bytes()).hexdigest(),
+    stl_sha256=hashlib.sha256(artifact_bytes(directory/'cap_i_grip_keys.stl')).hexdigest(),
     scope='Registered local arm sections, recorded-width capsule approximation; '
           'not measured polymer, isotropy, bonding or strength. Gap middle excludes 0.1 mm edge margins.')
 (directory/'notes/cap_i_paths.json').write_text(json.dumps(record,indent=2)+'\n')

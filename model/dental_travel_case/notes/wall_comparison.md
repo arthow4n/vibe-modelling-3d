@@ -12,10 +12,10 @@
 
 ## Choose a matching pair
 
-| Complete case | Authoritative Python entry | STEP (primary print file) | STL |
-| --- | --- | --- | --- |
-| 2 mm control, finished cap | [short_lap_case.py](../short_lap_case.py) | [short_lap_case.step](../short_lap_case.step) | [short_lap_case.stl](../short_lap_case.stl) |
-| Three-line thin pair | [short_lap_case_three_line.py](../short_lap_case_three_line.py) | [short_lap_case_three_line.step](../short_lap_case_three_line.step) | [short_lap_case_three_line.stl](../short_lap_case_three_line.stl) |
+| Complete case | Authoritative Python entry | STEP (primary print file) |
+| --- | --- | --- |
+| 2 mm control, finished cap | [short_lap_case.py](../short_lap_case.py) | [short_lap_case.step](../short_lap_case.step) |
+| Three-line thin pair | [short_lap_case_three_line.py](../short_lap_case_three_line.py) | [short_lap_case_three_line.step](../short_lap_case_three_line.step) |
 
 Each export contains the complete body and cap, separated in print placement.
 You can select only the cap in your slicer. **Use the thin cap with the thin body**:

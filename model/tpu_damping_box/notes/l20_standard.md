@@ -2,7 +2,7 @@
 
 **Use 0.8 mm skin / 0.4 mm air / 0.8 mm skin, totaling 2.0 mm**, in all active flat walls, floors and lid pads. The selected standard now has one [shared implementation](../l20_standard.py); there is no separate thinner floor recipe. This corrects a design inconsistency. After comparing G08 and G16, the user retains updated L20 for ordinary use and the dental application: G16 feels somewhat better at damping, while G08 gives less meaningful difference. Revised floor finish is not established by that damping report.
 
-Print the revised [experiment cup + matching lid pad STEP](../uniform_l20.step) / [STL](../uniform_l20.stl) / [Python](../uniform_l20.py). Reuse the existing rigid test enclosure and its hardware. Print **both** soft parts: an older T08/L20 pad retains the superseded floor construction. The matching [dental liner](../../dental_travel_case_liner/notes/uniform_l20.md) uses the same source dimensions and enclosed-floor builder.
+Print the revised [experiment cup + matching lid pad STEP](../uniform_l20.step) / [Python](../uniform_l20.py). Reuse the existing rigid test enclosure and its hardware. Print **both** soft parts: an older T08/L20 pad retains the superseded floor construction. The matching [dental liner](../../dental_travel_case_liner/notes/uniform_l20.md) uses the same source dimensions and enclosed-floor builder.
 
 ![One section in every orientation](../renders/print/uniform_l20/profile.png)
 

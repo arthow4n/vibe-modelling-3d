@@ -117,11 +117,11 @@ screen are reproduced by `./execute.py model/analysis_phone_stand/draw_compact_p
 
 ## Historical print files and setup
 
-| Plate | Authoritative entry point | Primary export | Secondary export | Process |
-| --- | --- | --- | --- | --- |
-| Base | [phone_stand_v2_base.py](phone_stand_v2_base.py) | [STEP](phone_stand_v2_base.step) | [STL](phone_stand_v2_base.stl) | PETG, 0.4 mm nozzle, 0.2 mm layers, 2 walls, 7% adaptive cubic |
-| Cradle, paired prop, keeper, two guide caps | [phone_stand_v2_mechanism.py](phone_stand_v2_mechanism.py) | [STEP](phone_stand_v2_mechanism.step) | [STL](phone_stand_v2_mechanism.stl) | PETG, 0.4 mm nozzle, 0.2 mm layers, 4 walls, 100% rectilinear |
-| Four optional grip feet | [phone_stand_v2_feet.py](phone_stand_v2_feet.py) | [STEP](phone_stand_v2_feet.step) | [STL](phone_stand_v2_feet.stl) | TPU, calibrated filament preset, 0.4 mm nozzle / 0.2 mm layers, solid |
+| Plate | Authoritative entry point | Primary export | Process |
+| --- | --- | --- | --- |
+| Base | [phone_stand_v2_base.py](phone_stand_v2_base.py) | [STEP](phone_stand_v2_base.step) | PETG, 0.4 mm nozzle, 0.2 mm layers, 2 walls, 7% adaptive cubic |
+| Cradle, paired prop, keeper, two guide caps | [phone_stand_v2_mechanism.py](phone_stand_v2_mechanism.py) | [STEP](phone_stand_v2_mechanism.step) | PETG, 0.4 mm nozzle, 0.2 mm layers, 4 walls, 100% rectilinear |
+| Four optional grip feet | [phone_stand_v2_feet.py](phone_stand_v2_feet.py) | [STEP](phone_stand_v2_feet.step) | TPU, calibrated filament preset, 0.4 mm nozzle / 0.2 mm layers, solid |
 
 Use the delivered orientations and relative placement. Base rails face the bed;
 cradle rear plane, prop's flat arm backs and keeper underside face the bed.

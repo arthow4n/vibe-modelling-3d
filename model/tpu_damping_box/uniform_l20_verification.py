@@ -1,6 +1,8 @@
 """Current experiment inherits intent, not physical approval of the old floor."""
 from pathlib import Path
-import hashlib,json
+from execution.print_mesh import artifact_digest
+from product_verification.mesh_migration import matches_source
+import json
 from product_verification import (Plan,Question as Q,UserRequirement as U,UserSource as S,
     assertion_check,protect_user_requirements)
 ROOT=Path(__file__).resolve().parent
@@ -11,7 +13,7 @@ SOURCE=S('notes/l20_standard.md#user-direction',
 def guarded(name):
     r=json.loads((ROOT/'notes/uniform_l20'/name).read_text())
     for rel,digest in r['source_sha256'].items():
-        assert hashlib.sha256((ROOT/rel).read_bytes()).hexdigest()==digest,rel
+        assert matches_source(ROOT/rel, digest),rel
     return r
 
 
@@ -24,7 +26,7 @@ def cad():
 def publication():
     r=guarded('publication.json')
     for rel,digest in r['artifacts'].items():
-        assert hashlib.sha256((ROOT/rel).read_bytes()).hexdigest()==digest,rel
+        assert artifact_digest(ROOT/rel)==digest,rel
     e=json.loads((ROOT/'notes/uniform_l20/native.json').read_text())
     assert e['ok'] and e['geometry']['valid'] and all(x['ok'] for x in e['exports'])
     assert e['slice']['ok'] and e['reuse']['identity']==r['native_input_identity']

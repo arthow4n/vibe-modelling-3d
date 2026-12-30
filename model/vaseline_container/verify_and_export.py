@@ -2,7 +2,7 @@
 from pathlib import Path
 import runpy, json
 import cadquery as cq
-D = Path('/home/hevar/git/vibe-modelling-3d/model/vaseline_container')
+D = Path(__file__).resolve().parent
 m = runpy.run_path(str(D/'vaseline_container.py'))
 base, lid, result = m['base'], m['lid'], m['result']
 # Follow the screw trajectory from closed through release (clockwise to close).
@@ -17,7 +17,6 @@ retention = base.val().intersect(lid.translate((0,0,0.8)).val()).Volume()
 assert retention > 1
 for name, shape in [('vaseline_container',result),('base',base.val()),('lid',m['print_lid'].val())]:
     cq.exporters.export(shape,str(D/(name+'.step')))
-    cq.exporters.export(shape,str(D/(name+'.stl')),tolerance=0.015,angularTolerance=0.08)
 cq.exporters.export(cq.Compound.makeCompound([base.val(),lid.val()]),str(D/'vaseline_container_assembled.step'))
 report = {'motion_samples': motion, 'axial_pull_intersection_mm3': retention,
           'closed_height_mm': 25}

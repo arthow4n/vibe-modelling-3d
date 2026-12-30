@@ -8,7 +8,7 @@ Historical R6 proposal: a **25.2 mm-long** circular coil with round cord and two
 shallow opposite flats for bed contact. The bore and winding are circular;
 there are no octagonal corners. R5 remains the accepted printed control.
 
-Print [R6 STEP](../coil_r6_round_flats.step) or [STL](../coil_r6_round_flats.stl),
+Print [R6 STEP](../coil_r6_round_flats.step)
 flat-down in the supplied horizontal orientation.
 [Parametric Python source](../coil_r6_round_flats.py) owns the geometry.
 This is one short TPU experiment; the approximately 70 mm version remains deferred.

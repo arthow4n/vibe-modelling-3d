@@ -30,6 +30,9 @@ vertices establish the bed position, as in the earlier keeper review.
 
 ## Slicing
 
+From the repository root, recover the original input with
+`uv run --locked python -m execution.print_mesh model/sunglasses_case/sunglasses_case.step`.
+
 PrusaSlicer 2.9.6, diagnostic PETG profile `../closure_review/review.ini`,
 0.4 mm nozzle, 0.2 mm layers, supports disabled. From this directory:
 

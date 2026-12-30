@@ -1,9 +1,10 @@
 """Small closure experiments; evaluate with the shared CadQuery command. Millimetres.
 
 Independent from the production case. Each file contains a complete captive
-hinge plus loop latch. STEP and STL share the open print pose. No supports.
+hinge plus loop latch. The STEP and local check mesh share the open print pose. No supports.
 """
 from pathlib import Path
+from evaluate_model import diagnostic_mesh
 import json
 import cadquery as cq
 
@@ -20,7 +21,7 @@ LEAF_THICKNESS = 1.8
 VIEW = "print"  # print / closed / section
 SELECT = "C_located_loop_2p6"
 EXPORT = True
-ROOT = Path(globals().get("__file__", "/home/hevar/git/vibe-modelling-3d/model/sunglasses_case/closure_trials.py")).resolve().parent
+ROOT = Path(__file__).resolve().parent
 HY = DEPTH/2 + HINGE_RADIUS*2**0.5 + 0.8
 VARIANTS = {"A_twin_hinge_loop_1p8": (1.8, False),
             "B_twin_hinge_loop_2p6": (2.6, False),
@@ -150,8 +151,8 @@ for name,(overlap,located) in VARIANTS.items():
                      'bounds_mm':[bb.xlen,bb.ylen,bb.zlen]}
     summaries[name]['tilt_comparison']=tilt
     if EXPORT:
-        cq.exporters.export(layout,str(ROOT/(name+'.stl')),tolerance=0.025,angularTolerance=0.1)
         cq.exporters.export(layout,str(ROOT/(name+'.step')))
+        diagnostic_mesh(layout, ROOT/(name+'.step'), __file__)
     if name==SELECT:
         result=layout if VIEW=='print' else cq.Compound.makeCompound([fixed.val(),close(moving).val()])
         if VIEW=='section':

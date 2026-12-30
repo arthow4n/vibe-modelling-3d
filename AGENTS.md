@@ -151,12 +151,17 @@ matching files, print and use instructions and anything to avoid. Put detailed
 development history in linked `notes/`.
 Preserve physical reports, corrections, useful negative results and attribution.
 
-For agreed printable items including samples, supply raw Python, STEP
-(primary) and matching STL from the same geometry, units, orientation and
-placement. Keep references out of exports. Use
-[print planning](.agents/skills/cadquery-3d-design/references/print-planning.md)
-and [Orca](.agents/skills/orca-slicer-printability/SKILL.md) on the delivered
-files. Rough studies need only the evidence that helps choose.
+For agreed printable items including samples, publish raw Python and a
+print-ready STEP. Use the interactive review for preview. Keep references
+out of exports. Generate the matching mesh locally from the same geometry,
+units, orientation and placement for [Orca](.agents/skills/orca-slicer-printability/SKILL.md)
+and [exchange checks](cad_inspection/README.md#check-an-exported-bed).
+Keep routine STL, cache and slicer scratch files out of Git. Preserve existing
+references and evidence. Document a specific need before making a file-format
+exception. Record the exact sliced bytes and settings, distinguish STEP
+import from mesh slicing, and preserve [earlier inputs](execution/README.md#recover-an-earlier-slice-input).
+Follow [print planning](.agents/skills/cadquery-3d-design/references/print-planning.md).
+Rough studies need only the evidence that helps choose.
 
 Keep [current work](README.md#on-the-bench) true at each public milestone.
 Name the object, the issue, what changed and the best view or evidence.

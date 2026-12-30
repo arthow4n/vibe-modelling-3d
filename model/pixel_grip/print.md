@@ -14,14 +14,14 @@ file**. The [new balance](guard.md#try-turning-the-phone) changes the key positi
 
 <img src="../../docs/images/pixel/trial.webp" width="510" alt="The grip aligned over the small TPU test surround. Orange marks the moving control.">
 
-| One plate per row | Primary | Matching mesh | Source | Orca 2.4.2 estimate |
-| --- | --- | --- | --- | --- |
-| 1 · Grip and socket · PETG | [STEP](grip_trial.step) | [STL](grip_trial.stl) | [Bed](grip_trial.py) · [Joint](joint.py) | 21.85 g · 1 h 09 |
-| 2 · Seat trial · TPU 95A | [STEP](seat_trial.step) | [STL](seat_trial.stl) | [Surround](seat_trial.py) | 8.87 g · 1 h 05 |
-| 3 · Shell and camera trim · TPU 95A | [STEP](pixel_case.step) | [STL](pixel_case.stl) | [Bed](pixel_case.py) · [Shell](jacket.py) | 35.46 g · 4 h 17 |
+| One plate per row | Primary | Source | Orca 2.4.2 estimate |
+| --- | --- | --- | --- |
+| 1 · Grip and socket · PETG | [STEP](grip_trial.step) | [Bed](grip_trial.py) · [Joint](joint.py) | 21.85 g · 1 h 09 |
+| 2 · Seat trial · TPU 95A | [STEP](seat_trial.step) | [Surround](seat_trial.py) | 8.87 g · 1 h 05 |
+| 3 · Shell and camera trim · TPU 95A | [STEP](pixel_case.step) | [Bed](pixel_case.py) · [Shell](jacket.py) | 35.46 g · 4 h 17 |
 
 Allow about **31 g and 2 h 14** to try both materials. These are slicer
-estimates from the supplied STLs. No measured times are available. The
+estimates from the [archived slice inputs](beds.json). No measured times are available. The
 full assembly uses plates 1 and 3. The square is only a test.
 
 ## At the printer

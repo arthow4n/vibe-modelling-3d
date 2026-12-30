@@ -37,10 +37,12 @@ predict the agreed print. A 0.8 mm or TPU design needs
 an appropriate printer/process/filament profile for setup-specific path claims;
 if none is available, record that evidence gap. Do not substitute the 0.4 mm
 PETG profile silently. Do not translate another slicer's profile into Orca or
-add more reference slicers. For export pairing, absolute STL meshing and GUI
+add more reference slicers. For print layouts, absolute STL meshing and GUI
 STEP-import limits, use the
 [evaluator contract](../../../execution/README.md#cad-evaluation-and-exports).
-The headless review uses STL (or agreed 3MF), not STEP.
+The headless review uses a private STL. Existing 3MF inputs remain supported.
+Keep both the mesh and the slicer project out of routine publication.
+Check GUI STEP import separately when an importer issue matters.
 Reuse a result only while its model, profiles, placement
 and slicer identity still match. The evaluator verifies these identities and reuses
 completed reviews automatically, marking `slice.reused`. Use `--fresh` for newly
@@ -58,8 +60,10 @@ For a normal final model, run this from the repository root:
 ./evaluate_model.py model/object_name/object_name.py --views none --slice
 ```
 
-It exports the STEP/STL pair, reviews the STL with OrcaSlicer, and probes
-automatic supports in the same call. Optional
+It publishes STEP, reviews the local `.execution/object_name.stl` with
+OrcaSlicer and probes automatic supports in the same call. Keep the
+exact `slice.input_sha256`, source and export hashes, versions, tessellation
+settings, placement and effective profiles with the evidence. Optional
 `--slice-printer`, `--slice-process`
 and `--slice-filament` accept compatible Orca JSON profiles as a complete triplet;
 partial setups are rejected. Otherwise the diagnostic defaults below apply.
@@ -73,10 +77,13 @@ The evaluator also accepts `--slice-placement` and `--slice-keep-run`
 when needed. Read stage statuses even when a render fails; the
 [result interpretation](#read-the-result) owns review conditions and exit meanings.
 
-To review an existing export without rebuilding, use:
+To inspect the exact local mesh produced by `--mesh` or `--slice` again,
+use the path in the report. For an older receipt,
+[recover its input](../../../execution/README.md#recover-an-earlier-slice-input)
+first and pass the recovered path.
 
 ```sh
-./evaluate_model.py --slice-existing model/object_name/object_name.stl
+./evaluate_model.py --slice-existing model/object_name/.execution/object_name.stl
 ```
 
 Use `--slice-printer`, `--slice-process` and `--slice-filament` with all three

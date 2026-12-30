@@ -1,8 +1,8 @@
 """Compose space recovery, preserved mechanism and physical unknowns for M5."""
 from dataclasses import replace
-import hashlib
 import json
 from pathlib import Path
+from execution.print_mesh import artifact_digest as sha
 import xml.etree.ElementTree as ET
 from product_verification import (Plan,Question,Directive,UserSource,DesignDecision,
     Hypothesis,CalculationInconclusive,assertion_check)
@@ -10,9 +10,6 @@ from m4_verification import make_m4_plan,visual_evidence as m4_visual
 
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'notes/m5'
-
-
-def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def require_sources(records):

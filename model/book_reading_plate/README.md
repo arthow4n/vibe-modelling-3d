@@ -27,9 +27,9 @@ keeps the thread fit and has a deeper socket that faces up during printing.
 
 | File | Print quantity | Oriented CAD bounds, mm | Reference material / time |
 | --- | --- | --- | --- |
-| [plate_left.stl](plate_left.stl) · [STEP](plate_left.step) | 1 | 134.27 × 247.24 × 235 | 759.27 g / 48 h 14 min |
-| [plate_right.stl](plate_right.stl) · [STEP](plate_right.step) | 1 | 134.27 × 247.24 × 235 | 757.25 g / 47 h 53 min |
-| [screws.stl](screws.stl) · [STEP](screws.step) | 1 layout containing **4 screws** | 98 × 20 × 9.60 | 9.71 g / 1 h 3 min |
+| [plate_left.step](plate_left.step) | 1 | 134.27 × 247.24 × 235 | 759.27 g / 48 h 14 min |
+| [plate_right.step](plate_right.step) | 1 | 134.27 × 247.24 × 235 | 757.25 g / 47 h 53 min |
+| [screws.step](screws.step) | 1 layout containing **4 screws** | 98 × 20 × 9.60 | 9.71 g / 1 h 3 min |
 | [book_reading_plate_assembled.step](book_reading_plate_assembled.step) | Inspection only; do not slice | 400 × 260 × 50 | — |
 
 Print the halves as **separate jobs**. Keep the supplied orientations and centre
@@ -94,7 +94,7 @@ Full-span L-beam integration predicts about **1.11 mm service sag**, including e
 ## Verification evidence
 
 - CadQuery MCP: valid full assembly of six solids; sampled screw insertion/removal and joint assembly paths clear; direct screw withdrawal obstructed; all four seating rings contact; ±1° rotations about each axis encounter fastener bearing; standard 8 mm key access clear. [Geometry report](notes/geometry_checks.json). These are geometric checks, not force validation.
-- Final STEP/STL pairs are exported from the same build and print placements.
+- The original [slice inputs](../../execution/README.md#recover-an-earlier-slice-input) and the STEP layouts used the same build and print placements.
 - PrusaSlicer 2.9.6 reference slices: fresh nonempty output for all three jobs,
   no reported warnings/repairs in inspected logs. Deposited footprints including
   brim/support: left **140.03 × 253.24 × 235 mm**, right **140.19 × 253.14 ×
@@ -114,15 +114,15 @@ Also on 2026-09-23, the user reported that the **complete revised plate** was pr
 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
-| Test piece(s), prior | Yes | Former structural_joint/joint_test.stl at 9850b82; removed as obsolete | User reports usable threads/joint; poor head/socket printing; no quantified load or creep result |
+| Test piece(s), prior | Yes | Former structural joint [archived mesh](https://github.com/arthow4n/vibe-modelling-3d/blob/9850b82b5754c48d28bd58a3a864082a1b5d06d0/model/book_reading_plate/structural_joint/joint_test.stl) at 9850b82 | User reports usable threads/joint; poor head/socket printing; no quantified load or creep result |
 | Test piece(s), current | N/A | None | User requested full pieces, without another L sample |
-| Final printable object(s) | Yes | plate_left.stl, plate_right.stl, screws.stl | User reports the complete plate print result was really nice (2026-09-23); exact printed file revision and print settings unknown; no specific load or long-term creep observations supplied |
+| Final printable object(s) | Yes | plate_left.step, plate_right.step, screws.step | User reports the complete plate print result was really nice (2026-09-23); exact printed file revision and print settings unknown; no specific load or long-term creep observations supplied |
 
 ## Source and reproduction
 
 [components.py](components.py) owns parameters and shared geometry; [book_reading_plate.py](book_reading_plate.py) displays the assembly. Evaluate [export_plate.py](export_plate.py) and [measure_structure.py](measure_structure.py) with `./evaluate_model.py <entry-point> --views none` from the repository root. Then run `uv run --locked python model/book_reading_plate/load_checks.py` for arithmetic. The width and inner height are adjustable; a 360 × 230 mm alternate was built to check those dependencies. Thickness, screw proportions and clearances form a coupled mechanism and must be rechecked if changed.
 
-The saved profiles are [plate halves](notes/reference_petg.ini) and [screws](notes/reference_screws.ini). The screw profile differs only by disabling supports. Inspection-only entries are [rear_view.py](rear_view.py), [screw_view.py](screw_view.py) and [print_preview.py](print_preview.py). Do not print their inspection poses in place of the supplied STLs.
+The saved profiles are [plate halves](notes/reference_petg.ini) and [screws](notes/reference_screws.ini). The screw profile differs only by disabling supports. Inspection-only entries are [rear_view.py](rear_view.py), [screw_view.py](screw_view.py) and [print_preview.py](print_preview.py). Do not print their inspection poses in place of the print-ready STEP layouts.
 
 ## Structural question cross-check
 

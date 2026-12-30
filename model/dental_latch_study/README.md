@@ -16,14 +16,13 @@ the [upright stand](../dental_cup/README.md) or the
 ## Print files
 
 Print both parts in each selected file, at 100% scale, in their supplied positions
-and orientations. STEP is primary; each STL matches its STEP geometry and placement
-in millimetres. A and B parts are deliberately incompatible. File names identify
+and orientations. Both STEP layouts use millimetres. A and B parts are deliberately incompatible. File names identify
 the pairs; no extra printed labels or hardware are needed.
 
-| Trial | Authoritative entry / matching exports | What it tests |
+| Trial | Source and STEP | What it tests |
 | --- | --- | --- |
-| A — existing geometry | [Python](a_original.py), [STEP](a_original.step), [STL](a_original.stl) | One production catch and pocket, upright as on the case |
-| B — flat PLA concept | [Python](b_flat_pla.py), [STEP](b_flat_pla.step), [STL](b_flat_pla.stl) | Lower-travel leaf, longer/thinner section and bending in the bed plane |
+| A — existing geometry | [Python](a_original.py), [STEP](a_original.step) | One production catch and pocket, upright as on the case |
+| B — flat PLA concept | [Python](b_flat_pla.py), [STEP](b_flat_pla.step) | Lower-travel leaf, longer/thinner section and bending in the bed plane |
 
 Shared parametric source: [design.py](design.py). A imports the unchanged
 [M1 builder](../dental_travel_case/m1_design.py); retain that directory when
@@ -166,7 +165,7 @@ Transfer to the complete case is uncertain.
 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
-| Test piece(s) | No print reported | `a_original.step` / `.stl`; `b_flat_pla.step` / `.stl` | PLA flex, snap effort, pull release, recovery, dwell and visible damage untested |
+| Test piece(s) | No print reported | `a_original.step`; `b_flat_pla.step` | PLA flex, snap effort, pull release, recovery, dwell and visible damage untested |
 | Final printable object(s) | No full case in this study | None | Case unchanged; its reported inadequate retention remains authoritative |
 
 ## Attribution

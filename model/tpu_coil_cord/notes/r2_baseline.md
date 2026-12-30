@@ -9,11 +9,16 @@ surfaces are rough and its recoil is weaker than wanted.
 
 **R2 is superseded after printing; do not reprint it for this follow-up. R3 is the current next trial.**
 
-Historical R2 files:, [STEP](../coil_r2_horizontal.step) ·
-[STL](../coil_r2_horizontal.stl) · [parametric source](../coil_r2_horizontal.py).
-Keep it horizontal as supplied, with its flat feet on the bed. This is one new
-experimental sample. Retain your printed R1 for comparison; there is no need to
-reprint it.
+Historical R2 files · [STEP](../coil_r2_horizontal.step) ·
+[parametric source](../coil_r2_horizontal.py).
+The [original horizontal mesh](https://github.com/arthow4n/vibe-modelling-3d/blob/838b1fb707cd3796a39355f4abeb109d244efb01/model/tpu_coil_cord/coil_r2_horizontal.stl)
+has SHA-256 `84ac84c5862ac71e56fad12b4f6f87644a8d87082cc0455c48ee96f7af3d3312`.
+The [evaluator](https://github.com/arthow4n/vibe-modelling-3d/blob/838b1fb707cd3796a39355f4abeb109d244efb01/evaluate_model.py)
+used 0.003 mm absolute and 0.5 rad angular deflection. Reopening the STEP
+with OCP 7.9.3.1 produced a lower shell bound at −0.6 mm. A separate solid
+intersection found no material below −0.0001 mm. Both the original mesh and
+a fresh STEP tessellation start at zero to that precision. Keep the
+[flattened feet](r2_decisions.md) on the bed for a historical comparison.
 
 | Setting | R2 trial |
 | --- | --- |
@@ -102,7 +107,7 @@ physical questions. A headless STL slice does not test Orca's GUI STEP import.
 | Final printable object(s) | N/A | None | Experimental samples only |
 
 The [R1 record](../notes/r1_baseline.md) preserves its
-[source](../tpu_coil_cord.py), [STEP](../tpu_coil_cord.step), [STL](../tpu_coil_cord.stl),
+[source](../tpu_coil_cord.py), [STEP](../tpu_coil_cord.step),
 original settings and scoped evidence. The [development record](../notes/development_record.md)
 preserves implementation history.
 

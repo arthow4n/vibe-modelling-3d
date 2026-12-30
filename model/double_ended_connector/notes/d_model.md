@@ -7,7 +7,7 @@ stays closed. Neither attached loop turns with the sleeve.
 
 ## Files and views
 
-The [STEP](../d_barrel_gate.step) and [STL](../d_barrel_gate.stl) contain the eight
+The [STEP](../d_barrel_gate.step) contains the eight
 parts separated in their print orientations. [Entry point](../d_barrel_gate.py),
 [parametric geometry](../d_design.py), [local thread helper](../lock_geometry.py).
 Do not print an assembled pose as one fused object.

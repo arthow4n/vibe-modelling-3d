@@ -73,12 +73,12 @@ the questions for the specimens.
 [Actual shell deformation](closure_research/wall_flexure.svg) ·
 [Sliding rail/detent section](closure_research/slide_section.svg)
 
-| Specimen | Source | STEP | STL | What this comparison can decide |
-| --- | --- | --- | --- | --- |
-| **R1 broad-wall tip snap — user's idea** | [Python](../shell_broad_test.py) | [R1 pair](../shell_broad_test.step) | [R1 pair](../shell_broad_test.stl) | Can an existing broad sleeve wall give enough snap while keeping opening practical? |
-| **R2 end-wall tip snap — orientation control** | [Python](../shell_end_test.py) | [R2 pair](../shell_end_test.step) | [R2 pair](../shell_end_test.stl) | Same dimensions/tooth but shorter wall span: is the firmer spring more useful? |
-| **R3 continuous perimeter bead** | [Python](../perimeter_bead_test.py) | [R3 pair](../perimeter_bead_test.step) | [R3 pair](../perimeter_bead_test.stl) | Does distributed capture help, or make insertion/opening too stiff or prone to peeling? |
-| **R4 sliding broad-face lid** | [Python](../slide_wall_test.py) | [R4 pair](../slide_wall_test.step) | [R4 pair](../slide_wall_test.stl) | Is broad-face loading worth the sliding travel and rail/warping sensitivity? |
+| Specimen | Source | STEP | What this comparison can decide |
+| --- | --- | --- | --- |
+| **R1 broad-wall tip snap — user's idea** | [Python](../shell_broad_test.py) | [R1 pair](../shell_broad_test.step) | Can an existing broad sleeve wall give enough snap while keeping opening practical? |
+| **R2 end-wall tip snap — orientation control** | [Python](../shell_end_test.py) | [R2 pair](../shell_end_test.step) | Same dimensions/tooth but shorter wall span: is the firmer spring more useful? |
+| **R3 continuous perimeter bead** | [Python](../perimeter_bead_test.py) | [R3 pair](../perimeter_bead_test.step) | Does distributed capture help, or make insertion/opening too stiff or prone to peeling? |
+| **R4 sliding broad-face lid** | [Python](../slide_wall_test.py) | [R4 pair](../slide_wall_test.step) | Is broad-face loading worth the sliding travel and rail/warping sensitivity? |
 
 Use each matching pair; do not mix these caps or any M5 parts. R1–R3 bodies print
 upright and caps inverted, with separate pieces on one plate. Each crop is 94 mm

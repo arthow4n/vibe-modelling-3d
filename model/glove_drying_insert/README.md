@@ -55,9 +55,9 @@ CAD nor slicing verifies real drying rate, fit or the position of wet lining.
 ## Files and adjustments
 
 - `glove_drying_insert.py`: authoritative parametric source; evaluates to the print layout.
-- [Full insert STEP](glove_drying_insert.step) · [STL](glove_drying_insert.stl). Four parts in print position, in millimetres.
+- [Full insert STEP](glove_drying_insert.step). Four parts in print position, in millimetres.
 - `glove_drying_insert_assembled.step`: expanded inspection pose, not for printing.
-- [Hinge sample STEP](hinge_fit_sample.step) · [STL](hinge_fit_sample.stl). Three parts to check the wrist hinge.
+- [Hinge sample STEP](hinge_fit_sample.step). Three parts to check the wrist hinge.
 - `inspect.py` / `inspect_folded.py`: assembled inspection entry points.
 - `verify.py`: validity, sampled motion, retention, five digit slots and alternate sizing.
 - `export.py`: batch export of the production layout and optional hinge-fit sample.
@@ -68,7 +68,7 @@ or shorten just the digit centerlines, and `FINGER_WIDTH_SCALE` for branch width
 `DIGITS` supplies individual roots and tips if only one finger or thumb needs
 adjustment. `OPEN_HALF_ANGLE` changes finger depth; a new brace must be exported
 with it. Start with a smaller angle if the glove is narrow through its thickness.
-Keep hinge fit dimensions unchanged when changing hand size. Do not scale the STL.
+Keep hinge fit dimensions unchanged when changing hand size. Keep the STEP at 100% scale.
 
 A 1.04 hand scale / 1.05 finger-length scale / 0.7-degree half-angle configuration
 was also built and checked. This is one verified variant, not validation of every
@@ -87,8 +87,8 @@ for this revision; it is not a claim that the part was not printed.
 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
-| Test piece(s) | Unknown | `hinge_fit_sample.stl` | No user print report is recorded; hinge insertion, rotation, snap retention and release remain to be checked physically. |
-| Final printable object(s) | Unknown | `glove_drying_insert.stl` | No user print report is recorded; glove fit, brace/pin forces, fatigue, hanging security and drying rate remain untested. |
+| Test piece(s) | Unknown | `hinge_fit_sample.step` | No user print report is recorded; hinge insertion, rotation, snap retention and release remain to be checked physically. |
+| Final printable object(s) | Unknown | `glove_drying_insert.step` | No user print report is recorded; glove fit, brace/pin forces, fatigue, hanging security and drying rate remain untested. |
 
 ## Printing and assembly
 
@@ -152,15 +152,14 @@ a conservative circular bore with 0.1 mm remaining slit space. An empty-space
 probe passed through the long slot near the tip of **each of the five branches**.
 These checks establish geometric room and contacts, not elastic stress or force.
 
-The production STEP and STL are exported from the same print geometry and
-placement. The assembled STEP is a separate inspection pose.
+The production STEP preserves the layout of the [reference slice](../../execution/README.md#recover-an-earlier-slice-input). The assembled STEP is a separate inspection pose.
 
 PrusaSlicer 2.9.6: approximately **45.3 g / 4 hours** per complete insert. No
 support paths or slicer notices; deposited paths including brim/skirt fit the
 Qidi Q2C's **270 × 270 × 256 mm** usable volume. Inspected layers show the five
 finger slots remain open, the rails start on the bed, the axle slit and brace
 lips are retained, and the bore roof closes over a narrow bridge. The diagnostic
-profile/G-code is not a tuned machine job; slice the STL with your own profile.
+profile/G-code is not a tuned machine job; slice the STEP with your own profile.
 
 Still untested physically: general glove fit, fingertip reach, liner behavior,
 brace/pin forces, fatigue, heat exposure, hanging security and drying rate. Try

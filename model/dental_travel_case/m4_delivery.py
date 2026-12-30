@@ -1,6 +1,7 @@
 """Associate completed current full/coupon publication, never promote physical use."""
 import hashlib
 import json
+from execution.print_mesh import publication_hashes
 from pathlib import Path
 from m4_checks import INPUTS,hashes
 
@@ -18,9 +19,8 @@ def associate():
         report='notes/m4/'+kind+'_export_slice.json'
         receipt=json.loads((ROOT/report).read_text())
         assert receipt['ok'] and receipt['geometry']['valid'] and receipt['slice']['ok']
-        assert receipt['slice']['input_sha256']==hashes((stem+'.stl',))[stem+'.stl']
-        files=(stem+'.step',stem+'.stl',report)
-        record['artifacts'][kind]=hashes(files)
+        record['artifacts'][kind] = publication_hashes(
+            ROOT, stem, report, receipt['slice']['input_sha256'])
     (OUT/'publication.json').write_text(json.dumps(record,indent=2)+'\n')
     print('Associated both full case and joint sample with the same current production sources')
 

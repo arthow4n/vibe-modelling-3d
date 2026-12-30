@@ -16,8 +16,7 @@ damping remain unreported. The user accepted the support sketches and requested
 [four experimental cup/pad pairs](../../tpu_damping_box/README.md#four-printable-support-pairs--2026-10-20)
 for the existing small test shell. The dental geometry, exports and presets remain unchanged.
 
-Primary print interchange: [STEP](../dental_travel_case_liner.step), matching
-[STL](../dental_travel_case_liner.stl), [Python entry](../dental_travel_case_liner.py),
+Primary print interchange: [STEP](../dental_travel_case_liner.step), [Python entry](../dental_travel_case_liner.py),
 [parametric design](../design.py). The delivered compound contains both inserts,
 openings up, with the cap at X +82 mm. Preserve their positions and orientation.
 

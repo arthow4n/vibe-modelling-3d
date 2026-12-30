@@ -14,11 +14,11 @@ print. The report does not say which end. Neither the other end nor
 the revised full dummy is confirmed. The body, camera and button shapes
 are unchanged. Skip the first version for port checks.
 
-| Part | Primary file | Matching mesh | Orientation guide |
-| --- | --- | --- | --- |
-| Top with camera segment | [Top STEP](top_coupon.step) | [Top STL](top_coupon.stl) | [Top end](renders/assembled/pixel_11_pro_xl_inspections/top.png) |
-| Bottom with three marks | [Bottom STEP](bottom_coupon.step) | [Bottom STL](bottom_coupon.stl) | [Bottom end](renders/assembled/pixel_11_pro_xl_inspections/bottom.png) |
-| Whole reference for CAD | [Full STEP](pixel_11_pro_xl.step) | [Full STL](pixel_11_pro_xl.stl) | [Photo measurements and changes](notes/end_alignment.md) |
+| Part | Primary file | Orientation guide |
+| --- | --- | --- |
+| Top with camera segment | [Top STEP](top_coupon.step) | [Top end](renders/assembled/pixel_11_pro_xl_inspections/top.png) |
+| Bottom with three marks | [Bottom STEP](bottom_coupon.step) | [Bottom end](renders/assembled/pixel_11_pro_xl_inspections/bottom.png) |
+| Whole reference for CAD | [Full STEP](pixel_11_pro_xl.step) | [Photo measurements and changes](notes/end_alignment.md) |
 
 **Coupon setup.** QIDI Q2C, PETG, 0.4 mm nozzle, 0.2 mm layers, two walls, 7% adaptive cubic, no supports. Print each at 100% as exported with the flat cut on the bed, marks up. Keep rotation fixed. Before lifting, mark the **back** just above the bed with a pen. It faces printer −Y on top (camera side) and +Y on bottom. Both keep phone X along printer X.
 

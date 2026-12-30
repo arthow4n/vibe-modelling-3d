@@ -15,12 +15,12 @@ no replacement rigid box is needed.
 The user reiterates **no Arachne** during implementation: Classic is a requirement
 for all four delivered experiments, not a fallback preference.
 
-| ID | Nominal lining | Support geometry | Primary STEP | Matching STL / Python |
+| ID | Nominal lining | Support geometry | Primary STEP | Historical mesh and source |
 | --- | --- | --- | --- | --- |
-| **A16** | **1.6 mm** | 0.3 mm skins/parallel rails, 0.6 mm cross-links, 0.4 mm square openings | [A16 pair](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611/model/tpu_damping_box/support_A16.step) | [STL](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611/model/tpu_damping_box/support_A16.stl) · [Python](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611/model/tpu_damping_box/support_A16.py) |
-| **A20** | **2.0 mm** | Same rail/link widths, 0.8 mm square openings | [A20 pair](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611/model/tpu_damping_box/support_A20.step) | [STL](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611/model/tpu_damping_box/support_A20.stl) · [Python](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611/model/tpu_damping_box/support_A20.py) |
-| **B08** | **1.6 mm** | 0.8 × 0.8 mm ties across a 0.8 mm gap | [B08 pair](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611/model/tpu_damping_box/support_B08.step) | [STL](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611/model/tpu_damping_box/support_B08.stl) · [Python](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611/model/tpu_damping_box/support_B08.py) |
-| **B16** | **1.6 mm** | 1.6 × 1.6 mm ties across the same 0.8 mm gap | [B16 pair](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611/model/tpu_damping_box/support_B16.step) | [STL](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611/model/tpu_damping_box/support_B16.stl) · [Python](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611/model/tpu_damping_box/support_B16.py) |
+| **A16** | **1.6 mm** | 0.3 mm skins/parallel rails, 0.6 mm cross-links, 0.4 mm square openings | [A16 pair](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611f226861f92a2a07e5d46222b680849bbb/model/tpu_damping_box/support_A16.step) | [STL](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611f226861f92a2a07e5d46222b680849bbb/model/tpu_damping_box/support_A16.stl) · [Python](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611f226861f92a2a07e5d46222b680849bbb/model/tpu_damping_box/support_A16.py) |
+| **A20** | **2.0 mm** | Same rail/link widths, 0.8 mm square openings | [A20 pair](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611f226861f92a2a07e5d46222b680849bbb/model/tpu_damping_box/support_A20.step) | [STL](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611f226861f92a2a07e5d46222b680849bbb/model/tpu_damping_box/support_A20.stl) · [Python](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611f226861f92a2a07e5d46222b680849bbb/model/tpu_damping_box/support_A20.py) |
+| **B08** | **1.6 mm** | 0.8 × 0.8 mm ties across a 0.8 mm gap | [B08 pair](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611f226861f92a2a07e5d46222b680849bbb/model/tpu_damping_box/support_B08.step) | [STL](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611f226861f92a2a07e5d46222b680849bbb/model/tpu_damping_box/support_B08.stl) · [Python](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611f226861f92a2a07e5d46222b680849bbb/model/tpu_damping_box/support_B08.py) |
+| **B16** | **1.6 mm** | 1.6 × 1.6 mm ties across the same 0.8 mm gap | [B16 pair](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611f226861f92a2a07e5d46222b680849bbb/model/tpu_damping_box/support_B16.step) | [STL](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611f226861f92a2a07e5d46222b680849bbb/model/tpu_damping_box/support_B16.stl) · [Python](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611f226861f92a2a07e5d46222b680849bbb/model/tpu_damping_box/support_B16.py) |
 
 Each file contains **one cup and its matching lid pad**, both backing down;
 keep the positions/orientation when importing. Labels are recessed **0.2 mm**
@@ -82,8 +82,8 @@ Use **TPU, 0.4 mm nozzle, 0.2 mm layers including the first, Classic**,
 The CAD air cores remain empty; material fill does not fill those voids. Use
 the same spool for all comparisons. Supplied processes:
 [A](../../profiles/rejected_r1/tpu-support-a-process.json), [B](../../profiles/rejected_r1/tpu-support-b-process.json),
-with the existing [TPU filament](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611/model/tpu_damping_box/profiles/tpu95a.json) and
-[Q2C printer](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611/.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json).
+with the existing [TPU filament](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611f226861f92a2a07e5d46222b680849bbb/model/tpu_damping_box/profiles/tpu95a.json) and
+[Q2C printer](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611f226861f92a2a07e5d46222b680849bbb/.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json).
 A uses 0.3 mm nominal wall/solid widths (0.4 mm first-layer width); B uses
 0.4 mm. A requests two perimeter loops; B requests **one perimeter plus solid
 material fill** inside thicker regions. The initial two-loop B16 slice left a
@@ -105,7 +105,7 @@ not recovered settings for the earlier damaged dental print.
 
 ### Verification and useful comparison
 
-[Parametric builders](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611/model/tpu_damping_box/support_design.py) keep the existing fit interface, core
+[Parametric builders](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611f226861f92a2a07e5d46222b680849bbb/model/tpu_damping_box/support_design.py) keep the existing fit interface, core
 patterns and placements together. Native CadQuery assemblies name each printed
 part. Existing shape/witness checks remain adequate for the straight insertion
 path, so the optional assembly-snapshot API is not added. Square bed edges and
@@ -132,11 +132,11 @@ frame cross-links/openings, B tie presence/absence, horizontal air/roof coverage
 corner gaps and bridge metadata heights (at most 0.2 mm). Its declared 0.06 mm
 local path-rounding allowance is an engineering screen, not a printed tolerance.
 
-![Actual label and support paths](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611/model/tpu_damping_box/renders/support_path_review.png)
+![Actual label and support paths](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611f226861f92a2a07e5d46222b680849bbb/model/tpu_damping_box/renders/support_path_review.png)
 
 The slice receipts retain **review_required=true**: all four report internal
 floating regions and the automatic-support probes generate proposals. The
-[headless probe view](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611/model/tpu_damping_box/renders/support_probe_review.png) places the ordinary
+[headless probe view](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611f226861f92a2a07e5d46222b680849bbb/model/tpu_damping_box/renders/support_probe_review.png) places the ordinary
 proposals beneath floor/pad roofs in enclosed cores (the three 1.6 mm cup
 floors at Z 1.0 mm; pads at Z 1.0–1.2 mm, or 1.2–1.6 mm for A20). A20's cup
 proposals span Z 0.8–31.4 mm and include the upright frame channels below their
@@ -147,7 +147,7 @@ removed or recategorized as physical success. CAD provides anchors on both
 ends of the panel roofs, frame closures and short B ties; actual TPU sag/bonding
 is still unqualified. STL slicing also does not verify Orca GUI STEP import.
 
-![Display-only cutaways, left to right A16, A20, B08, B16](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611/model/tpu_damping_box/renders/assembled/support_inspection_isometric.png)
+![Display-only cutaways, left to right A16, A20, B08, B16](https://github.com/arthow4n/vibe-modelling-3d/blob/8f1e611f226861f92a2a07e5d46222b680849bbb/model/tpu_damping_box/renders/assembled/support_inspection_isometric.png)
 
 The B08 section review exposed a numerical-reader boundary: after recentering
 and rotating bed coordinates, an exactly tangent 0.4 mm path could fall about
@@ -188,5 +188,5 @@ unknown. F0–F7 surface-finish coverage remains separate and untested.
 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
-| Four complete support-test pairs | No — rejected before printing, 2026-10-20 | `support_A16`, `support_A20`, `support_B08`, `support_B16`, each `.py/.step/.stl` | User reports missing sliced wall paths for all four and declines printing. Ordinary Classic compatibility not accepted. Earlier custom-profile evidence remains narrow; physical behavior untested. |
+| Four complete support-test pairs | No — rejected before printing, 2026-10-20 | `support_A16`, `support_A20`, `support_B08`, `support_B16`, each `.py/.step` | User reports missing sliced wall paths for all four and declines printing. Ordinary Classic compatibility not accepted. Earlier custom-profile evidence remains narrow; physical behavior untested. |
 | Final application liner | N/A — experiment phase | None new | Existing dental failure remains unresolved; no transfer approval |

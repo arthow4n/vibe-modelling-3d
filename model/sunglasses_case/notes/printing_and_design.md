@@ -9,7 +9,7 @@ the hinges bulky. **Use these files to repeat the printed design.**
 The [slimmer hinges](../../sunglasses_shell/README.md) save about 7 mm of
 depth in CAD and still need a physical trial.
 
-[Case STEP](../sunglasses_case.step) · [STL](../sunglasses_case.stl) ·
+[Case STEP](../sunglasses_case.step) ·
 [Print and fit the latch](#printing-and-assembly) ·
 [Compare the hinges in 3D](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-e.html#printed) ·
 [Sliding and wraparound alternatives](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#printed)
@@ -75,8 +75,8 @@ Print status reviewed 2026-09-14. See the later form feedback above.
 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
-| Test piece(s) | Yes | `D_firm_side_printed_keeper.stl`; `E_extra_firm_side_printed_keeper.stl` | User printed D and E and found both satisfactory; E is the accepted mechanism baseline. |
-| Final printable object(s) | Yes | `sunglasses_case.stl` | User printed the current reduced full case and reports that it works really well. Long-term fatigue and backpack durability remain untested. |
+| Test piece(s) | Yes | [D STEP](../D_firm_side_printed_keeper.step) · [E STEP](../E_extra_firm_side_printed_keeper.step) · [D archived mesh](https://github.com/arthow4n/vibe-modelling-3d/blob/bca684ea96c6d8c7403de1b0a75efbc2906a45b5/model/sunglasses_case/D_firm_side_printed_keeper.stl) · [E archived mesh](https://github.com/arthow4n/vibe-modelling-3d/blob/bca684ea96c6d8c7403de1b0a75efbc2906a45b5/model/sunglasses_case/E_extra_firm_side_printed_keeper.stl) | User printed D and E and found both satisfactory; E is the accepted mechanism baseline. |
+| Final printable object(s) | Yes | [Case STEP](../sunglasses_case.step) · [Archived mesh](https://github.com/arthow4n/vibe-modelling-3d/blob/65969f9f7aa9ecfcf3f6eff5bab9758cd2644275/model/sunglasses_case/sunglasses_case.stl) | User printed the current reduced full case and reports that it works really well. Long-term fatigue and backpack durability remain untested. |
 
 ## Printing and assembly
 

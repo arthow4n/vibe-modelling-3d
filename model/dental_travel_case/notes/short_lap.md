@@ -1,7 +1,7 @@
 # Short-lap slim box — 30 mm overlap and sideways-hit investigation
 
 > **Superseded toothbrush case.** [Current upright case](../../dental_cup/README.md) · [Earlier closure results](../README.md).
-> - **Earlier comparison files** [`short_lap_case_three_line_grip.step`](../short_lap_case_three_line_grip.step) ([`.stl`](../short_lap_case_three_line_grip.stl)) — see [Three-line case with wraparound grips](grip_human.md) and the [2 mm vs. 1.2 mm wall comparison](wall_comparison.md).
+> - **Earlier comparison files** [`short_lap_case_three_line_grip.step`](../short_lap_case_three_line_grip.step) — see [Three-line case with wraparound grips](grip_human.md) and the [2 mm vs. 1.2 mm wall comparison](wall_comparison.md).
 > - **Role of this note:** Documents the **2026-10-19 switch to the `30 mm` short-lap wall-snap architecture**, the **`2 mm` reinforced prototype**, and the **2026-10-20 sideways bag-knock investigation** (which is closed as `INCONCLUSIVE`, with visual explanations below).
 
 ## Practical stopping and explanation feedback
@@ -352,10 +352,10 @@ The final selected overlap is `SELECTED_OVERLAP`; `build(overlap)` requires an
 explicit declared choice. Historical M1, M2–M5, R1–R4 and hinged files are retained;
 do not mix their bodies/caps or assume the old TPU liner fits this new mouth.
 
-| Layout | Python | Primary STEP | Matching STL |
-| --- | --- | --- | --- |
-| Full prototype | [Source](../short_lap_case.py) | [Full pair](../short_lap_case.step) | [Full pair](../short_lap_case.stl) |
-| Production joint test | [Source](../short_lap_joint_test.py) | [Test pair](../short_lap_joint_test.step) | [Test pair](../short_lap_joint_test.stl) |
+| Layout | Python | Primary STEP |
+| --- | --- | --- |
+| Full prototype | [Source](../short_lap_case.py) | [Full pair](../short_lap_case.step) |
+| Production joint test | [Source](../short_lap_joint_test.py) | [Test pair](../short_lap_joint_test.step) |
 
 Use PETG, the established 0.4 mm nozzle / 0.2 mm layers, **three walls and 7%**
 adaptive cubic as starting settings, with the actual spool's appropriate

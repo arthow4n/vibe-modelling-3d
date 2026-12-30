@@ -2,7 +2,7 @@
 
 <a id="minimal-single-postcard-display"></a>
 
-**Use Wave** ([STEP](postcard_wave.step) · [STL](postcard_wave.stl) · [Printing](#printing)).
+**Use Wave** ([STEP](postcard_wave.step) · [Printing](#printing)).
 The owner printed it and reported that it works well. Place the card behind
 the two low front stops and lean it against the curved arms. Lift it out
 to switch between portrait and landscape.
@@ -27,11 +27,11 @@ printable exports remain unchanged. These are complete printable holders.
 
 ![New silhouettes beside the existing Wave, at one scale](renders/sculptural_comparison.png)
 
-| Style | Design character and functional tradeoff | Print STEP | Matching STL |
-| --- | --- | --- | --- |
-| Orbit | Two circular bodies with crowned openings; broad round silhouette and negative space. Deeper footprint, backing contact around 33 mm above the shelf | [STEP](postcard_orbit.step) | [STL](postcard_orbit.stl) |
-| Bolt | One central folded lightning spine; sharp changes of direction instead of a curve or frame. Narrow central upper contact, so less resistance to card curl | [STEP](postcard_bolt.step) | [STL](postcard_bolt.stl) |
-| Pebble | Low, broad rounded mound; deliberately no tall arms or frame. Broad lower contact, leaving more of the upper card unsupported | [STEP](postcard_pebble.step) | [STL](postcard_pebble.stl) |
+| Style | Design character and functional tradeoff | Print STEP |
+| --- | --- | --- |
+| Orbit | Two circular bodies with crowned openings; broad round silhouette and negative space. Deeper footprint, backing contact around 33 mm above the shelf | [STEP](postcard_orbit.step) |
+| Bolt | One central folded lightning spine; sharp changes of direction instead of a curve or frame. Narrow central upper contact, so less resistance to card curl | [STEP](postcard_bolt.step) |
+| Pebble | Low, broad rounded mound; deliberately no tall arms or frame. Broad lower contact, leaving more of the upper card unsupported | [STEP](postcard_pebble.step) |
 
 The intended footprints/heights are approximately **64 × 62 × 53 mm** for Orbit,
 **64 × 40 × 56.6 mm** for Bolt, and **64 × 40 × 27 mm** for Pebble. The printed
@@ -114,7 +114,7 @@ reference postcards and must not be printed.
 
 ## Three aesthetic alternatives
 
-The original `postcard_display.py`, STEP and STL are retained unchanged.
+The original `postcard_display.py` and STEP are unchanged. The [original mesh](../../execution/README.md#recover-an-earlier-slice-input) remains available for comparison.
 All three alternatives are complete one-piece holders using the same PETG,
 0.4 mm nozzle, 0.2 mm layer, two-wall, 7% adaptive cubic setup described below.
 They keep the 64 × 40 mm footprint, approximately 56.6 mm height, low 1.4 mm
@@ -122,11 +122,11 @@ front stops, and support for A6 / 100 × 150 mm cards in both orientations.
 
 ![Side profiles, front at left](renders/style_comparison.png)
 
-| Style | Character and tradeoff | Print STEP | Matching STL |
-| --- | --- | --- | --- |
-| Outline | Open triangular frames; light architectural side profile, retaining the original continuous backing line | [STEP](postcard_outline.step) | [STL](postcard_outline.stl) |
-| Wave | Two curved arms with open space behind the card; softest silhouette, upper backing contact only, best with flat stiff cards | [STEP](postcard_wave.step) | [STL](postcard_wave.stl) |
-| Prism | Broad facets and inward-tapering fins; a more substantial sculptural appearance, upper supports closer together | [STEP](postcard_prism.step) | [STL](postcard_prism.stl) |
+| Style | Character and tradeoff | Print STEP |
+| --- | --- | --- |
+| Outline | Open triangular frames; light architectural side profile, retaining the original continuous backing line | [STEP](postcard_outline.step) |
+| Wave | Two curved arms with open space behind the card; softest silhouette, upper backing contact only, best with flat stiff cards | [STEP](postcard_wave.step) |
+| Prism | Broad facets and inward-tapering fins; a more substantial sculptural appearance, upper supports closer together | [STEP](postcard_prism.step) |
 
 For the largest aesthetic departure, start with **Wave**. Outline is the choice
 for visual lightness with distributed backing. Prism deliberately retains more
@@ -203,7 +203,7 @@ alone is not treated as print evidence for the other designs.
 ## Design and use
 
 The original straight-rib stand ([STEP](postcard_display.step) ·
-[STL](postcard_display.stl) · [Source](postcard_display.py)) has two low
+[Source](postcard_display.py)) has two low
 front stops and long feet that extend behind the card. Centre the card
 on both feet and lean it against the rear ribs. The dimensions below
 describe this original version.
@@ -267,7 +267,7 @@ clear the stand; it does not model card flexibility or friction. Inspected the
 and [side](renders/print/postcard_display_right.png) and
 [isometric](renders/print/postcard_display_isometric.png) views for the backing,
 contact stops and base connections. Render image orientation follows the shared
-renderer; the STEP/STL print orientation is feet down, Z up.
+renderer; the STEP print orientation is feet down, Z up.
 
 FDM review: flat connected bed contact, 1.6 mm base, 1.2 mm stop thickness and
 3.2 mm gussets suit multiple extrusion paths with the selected nozzle. The
@@ -300,13 +300,13 @@ Reproduce exports/review from repository root:
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
 | Test piece(s) | N/A | None | Full holder is the trial |
-| Final printable object(s) | Unknown | `postcard_display.step`, `postcard_display.stl` | No user print report; check card seating, stability, curl and contact finish |
-| Final printable object — Outline | Unknown | `postcard_outline.step`, `postcard_outline.stl` | No print report; check seating, stability, frame finish and appearance |
-| Final printable object — Wave | Yes | `postcard_wave.step`, `postcard_wave.stl` (printed artifact from commit `24636e0`) | User reports full holder printed and works well (2026-09-28); printer, material, settings and card size unknown |
-| Final printable object — Prism | Unknown | `postcard_prism.step`, `postcard_prism.stl` | No print report; check backing contact, stability, facet finish and appearance |
-| Final printable object — Orbit | Unknown | `postcard_orbit.step`, `postcard_orbit.stl` | No print report; check seating, stability, curl, finish and appearance |
-| Final printable object — Bolt | Unknown | `postcard_bolt.step`, `postcard_bolt.stl` | No print report; check seating, stability, curl, finish and appearance |
-| Final printable object — Pebble | Unknown | `postcard_pebble.step`, `postcard_pebble.stl` | No print report; check seating, stability, curl, finish and appearance |
+| Final printable object(s) | Unknown | `postcard_display.step` | No user print report; check card seating, stability, curl and contact finish |
+| Final printable object — Outline | Unknown | `postcard_outline.step` | No print report; check seating, stability, frame finish and appearance |
+| Final printable object — Wave | Yes | `postcard_wave.step` and [archived mesh](https://github.com/arthow4n/vibe-modelling-3d/blob/24636e05700925d61825dc770adfafa1bf3b30d9/model/postcard_display/postcard_wave.stl) (printed revision `24636e0`) | User reports full holder printed and works well (2026-09-28); printer, material, settings and card size unknown |
+| Final printable object — Prism | Unknown | `postcard_prism.step` | No print report; check backing contact, stability, facet finish and appearance |
+| Final printable object — Orbit | Unknown | `postcard_orbit.step` | No print report; check seating, stability, curl, finish and appearance |
+| Final printable object — Bolt | Unknown | `postcard_bolt.step` | No print report; check seating, stability, curl, finish and appearance |
+| Final printable object — Pebble | Unknown | `postcard_pebble.step` | No print report; check seating, stability, curl, finish and appearance |
 
 ## Attribution
 

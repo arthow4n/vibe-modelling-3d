@@ -18,13 +18,13 @@ The 1.6 mm gap (G16) damped impacts slightly better, while the 0.8 mm
 gap (G08) made less difference. These are impressions from printed cups.
 The exact L20 comparison print and the revised test floor finish are unconfirmed.
 
-- **Test box** · [Uniform cup and matching pad STEP](uniform_l20.step) · [STL](uniform_l20.stl) · [Shared dimensions](l20_standard.py). Replace both soft parts. Earlier L20 files and pads use a thinner, fragile floor construction.
+- **Test box** · [Uniform cup and matching pad STEP](uniform_l20.step) · [Shared dimensions](l20_standard.py). Replace both soft parts. Earlier L20 files and pads use a thinner, fragile floor construction.
 - **[Print setup](notes/l20_standard.md)** · TPU 95A, 0.4 mm nozzle, 0.2 mm layers, Classic, two walls, 100% fill in the modelled material, four top and bottom layers, supports off, 9 mm³/s. [Process](profiles/l20-uniform-process.json).
 - **Full-size applications** · Keep the [printed sunglasses liners](../sunglasses_case_liner/README.md) matched to their case. The [rotary toothbrush case liner](../dental_travel_case_liner/README.md) used uniform L20. The [current upright kit](../dental_cup/print.md) uses differently shaped parts.
 
 ![Uniform wall/floor standard](renders/print/uniform_l20/profile.png)
 
-The original [shell](tpu_damping_box.step) ([STL](tpu_damping_box.stl))
+The original [shell](tpu_damping_box.step)
 also accepts T08, L20, L18, B08, B16 and S16. The [flat surface samples](#surface-finish-coupons--2026-10-17)
 were deferred. The comparisons below explain why other constructions were retired.
 
@@ -39,9 +39,9 @@ Both thinner variants were printed and accepted for the earlier comparison. The 
 
 | Variant | Total Wall | Upright Sandwich (Outer / Gap / Inner) | Clear Cavity | Deliverables |
 | --- | --- | --- | --- | --- |
-| **`L20` (`M1`)** | **`2.0 mm`** | `0.8 / 0.4 / 0.8 mm` | `30.0 mm` cube | [`thin_gap_L20.step`](thin_gap_L20.step) · [`.stl`](thin_gap_L20.stl) · [`.py`](thin_gap_L20.py) |
-| **`L18` (`M1`)** | **`1.8 mm`** | `0.8 / 0.2 / 0.8 mm` | `30.4 mm` cube | [`thin_gap_L18.step`](thin_gap_L18.step) · [`.stl`](thin_gap_L18.stl) · [`.py`](thin_gap_L18.py) |
-| **Two-cup fast plate (`L20` + `L18` cups only)** | `2.0` & `1.8 mm` | Reuses your already-printed `T08 M1` lid pad | — | [`thin_gap_cups.step`](thin_gap_cups.step) · [`.stl`](thin_gap_cups.stl) · [`.py`](thin_gap_cups.py) |
+| **`L20` (`M1`)** | **`2.0 mm`** | `0.8 / 0.4 / 0.8 mm` | `30.0 mm` cube | [`thin_gap_L20.step`](thin_gap_L20.step) · [`.py`](thin_gap_L20.py) |
+| **`L18` (`M1`)** | **`1.8 mm`** | `0.8 / 0.2 / 0.8 mm` | `30.4 mm` cube | [`thin_gap_L18.step`](thin_gap_L18.step) · [`.py`](thin_gap_L18.py) |
+| **Two-cup fast plate (`L20` + `L18` cups only)** | `2.0` & `1.8 mm` | Reuses your already-printed `T08 M1` lid pad | — | [`thin_gap_cups.step`](thin_gap_cups.step) · [`.py`](thin_gap_cups.py) |
 
 - **Print setup:** Use the shared Classic TPU process [`profiles/tpu-support-classic-process.json`](profiles/tpu-support-classic-process.json), [`profiles/tpu95a.json`](profiles/tpu95a.json), and [`qidi-q2c-0.4-nozzle.json`](../../.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json) (`0.2 mm` layers, Classic wall generator, `detect_thin_wall = OFF`, `2` wall loops, `100%` rectilinear fill, supports `OFF`).
 - **Physical scope:** The report accepts subjective damping and finish; internal gap openness, long-term durability and full-size liner transfer remain unmeasured. Actual ironing was on; its detailed settings are unknown and differ from the retained no-ironing review profile.
@@ -57,8 +57,8 @@ Following the B-series print approval and the [14-probe Classic tie/skin toolpat
 
 | Variant | Status | Upright Wall (Outer / Gap / Inner) | Total Wall | Deliverables (1 Cup + 1 Pad) | Physical Result (2026-10-21) |
 | --- | --- | --- | --- | --- | --- |
-| **`T08 M1`** | **Earlier comparison** | `0.8 / 0.6 / 0.8 mm` (`0.8 mm` ties) | **`2.2 mm`** | [`t_skin_T08_m1.step`](t_skin_T08_m1.step) · [`.stl`](t_skin_T08_m1.stl) · [`.py`](t_skin_T08_m1.py) | **Approved:** Damping feels equivalent to earlier approved `B08`/`S16`, and visual appearance is substantially better. |
-| **`T16 M1`** | **REJECTED** | `1.6 / 0.6 / 1.6 mm` (`0.8 mm` ties) | **`3.8 mm`** | [`t_skin_T16_m1.step`](t_skin_T16_m1.step) · [`.stl`](t_skin_T16_m1.stl) · [`.py`](t_skin_T16_m1.py) | **Rejected:** Too firm and somewhat noisier than `T08`. |
+| **`T08 M1`** | **Earlier comparison** | `0.8 / 0.6 / 0.8 mm` (`0.8 mm` ties) | **`2.2 mm`** | [`t_skin_T08_m1.step`](t_skin_T08_m1.step) · [`.py`](t_skin_T08_m1.py) | **Approved:** Damping feels equivalent to earlier approved `B08`/`S16`, and visual appearance is substantially better. |
+| **`T16 M1`** | **REJECTED** | `1.6 / 0.6 / 1.6 mm` (`0.8 mm` ties) | **`3.8 mm`** | [`t_skin_T16_m1.step`](t_skin_T16_m1.step) · [`.py`](t_skin_T16_m1.py) | **Rejected:** Too firm and somewhat noisier than `T08`. |
 
 - **Supporting design notes**
   - [Earlier alternatives, print failures and slice diagnostics](notes/development_record.md)
@@ -82,12 +82,12 @@ When the full-height [slim dental case liner](../dental_travel_case_liner/README
 
 | Variant | Architecture | Total Wall | Deliverables | 2026-10-21 Physical Print Result |
 | --- | --- | --- | --- | --- |
-| **`B08 R2`** | Separated `0.8 × 0.8 mm` cross-gap ties (`4.4 mm` X/Z pitch) | `1.6 mm` (`0.5/0.6/0.5`) | [`support_B08.step`](support_B08.step) · [`.stl`](support_B08.stl) · [`.py`](support_B08.py) | **Approved (superseded by `T08 M1`):** Good damping similar to `S16`, better contact finish than `S16`, fewer print artifacts than `B16`. |
-| **`B16 R2`** | Separated `1.6 × 1.6 mm` cross-gap ties (`4.4 mm` X/Z pitch) | `1.6 mm` (`0.5/0.6/0.5`) | [`support_B16.step`](support_B16.step) · [`.stl`](support_B16.stl) · [`.py`](support_B16.py) | **Approved (superseded by `T08 M1`):** Similar damping to `B08`/`S16`; minor stringing/seam artifacts remained, motivating `T08`. |
-| **`A16 R2`** | Horizontal square frames (`0.2 mm` openings) | `1.6 mm` (`0.5/0.6/0.5`) | [`support_A16.step`](support_A16.step) · [`.stl`](support_A16.stl) · [`.py`](support_A16.py) | **Rejected:** Poor damping compared to `S16`/`B`. |
-| **`A20 R2`** | Horizontal square frames (`0.6 mm` openings) | `2.0 mm` (`0.5/1.0/0.5`) | [`support_A20.step`](support_A20.step) · [`.stl`](support_A20.stl) · [`.py`](support_A20.py) | **Rejected:** Poor damping compared to `S16`/`B`. |
-| **`C12` Solid** | Fully solid TPU wall/floor/pad control (no air gap) | `1.2 mm` (`1.4 mm` pad) | [`solid_C12.step`](solid_C12.step) · [`.stl`](solid_C12.stl) · [`.py`](solid_C12.py) | **Rejected:** Almost no damping effect. |
-| **`C16` Solid** | Fully solid TPU wall/floor/pad control (no air gap) | `1.6 mm` (`1.8 mm` pad) | [`solid_C16.step`](solid_C16.step) · [`.stl`](solid_C16.stl) · [`.py`](solid_C16.py) | **Rejected:** Almost no damping effect. |
+| **`B08 R2`** | Separated `0.8 × 0.8 mm` cross-gap ties (`4.4 mm` X/Z pitch) | `1.6 mm` (`0.5/0.6/0.5`) | [`support_B08.step`](support_B08.step) · [`.py`](support_B08.py) | **Approved (superseded by `T08 M1`):** Good damping similar to `S16`, better contact finish than `S16`, fewer print artifacts than `B16`. |
+| **`B16 R2`** | Separated `1.6 × 1.6 mm` cross-gap ties (`4.4 mm` X/Z pitch) | `1.6 mm` (`0.5/0.6/0.5`) | [`support_B16.step`](support_B16.step) · [`.py`](support_B16.py) | **Approved (superseded by `T08 M1`):** Similar damping to `B08`/`S16`; minor stringing/seam artifacts remained, motivating `T08`. |
+| **`A16 R2`** | Horizontal square frames (`0.2 mm` openings) | `1.6 mm` (`0.5/0.6/0.5`) | [`support_A16.step`](support_A16.step) · [`.py`](support_A16.py) | **Rejected:** Poor damping compared to `S16`/`B`. |
+| **`A20 R2`** | Horizontal square frames (`0.6 mm` openings) | `2.0 mm` (`0.5/1.0/0.5`) | [`support_A20.step`](support_A20.step) · [`.py`](support_A20.py) | **Rejected:** Poor damping compared to `S16`/`B`. |
+| **`C12` Solid** | Fully solid TPU wall/floor/pad control (no air gap) | `1.2 mm` (`1.4 mm` pad) | [`solid_C12.step`](solid_C12.step) · [`.py`](solid_C12.py) | **Rejected:** Almost no damping effect. |
+| **`C16` Solid** | Fully solid TPU wall/floor/pad control (no air gap) | `1.6 mm` (`1.8 mm` pad) | [`solid_C16.step`](solid_C16.step) · [`.py`](solid_C16.py) | **Rejected:** Almost no damping effect. |
 
 ![Actual R2 IDs, skins and support paths](renders/support_path_review.png)
 
@@ -98,7 +98,7 @@ When the full-height [slim dental case liner](../dental_travel_case_liner/README
 
 Because `50%` top-surface ironing on `S16` improved smoothness but still left slight waviness over internal ribs, this batch provides **eight `30 × 30 mm` flat bottom-plate coupons** on a single `138 × 66 mm` layout (`27.6 × 18.8 mm` unlettered test field, solid `1.2 mm` border, recessed `F0`–`F7` labels).
 
-- **Files:** [`surface_samples.step`](surface_samples.step) · [`surface_samples.stl`](surface_samples.stl) · [`surface_samples.py`](surface_samples.py) · [Layout preview](renders/print/surface_samples_top.png) · [Path review](renders/surface_path_review.png)
+- **Files:** [`surface_samples.step`](surface_samples.step) · [`surface_samples.py`](surface_samples.py) · [Layout preview](renders/print/surface_samples_top.png) · [Path review](renders/surface_path_review.png)
 - **Slicer setup:** Print backing-down, unrotated, with [`profiles/tpu-surface-process.json`](profiles/tpu-surface-process.json) (`0.20 mm` layers, Arachne, `2` walls, `100%` rectilinear fill, supports `OFF`, `180°` X-directed bridges, top-surface ironing ON at **`50%` flow, `30 mm/s`, `0.15 mm` spacing**).
 
 | ID | Hidden Core / Changed Factor | Contact Skin | Total | Comparison Goal vs. `F0` |
@@ -134,14 +134,14 @@ The owner confirmed **0.2 mm layers** for these trials, including earlier reques
 ### Phase 3 — Closed-Skin `S16` & `S12` (2026-10-16, Approved Historical Baseline)
 Built after open-backed `I10` tore on its shell side, `S16` (`1.6 mm` total: `0.4 mm` backing + `0.8 mm` air channel + `0.4 mm` inner skin, `0.9 mm` straight ribs at `4.4 mm` pitch) and `S12` (`1.2 mm` total: `0.4 mm` air channel) restored continuous inner and outer skins:
 - **Physical result:** Both `S16` and `S12` printed intact and damped well; **`S16` was preferred** (Noticeably quieter than `S12` with only `0.4 mm` per side thickness penalty) and successfully powered the [sunglasses-case liner](../sunglasses_case_liner/README.md).
-- **Files:** [`liners_closed.step`](liners_closed.step) ([`.stl`](liners_closed.stl), [`liners_closed.py`](liners_closed.py), process [`profiles/tpu-closed-process.json`](profiles/tpu-closed-process.json)).
+- **Files:** [`liners_closed.step`](liners_closed.step) ([`liners_closed.py`](liners_closed.py), process [`profiles/tpu-closed-process.json`](profiles/tpu-closed-process.json)).
 
 ### Phase 2 — Thinner `I` Derivatives: `I30`, `I22`, `I10` (2026-10-16)
-Tested `3.0 mm` (`I30`), `2.2 mm` (`I22`), and `1.0 mm` open-backed (`I10`) derivatives of `I` ([`liners_thin.step`](liners_thin.step) / [`.stl`](liners_thin.stl)) with enlarged `10 mm` bold labels:
+Tested `3.0 mm` (`I30`), `2.2 mm` (`I22`), and `1.0 mm` open-backed (`I10`) derivatives of `I` ([`liners_thin.step`](liners_thin.step)) with enlarged `10 mm` bold labels:
 - **Physical result:** **`I22` (`2.2 mm`)** damped nearly as well as `I30` ("good enough", though internal lines looked close to touching). **`I10` (`1.0 mm` open-backed) failed** with broken shell-side regions, so the owner required both continuous skins for the follow-up.
 
 ### Phase 1 — Initial `4.0 mm` Damping Batch: `A`, `E`, `H`, `I` (2026-10-15 – 2026-10-16)
-Informed by [corrugated/chevron TPU energy-absorption literature](https://doi.org/10.3390/polym17192622) and [linear frame compliance screening](notes/compliance_screen.json), the focused batch [`liners_selected.step`](liners_selected.step) ([`.stl`](liners_selected.stl)) and rigid enclosure [`tpu_damping_box.step`](tpu_damping_box.step) ([`.stl`](tpu_damping_box.stl)) compared four `4.0 mm` designs (`A` solid control, `E` two-stage offset ribs, `H` alternating oblique parallelogram webs, `I` opposed chevron diamond core; earlier 6-liner batch in [`liners_batch.step`](liners_batch.step)):
+Informed by [corrugated/chevron TPU energy-absorption literature](https://doi.org/10.3390/polym17192622) and [linear frame compliance screening](notes/compliance_screen.json), the focused batch [`liners_selected.step`](liners_selected.step) and rigid enclosure [`tpu_damping_box.step`](tpu_damping_box.step) compared four `4.0 mm` designs (`A` solid control, `E` two-stage offset ribs, `H` alternating oblique parallelogram webs, `I` opposed chevron diamond core; earlier 6-liner batch in [`liners_batch.step`](liners_batch.step)):
 - **Physical result:** `A` remained noisy; `E` and `H` gave moderate damping; **`I` (opposed chevron core) was much quieter and explicitly approved**, launching the thin-liner series. (`6 mm` labels were too small, fixed in all subsequent batches.)
 
 ---
@@ -150,6 +150,12 @@ Informed by [corrugated/chevron TPU energy-absorption literature](https://doi.or
 ## 6. Verification, Limitations & Print Status
 
 <a id="standard-print-status-block"></a>
+
+The earlier path readers check the original mesh hashes. To repeat a study,
+[restore its recorded inputs](../../execution/README.md#recover-an-earlier-slice-input)
+before running those scripts, for example
+`uv run --locked python -m execution.print_mesh model/tpu_damping_box/support_B08.step`.
+Keep the historical reports separate from new runs.
 
 ### Which parts were printed
 

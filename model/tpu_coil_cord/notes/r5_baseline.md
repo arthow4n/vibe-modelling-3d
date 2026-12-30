@@ -8,7 +8,7 @@ replaces R4's outer-only flats and 0.4 mm spacing, which still printed stuck
 together. The latest report is that R5 is okay. It supplies a useful printed baseline;
 no measured force, durability or maximum-extension result was supplied.
 
-Print [R5 STEP](../coil_r5_octagonal.step) or [STL](../coil_r5_octagonal.stl), flat-down
+Print [R5 STEP](../coil_r5_octagonal.step), flat-down
 as supplied. [Python source](../coil_r5_octagonal.py) owns the geometry. This phase
 contains **one short sample**. The approximately 70 mm version remains a future
 target; the user explicitly defers returning to the cord while exploring a

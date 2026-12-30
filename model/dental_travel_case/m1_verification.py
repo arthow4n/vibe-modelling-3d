@@ -3,6 +3,7 @@ from functools import cache
 import hashlib
 import json
 from pathlib import Path
+from execution.print_mesh import artifact_digest
 from product_verification import (UserRequirement as U, UserSource as S,
     Question as Q, Plan, Directive, DesignDecision, Hypothesis, assertion_check,
     protect_recorded_intent, protect_user_requirements, CalculationInconclusive,
@@ -38,7 +39,7 @@ def require_current_export_sources(association):
     for name in EXPORT_NAMES:
         for suffix in ('.step','.stl'):
             file = name+suffix
-            if association.get('outputs',{}).get(file) != hashlib.sha256((ROOT/file).read_bytes()).hexdigest():
+            if association.get('outputs',{}).get(file) != artifact_digest(ROOT/file):
                 raise CalculationInconclusive('M1 export association does not match '+file)
 
 
@@ -120,14 +121,14 @@ def make_m1_plan(variant, baseline):
             if receipt['reuse']['identity'] != association['publication_identity']:
                 raise CalculationInconclusive(name+' native publication association is stale')
             assert receipt['ok'] and receipt['geometry']['valid'] and review.get('ok'), name+' evaluation/slice failed'
-            assert review['input_sha256'] == hashlib.sha256((ROOT/f'{name}.stl').read_bytes()).hexdigest(), name+' stale STL receipt'
+            assert review['input_sha256'] == artifact_digest(ROOT/f'{name}.stl'), name+' stale STL receipt'
             if review['review_required']:
                 raise CalculationInconclusive(name+' support/notice review required; see notes/m1.md')
             settings = review['effective_settings']
             assert settings['layer_height'] == '0.2' and settings['nozzle_diameter'] == ['0.4']
             assert settings['filament_type'] == ['PETG']
     add('print.slice', [('print.supportfree', 'slice')],
-        'Delivered matching STLs accepted by Orca under named PETG diagnostic profiles, with support-probe review explicit; not physical print or GUI STEP qualification',
+        'Matching meshes accepted by Orca under named PETG diagnostic profiles, with support-probe review explicit; not physical print or GUI STEP qualification',
         slices, 'notes/slicer_review', 'slicer')
     for rid, qid, criterion, mode in (
         ('paste.fit', 'diagonal-arrangement', 'User has tried the real brush and toothpaste together and confirms that diagonal placement works', 'physical'),

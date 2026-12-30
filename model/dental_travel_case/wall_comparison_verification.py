@@ -1,10 +1,10 @@
 """The thin comparison inherits intent, never the thick shell's force results."""
 import json
 from pathlib import Path
+from execution.print_mesh import artifact_digest
 from product_verification import (Plan, Question as Q, UserRequirement as U,
     UserSource as S, Directive, DesignDecision, assertion_check)
 from closure_research_verification import require_sources
-from closure_research_checks import hashes
 
 ROOT = Path(__file__).resolve().parent
 RECORD = 'notes/wall_comparison.md'
@@ -28,7 +28,7 @@ def evidence():
         assert receipt['geometry']['valid'] and receipt['slice']['ok']
         assert receipt['slice']['support_probe']['ok'] and not receipt['slice']['support_probe']['generated']
         stem = 'short_lap_case' if name == 'control' else 'short_lap_case_three_line'
-        assert data['cases'][name]['slice_input_sha256'] == hashes((stem+'.stl',))[stem+'.stl']
+        assert data['cases'][name]['slice_input_sha256'] == artifact_digest(ROOT/(stem+'.stl'))
         for row in data['cases'][name]['sections'].values():
             assert len(row['strokes']) == (3 if name == 'thin' else 5)
             assert row['coverage']['uncovered_width_mm'] < .05

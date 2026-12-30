@@ -15,14 +15,14 @@ remaining dimensions and proportions were design choices.
 
 ## Files and dimensions
 
-- [Printable STL](storage_tray.stl), [STEP](storage_tray.step), and [parametric source](storage_tray.py).
+- [STEP](storage_tray.step) and [parametric source](storage_tray.py).
 - [Corner-detail preview](renders/print/view_tray_isometric.png). The display-only wrapper `notes/view_tray.py` rotates the tray for the viewer; exports remain flat on Z=0.
 - Interior: **220 × 220 mm between opposing straight walls**, 28 mm corner radius; rounded corners reduce corner clearance.
 - Overall: **238 × 238 × 38 mm**; interior depth 34 mm, base 4 mm.
 - Floor blend radius 4 mm: the flat floor spans 212 mm between blend tangencies at the middle of each side. The rim's 0.8 mm edge rounding slightly widens the very top opening.
 - Rim wall 4 mm along straight sides before edge rounding, approximately 2.91 mm at the middle of the polygonal corner chords; exterior grows to a 9 mm horizontal wall section at the lower shoulder. A 0.6 mm underside chamfer breaks the bed edge.
 
-Edit the named parameters at the top of `storage_tray.py`; `build_tray()` is the main builder. STEP and STL share millimetre units, XY centre at the origin and flat underside at Z=0. No assembly is required.
+Edit the named parameters at the top of `storage_tray.py`; `build_tray()` is the main builder. The STEP uses millimetres, with the XY centre at the origin and the flat underside at Z=0. No assembly is required.
 
 ## Printing and use
 
@@ -53,7 +53,7 @@ main physical uncertainty.
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
 | Test piece(s) | N/A | None | Full tray is the physical trial; no fit or moving interface needs a coupon. |
-| Final printable object(s) | Unknown | `storage_tray.stl`, `storage_tray.step` | No user print report. Check base flatness, rim comfort, finish and stiffness with intended contents. |
+| Final printable object(s) | Unknown | `storage_tray.step` | No user print report. Check base flatness, rim comfort, finish and stiffness with intended contents. |
 
 ## Attribution
 

@@ -1,8 +1,8 @@
 # Wraparound scalloped facecap and keyed rotary wheel
 
-**Historical covered control revision — do not repeat its cap/screw print.** The body and lid are printed, but the user reports matte-PLA cap/screw print trouble and STEP import warnings. The old cap reopens from STEP as an open shell; the old screw has mismatched tessellation boundaries. The [replacement cap + screw STEP](../rotary_matte_repair.step) / [STL](../rotary_matte_repair.stl) reused the printed body, lid, keyed wheel and nut. The [lock teeth later broke](matte_rotary.md). See the [current upright case](../../dental_cup/README.md).
+**Historical covered control revision — do not repeat its cap/screw print.** The body and lid are printed, but the user reports matte-PLA cap/screw print trouble and STEP import warnings. The old cap reopens from STEP as an open shell; the old screw has mismatched tessellation boundaries. The [replacement cap + screw STEP](../rotary_matte_repair.step) reused the printed body, lid, keyed wheel and nut. The [lock teeth later broke](matte_rotary.md). See the [current upright case](../../dental_cup/README.md).
 
-The dimensions, files and process below describe the previous covered revision, preserved for history. [Body/lid STEP](../rotary_covered_case.step) / [STL](../rotary_covered_case.stl) remain unchanged. The old complete/upgrade control kits are retained for identification, not repeat printing.
+The dimensions, files and process below describe the previous covered revision, preserved for history. The [body/lid STEP](../rotary_covered_case.step) remains unchanged. The old complete/upgrade control kits are retained for identification, not repeat printing.
 
 ![Covered mechanism: matching scallops, smooth front and flush screw](../renders/assembled/covered/rotary_covered_detail_isometric.png)
 

@@ -2,7 +2,7 @@
 
 **Earlier printed trial. The user reported that R1a “kind of works” and is “okay” (2026-10-22).** The user subsequently clarifies the R1a guide fit was nice. This is positive qualitative fit/action evidence, without measured effort, durability or bag retention. Its exposed mechanism remains rejected as the final visual direction. A [later trial](rotary_refinement.md) kept the rotary concept. See the [current upright case](../../dental_cup/README.md).
 
-This short **R1 mechanism sample** was delivered to understand the motion and try its fit in PLA: [STEP](../rotary_r1_test.step) · [STL](../rotary_r1_test.stl) · [Python](../rotary_r1_test.py). It contains **three printed parts: body ring, cap ring and swivel tab**. Add **one M3×12 screw and two plain M3 nuts** from the recorded stock. The full travel case remains on hold.
+This short **R1 mechanism sample** was delivered to understand the motion and try its fit in PLA: [STEP](../rotary_r1_test.step) · [Python](../rotary_r1_test.py). It contains **three printed parts: body ring, cap ring and swivel tab**. Add **one M3×12 screw and two plain M3 nuts** from the recorded stock. The full travel case remains on hold.
 
 ![R1a assembled, tab upright in LOCK](../renders/tests/rotary_r1/rotary_r1_test_assembled_isometric.png)
 

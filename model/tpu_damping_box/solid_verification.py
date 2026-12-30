@@ -2,7 +2,7 @@
 import json
 from functools import cache
 from pathlib import Path
-from execution.identity import digest
+from execution.print_mesh import artifact_digest as digest
 from product_verification import (Plan, Question as Q, DesignDecision,
     assertion_check, protect_recorded_intent)
 from checks import contained, no_overlap

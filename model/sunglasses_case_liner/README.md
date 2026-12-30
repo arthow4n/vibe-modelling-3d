@@ -15,8 +15,8 @@ Ribs separate air pockets in the 1.6 mm floor, walls and rounded corners.
 ## Files and settings for the printed liners
 
 - **Print layouts**
-  - **Full two-cup liner:** [`sunglasses_case_liner.step`](sunglasses_case_liner.step) · [`sunglasses_case_liner.stl`](sunglasses_case_liner.stl) · [Python source](sunglasses_case_liner.py)
-  - **Optional `18.5 × 18.5 mm` ironing test coupon:** [`bottom_sample_18p5mm.step`](bottom_sample_18p5mm.step) · [`bottom_sample_18p5mm.stl`](bottom_sample_18p5mm.stl) · [Python source](bottom_sample_18p5mm.py) (printed and used to select `50%` ironing flow; no need to reprint unless testing a new TPU spool).
+  - **Full two-cup liner:** [`sunglasses_case_liner.step`](sunglasses_case_liner.step) · [Python source](sunglasses_case_liner.py)
+  - **Optional `18.5 × 18.5 mm` ironing test coupon:** [`bottom_sample_18p5mm.step`](bottom_sample_18p5mm.step) · [Python source](bottom_sample_18p5mm.py) (printed and used to select `50%` ironing flow; no need to reprint unless testing a new TPU spool).
 - **Recommended Slicer Setup:**
   - **Material & Layers:** TPU 95A ([`../tpu_damping_box/profiles/tpu95a.json`](../tpu_damping_box/profiles/tpu95a.json)), `0.4 mm` nozzle, **`0.20 mm` layers** (including first layer).
   - **Process:** [`../tpu_damping_box/profiles/tpu-closed-process.json`](../tpu_damping_box/profiles/tpu-closed-process.json) — Arachne, 2 walls, 100% rectilinear fill (CAD voids form the air channels), thin bridges, `180°` bridge angle, **supports OFF**.
@@ -63,7 +63,7 @@ After approving the **`S16`** damping profile in the [TPU damping box study](../
 <a id="ironing-flow-print-feedback--2026-10-16"></a>
 
 ### 2. Bottom-Panel Ironing Coupon (`bottom_sample_18p5mm`) & Flow Selection (2026-10-16)
-To test top-surface ironing over `S16` bridged air channels without printing a full case liner, we created an **`18.5 × 18.5 × 1.6 mm` rib-bounded crop** of the actual liner bottom ([`bottom_sample_18p5mm.step`](bottom_sample_18p5mm.step) / [`.stl`](bottom_sample_18p5mm.stl), trimmed flush to the outer faces of two complete ribs so there are no unsupported `0.75 mm` edge lips; verified by [`inspect_sample_exports.py`](inspect_sample_exports.py)).
+To test top-surface ironing over `S16` bridged air channels without printing a full case liner, we created an **`18.5 × 18.5 × 1.6 mm` rib-bounded crop** of the actual liner bottom ([`bottom_sample_18p5mm.step`](bottom_sample_18p5mm.step), trimmed flush to the outer faces of two complete ribs so there are no unsupported `0.75 mm` edge lips; verified by [`inspect_sample_exports.py`](inspect_sample_exports.py)).
 
 The user printed the sample at **`0.2 mm` layer height** across four **top-surface ironing flow** levels:
 
@@ -86,8 +86,8 @@ The user printed the sample at **`0.2 mm` layer height** across four **top-surfa
 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
-| **Test piece (Ironing coupon)** | **Yes — Printed & Accepted** (2026-10-16) | `bottom_sample_18p5mm.step` / `.stl` | Printed at `0.2 mm` layers. **`50%` ironing flow preferred ("perfect")**; `10%`/`30%` leave gaps; `100%` bulges upward. |
-| **Final printable object (Full liner)** | **Yes — Printed & Accepted** (2026-10-17 / 2026-10-19) | `sunglasses_case_liner.step` / `.stl` | Fits cleanly inside Variant E case and damps well; confirmed free of the wall tears seen on the tall dental liner. Long-term wear and tape adhesion not separately rated. |
+| **Test piece (Ironing coupon)** | **Yes — Printed & Accepted** (2026-10-16) | `bottom_sample_18p5mm.step` | Printed at `0.2 mm` layers. **`50%` ironing flow preferred ("perfect")**; `10%`/`30%` leave gaps; `100%` bulges upward. |
+| **Final printable object (Full liner)** | **Yes — Printed & Accepted** (2026-10-17 / 2026-10-19) | `sunglasses_case_liner.step` | Fits cleanly inside Variant E case and damps well; confirmed free of the wall tears seen on the tall dental liner. Long-term wear and tape adhesion not separately rated. |
 
 ### Digital Verification, Full Agent Logs & Historical Receipts
 - [Development record, corner coverage and print feedback](notes/development_record.md)

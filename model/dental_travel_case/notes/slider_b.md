@@ -1,6 +1,6 @@
 # B1 sliding-lock test piece
 
-The owner rejected **B1’s exterior bulk** and requested [compact one-side rotary proposals](rotary_side.md). B1 is retired. See the [current upright case](../../dental_cup/README.md). Whether the B1 sample was physically printed or operated was not reported; this is a form/design rejection, not a measured mechanism failure. [STEP](../slider_b_test.step) · [STL](../slider_b_test.stl) · [Python](../slider_b_test.py) remain unchanged for reference. The instructions below describe the delivered sample before this rejection.
+The owner rejected **B1’s exterior bulk** and requested [compact one-side rotary proposals](rotary_side.md). B1 is retired. See the [current upright case](../../dental_cup/README.md). Whether the B1 sample was physically printed or operated was not reported; this is a form/design rejection, not a measured mechanism failure. [STEP](../slider_b_test.step) · [Python](../slider_b_test.py) remain unchanged for reference. The instructions below describe the delivered sample before this rejection.
 
 ![Three separate parts in print placement](../renders/tests/slider_b/slider_b_test_isometric.png)
 

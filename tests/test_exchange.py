@@ -9,14 +9,16 @@ from pathlib import Path
 import pytest
 
 from cad_inspection.exchange import compare
+from execution.print_mesh import archived_mesh, artifact_digest
 
 
 @pytest.fixture
 def plate(tmp_path):
     source = Path(__file__).resolve().parents[1] / "model/sunglasses_case_liner/bottom_sample.step"
-    for path in (source, source.with_suffix(".stl")):
-        shutil.copyfile(path, tmp_path / path.name)
-    return tmp_path / source.name
+    step = tmp_path / source.name
+    shutil.copyfile(source, step)
+    step.with_suffix(".stl").write_bytes(archived_mesh(source))
+    return step
 
 
 def test_open_channels_and_sliced_hash(plate):
@@ -155,6 +157,13 @@ def test_unchanged_mesh_cannot_hide_a_changed_process(plate, tmp_path, monkeypat
     assert str(tmp_path) not in json.dumps(result)
     assert result["orca"]["notice_count"] == 1 and result["orca"]["review_required"]
     assert result["orca"]["profiles"]["process"]["file"] == "process.json"
+    cad = {"step_sha256": identity.digest(plate), "stl_sha256": identity.digest(stl)}
+    (run / "cad.json").write_text(json.dumps(cad))
+    assert compare(plate, mm=.04, fraction=.002, slice_run=run)["orca"]["cad"] == cad
+    (run / "cad.json").write_text(json.dumps({**cad, "step_sha256": "0"*64}))
+    with pytest.raises(ValueError, match="sliced CAD export"):
+        compare(plate, mm=.04, fraction=.002, slice_run=run)
+    (run / "cad.json").write_text(json.dumps(cad))
     Path(profiles["process"]).write_text('{"bottom_shell_layers": "4"}')
     with pytest.raises(ValueError, match="sliced process profile"):
         compare(plate, mm=0.04, fraction=0.002, slice_run=run)
@@ -172,7 +181,7 @@ def test_print_records_still_match_the_files(name):
     for plate in record["plates"]:
         for extension in ("step", "stl"):
             path = folder / (plate["name"] + "." + extension)
-            assert digest(path) == plate[extension + "_sha256"], path
+            assert artifact_digest(path) == plate[extension + "_sha256"], path
         profiles = plate["orca"]["profiles"]
         assert set(profiles) == {"printer", "process", "filament"}
         for item in profiles.values():

@@ -5,7 +5,6 @@
 **Wrap-grip prototype.** Two smooth full-wrap bands — **cap centre `+55 mm`, body centre `-30 mm` from the seam**, each **`20 mm` wide and `0.7 mm` deep**. The cap band sits beyond the joint backing with room toward the closed end; the body band lets the lower hand support the case while the upper hand lifts the cap. Printed grip feel is a physical observation during use, not an open layout calculation.
 
 **Historical files** [STEP — matching body and cap](../short_lap_case_three_line_grip.step)
-· [STL](../short_lap_case_three_line_grip.stl)
 · [Python entry point](../short_lap_case_three_line_grip.py).
 The 2 mm version and earlier thin pair are retained unchanged.
 [Actual finished CAD sections](grip_human/finished_band_sections.svg)

@@ -8,7 +8,7 @@ Historical R3 — a round, tightly packed 3D helix with closed terminal turns
 merged into the winding, printed horizontally. R1 felt better in use than R2;
 R2's thickness, outboard frames and house-shaped outline are superseded.
 
-Print [R3 STEP](../coil_r3_round.step) or [STL](../coil_r3_round.stl), horizontal as
+Print [R3 STEP](../coil_r3_round.step), horizontal as
 supplied. [Python source](../coil_r3_round.py) owns the geometry. Keep the existing
 R1 as a comparison; do not repeat R2 for this follow-up.
 

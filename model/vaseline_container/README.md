@@ -15,8 +15,8 @@ across and 25 mm high. [Transfer spatula](../vaseline_transfer_spatula/README.md
 
 Turn clockwise to close gently against the shoulder; turn counterclockwise to unscrew and lift off. The coarse, single-start 3 mm pitch thread engages over approximately 1.5 turns. No extra hardware, gasket or snap assembly.
 
-- **Base and lid together** · [STEP](vaseline_container.step) · [STL](vaseline_container.stl) · [Parametric CadQuery source in mm](vaseline_container.py).
-- **Separate prints** · [Base STEP](base.step) · [STL](base.stl) · [Lid STEP](lid.step) · [STL](lid.stl). The orientations match the combined layout.
+- **Base and lid together** · [STEP](vaseline_container.step) · [Parametric CadQuery source in mm](vaseline_container.py).
+- **Separate prints** · [Base STEP](base.step) · [Lid STEP](lid.step). The orientations match the combined layout.
 - `vaseline_container_assembled.step`: closed inspection pose only.
 - `renders/`: final print and assembled views.
 - `verify_and_export.py`: shared-command evaluation entry point for exports and mechanical geometry checks.
@@ -45,8 +45,8 @@ Status reviewed 2026-09-12.
 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
-| Test piece(s) | N/A | None; `vaseline_container.stl` is the full-pair trial | No separate thread coupon was used or needed. |
-| Final printable object(s) | Yes | `vaseline_container.stl` (base and lid) | User report recorded 2026-09-12: the full pair was printed and was good. Print date, material, printer and profile are unknown. |
+| Test piece(s) | N/A | None; `vaseline_container.step` is the full-pair trial | No separate thread coupon was used or needed. |
+| Final printable object(s) | Yes | `vaseline_container.step` (base and lid) | User report recorded 2026-09-12: the full pair was printed and was good. Exact file used, print date, material, printer and profile are unknown. |
 
 Optional [assembly inspection/checks](assembly_checks.py) reuse the original jar
 pair and print placement, reporting named helical-withdrawal and axial-retention

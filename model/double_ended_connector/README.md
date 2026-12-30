@@ -29,7 +29,7 @@ Compare the same position with the sleeve retracted.
 [**Exploded view**](renders/d/d_barrel_gate_inspections/assembly.png) ·
 [**Lock section**](renders/d/d_barrel_gate_inspections/section.png)
 
-**Threaded sleeve trial (D)** · [STEP](d_barrel_gate.step) · [STL](d_barrel_gate.stl) ·
+**Threaded sleeve trial (D)** · [STEP](d_barrel_gate.step) ·
 [Python entry point](d_barrel_gate.py). Read the [assembly and print instructions](notes/d_model.md).
 The layout has eight separate parts. Printing the assembled model shown
 above would fuse them together. Print as supplied in PLA or PETG with a
@@ -100,7 +100,7 @@ material. Gray indicates existing attachments, not supplied parts.
 
 | Item | Print status | Artifact(s) | Remaining work |
 | --- | --- | --- | --- |
-| D complete prototype | Unknown | `d_barrel_gate.step`, `d_barrel_gate.stl` | Thread fit, assembly by hand, opening effort, shaking, wear and pull remain physical tests. |
+| D complete prototype | Unknown | `d_barrel_gate.step` | Thread fit, assembly by hand, opening effort, shaking, wear and pull remain physical tests. |
 | E / F | N/A | SVG concepts retained | Next sequential CAD increments, not printable yet. |
 | Final rated connector | N/A | None | Experimental mechanism comparison only. |
 

@@ -1,7 +1,7 @@
 """Whole-pair intent checks for T skin variants; no physical promotion."""
 import json
 from pathlib import Path
-from execution.identity import digest
+from execution.print_mesh import artifact_digest as digest
 from checks import contained, no_overlap
 import t_skin_design as d
 

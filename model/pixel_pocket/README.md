@@ -27,13 +27,13 @@ and [seating a flat accessory](https://arthow4n.github.io/vibe-modelling-3d/revi
 **The trial and case are unprinted.** Start with plates 1 and 2,
 about 55 minutes together on a QIDI Q2C. Print one of each.
 
-1. **PETG swivel** · [STEP](swivel.step) · [STL](swivel.stl) ·
+1. **PETG swivel** · [STEP](swivel.step) ·
    [Bed](swivel.py) · [Joint](pivot.py). Carrier, ring, plate and support.
    Orca estimate 15.57 g, 30 min.
-2. **PETG trial** · [STEP](trial.step) · [STL](trial.stl) ·
+2. **PETG trial** · [STEP](trial.step) ·
    [Bed](trial.py) · [Seat](cover.py). Rigid frame and shield.
    Orca estimate 13.89 g, 25 min.
-3. **TPU 95A case** · [STEP](case.step) · [STL](case.stl) ·
+3. **TPU 95A case** · [STEP](case.step) ·
    [Bed](case.py) · [Shell](cover.py). Flexible case, camera trim
    and shield. CAD only.
 

@@ -13,8 +13,8 @@ This remix of [seanbeaton’s holder](#reference-attribution) is licensed
 
 ## Files and use
 
-- **One-piece holder** · [STEP](../macbook_charger_holder.step) · [STL](../macbook_charger_holder.stl) · [Source](../macbook_charger_holder.py). The design calls for PETG. Print the ring flat as supplied.
-- **Optional connector test** · [STEP](../cradle_test.step) · [STL](../cradle_test.stl) · [Source](../cradle_test.py).
+- **One-piece holder** · [STEP](../macbook_charger_holder.step) · [Source](../macbook_charger_holder.py). The design calls for PETG. Print the ring flat as supplied.
+- **Optional connector test** · [STEP](../cradle_test.step) · [Source](../cradle_test.py).
 - [Regenerate and check the exports](../export_and_check.py) · [Full views and test piece](../renders/). The standalone Python source builds one solid without importing downloaded geometry. It measures 85 × 42.84 × 24.98 mm and occupies about 6.14 cm³. Both layouts start at Z=0.
 
 Slide the band onto the charger. Orient the cradle on a
@@ -37,8 +37,8 @@ Status reviewed 2026-09-12.
 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
-| Test piece(s) | No | `cradle_test.stl` | The optional connector coupon was not printed; the direct full-holder print was good. |
-| Final printable object(s) | Yes | `macbook_charger_holder.stl` | User report recorded 2026-09-12: the full-holder print was good. Print date, material, printer and profile are unknown. |
+| Test piece(s) | No | `cradle_test.step` | The optional connector coupon was not printed; the direct full-holder print was good. |
+| Final printable object(s) | Yes | `macbook_charger_holder.step` | User report recorded 2026-09-12: the full-holder print was good. Print date, material, printer and profile are unknown. |
 
 ## Dimensions and adjustments
 

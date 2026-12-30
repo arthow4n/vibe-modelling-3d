@@ -1,7 +1,7 @@
 """Research specimens compose CAD, elasticity evidence and physical unknowns."""
-import hashlib
 import json
 from pathlib import Path
+from execution.print_mesh import artifact_digest
 import xml.etree.ElementTree as ET
 from product_verification import (Plan,Question as Q,UserRequirement,UserSource,Directive,
     DesignDecision,Hypothesis,CalculationInconclusive,assertion_check,protect_recorded_intent)
@@ -15,7 +15,7 @@ RECORD='notes/closure_research.md'
 
 def require_sources(records):
     for name,digest in records.items():
-        if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=digest:
+        if artifact_digest(ROOT/name)!=digest:
             raise CalculationInconclusive('Research evidence predates '+name)
 
 

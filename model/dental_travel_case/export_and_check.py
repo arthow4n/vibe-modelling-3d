@@ -1,9 +1,10 @@
-"""Explicit publication boundary; checks geometry before writing paired exports.
+"""Explicit publication boundary; checks geometry before writing print layouts.
 
 Run through evaluate_model.py. Building/importing the production modules never
-exports. STL settings match the shared evaluator absolute-deflection contract.
+exports. Keep the matching diagnostic mesh local for placement checks.
 """
 from pathlib import Path
+from evaluate_model import diagnostic_mesh
 import cadquery as cq
 from design import build
 from samples import samples
@@ -24,8 +25,6 @@ for name, part in layouts.items():
     shape = part.val() if isinstance(part, cq.Workplane) else part
     assert shape.isValid(), name
     cq.exporters.export(shape, str(root / (name + ".step")))
-    written = shape.exportStl(str(root / (name + ".stl")), tolerance=0.003,
-                    angularTolerance=0.5, relative=False)
-    assert written, (name, "STL conversion failed")
+    diagnostic_mesh(shape, root / (name + ".step"), __file__)
 cq.exporters.export(case["closed"], str(root / "dental_travel_case_assembled.step"))
 result = case["opened"]

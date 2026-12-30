@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 import cadquery as cq
-from execution.identity import digest
+from execution.print_mesh import artifact_digest as digest
 from checks import contained, no_overlap
 import design as f
 import support_design as d

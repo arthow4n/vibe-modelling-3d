@@ -72,6 +72,9 @@ def run_cad(request,pool,cancelled,deadline,isolated=False,progress=None):
     from .telemetry import child_environment
     managed=request['cad']
     output_paths=[item['path'] for item in managed['exports']]
+    mesh_record_path = managed.get("mesh_record")
+    if mesh_record_path:
+        output_paths.append(mesh_record_path)
     output_paths += [str(Path(managed['output_dir'])/f"{Path(request['source']).stem}_{view}.png") for view in managed['views']]
     inspection_folder = Path(managed['output_dir'])/(Path(request['source']).stem+'_inspections')
     if managed.get('inspect') or managed.get('inspection_specs'):
@@ -159,22 +162,24 @@ def run_cad(request,pool,cancelled,deadline,isolated=False,progress=None):
             with destinations([*output_paths, *remap.values()], cancelled, deadline):
                 if cancelled():
                     raise InterruptedError('CAD request cancelled waiting for publication')
-                validate_output_paths(remap.values(), [request['source'], *request['dependencies']])
+                validate_output_paths([*output_paths, *remap.values()], [request['source'], *request['dependencies']])
                 if cad_identity(request['source'],request['dependencies'],request['environment'])!=request['identity']:
                     raise RuntimeError('CAD inputs changed during execution; managed artifacts were not published')
+                from evaluate_model import atomic_bytes
                 for item in [*report.get('exports',[]), *report.get('views',[]),
                              report.get('review', {}), report.get('review_image', {})]:
                     if item.get('ok'):
                         staged=Path(item['path']);target=Path(remap[str(staged)]);target.parent.mkdir(parents=True,exist_ok=True)
-                        from evaluate_model import atomic_bytes
                         atomic_bytes(target,staged.read_bytes());item['path']=str(target)
+                if mesh_record_path and len(report.get("exports", [])) == 2 and all(e["ok"] for e in report["exports"]):
+                    from execution.print_mesh import mesh_record
+                    atomic_bytes(Path(mesh_record_path), json.dumps(mesh_record(report), indent=2).encode())
                 for item in inspection_outputs:
                     if not item.get('ok'):
                         continue
                     for field in ('path', 'svg_path'):
                         staged=Path(item[field]); target=Path(remap[str(staged)])
                         target.parent.mkdir(parents=True, exist_ok=True)
-                        from evaluate_model import atomic_bytes
                         atomic_bytes(target, staged.read_bytes()); item[field]=str(target)
             if persistent and report.get('ok'):
                 pool.put(key,process,connection,jobs+1);connection=None

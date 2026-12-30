@@ -1,6 +1,8 @@
 """Exploratory gap variants, with the dental and selected L20 recipe unchanged."""
 from pathlib import Path
-import json,hashlib
+from execution.print_mesh import artifact_digest
+from product_verification.mesh_migration import matches_source
+import json
 from product_verification import Plan,Question as Q,UserRequirement as U,UserSource as S,assertion_check
 from gap_comparison_design import variant_named
 ROOT=Path(__file__).resolve().parent
@@ -10,7 +12,7 @@ SOURCE=S('notes/gap_comparison.md#user-direction',
 
 def read(name,file):
     r=json.loads((ROOT/'notes/gap_comparison'/name/file).read_text())
-    for p,h in r['source_sha256'].items():assert hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h,p
+    for p,h in r['source_sha256'].items():assert matches_source(ROOT/p, h),p
     return r
 
 
@@ -23,7 +25,7 @@ def cad(name):
 
 def publication(name):
     r=read(name,'publication.json')
-    for p,h in r['artifacts'].items():assert hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h,p
+    for p,h in r['artifacts'].items():assert artifact_digest(ROOT/p)==h,p
     e=json.loads((ROOT/'notes/gap_comparison'/name/'native.json').read_text())
     assert e['ok'] and e['geometry']['valid'] and all(x['ok'] for x in e['exports']) and e['slice']['ok']
     assert e['reuse']['identity']==r['native_input_identity']

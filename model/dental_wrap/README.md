@@ -19,8 +19,8 @@ The trial and complete case are unprinted. **Make both plates** below.
 The band must stretch over two bumps and spring back. The two jobs
 together take about 39 g and 2 h 35 min by OrcaSlicer's estimate.
 
-1. Short shells in PETG, flat outer faces down · [STEP](belt_trial.step) · [STL](belt_trial.stl) · [Source](belt_trial.py)
-2. Band in TPU 95A, wide edge **down to print** · [STEP](belt.step) · [STL](belt.stl) · [Source](belt.py)
+1. Short shells in PETG, flat outer faces down · [STEP](belt_trial.step) · [Source](belt_trial.py)
+2. Band in TPU 95A, wide edge **down to print** · [STEP](belt.step) · [Source](belt.py)
 
 [Q2C settings for both plates](print.md). Turn the band wide edge **up to fit**.
 
@@ -49,10 +49,10 @@ If the halves meet flush and the band stays put and comes off by hand,
 reuse it. The complete case uses three plates including the band, about
 134 g and 5 h 43 min by OrcaSlicer's estimate.
 
-- **Both shells in PETG** · [STEP](dental_wrap.step) · [STL](dental_wrap.stl) · [Source](dental_wrap.py).
+- **Both shells in PETG** · [STEP](dental_wrap.step) · [Source](dental_wrap.py).
   The full length almost fills the Q2C bed. Use the [4 mm outer brim](print.md)
   and check the edges before printing. Pull at both ends of the empty case.
-- **Heel in TPU 95A** · [STEP](heel.step) · [STL](heel.stl) · [Source](heel.py).
+- **Heel in TPU 95A** · [STEP](heel.step) · [Source](heel.py).
   Check the handle, switch and toothpaste seal.
 - **Band in TPU 95A** · Use the [trial band](#try-the-band).
 

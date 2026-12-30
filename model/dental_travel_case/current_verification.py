@@ -2,6 +2,7 @@
 from functools import cache
 import json
 from pathlib import Path
+from execution.print_mesh import artifact_digest
 from product_verification import (UserRequirement as U, UserSource as S, Question as Q,
     Plan, Directive, Evidence, Status, assertion_check, protect_recorded_intent, protect_user_requirements, CalculationInconclusive)
 
@@ -102,15 +103,15 @@ def make_current_plan(variant, baseline):
             review=record.get('slice',{})
             assert record['ok'] and record['geometry']['valid'],name+' export/evaluation failed'
             assert review.get('ok'),name+' slice did not complete'
-            digest=hashlib.sha256((ROOT/f'{name}.stl').read_bytes()).hexdigest()
-            assert review['input_sha256']==digest,name+' receipt does not match delivered STL'
+            digest=artifact_digest(ROOT/f'{name}.stl')
+            assert review['input_sha256']==digest,name+' receipt does not match the sliced mesh'
             assert review['support_probe']['ok'] and not review['support_probe']['generated'],name+' automatic support probe needs review'
             assert not review['review_required'],name+' unresolved slicer notice'
             settings=review['effective_settings']
             assert settings['layer_height']=='0.2' and settings['nozzle_diameter']==['0.4'],name+' unexpected layer/nozzle setup'
             assert settings['filament_type']==['PETG'],name+' unexpected material'
     add('print.slice',[('print.supportfree','slice')],
-        'Matching delivered STL receipts accepted under named PETG profiles with no generated supports; physical print and GUI STEP import unqualified',
+        'Matching mesh receipts accepted under named PETG profiles with no generated supports; physical print and GUI STEP import unqualified',
         slice_receipts,'notes/slicer_review','slicer')
     for rid,criterion in (
         ('brush.fit','Actual brush fits without unintended button pressure'),('paste.fit','Actual desired tubes fit without unwanted squeeze'),

@@ -2,7 +2,7 @@
 
 <a id="faceted-tray-eight-narrower-patterns"></a>
 
-**For the tray the owner printed, use H Soft** ([STEP](variants/h_soft/h_soft.step) · [STL](variants/h_soft/h_soft.stl)).
+**For the tray the owner printed, use H Soft** ([STEP](variants/h_soft/h_soft.step)).
 It has a smooth interior 220 mm across and 34 mm deep, rounded corners
 and 12 shallow facets along each side. The owner reported that it works
 well. No other finish has a print report.
@@ -25,25 +25,25 @@ To compare finishes start with the sheet above. H and C isolate relief depth. C 
 
 | Version | Panels per side | Panel width × height, mm | Relief, mm | Visual intention | Files |
 | --- | --- | --- | --- | --- | --- |
-| A Airy | 8 | 20.5 × 27 | 2.4 | More open spacing | [STL](variants/a_airy/a_airy.stl) · [STEP](variants/a_airy/a_airy.step) · [Preview](variants/a_airy/iso.png) |
-| B Narrow | 10 | 16.4 × 27 | 2.4 | Gentle narrowing | [STL](variants/b_narrow/b_narrow.stl) · [STEP](variants/b_narrow/b_narrow.step) · [Preview](variants/b_narrow/iso.png) |
-| C Slender | 12 | 13.7 × 27 | 2.4 | Tall facets, root export | [STL](variants/c_slender/c_slender.stl) · [STEP](variants/c_slender/c_slender.step) · [Preview](variants/c_slender/iso.png) |
-| D Fine | 16 | 10.2 × 27 | 2.4 | Fine vertical rhythm | [STL](variants/d_fine/d_fine.stl) · [STEP](variants/d_fine/d_fine.step) · [Preview](variants/d_fine/iso.png) |
-| E Dense | 20 | 8.2 × 27 | 2.4 | Densest triangular texture | [STL](variants/e_dense/e_dense.stl) · [STEP](variants/e_dense/e_dense.step) · [Preview](variants/e_dense/iso.png) |
-| F Long Ridge | 12 | 13.7 × 27 | 2.4 | Long crystal-like ridges | [STL](variants/f_long_ridge/f_long_ridge.stl) · [STEP](variants/f_long_ridge/f_long_ridge.step) · [Preview](variants/f_long_ridge/iso.png) |
-| G Fine Ridge | 16 | 10.2 × 27 | 2.4 | Fine elongated ridges | [STL](variants/g_fine_ridge/g_fine_ridge.stl) · [STEP](variants/g_fine_ridge/g_fine_ridge.step) · [Preview](variants/g_fine_ridge/iso.png) |
-| H Soft | 12 | 13.7 × 27 | 1.2 | Shallower facets, printed | [STL](variants/h_soft/h_soft.stl) · [STEP](variants/h_soft/h_soft.step) · [Preview](variants/h_soft/iso.png) |
+| A Airy | 8 | 20.5 × 27 | 2.4 | More open spacing | [STEP](variants/a_airy/a_airy.step) · [Preview](variants/a_airy/iso.png) |
+| B Narrow | 10 | 16.4 × 27 | 2.4 | Gentle narrowing | [STEP](variants/b_narrow/b_narrow.step) · [Preview](variants/b_narrow/iso.png) |
+| C Slender | 12 | 13.7 × 27 | 2.4 | Tall facets, root export | [STEP](variants/c_slender/c_slender.step) · [Preview](variants/c_slender/iso.png) |
+| D Fine | 16 | 10.2 × 27 | 2.4 | Fine vertical rhythm | [STEP](variants/d_fine/d_fine.step) · [Preview](variants/d_fine/iso.png) |
+| E Dense | 20 | 8.2 × 27 | 2.4 | Densest triangular texture | [STEP](variants/e_dense/e_dense.step) · [Preview](variants/e_dense/iso.png) |
+| F Long Ridge | 12 | 13.7 × 27 | 2.4 | Long crystal-like ridges | [STEP](variants/f_long_ridge/f_long_ridge.step) · [Preview](variants/f_long_ridge/iso.png) |
+| G Fine Ridge | 16 | 10.2 × 27 | 2.4 | Fine elongated ridges | [STEP](variants/g_fine_ridge/g_fine_ridge.step) · [Preview](variants/g_fine_ridge/iso.png) |
+| H Soft | 12 | 13.7 × 27 | 1.2 | Shallower facets, printed | [STEP](variants/h_soft/h_soft.step) · [Preview](variants/h_soft/iso.png) |
 
 Every variant has its own small `.py` entry point beside its exports. They call the shared [parametric builder](faceted_storage_tray.py). `build_tray(wall_panels=..., facet_relief=..., ridge_fraction=...)` controls pattern density, depth and peak form. F/G extend the peak into a 12.15 mm vertical ridge; their side faces and triangular ends give the elongated appearance. All other options have point peaks. The ridges remain shallow surface relief.
 
-The root [STL](faceted_storage_tray.stl) and [STEP](faceted_storage_tray.step) are byte-identical copies of C. [Default preview](renders/print/shaded_preview.png) and [CAD edge view](renders/print/view_tray_isometric.png) show C. No mixed layouts or multi-tray print jobs are supplied.
+The root [STEP](faceted_storage_tray.step) is a byte-identical copy of C’s STEP. [Default preview](renders/print/shaded_preview.png) and [CAD edge view](renders/print/view_tray_isometric.png) show C. No mixed layouts or multi-tray print jobs are supplied.
 
 ## Shared dimensions and print plan
 
 - Interior: **220 × 220 mm between straight walls**, 28 mm corner radius, 34 mm depth. Rounded corners reduce corner clearance; the 4 mm floor blend reduces the flat central floor span to 212 mm.
 - Overall: **238 × 238 × 38 mm** for A–E/H and default C. F/G are **240.05 × 240.05 × 38 mm** because their extended ridges reach farther outward.
 - Floor 4 mm; straight rim wall 4 mm before rounding; minimum nominal corner chord thickness approximately 2.91 mm. Rim fillet 0.8 mm, underside chamfer 0.6 mm, upper border 2 mm.
-- One solid each, millimetres, XY centred at zero, underside at Z=0. Matching STEP/STL print placement. No assembly.
+- One solid each, millimetres, XY centred at zero, underside at Z=0. No assembly.
 
 Print open side up, flat underside down. Reference assumptions: PLA, 0.4 mm nozzle, 0.2 mm layers, four perimeters, five top/bottom layers, 20% gyroid infill, no supports/skirt/brim. Use your machine's own material profile; reference inspection G-code is not a printer job. All eight full trays passed the original 250 × 250 × 250 mm review limit; the repository's current Qidi Q2C default is 270 × 270 × 256 mm. Recheck any generated brim against the selected printer profile.
 
@@ -57,14 +57,14 @@ Print flat underside down, exactly as supplied, with the same material, layer he
 
 | Version | Print files | Views | Reference PLA / time |
 | --- | --- | --- | --- |
-| A Airy | [STL](test_pieces/a_airy/a_airy_coupon.stl) · [STEP](test_pieces/a_airy/a_airy_coupon.step) · [source](test_pieces/a_airy/a_airy_coupon.py) | [exterior](test_pieces/a_airy/renders/a_airy_coupon_isometric_back.png) · [interior](test_pieces/a_airy/renders/a_airy_coupon_isometric.png) | 15.26 g / 1h 14m |
-| B Narrow | [STL](test_pieces/b_narrow/b_narrow_coupon.stl) · [STEP](test_pieces/b_narrow/b_narrow_coupon.step) · [source](test_pieces/b_narrow/b_narrow_coupon.py) | [exterior](test_pieces/b_narrow/renders/b_narrow_coupon_isometric_back.png) · [interior](test_pieces/b_narrow/renders/b_narrow_coupon_isometric.png) | 15.32 g / 1h 15m |
-| C Slender / root default | [STL](test_pieces/c_slender/c_slender_coupon.stl) · [STEP](test_pieces/c_slender/c_slender_coupon.step) · [source](test_pieces/c_slender/c_slender_coupon.py) | [exterior](test_pieces/c_slender/renders/c_slender_coupon_isometric_back.png) · [interior](test_pieces/c_slender/renders/c_slender_coupon_isometric.png) | 15.31 g / 1h 15m |
-| D Fine | [STL](test_pieces/d_fine/d_fine_coupon.stl) · [STEP](test_pieces/d_fine/d_fine_coupon.step) · [source](test_pieces/d_fine/d_fine_coupon.py) | [exterior](test_pieces/d_fine/renders/d_fine_coupon_isometric_back.png) · [interior](test_pieces/d_fine/renders/d_fine_coupon_isometric.png) | 15.37 g / 1h 15m |
-| E Dense | [STL](test_pieces/e_dense/e_dense_coupon.stl) · [STEP](test_pieces/e_dense/e_dense_coupon.step) · [source](test_pieces/e_dense/e_dense_coupon.py) | [exterior](test_pieces/e_dense/renders/e_dense_coupon_isometric_back.png) · [interior](test_pieces/e_dense/renders/e_dense_coupon_isometric.png) | 15.31 g / 1h 15m |
-| F Long Ridge | [STL](test_pieces/f_long_ridge/f_long_ridge_coupon.stl) · [STEP](test_pieces/f_long_ridge/f_long_ridge_coupon.step) · [source](test_pieces/f_long_ridge/f_long_ridge_coupon.py) | [exterior](test_pieces/f_long_ridge/renders/f_long_ridge_coupon_isometric_back.png) · [interior](test_pieces/f_long_ridge/renders/f_long_ridge_coupon_isometric.png) | 15.38 g / 1h 15m |
-| G Fine Ridge | [STL](test_pieces/g_fine_ridge/g_fine_ridge_coupon.stl) · [STEP](test_pieces/g_fine_ridge/g_fine_ridge_coupon.step) · [source](test_pieces/g_fine_ridge/g_fine_ridge_coupon.py) | [exterior](test_pieces/g_fine_ridge/renders/g_fine_ridge_coupon_isometric_back.png) · [interior](test_pieces/g_fine_ridge/renders/g_fine_ridge_coupon_isometric.png) | 15.45 g / 1h 16m |
-| H Soft | [STL](test_pieces/h_soft/h_soft_coupon.stl) · [STEP](test_pieces/h_soft/h_soft_coupon.step) · [source](test_pieces/h_soft/h_soft_coupon.py) | [exterior](test_pieces/h_soft/renders/h_soft_coupon_isometric_back.png) · [interior](test_pieces/h_soft/renders/h_soft_coupon_isometric.png) | 15.05 g / 1h 13m |
+| A Airy | [STEP](test_pieces/a_airy/a_airy_coupon.step) · [source](test_pieces/a_airy/a_airy_coupon.py) | [exterior](test_pieces/a_airy/renders/a_airy_coupon_isometric_back.png) · [interior](test_pieces/a_airy/renders/a_airy_coupon_isometric.png) | 15.26 g / 1h 14m |
+| B Narrow | [STEP](test_pieces/b_narrow/b_narrow_coupon.step) · [source](test_pieces/b_narrow/b_narrow_coupon.py) | [exterior](test_pieces/b_narrow/renders/b_narrow_coupon_isometric_back.png) · [interior](test_pieces/b_narrow/renders/b_narrow_coupon_isometric.png) | 15.32 g / 1h 15m |
+| C Slender / root default | [STEP](test_pieces/c_slender/c_slender_coupon.step) · [source](test_pieces/c_slender/c_slender_coupon.py) | [exterior](test_pieces/c_slender/renders/c_slender_coupon_isometric_back.png) · [interior](test_pieces/c_slender/renders/c_slender_coupon_isometric.png) | 15.31 g / 1h 15m |
+| D Fine | [STEP](test_pieces/d_fine/d_fine_coupon.step) · [source](test_pieces/d_fine/d_fine_coupon.py) | [exterior](test_pieces/d_fine/renders/d_fine_coupon_isometric_back.png) · [interior](test_pieces/d_fine/renders/d_fine_coupon_isometric.png) | 15.37 g / 1h 15m |
+| E Dense | [STEP](test_pieces/e_dense/e_dense_coupon.step) · [source](test_pieces/e_dense/e_dense_coupon.py) | [exterior](test_pieces/e_dense/renders/e_dense_coupon_isometric_back.png) · [interior](test_pieces/e_dense/renders/e_dense_coupon_isometric.png) | 15.31 g / 1h 15m |
+| F Long Ridge | [STEP](test_pieces/f_long_ridge/f_long_ridge_coupon.step) · [source](test_pieces/f_long_ridge/f_long_ridge_coupon.py) | [exterior](test_pieces/f_long_ridge/renders/f_long_ridge_coupon_isometric_back.png) · [interior](test_pieces/f_long_ridge/renders/f_long_ridge_coupon_isometric.png) | 15.38 g / 1h 15m |
+| G Fine Ridge | [STEP](test_pieces/g_fine_ridge/g_fine_ridge_coupon.step) · [source](test_pieces/g_fine_ridge/g_fine_ridge_coupon.py) | [exterior](test_pieces/g_fine_ridge/renders/g_fine_ridge_coupon_isometric_back.png) · [interior](test_pieces/g_fine_ridge/renders/g_fine_ridge_coupon_isometric.png) | 15.45 g / 1h 16m |
+| H Soft | [STEP](test_pieces/h_soft/h_soft_coupon.step) · [source](test_pieces/h_soft/h_soft_coupon.py) | [exterior](test_pieces/h_soft/renders/h_soft_coupon_isometric_back.png) · [interior](test_pieces/h_soft/renders/h_soft_coupon_isometric.png) | 15.05 g / 1h 13m |
 
 ## Verification and reproducibility
 
@@ -78,7 +78,9 @@ For every alternative:
 - Final STEP symmetric-difference volume was 0.0 mm³ for 90° rotation and reflection across X=Y, under a 0.01 mm³ threshold. This checks matching corners, matching sides and diagonal mirror symmetry of the complete solid including fillets.
 - PrusaSlicer 2.9.6 generated fresh nonempty deposited toolpaths, zero supports, no notices and no repairs reported in the inspected logs. All deposited footprints fit the practical envelope: A–E around 6.001–243.999 mm, F/G 4.992–245.008 mm, H 6.010–243.990 mm on each centred axis; height 38 mm.
 
-One [reference profile](notes/review.ini) was used throughout. [Slice runner](notes/slice_exploration.py) records a separate command, hashes and report under each variant. Root C reuses C's export/slice evidence because its actual file hashes match. Estimates below are reference-profile results, not predictions for the user's machine.
+Each variant retains the original command, hashes and report for the same [PrusaSlicer reference profile](notes/review.ini). Root C shares C's evidence because the files matched exactly. The estimates below apply to that historical setup.
+
+The [variant runner](notes/slice_exploration.py) and [coupon runner](notes/slice_coupons.py) now send temporary copies of the [recorded inputs](../../execution/README.md#recover-an-earlier-slice-input) to the current Orca diagnostic profile. They leave the previous reports and STEP files in place. For a changed design, run `./evaluate_model.py model/faceted_storage_tray/variants/a_airy/a_airy.py --mesh` with the affected entry point before the batch check. Use `--slice` to check just that one design.
 
 | Version | PLA estimate | Time estimate | Evidence |
 | --- | --- | --- | --- |
@@ -91,24 +93,24 @@ One [reference profile](notes/review.ini) was used throughout. [Slice runner](no
 | G Fine Ridge | 319.60 g | 1d 2h 12m 3s | [Geometry checks](variants/g_fine_ridge/checks.json) · [Slice](variants/g_fine_ridge/slice_review/summary.json) |
 | H Soft | 313.83 g | 1d 1h 26m 42s | [Geometry checks](variants/h_soft/checks.json) · [Slice](variants/h_soft/slice_review/summary.json) |
 
-The saved [comparison sheet](renders/print/comparison.png) uses the actual STL files with identical lighting and camera settings. Its historical renderer is at [compare.py](notes/preview_renderer/compare.py). The sheet and C's CAD edge view were inspected for proportion, continuity, cavity and rim; images do not establish physical finish.
+The saved [comparison sheet](renders/print/comparison.png) uses the [original meshes](../../execution/README.md#recover-an-earlier-slice-input) with identical lighting and camera settings. Its historical renderer is at [compare.py](notes/preview_renderer/compare.py). The sheet and C's CAD edge view were inspected for proportion, continuity, cavity and rim; images do not establish physical finish.
 
-The coupons were built and exported together through CadQuery MCP using [build_coupons.py](notes/build_coupons.py); [coupon_build.json](notes/coupon_build.json) and each coupon's `checks.json` record the configuration, final dimensions and source/builder hashes. Matching final views were generated from each source. [slice_coupons.py](notes/slice_coupons.py) then produced fresh PrusaSlicer 2.9.6 toolpaths for all eight with the same reference profile: zero supports, no notices or repairs, and approximately 15.05–15.45 g PLA. These are reference-profile results, not predictions for the user's printer.
+The coupons were built and exported together through CadQuery MCP using [build_coupons.py](notes/build_coupons.py); [coupon_build.json](notes/coupon_build.json) and each coupon's `checks.json` record the configuration, final dimensions and source/builder hashes. Matching final views were generated from each source. The original [coupon run](notes/slice_coupons.py) used PrusaSlicer 2.9.6 for all eight with the same reference profile and recorded zero supports, no notices or repairs, and approximately 15.05–15.45 g PLA. These are reference-profile results, not predictions for the user's printer.
 
 ## Physical print status
 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
-| Exterior test pieces (A–H) | Unknown | `test_pieces/*/*_coupon.stl`, matching STEP/source files | No user print report; compare 1:1 facet appearance and feel. Coupons do not establish full-tray flatness or stiffness. |
-| Default final printable object (C copy) | Unknown | `faceted_storage_tray.stl`, `faceted_storage_tray.step` | No user print report; same geometry as C below. |
-| A Airy — final printable object | Unknown | `a_airy.stl`, `a_airy.step` | No user print report; check appearance, feel, flatness and stiffness. |
-| B Narrow — final printable object | Unknown | `b_narrow.stl`, `b_narrow.step` | No user print report; check appearance, feel, flatness and stiffness. |
-| C Slender — final printable object | Unknown | `c_slender.stl`, `c_slender.step` | No user print report; check appearance, feel, flatness and stiffness. |
-| D Fine — final printable object | Unknown | `d_fine.stl`, `d_fine.step` | No user print report; check appearance, feel, flatness and stiffness. |
-| E Dense — final printable object | Unknown | `e_dense.stl`, `e_dense.step` | No user print report; check appearance, feel, flatness and stiffness. |
-| F Long Ridge — final printable object | Unknown | `f_long_ridge.stl`, `f_long_ridge.step` | No user print report; check appearance, feel, flatness and stiffness. |
-| G Fine Ridge — final printable object | Unknown | `g_fine_ridge.stl`, `g_fine_ridge.step` | No user print report; check appearance, feel, flatness and stiffness. |
-| H Soft — final printable object | Yes | `h_soft.stl`, `h_soft.step` | User printed the faceted square tray and reports that it works well. No further physical checks reported. |
+| Exterior test pieces (A–H) | Unknown | `test_pieces/*/*_coupon.step` and sources | No user print report; compare 1:1 facet appearance and feel. Coupons do not establish full-tray flatness or stiffness. |
+| Default final printable object (C copy) | Unknown | `faceted_storage_tray.step` | No user print report; same geometry as C below. |
+| A Airy — final printable object | Unknown | `a_airy.step` | No user print report; check appearance, feel, flatness and stiffness. |
+| B Narrow — final printable object | Unknown | `b_narrow.step` | No user print report; check appearance, feel, flatness and stiffness. |
+| C Slender — final printable object | Unknown | `c_slender.step` | No user print report; check appearance, feel, flatness and stiffness. |
+| D Fine — final printable object | Unknown | `d_fine.step` | No user print report; check appearance, feel, flatness and stiffness. |
+| E Dense — final printable object | Unknown | `e_dense.step` | No user print report; check appearance, feel, flatness and stiffness. |
+| F Long Ridge — final printable object | Unknown | `f_long_ridge.step` | No user print report; check appearance, feel, flatness and stiffness. |
+| G Fine Ridge — final printable object | Unknown | `g_fine_ridge.step` | No user print report; check appearance, feel, flatness and stiffness. |
+| H Soft — final printable object | Yes | `h_soft.step` | User printed the faceted square tray and reports that it works well. No further physical checks reported. |
 
 ## Attribution
 

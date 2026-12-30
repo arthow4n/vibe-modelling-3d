@@ -12,11 +12,11 @@ The owner printed this revision (R9) and reported that the edges felt
 less obvious when extended. Recovery force, fatigue life and safe
 extension remain unmeasured.
 
-**Short sample (R9)** · [STEP](coil_r9_corner_recess.step) · [STL](coil_r9_corner_recess.stl) · [Source](coil_r9_corner_recess.py).
+**Short sample (R9)** · [STEP](coil_r9_corner_recess.step) · [Source](coil_r9_corner_recess.py).
 Print horizontally with the flat faces on the bed as supplied. The cuts
 preserve the broad faces and the octagonal inside of the earlier coil (R8).
 
-For comparison in OrcaSlicer 2.4.2, use the [R8 STL](coil_r8_soft_octagon.stl).
+For comparison in OrcaSlicer 2.4.2, use the [archived R8 STL](https://github.com/arthow4n/vibe-modelling-3d/blob/65969f9f7aa9ecfcf3f6eff5bab9758cd2644275/model/tpu_coil_cord/coil_r8_soft_octagon.stl).
 Its [STEP](coil_r8_soft_octagon.step) gave a [mesh warning](notes/r8_retained.md#orca-import-comparison).
 [R5](coil_r5_octagonal.step) is the earlier printed reference. Avoid the
 rejected R6 shape and the circular R7 print that showed many defects.
@@ -94,22 +94,22 @@ measurements and support-probe interpretation are in [R9 decisions](notes/r9_dec
 
 | Item | Print status | Artifact(s) | Result or remaining checks |
 | --- | --- | --- | --- |
-| R1 sample | Yes | `tpu_coil_cord.step`, `tpu_coil_cord.stl` | Reasonable function; rough separation and weak recoil; preferred earlier control |
-| R2 sample | Yes | `coil_r2_horizontal.step`, `coil_r2_horizontal.stl` | Thickness, projecting frames and house-shaped outline rejected |
-| R3 sample | Partial | `coil_r3_round.step`, `coil_r3_round.stl` | Canceled after fusion and lifting |
-| R4 sample | Yes | `coil_r4_four_flats.step`, `coil_r4_four_flats.stl` | Idea can work; sticking and form/overhang issues remained; adhesion/recoil not explicitly reported |
-| R5 short sample | Yes | `coil_r5_octagonal.step`, `coil_r5_octagonal.stl` | Printed and okay; user reconfirms octagonal architecture works |
-| R6 short sample | No — rejected | `coil_r6_round_flats.step`, `coil_r6_round_flats.stl` | Visually rejected before print; isolated shaved patches misinterpreted the intended section |
-| R7 short sample | Yes — rejected | `coil_r7_flat_section.step`, `coil_r7_flat_section.stl` | Many print defects; circular direction discontinued; exact defects/settings/cause unknown |
-| R8 short sample | Unknown — retained | `coil_r8_soft_octagon.step`, `coil_r8_soft_octagon.stl` | User calls R8 okay/not bad and asks to keep it; remaining protruding vertices after extension motivate R9. Explicit R8 print confirmation absent |
-| R9 short sample | Yes — works okay | `coil_r9_corner_recess.step`, `coil_r9_corner_recess.stl` | User reports no particular problem and less obvious edges when extended; an improvement. Durability and recovery force remain unmeasured |
+| R1 sample | Yes | [Historical files and reimport warning](notes/r1_baseline.md) | Reasonable function; rough separation and weak recoil; preferred earlier control |
+| R2 sample | Yes | [Historical files and bed check](notes/r2_baseline.md) | Thickness, projecting frames and house-shaped outline rejected |
+| R3 sample | Partial | `coil_r3_round.step` | Canceled after fusion and lifting |
+| R4 sample | Yes | `coil_r4_four_flats.step` | Idea can work; sticking and form/overhang issues remained; adhesion/recoil not explicitly reported |
+| R5 short sample | Yes | `coil_r5_octagonal.step` | Printed and okay; user reconfirms octagonal architecture works |
+| R6 short sample | No — rejected | `coil_r6_round_flats.step` | Visually rejected before print; isolated shaved patches misinterpreted the intended section |
+| R7 short sample | Yes — rejected | `coil_r7_flat_section.step` | Many print defects; circular direction discontinued; exact defects/settings/cause unknown |
+| R8 short sample | Unknown — retained | `coil_r8_soft_octagon.step` | User calls R8 okay/not bad and asks to keep it; remaining protruding vertices after extension motivate R9. Explicit R8 print confirmation absent |
+| R9 short sample | Yes — works okay | `coil_r9_corner_recess.step` | User reports no particular problem and less obvious edges when extended; an improvement. Durability and recovery force remain unmeasured |
 | Final 70 mm object | N/A | None in this phase | Future work deferred |
 
 [Current R9 decisions](notes/r9_decisions.md) · [Development record](notes/development_record.md) ·
 [R8 retained control](notes/r8_retained.md) · historical [R1](notes/r1_baseline.md),
 [R2](notes/r2_baseline.md), [R3](notes/r3_baseline.md), [R4](notes/r4_baseline.md),
 [working R5](notes/r5_baseline.md), [rejected R6](notes/r6_rejected.md),
-[printed/rejected R7](notes/r7_rejected.md). Earlier model source and exports remain unchanged.
+[printed/rejected R7](notes/r7_rejected.md). Earlier source and STEP files are unchanged. [Recover the recorded slice inputs](../../execution/README.md#recover-an-earlier-slice-input).
 
 ## Attribution and reproduction
 

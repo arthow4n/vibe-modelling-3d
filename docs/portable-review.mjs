@@ -85,7 +85,11 @@ export const playback={
 }
 export function withUse(page,file){
   const name=file.split('/').pop().replace(/\.html$/,'')
-  if(!Object.hasOwn(playback,name)||page.includes('id="useTools"'))return page
+  if(!Object.hasOwn(playback,name))return page
+  // Keep the fingerprinted originals intact. Remove only the redundant
+  // download beside the STEP for that same job in the displayed copy.
+  page=page.replace(/(<a href="([^"]+)\.step"[^>]*>[^<]+<\/a>)\s*<a href="\2\.stl"[^>]*>STL(?: ↓)?<\/a>/g,'$1')
+  if(page.includes('id="useTools"'))return page
   const script='<script type="module" src="../objects/'
   if(!page.includes(script)||!page.includes('class="guide"'))throw Error('Missing product controls for '+name)
   return page.replace("connect-src 'self';","connect-src 'self'; worker-src 'self'; media-src blob:;")

@@ -6,13 +6,14 @@ deposited strength. The native automatic-support report owns support presence.
 import hashlib
 import json
 from pathlib import Path
+from execution.print_mesh import artifact_bytes
 from physical_analysis.manufacturing import orca_linear_paths
 
 root = Path(__file__).parent
 report = json.loads((root/'notes/archive_r1_support_review.json').read_text())
 slice_report = report['slice']
 model = root/'archive_r1_base_15.stl'
-assert hashlib.sha256(model.read_bytes()).hexdigest()==slice_report['input_sha256']
+assert hashlib.sha256(artifact_bytes(model)).hexdigest()==slice_report['input_sha256']
 run = Path(slice_report['kept_run_directory'])
 path = run/'support_probe/plate_1.gcode'
 groups = {}

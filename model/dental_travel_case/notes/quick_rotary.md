@@ -9,7 +9,7 @@ and settings were not supplied. The trial is identified by context.
 **Historical trial.** The [covered lock later broke](matte_rotary.md).
 The [current upright case](../../dental_cup/README.md) uses a push button.
 
-Historical print files: [shells + spring wheel STEP](../rotary_quick_test.step) · [STL](../rotary_quick_test.stl) · [Python](../rotary_quick_test.py). Add the unchanged [custom screw + printed nut STEP](../rotary_printed_fasteners.step) / [STL](../rotary_printed_fasteners.stl). Five printed parts total; no metal hardware. The body has rounded corner stops. Only the body changed from the earlier quick trial. [Body-only STEP](../rotary_quick_body.step) / [STL](../rotary_quick_body.stl) / [Python](../rotary_quick_body.py). The cap, wheel and fasteners are unchanged. **Do not print the older hollow M6 screw or repeat the larger 70 mm sample for this trial.**
+Historical print files: [shells + spring wheel STEP](../rotary_quick_test.step) · [Python](../rotary_quick_test.py). Add the unchanged [custom screw + printed nut STEP](../rotary_printed_fasteners.step). Five printed parts total; no metal hardware. The body has rounded corner stops. Only the body changed from the earlier quick trial. [Body-only STEP](../rotary_quick_body.step) / [Python](../rotary_quick_body.py). The cap, wheel and fasteners are unchanged. **Do not print the older hollow M6 screw or repeat the larger 70 mm sample for this trial.**
 
 The sample is **50 mm closed**, reduced from 70 mm, with **50 × 30 mm rounded rectangular holes through both end panels**. The continuous end frames give fingers a place to pull; the hole edges have 0.4 mm chamfers. The body is 42 mm high and cap 23 mm in their separate print placements. The plan outline remains 75.8 × 52.8 mm.
 

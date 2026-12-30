@@ -21,9 +21,9 @@ actual effort, wet grip and retention in a bag untested. Try the empty shells
 before making the lining. The complete kit uses plates 2 and 3, about 197 g
 and 12 hours by the slicer estimate. Use one colour per plate.
 
-1. Grip samples in TPU 95A · [STEP](seat_trial.step) · [STL](seat_trial.stl) · 13 g, 1 h 52 min
-2. Cup and hood in PETG · [STEP](dental_cup.step) · [STL](dental_cup.stl) · 141 g, 3 h 56 min
-3. Insert and pad in TPU 95A · [STEP](cushions.step) · [STL](cushions.stl) · 56 g, 8 h 05 min
+1. Grip samples in TPU 95A · [STEP](seat_trial.step) · 13 g, 1 h 52 min
+2. Cup and hood in PETG · [STEP](dental_cup.step) · 141 g, 3 h 56 min
+3. Insert and pad in TPU 95A · [STEP](cushions.step) · 56 g, 8 h 05 min
 
 [Print settings and checks](print.md#print-settings-and-actual-paths) · [Install and clean](print.md#install-remove-and-dry) · [Force and retention](release.md) · [Files and hashes](beds.json)
 
@@ -94,7 +94,7 @@ harder pickup.
   check and pulled apart by hand. The new [release and retention study](release.md)
   includes bending, early pull and the backstop.
 - The [four solids](review.py) total about 165 cm³. The prior [covered
-  case](../dental_travel_case/rotary_covered_case.stl) and [uniform liner](../dental_travel_case_liner/rotary_l20_uniform_liner.stl)
+  case](https://github.com/arthow4n/vibe-modelling-3d/blob/65969f9f7aa9ecfcf3f6eff5bab9758cd2644275/model/dental_travel_case/rotary_covered_case.stl) and [uniform liner](https://github.com/arthow4n/vibe-modelling-3d/blob/65969f9f7aa9ecfcf3f6eff5bab9758cd2644275/model/dental_travel_case_liner/rotary_l20_uniform_liner.stl)
   alone total about 265 cm³ by mesh volume. This saves material by
   concentrating the soft lining at the boot and end. The sides of the tube
   have less cushioning. Neither figure is a scale reading.

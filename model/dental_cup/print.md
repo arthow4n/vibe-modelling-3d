@@ -19,11 +19,11 @@ The trial uses about 7% of the filament for the kit.
 Start with job 1. [Check both fits](#which-result-changes-the-decision)
 before making the full kit. Estimates are from OrcaSlicer 2.4.2 on a QIDI Q2C.
 
-1. **Trial grips in TPU 95A** · [STEP](seat_trial.step) · [STL](seat_trial.stl)
+1. **Trial grips in TPU 95A** · [STEP](seat_trial.step)
    · [Contact sections](seat_trial.py). Both samples together take 13.21 g and 1 h 52 min.
-2. **Cup and hood in PETG** · [STEP](dental_cup.step) · [STL](dental_cup.stl)
+2. **Cup and hood in PETG** · [STEP](dental_cup.step)
    · [Layout](dental_cup.py) · [Shells](cup.py). Allow 141.23 g and 3 h 56 min.
-3. **Insert and end pad in TPU 95A** · [STEP](cushions.step) · [STL](cushions.stl)
+3. **Insert and end pad in TPU 95A** · [STEP](cushions.step)
    · [Layout](cushions.py) · [Lining](boot.py). Allow 55.77 g and 8 h 05 min.
 
 The full kit uses **jobs 2 and 3**, about 197 g and 12 h 01 min in total.
@@ -133,7 +133,7 @@ A 3.2 mm round at the top of each window under the tube drew tree supports
 inside the stand. Reducing the radius at just the [peaks](notes/arch.svg)
 to 1.05 mm removed the support request. Check for sag there.
 These are centreline and nominal width reconstructions. The red contour
-in a section is the delivered STL. Bonding, sag, local swelling and real
+in a section is the archived slice mesh. Bonding, sag, local swelling and real
 surface texture remain open.
 
 ## What was checked
@@ -152,7 +152,7 @@ linear 0.003 mm and angular 0.50 with splitting off. The saved meshes
 retained paired edges and all 15 air spaces. The largest differences
 from STEP for a single surface were 0.0021 mm and 0.062% by volume.
 Other settings can give different triangles. If Orca reports a seam or
-tries to repair a piece, use the matching STL on a fresh plate.
+tries to repair a piece, use the [archived input](#reproduce-from-the-root) on a fresh plate.
 
 The [assembled beds](service.py) seat both ways. With assumed 140 g brush
 and 135 g tube at heights 98 and 148 mm, uniform 1.27 and 1.21 g/cm³ plastic
@@ -180,6 +180,7 @@ tube. With a turned seal the hard roof round can be closer.
 q=.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg
 t=model/tpu_damping_box/profiles
 d=model/dental_cup
+uv run --locked python -m execution.print_mesh "$d/dental_cup.step" "$d/seat_trial.step" "$d/cushions.step"
 ./evaluate_model.py --slice-existing "$d/dental_cup.stl" --isolated --slice-keep-run \
   --slice-placement center --slice-bed "High Temp Plate" \
   --slice-printer "$q/qidi-q2c-0.4-nozzle.json" --slice-process "$d/profiles/process.json" \
@@ -198,6 +199,6 @@ node "$d/packing.mjs"
 node "$d/hands.mjs"
 ```
 
-Re-exporting can change timestamps and file hashes. The actual delivered
-files are the ones in this directory. Use [matched sections](../../cad_inspection/sliced.py)
+Re-exporting can change timestamps and file hashes. The [paired archive](../../execution/README.md#recover-an-earlier-slice-input)
+retains the original slice inputs. Use [matched sections](../../cad_inspection/sliced.py)
 with the retained slice for a fresh revision.

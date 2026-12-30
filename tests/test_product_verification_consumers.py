@@ -30,7 +30,7 @@ def product(name):
 
 def fingerprints(name):
     root=ROOT/'model'/name
-    return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for ext in ('*.step','*.stl') for p in root.glob(ext)}
+    return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for ext in ('*.step', '*.stl', '.execution/*.stl', '.execution/*.mesh.json') for p in root.glob(ext)}
 
 
 def statuses(report,rid):

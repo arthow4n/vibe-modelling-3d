@@ -21,8 +21,8 @@ describes the skirt and nut-feed problems. Those issues are closed.
 
 | Part | Printable files | Selected slice estimate |
 | --- | --- | --- |
-| Hood | [STEP](circular_vent_enclosure.step) · [STL](circular_vent_enclosure.stl) · [Python](circular_vent_enclosure.py) | 170.08 g |
-| Clamp | [STEP](mounting_clamp.step) · [STL](mounting_clamp.stl) · [Python](mounting_clamp.py) | 32.90 g |
+| Hood | [STEP](circular_vent_enclosure.step) · [Python](circular_vent_enclosure.py) | 170.08 g |
+| Clamp | [STEP](mounting_clamp.step) · [Python](mounting_clamp.py) | 32.90 g |
 
 Combined: about **203 g PETG**, plus four screws and four nuts. The envelope remains
 **Ø213 × 85 mm** with a solid 2.4 mm front, 1.4 mm curved shell and 16.7 mm clamp
@@ -50,7 +50,7 @@ assembled joint load.
 [Actual M3 joint half-section, wall side upward](renders/assembled/joint_section_isometric.png) ·
 [Clamp room-facing nut-feed opening](renders/print/mounting_clamp_bottom.png).
 The inspection views include nominal metal hardware. Only the two printable
-STEP/STL pairs contain the PETG parts.
+STEP layouts contain the PETG parts.
 
 | Hardware | Quantity | Tool |
 | --- | --- | --- |
@@ -166,7 +166,7 @@ rating or guaranteed silencing result.
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
 | Test piece(s) | N/A | None | No separate sample designed |
-| Final printable object(s) | Yes — tried; rejected and discontinued | `circular_vent_enclosure.step/.stl`, `mounting_clamp.step/.stl` (current references; exact printed revision/part coverage unconfirmed) | Fit mismatch attributed to supplied measurements; louder with clamp removed. Earlier skirt gap and nut-feed print defect retained. No further work planned |
+| Final printable object(s) | Yes — tried; rejected and discontinued | `circular_vent_enclosure.step`, `mounting_clamp.step` (current references; exact printed revision/part coverage unconfirmed) | Fit mismatch attributed to supplied measurements; louder with clamp removed. Earlier skirt gap and nut-feed print defect retained. No further work planned |
 
 <a id="engineering-record-and-attribution"></a>
 <a id="parameters-and-engineering-record"></a>

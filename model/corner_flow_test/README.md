@@ -14,7 +14,7 @@ print report showing how the corners behave at high flow.
 
 ## Files and parameters
 
-- [CadQuery source](CornerFlowTest.py) · [STEP in mm](CornerFlowTest.step) · [Matching STL](CornerFlowTest.stl).
+- [CadQuery source](CornerFlowTest.py) · [STEP in mm](CornerFlowTest.step).
 - `CornerFlowTest.py` asserts its bounds, analytic edge types, radii and topology
   during every build.
 - `renders/print/` contains useful views of the final print orientation.
@@ -27,7 +27,7 @@ values that could reorder or intersect perimeter features.
 
 ## Printing
 
-Import `CornerFlowTest.stl` into Orca Slicer without rotating it and use Orca's
+Import `CornerFlowTest.step` into Orca Slicer without rotating it and use Orca's
 maximum-volumetric-speed calibration in vase mode. Configure extrusion width,
 layer height, wall behavior, infill, top/bottom layers, speed, acceleration and
 the flow ramp in Orca Slicer. No such values are encoded in the geometry.
@@ -57,7 +57,7 @@ object is itself the calibration trial.
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
 | Test piece(s) | N/A | N/A | The full object is intentionally the test. |
-| Final printable object(s) | Unknown | `CornerFlowTest.stl` | No user print report; actual high-flow corner behavior remains to be observed with the target printer, filament and Orca profile. |
+| Final printable object(s) | Unknown | `CornerFlowTest.step` | No user print report; actual high-flow corner behavior remains to be observed with the target printer, filament and Orca profile. |
 
 ## Attribution
 

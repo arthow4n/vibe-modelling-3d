@@ -1,19 +1,20 @@
 """Evaluate with the shared CadQuery command to check actual exported STEP and STL files."""
 from pathlib import Path
+from execution.print_mesh import artifact_bytes
 from collections import Counter, defaultdict
 import hashlib
 import json
 import struct
 import cadquery as cq
 
-ROOT=Path('/home/hevar/git/vibe-modelling-3d/model/sunglasses_case')
+ROOT = Path(__file__).resolve().parent
 checks={}
 for name in ('A_twin_hinge_loop_1p8','B_twin_hinge_loop_2p6','C_located_loop_2p6'):
     step=cq.importers.importStep(str(ROOT/(name+'.step')))
     solids=step.solids().vals()
     assert len(solids)==2 and all(s.isValid() for s in solids)
     assert all(abs(s.BoundingBox().zmin)<0.001 for s in solids)
-    raw=(ROOT/(name+'.stl')).read_bytes()
+    raw=artifact_bytes(ROOT/(name+'.stl'))
     count=struct.unpack_from('<I',raw,80)[0]
     assert len(raw)==84+50*count
     edges=Counter(); owners=defaultdict(list); points=[]; parent=list(range(count))
