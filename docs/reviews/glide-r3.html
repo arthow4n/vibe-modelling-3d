@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; media-src blob:; img-src 'self' data:">
+<link rel="icon" href="../workshop.svg">
+<title>Glide R3 · Removable case for Pixel 11 Pro XL</title>
+<meta name="description" content="Take out the dummy, inspect the unbacked swivel and refit the screen rim. Try the small PETG corner first.">
+<link rel="stylesheet" href="../objects/product.css">
+<link rel="stylesheet" href="../objects/use.css">
+<script type="module" src="../objects/glide-r3-ui.mjs"></script>
+<style>
+:root{--accent:#116561;--ink:#172e35;--sub:#40565a;--panel:#edf2ee;--warm:#a2364c}
+header{padding-block:15px}
+.intro h1{margin-block:5px 12px}
+.guide nav{margin:12px 0}
+#ticks,.actions{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#ticks button{padding:7px;min-height:37px;flex:auto}
+.actions{justify-content:space-between;margin:9px 0}
+.actions label{font-size:.92em;cursor:pointer}
+#sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;background:var(--panel);padding:11px 12px;border-radius:12px;margin:14px auto}
+#sections svg{display:block;width:100%;height:145px;fill-rule:evenodd}
+#sections figcaption{font-size:.83rem;font-weight:650;text-align:center;padding:0}
+#sections p{font-size:.85rem;color:var(--sub);grid-column:1/-1}
+#sections b:first-child{color:#934310}
+#sections b:last-child{color:#8e3569}
+.guide-links{gap:10px 18px;font-size:.95rem;margin:12px 0}
+#examples{margin-block:42px}
+#examples .sequence{margin:18px 0}
+#examples figure img{width:100%;display:block;aspect-ratio:auto}
+#examples figcaption{padding:12px 16px 18px;text-align:left;font-weight:450}
+#print{margin-bottom:36px}
+#print p,#examples p{margin-block:10px;max-width:76ch}
+#jobs{display:flex;flex-wrap:wrap;gap:8px;margin-block:16px}
+#jobs a{color:white;background:var(--accent);border-radius:8px;padding:10px 14px;font-weight:625}
+#jobs a:hover{background:#274c53}
+@media(max-width:850px){
+  .guide nav{margin-block:0 10px}
+  .guide nav a{min-height:40px}
+  .intro h1{font-size:2rem}
+  .tools{bottom:auto;top:8px}
+  .status{font-size:.73rem}
+  .intro p{font-size:.95rem;margin-bottom:12px}
+  #useTools{margin:0 0 9px}
+}
+@media(max-width:620px){
+  #examples .sequence{grid-template-columns:1fr;gap:12px}
+  #examples figure{display:grid;grid-template-columns:45% 1fr;align-items:center}
+  #examples figcaption{padding:12px;font-size:.9rem;overflow-wrap:anywhere}
+  #sections svg{height:115px}
+}
+@media(min-width:851px) and (max-width:1220px){
+  #useTools{margin-top:14px}
+}
+@media(max-width:470px),(min-width:851px) and (max-width:1220px){
+  #useTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #useTools #reviewVideo{margin-left:0}
+}
+@media(max-width:370px){
+  header{font-size:.8rem;gap:4px;padding-block:10px}
+  header a{white-space:nowrap}
+  .status{font-size:.68rem;letter-spacing:0;padding:4px 6px;text-align:center;text-wrap:balance}
+  .guide nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="../#pixel_three">← Workshop</a>
+  <span class="status">Unprinted · Dummy only</span>
+  <a href="#print">STEP files</a>
+</header>
+<main>
+<section class="product" aria-label="Inspect the removable Glide case">
+  <div class="intro">
+    <small>Pixel 11 Pro XL · Fold-flat grip</small>
+    <h1>Glide R3</h1>
+    <p>Undo four screws to lift the rim and take out the dummy. Six short screws keep the back together. The ring still slides, swivels and folds flat.</p>
+  </div>
+  <div class="stage">
+    <div class="scene">
+      <canvas hidden tabindex="0" aria-label="Turn the model with the arrow keys or by dragging."></canvas>
+      <img id="poster" alt="The rim and dummy set aside with the hinge still in the empty back" src="../images/three/glide-r3.webp">
+      <div id="pin" hidden></div>
+      <div class="tools" id="tools" hidden>
+        <button id="minus" aria-label="Zoom out">−</button>
+        <button id="plus" aria-label="Zoom in">+</button>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+    <div class="under">
+      <span id="hint">Glide R3 · Empty back</span>
+      <button id="share" hidden>Copy for chat</button>
+    </div>
+    <p id="message" role="status"></p>
+    <input hidden id="manual" readonly aria-label="View link for chat">
+  </div>
+  <div class="guide">
+    <div id="useTools">
+      <a data-assembly href="pixel-glide-r3-b673eb2b685d.html#play=all&amp;start=hoop">Play all · Case</a>
+      <a href="pixel-glide-r3-b673eb2b685d.html#play=all">Corner sample</a>
+    </div>
+    <nav aria-label="Case removal and grip motion" hidden>
+      <a href="#remove">Remove</a><a href="#refit">Refit</a><a href="#lift">Lift</a>
+      <a href="#turn">Turn</a><a href="#close">Fold</a><a href="#mount">Disc</a>
+    </nav>
+    <div id="controls" hidden>
+      <label for="move"><span id="action">Take apart</span><output id="position" for="move"></output></label>
+      <input type="range" id="move" min="0" max="500" step="1" value="500">
+      <div id="ticks"></div>
+      <div class="actions">
+        <button id="detail" aria-pressed="false">Corner close-up</button>
+        <label><input type="checkbox" id="colour"> One colour</label>
+      </div>
+      <p id="cue"></p>
+      <div id="sections">
+        <figure>
+          <figcaption id="cornerTitle">Long screw · Rim on</figcaption>
+          <svg id="corner" viewBox="-8 -10.6 14 16.4" role="img" aria-label="Section along the corner slot and its shield tab"></svg>
+        </figure>
+        <figure>
+          <figcaption>Short screw · Stays in</figcaption>
+          <svg id="post" viewBox="-6.9 -10.6 14 16.4" role="img" aria-label="Section through the fixed rear screw and square nut"></svg>
+        </figure>
+        <p>Camera corner cuts follow the tray, screen side up. <b>Gold screws</b> enter <b>purple nuts</b>. Threads are simplified.</p>
+      </div>
+    </div>
+    <div class="guide-links">
+      <a href="pixel-glide-r3-b673eb2b685d.html#view=coupon-trap-tr&amp;sample=15">Inspect step</a>
+      <a href="#examples">What stays together</a>
+      <a href="glide-r2.html#fit">R2 pin keeper</a>
+    </div>
+    <p class="note">Prescribed movement with hands, tools and supports omitted. Real fit, effort and strength are unknown. Keep phones out.</p>
+  </div>
+</section>
+<section id="examples">
+  <h2>What stays together</h2>
+  <p>The camera surround and four small tabs are part of the green shield. Each tab blocks a square nut from sliding back to its entry. Turning or lifting the ring cannot reach a screw head. Check the screws for loosening after each trial.</p>
+  <div class="sequence">
+    <figure><a href="pixel-glide-r3-b673eb2b685d.html#play=all"><img src="../images/three/r3-corner.webp" alt="One corner showing the long and short screws on opposite sides"></a><figcaption><b>Try one corner.</b> Slide the nut under the ledge. Fit the shield and the short screw before adding the rim.</figcaption></figure>
+    <figure><a href="#remove&amp;at=400"><img src="../images/three/r3-inside.webp" alt="The back viewed from inside with the dummy removed"></a><figcaption><b>Take the dummy out.</b> Leave all six rear screws in place. Check the shield, corner nuts and separate rest over padding.</figcaption></figure>
+    <figure><a href="#lift&amp;at=17&amp;detail=1"><img src="../images/three/r3-lift.webp" alt="Raised loop with the red axle keeper and fixed rest"></a><figcaption><b>Check the ring.</b> From USB, slide low and lift. The pin travels 3.6 mm. Turn the ring back towards USB to fold it flat.</figcaption></figure>
+  </div>
+  <h3>Replacing the swivel</h3>
+  <p>Remove the dummy first. Support the back inside up, tape over the rear nuts and pinch both layers. Use a hand PH1 to undo the <a href="pixel-glide-r3-b673eb2b685d.html#view=back-br&amp;sample=22">six short rear screws</a>. Drag the assembly sliders backwards to see each release. Lift the <a href="pixel-glide-r3-b673eb2b685d.html#view=shield&amp;sample=24">shield</a> and collect all four loose corner nuts. Lift the rest out. Raise the hoop and push the <a href="pixel-glide-r3-b673eb2b685d.html#view=mount&amp;sample=41">whole swivel</a> through to the inside. Leave the keeper staked.</p>
+  <p><a href="glide-r2.html#walk">Why the steel pin needs two stops</a> · <a href="pixel-three.html#pickup&amp;v=glide&amp;path=pull">Earlier hand study</a>. The old hand study shows the rejected filament axle and the rounder original case.</p>
+</section>
+<section id="print">
+  <h2>Start with the corner sample</h2>
+  <p><strong>Use a dummy only.</strong> For one corner, have two M2 × 0.4 DIN 562 square nuts, 4 mm across and 1.2 mm thick. Use one each of the 3 mm and 10 mm DIN 7985 H pan screws and a hand PH1 screwdriver. Check the <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/README.md#glide-r3">hardware sizes and assembly instructions</a> first. The corner needs no glue, pin or heat.</p>
+  <div id="jobs">
+    <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/glide_r3_coupon.step">Corner · 2.54 g STEP</a>
+    <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/glide_r3_case.step">Case · 48.10 g STEP</a>
+    <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/glide_r3_full.step">Case and hinge · 57.02 g STEP</a>
+  </div>
+  <p>QIDI Q2C PETG estimates at 0.20 mm, four walls and solid fill. Allow about 13 minutes, 1 h 41 min or 2 h 01 min respectively. Keep the group centred and print by layer. <a href="../images/three/r3-bed.png">Compare the first layer</a> before starting. The checked slice leaves the nut and axle slots unsupported. Reject sagging roofs or tight channels.</p>
+  <p>Both case jobs need six short screws, four long screws and ten thin square nuts. Choose the four-piece case if you have a complete R2 swivel. The seven-piece set adds the printed hinge parts. Building that hinge also needs a smooth 2 × 40 mm solid 304 stainless pin and a controlled heat-staking tool. <a href="glide-r2.html#fit&amp;at=4">Form the keeper heads off the case</a> with the hoop flat.</p>
+  <p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/notes/glide_r3.md">Fit and slicer checks</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_three/README.md#glide-print-feedback--2026-12-30">Original print report</a></p>
+</section>
+</main>
+<footer><a href="../">← Workshop</a><a href="../objects/myosim-license.txt">MyoSim licence</a><a href="../objects/webxr-license.txt">WebXR licence</a></footer>
+</body>
+</html>

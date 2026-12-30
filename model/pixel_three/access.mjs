@@ -45,7 +45,8 @@ function bulk(kit){
 function bearing(kit){
   const {type}=kit
   const rotate=seats(kit)
-  const stats=gauges.map(g=>({g,all:[],fixed:[],heights:[],guard:crown(kit.fixed.guard,g)}))
+  const surrounds=kit.fixed.guard?[kit.fixed.guard]:[kit.fixed.shield,kit.fixed.shell]
+  const stats=gauges.map(g=>({g,all:[],fixed:[],heights:[],guard:Math.max(...surrounds.map(m=>crown(m,g)))}))
   for(let angle=0;angle<360;angle+=5){
     const fits=rotate(angle)
     for(const entry of stats){
@@ -146,7 +147,7 @@ function sight(kit){
   const clear=skin-centre(kit.type)[1]-radius
   assert(space>0&&clear>0)
   console.log('radius',mm(radius),'to rest foot',mm(space),'exposed',mm(clear),'camera crop',worst)
-  for(const k of ['guard',...(kit.fixed.rest?['rest']:[])]){
+  for(const k of [...(kit.fixed.guard?['guard']:['shell','shield']),...(kit.fixed.rest?['rest']:[])]){
     for(const lens of Object.values(lenses))assert(frame(kit.fixed[k],{...lens,z:2.5}).top===1)
   }
 }

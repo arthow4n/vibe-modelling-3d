@@ -13,9 +13,27 @@ export function withSteel(models,revision){
     faces:hub.faces.concat(keeper.faces.map(f=>f.map(i=>i+hub.points.length)))}
   return {...models,glide_hub:fixed,glide_ring:revision.ring,glide_axle:revision.axle}
 }
-if(process.argv.includes('--r2')){
-  if(process.argv.includes('--write'))throw Error('Keep the original hand paths. Use --verify for R2.')
+const retained=process.argv.includes('--r3')
+if(process.argv.includes('--r2')||retained){
+  if(process.argv.includes('--write'))throw Error('Keep the original hand paths. Use --verify for revised Glide parts.')
   Object.assign(meshes,withSteel(meshes,read('glide-r2.json')))
 }
-export const selected=process.argv.slice(2).filter(s=>s!=='--r2')
+export const selected=process.argv.slice(2).filter(s=>s!=='--r2'&&s!=='--r3')
 export const designs=Object.fromEntries(types.map(type=>[type,product(type,meshes,original)]))
+
+if(retained){
+  // Use the entire R3 case, including the fastener heads, for the old
+  // hand paths. The integral camera rim is already part of the shield.
+  const {shield,rest,...caseParts}=read('glide-r3.json')
+  const kit=designs.glide, {fixed}=kit
+  const shell={points:[],faces:[]}
+  for(const {points,faces} of Object.values(caseParts)){
+    const offset=shell.points.length
+    shell.faces.push(...faces.map(f=>f.map(i=>i+offset)))
+    shell.points.push(...points)
+  }
+  Object.assign(fixed,{shell,shield,rest})
+  kit.thumbAbduction=-.27
+  delete fixed.guard
+  kit.model=state=>['phone','shell','shield','rest',...Object.keys(kit.local)].map(k=>kit.item(k,state))
+}

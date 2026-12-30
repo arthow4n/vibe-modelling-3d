@@ -73,6 +73,10 @@ const args=process.argv.slice(2)
 const write=args.includes('--write')
 const file=new URL('../../docs/objects/three-reaches.json',import.meta.url)
 const saved=args.includes('--verify')?JSON.parse(fs.readFileSync(file)) : null
+const r3File=new URL('../../docs/objects/glide-r3-pull.json',import.meta.url)
+const recordR3=args.includes('--write-r3')
+if(recordR3)assert(args.includes('--r3')&&!saved&&!args.includes('--quick')&&!write)
+if(saved&&args.includes('--r3'))saved.glide.pull=JSON.parse(fs.readFileSync(r3File))
 if(saved)assert(!write&&!args.includes('--quick'),'verify the full-resolution replay without writing')
 const serial=data=>JSON.stringify(data,(key,x)=>typeof x==='number'?+x.toFixed(8):x)
 const picks=args.filter(k=>!k.startsWith('--'))
@@ -99,4 +103,19 @@ for(const type of picks.length?[picks[0]]:types){
 if(!process.exitCode&&write){
   assert(!args.includes('--quick')&&!picks.length,'write the entire checked set')
   fs.writeFileSync(file,serial(result)+'\n')
+}
+if(!process.exitCode&&recordR3){
+  const next=JSON.parse(serial(result.glide.pull))
+  const original=JSON.parse(fs.readFileSync(file)).glide.pull
+  for(const [i,p] of next.poses.entries()){
+    if(i<=69)continue
+    original.poses[i].thumb=p.thumb
+    if(i===80){
+      const thumb=p.pads.find(c=>c.finger==='thumb')
+      assert.equal(thumb.point[0],-40.30)
+      Object.assign(original.poses[i].pads.find(c=>c.finger==='thumb'),thumb)
+    }
+  }
+  assert.deepEqual(next,original,'Only the late thumb approach should change')
+  fs.writeFileSync(r3File,serial(next)+'\n')
 }

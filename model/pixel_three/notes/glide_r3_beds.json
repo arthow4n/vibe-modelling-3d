@@ -1,0 +1,468 @@
+{
+  "source_sha256": {
+    "retention.py": "ace839a620376712952dd8c809644240c3047f82d4ffd48e570ba18b1cb1746a",
+    "steel.py": "a34b9f25db4c4fd0acf09b34fc75004ee97203d3d640d96bf43972ed790fda67",
+    "hoops.py": "54f5b5e0e74aaa499fb5362e59166649a0bc54f7fddd8942f8a375e0dccf4ce7",
+    "beds.py": "052c1cc9f8aa0e91fe2b0a281a0145aeea80727f038d1204c76294ef4b6f1f72",
+    "casework.py": "58fc054e1512b1316b4c7ebc4186bd50d5578f4ebf530cf86613b556bc30c72c"
+  },
+  "settings": {
+    "printer_model": "Qidi Q2C",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+      "0.4"
+    ],
+    "printable_area": [
+      "0x0",
+      "270x0",
+      "270x270",
+      "0x270"
+    ],
+    "printable_height": "256",
+    "bed_exclude_area": [
+      "0x0",
+      "11x0",
+      "11x16",
+      "0x16"
+    ],
+    "filament_type": [
+      "PETG"
+    ],
+    "filament_settings_id": [
+      "Generic PETG @Qidi Q2C 0.4 nozzle"
+    ],
+    "nozzle_temperature": [
+      "250"
+    ],
+    "nozzle_temperature_initial_layer": [
+      "245"
+    ],
+    "hot_plate_temp": [
+      "80"
+    ],
+    "hot_plate_temp_initial_layer": [
+      "80"
+    ],
+    "print_settings_id": "0.20mm PETG phone mechanism Qidi Q2C",
+    "layer_height": "0.2",
+    "wall_loops": "4",
+    "line_width": "0.42",
+    "outer_wall_line_width": "0.42",
+    "inner_wall_line_width": "0.45",
+    "initial_layer_line_width": "0.5",
+    "brim_type": "no_brim",
+    "brim_width": "5",
+    "brim_object_gap": "0.1",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "30",
+    "bridge_no_support": "0",
+    "max_bridge_length": "10",
+    "filament_flow_ratio": [
+      "0.95"
+    ],
+    "enable_arc_fitting": "0",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "rectilinear",
+    "curr_bed_type": "High Temp Plate"
+  },
+  "beds": [
+    {
+      "name": "glide_r3_coupon",
+      "step_sha256": "c9ecb8516f1b161c845360bfead5f0ca7af6525d0b58355ba153c6dd7002e652",
+      "stl_sha256": "204ebfda051e98694a7298cc0a456e88b263388a293eab82d81309b7721b69c0",
+      "solids": 3,
+      "enclosed_voids": 0,
+      "triangles": 5950,
+      "step_mm3": 2067.4401,
+      "stl_mm3": 2067.6259,
+      "max_coordinate_error_mm": 0.000521,
+      "max_relative_volume_error": 0.0001857,
+      "orca": {
+        "slicer_version": "2.4.2",
+        "placement": "center",
+        "temperatures": {
+          "requested": "High Temp Plate",
+          "bed_type": "High Temp Plate",
+          "bed_initial_c": [
+            "80"
+          ],
+          "bed_c": [
+            "80"
+          ],
+          "nozzle_initial_c": [
+            "245"
+          ],
+          "nozzle_c": [
+            "250"
+          ],
+          "q2c_starts": [
+            {
+              "plate": 1,
+              "print_start": {
+                "bed_c": 80,
+                "hotend_c": 245
+              },
+              "verified": true
+            }
+          ]
+        },
+        "plate_estimates": [
+          {
+            "plate": 1,
+            "filament_g": 2.54,
+            "normal_time": "12m 45s"
+          }
+        ],
+        "review_required": true,
+        "primary_gcode_sha256": {
+          "plate_1.gcode": "023149c6613606aee01f71da993c7a709e805b211964aa072bcc110ccabb430c"
+        },
+        "notice_count": 0,
+        "support_probe": {
+          "ok": true,
+          "generated": true,
+          "supported_plates": [
+            {
+              "plate": 1,
+              "roles": [
+                "Support",
+                "Support interface"
+              ]
+            }
+          ],
+          "effective_support_type": "tree(auto)",
+          "effective_support_threshold_angle": "30",
+          "effective_max_bridge_length_mm": "10"
+        },
+        "profiles": {
+          "printer": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json",
+            "sha256": "9c90ce4b621cbdea40fcc457361ecbab7734c6fbd2be56fdcb8e15a69a767cfd"
+          },
+          "process": {
+            "file": "model/pixel_grip/profiles/petg.json",
+            "sha256": "35e2bc6cb192edf953c928df611ef81d6c54fb9c8928c6300194e1b6cff24fc6"
+          },
+          "filament": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json",
+            "sha256": "186159c2b3f1e046f0004e86bdf99722da291e31cc6472be277302767113e2db"
+          }
+        },
+        "cad": {
+          "source_sha256": "42a7590de066df5878bc42af52dd7793cf6e0f228a5d31315a153e0b3115ed8b",
+          "versions": {
+            "python": "3.14.11",
+            "cadquery": "2.8.0",
+            "ocp": "7.9.3.1"
+          },
+          "artifact_identity": "663ec03bba8d5ee0c2a1b6d5426b042b11666626edbff102c11f4e7adf2d022c",
+          "step_sha256": "c9ecb8516f1b161c845360bfead5f0ca7af6525d0b58355ba153c6dd7002e652",
+          "stl_sha256": "204ebfda051e98694a7298cc0a456e88b263388a293eab82d81309b7721b69c0",
+          "tessellation": {
+            "linear_mm": 0.003,
+            "angular_rad": 0.5,
+            "relative": false
+          }
+        }
+      },
+      "interface_commands": {
+        "commands": {
+          "corner_tr": 48
+        },
+        "sha256": "93d5b64a711a1aaae049ad09b094058b1cddffe4ef11cfc008abbefac430f2d8"
+      },
+      "command_screen": {
+        "plate_gap_mm": 5.7249,
+        "plate_edge_mm": 95.34604,
+        "rear_nut_mm": 0.18831,
+        "rear_seat_mm": 0.43874,
+        "rear_pilot_mm": 0.20796,
+        "nut_drop_mm": 0.21711,
+        "nut_slide_mm": 0.20994,
+        "front_head_mm": 0.24728,
+        "front_seat_mm": 0.5,
+        "front_pilot_mm": 0.1656,
+        "shield_entry_mm": 0.23427,
+        "chain_starts": 1403.0,
+        "least_start_overlap_mm": 0.02618,
+        "front_bore_span_mm": 2.93006,
+        "corner_trap_span_mm": 4.01932,
+        "rear_trap_span_mm": 4.01539
+      }
+    },
+    {
+      "name": "glide_r3_case",
+      "step_sha256": "e673d23d6cccede19a32a106b854f0ecff2cb17ee7bca6173a2d35940d9fd8bd",
+      "stl_sha256": "7b58ab6f3ce6420a615eafccfbe83c9204860a7a56fa418d74a0ec602c3bece4",
+      "solids": 4,
+      "enclosed_voids": 0,
+      "triangles": 59408,
+      "step_mm3": 39896.25,
+      "stl_mm3": 39897.969,
+      "max_coordinate_error_mm": 0.001122,
+      "max_relative_volume_error": 0.00016774,
+      "orca": {
+        "slicer_version": "2.4.2",
+        "placement": "center",
+        "temperatures": {
+          "requested": "High Temp Plate",
+          "bed_type": "High Temp Plate",
+          "bed_initial_c": [
+            "80"
+          ],
+          "bed_c": [
+            "80"
+          ],
+          "nozzle_initial_c": [
+            "245"
+          ],
+          "nozzle_c": [
+            "250"
+          ],
+          "q2c_starts": [
+            {
+              "plate": 1,
+              "print_start": {
+                "bed_c": 80,
+                "hotend_c": 245
+              },
+              "verified": true
+            }
+          ]
+        },
+        "plate_estimates": [
+          {
+            "plate": 1,
+            "filament_g": 48.1,
+            "normal_time": "1h 40m 36s"
+          }
+        ],
+        "review_required": true,
+        "primary_gcode_sha256": {
+          "plate_1.gcode": "b561df3c6e9895165fcdd42bb923322102e120c0772e8d0ed4a73675ec3d3481"
+        },
+        "notice_count": 0,
+        "support_probe": {
+          "ok": true,
+          "generated": true,
+          "supported_plates": [
+            {
+              "plate": 1,
+              "roles": [
+                "Support",
+                "Support interface"
+              ]
+            }
+          ],
+          "effective_support_type": "tree(auto)",
+          "effective_support_threshold_angle": "30",
+          "effective_max_bridge_length_mm": "10"
+        },
+        "profiles": {
+          "printer": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json",
+            "sha256": "9c90ce4b621cbdea40fcc457361ecbab7734c6fbd2be56fdcb8e15a69a767cfd"
+          },
+          "process": {
+            "file": "model/pixel_grip/profiles/petg.json",
+            "sha256": "35e2bc6cb192edf953c928df611ef81d6c54fb9c8928c6300194e1b6cff24fc6"
+          },
+          "filament": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json",
+            "sha256": "186159c2b3f1e046f0004e86bdf99722da291e31cc6472be277302767113e2db"
+          }
+        },
+        "cad": {
+          "source_sha256": "7df97ee06fd69d928c7fc53bad3ac7097c5d4d779b9bc217226893ea2b60ca90",
+          "versions": {
+            "python": "3.14.11",
+            "cadquery": "2.8.0",
+            "ocp": "7.9.3.1"
+          },
+          "artifact_identity": "220aa5bce845947021fa6b88b167d877f5c3d1a3c8b4c7631863d4dd1d9b082a",
+          "step_sha256": "e673d23d6cccede19a32a106b854f0ecff2cb17ee7bca6173a2d35940d9fd8bd",
+          "stl_sha256": "7b58ab6f3ce6420a615eafccfbe83c9204860a7a56fa418d74a0ec602c3bece4",
+          "tessellation": {
+            "linear_mm": 0.003,
+            "angular_rad": 0.5,
+            "relative": false
+          }
+        }
+      },
+      "interface_commands": {
+        "commands": {
+          "corner_bl": 51,
+          "corner_br": 130,
+          "corner_tl": 102,
+          "corner_tr": 43
+        },
+        "sha256": "d2bbf294b749873a93088fa7563a225935a9415e10d51151ad43964df155fb30"
+      },
+      "command_screen": {
+        "plate_gap_mm": 7.44581,
+        "plate_edge_mm": 8.69826,
+        "rear_nut_mm": 0.18196,
+        "rear_seat_mm": 0.43837,
+        "rear_pilot_mm": 0.19967,
+        "nut_drop_mm": 0.21236,
+        "nut_slide_mm": 0.20994,
+        "front_head_mm": 0.24298,
+        "front_seat_mm": 0.5,
+        "front_pilot_mm": 0.1656,
+        "rest_entry_mm": 0.15597,
+        "shield_entry_mm": 0.18201,
+        "axial_swivel_space_mm": 0.2,
+        "rest_axial_space_mm": 0.0,
+        "chain_starts": 10619.0,
+        "least_start_overlap_mm": 0.01505,
+        "front_bore_span_mm": 2.92737,
+        "corner_trap_span_mm": 4.02001,
+        "rear_trap_span_mm": 4.0208
+      }
+    },
+    {
+      "name": "glide_r3_full",
+      "step_sha256": "e6c8adc8c96a81f1a08b76e42afb53113853c5b19492ae82a41e504eb910dc43",
+      "stl_sha256": "cfb44522d9ff392277d77f300be6e0ffd208f4e622aa174b37ba168ebfdd7186",
+      "solids": 7,
+      "enclosed_voids": 0,
+      "triangles": 90386,
+      "step_mm3": 47241.384,
+      "stl_mm3": 47242.0779,
+      "max_coordinate_error_mm": 0.003257,
+      "max_relative_volume_error": 0.00061112,
+      "orca": {
+        "slicer_version": "2.4.2",
+        "placement": "center",
+        "temperatures": {
+          "requested": "High Temp Plate",
+          "bed_type": "High Temp Plate",
+          "bed_initial_c": [
+            "80"
+          ],
+          "bed_c": [
+            "80"
+          ],
+          "nozzle_initial_c": [
+            "245"
+          ],
+          "nozzle_c": [
+            "250"
+          ],
+          "q2c_starts": [
+            {
+              "plate": 1,
+              "print_start": {
+                "bed_c": 80,
+                "hotend_c": 245
+              },
+              "verified": true
+            }
+          ]
+        },
+        "plate_estimates": [
+          {
+            "plate": 1,
+            "filament_g": 57.02,
+            "normal_time": "2h 0m 36s"
+          }
+        ],
+        "review_required": true,
+        "primary_gcode_sha256": {
+          "plate_1.gcode": "9d517d962b9522644be5ce4b8fc416d16f1e34b261775a74fe9e07a3a63006a0"
+        },
+        "notice_count": 0,
+        "support_probe": {
+          "ok": true,
+          "generated": true,
+          "supported_plates": [
+            {
+              "plate": 1,
+              "roles": [
+                "Support",
+                "Support interface"
+              ]
+            }
+          ],
+          "effective_support_type": "tree(auto)",
+          "effective_support_threshold_angle": "30",
+          "effective_max_bridge_length_mm": "10"
+        },
+        "profiles": {
+          "printer": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json",
+            "sha256": "9c90ce4b621cbdea40fcc457361ecbab7734c6fbd2be56fdcb8e15a69a767cfd"
+          },
+          "process": {
+            "file": "model/pixel_grip/profiles/petg.json",
+            "sha256": "35e2bc6cb192edf953c928df611ef81d6c54fb9c8928c6300194e1b6cff24fc6"
+          },
+          "filament": {
+            "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json",
+            "sha256": "186159c2b3f1e046f0004e86bdf99722da291e31cc6472be277302767113e2db"
+          }
+        },
+        "cad": {
+          "source_sha256": "a372b769b172c5345a97d9890199b4a2b6c27c42a21fbd7f5147ea8d628190f6",
+          "versions": {
+            "python": "3.14.11",
+            "cadquery": "2.8.0",
+            "ocp": "7.9.3.1"
+          },
+          "artifact_identity": "9cf4f626ce13d1e45d9c5e51ca7ca0ed66497609bb5f61fbffd376e7f4af4751",
+          "step_sha256": "e6c8adc8c96a81f1a08b76e42afb53113853c5b19492ae82a41e504eb910dc43",
+          "stl_sha256": "cfb44522d9ff392277d77f300be6e0ffd208f4e622aa174b37ba168ebfdd7186",
+          "tessellation": {
+            "linear_mm": 0.003,
+            "angular_rad": 0.5,
+            "relative": false
+          }
+        }
+      },
+      "interface_commands": {
+        "commands": {
+          "corner_bl": 57,
+          "corner_br": 92,
+          "corner_tl": 102,
+          "corner_tr": 43,
+          "left_slot": 56,
+          "right_slot": 71
+        },
+        "sha256": "b90c6f12bd40cc43c08760cf958d372bcea04464fedd6fd30cbe293875c75b0c"
+      },
+      "command_screen": {
+        "plate_gap_mm": 5.602,
+        "plate_edge_mm": 8.69826,
+        "rear_nut_mm": 0.18196,
+        "rear_seat_mm": 0.43837,
+        "rear_pilot_mm": 0.19942,
+        "nut_drop_mm": 0.21236,
+        "nut_slide_mm": 0.20994,
+        "front_head_mm": 0.24298,
+        "front_seat_mm": 0.5,
+        "front_pilot_mm": 0.1656,
+        "rest_entry_mm": 0.15597,
+        "shield_entry_mm": 0.18201,
+        "hub_entry_mm": 0.20753,
+        "axial_swivel_space_mm": 0.2,
+        "rest_axial_space_mm": 0.0,
+        "centred_radial_mm": 0.20254,
+        "raised_radial_mm": 0.20269,
+        "keeper_entry_mm": 0.1178,
+        "post_filled_width_mm": 1.34333,
+        "post_pair_overlap_mm2": 1.22204,
+        "post_centre_gap_mm": 0.5779,
+        "bore_mm": 0.07963,
+        "slot_mm": 0.10432,
+        "ramp_spare_mm": 0.04482,
+        "ramp_degrees": 16.52161,
+        "chain_starts": 12941.0,
+        "least_start_overlap_mm": 0.01211,
+        "front_bore_span_mm": 2.92737,
+        "corner_trap_span_mm": 4.02001,
+        "rear_trap_span_mm": 4.0208
+      }
+    }
+  ]
+}

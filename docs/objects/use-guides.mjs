@@ -60,6 +60,31 @@ function revisedGlide(){
   ],'R2 motion study · Dummy only')
 }
 
+function retainedGlide(){
+  const grip=revisedGlide()
+  grip.steps.find(s=>s.id==='turn').cues[0][2]='Support the edges. Only the grip should turn. Stop if a screw turns or a seam opens.'
+  return use('Pixel 11 Pro XL · Glide R3',[
+    action('remove','Remove the case',{page:'remove'},0,[
+      [50,4,'Support the folded case screen up. Undo a long corner screw with a hand PH1. Leave all six rear screws in place.',{detail:1}],
+      [200,7,'Remove the other three front screws diagonally. Set them aside where they cannot roll away.'],
+      [245,3,'Lift the screen rim straight up without flexing the case.'],
+      [300,3,'Set the rim aside. Support the dummy from below before moving it.'],
+      [350,4,'Lift the dummy clear of the rails and camera opening. Stop if anything catches.'],
+      [400,3,'Set the dummy down. The green shield should hold the grip, rest and four corner nuts in the back.'],
+      [500,5,'Turn the empty back over low above padding. Stop if anything falls out, lifts or binds. A loose corner nut can tick inside its slot.']
+    ]),
+    action('refit','Refit the dummy',{page:'refit'},0,[
+      [100,4,'Turn the back inside up. Check that the shield is flat and the screw tips are recessed.'],
+      [150,3,'Line up the dummy and its camera island. Keep the screen facing you.'],
+      [200,3,'Lower the dummy straight into the tray. Check the edges and keys.'],
+      [255,3,'Line up the USB openings with the screw recesses facing out.'],
+      [300,3,'Rest the rim flat. Never pull it into place with the screws.'],
+      [500,9,'Centre the four nuts if needed. Start all long screws by hand, alternating corners. Snug evenly and check the joint.']
+    ]),
+    ...grip.steps
+  ],'R3 · Unprinted · Dummy only')
+}
+
 function broadPlate(last) {
   const pick={page:'pickup'}
   return use('Pixel 11 Pro XL · Broad plate',[
@@ -253,6 +278,7 @@ export function guides(source,page,params,options=params) {
   const left=options?.get('hand')==='left'
   switch(source.id){
     case 'squirrel':return [tail()]
+    case 'glide-r3':return [retainedGlide()]
     case 'glide-r2':return [revisedGlide()]
     case 'pixel-three':return [withPhotoHand(pocketGrip(params.get('v'),source.data),
       left||page==='hold'&&params.get('path')==='left',{path:'left'})]

@@ -117,7 +117,9 @@ export function pull(type,rows,density){
   const q=phase(8,t=>({...p,index:index*t,ring:ring*t}),['index','ring'])
   // Give the thumb and little finger room around the casing before
   // opposing them. Only the hand already holding the grip participates.
-  const thumb=[.30,-.20,-.26,-.32],little=[.13,-.246,.05,.05]
+  // R3 has screw lands at the corners. Bring the thumb onto the side
+  // just above the land before opposing it. Other fingers stay as recorded.
+  const thumb=[.30,designs[type].thumbAbduction??-.20,-.26,-.32],little=[.13,-.246,.05,.05]
   const neutral=[0,-.145-.112*(q.spread||0),.03,.015]
   const r=phase(7,t=>({...q,thumb:mix(q.thumb,thumb,t),little:mix(neutral,little,t)}))
   const a=stop(entries,r,'thumb',t=>mix(thumb,[.18,-.21,-.51,-.48],t))

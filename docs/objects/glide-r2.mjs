@@ -112,3 +112,6 @@ export function sections({parts,angle,travel}){
   }
   return {axis,posts}
 }
+
+// Later cases use this same swivel in rear-glass coordinates.
+export {pose as hingeMesh}

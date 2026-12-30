@@ -126,7 +126,7 @@ export function withUse(page,file){
       .replace('and print all three on one PETG plate.', 'and compare the old filament hinges.')
       .replace('Print files ↓','File archive ↓')
       .replace('Rigid PETG trials · QIDI Q2C estimates','Original PETG trials')
-      .replace('<div class="copy">','<div class="copy"><p class="note">Archive · Keep unloaded. <a href="glide-r2.html">Glide R2 and new print files</a></p>')
+      .replace('<div class="copy">','<div class="copy"><p class="note">Archive · Keep unloaded. <a href="glide-r3.html">Glide R3 removable case</a> · <a href="glide-r2.html">R2 steel pin</a></p>')
       .replace(/<p>Can you catch the folded grip[^]*?<\/p>/,
         '<p><a href="glide-r2.html"><strong>Open Glide R2 with its captive steel pin</strong></a>. This comparison shows the rejected Glide axle. Bow and Span use filament too. Keep all three unloaded.</p>')
       .replace(/<h2>Choose a trial<\/h2>[^]*?(?=<p>Play the rigid trials for )/,

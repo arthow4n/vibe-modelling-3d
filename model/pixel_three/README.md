@@ -1,5 +1,176 @@
 # Three pocket grips for the Pixel 11 Pro XL
 
+## Glide R3
+
+**Test one corner first. Keep real phones out.** The owner found the
+[printed Glide loose](#glide-print-feedback--2026-12-30). In R3, six
+short screws hold a rigid PETG back together even when the screen rim
+and dummy are off. Four long screws release the rim separately. The
+[R2 steel-pin grip](#glide-r2) still slides, swivels and folds flat.
+There is no stand setting. R3 has no physical fit, load or wear result.
+
+[Take the case apart and use the ring](https://arthow4n.github.io/vibe-modelling-3d/reviews/glide-r3.html#remove&play=use) ·
+[Turn over the empty back](https://arthow4n.github.io/vibe-modelling-3d/reviews/glide-r3.html#remove&at=500) ·
+[Play all · Corner](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-r3-b673eb2b685d.html#play=all) ·
+[Play all · Case](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-r3-b673eb2b685d.html#play=all&start=hoop) ·
+[Inspect step · Slide in the nut](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-r3-b673eb2b685d.html#view=coupon-trap-tr&sample=15) ·
+[Fit, hardware and slicer evidence](notes/glide_r3.md)
+
+| Back held together | Inside with the rim off | Lift from USB |
+| --- | --- | --- |
+| [![Ring and rest held in the back between the dummy and the screen rim](../../docs/images/three/glide-r3.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/glide-r3.html#remove&at=500) | [![Four corner nuts behind tabs on the green shield](../../docs/images/three/r3-inside.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/glide-r3.html#remove&at=400) | [![The hoop climbs the ramps while the six rear screws stay still](../../docs/images/three/r3-lift.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/glide-r3.html#lift&at=17&detail=1) |
+
+### Hardware before printing
+
+Match **M2 × 0.4** threads throughout. Measure length from **under** the
+head. Check the actual hardware against these trial limits. Standard
+production tolerances are wider. The quantities below are for one build.
+Reuse sound sample hardware after inspection.
+
+| Part | One corner | Whole case | Check |
+| --- | ---: | ---: | --- |
+| [M2 × 3 pan screw](https://www.accu.co.uk/phillips-pan-head-screws/65372-SIP-M2-3-A2) | 1 | 6 | Rear, 2.95–3.05 mm under head |
+| [M2 × 10 pan screw](https://www.accu.co.uk/phillips-pan-head-screws/65366-SIP-M2-10-A2) | 1 | 4 | Front, 9.95–10.05 mm under head |
+| [M2 thin square nut](https://www.lederer-online.com/fileadmin/users/redakteur/redakteur_upload/DIN562.pdf#page=1) | 2 | 10 | DIN 562 A2, 3.95–4.00 mm across flats, 1.10–1.20 mm thick, diagonal at least 5 mm |
+
+- **Case fasteners** use A2 stainless DIN 7985 H Phillips pan heads,
+  Ø3.70–4.00 mm, height 1.48–1.72 mm. Have a slim **hand PH1**
+  screwdriver, calipers, a blunt centring probe, removable tape, a
+  straightedge and a padded tray. Test each metal pair by hand first.
+  Separate the lengths. A 4 mm rear screw can reach the glass.
+  Skip washers, countersunk heads, hex nuts and power drivers. The
+  sample and case joints need **no heat or glue**.
+- **The R2 hinge is separate.** A complete one transfers as a unit.
+  Building a new one needs one smooth solid **304 stainless 2 × 40 mm
+  pin**, measured Ø1.99–2.01 × 39.95–40.05 mm, and **heat staking** of
+  both PETG keeper posts. Use the [R2 stock and tool checks](#before-printing)
+  and [staking sequence](#assemble-r2-off-the-case), including the
+  supported, guided 2.45 mm flat tip and depth stop. Fold flat before
+  heating, off the case. Without repeatable heads, stop at an unloaded
+  hand-held dry fit. Never load a loose keeper or substitute filament.
+
+### R3 print files
+
+| Job | Print status | Matching files | QIDI Q2C PETG estimate |
+| --- | --- | --- | --- |
+| **Corner sample** | Unknown | [Corner STEP](glide_r3_coupon.step) · [Source](glide_r3_coupon.py) | **2.54 g · 12 min 45 s**, three pieces |
+| Case for a complete R2 swivel | Unknown | [Case STEP](glide_r3_case.step) · [Source](glide_r3_case.py) | **48.10 g · 1 h 40 min 36 s**, tray, shield, rest and screen rim |
+| Case with all printed hinge parts | Unknown | [Full STEP](glide_r3_full.step) · [Source](glide_r3_full.py) | **57.02 g · 2 h 00 min 36 s**, seven pieces |
+| Complete assembly | N/A | [Assembled STEP](glide_r3_assembled.step) · [Source](glide_r3_assembled.py) | **Inspect only.** Includes metal and formed heads. Dummy omitted. |
+
+After the sample, choose **one** case job. Use the matching R3 tray,
+shield, separate rest and rim together. Leave the old loose shield,
+camera guard, rest and shell out. The grip folds to 2.70 mm above the
+back, 16.10 mm overall including the screen lip.
+
+Keep the STEP in millimetres as one multipart object, centred at 100%.
+Print dry PETG by layer. Leave the tray outside down, the shield glass
+side down and the rim screen side down. On the full bed the hinge parts
+sit **inside** the rim, keeper posts up. Use a 0.4 mm nozzle, 0.20 mm
+layers, four walls, 100% infill, no brim or support. The checked
+profile uses 245 °C then 250 °C, bed 80 °C. Respect the filament's limits.
+Orca suggested support inside small slots. Inspect those bridges closely.
+[Toolpaths and STEP comparison](notes/glide_r3.md#what-orca-commanded)
+use same-build meshes. Check your slicer's STEP import against the
+[first-layer map](../../docs/images/three/r3-bed.png). The sample has
+the tray on the left, the shield in the middle and the rim on the right.
+
+### Try one corner
+
+![Sections through the long front screw before and after removal, then through the separate short rear screw. The green tab blocks the purple square nut.](notes/r3_sections.svg)
+
+1. **Look under the ledges.** This is the upper right as seen from the
+   back. Keep the larger tray piece inside up. Reject curl, split walls,
+   loose bridges, crushed holes or strings that obstruct the nut slot.
+   The nut should enter the wide opening flat and slide **out towards
+   the corner**, under the ledge. Centre the hole by sight. Pushing
+   straight through the screw hole is blocked.
+2. **Close the back.** Put the other nut in the square recess on the
+   smooth side of the shield. Centre it and hold it with removable tape.
+   Lower the shield, smooth side up. Its raised tab closes the first
+   nut's entry. Pinch the stack flat. Fit the **3 mm** screw from the
+   back. Start with fingers and use the hand driver just to seat it.
+   Remove the tape. Check that the nut and tip sit below the smooth
+   surface with a straightedge. Stop if anything is proud or spins.
+3. **Fit and remove the rim.** Set it flat, screw recess facing out.
+   Centre the trapped nut gently with the probe. Start the **10 mm**
+   screw from the front. Aim for at least two smooth turns in the
+   thread before seating. Never use a screw to pull misaligned parts
+   together. Check the head is recessed. Undo only the long screw.
+   Lift the rim. Invert over the tray. The nut may shift slightly but
+   must stay behind the tab. Refit five times. Stop for a stripped
+   thread, pinched seam, slipping nut, widening gap or whitening.
+
+The corner checks the two fastenings and bridge quality. It cannot
+check long-part shrinkage, shield bow, swivel freedom or phone fit.
+
+### Assemble and remove the case
+
+1. **Check the back empty first.** Lay the tray inside up over a gap
+   deep enough for the raised loop. Slide in all four corner nuts.
+   Install the checked R2 swivel upright from inside, fold towards
+   USB. Drop the rest through its opening, wider foot inside.
+   Stay level and support the loose pieces.
+2. **Keep the six short screws in for ordinary use.** Tape the six
+   nuts into the shield as above. Lower it over the rest and flange.
+   Align the camera surround, locating posts and four corner tabs.
+   Pinch it flat. Start the middle pair first, then alternate opposite
+   ends. Seat evenly by hand. Remove all tape. Check every recess,
+   seam and screw. Draw a fine witness line across each head and its
+   fixed seat. Never clamp out the swivel's running clearance.
+3. **Try the empty back over padding.** Turn it over and back slowly.
+   Check the corner nuts, rest, shield and grip stay in place without
+   the dummy. Fold, slide and turn the ring in both directions. The
+   carrier should turn freely through 360° without moving any screw.
+   A small tick from a captive corner nut is possible with the rim off.
+   Stop for a moving witness line, binding, a loose rest, a lifted
+   panel or loss of a nut. Do not mask a fault with glue.
+4. **Fit a smooth, measured [dummy](../pixel_11_pro_xl/README.md)**,
+   nominally 162.7 × 76.5 × 8.5 mm with the camera and buttons.
+   Lower it straight in, screen up. Check both ends, button access and
+   the island. Lay the rim on without bending it. Centre the nuts.
+   Start the four long screws diagonally in pairs. Seat lightly and
+   mark each head. Reject a pinched dummy, a bowed lip or a rocking
+   joint. The reference shape and actual printed fit are uncertain.
+5. **To take the case off**, support it screen up with the hoop folded.
+   Use the PH1 to undo **only the four front screws**. Set them aside.
+   Lift the rim straight up, then lift the dummy clear of the keys and
+   island. Check the empty back as in step 3. Repeat removal and
+   refitting ten times over a padded tray, checking every mark.
+6. **To replace the grip deliberately**, remove the dummy first.
+   Keep the tray level and inside up. Tape over the six rear nut wells.
+   Pinch both layers and use the PH1 from below to undo all six
+   [short rear screws](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-r3-b673eb2b685d.html#view=back-br&sample=22).
+   Lift the [shield](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-r3-b673eb2b685d.html#view=shield&sample=24)
+   and collect all four loose corner nuts. Lift out the rest. Raise the
+   hoop and push the [complete swivel](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-r3-b673eb2b685d.html#view=mount&sample=41)
+   towards the inside. Drag each assembly slider backwards for removal.
+   The R2 keeper stays staked. Do not drive the pin through a stop.
+
+### Test R3 over padding
+
+- Record the revision, material, settings, hardware measurements and
+  baseline close-ups. Check both keeper heads, stop action, seam
+  gaps and marks. Try 50 slow lift, turn, return and fold cycles
+  while supported, then ten one-handed starts. Brace the dummy.
+  Slide low from USB, curl under the loop and take both edges before
+  lifting. Take the weight back on the support before withdrawing
+  your finger. Return the hoop towards USB and check flatness.
+- Only if unchanged, mechanically secure ballast **inside a dummy**
+  to make the **entire assembly 300 g**. Weigh it. Put thick padding
+  a few millimetres below. Use an independent slack catch on the
+  dummy, clear of the joint and rim. If that cannot be arranged,
+  keep the assembly supported. Use a wide soft strap in the upright
+  hoop and a scale, with fingers and face clear. Lift just clear at
+  about 2.94 N for ten seconds. Lower gently and inspect. Repeat up
+  to five times. No drops, swinging, extra load or shock.
+- Recheck empty, refitted and after a day. Stop for a changed mark,
+  new play, edge lift, fretting dust, whitening, crack, distorted
+  post, end drift or added drag. Record the first part to move and
+  the cycle. A successful trial cannot establish fatigue life, screw
+  security or safe phone use. Keep the case off wireless chargers.
+  A flat 56 mm disc checks seating only. Magnetic hold is unknown.
+
 ## Glide R2
 
 **Use a dummy only.** The owner [rejected the original filament axle](#glide-print-feedback--2026-12-30).
@@ -500,6 +671,15 @@ requirement. Use a weighted dummy over a cushion for any future load
 trial. Do not repeat this print unchanged.
 
 ## Credits and checks
+
+[Glide R3 geometry](retention.py) · [Assembly guide](glide_r3_guide.py) ·
+[Design and checks](notes/glide_r3.md) · [Q2C records](notes/glide_r3_beds.json)
+
+R3 was developed in OpenAI Codex Cloud with GPT-6 by OpenAI. Reasoning
+effort is unavailable. The owner supplied the printed-fit report, use
+requirements and PETG preference. R3 retains the R2 hinge, phone
+reference, shared player and existing hand study. Hardware is modelled
+from dimensions. No supplier meshes are included.
 
 [Glide R2 geometry](steel.py) · [Assembly guide](glide_r2_guide.py) ·
 [Design, research and checks](notes/glide_r2.md) · [Q2C records](notes/glide_r2_beds.json)

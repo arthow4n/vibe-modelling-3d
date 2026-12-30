@@ -13,9 +13,9 @@ from physical_analysis.statics import PointContact, PointLoad, equilibrium
 from model.pixel_three.support import bearing
 
 
-def solve(name, pose, mu, drag, preload=0., brake=0.):
+def solve(name, pose, mu, drag, preload=0., brake=0., *, weight_N=2.8):
     span = name == "span"
-    weight = PointLoad("case", (0, -1, -3), (0, 2.8, 0))
+    weight = PointLoad("case", (0, -1, -3), (0, weight_N, 0))
     swivel = (0, -20 if span else -19.2, 0)
     if span:
         a, b = pose["usb"], pose["camera"]

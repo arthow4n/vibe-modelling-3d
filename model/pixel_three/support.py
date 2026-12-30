@@ -21,8 +21,8 @@ def bearing(a, b, point, direction):
                 yield PointContact(a, p, d * unit, 0, b, 60)
 
 
-def solve(name, pose, vector, mu):
-    load = PointLoad("case", [0, -1, -3], 2.8 * np.array(vector))
+def solve(name, pose, vector, mu, *, weight_N=2.8):
+    load = PointLoad("case", [0, -1, -3], weight_N * np.array(vector))
     skin = [PointContact(c["body"], c["point"], c["force"], mu, normal_limit_N=12)
             for c in pose["contacts"]]
     joint = [*bearing("case", "carrier", pose["axis"], [0, 0, 1]),

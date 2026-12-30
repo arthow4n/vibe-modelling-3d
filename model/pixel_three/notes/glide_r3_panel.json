@@ -1,0 +1,210 @@
+[
+  {
+    "trial": "nominal",
+    "size_mm": 3.2,
+    "max_down_mm": {
+      "disc": 0.1488258,
+      "edge": 0.02858232,
+      "rest": 0.01317064,
+      "corner": 0.01985714,
+      "mouth": 0.01173607
+    },
+    "force_balance_relative": 4.12565310972063e-08,
+    "solver": {
+      "backend": "CalculiX",
+      "version": "unknown",
+      "gmsh": "4.15.2",
+      "cadquery": "2.8.0",
+      "mesh": {
+        "shield": {
+          "nodes": 26066,
+          "elements": 12526,
+          "min_jacobian": 4.4647792707538386e-06
+        }
+      }
+    }
+  },
+  {
+    "trial": "nominal",
+    "size_mm": 2.0,
+    "max_down_mm": {
+      "disc": 0.1689384,
+      "edge": 0.03540331,
+      "rest": 0.0132052,
+      "corner": 0.02084234,
+      "mouth": 0.01290017
+    },
+    "force_balance_relative": 7.111566284268685e-08,
+    "solver": {
+      "backend": "CalculiX",
+      "version": "unknown",
+      "gmsh": "4.15.2",
+      "cadquery": "2.8.0",
+      "mesh": {
+        "shield": {
+          "nodes": 62370,
+          "elements": 30897,
+          "min_jacobian": 2.523003555056463e-06
+        }
+      }
+    }
+  },
+  {
+    "trial": "missing",
+    "size_mm": 3.2,
+    "max_down_mm": {
+      "disc": 0.7073408,
+      "edge": 0.3443508,
+      "rest": 0.005570812,
+      "corner": 1.588953,
+      "mouth": 1.301915
+    },
+    "force_balance_relative": 7.472558589436538e-08,
+    "solver": {
+      "backend": "CalculiX",
+      "version": "unknown",
+      "gmsh": "4.15.2",
+      "cadquery": "2.8.0",
+      "mesh": {
+        "shield": {
+          "nodes": 26066,
+          "elements": 12526,
+          "min_jacobian": 4.4647792707538386e-06
+        }
+      }
+    }
+  },
+  {
+    "trial": "missing",
+    "size_mm": 2.0,
+    "max_down_mm": {
+      "disc": 0.7283197,
+      "edge": 0.3550806,
+      "rest": 0.005783772,
+      "corner": 1.616832,
+      "mouth": 1.327919
+    },
+    "force_balance_relative": 1.527297095063252e-07,
+    "solver": {
+      "backend": "CalculiX",
+      "version": "unknown",
+      "gmsh": "4.15.2",
+      "cadquery": "2.8.0",
+      "mesh": {
+        "shield": {
+          "nodes": 62370,
+          "elements": 30897,
+          "min_jacobian": 2.523003555056463e-06
+        }
+      }
+    }
+  },
+  {
+    "trial": "distributed",
+    "size_mm": 2.0,
+    "max_down_mm": {
+      "left": 0.3818401,
+      "right": 0.1885598,
+      "lip": 0.3818401,
+      "usb": 0.04142042,
+      "top": 0.01286194
+    },
+    "left_out_mm": 0.1381347,
+    "right_out_mm": 0.1101252,
+    "force_balance_relative": 1.2050094395070582e-07,
+    "solver": {
+      "backend": "CalculiX",
+      "version": "unknown",
+      "gmsh": "4.15.2",
+      "cadquery": "2.8.0",
+      "mesh": {
+        "rim": {
+          "nodes": 53108,
+          "elements": 27559,
+          "min_jacobian": 0.0005301435309373881
+        }
+      }
+    }
+  },
+  {
+    "trial": "distributed",
+    "size_mm": 1.8,
+    "max_down_mm": {
+      "left": 0.3967678,
+      "right": 0.1933355,
+      "lip": 0.3967678,
+      "usb": 0.03771597,
+      "top": 0.01082494
+    },
+    "left_out_mm": 0.1374621,
+    "right_out_mm": 0.1104331,
+    "force_balance_relative": 2.0963060771021914e-08,
+    "solver": {
+      "backend": "CalculiX",
+      "version": "unknown",
+      "gmsh": "4.15.2",
+      "cadquery": "2.8.0",
+      "mesh": {
+        "rim": {
+          "nodes": 58956,
+          "elements": 30539,
+          "min_jacobian": 0.0002726315893363865
+        }
+      }
+    }
+  },
+  {
+    "trial": "rails",
+    "size_mm": 2.0,
+    "max_down_mm": {
+      "left": 0.6366825,
+      "right": 0.3129469,
+      "lip": 0.6366825,
+      "usb": -0.004200153,
+      "top": -0.002505277
+    },
+    "left_out_mm": 0.2284424,
+    "right_out_mm": 0.1815521,
+    "force_balance_relative": 6.465519333360168e-07,
+    "solver": {
+      "backend": "CalculiX",
+      "version": "unknown",
+      "gmsh": "4.15.2",
+      "cadquery": "2.8.0",
+      "mesh": {
+        "rim": {
+          "nodes": 53108,
+          "elements": 27559,
+          "min_jacobian": 0.0005301435309373881
+        }
+      }
+    }
+  },
+  {
+    "trial": "rails",
+    "size_mm": 1.8,
+    "max_down_mm": {
+      "left": 0.6700635,
+      "right": 0.3248537,
+      "lip": 0.6700635,
+      "usb": -0.007619218,
+      "top": -0.004069364
+    },
+    "left_out_mm": 0.2290385,
+    "right_out_mm": 0.1837552,
+    "force_balance_relative": 6.793713072528418e-08,
+    "solver": {
+      "backend": "CalculiX",
+      "version": "unknown",
+      "gmsh": "4.15.2",
+      "cadquery": "2.8.0",
+      "mesh": {
+        "rim": {
+          "nodes": 58956,
+          "elements": 30539,
+          "min_jacobian": 0.0002726315893363865
+        }
+      }
+    }
+  }
+]
