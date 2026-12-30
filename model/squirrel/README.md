@@ -1,5 +1,18 @@
 # A squirrel with a removable tail
 
+**Archived · Declined before printing.** The owner rejected the separate
+base and the sideways swing. With the tail off, both the shelf and the
+post remain behind the feet. Skip these prints, including the 7 g trial.
+
+In the centred view the owner marked the body near (−26.8, −10.9, 4.3) mm.
+That point is about 0.05 mm from the side of the seat on [the original
+STEP](body.step). The tail should grow out of the rump and move with it.
+The checks below tested the chosen mechanism. They could not establish
+whether it resembled a living squirrel. Neither the trial nor the animal
+was printed.
+
+## Original design
+
 This palm-sized eastern gray squirrel holds an acorn against its nose.
 Its brush swings 40° to either side. A ledge inside the tail catches a
 lug on the body. At the left stop, lift a little and turn farther to
@@ -14,11 +27,11 @@ take the tail off. Everything else prints in one piece.
 
 ![Single-colour CAD rendering of the squirrel eating, with its tail curled over its back](../../docs/images/squirrel/feeding.webp)
 
-**Start with the 7 g joint.** The trial and full squirrel both cleared
-the CAD and slicer checks. Neither has a print report. Try the catch,
-turn and release on the short handle before committing to the tall tail.
-
 ## Print files
+
+**Historical instructions only.** The following files belong to the
+declined feeding pose. Both jobs for the animal and the joint trial
+cleared the original CAD and slicer checks.
 
 With its tail centred, the squirrel measures **95 × 45 × 90 mm**
 from nose to back, side to side and floor to crest. The full pair takes

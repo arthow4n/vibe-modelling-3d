@@ -1,5 +1,9 @@
 # Why the tail stays on
 
+**Archived.** The owner [declined this design before printing](../README.md).
+The concern below about a transverse hinge applied to this upright pose.
+It did not rule out a limited rise at the rump in a different pose.
+
 The brush rises beside the back. A hinge laid across the hips would swing
 it into the spine or down into the desk. A ball joint adds that same
 unwanted motion and needs a socket that can flex or split. A vertical
@@ -17,7 +21,7 @@ it when upright. A free-running example may drift when tilted.
 
 ## What to check at the bench
 
-Try the [7 g post and handle](../README.md#try-the-joint) first.
+The original [7 g post and handle](../README.md#try-the-joint) remained unprinted.
 The pilot is 10 mm across and 16 mm tall. The lug projects 1.8 mm
 to the rear and spans 30°. Its underside and the roofs in the pocket
 slope at 45°. The pilot has **0.22 mm radial clearance** and the
