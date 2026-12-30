@@ -6,12 +6,13 @@ only the *highest* land under it. A guaranteed bound for the full assembly
 can certify all swivel angles, including those between samples.
 """
 from dataclasses import dataclass
-from itertools import product
-from math import atan, cos, degrees, radians, sin
+from itertools import combinations, product
+from math import asin, atan, atan2, cos, degrees, hypot, pi, radians, sin, sqrt, tan
 
 import cadquery as cq
 import numpy as np
-from scipy.spatial import ConvexHull
+from scipy.spatial import ConvexHull, cKDTree
+from scipy.stats import qmc
 
 from model.pixel_bridge.contract import inventory
 
@@ -24,9 +25,9 @@ TURN = tuple(range(0, 360, SPEC['swivel_step_deg']))
 class Face:
     width: int
     length: int   # zero denotes a circle
-    x: int
-    y: int
-    yaw: int
+    x: float
+    y: float
+    yaw: float
 
     @property
     def bank(self):
@@ -76,13 +77,56 @@ def fixtures():
         yield Face(d, 0, x, y, 0)
 
 
+def intermediate():
+    """Additional off-grid heights. Keep the original gauges and turns intact."""
+    shifts = SPEC['xy_offsets_mm']
+    a, b = min(shifts), max(shifts)
+    positions = SPEC['rectangle_centres_y_mm']
+    orientations = SPEC['bank_yaw_deg']
+    sequence = qmc.Halton(3, scramble=False)
+    sequence.fast_forward(1)  # Skip the shared lower corner.
+    shapes = [*SPEC['rectangles_mm'], *((d, 0) for d in SPEC['disc_diameters_mm'])]
+    for w, h in shapes:
+        lo, hi = (a+min(positions), b+max(positions)) if h else (a, b)
+        yaw = max(map(abs, orientations)) if h else 0
+        for u, v, t in sequence.random(64):
+            yield Face(w, h, round(a+(b-a)*u, 4), round(lo+(hi-lo)*v, 4),
+                       round((2*t-1)*yaw, 4))
+
+
 def coverage(poses):
     """Match exact full footprints and pose keys. A count alone is insufficient."""
-    required = set(product(fixtures(), TURN))
+    # Do not let the generator under test define the expected coverage.
+    spec = inventory()['gauges']
+    offsets = spec['xy_offsets_mm']
+    shapes = {Face(w, h, x, y+base, yaw)
+              for (w, h), base, x, y, yaw in product(
+                  spec['rectangles_mm'], spec['rectangle_centres_y_mm'],
+                  offsets, offsets, spec['bank_yaw_deg'])}
+    shapes.update(Face(d, 0, x, y, 0) for d, x, y in product(
+        spec['disc_diameters_mm'], offsets, offsets))
+    required = set(product(shapes, range(0, 360, spec['swivel_step_deg'])))
     actual = set(poses)
     if actual != required or len(poses) != len(required):
         example = min((f.label for f, _ in required - actual), default='unexpected or duplicate')
         raise ValueError(f'Incomplete accessory coverage: {example}')
+
+
+def measure(face, z):
+    """Check the solid itself. A right label on a small or relieved tool fails."""
+    solid = face.gauge(z)
+    level = [f for f in solid.Faces() if f.geomType() == 'PLANE' and
+             f.normalAt().z < -.999999 and abs(f.Center().z-z) < 1e-6]
+    area = face.width*face.length if face.bank else pi*(face.width/2)**2
+    flat = solid.rotate((face.x, face.y, z), (face.x, face.y, z+1), -face.yaw)
+    box = flat.BoundingBox()
+    error = [box.xlen-face.width, box.ylen-(face.length or face.width), box.zlen-9.,
+             box.center.x-face.x, box.center.y-face.y, box.zmin-z,
+             solid.Volume()-area*9, sum(f.Area() for f in level)-area]
+    if (len(level) != 1 or len(solid.Solids()) != 1 or
+            not solid.isValid() or max(map(abs, error)) > .00001):
+        raise ValueError(f'Undersized, incomplete or misplaced tool {face.label}')
+    return area
 
 
 def land(part, z):
@@ -113,15 +157,49 @@ def land(part, z):
     return np.array(points, dtype=float).reshape(-1, 2) * STEP
 
 
-def contact(xy, face):
+def contact(xy, face, *, extra=0.):
     """Worst signed distance over the entire disc of admissible load points."""
-    sites = xy[face.inside(xy, SPEC['edge_reserve_mm'])]
+    sites = xy[face.inside(xy, SPEC['edge_reserve_mm'] + extra)]
     if len(sites) < 3 or np.linalg.matrix_rank(sites - sites[0]) < 2:
         return sites, None
     hull = ConvexHull(sites)
     distance = -(hull.equations[:, :2] @ (face.x, face.y) + hull.equations[:, 2])
     return sites, dict(sites=len(sites), hull_mm2=float(hull.volume),
                        centre_mm=float(min(distance)), residual_mm=float(min(distance)-face.load))
+
+
+def continuous(xy):
+    """Conservative nominal balance between sampled positions and yaw.
+
+    Every 1 mm cell uses only sites inside the smallest full face throughout
+    that cell. A site moves in face coordinates by at most half the diagonal
+    plus the chord at the furthest corner under yaw. The load centre can
+    also move half a diagonal towards any edge of the resulting hull.
+    """
+    a, b = min(SPEC['xy_offsets_mm']), max(SPEC['xy_offsets_mm'])
+    shift = hypot(.5, .5)
+    rectangles = SPEC['rectangles_mm']
+    result = {}
+    for kind in ('bank', 'discs'):
+        lo, hi = a, b
+        if kind == 'bank':
+            w, h = (min(dim) for dim in zip(*rectangles))
+            yaw = max(map(abs, SPEC['bank_yaw_deg']))
+            lo += min(SPEC['rectangle_centres_y_mm'])
+            hi += max(SPEC['rectangle_centres_y_mm'])
+        else:
+            w, h, yaw = min(SPEC['disc_diameters_mm']), 0, 0
+        extra = shift + sin(radians(yaw/2)) * hypot(w, h)
+        margins = []
+        for x, y in product(range(a, b), range(lo, hi)):
+            face = Face(w, h, x+.5, y+.5, 0)
+            _, hull = contact(xy, face, extra=extra)
+            if hull:
+                margins.append((hull['residual_mm'] - shift, face.label))
+        worst, where = min(margins, default=(None, None))
+        result[kind] = dict(cells=(b-a)*(hi-lo), covered=len(margins),
+                            extra_inset_mm=extra, residual_mm=worst, at=where)
+    return result
 
 
 def upper(sites, dz, face):
@@ -155,11 +233,29 @@ def upper(sites, dz, face):
     return np.unique(np.round(-eq[:, (0, 1, 3)] / eq[:, 2:3], 10), axis=0)
 
 
-def warp(sites, face, *, whole):
+def patches(xy):
+    """Components of the eroded CAD contact grid. Preserve separate pads."""
+    tree = cKDTree(xy)
+    group = np.full(len(xy),-1)
+    count = 0
+    for i in range(len(xy)):
+        if group[i] >= 0:
+            continue
+        pending = {i}
+        while pending:
+            j = pending.pop()
+            group[j] = count
+            pending.update(k for k in tree.query_ball_point(xy[j], STEP+.001) if group[k] < 0)
+        count += 1
+    return group
+
+
+def warp(sites, face, *, whole, separate=None):
     """Distort the printed datum once, then cut out each contact area.
 
     A centred crown/dish, both twists and one end/side curling are separate
-    smooth or piecewise-linear deviations. A local step or string is a fault.
+    smooth or piecewise-linear deviations. Also lift or drop each separate
+    contact patch through one full course while all other patches stay put.
     """
     profiles = {
         'crown': lambda x, y: -(x*x+y*y), 'dish': lambda x, y: x*x+y*y,
@@ -167,11 +263,27 @@ def warp(sites, face, *, whole):
         'left': lambda x, y: np.minimum(x, 0.), 'right': lambda x, y: np.minimum(-x, 0.),
         'USB': lambda x, y: np.maximum(y, 0.), 'camera': lambda x, y: np.maximum(-y, 0.)
     }
-    results = []
+    # Local ridges across both sides, away from the centre of curvature
+    # of the full back. A common high strip can act as a rocking axis.
+    for y0 in (-20, 0, 15):
+        for sign in (-1, 1):
+            profiles[f'cross {y0} {sign}'] = lambda x, y, t=y0, s=sign: s*np.minimum(abs(y-t), 40.)
+
+    fields = {}
     for name, profile in profiles.items():
         field = profile(*whole.T)
         dz = ((profile(*sites.T)-field.max()) * SPEC['land_spread_mm'] /
               max(np.ptp(field), 1e-9))
+        fields[name] = dz
+    if separate is not None:
+        for count in (1, 2):
+            for ids in combinations(np.unique(separate), count):
+                label = ','.join(map(str, ids))
+                selected = np.isin(separate, ids)
+                fields[f'pad {label} low'] = -SPEC['land_spread_mm']*selected
+                fields[f'pad {label} high'] = -SPEC['land_spread_mm']*~selected
+    results = []
+    for name, dz in fields.items():
         planes = upper(sites, dz, face)
         slope = planes[:, :2]
         rise = face.span(slope)
@@ -199,11 +311,15 @@ def limits(rows):
 
 def supports(xy, *, obstructed=False):
     poses, rows, warped = [], [], []
+    grid_groups = patches(xy)
     for face in fixtures():
         sites, result = contact(xy, face)
         record = dict(face=face.label, contact=result, shape='bank' if face.bank else 'discs')
         if not obstructed and result and result['residual_mm'] >= SPEC['residual_margin_mm']:
-            cases = warp(sites, face, whole=xy)
+            separate = grid_groups[face.inside(xy, SPEC['edge_reserve_mm'])]
+            record['patches'] = len(set(separate))
+            cases = warp(sites, face, whole=xy, separate=separate)
+            record['height_cases'] = len(cases)
             warped.extend(dict(**w, face=face.label) for w in cases)
             record['height'] = {k: v[k] for k, v in limits(cases).items()}
         rows.append(record)
@@ -211,14 +327,29 @@ def supports(xy, *, obstructed=False):
         # The independent height proof below encloses the *entire* moving set.
         poses.extend((face, angle) for angle in TURN)
     coverage(poses)
+    grid_cases = len(warped)
+    extra = {}
+    if not obstructed and all('height' in r for r in rows):
+        for face in intermediate():
+            sites, result = contact(xy, face)
+            if not result or result['residual_mm'] < SPEC['residual_margin_mm']:
+                continue
+            separate = grid_groups[face.inside(xy, SPEC['edge_reserve_mm'])]
+            cases = warp(sites, face, whole=xy, separate=separate)
+            if len(cases) != 14 + len(set(separate))*(len(set(separate))+1):
+                raise ValueError(f'Incomplete height perturbations on {face.label}')
+            extra[face] = len(cases)
+            warped.extend(dict(**w, face=face.label) for w in cases)
     groups = {}
     for key in ('bank', 'discs'):
         group = [r for r in rows if r['shape'] == key]
         worst = min(group, key=lambda r: r['contact']['residual_mm'] if r['contact'] else -1e6)
         groups[key] = dict(placements=len(group), turns=len(TURN), worst=worst,
                            without_support=sum(r['contact'] is None for r in group),
-                           unstable=sum('height' not in r for r in group))
-    return dict(groups=groups, poses=len(poses), height=limits(warped) if warped else {}, rows=rows)
+                           uncertified=sum('height' not in r for r in group))
+    return dict(groups=groups, poses=len(poses), height_cases=len(warped),
+                grid_cases=grid_cases, off_grid=dict(placements=len(extra), cases=sum(extra.values())),
+                patches=len(set(grid_groups)), height=limits(warped) if warped else {}, rows=rows)
 
 
 def witness(parts, face, z, bearing, angle):
@@ -249,7 +380,12 @@ def survey(parts, *, bearing, play):
     # A lower bound over *all* XY, even outside the footprint, covers corners,
     # non-planar ridges, any swivel and any lateral error of the moving set.
     gaps = {k: plane-v for k, v in heights.items() if k != 'plate'}
-    result = supports(land(parts['plate'], plane), obstructed=min(gaps.values()) <= 0)
+    xy = land(parts['plate'], plane)
+    result = supports(xy, obstructed=min(gaps.values()) <= 0)
+    if min(gaps.values()) > 0:
+        result['continuous'] = continuous(xy)
+    for row, face in zip(result['rows'], fixtures(), strict=True):
+        row['face_area_mm2'] = measure(face, plane)
     drop = result['height'].get('drop_mm', {}).get('drop_mm')
     adverse = None if drop is None else {
         k: g - play.get(k, 0.) - 2*SPEC['height_each_mm'] - drop for k, g in gaps.items()}
@@ -290,13 +426,46 @@ def judge(study):
     fits = {}
     for kind in ('bank', 'discs'):
         rows = [r for f, r in zip(required, study['rows']) if f.bank == (kind == 'bank')]
-        fits[kind] = clear and all(row['contact'] for row in rows)
+        fits[kind] = clear and all(row['contact'] and row['face_area_mm2'] > 0 for row in rows)
     fits['balance'] = clear and all(
+        study['continuous'][k]['covered'] == study['continuous'][k]['cells'] == n and
+        study['continuous'][k]['residual_mm'] >= SPEC['residual_margin_mm']
+        for k, n in [('bank', 250), ('discs', 100)]) and all(
         r['contact'] and r['contact']['residual_mm'] >= SPEC['residual_margin_mm']
         for r in study['rows'])
     fits['height'] = bool(fits['balance'] and study['worst_gap_mm'] and
         min(study['worst_gap_mm'].values()) > 0 and
-        all('height' in r and r['height']['tilt_deg'] <= SPEC['max_tilt_deg'] and
-            max(r['height']['reversal_mm'], r['height']['rise_mm']) <= SPEC['max_face_rise_mm']
-            for r in study['rows']))
+        study['grid_cases'] == sum(r['height_cases'] for r in study['rows']) and
+        study['off_grid']['placements'] == 320 and
+        study['height_cases'] == study['grid_cases'] + study['off_grid']['cases'] and
+        all('height' in r and r['height_cases'] == 14+r['patches']*(r['patches']+1)
+            for r in study['rows']) and
+        study['height']['tilt_deg']['tilt_deg'] <= SPEC['max_tilt_deg'] and
+        max(study['height'][k][k] for k in ('rise_mm', 'reversal_mm')) <= SPEC['max_face_rise_mm'])
     return fits
+
+
+def arc_tip(parts):
+    """Check the Arc comparison against the real fillet, bow and camera rim.
+
+    Tangency at the two side edges of the rectangle. Keep testing the
+    full gauge at first touch, halfway and at the second contact.
+    """
+    rim_y = 54.70 - sqrt(14.81**2-10.05**2)
+    span, offset = 24.89 + rim_y, 7.50 - 5.20 - 1.14
+    limit = atan2(offset, span) + asin(1.14/hypot(offset, span))
+    rows = []
+    for fraction in (0., .5, 1.):
+        a = limit*fraction
+        z = 7.5-24.89*tan(a)+1.14*(1/cos(a)-1)
+        gauge = Face(65, 100, 0, 0, 0).gauge(z).rotate((0, 0, z), (1, 0, z), -degrees(a))
+        contacts = {}
+        for k, part in parts.items():
+            if part.distance(gauge) < 1.e-6:
+                assert abs(part.intersect(gauge).Volume()) < 1.e-6
+                contacts[k] = part.intersect(gauge.translate((0, 0, -.03))).Volume()
+                assert contacts[k] > 1.e-5
+        assert set(contacts) == ({'rotor', 'sleeve'} if fraction == 1 else {'rotor'})
+        rows.append(dict(tilt_deg=degrees(a), difference_mm=100*sin(a),
+                         lowered_003_mm3=contacts))
+    return rows

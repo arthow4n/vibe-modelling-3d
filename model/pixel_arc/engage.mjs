@@ -14,6 +14,9 @@ import {approach} from '../pixel_three/sweep.mjs'
 const source=new URL('../../docs/objects/pixel-arc.json',import.meta.url)
 export const data=JSON.parse(fs.readFileSync(source))
 export const review=arc(data)
+
+// Keep both candidates on the same recorded hand, motion and contacts.
+export function pickup(data,review){
 const {gauge,...bodies}=review.base
 const pose=a=>({...bodies,ring:review.raised(a)})
 const surface=p=>forearm(reaching(p),144)
@@ -21,7 +24,7 @@ const clamp=v=>Math.min(1,Math.max(0,v))
 const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t)
 const fixed=Object.entries(bodies).filter(([k])=>k!=='ring')
 const around=Object.fromEntries(fixed.map(([k,m])=>[k,inspectSurface(m)]))
-export function entries(a,yaw=0){
+function entries(a,yaw=0){
   if(yaw){
     assert.equal(a,0)
     return review.pose({page:'mount',at:yaw}).parts.filter(p=>p.key!=='gauge')
@@ -32,7 +35,7 @@ export function entries(a,yaw=0){
     key,mesh,index:around[key]||inspectSurface(mesh)
   }))
 }
-export const distance=(index,a)=>index.near({a,b:a,r:0},.2).gap
+const distance=(index,a)=>index.near({a,b:a,r:0},.2).gap
 
 // Positive work per N corresponds to opening. Swivel torque also matters
 // because an oblique push can turn the hub away from the finger.
@@ -90,7 +93,7 @@ function seat(s,angle){
 }
 
 const names=['thumb','index','middle','ring','little']
-export function digit(skin,key){
+function digit(skin,key){
   const id=names.indexOf(key)
   const ids=vertices.map(v=>v.slice(3).some((j,i)=>i%2===0&&Math.floor(j/5)===id&&j%5>=1))
   const faces=skin.faces.filter(f=>f.every(i=>ids[i]))
@@ -151,7 +154,7 @@ function first(head,z){
 // Check the same low, straight entry with the case parked off its marks.
 // Undo the swivel for the hinge moment but keep every obstacle in the
 // actual turned pose. This screens first touch only.
-export function lane(x=1.66,z=1.15){
+function lane(x=1.66,z=1.15){
   const reach=y=>surface({x,y,z})
   const probe=approach(reach(-60),[0,1,0])
   return function parked(at){
@@ -177,7 +180,7 @@ export function lane(x=1.66,z=1.15){
 // target. The same material point of the pad follows the same arch.
 // A vertical normal alone produces no swivel torque. The tangential
 // force below is conditional on sticking, with no load on the bow.
-export function recover(first){
+function recover(first){
   const high=Math.max(...bodies.rotor.points.map(p=>p[2]))
   const p={head:0,tilt:7,bend:13,x:0,y:0,z:0,a:0,ext:0,curl:0}
   const sole=surface(p).points
@@ -219,7 +222,7 @@ export function recover(first){
   return rows
 }
 
-export function path(angle){
+function path(angle){
   for(const x of [-38.15,38.15])for(const y of [-62,62])
     assert(distance(around.sleeve,[x,y,-10])<.0001,'Leg reaction off the screen lip')
   const rows=[]
@@ -258,3 +261,7 @@ export function path(angle){
   assert(lost.gap>.05,'Failure control still in contact')
   return {rows,trials,lost:lost.gap}
 }
+
+return {entries,distance,digit,lane,recover,path,above,first,load}
+}
+export const {entries,distance,digit,lane,recover,path}=pickup(data,review)

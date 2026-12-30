@@ -1,0 +1,30 @@
+{
+  "inputs": "b851209788c273875d71c78ca55f780a482a38dbd11982a47e5bd6071ac34209",
+  "sha256": "24841b2c58f9f9676132199c4da85edefffae25b15478cbccdad24283eee63cc",
+  "data": {
+    "use": {
+      "file": "pixel-bridge.html",
+      "entry": "#seat&at=10",
+      "bytes": 1468100,
+      "codec": "avc1",
+      "captions": true,
+      "silent": true,
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.75,
+      "changed": 25448
+    },
+    "assembly": {
+      "file": "pixel-bridge-afffe833cb97.html",
+      "entry": "#play=all&t=11.2",
+      "bytes": 3103886,
+      "codec": "avc1",
+      "captions": true,
+      "silent": true,
+      "width": 1280,
+      "height": 720,
+      "seconds": 13.333333,
+      "changed": 11677
+    }
+  }
+}

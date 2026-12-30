@@ -40,9 +40,9 @@ def fit(native, items, setup):
     return dict(centre=setup.centre, yaw=setup.yaw, q=chain, other=left)
 
 
-def replay(native, study, solutions, images):
+def replay(native, study, solutions, images, script=SCRIPT):
     states = study["rows"]
-    check = ["node", SCRIPT, "check"]
+    check = ["node", script, "check"]
     if images:
         check.append("--images")
     record = json.loads(subprocess.check_output(

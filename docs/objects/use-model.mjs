@@ -10,6 +10,10 @@ export async function readModel(id) {
 
 export async function loadModel(id,read=readModel) {
   switch(id){
+    case 'pixel-bridge':{
+      const [{bridge},data,old]=await Promise.all([import('./pixel-bridge.mjs'),read(id),read('pixel-arc')])
+      return bridge(data,old)
+    }
     case 'pixel-arc':{
       const [{arc},data]=await Promise.all([import('./pixel-arc.mjs'),read(id)])
       return arc(data)

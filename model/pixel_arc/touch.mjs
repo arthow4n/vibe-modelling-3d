@@ -5,7 +5,9 @@ import assert from 'node:assert/strict'
 import {reaching} from '../../docs/objects/three-hand.mjs'
 import {forearm} from '../../docs/objects/palm.mjs'
 import {inspectSurface} from '../../examples/fit/hand-clearance.mjs'
-import {review,entries,lane} from './engage.mjs'
+import * as arc from './engage.mjs'
+
+export function compare({review,entries,lane},tilt=2){
 
 const fixed=entries(0).filter(p=>p.key!=='ring')
 const ring=inspectSurface(review.base.ring)
@@ -19,7 +21,7 @@ const low=s=>s.a?Math.min(s.a[2],s.b[2])-s.r:
 // Re-seat the lowest middle finger primitive at the stated height.
 // Find the contact using the true ellipsoid test, including the nail.
 function native(z){
-  const init={x:1.66,y:-57.5,z:0}
+  const init={x:1.66,y:-57.5,z:0,tilt}
   const up=z-Math.min(...middle(reaching(init)).map(low))
   function hand(y){return reaching({...init,z:up,y})}
   function touches(y){return middle(hand(y)).some(s=>ring.bound(s)<0)}
@@ -52,10 +54,15 @@ function native(z){
 // A number is the opening moment in N mm for 1 N along the normal.
 const rigid=[.65,1.15,2.15,3.8].map(native)
 const angles=[-180,-150,-120,-90,-60,-45,-30,-20,-10,0,10,20,30,45,60,90,120,150]
-assert.deepEqual(rigid.map(p=>p.opens),[true,true,true,false])
-assert(rigid.every(p=>!p.skinCrosses&&p.skinGap>1))
 const survey=[-4.34,1.66,7.66].map(x=>{
   const result=angles.map(lane(x)).map(p=>p.block||+p.drive.toFixed(3))
   return {x,z:1.15,result}
 })
-console.log(JSON.stringify({rigid,angles,survey},null,2))
+return {rigid,angles,survey}
+}
+if(import.meta.main){
+  const result=compare(arc)
+  assert.deepEqual(result.rigid.map(p=>p.opens),[true,true,true,false])
+  assert(result.rigid.every(p=>!p.skinCrosses&&p.skinGap>1))
+  console.log(JSON.stringify(result,null,2))
+}

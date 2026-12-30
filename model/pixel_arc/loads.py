@@ -66,7 +66,7 @@ def capture(parts):
     return rows
 
 
-def band(parts):
+def band(parts, a=a):
     flat = a.move(a.lift(parts["ring"], -a.PITCH), y=-a.AXIS)
     tip, = cut(flat, 0, 0)
     journal, = cut(flat, 0, 18)
@@ -142,7 +142,7 @@ def carrier(parts):
                 flange_MPa=flange, lip_MPa=lip, edge_flange_MPa=biased)
 
 
-def rim(parts):
+def rim(parts, a=a):
     """Can four local returns oppose a perpendicular pull on the hinge?
 
     A separate load case from weight through the centre of the dummy.

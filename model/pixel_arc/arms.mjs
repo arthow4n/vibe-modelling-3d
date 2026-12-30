@@ -13,7 +13,10 @@ import {reaching} from '../../docs/objects/three-hand.mjs'
 import {between,inspectSurface} from '../../examples/fit/hand-clearance.mjs'
 import {inspectPose} from '../../examples/fit/scene.mjs'
 import {intact} from '../pixel_three/audit.mjs'
-import {data,digit,distance,entries,path,review} from './engage.mjs'
+import * as arc from './engage.mjs'
+
+export function replay({data,digit,distance,entries,path,review},folder){
+
 
 // Explicit independent finger coordinates for native replay of reaching().
 // Anchors, all joints and actual centres are cross checked on return.
@@ -37,7 +40,7 @@ function figure(name,parts,eye,target,span,w=720,h=480){
   const pixels=raster(parts,2*w,2*h,eye,{target,span})
   execFileSync('convert',['-size',2*w+'x'+2*h,'-depth','8','rgba:-',
     '-background','#edf2ee','-alpha','remove','-resize',w+'x'+h,'-quality','90',
-    'model/pixel_arc/notes/'+name+'.webp'],{input:pixels})
+    folder+name+'.webp'],{input:pixels})
 }
 const block=stock()
 block.block(-45,-10,-80,80,-82,131)
@@ -120,7 +123,7 @@ function verify({rows,centre,yaw,other,q},images){
     // Keep the strict publication result alongside the skin-only study.
     // The alternate native fingers are larger in several directions.
     if(phase==='hook'&&p.a===0){
-      try{inspectPose('Arc',object.concat(right,left),{r:h,l:idle},.001)}
+      try{inspectPose(review.id,object.concat(right,left),{r:h,l:idle},.001)}
       catch(e){strict=e.message}
     }
     let low=1
@@ -212,3 +215,5 @@ if(process.argv[2]==='input'){
 }else if(process.argv[2]==='check'){
   output(verify(input(),process.argv.includes('--images')))
 }else throw Error('Run handling.py')
+}
+if(import.meta.main)replay(arc,'model/pixel_arc/notes/')

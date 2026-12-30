@@ -1,0 +1,29 @@
+{
+  "inputs": "40052aee24bba530cc0090f59af97f50188a0e43811f25af9b3e842c3f1b3bde",
+  "sha256": "67142f9d3365e6a8e96874916ac2e900f89726ee449a152c573a40f80c0fa38c",
+  "data": {
+    "tilt": 8,
+    "poses": 136,
+    "ranges": [
+      {
+        "label": "distph3_coll_2_r",
+        "from": 0,
+        "end": 7
+      },
+      {
+        "label": "skin",
+        "from": 8,
+        "end": 62
+      },
+      {
+        "label": "distph3_coll_r",
+        "from": 63,
+        "end": 95
+      }
+    ],
+    "driverError": 0.0001999999999782176,
+    "largestStep": 1.0770329614269016,
+    "fixedGap": 0.25914846851077034,
+    "minSkinDrive": 5.196064093035419
+  }
+}

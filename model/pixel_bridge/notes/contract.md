@@ -70,7 +70,7 @@ The 9 mm thick rectangular and round gauges have unbroken undersides.
    Respect openings. Use a 0.5 mm grid, drop sites without four neighbours
    and leave 0.5 mm inside each face edge to avoid grazing contacts.
    Take the convex hull of those real patches. Hull area is the span
-   of support, not plastic contact area. Test normal loads **anywhere**
+   of support. Its area includes empty spans between contacts. Test normal loads **anywhere**
    within 8 mm of a bank centre or 4 mm of a disc centre, roughly a
    quarter or a fifth of the smaller half-width. Require another 2 mm
    signed margin after that shift. No moving part may be needed. This
@@ -79,7 +79,12 @@ The 9 mm thick rectangular and round gauges have unbroken undersides.
    bearing play as well as print height. Allow one 0.20 mm course high
    on an obstruction and one low on the back. Separately distort the
    entire land by up to one more course peak to valley. Try a crown,
-   dish, both twists and each side or end curling. Lower a rigid plane
+   dish, both twists and each side or end curling. Also vary all single
+   and paired connected patches by a course, in either direction. Try
+   a high ridge and a trough across both rails at Y −20, 0 and 15.
+   Give the local deviation a 40 mm run to full depth. These last six
+   cases allow a transverse high spot even on uninterrupted rails.
+   Lower a rigid plane
    onto the upper convex hull of each height field. Include every contact
    triangle under the permitted load disc, both sides of any switch,
    and the overhanging corners. Limit tilt to 0.5° and rise or movement
@@ -91,8 +96,40 @@ The 9 mm thick rectangular and round gauges have unbroken undersides.
    rescaled a local 0.20 mm curl to each individual footprint. It gave
    0.60° even on an uninterrupted plate under a centred Ø40 face. Keep
    this fault in the [negative controls](../../../tests/test_pixel_contract.py).
-   Local steps, strings, sharp high spots and out-of-flat prints can
-   rock. Reject one that does. The smooth fields cannot rule them out.
+   A sharp local step, string or high spot can still cause rocking.
+   Reject a print that does. The specified fields test finite scenarios.
+   They cannot certify arbitrary damage, wear or random surface errors.
+
+## How the tests changed the design
+
+- On Arc this is a flatness and load problem even **without** an offset.
+  [The full-face replay](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-bridge.html#failure&at=100&detail=1)
+  starts at both arches. The rim first meets the sides of the bank near
+  Y 43.82. The angle to this tangent is 1.918°, a 3.35 mm end difference.
+  The verifier checks the entire solid at first touch, halfway and at
+  the new support. Lowering it another 0.03 produces overlap with the
+  arches and, in the tipped position, the camera rim too.
+- Ten small pads were stable at nominal height. Taking one pad a
+  layer off level exposed eight failures in 2,860 trials. The worst
+  angle was 0.704°. A twelve-pad version survived the smooth fields
+  and all 3,648 single changes. **Two** pads high or low exposed 387
+  failures in 17,610 trials. Raising the two short side pads under a
+  Ø56 disc at Y 5 tipped it 1.76°. The opposite edge changed 0.94 mm
+  under load reversal. The [actual sampled top](pad-trial.json) and
+  [replay](../../../tests/test_pixel_contract.py) preserve that failure.
+- Two continuous rails replace the separated contacts. Each wraps the
+  moving aperture and extends up the back before turning out. Both
+  meet every footprint. There are 14 shape perturbations plus two
+  directions each for the two rails and the pair. The pair raised or
+  lowered together gives level controls. Counting these and the
+  symmetric single changes gives 20 evaluations per position, 3,600
+  on the original placement grid. A second check takes 64 positions
+  per shape from an unscrambled Halton sequence across the complete
+  placement ranges. The additional 6,400 evaluations raised the worst
+  slope from 0.4443° to 0.4492° and reversal from 0.5656 to 0.5850 mm.
+  The 10,000 height cases remain finite. A separate conservative bound
+  covers nominal balance between positions and angles.
+  [Results and limits](checks.md#whole-face)
 
 ## Make the decision
 
@@ -101,7 +138,9 @@ exit means a report exists. The other commands are fresh gates. A
 denial exits nonzero. Arc must be denied.
 
 ```sh
-./execute.py --threads 1 model/pixel_bridge/verification.py --variant arc
+./execute.py --threads 1 model/pixel_bridge/verification.py --variant bridge
+./execute.py --threads 1 model/pixel_bridge/release.py --variant bridge --stage digital
+./execute.py --threads 1 model/pixel_bridge/release.py --variant bridge --stage product
 ./execute.py --threads 1 model/pixel_bridge/release.py --variant arc --stage digital
 ./execute.py --threads 1 model/pixel_bridge/release.py --variant arc --stage product
 uv run --locked python -m pytest -q tests/test_pixel_contract.py
@@ -116,3 +155,15 @@ The digital stage alone never qualifies the product. Real print, actual
 device fit, blind pickup, acceptance of the profile, attachment, strength
 and wear remain separate physical questions. No evidence transfers from
 a rejected design or from a successful simulation.
+
+
+The [assembly, hand, movie and path records](../receipts.py) are
+measurements from expensive runs. Each binds the result to the covered
+source files and relevant assets. The release script checks both
+digests before reading measurements, reimports the STEP solids and
+reruns the geometry, motion, equilibrium, browser and regression checks.
+The hand force solutions are retained with the arm replay. Recreate
+the records using [the commands](print.md#reproduce) only after running
+the underlying jobs. Editing a digest cannot qualify a changed design.
+The inventory and evidence hashes detect drift. Deliberate changes to
+the verifier require independent review, like changes to the CAD.
