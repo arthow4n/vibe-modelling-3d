@@ -5,6 +5,7 @@ Run ./execute.py model/sunglasses_slide/fit.py from the repository root.
 import json
 from hashlib import sha256
 from pathlib import Path
+from execution.print_mesh import artifact_bytes
 
 import cadquery as cq
 from OCP.BRepClass3d import BRepClass3d
@@ -23,7 +24,7 @@ def parts(folder, stem):
     row, = [r for r in json.loads((folder/'beds.json').read_text()) if r['name']==stem]
     for ext in ('stl', 'step'):
         file = folder/(stem+'.'+ext)
-        assert sha256(file.read_bytes()).hexdigest()==row[ext+'_sha256']
+        assert sha256(artifact_bytes(file)).hexdigest()==row[ext+'_sha256']
     items = cq.importers.importStep(str(file)).solids().vals()
     assert len(items)==row['solids']
     for p in sorted(items, key=lambda a: a.Center().y):

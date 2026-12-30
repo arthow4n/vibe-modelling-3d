@@ -8,6 +8,7 @@ from collections import defaultdict
 from hashlib import sha256
 from math import hypot
 from pathlib import Path
+from execution.print_mesh import artifact_bytes
 
 from cad_inspection.sliced import retained_plate, slice_section
 from model.pixel_grip.paths import clear_span, origin
@@ -21,7 +22,7 @@ def read_run(path, folder):
     root = Path(report['slice']['kept_run_directory'])
     saved, mesh, code = retained_plate(root)
     name = Path(saved['model']).stem
-    assert (folder / (name+'.stl')).read_bytes() == mesh.read_bytes()
+    assert artifact_bytes(folder / (name+'.stl')) == mesh.read_bytes()
     assert report['slice']['input_sha256'] == saved['input_sha256']
     assert sha256(code.read_bytes()).hexdigest() == report['slice']['primary_gcode_sha256'][code.name]
     return root, name

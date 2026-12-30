@@ -14,7 +14,7 @@ features are used.
 | Need | Read |
 | --- | --- |
 | Run an experiment/check script | [Running scripts](#running-scripts): options, budgets and exit behavior |
-| Build, view, export or smoke-slice CAD | [CAD evaluation and exports](#cad-evaluation-and-exports): selection, placement, paired files and JSON status |
+| Build, view, export or smoke-slice CAD | [CAD evaluation and exports](#cad-evaluation-and-exports): selection, placement, STEP, local meshes and JSON status |
 | Reuse deterministic geometry or artifacts | [CAD iterations](#cad-iterations-and-incremental-outputs): complete inputs, fresh/reused distinction |
 | Batch work or recover interruptions | [Scheduling and recovery](#concurrent-agents-scheduling-and-recovery) |
 | Understand publication/isolation guarantees | [Architecture contract](#architecture-contract-version-1) |
@@ -140,30 +140,46 @@ upright in side/isometric views and Y in top/bottom views; successful views repo
 camera directions. Camera orientation changes the image, not print placement.
 Older pre-correction images may look tilted; do not infer placement from screen-up.
 
-`--export` writes STEP and STL beside the source with its stem. `--slice` implies
-that pair and smoke-reviews the STL; for existing STL/3MF use `--slice-existing`
-without rebuilding. The selected geometry/placement is shared by both exports.
-Use `_assembled.step` for an additional inspection pose. Respect explicitly
-requested export arrangements; add 3MF/other formats only when useful. A wrapper
-may handle custom naming/component exports or specific checks without duplicating
-the evaluator's conversion safeguards.
+Publish the parametric source and print-ready **STEP**. Use
+[`--review`](../cad_inspection/README.md#review-in-chat) for preview.
+Keep the supplied units and placement. Use `_assembled.step` for an
+additional inspection pose. Keep references out of the print layout.
 
-STL meshing uses **0.003 mm absolute linear deflection and 0.5 rad angular
-deflection**, with `relative=False`, matching Orca GUI's default STEP-import
-settings. The STL slice checks one mesh. A STEP importer can make a different
-one, even with those settings.
-Object-owned exporters must use these absolute settings. Historical exporters
-and their pairs remain historical; when that object is next revised, update its
-exporter, paired artifacts and affected slice evidence together.
+| Command option | Result for `part.py` |
+| --- | --- |
+| `--export` | `part.step` beside the source |
+| `--mesh` | STEP plus `.execution/part.stl` and `.execution/part.mesh.json` for local checks |
+| `--slice` | Same files, Orca review of that STL and automatic-support probe |
+| `--slice-existing FILE` | Review a supplied STL or an existing 3MF directly, without rebuilding CAD |
 
+Both exports use the same selected shape in the same orientation. The
+diagnostic mesh uses **0.003 mm absolute linear deflection, 0.5 rad angular
+deflection, relative=False**. For custom layouts use
+`diagnostic_mesh(shape, step, __file__)` from [the evaluator](../evaluate_model.py)
+after exporting and validating that STEP. This records the exporter hash
+and tool versions with the local mesh. Keep sample meshes local too. STL files
+and `.execution/` are ignored. A local mesh is bound to the exact STEP and
+mesh hashes. After a STEP-only change, request a fresh matching mesh before
+[running exchange checks](../cad_inspection/README.md#check-an-exported-bed).
+
+For a new slice retain the entry source and dependency revision, source and
+export SHA-256 values, versions, tessellation settings, `slice.input_sha256`,
+placement, effective profiles and review outcome. The evaluator reports the
+export hashes even on cache hits. With `--slice-keep-run`, a CAD slice also
+keeps `cad.json` alongside the exact Orca input and settings snapshots.
+Review evidence for private paths before publication.
+
+A successful slice describes **the mesh Orca actually received**. Orca's GUI
+STEP importer can produce different triangles even at the same deflections.
 For an import warning, identify the exact file, version, settings and stage.
 If possible, inspect the saved model project before repair. Count edges by
 vertex index in each mesh. Merging coincident points hid the
 [split seam](../model/pixel_11_pro_xl_case/notes/import.md). The same
 [`meshes()`](../model/pixel_11_pro_xl_case/check_import.py) check caught
 [354 unpaired edges on R8](../model/tpu_coil_cord/notes/r8_retained.md#orca-import-comparison).
-Keep the STEP. Point to a verified matching STL for that importer if it avoids
-the fault. Check scale, grouping and placement. A later printer rejection is
+Keep the STEP. For a known exception, explain the affected importer and
+link the verified archived input beside that STEP. Check scale, grouping
+and placement. A later printer rejection is
 a separate question.
 
 For valid evaluation requests, stdout is one JSON report. Inspect geometry validity,
@@ -179,7 +195,7 @@ Retain native evidence when useful, without rebuilding it into a second schema:
 
 ```sh
 ./evaluate_model.py model/object/object.py --views none --slice \
-  --report model/object/notes/final_review.json --summary
+  --report .execution/final_review.json --summary
 ```
 
 `--report` resolves from the command's working directory, creates parents and
@@ -206,6 +222,40 @@ layout. Record different GUI arrangement/compound splitting: only actual CLI
 placement is covered. Manufacturing review is owned by
 [print planning](../.agents/skills/cadquery-3d-design/references/print-planning.md),
 not inferred from evaluator validity.
+
+### Recover an earlier slice input
+
+The [last paired tree](https://github.com/arthow4n/vibe-modelling-3d/tree/65969f9f7aa9ecfcf3f6eff5bab9758cd2644275/model)
+keeps the original source, layouts and mesh bytes. Earlier notes and print
+receipts may name a sibling STL or a historical exporter. Those names refer
+to the recorded revision. A fresh export can change byte order even when
+the triangles agree. Never substitute a STEP remesh for a recorded slice.
+
+The [reader](print_mesh.py) can use the paired Git blob directly when the
+STEP is byte-identical. For old tools that open a sibling STL, restore only
+the inputs needed, then use the exact setup in the object's print record.
+For example, from a clone with the paired revision available, run
+
+```sh
+uv run --locked python -m execution.print_mesh model/pixel_grip/grip_trial.step
+```
+
+This prints the STEP and mesh SHA-256 values and a permanent GitHub link.
+Compare them with [the receipt](../model/pixel_grip/beds.json), then use
+[the original slice and path commands](../model/pixel_grip/paths.md#reproduce-from-the-root).
+Multiple STEP paths or the archived `.step.gz` study layouts are accepted.
+The command refuses changed STEP bytes and never overwrites a different
+local mesh. If a shallow clone lacks the paired tree, fetch that revision
+with `git fetch origin 65969f9f7aa9ecfcf3f6eff5bab9758cd2644275`.
+For a superseded layout or source use its specific historical revision
+instead. Keep any recorded version and meshing settings with the original
+receipt. Where old settings are missing, treat them as unknown.
+
+Recovery confirms the original bytes. It cannot certify the old geometry.
+For example, the [first coil](../model/tpu_coil_cord/notes/r1_baseline.md)
+fails a fresh STEP validity check, and the [old wheel cover](../model/dental_travel_case/notes/matte_rotary.md#verification-and-remaining-limits)
+reopens as an open shell. Preserve these as evidence. For an actual print
+follow the current object record and any importer warning.
 
 ## CAD iterations and incremental outputs
 

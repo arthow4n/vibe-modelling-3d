@@ -6,7 +6,7 @@ has the same control and travel. No full-size result has been reported.
 The files and build procedure below are retained for diagnosis.
 The [current toothbrush case](../../dental_cup/README.md) uses a push button.
 
-[PLA set STEP](../inset_case.step) · [matching STL](../inset_case.stl) ·
+[PLA set STEP](../inset_case.step) ·
 [print source](../inset_case.py) · [dimensions and components](../inset_design.py) ·
 [sections and operating views](../renders/assembled/inset_assembled_inspections/sheet.svg)
 
@@ -294,7 +294,7 @@ would leave shocks, aging and cycle life open.
 | Item | Print status | Artifact | Remaining checks |
 | --- | --- | --- | --- |
 | Short lock sample | Yes, by context | [Print report](inset_mini.md#physical-feedback) | Could not operate by hand |
-| Full rigid set | Unknown | [STEP](../inset_case.step) · [STL](../inset_case.stl) | On hold after the short sample failed |
+| Full rigid set | Unknown | [STEP](../inset_case.step) | On hold after the short sample failed |
 | Existing uniform L20 | Yes, reported usable in earlier shell | [Liner record](../../dental_travel_case_liner/notes/uniform_l20.md) | Fit in this shell, packing and total weight |
 
 ## Reproduce

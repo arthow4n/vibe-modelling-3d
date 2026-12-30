@@ -5,6 +5,7 @@ and A/B/C source remain unchanged. Hinge construction reproduces closure_trials.
 at 578bc5d; both bearing positions and clearances remain the accepted baseline.
 """
 from pathlib import Path
+from evaluate_model import diagnostic_mesh
 import math
 import json
 import cadquery as cq
@@ -24,7 +25,7 @@ RAIL_HEIGHT = 3.0
 VIEW = 'print'  # print / closed / section
 SELECT = 'D_firm_side_printed_keeper'
 EXPORT = True
-ROOT = Path(globals().get('__file__', '/home/hevar/git/vibe-modelling-3d/model/sunglasses_case/keeper_latch_trials.py')).resolve().parent
+ROOT = Path(__file__).resolve().parent
 HY = DEPTH/2 + HINGE_RADIUS*math.sqrt(2) + 0.8
 SLOPE = math.tan(math.radians(RETAINING_ANGLE))
 REACH = LOOP_WALL_GAP + RELEASE_TRAVEL
@@ -181,7 +182,7 @@ for name,thickness in VARIANTS.items():
                    'bounds_mm':[bb.xlen,bb.ylen,bb.zlen]}
     if EXPORT:
         cq.exporters.export(layout,str(ROOT/(name+'.step')))
-        cq.exporters.export(layout,str(ROOT/(name+'.stl')),tolerance=0.025,angularTolerance=0.1)
+        diagnostic_mesh(layout, ROOT/(name+'.step'), __file__)
     if name==SELECT:
         result=layout if VIEW=='print' else cq.Compound.makeCompound([fixed.val(),close(moving).val(),catch.val()])
         if VIEW=='section':

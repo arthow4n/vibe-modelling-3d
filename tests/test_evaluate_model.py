@@ -29,7 +29,8 @@ def test_sibling_import_exports_and_view(tmp_path,isolation):
     assert all(item["ok"] for item in data["exports"] + data["views"])
     assert (tmp_path / "renders/piece_front.png").stat().st_size > 0
     assert (tmp_path / "piece.step").stat().st_size > 0
-    assert (tmp_path / "piece.stl").stat().st_size > 0
+    assert [item["format"] for item in data["exports"]] == ["STEP"]
+    assert not list(tmp_path.rglob("*.stl"))
 
     png = call(source, *isolation, "--views", "front", "--output-dir", "renders")
     assert png.returncode == 0, png.stderr + png.stdout
@@ -112,6 +113,41 @@ def test_changed_revision_cannot_replace_current_report(tmp_path,capsys):
     assert destination.read_text()=='newer evidence'
     assert not report['ok'] and report['errors'][0]['stage']=='report'
     assert 'report_path' not in json.loads(capsys.readouterr().out)
+
+
+def test_changed_export_cannot_replace_current_report(tmp_path, capsys):
+    from argparse import Namespace
+    from execution.identity import digest
+    from evaluate_model import emit_report
+
+    mesh = tmp_path / "part.stl"
+    mesh.write_bytes(b"sliced mesh")
+    export = {"path": str(mesh), "ok": True, "sha256": digest(mesh)}
+    destination = tmp_path / "review.json"
+    destination.write_text("newer evidence")
+    mesh.write_bytes(b"newer mesh")
+    report = {"ok": True, "exports": [export], "errors": []}
+    emit_report(report, Namespace(report=destination, summary=True))
+    assert destination.read_text() == "newer evidence"
+    assert not report["ok"] and "Export changed" in report["errors"][0]["message"]
+    assert "report_path" not in json.loads(capsys.readouterr().out)
+
+
+def test_custom_layout_uses_private_mesh_and_records_exporter(tmp_path):
+    from execution.identity import digest
+    from execution.print_mesh import artifact_bytes, mesh_path
+    from evaluate_model import diagnostic_mesh, cad_versions, TESSELLATION
+
+    shape = cq.Workplane("XY").box(1, 2, 3)
+    step = tmp_path / "part.step"
+    cq.exporters.export(shape, str(step))
+    mesh = diagnostic_mesh(shape, step, __file__)
+    assert mesh == mesh_path(step) and not step.with_suffix(".stl").exists()
+    assert artifact_bytes(step.with_suffix(".stl")) == mesh.read_bytes()
+    assert json.loads(mesh.with_suffix(".mesh.json").read_text()) == {
+        "step_sha256": digest(step), "stl_sha256": digest(mesh),
+        "versions": cad_versions(), "tessellation": TESSELLATION, "exporter_sha256": digest(__file__),
+    }
 
 
 def test_summary_keeps_slice_review_status_and_full_saved_settings(tmp_path, monkeypatch, capsys):
@@ -332,3 +368,96 @@ def test_custom_environment_inputs_invalidate_geometry(tmp_path,monkeypatch):
     assert json.loads(call(source,'--reuse').stdout)['reuse']['geometry']
     monkeypatch.setenv('ENGINEERING_DIMENSION','7')
     assert not json.loads(call(source,'--reuse').stdout)['reuse']['geometry']
+
+
+def test_private_mesh_provenance_cache_and_stale_step(tmp_path, monkeypatch):
+    from cad_inspection.exchange import compare
+    from execution.identity import digest
+    from execution.print_mesh import artifact_bytes, mesh_path, mesh_record
+
+    monkeypatch.setenv('ENGINEERING_DATA', str(tmp_path / "records"))
+    source = tmp_path / "part.py"
+    source.write_text("import cadquery as cq\nresult = cq.Workplane('XY').box(3, 4, 5)\n")
+    step = source.with_suffix(".step")
+    legacy = source.with_suffix(".stl")
+    mesh = mesh_path(source)
+    record = mesh.with_suffix(".mesh.json")
+    first = call(source, "--mesh", "--summary")
+    assert first.returncode == 0, first.stderr + first.stdout
+    report = json.loads(first.stdout)
+    assert report["source_sha256"] == digest(source)
+    assert all(report["versions"][k] for k in ("cadquery", "ocp", "python"))
+    assert [item["sha256"] for item in report["exports"]] == [digest(step), digest(mesh)]
+    assert not legacy.exists() and mesh.parent == tmp_path / ".execution"
+    assert report["exports"][1]["role"] == "diagnostic"
+    assert json.loads(record.read_text()) == mesh_record(report)
+    assert mesh_record(report)["tessellation"] == {"linear_mm": .003, "angular_rad": .5, "relative": False}
+    assert compare(step, mm=.04, fraction=.002)["stl_sha256"] == digest(mesh)
+    mesh.write_bytes(b"damaged")
+    with pytest.raises(ValueError, match="Stale diagnostic"):
+        artifact_bytes(legacy)
+    second = json.loads(call(source, "--mesh").stdout)
+    assert all(item["reused"] for item in second["exports"])
+    assert digest(mesh) == report["exports"][1]["sha256"]
+    legacy.write_bytes(b"other mesh")
+    with pytest.raises(ValueError, match="Conflicting"):
+        artifact_bytes(legacy)
+    assert compare(step, mm=.04, fraction=.002, mesh_path=mesh)["solids"] == 1
+    legacy.unlink()
+    source.write_text(source.read_text().replace("3, 4, 5", "5, 4, 3"))
+    assert call(source, "--export").returncode == 0
+    with pytest.raises(ValueError, match="Stale diagnostic"):
+        compare(step, mm=.04, fraction=.002)
+
+
+@pytest.mark.parametrize(("views", "mismatch"), [("none", False), ("front", False), ("none", True)])
+def test_slice_uses_exact_export_and_guards_overlapping_views(tmp_path, monkeypatch, capsys, views, mismatch):
+    import evaluate_model
+    from execution.identity import digest
+    from execution.print_mesh import mesh_path, mesh_record
+
+    source = tmp_path / "part.py"
+    source.write_text("import cadquery as cq\nresult = cq.Workplane('XY').box(3, 4, 5)\n")
+    run = tmp_path / "run"
+    run.mkdir()
+
+    def reviewed(model, **kwargs):
+        assert kwargs["keep_run"] and model.name == "part.stl"
+        assert not source.with_suffix(".stl").exists()
+        return dict(model=str(model), kept_run_directory=str(run), review_required=False,
+                    input_sha256="0" * 64 if mismatch else digest(model))
+
+    monkeypatch.setattr(evaluate_model, "review", reviewed)
+    code = evaluate_model.main([str(source), "--slice", "--views", views, "--slice-keep-run"])
+    report = json.loads(capsys.readouterr().out)
+    if mismatch:
+        assert code == 1 and not report["slice"]["ok"] and not report["ok"]
+        assert "differs" in report["slice"]["message"]
+        assert not (run / "cad.json").exists()
+    else:
+        assert code == 0 and report["ok"], report
+        assert report["slice"]["model"] == str(mesh_path(source))
+        assert report["slice"]["input_sha256"] == digest(mesh_path(source))
+        assert json.loads((run / "cad.json").read_text()) == mesh_record(report)
+
+
+def test_diagnostic_outputs_cannot_replace_dependencies_or_reports(tmp_path):
+    import evaluate_model
+    from execution.print_mesh import mesh_path
+
+    source = tmp_path / "part.py"
+    source.write_text("raise RuntimeError('should not run')")
+    mesh = mesh_path(source)
+    mesh.parent.mkdir()
+    record = mesh.with_suffix(".mesh.json")
+    for path in (mesh, record):
+        path.write_text("input")
+        with pytest.raises(SystemExit) as error:
+            evaluate_model.main([str(source), "--mesh", "--dependency", str(path)])
+        assert error.value.code == 2 and path.read_text() == "input"
+    with pytest.raises(SystemExit):
+        evaluate_model.main([str(source), "--mesh", "--report", str(record)])
+    with pytest.raises(SystemExit):
+        evaluate_model.main(["--slice-existing", str(mesh), "--mesh"])
+    with pytest.raises(SystemExit):
+        evaluate_model.main(["--slice-existing", str(source.with_suffix(".step"))])

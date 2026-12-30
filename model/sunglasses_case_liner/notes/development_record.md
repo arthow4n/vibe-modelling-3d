@@ -4,8 +4,7 @@
 
 The **revised curved-corner liner** uses three air pockets around each rounded
 bend, in addition to the straight-wall channels. Print
-[sunglasses_case_liner.step](../sunglasses_case_liner.step), or its matching
-[STL](../sunglasses_case_liner.stl). The plate contains **two identical TPU cups**,
+[sunglasses_case_liner.step](../sunglasses_case_liner.step). The plate contains **two identical TPU cups**,
 one for each half of the already printed [accepted E case](../../sunglasses_case/notes/printing_and_design.md).
 [Print entry](../sunglasses_case_liner.py) · [Parametric builder](../design.py).
 
@@ -84,9 +83,9 @@ allowance. This is available geometry, not a measured glasses envelope.
 ## Rib-bounded bottom-panel sample — ironing comparison
 
 Use the explicitly named [bottom_sample_18p5mm.step](../bottom_sample_18p5mm.step) ·
-[matching STL](../bottom_sample_18p5mm.stl) · [source](../bottom_sample.py).
+[source](../bottom_sample.py).
 The [named export entry](../bottom_sample_18p5mm.py) uses the same authoritative crop;
-the earlier `bottom_sample.step/.stl` names remain compatible aliases.
+the earlier [bottom_sample.step](../bottom_sample.step) has the same geometry.
 This is a **18.5 × 18.5 × 1.6 mm** crop from the centre of the actual liner bottom,
 with the same **0.4 mm backing / 0.8 mm ribbed air core / 0.4 mm contact skin**.
 It includes the full bottom-panel sandwich, rather than just the first print
@@ -190,7 +189,7 @@ The user reported that the STEP still looked unchanged while the STL looked
 correct. A targeted [file inspection](sample_export_inspection.json),
 [reproducible checker](../inspect_sample_exports.py), re-imported the actual STEP:
 **18.5 × 18.5 × 1.6 mm**, with zero symmetric material difference from the current
-CAD. The delivered STL has matching dimensions within float32 representation;
+CAD. The [archived slice mesh](../../../execution/README.md#recover-an-earlier-slice-input) has matching dimensions within float32 representation;
 the preceding STEP at `14ecd3c` was **20 × 20 × 1.6 mm**. This exceptional STEP
 re-import/mesh-coordinate check addresses the specific reported mismatch and
 is not a new routine audit. The inspected local files were synchronized; which
@@ -356,7 +355,7 @@ liner is requested.
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
 | Test piece(s) | Yes — ironing sample, reported 2026-10-16 | Associated `bottom_sample_18p5mm.step/.stl`; 0.2 mm layers confirmed; exact printed file/other settings unknown | 10%/30% ironing flow leave line gaps; 50% described as perfect and preferred; 100% produces raised/bumpy top. No ironing-off control or full-liner finish result reported. Original S16 damping approval remains scoped to its fixture. |
-| Final printable object(s) | Yes — reported 2026-10-17; comparison 2026-10-19 | Current deliverables: revised `sunglasses_case_liner.step/.stl`; exact printed file/revision unknown | Successful fit and damping; user says dental-style wall breakage was absent. Recalled earlier 80 mm/s setting, exact role/actual speeds unverified. Actual material, orientation and full profile unknown; tape adhesion, internal channel condition and long-term wear not separately assessed. |
+| Final printable object(s) | Yes — reported 2026-10-17; comparison 2026-10-19 | Revised [liner STEP](../sunglasses_case_liner.step), [recorded slice input](../../../execution/README.md#recover-an-earlier-slice-input). Exact printed file/revision unknown | Successful fit and damping; user says dental-style wall breakage was absent. Recalled earlier 80 mm/s setting, exact role/actual speeds unverified. Actual material, orientation and full profile unknown; tape adhesion, internal channel condition and long-term wear not separately assessed. |
 
 ## Attribution
 

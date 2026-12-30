@@ -33,13 +33,13 @@ Each source selects the same geometry and placement for its STEP/STL pair.
 
 | Layout | Files and role |
 | --- | --- |
-| Cylinder joint test | [Python](../cylinder_thread_test.py), [STEP](../cylinder_thread_test.step), [STL](../cylinder_thread_test.stl): two short cups, full thread diameter/clearances and local grip band; assembled height 44 mm |
-| Complete cylinder | [Python](../cylinder_case.py), [STEP](../cylinder_case.step), [STL](../cylinder_case.stl): two cups, exterior ends on bed, mouths upward |
-| Revised loose grip | [Python](../r2_handle_clip.py), [STEP](../r2_handle_clip.step), [STL](../r2_handle_clip.stl): quickest clip test, compatible with the existing printed socket |
-| R2 integrated section | [Python](../r2_section_test.py), [STEP](../r2_section_test.step), [STL](../r2_section_test.stl): 44 mm axial crop, one hinge station, grip/gate/keeper and relocated production latch; seven parts |
-| R2 lower shell | [Python](../r2_body.py), [STEP](../r2_body.step), [STL](../r2_body.stl) |
-| R2 upper shell | [Python](../r2_lid.py), [STEP](../r2_lid.step), [STL](../r2_lid.stl) |
-| R2 accessories | [Python](../r2_hardware.py), [STEP](../r2_hardware.step), [STL](../r2_hardware.stl): two clips, two links, two long body pins, two shorter lid pins and two gate pins |
+| Cylinder joint test | [Python](../cylinder_thread_test.py), [STEP](../cylinder_thread_test.step): two short cups, full thread diameter/clearances and local grip band; assembled height 44 mm |
+| Complete cylinder | [Python](../cylinder_case.py), [STEP](../cylinder_case.step): two cups, exterior ends on bed, mouths upward |
+| Revised loose grip | [Python](../r2_handle_clip.py), [STEP](../r2_handle_clip.step): quickest clip test, compatible with the existing printed socket |
+| R2 integrated section | [Python](../r2_section_test.py), [STEP](../r2_section_test.step): 44 mm axial crop, one hinge station, grip/gate/keeper and relocated production latch; seven parts |
+| R2 lower shell | [Python](../r2_body.py), [STEP](../r2_body.step) |
+| R2 upper shell | [Python](../r2_lid.py), [STEP](../r2_lid.step) |
+| R2 accessories | [Python](../r2_hardware.py), [STEP](../r2_hardware.step): two clips, two links, two long body pins, two shorter lid pins and two gate pins |
 
 Do not print the inspection assemblies. Do not print duplicate sample hardware
 if reusing it in the full case. The main cylinder pair fits one plate; print the

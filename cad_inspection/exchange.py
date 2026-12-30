@@ -1,4 +1,4 @@
-"""Reopen paired Q2C layouts. Compare every closed skin, including internal air.
+"""Reopen STEP and its diagnostic or archived mesh. Compare every closed skin, including internal air.
 
 This screens export, scale, placement and stale-slice mistakes. Equal dimensions,
 centres and volumes cannot prove local surface agreement or absence of self-
@@ -172,7 +172,7 @@ def _imported(project, name, cad):
     return count, np.vstack(records)
 
 
-def _slice_record(run, sha):
+def _slice_record(run, sha, step_sha):
     """Match the current repository presets to the actual retained copies."""
     from cad_inspection.sliced import retained_plate
     from execution.identity import ROOT, digest
@@ -207,20 +207,32 @@ def _slice_record(run, sha):
         key: value for key, value in report["support_probe"].items() if key != "message"
     }
     record["profiles"] = profiles
+    cad = Path(run) / "cad.json"
+    if cad.exists():
+        export = json.loads(cad.read_text())
+        if export["stl_sha256"] != sha or export["step_sha256"] != step_sha:
+            raise ValueError("STEP or mesh differs from the sliced CAD export")
+        record["cad"] = {
+            k: export[k] for k in ("source_sha256", "versions", "artifact_identity",
+                                   "step_sha256", "stl_sha256", "tessellation") if k in export
+        }
     return record
 
 
-def compare(step, *, mm, fraction, sliced_sha256=None, orca_project=None, slice_run=None):
+def compare(step, *, mm, fraction, mesh_path=None, sliced_sha256=None, orca_project=None, slice_run=None):
     """Match bounds, centroids and signed volumes within explicit mesh budgets."""
     step = Path(step)
     if step.suffix != ".step" or not 0 < mm < np.inf or not 0 < fraction < 1:
         raise ValueError("Supply the .step file and positive mm and relative volume limits")
-    data = step.with_suffix(".stl").read_bytes()
+    from execution.print_mesh import artifact_bytes
+
+    data = Path(mesh_path).read_bytes() if mesh_path is not None else artifact_bytes(step.with_suffix(".stl"))
     sha = hashlib.sha256(data).hexdigest()
+    step_sha = hashlib.sha256(step.read_bytes()).hexdigest()
     if sliced_sha256 is not None and sha != sliced_sha256:
         raise ValueError(f"{step.stem} STL differs from the sliced file")
     if slice_run is not None:
-        record = _slice_record(slice_run, sha)
+        record = _slice_record(slice_run, sha, step_sha)
     solids, cad = _step(step)
     # When diagnosing the STEP importer, check its own triangles first.
     # A separate fault in the STL can otherwise mask a split in the project.
@@ -231,7 +243,7 @@ def compare(step, *, mm, fraction, sliced_sha256=None, orca_project=None, slice_
     error, change = _match(step, cad, mesh, solids, mm, fraction)
     result = {
         "name": step.stem,
-        "step_sha256": hashlib.sha256(step.read_bytes()).hexdigest(),
+        "step_sha256": step_sha,
         "stl_sha256": sha,
         "solids": solids,
         "enclosed_voids": len(mesh) - solids,
@@ -255,6 +267,7 @@ def compare(step, *, mm, fraction, sliced_sha256=None, orca_project=None, slice_
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("step", nargs="+", type=Path)
+    p.add_argument("--mesh", type=Path, help="Explicit diagnostic STL for one STEP")
     p.add_argument(
         "--mm", required=True, type=float, help="max error per bound and centre coordinate"
     )
@@ -268,8 +281,8 @@ if __name__ == "__main__":
         "--slice-run", type=Path, help="Local --slice-keep-run folder with repository profiles"
     )
     args = p.parse_args()
-    if (args.orca_project or args.slice_run) and len(args.step) != 1:
-        p.error("Check one STEP per Orca project or retained slice")
+    if (args.mesh or args.orca_project or args.slice_run) and len(args.step) != 1:
+        p.error("Check one STEP per mesh, Orca project or retained slice")
     print(
         json.dumps(
             [
@@ -277,6 +290,7 @@ if __name__ == "__main__":
                     step,
                     mm=args.mm,
                     fraction=args.fraction,
+                    mesh_path=args.mesh,
                     orca_project=args.orca_project,
                     slice_run=args.slice_run,
                 )

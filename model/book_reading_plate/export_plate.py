@@ -59,8 +59,7 @@ def build():
     for name,shape in layouts.items():
         s=solid(shape);bb=s.BoundingBox();size=[bb.xlen,bb.ylen,bb.zlen]
         assert s.isValid() and all(v<=lim for v,lim in zip(size,[270,270,256]))
-        for ext in ['step','stl']:
-            cq.exporters.export(s,str(ROOT/f'{name}.{ext}'),**({'tolerance':.012,'angularTolerance':.07} if ext=='stl' else {}))
+        cq.exporters.export(s,str(ROOT/f'{name}.step'))
         report['layouts'][name]={'size_mm':size,'solids':len(s.Solids()),'volume_mm3':s.Volume()}
     assembled=compound([a,b]+bolts)
     cq.exporters.export(assembled,str(ROOT/'book_reading_plate_assembled.step'))

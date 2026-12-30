@@ -26,6 +26,7 @@ The equivalent current smoke-slice command is below. The historical run used
 the retired `--expect-no-supports` flag; its saved evidence remains historical.
 
 ```sh
+uv run --locked python -m execution.print_mesh model/vaseline_container/vaseline_container.step
 ./evaluate_model.py --slice-existing model/vaseline_container/vaseline_container.stl
 ```
 

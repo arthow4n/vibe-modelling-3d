@@ -2,6 +2,7 @@
 from dataclasses import replace
 import json
 from pathlib import Path
+from execution.print_mesh import artifact_digest
 from product_verification import (Plan, Question as Q, UserRequirement as U,
     UserSource as S, Directive, DesignDecision, Hypothesis, assertion_check,
     protect_user_requirements, CalculationInconclusive)
@@ -118,7 +119,7 @@ def publication():
         require_sources(record['artifacts'][stem])
         receipt = json.loads((OUT/(stem+'_slice.json')).read_text())
         assert receipt['geometry']['valid'] and receipt['slice']['ok']
-        assert receipt['slice']['input_sha256'] == hashes((stem+'.stl',))[stem+'.stl']
+        assert receipt['slice']['input_sha256'] == artifact_digest(ROOT/(stem+'.stl'))
         assert receipt['slice']['support_probe']['ok']
         assert not receipt['slice']['support_probe']['generated'], 'Support placement needs inspection'
     paths = json.loads((OUT/'paths.json').read_text())
@@ -135,8 +136,8 @@ def associate():
         receipt = 'notes/short_lap/'+stem+'_slice.json'
         r = json.loads((ROOT/receipt).read_text())
         assert r['ok'] and r['slice']['ok']
-        assert r['slice']['input_sha256'] == hashes((stem+'.stl',))[stem+'.stl']
-        record['artifacts'][stem] = hashes((stem+'.step',stem+'.stl',receipt))
+        assert r['slice']['input_sha256'] == artifact_digest(ROOT/(stem+'.stl'))
+        record['artifacts'][stem] = {f:artifact_digest(ROOT/f) for f in (stem+'.step',stem+'.stl',receipt)}
     (OUT/'publication.json').write_text(json.dumps(record,indent=2)+'\n')
 
 

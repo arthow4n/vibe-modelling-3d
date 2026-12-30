@@ -1,7 +1,7 @@
 """M4: actual contact order, matching coupon and scoped retained evidence."""
-import hashlib
 import json
 from pathlib import Path
+from execution.print_mesh import artifact_digest as sha
 import xml.etree.ElementTree as ET
 
 from product_verification import (Plan,Question as Q,Evidence,Status,Directive,
@@ -10,9 +10,6 @@ from m1_verification import requirements
 
 ROOT=Path(__file__).resolve().parent
 RECORD='notes/m4.md'
-
-
-def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def require_sources(records):

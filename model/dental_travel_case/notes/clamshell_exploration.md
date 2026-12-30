@@ -167,12 +167,12 @@ physical operation; it removes an avoidable geometric risk before the trial.
 
 ## Print the small matching trial first
 
-| Layout | STEP — preferred | Matching STL | Purpose |
-| --- | --- | --- | --- |
-| **Short-loop trial** | [C6 latch test](../c6_latch_test.step) | [STL](../c6_latch_test.stl) | Base/lid front-wall crop plus side-printed E keeper; first useful print |
-| Body | [C6 body](../c6_body.step) | [STL](../c6_body.stl) | Full experimental base; one diagonal plate |
-| Lid | [C6 lid](../c6_lid.step) | [STL](../c6_lid.stl) | Full experimental lid; separate diagonal plate |
-| Spare keeper | [C6 keeper](../c6_keeper.step) | [STL](../c6_keeper.stl) | Optional: the trial's keeper can be reused in the full case |
+| Layout | STEP | Purpose |
+| --- | --- | --- |
+| **Short-loop trial** | [C6 latch test](../c6_latch_test.step) | Base/lid front-wall crop plus side-printed E keeper; first useful print |
+| Body | [C6 body](../c6_body.step) | Full experimental base; one diagonal plate |
+| Lid | [C6 lid](../c6_lid.step) | Full experimental lid; separate diagonal plate |
+| Spare keeper | [C6 keeper](../c6_keeper.step) | Optional: the trial's keeper can be reused in the full case |
 
 [See the actual trial layout](../renders/tests/c6/c6_latch_test_isometric_back.png).
 

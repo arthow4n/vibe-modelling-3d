@@ -301,7 +301,12 @@ programming errors and scope invalidation.
 [Consumer tests](../tests/test_product_verification_consumers.py) run actual checks,
 compare Q1/Q1F retained legacy outcomes, reuse their placement/print-selection
 qualification and preserve the wrong-hood, missing-bead and floating-card mutations.
-Accepted STEP/STL bytes are fingerprinted; no exports, slices or solvers are rerun.
+Checks fingerprint the accepted STEP and any local diagnostics.
+Historical publication checks use [the exact earlier mesh](../execution/README.md#recover-an-earlier-slice-input)
+and keep the slice hashes. Four receipts fingerprint the verifier itself.
+[The migration record](mesh_migration.py) permits only the reviewed old and
+new verifier hashes at their original paths. CAD source checks still require
+exact hashes. These checks do not rerun exports, slices or solvers.
 Existing assembly regressions remain applicable.
 [CLI tests](../tests/test_product_verification_cli.py) qualify the uniform JSON
 envelope, explicit choice communication, command success despite FAIL/UNKNOWN/

@@ -18,7 +18,7 @@ uses a different release. [See the failed lock in 3D](https://arthow4n.github.io
 
 The files and intended sequence below identify the trial for comparison.
 
-[Three-piece STEP plate](../inset_mini.step) · [Matching STL](../inset_mini.stl) ·
+[Three-piece STEP plate](../inset_mini.step) ·
 [Exterior and lid lifted](../renders/assembled/inset_mini_views_inspections/sheet.png) ·
 [Zoomable diagram](../renders/assembled/mini_lock/operation.svg)
 
@@ -193,7 +193,7 @@ Arachne, 0.2 mm layers, three walls, solid rectilinear fill, auto brim
 | [Mini](inset_mini/slice.json) | 2 h 17 min 40 s | 59.01 cm³ | 83.80 g |
 | [Full](inset/slice.json) | 4 h 29 min 31 s | 122.47 cm³ | 173.91 g |
 
-G-code estimates for the supplied STLs, excluding liners. The mini used
+G-code estimates for the original slice inputs, excluding liners. The mini used
 48% as much estimated filament. The owner generally finds actual print times
 much shorter than the estimates. The STEP reimport yielded three valid
 solids with closed, nondegenerate triangulations. Orca GUI STEP import is untested.
@@ -224,7 +224,7 @@ full-length fit, liner clearance, rocking resistance, load capacity or durabilit
 
 | Scope | Printed | Files | Purpose |
 | --- | --- | --- | --- |
-| Test pieces | Yes, identified by context | [Reference STEP](../inset_mini.step) · [STL](../inset_mini.stl) | Hand operation failed |
+| Test pieces | Yes, identified by context | [Reference STEP](../inset_mini.step) | Hand operation failed |
 | Full object | Unknown | [Separate prototype](inset.md) | On hold |
 
 ## Reproduce

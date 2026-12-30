@@ -17,8 +17,8 @@ under deliberate thumb pressure and holds against a gentle pull.
 
 Use a separate PETG plate for each job. Times and weights are OrcaSlicer 2.4.2 estimates.
 
-1. Fold trial · [STEP](fold_trial.step) · [STL](fold_trial.stl) · [Frame](fold_trial.py) · 69.77 g, 2 h 25 min
-2. Two-thumb case · [STEP](sunglasses_shell.step) · [STL](sunglasses_shell.stl) · [Bed](sunglasses_shell.py) · [Geometry](shell.py) · 200.01 g, 5 h 04 min
+1. Fold trial · [STEP](fold_trial.step) · [Frame](fold_trial.py) · 69.77 g, 2 h 25 min
+2. Two-thumb case · [STEP](sunglasses_shell.step) · [Bed](sunglasses_shell.py) · [Geometry](shell.py) · 200.01 g, 5 h 04 min
 
 The frame is a separate experiment. It contributes no parts to the full case.
 It keeps both thumb contacts, both pivots, both stops and the actual
@@ -100,8 +100,9 @@ with no notices or generated paths in the automatic support probes.
 [Checked both STEP imports too](../../cad_inspection/README.md#check-a-step-import-in-orca).
 In Linux OrcaSlicer 2.4.2 on Q2C 0.4, linear 0.003 mm and angular 0.50,
 splitting off, both retained paired edges at the same bounds above.
-If another tessellation gives an edge warning, use the matching STL on
-a fresh plate. Check the hinge gaps again before printing.
+If another tessellation gives an edge warning, use the
+[archived slice input](../../execution/README.md#recover-an-earlier-slice-input)
+on a fresh plate. Check the hinge gaps again before printing.
 
 [Hashes, settings and estimates](beds.json) · [Geometry check](check.py)
 · [Catch calculation](catch.py) · [Stop calculation](rear.py).

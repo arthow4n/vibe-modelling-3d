@@ -6,7 +6,7 @@ broke](../../dental_travel_case/notes/matte_rotary.md). The [upright case](../..
 has its own insert and pad.
 
 The revised two-cup [STEP](../rotary_l20_uniform_liner.step) /
-[STL](../rotary_l20_uniform_liner.stl) / [Python](../rotary_l20_uniform_liner.py)
+[Python](../rotary_l20_uniform_liner.py)
 pair used the existing hard box, wheel, cap and screw. Both walls and
 floors have two 0.8 mm skins around a 0.4 mm air gap, totalling 2 mm.
 The earlier thin-floor print was cancelled.
@@ -76,7 +76,7 @@ Both current native layouts are valid, export paired STEP/STL successfully, and 
 | --- | --- | --- |
 | Prior small L20 experiment | **Yes — walls/damping preferred; floor fragile** | Historical recipe, not physical validation of this revised floor |
 | Prior dental L20 print | **Partial — canceled for broken/cracking interior floor** | `rotary_l20_liner` files retained for identification |
-| Uniform L20 dental liner | **Yes — usable; uneven interior bottom** | Current references: `rotary_l20_uniform_liner.py` / `.step` / `.stl`; exact printed revision/cup coverage unconfirmed. Walls fine; insertion difficult but doable; ironing off |
+| Uniform L20 dental liner | **Yes — usable; uneven interior bottom** | [Source](../rotary_l20_uniform_liner.py) and [STEP](../rotary_l20_uniform_liner.step). Exact printed revision/cup coverage unconfirmed. Walls fine; insertion difficult but doable; ironing off |
 | Printed rigid box and revised controls | **Yes — user reports everything works well** | Existing case and matte-repair cap/screw remain unchanged |
 
 ## Engineering notes and attribution

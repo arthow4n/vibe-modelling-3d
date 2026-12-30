@@ -14,9 +14,8 @@ for config in json.loads((root/'notes/variants.json').read_text()):
     folder = root/'variants'/name
     source = folder/(name+'.py')
     shape = runpy.run_path(str(source))['result']
-    step, stl = folder/(name+'.step'), folder/(name+'.stl')
+    step = folder/(name+'.step')
     cq.exporters.export(shape,str(step))
-    cq.exporters.export(shape,str(stl),tolerance=0.02,angularTolerance=0.1)
     final = cq.importers.importStep(str(step)).val()
     symmetry = {}
     for label, transformed in [('rotate_90',final.rotate((0,0,0),(0,0,1),90)),

@@ -60,7 +60,7 @@ reported use even though the damping direction is discontinued.
 | --- | --- | --- | --- |
 | Test piece(s) | N/A — complete hood/box trial | No separate coupon reported | Feedback concerns complete-shell sound and deformation |
 | Final printable object(s), Q1F damping experiment | Yes — Q1F confirmed in earlier report | Existing Q1F base/insert exports below; actual printed hashes unknown | Joining succeeds in reported use; coverage, upper fit and sliding sound were unsatisfactory. Damping development discontinued |
-| Complete experimental G hood in TPU | Yes — reported 2026-10-06 | User reports unchanged [G source](../cap_g_hood_5.py) / [STEP](../cap_g_hood_5.step) / [STL](../cap_g_hood_5.stl) design; actual printed file unknown | TPU-on-TPU rubbing slightly quieter but unacceptable; upper shape distorted/movable, still usable. No durability, shape-recovery or acoustic rating |
+| Complete experimental G hood in TPU | Yes — reported 2026-10-06 | User reports unchanged [G source](../cap_g_hood_5.py) / [STEP](../cap_g_hood_5.step) design; actual printed file unknown | TPU-on-TPU rubbing slightly quieter but unacceptable; upper shape distorted/movable, still usable. No durability, shape-recovery or acoustic rating |
 | Follow-up SVG directions | N/A — visual concepts, no printable deliverables | Existing comparison/detail SVGs and PNGs below | Superseded by the decision to stop; not accepted or physically tested |
 
 Feedback is attributed to the user. Record/reflection attribution: GPT-6-based
@@ -310,9 +310,9 @@ the joining parts. K4's reported bad port and J4's card tilt remain deferred.
 
 | Part | Primary print file | Matching source / mesh | Orientation |
 | --- | --- | --- | --- |
-| New PETG base | [STEP](../quiet_q1_flush_base_15.step) | [Python](../quiet_q1_flush_base_15.py) · [STL](../quiet_q1_flush_base_15.stl) | Floor down |
-| New TPU 95A insert | [STEP](../quiet_q1_flush_jacket_95a.step) | [Python](../quiet_q1_flush_jacket_95a.py) · [STL](../quiet_q1_flush_jacket_95a.stl) | Seating ring down |
-| Existing translucent PETG G hood | [Retained STEP](../cap_g_hood_5.step) | [Python](../cap_g_hood_5.py) · [STL](../cap_g_hood_5.stl) | Existing roof-down file, or reuse the printed hood |
+| New PETG base | [STEP](../quiet_q1_flush_base_15.step) | [Python](../quiet_q1_flush_base_15.py) | Floor down |
+| New TPU 95A insert | [STEP](../quiet_q1_flush_jacket_95a.step) | [Python](../quiet_q1_flush_jacket_95a.py) | Seating ring down |
+| Existing translucent PETG G hood | [Retained STEP](../cap_g_hood_5.step) | [Python](../cap_g_hood_5.py) | Existing roof-down file, or reuse the printed hood |
 
 Print PETG and TPU separately, then assemble; no fused materials, glue or hardware.
 The new print files each select one component, centred at X/Y135. The
@@ -450,9 +450,9 @@ Q1F above retains the later matching-exterior experiment. Both are discontinued.
 
 | Part | Primary print file | Matching source / secondary mesh | Print orientation |
 | --- | --- | --- | --- |
-| PETG archive base | [STEP](../quiet_q1_base_15.step) | [Python](../quiet_q1_base_15.py) · [STL](../quiet_q1_base_15.stl) | Floor down |
-| TPU 95A jacket | [STEP](../quiet_q1_jacket_95a.step) | [Python](../quiet_q1_jacket_95a.py) · [STL](../quiet_q1_jacket_95a.stl) | Wide seating ring down |
-| Translucent PETG hood | [STEP](../quiet_q1_hood.step) | [Python](../quiet_q1_hood.py) · [STL](../quiet_q1_hood.stl) | Roof down, ordinary slicing |
+| PETG archive base | [STEP](../quiet_q1_base_15.step) | [Python](../quiet_q1_base_15.py) | Floor down |
+| TPU 95A jacket | [STEP](../quiet_q1_jacket_95a.step) | [Python](../quiet_q1_jacket_95a.py) | Wide seating ring down |
+| Translucent PETG hood | [STEP](../quiet_q1_hood.step) | [Python](../quiet_q1_hood.py) | Roof down, ordinary slicing |
 
 [Shared parametric builder](../quiet_q1.py) owns all new mating geometry. Each
 print file contains one component at the same nominal units/pose as its matching
@@ -604,7 +604,7 @@ entrance. See the
 [plot](../renders/concepts/archive_wall_height_screen.svg) and
 [source](../study_archive_wall_height.py).
 
-[STEP](../archive_r1_base_15.step) · [STL](../archive_r1_base_15.stl) ·
+[STEP](../archive_r1_base_15.step) ·
 [Parametric source](../archive_r1_base_15.py). Use the **exact existing
 [G hood](../cap_g_hood_5.step)** and existing I key 3; no new or resized hood/key.
 The source selects only the new base for printing. Earlier display variants
@@ -679,9 +679,9 @@ they are not claims about J4/K4 card engagement.
 passed geometric checks but the user rejects the outward projections. J4/K4
 replace this treatment with recessed contacts.
 
-**J3:** [STEP](../cap_j3_base_5.step), [STL](../cap_j3_base_5.stl),
+**J3:** [STEP](../cap_j3_base_5.step),
 [source](../cap_j3_base_5.py). **K3:** [STEP](../cap_k3_base_5.step),
-[STL](../cap_k3_base_5.stl), [source](../cap_k3_base_5.py).
+[source](../cap_k3_base_5.py).
 They added 7 mm per side, giving 78 mm overall width. Upward contact and assumed
 access passed CAD checks; exports and reference slices passed. That narrower
 evidence did not establish an acceptable overall form. Their complete rationale,
@@ -691,7 +691,7 @@ dimensions and evidence remain in the
 ## Preserved J2/K2 card-support revisions
 
 **J2 alignment trial:** [STEP](../cap_j2_base_5.step),
-[STL](../cap_j2_base_5.stl), [source](../cap_j2_base_5.py). It preserves J's broad
+[source](../cap_j2_base_5.py). It preserves J's broad
 spring and adds two opposing datum rails, extending straight support above the
 grip. Print floor down with the existing PETG/.4/.2/two-wall/7% setup and reuse
 the accepted G hood and I key 3. Engraved/domed face points toward the rails,
@@ -702,7 +702,7 @@ dwell are not established by the [CAD checks](j2_checks.json) or
 [export/slice review](j2_review.json).
 
 **K2 for the corrected dome trial:** [STEP](../cap_k2_base_5.step),
-[STL](../cap_k2_base_5.stl), [source](../cap_k2_base_5.py). The catch moves to the
+[source](../cap_k2_base_5.py). The catch moves to the
 correct lateral side of the real notch-up swatch, with opposing rails on its
 plain back. The **domed/engraved face points toward the shaped follower**.
 The G hood interface and nominal I-key joining pitch are retained. The user
@@ -725,7 +725,7 @@ handling. Preserve this experiment; use the accepted G hood instead. The user
 has ended further hood exploration. Instructions below describe the historical
 V1 experiment, not a new print recommendation.
 
-[Vase-only STEP](../cap_v1_vase_hood_5.step), [STL](../cap_v1_vase_hood_5.stl),
+[Vase-only STEP](../cap_v1_vase_hood_5.step),
 [source](../cap_v1_vase_hood_5.py), [Orca process snapshot](vase_process.json),
 [assembled view](../renders/v1_assembled/inspect_v1_isometric.png),
 [thin-wall catch section](../renders/v1_contact/inspect_v1_contact_front.png).
@@ -779,10 +779,10 @@ The earlier rejected joined-pair trial used these files;
 [preferred J4](../README.md#j4k4-recessed-upward-facing-grips--current-base-trials)
 is the current display baseline. K4 is retained with its reported key-stop defect:
 
-- **One J base:** [Centered-panel STEP](../cap_j_base_5.step), [STL](../cap_j_base_5.stl), [source](../cap_j_base_5.py).
-- **One K base:** [Dome-shoulder STEP](../cap_k_base_5.step), [STL](../cap_k_base_5.stl), [source](../cap_k_base_5.py).
-- **Two hoods:** [Unchanged G thin hood STEP](../cap_g_hood_5.step), [STL](../cap_g_hood_5.stl).
-- **One I number 3 key:** reuse the one already printed. The [three-key STEP](../cap_i_grip_keys.step) and [STL](../cap_i_grip_keys.stl) remain available.
+- **One J base:** [Centered-panel STEP](../cap_j_base_5.step), [source](../cap_j_base_5.py).
+- **One K base:** [Dome-shoulder STEP](../cap_k_base_5.step), [source](../cap_k_base_5.py).
+- **Two hoods:** [Unchanged G thin hood STEP](../cap_g_hood_5.step).
+- **One I number 3 key:** reuse the one already printed. The [three-key STEP](../cap_i_grip_keys.step) remains available.
 
 Print in PETG with a 0.4 mm nozzle, 0.2 mm layers, two walls and 7% adaptive cubic.
 Bases print floor down, hoods roof down in the supplied poses. Translucent PETG
@@ -928,8 +928,8 @@ screens are unchanged, and solves have no deadline unless explicitly requested.
 
 **Historical failed connector sample. Use the I replacement-key trial above.**
 
-- [Small connector test, STEP](../cap_h_connector_test.step), [STL](../cap_h_connector_test.stl).
-- [One base, G hood and key, STEP](../cap_h_module_5.step), [STL](../cap_h_module_5.stl), [source](../cap_h_module_5.py).
+- [Small connector test, STEP](../cap_h_connector_test.step).
+- [One base, G hood and key, STEP](../cap_h_module_5.step), [source](../cap_h_module_5.py).
 - Separate [H base STEP](../cap_h_base_5.step), [H key STEP](../cap_h_key.step), with matching same-name STLs. The [unchanged G hood](../cap_g_hood_5.step) is compatible.
 
 The original H key is **16 × 6.7 × 3.4 mm**, with an 8 mm waist. The long arm and its
@@ -967,8 +967,8 @@ This is a desk-supported storage proof, with no joined carrying rating.
 
 ## G — retained modular five-card proof
 
-- [Small connector test, STEP](../cap_g_connector_test.step), [STL](../cap_g_connector_test.stl): two actual base-end crops and one key.
-- [One base, hood and key, STEP](../cap_g_module_5.step), [STL](../cap_g_module_5.stl), [parametric source](../cap_g_module_5.py).
+- [Small connector test, STEP](../cap_g_connector_test.step): two actual base-end crops and one key.
+- [One base, hood and key, STEP](../cap_g_module_5.step), [parametric source](../cap_g_module_5.py).
 - Separate [base STEP](../cap_g_base_5.step), [hood STEP](../cap_g_hood_5.step) and [key STEP](../cap_g_key.step), each with a matching same-name STL.
 
 The foot is **44.8 mm deep**, down from F/E's 48.8 mm. Four five-card modules
@@ -1014,10 +1014,10 @@ See the [design and trial record](cap_comparison.md#g--compact-five-card-modules
 
 ## F — smooth exterior hood
 
-- [Hood only, STEP](../cap_f_hood_5.step), [matching STL](../cap_f_hood_5.stl).
-- [Both parts, STEP](../cap_f_flat_5.step), [STL](../cap_f_flat_5.stl),
+- [Hood only, STEP](../cap_f_hood_5.step).
+- [Both parts, STEP](../cap_f_flat_5.step),
   [parametric source](../cap_f_flat_5.py).
-- [Compatible E base, STEP](../cap_e_base_5.step), [STL](../cap_e_base_5.stl).
+- [Compatible E base, STEP](../cap_e_base_5.step).
 
 Use the same **PETG, 0.4 mm nozzle, 0.2 mm layers, two walls and 7% adaptive cubic**.
 Print the hood roof down and E base floor down as supplied. If the E base is
@@ -1054,10 +1054,10 @@ not qualify this new closure.
 
 ### E — thin hood and matching base
 
-- [Both parts, STEP](../cap_e_thin_5.step), [matching STL](../cap_e_thin_5.stl),
+- [Both parts, STEP](../cap_e_thin_5.step),
   [parametric source](../cap_e_thin_5.py).
-- [Thin hood only, STEP](../cap_e_hood_5.step), [STL](../cap_e_hood_5.stl).
-- [Matching base only, STEP](../cap_e_base_5.step), [STL](../cap_e_base_5.stl).
+- [Thin hood only, STEP](../cap_e_hood_5.step).
+- [Matching base only, STEP](../cap_e_base_5.step).
 
 Print **both E parts**; the D base and older bases are not matching mates.
 Separate files let you print the hood in translucent PETG and the base in a
@@ -1144,10 +1144,10 @@ visible rim-to-base contact in the printed object.
 
 ### Historical matched prototype — D
 
-- [Both parts, STEP](../cap_d_snap_5.step), [matching STL](../cap_d_snap_5.stl),
+- [Both parts, STEP](../cap_d_snap_5.step),
   [parametric source](../cap_d_snap_5.py).
-- [Cap only, STEP](../cap_d_hood_5.step), [STL](../cap_d_hood_5.stl).
-- [Matching base only, STEP](../cap_d_base_5.step), [STL](../cap_d_base_5.stl).
+- [Cap only, STEP](../cap_d_hood_5.step).
+- [Matching base only, STEP](../cap_d_base_5.step).
 
 **Print the matching base as well as the cap.** Earlier ungrooved bases are not
 the intended mate. Four 0.8 mm-deep exterior grooves are the base's only functional
@@ -1207,10 +1207,10 @@ and lifts off for unrestricted access. It is an unlatched desk cover; fit/fricti
 and any transport retention are unqualified. Its roof prints on the bed, leaving
 all internal pads supported by gradual ramps.
 
-- [A cap only](../cap_a_hood_5.step), [matching STL](../cap_a_hood_5.stl): try this on the
+- [A cap only](../cap_a_hood_5.step): try this on the
   nominal existing five-card footprint without printing a new base.
-- [A cap + softer base layout](../cap_a_lift_off_5.step), [STL](../cap_a_lift_off_5.stl).
-- [Softer base alone](../base_rounded_5.step), [STL](../base_rounded_5.stl): exterior corner
+- [A cap + softer base layout](../cap_a_lift_off_5.step).
+- [Softer base alone](../base_rounded_5.step): exterior corner
   radius 5 mm and upper rim radius 1 mm; functional slot crests stay 0.4 mm.
 - [Twenty-card closed/open inspection](../renders/cap_a_comparison/inspect_cap_a_isometric.png)
   is a full-size concept view, not a twenty-card export or physical test.
@@ -1229,7 +1229,7 @@ OrcaSlicer 2.4.2 Q2C PETG slice, no notices and no generated supports. No physic
 cap report yet. Sources and exports for the earlier printed bases remain intact.
 
 **B: upright-card drawer** is the second five-card prototype: [STEP layout](../cap_b_drawer_5.step),
-[STL](../cap_b_drawer_5.stl), [source](../cap_b_drawer_5.py). Pull the tray fully from its
+[source](../cap_b_drawer_5.py). Pull the tray fully from its
 fixed cover and place it on the table to browse. The closed front panel seats on
 the housing rim; 3 mm side/top lips overlap the opening. The tray prints floor
 down and the enclosure prints closed-back down, opening upward. The cap stays on
@@ -1244,7 +1244,7 @@ completed with no notices/review flags and no generated supports. Actual fit and
 handling are unknown, and neither B nor A has a positive closure latch.
 
 **C: attached hinged hood** is the third five-card prototype: [STEP layout](../cap_c_hinged_5.step),
-[STL](../cap_c_hinged_5.stl), [source](../cap_c_hinged_5.py). Four printed parts comprise
+[source](../cap_c_hinged_5.py). Four printed parts comprise
 the base/rear frame, U-shaped hood, axle and tapered keeper key. A fixed rear wall
 and roof-height pivot let the hood swing clear of tall cards. It opens to a
 180-degree shelf stop; a rear foot extends 40 mm beyond the seating base's rear
@@ -1278,12 +1278,12 @@ The earlier recommendation to start with A cap only applied to an unlatched desk
 cover. The current request selects D with press-on retention. A/B/C remain useful
 historical comparisons; D's matching five-card pair is now the first print.
 
-| Version | Primary print file | Matching STL | Status |
-| --- | --- | --- | --- |
-| **Current five-card corner seat** | [card_base_corner_seat_5.step](../card_base_corner_seat_5.step) | [STL](../card_base_corner_seat_5.stl) | CAD/slice checked; no print report |
-| Previous five-card spring seat | [card_base_petg_5.step](../card_base_petg_5.step) | [STL](../card_base_petg_5.stl) | Printed: broad clip works; tiny end spring ineffective |
-| First five-card free-clearance base | [card_base_test_5.step](../card_base_test_5.step) | [STL](../card_base_test_5.stl) | Printed: excessive seated rocking and lateral variation |
-| First fifteen-card base | [card_base_test.step](../card_base_test.step) | [STL](../card_base_test.stl) | No print report; unchanged earlier interface |
+| Version | Primary print file | Status |
+| --- | --- | --- |
+| **Current five-card corner seat** | [card_base_corner_seat_5.step](../card_base_corner_seat_5.step) | CAD/slice checked; no print report |
+| Previous five-card spring seat | [card_base_petg_5.step](../card_base_petg_5.step) | Printed: broad clip works; tiny end spring ineffective |
+| First five-card free-clearance base | [card_base_test_5.step](../card_base_test_5.step) | Printed: excessive seated rocking and lateral variation |
+| First fifteen-card base | [card_base_test.step](../card_base_test.step) | No print report; unchanged earlier interface |
 
 The current base retains the **59.6 × 44.4 × 20.4 mm** footprint/height, five
 positions on **7 mm centres**, and **80 mm tall × 50 mm wide × 2 mm thick**
@@ -1489,7 +1489,7 @@ from other unreported prototypes. Printed and usable remain separate questions.
 | Test — I replacement keys in printed H blocks | Yes — all three reported printed, 2026-10-03; actual hashes/material/settings unconfirmed | `cap_i_grip_keys.step/.stl`, delivered in `9d05287` | All three work; number 3 feels better, reason unclear. Select 3 without geometry changes. Detailed release/recovery, dwell, calibrated force and full-box use remain unreported |
 | Complete base — K dome shoulders | Yes — user reports printed; exact artifact/settings unconfirmed | `cap_k_base_5.step/.stl` | Rejected: catch does not enter dome; both card orientations tried, back face is pressed instead. Earlier checks used a reflected reference card and cannot qualify actual engagement |
 | Complete base — J centered panels | Yes — user reports printed; exact artifact/settings unconfirmed | `cap_j_base_5.step/.stl` | Strong grip, but visible tilt from the side. Revise opposing support; strong grip is not upright alignment |
-| Complete hood — current G thin hood | Yes — user reports printed and good to use; exact artifact/settings unconfirmed | Current `cap_g_hood_5.step/.stl` deliverable | Accepted without a reported hood problem. Preserve it; the requested vase-mode hood is an additional transparency experiment |
+| Complete hood — current G thin hood | Yes — user reports printed and good to use; exact artifact/settings unconfirmed | [G hood STEP](../cap_g_hood_5.step) | Accepted without a reported hood problem. Preserve it; the requested vase-mode hood is an additional transparency experiment |
 | Test — H connector without handle | Yes — PETG sample reported printed; exact files/settings unconfirmed | `cap_h_connector_test.step/.stl` | Failed: bow tie falls out, excessive space and no useful grip/join. Rigid CAD/slice passes did not establish retention. No tall wall/hoods represented by sample |
 | Test — H complete five-card module | Unknown — no print report | `cap_h_module_5.step/.stl`, `cap_h_base_5.step/.stl`, `cap_h_key.step/.stl`; unchanged G hood | Original rigid CAD checks passed; H sample joining failed. Complete-module stiffness, comfort and carrying remain unqualified |
 | Test — G modular connector | Unknown — no print report | `cap_g_connector_test.step/.stl` | Actual end geometry; vertical fit, planar play and removal await the small trial. No hood restraint or full-module stiffness represented |

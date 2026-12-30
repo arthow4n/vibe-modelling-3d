@@ -5,7 +5,7 @@ into physical acceptance. Native archives remain the owning detailed records.
 """
 from dataclasses import replace
 import gzip
-import hashlib
+from execution.print_mesh import artifact_digest as sha
 import json
 from pathlib import Path
 import tempfile
@@ -17,7 +17,6 @@ ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'notes/m3'
 
 
-def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def native_shape(directory):

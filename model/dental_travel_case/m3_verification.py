@@ -1,7 +1,7 @@
 """M3 prototype: scoped evidence, with unknown physical retention left visible."""
-import hashlib
 import json
 from pathlib import Path
+from execution.print_mesh import artifact_digest as hashed
 
 from product_verification import (Plan,Question as Q,Evidence,Status,Directive,
     UserSource,DesignDecision,Hypothesis,CalculationInconclusive,assertion_check,
@@ -10,10 +10,6 @@ from m1_verification import requirements
 
 ROOT=Path(__file__).resolve().parent
 RECORD='notes/m3.md'
-
-
-def hashed(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def require_sources(record,key):

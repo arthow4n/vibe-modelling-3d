@@ -140,23 +140,23 @@ belong to the [upright case](../dental_cup/README.md).
 <details>
 <summary>Retired layouts, variants and matching parts</summary>
 
-| Variant / Phase | Status | Printable STEP / STL | Notes |
+| Variant / Phase | Status | Printable STEP | Notes |
 | --- | --- | --- | --- |
-| **Covered keyed control kit** | **Historical control kit** | [STEP](rotary_covered_mechanism.step) · [STL](rotary_covered_mechanism.stl) | Same-shape facecap, keyed wheel and longer screw; [instructions](notes/covered_rotary.md). |
+| **Covered keyed control kit** | **Historical control kit** | [STEP](rotary_covered_mechanism.step) | Same-shape facecap, keyed wheel and longer screw; [instructions](notes/covered_rotary.md). |
 | **Conical wheel + screw** | **Previous exposed-wheel files; print status unknown** | [Wheel STEP](rotary_conical_wheel.step) · [screw STEP](rotary_conical_screw.step) | Matched 45° recess / flush hex-key head; body/cap/nut reusable. |
-| **Previous exposed full rotary case** | **Superseded; unprinted** | [STEP](rotary_travel_case.step) · [STL](rotary_travel_case.stl) | Tighter guide, full-width keeper; [instructions](notes/rotary_case.md). |
-| **50 mm open-ended trial** | **Printed in PLA; works, slightly loose** | [STEP](rotary_quick_test.step) · [STL](rotary_quick_test.stl) | Historical accepted body/cap/wheel baseline; the later conical pair addressed wheel printability. [Instructions](notes/quick_rotary.md). |
-| **Coarse printed replacement pair** | **Included in successful complete PLA trial** | [STEP](rotary_printed_fasteners.step) · [STL](rotary_printed_fasteners.stl) | The conical pair reused this nut. Its wheel needs the matching conical screw. [Instructions](notes/quick_rotary.md). |
-| Indexed spring sample | PLA shells printed; guide sliding rejected; old screw superseded | [Original STEP](rotary_index_test.step) · [STL](rotary_index_test.stl) | Guide bound with wheel removed; accidental chamber heating now suspected by user. Fine M6 screw also has a confirmed hollow CAD core. Superseded by the shorter trial. |
-| **R1a swivel-tab trial** | **Printed; action works okay; exposed form rejected for final box** | [`rotary_r1_test.step`](rotary_r1_test.step) · [`.stl`](rotary_r1_test.stl) | Three printed parts + M3×12 + two M3 nuts; [instructions](notes/rotary_r1.md). |
-| **B1 sliding-yoke trial (On hold)** | **Bulk rejected; print status unknown** | [`slider_b_test.step`](slider_b_test.step) · [`.stl`](slider_b_test.stl) | Three separate parts; short manual lock/unlock trial. |
-| **Short PLA C2 joint trial** | **Printed in PLA; rejected for effort** | [`smooth_joint_test.step`](smooth_joint_test.step) · [`.stl`](smooth_joint_test.stl) | Open-ring 46/37 mm pair; local fit/action trial, not full-case force validation. |
-| **Smooth C seam-grip case (On hold)** | **Full box unprinted; sample rejected** | [`short_lap_case_smooth.step`](short_lap_case_smooth.step) · [`.stl`](short_lap_case_smooth.stl) | Smooth sides, `3 mm` collar, internal stop; matching pair. |
-| **Three-line wrap-grip case** | Superseded comparison (`Unknown` print status) | [`short_lap_case_three_line_grip.step`](short_lap_case_three_line_grip.step) · [`.stl`](short_lap_case_three_line_grip.stl) | `1.2 mm` walls, `+55/-30 mm` wrap bands, no seam notches. |
-| **Three-line case (with old seam notches)** | Superseded comparison (`Unknown`) | [`short_lap_case_three_line.step`](short_lap_case_three_line.step) · [`.stl`](short_lap_case_three_line.stl) | Earlier `1.2 mm` pair before wrap-grip bands replaced seam notches. |
-| **`2 mm` thick short-lap case** | Heavy control (`Unknown`) | [`short_lap_case.step`](short_lap_case.step) · [`.stl`](short_lap_case.stl) | `2.0 mm` walls (`183 g`), rounded seam notches, no wrap bands. |
-| **Short-lap joint test crop (`2 mm`)** | Unprinted comparison | [`short_lap_joint_test.step`](short_lap_joint_test.step) · [`.stl`](short_lap_joint_test.stl) | `46 mm` cropped body + full `90 mm` `2 mm` cap. |
-| **Printed `M1` slim box** | **Printed & usable shell**, weak retention (Superseded) | [`m1_case.step`](m1_case.step) · [`.stl`](m1_case.stl) | Printed 2026-10-15; fits brush + paste, but halves pull apart without pressing release buttons. |
+| **Previous exposed full rotary case** | **Superseded; unprinted** | [STEP](rotary_travel_case.step) | Tighter guide, full-width keeper; [instructions](notes/rotary_case.md). |
+| **50 mm open-ended trial** | **Printed in PLA; works, slightly loose** | [STEP](rotary_quick_test.step) | Historical accepted body/cap/wheel baseline; the later conical pair addressed wheel printability. [Instructions](notes/quick_rotary.md). |
+| **Coarse printed replacement pair** | **Included in successful complete PLA trial** | [STEP](rotary_printed_fasteners.step) | The conical pair reused this nut. Its wheel needs the matching conical screw. [Instructions](notes/quick_rotary.md). |
+| Indexed spring sample | PLA shells printed; guide sliding rejected; old screw superseded | [Original STEP](rotary_index_test.step) | Guide bound with wheel removed; accidental chamber heating now suspected by user. Fine M6 screw also has a confirmed hollow CAD core. Superseded by the shorter trial. |
+| **R1a swivel-tab trial** | **Printed; action works okay; exposed form rejected for final box** | [`rotary_r1_test.step`](rotary_r1_test.step) | Three printed parts + M3×12 + two M3 nuts; [instructions](notes/rotary_r1.md). |
+| **B1 sliding-yoke trial (On hold)** | **Bulk rejected; print status unknown** | [`slider_b_test.step`](slider_b_test.step) | Three separate parts; short manual lock/unlock trial. |
+| **Short PLA C2 joint trial** | **Printed in PLA; rejected for effort** | [`smooth_joint_test.step`](smooth_joint_test.step) | Open-ring 46/37 mm pair; local fit/action trial, not full-case force validation. |
+| **Smooth C seam-grip case (On hold)** | **Full box unprinted; sample rejected** | [`short_lap_case_smooth.step`](short_lap_case_smooth.step) | Smooth sides, `3 mm` collar, internal stop; matching pair. |
+| **Three-line wrap-grip case** | Superseded comparison (`Unknown` print status) | [`short_lap_case_three_line_grip.step`](short_lap_case_three_line_grip.step) | `1.2 mm` walls, `+55/-30 mm` wrap bands, no seam notches. |
+| **Three-line case (with old seam notches)** | Superseded comparison (`Unknown`) | [`short_lap_case_three_line.step`](short_lap_case_three_line.step) | Earlier `1.2 mm` pair before wrap-grip bands replaced seam notches. |
+| **`2 mm` thick short-lap case** | Heavy control (`Unknown`) | [`short_lap_case.step`](short_lap_case.step) | `2.0 mm` walls (`183 g`), rounded seam notches, no wrap bands. |
+| **Short-lap joint test crop (`2 mm`)** | Unprinted comparison | [`short_lap_joint_test.step`](short_lap_joint_test.step) | `46 mm` cropped body + full `90 mm` `2 mm` cap. |
+| **Printed `M1` slim box** | **Printed & usable shell**, weak retention (Superseded) | [`m1_case.step`](m1_case.step) | Printed 2026-10-15; fits brush + paste, but halves pull apart without pressing release buttons. |
 | **Earlier discarded/historical files** | **Do not print** | See historical notes below | Hinged (`C6`–`C8`), `M2`–`M5`, `R1`–`R4`, cylinder, and initial two-lane clamshell. |
 
 ---
@@ -167,10 +167,10 @@ belong to the [upright case](../dental_cup/README.md).
 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
-| **Test pieces** | R1a Yes — fit nice; older indexed shells tight; complete quick trial Yes — works, slightly loose | `rotary_quick_test.step` / `.stl` and `rotary_printed_fasteners.step` / `.stl`; [50 mm trial record](notes/quick_rotary.md) | Earlier PLA guide bound with wheel removed; overheating now suspected, unconfirmed. The quick trial held together. A tighter guide and wider keeper followed in CAD. Subsequently, wheel face-down overhang finish was rejected; the conical pair addresses it. Earlier: initial clip/socket worked (2026-10-14); M1 joint partly worked (2026-10-15); short wall snaps had high effort/noise and C8 hinge broke (2026-10-19). |
-| **Inset mini** | Yes, identified by context | [Reference STEP](inset_mini.step) · [STL](inset_mini.stl) | [Hand operation failed](notes/inset_mini.md#physical-feedback). |
-| **Inset full case** | Unknown | [STEP](inset_case.step) · [STL](inset_case.stl) | On hold. [Scope of the short trial](notes/inset.md#physical-validation). |
-| **Previous rotary object** | **Yes — initially worked, later teeth broke** | `rotary_covered_case.step` plus `rotary_matte_repair.step` / `.stl` | The replacement pair initially worked (2026-10-23). The old wheel cap and screw have print-quality trouble in matte PLA and STEP import warnings. Later lid-lift failure supersedes the earlier success. M1 physically packed brush/paste diagonally but had weak retention. Old snap C and wrap-grip full cases remain unprinted. |
+| **Test pieces** | R1a Yes — fit nice; older indexed shells tight; complete quick trial Yes — works, slightly loose | `rotary_quick_test.step` and `rotary_printed_fasteners.step`; [50 mm trial record](notes/quick_rotary.md) | Earlier PLA guide bound with wheel removed; overheating now suspected, unconfirmed. The quick trial held together. A tighter guide and wider keeper followed in CAD. Subsequently, wheel face-down overhang finish was rejected; the conical pair addresses it. Earlier: initial clip/socket worked (2026-10-14); M1 joint partly worked (2026-10-15); short wall snaps had high effort/noise and C8 hinge broke (2026-10-19). |
+| **Inset mini** | Yes, identified by context | [Reference STEP](inset_mini.step) | [Hand operation failed](notes/inset_mini.md#physical-feedback). |
+| **Inset full case** | Unknown | [STEP](inset_case.step) | On hold. [Scope of the short trial](notes/inset.md#physical-validation). |
+| **Previous rotary object** | **Yes — initially worked, later teeth broke** | `rotary_covered_case.step` plus `rotary_matte_repair.step` | The replacement pair initially worked (2026-10-23). The old wheel cap and screw have print-quality trouble in matte PLA and STEP import warnings. Later lid-lift failure supersedes the earlier success. M1 physically packed brush/paste diagonally but had weak retention. Old snap C and wrap-grip full cases remain unprinted. |
 
 ### Verification & Scope Limits
 

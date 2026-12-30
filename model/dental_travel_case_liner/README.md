@@ -15,7 +15,7 @@ on a short test box.
 
 ## Identify the printed pair (uniform L20)
 
-- [Both cups STEP](rotary_l20_uniform_liner.step) · [STL](rotary_l20_uniform_liner.stl) · [Python](rotary_l20_uniform_liner.py). Both closed ends face down.
+- [Both cups STEP](rotary_l20_uniform_liner.step) · [Python](rotary_l20_uniform_liner.py). Both closed ends face down.
 - **One section everywhere:** **0.8 mm skin / 0.4 mm air / 0.8 mm skin = 2.0 mm**, in walls and both floors. Both this liner and the experiment import the same [standard source](../tpu_damping_box/l20_standard.py).
 - **Setup:** TPU 95A, 0.4 mm nozzle / 0.2 mm layers, Classic, thin-wall detection off, two walls, 100% rectilinear fill, **four top and bottom layers**, supports off, 9 mm³/s. Use the shared [uniform process](../tpu_damping_box/profiles/l20-uniform-process.json). Ironing remains 50% / 30 mm/s / 0.15 mm. [Printing and installation](notes/uniform_l20.md).
 - The [24 October 2026 report](notes/uniform_l20.md#physical-print-report--2026-10-24) records intact walls and a usable liner. Ironing was off. Its effect on the uneven floor is unknown. The owner chose the 0.4 mm air gap despite slightly better damping in a larger-gap test cup.
@@ -103,7 +103,7 @@ On 2026-10-16, the user requested a sound-damping liner for the printed `M1` sli
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
 | **Test pieces** | N/A — see [`model/tpu_damping_box/`](../tpu_damping_box/README.md) | S16 baseline approved; R2 support coupons (`support_A16`..`B16`) ready to print | Small R2 coupons test Classic wall continuity and installation survival before revising this tall liner. |
-| **Final printable object** | **Printed — Rejected / Damaged** (2026-10-19 & 2026-10-20) | `dental_travel_case_liner.step` / `.stl` | Both inner and outer wall skins locally broken as printed; broke further during insertion into the old `M1` box. Wall and installation integrity not accepted; awaiting R2 support coupon results. |
+| **Final printable object** | **Printed — Rejected / Damaged** (2026-10-19 & 2026-10-20) | `dental_travel_case_liner.step` | Both inner and outer wall skins locally broken as printed; broke further during insertion into the old `M1` box. Wall and installation integrity not accepted; awaiting R2 support coupon results. |
 
 </details>
 

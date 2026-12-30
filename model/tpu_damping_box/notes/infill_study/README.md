@@ -106,16 +106,18 @@ volume and prepared project would be needed for a complete N1 liner.
 
 ## Reproduce and inspect
 
-Proxy source and matching exports: [Python](../../infill_wall_study.py),
-[STEP](../../infill_wall_study.step), [STL](../../infill_wall_study.stl).
+Proxy source and layout · [Python](../../infill_wall_study.py),
+[STEP](../../infill_wall_study.step).
 [Native geometry/export receipt](geometry.json). The exports have matching
 placement and units from the same evaluated source; they are a diagnostic proxy.
 
-From the repository root, build the proxy once:
+To repeat the historical slice, use a scratch checkout. The commands below
+write new reports and plots. Start from the repository root and recover the
+[original mesh](../../../../execution/README.md#recover-an-earlier-slice-input)
+before running the original reader.
 
 ```sh
-./evaluate_model.py model/tpu_damping_box/infill_wall_study.py --export \
-  --report model/tpu_damping_box/notes/infill_study/geometry.json --summary
+uv run --locked python -m execution.print_mesh model/tpu_damping_box/infill_wall_study.step
 ```
 
 For each of G20, G30 and X20, substitute the ID in this G20 example:
@@ -143,7 +145,7 @@ used. Primary documentation motivates candidate choice, not TPU performance.
 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
-| Diagnostic proxy | Unknown | `infill_wall_study.py/.step/.stl`; G20/G30/X20 G-code archives | Generated solely to explain paths; no print requested or reported. |
+| Diagnostic proxy | Unknown | `infill_wall_study.py/.step`; G20/G30/X20 G-code archives | Generated solely to explain paths; no print requested or reported. |
 | Final printable liner | N/A | None new | Fit, corner construction, full roof paths, surface quality, damping and tall-wall reliability remain outside this study. |
 
 Attribution, 2026-10-21: GPT-6 family, exact runtime model/reasoning effort not

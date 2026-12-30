@@ -6,8 +6,8 @@ The files below remain available for identification or applications needing a la
 
 | Model / engraved ID | Skin / air / skin | Total panel thickness | Closed clear chamber | Print files |
 | --- | --- | --- | --- | --- |
-| **G08** | 0.8 / **0.8** / 0.8 mm | **2.4 mm** | **29.2 mm cube** | [STEP](../gap_G08.step) · [STL](../gap_G08.stl) · [Python](../gap_G08.py) |
-| **G16** | 0.8 / **1.6** / 0.8 mm | **3.2 mm** | **27.6 mm cube** | [STEP](../gap_G16.step) · [STL](../gap_G16.stl) · [Python](../gap_G16.py) |
+| **G08** | 0.8 / **0.8** / 0.8 mm | **2.4 mm** | **29.2 mm cube** | [STEP](../gap_G08.step) · [Python](../gap_G08.py) |
+| **G16** | 0.8 / **1.6** / 0.8 mm | **3.2 mm** | **27.6 mm cube** | [STEP](../gap_G16.step) · [Python](../gap_G16.py) |
 
 Both cups keep the **34 × 34 × 34 mm exterior**, existing insertion fit and 32 mm-square pad footprint. Each pad's thickness matches its model, so it contacts both the cup seat and the existing rigid lid without additional preload. Print **both matching soft parts for each comparison**; a 2 mm L20 pad will not give the same six-face construction. Reuse the rigid enclosure and existing hardware. Two files, four soft parts total, no new rigid parts.
 

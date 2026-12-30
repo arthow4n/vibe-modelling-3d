@@ -75,7 +75,7 @@ are nominal. The cut through the fingers misses their side connections.
 | [Paws and muzzle](bite.svg) | The rising grip beneath the food. External bridge strokes near the paws and nose reach 1.3 and 2.9 mm respectively. |
 
 The two STEP files each reopen as one valid solid with one shell.
-Each matching STL passed the exchange checks and was the exact input
+Each [original mesh](../../../execution/README.md#recover-an-earlier-slice-input) passed the exchange checks and was the exact input
 to the recorded slice. The largest coordinate difference was 0.045 mm
 rounded up. The fast volume comparison differs by up to 0.182% on the
 fluted tail. With adaptive integration of the STEP surfaces the

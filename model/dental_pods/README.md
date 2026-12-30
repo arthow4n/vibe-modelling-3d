@@ -27,7 +27,7 @@ The sample and full pair are unprinted. Start with one PETG plate for
 the brush thread and the end of the rail. OrcaSlicer estimates 26.91 g
 and 57 min. Keep both rings and the short rail section on their cut ends.
 
-[Joint STEP](rail_trial.step) · [STL](rail_trial.stl) · [Source](rail_trial.py) · [Q2C settings](print.md)
+[Joint STEP](rail_trial.step) · [Source](rail_trial.py) · [Q2C settings](print.md)
 
 <img src="../../docs/images/dental-pods/trial.webp" width="520" alt="A short threaded base, a matching ring and the sliding piece.">
 
@@ -51,9 +51,9 @@ and 57 min. Keep both rings and the short rail section on their cut ends.
 If the thread starts easily and the ring traps the slide, make both
 plates below. The Q2C estimate is 160 g and 9 h 05 min together.
 
-- **Four shells in PETG** · [STEP](dental_pods.step) · [STL](dental_pods.stl) · [Source](dental_pods.py).
+- **Four shells in PETG** · [STEP](dental_pods.step) · [Source](dental_pods.py).
   Try the full slide and both lids dry, then with damp fingers.
-- **Sleeve and pad in TPU 95A** · [STEP](socks.step) · [STL](socks.stl) · [Source](socks.py).
+- **Sleeve and pad in TPU 95A** · [STEP](socks.step) · [Source](socks.py).
   Check the real handle, switch and tube. Both inserts should come out to dry.
 
 [Plate settings and orientation](print.md) · [Play the full assembly](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-pods-a99443e82ae5.html#play=all).

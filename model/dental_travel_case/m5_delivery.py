@@ -1,5 +1,6 @@
 """Associate matching M5 full/sample exports after current preflight/publication."""
 import json
+from execution.print_mesh import publication_hashes
 from pathlib import Path
 from m5_checks import INPUTS,hashes
 
@@ -17,8 +18,8 @@ def associate():
         report='notes/m5/'+kind+'_export_slice.json'
         receipt=json.loads((ROOT/report).read_text())
         assert receipt['ok'] and receipt['geometry']['valid'] and receipt['slice']['ok']
-        assert receipt['slice']['input_sha256']==hashes((stem+'.stl',))[stem+'.stl']
-        record['artifacts'][kind]=hashes((stem+'.step',stem+'.stl',report))
+        record['artifacts'][kind] = publication_hashes(
+            ROOT, stem, report, receipt['slice']['input_sha256'])
     (OUT/'publication.json').write_text(json.dumps(record,indent=2)+'\n')
     print('Associated current M5 full model and matching joint sample')
 

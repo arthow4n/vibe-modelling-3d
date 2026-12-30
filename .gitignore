@@ -219,3 +219,6 @@ __marimo__/
 
 # Local execution state and unrestricted performance evidence
 .execution/
+
+# Orca and exchange meshes are local diagnostics. Publish STEP and source.
+*.[sS][tT][lL]

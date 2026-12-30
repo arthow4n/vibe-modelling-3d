@@ -5,10 +5,10 @@ The 264 mm container has an 88 mm bore, 94.4 mm main diameter and 100.4 mm joint
 diameter. Sixteen shallow external flutes help grip the two halves. The threaded
 joint is near the axial midpoint. Floss may fit spare space but has no dedicated bay.
 
-| Layout | Python | STEP (primary) | Matching STL |
-| --- | --- | --- | --- |
-| Short thread/grip test | [Source](../cylinder_thread_test.py) | [STEP](../cylinder_thread_test.step) | [STL](../cylinder_thread_test.stl) |
-| Complete two-cup print layout | [Source](../cylinder_case.py) | [STEP](../cylinder_case.step) | [STL](../cylinder_case.stl) |
+| Layout | Python | STEP (primary) |
+| --- | --- | --- |
+| Short thread/grip test | [Source](../cylinder_thread_test.py) | [STEP](../cylinder_thread_test.step) |
+| Complete two-cup print layout | [Source](../cylinder_case.py) | [STEP](../cylinder_case.step) |
 
 [Closed inspection assembly](../cylinder_case_assembled.step) is for inspection,
 not printing. [Exterior view](../renders/assembled/cylinder_assembled_view_isometric.png).

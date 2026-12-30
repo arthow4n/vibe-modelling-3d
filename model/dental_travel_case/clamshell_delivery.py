@@ -1,5 +1,6 @@
 """Bind C6 experimental print layouts to their actual source and slice receipts."""
 import json
+from execution.print_mesh import publication_hashes
 from clamshell_study import ROOT,OUT,hashes
 
 MODELS=('c6_body','c6_lid','c6_keeper','c6_latch_test')
@@ -14,8 +15,8 @@ def associate():
         receipt='notes/clamshell/'+name+'_slice.json'
         report=json.loads((ROOT/receipt).read_text())
         assert report['geometry']['valid'] and report['slice']['ok']
-        assert report['slice']['input_sha256']==hashes((name+'.stl',))[name+'.stl']
-        record['artifacts'][name]=hashes((name+'.step',name+'.stl',receipt))
+        record['artifacts'][name] = publication_hashes(
+            ROOT, name, receipt, report['slice']['input_sha256'])
     (OUT/'publication.json').write_text(json.dumps(record,indent=2)+'\n')
     print('Associated C6 prototype and short-loop trial exports')
 

@@ -1,5 +1,6 @@
 """Compare retained numerical evidence and write the current design decision record."""
 from pathlib import Path
+from execution.print_mesh import artifact_digest
 import hashlib
 import json
 import math
@@ -64,7 +65,8 @@ summary=dict(
                  'Sharp-tooth pass-over did not converge on the retained earlier fixture; use press-adjust-release. No full rotational/contact or fatigue model.',
                  'Material properties, printed anisotropy, creep, real fit and durability need physical calibration. No tablet or load certification.'],
     source_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in ROOT.glob('*.py')},
-    export_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for pattern in ('*.step','*.stl') for p in ROOT.glob(pattern)},
+    export_sha256={p.name:artifact_digest(p) for step in ROOT.glob('*.step')
+                   for p in (step, step.with_suffix('.stl'))},
 )
 assert 2<=summary['release']['force_N']<=12
 assert summary['release']['least_tooth_downward_travel_mm']>=TOOTH_RELEASE_TRAVEL

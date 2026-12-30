@@ -26,9 +26,9 @@ about 33 g of PETG. Each row below is a separate QIDI Q2C job at 100%.
 
 | Print upright | Files | OrcaSlicer estimate | Physical result |
 | --- | --- | --- | --- |
-| Joint trial, both pieces on one plate | [STEP](trial.step) · [STL](trial.stl) · [CAD](trial.py) | 7.00 g · 30 min | Unprinted |
-| Body, feet flat | [STEP](body.step) · [STL](body.stl) · [CAD](body.py) | 19.46 g · 1 h 21 min | Unprinted |
-| Tail, socket down | [STEP](tail.step) · [STL](tail.stl) · [CAD](tail.py) | 13.74 g · 1 h 28 min | Unprinted |
+| Joint trial, both pieces on one plate | [STEP](trial.step) · [CAD](trial.py) | 7.00 g · 30 min | Unprinted |
+| Body, feet flat | [STEP](body.step) · [CAD](body.py) | 19.46 g · 1 h 21 min | Unprinted |
+| Tail, socket down | [STEP](tail.step) · [CAD](tail.py) | 13.74 g · 1 h 28 min | Unprinted |
 
 Use the [Q2C PETG profiles](../../.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/)
 with a 0.4 mm nozzle, 0.20 mm layers, two walls and 7% adaptive cubic.

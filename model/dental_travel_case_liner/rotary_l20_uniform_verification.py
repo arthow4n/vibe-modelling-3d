@@ -1,6 +1,8 @@
 """Uniform L20 application; the old failed M1/S16 variant stays historical."""
 from pathlib import Path
-import hashlib,json
+from execution.print_mesh import artifact_digest
+from product_verification.mesh_migration import matches_source
+import json
 from product_verification import Plan,UserRequirement as U,UserSource as S,Question as Q,DesignDecision,assertion_check
 
 ROOT=Path(__file__).resolve().parent
@@ -15,7 +17,7 @@ REQUIREMENTS=(U('rotary-liner.fit','Fit the latest rotary box while preserving c
 def read(name):
     r=json.loads((ROOT/'notes/uniform_l20'/name).read_text())
     for rel,digest in r['source_sha256'].items():
-        assert hashlib.sha256((ROOT/rel).read_bytes()).hexdigest()==digest,rel
+        assert matches_source(ROOT/rel, digest),rel
     return r
 
 
@@ -32,7 +34,7 @@ def cad():
 def publication():
     r=read('publication.json')
     for name,digest in r['artifacts'].items():
-        assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest,name
+        assert artifact_digest(ROOT/name)==digest,name
     e=json.loads((ROOT/'notes/uniform_l20/print_review.json').read_text())
     assert e['ok'] and e['geometry']['valid'] and all(x['ok'] for x in e['exports'])
     assert e['slice']['ok'] and e['reuse']['identity']==r['native_input_identity']

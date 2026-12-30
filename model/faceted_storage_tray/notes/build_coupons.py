@@ -17,9 +17,7 @@ for config in json.loads((root / 'notes/variants.json').read_text()):
     source = folder / f'{name}_coupon.py'
     shape = runpy.run_path(str(source))['result']
     step = folder / f'{name}_coupon.step'
-    stl = folder / f'{name}_coupon.stl'
     cq.exporters.export(shape, str(step))
-    cq.exporters.export(shape, str(stl), tolerance=0.02, angularTolerance=0.1)
     solid = cq.importers.importStep(str(step)).val()
     box = solid.BoundingBox()
     assert abs(box.xlen - 50.0) < 0.035

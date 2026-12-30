@@ -12,8 +12,7 @@ The CAD and slicer results below document the historical build.
 ## Historical layout
 
 The archived layouts include the [PLA body, lid and bolt](../light_slide_case.step) and the small
-[TPU 95A thumb button](../light_slide_button.step). The matching meshes are
-[PLA STL](../light_slide_case.stl) and [TPU STL](../light_slide_button.stl).
+[TPU 95A thumb button](../light_slide_button.step).
 Reuse the two [uniform L20 liner cups](../../dental_travel_case_liner/notes/uniform_l20.md).
 The new rigid halves and bolt are a matching set.
 

@@ -48,7 +48,7 @@ The [shared STEP checks](../check_key.py) and [contact checks](../check_indexed.
 
 ## QIDI Q2C • 0.4 mm • OrcaSlicer 2.4.2
 
-Each grouped STEP opened individually in Orca at 0.003 linear and 0.50 angular deflection without an edge warning. The case reached Preview under the GUI Generic TPU 95A 0.16 Optimal preset. The estimates below use the matching STLs and [repository profiles](v4s.md) with generated supports off. Each primary slice completed without log notices. No transfer or firmware test.
+Each grouped STEP opened individually in Orca at 0.003 linear and 0.50 angular deflection without an edge warning. The case reached Preview under the GUI Generic TPU 95A 0.16 Optimal preset. The estimates below use the archived mesh inputs and [repository profiles](v4s.md) with generated supports off. Each primary slice completed without log notices. No transfer or firmware test.
 
 | Layout at 100%, centred | Material | Estimate | Separate support probe |
 |---|---:|---:|---|

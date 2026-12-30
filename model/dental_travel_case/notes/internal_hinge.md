@@ -79,10 +79,10 @@ opening stop. Hold the base; do not assume freestanding stability at every angle
 
 ## Printable mini boxes
 
-| Trial | STEP — preferred | Matching STL | Printing and assembly |
-| --- | --- | --- | --- |
-| **Internal M3 hinges — first trial** | [C7 screw mini box](../c7_mini_screw.step) | [STL](../c7_mini_screw.stl) | Base floor down, lid roof down, keeper on its side; all three parts on one plate. Add two M3 × 12 screws and four M3 nuts. |
-| **Captive printed pivots — experimental** | [C7 print-in-place mini box](../c7_mini_pip.step) | [STL](../c7_mini_pip.stl) | Base and lid already 90° open in a V; broad exterior panels at 45° to the bed. Keeper prints separately on the same plate. Keep the supplied placement. |
+| Trial | STEP | Printing and assembly |
+| --- | --- | --- |
+| **Internal M3 hinges — first trial** | [C7 screw mini box](../c7_mini_screw.step) | Base floor down, lid roof down, keeper on its side; all three parts on one plate. Add two M3 × 12 screws and four M3 nuts. |
+| **Captive printed pivots — experimental** | [C7 print-in-place mini box](../c7_mini_pip.step) | Base and lid already 90° open in a V; broad exterior panels at 45° to the bed. Keeper prints separately on the same plate. Keep the supplied placement. |
 
 [Separate-parts print layout](../renders/tests/c7/c7_mini_screw_isometric.png) ·
 [Captive V print layout](../renders/tests/c7/c7_mini_pip_isometric.png)

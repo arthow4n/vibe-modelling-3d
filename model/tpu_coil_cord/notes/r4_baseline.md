@@ -10,7 +10,7 @@ lifting with more turn clearance and broad bed-contact faces. Four identical
 flats give the outer cross-section equal top, bottom, left and right sides.
 The terminal loops remain integrated into the winding.
 
-Print [R4 STEP](../coil_r4_four_flats.step) or [STL](../coil_r4_four_flats.stl),
+Print [R4 STEP](../coil_r4_four_flats.step)
 horizontally as supplied. [Python source](../coil_r4_four_flats.py) owns the geometry.
 **Do not repeat R3 unchanged:** its print was canceled after fusion and lifting.
 Keep R1 as the preferred earlier physical control; R2 is also superseded.

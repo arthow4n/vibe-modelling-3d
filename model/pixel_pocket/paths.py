@@ -10,6 +10,7 @@ from hashlib import sha256
 import json
 from math import hypot
 from pathlib import Path
+from execution.print_mesh import artifact_bytes
 import sys
 
 import numpy as np
@@ -25,7 +26,7 @@ def read(name, report):
     info = json.loads(Path(report).read_text())["slice"]
     assert info["ok"] and info["placement"] == "center"
     root = Path(info["kept_run_directory"])
-    mesh = HERE.joinpath(name + ".stl").read_bytes()
+    mesh = artifact_bytes(HERE.joinpath(name + ".stl"))
     assert mesh == (root / "input.stl").read_bytes()
     assert sha256(mesh).hexdigest() == info["input_sha256"]
     path = root / "plate_1.gcode"

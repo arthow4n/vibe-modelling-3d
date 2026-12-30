@@ -3,10 +3,11 @@
 Reference comparison is optional and only runs if the ignored STEP exists.
 """
 from pathlib import Path
+from evaluate_model import diagnostic_mesh
 import runpy
 import json
 import cadquery as cq
-directory = Path(__file__).resolve().parent if '__file__' in globals() else Path('/home/hevar/git/vibe-modelling-3d/model/macbook_charger_holder')
+directory = Path(__file__).resolve().parent
 ns = runpy.run_path(str(directory/'macbook_charger_holder.py'))
 result = ns['result']
 def bounds(s):
@@ -24,13 +25,13 @@ report['right_passage_added_material_mm3']=obstruction
 for name in ['macbook_charger_holder','cradle_test']:
     shape=runpy.run_path(str(directory/(name+'.py')))['result']
     cq.exporters.export(shape,str(directory/(name+'.step')))
-    cq.exporters.export(shape,str(directory/(name+'.stl')),tolerance=0.025,angularTolerance=0.1)
+    mesh = diagnostic_mesh(shape, directory/(name+'.step'), __file__)
     loaded=cq.importers.importStep(str(directory/(name+'.step')))
     assert max(abs(a-b) for a,b in zip(bounds(shape),bounds(loaded)))<0.01, (name,bounds(shape),bounds(loaded))
     assert loaded.val().isValid() and len(loaded.solids().vals())==1, (name,'invalid STEP')
     # Inspect STL vertices independently to confirm the exported placement.
     import struct
-    data=(directory/(name+'.stl')).read_bytes()
+    data=mesh.read_bytes()
     n=struct.unpack_from('<I',data,80)[0]
     vertices=[]
     for i in range(n):

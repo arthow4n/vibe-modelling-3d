@@ -4,7 +4,17 @@ This record preserves the first implementation and its digital evidence. R2 is t
 
 A short, tightly packed **3D helical spring** with closed hook rings across both ends. This is one sample to establish printing, turn separation and spring recovery before comparing thicknesses.
 
-Print the [STEP](../tpu_coil_cord.step) or matching [STL](../tpu_coil_cord.stl), upright as supplied. The [parametric source](../tpu_coil_cord.py) owns the geometry. The user has printed this baseline: it works reasonably well, but separating turns leaves rough surfaces and recoil is weaker than desired. The reported print used effectively unlimited walls for practically solid material; exact other printer settings are unknown. R2 is now the selected next print trial.
+**Historical control only.** On reimport with CadQuery 2.8.0 and OCP
+7.9.3.1 the [R1 STEP](../tpu_coil_cord.step) has an invalid face. The
+[original upright slice input](https://github.com/arthow4n/vibe-modelling-3d/blob/6fdb8319e32af04945669f5557ab1eba115a7804/model/tpu_coil_cord/tpu_coil_cord.stl)
+also fails the current strict triangle check. Use it to reproduce the
+old slice only. See [R9](../README.md) for the later printed design.
+
+The [original evaluator](https://github.com/arthow4n/vibe-modelling-3d/blob/6fdb8319e32af04945669f5557ab1eba115a7804/evaluate_model.py)
+used 0.003 mm absolute and 0.5 rad angular deflection. The mesh SHA-256 is
+`8b09caafc0f9310281fffea4de7044b1c807643e6938cadbc1a0136601abf23c`.
+
+The [parametric source](../tpu_coil_cord.py) owns the geometry. The user has printed this baseline: it works reasonably well, but separating turns leaves rough surfaces and recoil is weaker than desired. The reported print used effectively unlimited walls for practically solid material; exact other printer settings are unknown. R2 is now the selected next print trial.
 
 | Setting | Original reference slice; actual wall count overridden |
 | --- | --- |

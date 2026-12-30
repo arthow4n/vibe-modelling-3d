@@ -10,7 +10,7 @@ along the winding. This corrects the isolated shaved patches on R6's round cord.
 **R6 was rejected before printing; do not print it.** R5 remains the accepted
 printed control.
 
-Print [R7 STEP](../coil_r7_flat_section.step) or [STL](../coil_r7_flat_section.stl)
+Print [R7 STEP](../coil_r7_flat_section.step)
 in the supplied horizontal placement. [Python source](../coil_r7_flat_section.py)
 owns the geometry. One short sample is supplied; the ~70 mm version remains deferred.
 Do not repeat R3/R4 unchanged; their smaller gaps printed stuck together.

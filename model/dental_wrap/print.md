@@ -52,7 +52,7 @@ often run high on the owner's printer.
   for sag or an uneven cup floor.
 
 All four automatic tree probes generated no support. The [file record](beds.json)
-matches the slices to the delivered STLs and profiles. Reopening the STEP
+matches the slices to the [archived inputs](../../execution/README.md#recover-an-earlier-slice-input) and profiles. Reopening the STEP
 and matching each closed skin, including the floor cavity, gave differences
 below 0.0008 mm in bounds and centroids and 0.010% in volume per skin.
 This compares the paired exports. Orca sliced the STL. Neither these

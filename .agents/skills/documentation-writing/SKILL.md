@@ -25,8 +25,8 @@ reading the history. Fix the source that produced the confusion.
   estimates, printed samples, complete prints and owner feedback. A posed
   hand can reveal a collision. A clear pose cannot establish comfort.
   If the report says only that the print went well, leave load and wear open.
-- **Make or skip.** Recommend the next view, trial or matching STEP and STL
-  files. Give material, orientation, special settings, preparation, assembly,
+- **Make or skip.** Recommend the next view, trial or print-ready STEP
+  and link its source. Give material, orientation, special settings, preparation, assembly,
   operation and stop conditions where needed. Put a rejection or missing
   part before downloads. Point old entry points to the current choice.
 - **Investigate.** Keep detailed alternatives, calculations and reproduction

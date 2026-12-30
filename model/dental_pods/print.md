@@ -54,7 +54,7 @@ air space with 0.8 mm ring ties on a 4.4 mm pitch. In the [pad floor](notes/floo
 the same skins bridge over the post field. These are nominal toolpaths.
 Spreading, adhesion, wet friction, springback and wear need a print.
 
-[The file record](beds.json) ties the delivered STEP, matching binary STL,
+[The file record](beds.json) ties the STEP, [archived slice mesh](../../execution/README.md#recover-an-earlier-slice-input),
 profile copies and G-code to their hashes. Reopening the STEP and comparing
 every outer skin and enclosed air space with the STL gave a maximum
 coordinate difference of 0.0015 mm and relative volume difference below

@@ -114,7 +114,7 @@ linear deflection 0.003 mm and angular 0.50. The [saved desktop meshes](beds.jso
 matched the three plates with no reported repairs. Comparing each skin's
 bounds, centre and volume cannot detect every shape change. A separate
 slice of the desktop grip triangles also started the axle over its web.
-Use the paired STL on a fresh plate if the import changes or splits.
+If the import changes or splits, use the [archived input](../../execution/README.md#recover-an-earlier-slice-input) on a fresh plate.
 The [print record](beds.json) includes the imported Python modules from
 the earlier case. For example, the loop uses the original
 [shaft](../pixel_11_pro_xl_case/captive.py) and the side buttons start
@@ -132,6 +132,7 @@ needs the bridge and support review above.
 ```sh
 d=model/pixel_grip
 p=.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg
+uv run --locked python -m execution.print_mesh "$d/grip_trial.step" "$d/seat_trial.step" "$d/pixel_case.step"
 # PETG returns 2 for the support review. Inspect the result above.
 ./evaluate_model.py --slice-existing "$d/grip_trial.stl" --slice-placement center --slice-keep-run --report .execution/grip.json --summary --slice-printer "$p/qidi-q2c-0.4-nozzle.json" --slice-process "$d/profiles/petg.json" --slice-filament "$p/generic-petg-qidi-q2c-0.4.json"
 ./execute.py "$d/paths.py" .execution/grip.json

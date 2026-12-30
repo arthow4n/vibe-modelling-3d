@@ -72,18 +72,18 @@ No tube retention mechanism is necessary for this roomy closed compartment.
 
 ## Historical measured-case deliverables
 
-STEP is the primary interchange format. Each printable STEP has a matching STL
-in millimetres, generated from the same geometry and placement.
+STEP layouts use millimetres. The [historical slice meshes](../../../execution/README.md#recover-an-earlier-slice-input)
+were generated from the same geometry and placement.
 
-| STEP / matching STL | Purpose |
+| STEP | Purpose |
 | --- | --- |
-| [handle_clip.step](../handle_clip.step) / [STL](../handle_clip.stl) | **Smallest first test:** one exact production clip, feet down. Reusable if successful. |
-| [handle_test.step](../handle_test.step) / [STL](../handle_test.stl) | One clip plus raised production socket on a small base; no shoulder gauge. |
-| [dental_travel_case.step](../dental_travel_case.step) / [STL](../dental_travel_case.stl) | Full captive case, both shells open and panels down on one plate. |
-| [accessories.step](../accessories.step) / [STL](../accessories.stl) | Two production clips. Omit a copy if reusing a successful test clip. |
-| [hinge_test.step](../hinge_test.step) / [STL](../hinge_test.stl) | Exact local hinge with representative walls/webs. |
-| [latch_test.step](../latch_test.step) / [STL](../latch_test.stl) | Exact latch/keeper and supporting wall crops. |
-| [test_pieces.step](../test_pieces.step) / [STL](../test_pieces.stl) | Optional combined hinge, latch and handle tests; do not also print their individual duplicates. |
+| [handle_clip.step](../handle_clip.step) | **Smallest first test:** one exact production clip, feet down. Reusable if successful. |
+| [handle_test.step](../handle_test.step) | One clip plus raised production socket on a small base; no shoulder gauge. |
+| [dental_travel_case.step](../dental_travel_case.step) | Full captive case, both shells open and panels down on one plate. |
+| [accessories.step](../accessories.step) | Two production clips. Omit a copy if reusing a successful test clip. |
+| [hinge_test.step](../hinge_test.step) | Exact local hinge with representative walls/webs. |
+| [latch_test.step](../latch_test.step) | Exact latch/keeper and supporting wall crops. |
+| [test_pieces.step](../test_pieces.step) | Optional combined hinge, latch and handle tests; do not also print their individual duplicates. |
 
 Useful views: [small socket/clip test](../renders/tests/handle_test_isometric.png),
 [loaded envelope layout](../renders/fit/fit_preview_top.png), and
@@ -150,8 +150,8 @@ layers in the feet-down pose: layer bonding and repeated flex need physical test
 If reusing one successful sample clip, print one additional `handle_clip` instead
 of the two-clip accessories plate.
 
-Keep shell placement fixed when importing STEP; use the matching STL if GUI
-compound arrangement is uncertain. Do not scale the model or separate/auto-arrange
+Keep shell placement fixed when importing STEP. If the importer moves parts,
+use the archived mesh for comparison. Do not scale the model or separate/auto-arrange
 hinge halves. Slide two clips into sockets toward the butt end until stopped;
 remove toward the head with the brush removed. Place brush head toward vents,
 button upward. Place toothpaste in the other lane; optional floss only where it
@@ -203,7 +203,7 @@ retained instead of introducing another geometry-check abstraction.
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
 | Test piece(s) | Partial — clip and socket reported printed 2026-10-14 | Baseline clip/socket geometry; exact exported file unconfirmed | User reports clip and socket worked in PETG, 0.4 mm nozzle / 0.2 mm layers. Both grip bore and throat should shrink 3 mm. New grip and hinge/latch remain unprinted. |
-| Final printable object(s) | No — new revision | `dental_travel_case`, `accessories` STEP/STL | No reported print; actual fit, button/head clearance, integrated handling and durability pending. |
+| Final printable object(s) | No — new revision | `dental_travel_case`, `accessories` STEP layouts | No reported print; actual fit, button/head clearance, integrated handling and durability pending. |
 
 ## Backpack retention and cylinder direction — 2026-10-14
 
@@ -402,6 +402,13 @@ To reproduce this exploration from the repository root:
 
 ## Regeneration and history
 
+To replay a historical check that opens an STL beside the STEP, first
+[recover the exact input](../../../execution/README.md#recover-an-earlier-slice-input).
+For example, the old STEP repair check reads `rotary_matte_repair.stl`.
+Recover it with
+`uv run --locked python -m execution.print_mesh model/dental_travel_case/rotary_matte_repair.step`.
+Use a scratch checkout for scripts that write evidence.
+
 From the repository root:
 
 ```sh
@@ -409,10 +416,10 @@ From the repository root:
 ./execute.py model/dental_travel_case/verification.py --variant measured-two-lane
 ```
 
-Only `export_and_check.py` explicitly publishes all named paired artifacts; shared
-STL settings are 0.003 mm absolute linear and 0.5 rad angular deflection. Geometry
+`export_and_check.py` exports the named STEP layouts and creates local
+`.execution/*.stl` diagnostics. Their settings are 0.003 mm absolute linear and 0.5 rad angular deflection. Geometry
 imports do not export/write notes. For a new slice use `evaluate_model.py
---slice-existing` with the complete printer/process/filament triplet above.
+--slice-existing` on the relevant local mesh with the complete printer/process/filament triplet above.
 Do not uniformly scale exports: it would scale spring sections and hinge gaps.
 
 The earlier three-item case, divider, 238/26/169 mm provisional brush and shoulder

@@ -5,6 +5,7 @@ import by index, before any welding of coincident positions.
 """
 from collections import Counter
 from pathlib import Path
+from execution.print_mesh import artifact_bytes
 import struct
 import sys
 from tempfile import TemporaryDirectory
@@ -29,7 +30,7 @@ def validate(points, faces):
 
 
 def indexed_stl(path):
-    raw = path.read_bytes()
+    raw = artifact_bytes(path)
     assert len(raw) == 84 + struct.unpack_from("<I", raw, 80)[0]*50
     lookup = {}
     faces = []

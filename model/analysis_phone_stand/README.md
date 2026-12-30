@@ -26,8 +26,8 @@ a split-tail pin. The TPU feet were optional.
 - V3 followed V1 (exposed gears) and V2 (oversized `224 × 246 mm` footprint).
   - CAD fit/motion checks, conditional solid-PETG FEA (fork deflection reduced to `0.904 mm`; deformable dog-lock contact checked), MyoArm rear-button reach screening, and reference OrcaSlicer smoke review are **complete**.
 - **Historical layout**
-  - **4-part PETG core** · [`phone_stand_v3.step`](phone_stand_v3.step) · [`phone_stand_v3.stl`](phone_stand_v3.stl) · [Python source](phone_stand_v3.py)
-  - **Optional TPU feet:** [`phone_stand_v3_feet.step`](phone_stand_v3_feet.step) · [`phone_stand_v3_feet.stl`](phone_stand_v3_feet.stl)
+  - **4-part PETG core** · [`phone_stand_v3.step`](phone_stand_v3.step) · [Python source](phone_stand_v3.py)
+  - **Optional TPU feet:** [`phone_stand_v3_feet.step`](phone_stand_v3_feet.step)
   - **Archived slice** · PETG, `0.4 mm` nozzle, `0.2 mm` layers, 4 walls, 100% infill and supports. About 436 g including support material and 11 h on the QIDI Q2C. The statics assumed a 373 g solid stand. Neither those calculations nor the fork analysis establish a minimum infill.
 
 ---
@@ -74,7 +74,7 @@ The following comparisons concern the implementation of that proposal.
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
 | **Test pieces** | N/A | None | Complete compact prototype tests assembly, spring return, and stability together; scaled miniatures do not qualify full-size clearances or loads. |
-| **Final printable objects** | Unprinted, declined | `phone_stand_v3.step/.stl`, `phone_stand_v3_feet.step/.stl` | Usefulness rejected. Support cleanup, pin fit, spring return, lock seating, cable/ring clearance, tap wobble and desk grip were never physically qualified. |
+| **Final printable objects** | Unprinted, declined | `phone_stand_v3.step`, `phone_stand_v3_feet.step` | Usefulness rejected. Support cleanup, pin fit, spring return, lock seating, cable/ring clearance, tap wobble and desk grip were never physically qualified. |
 
 ### Reproduce Verification
 ```sh

@@ -6,7 +6,7 @@
 
 [Hardware / interior sections](../renders/concepts/rotary_refinement/packaging.svg) · [detent operation](../renders/concepts/rotary_refinement/detent.svg) · [print orientations](../renders/concepts/rotary_refinement/manufacture.svg).
 
-**First useful print: the actual axle alone**, [STEP](../rotary_refinement_axle.step) / [STL](../rotary_refinement_axle.stl), to try gently with a stock M6 nut. A matching **70 mm closed-ended mechanism sample** is also delivered: [STEP](../rotary_index_test.step) / [STL](../rotary_index_test.stl) / [Python](../rotary_index_test.py). It tests the new detent and assembly. **Keep the full case on hold.** The R1a sample already printing remains a basic motion trial; it cannot qualify this new thread or detent.
+**First useful print: the actual axle alone**, [STEP](../rotary_refinement_axle.step), to try gently with a stock M6 nut. A matching **70 mm closed-ended mechanism sample** is also delivered: [STEP](../rotary_index_test.step) / [Python](../rotary_index_test.py). It tests the new detent and assembly. **Keep the full case on hold.** The R1a sample already printing remains a basic motion trial; it cannot qualify this new thread or detent.
 
 ![Current complete rough case](../renders/concepts/rotary_refinement/rotary_refinement_wheel_isometric.png)
 
@@ -57,7 +57,7 @@ Only the declared spring/pin contact is excluded from rigid turn clearance. Actu
 
 The diagnostic printer is Q2C 0.4 mm, using the stated support-enabled process with an existing **PETG diagnostic filament** preset. This establishes selected-profile layout/path generation, not a calibrated PLA setup. The separate GUI STEP import is untested. [Sample slice](rotary_refinement/sample_review.json) · [axle slice](rotary_refinement/axle_review.json) · [full manufacturing study](rotary_refinement/manufacture_review.json) · [source/export association](rotary_refinement/publication.json).
 
-The [full-study STEP](../rotary_refinement_print_study.step) / [STL](../rotary_refinement_print_study.stl) remain diagnostic exports, not a production print recommendation. Only the axle and short sample are current experimental print deliverables.
+The [full-study STEP](../rotary_refinement_print_study.step) is for diagnostics only. Only the axle and short sample are current experimental print deliverables.
 
 | Item | Print status | Artifact(s) | Result / remaining observation |
 | --- | --- | --- | --- |

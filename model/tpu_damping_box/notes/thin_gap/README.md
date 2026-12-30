@@ -17,8 +17,8 @@ The cause of the bottom-surface difference is unknown. The modeled floor/pad con
 | Pair | Skin / upright gap / skin | Total wall | Contents width | Relative wall reduction | Primary files |
 | --- | --- | --- | --- | --- | --- |
 | **T08, retained approved control** | 0.8 / 0.6 / 0.8 mm | 2.2 mm | 29.6 mm | — | [Existing pair](../t_skin/README.md) |
-| **L20, preferred baseline** | 0.8 / 0.4 / 0.8 mm | **2.0 mm** | **30.0 mm** | 9.1% | [STEP](../../thin_gap_L20.step) · [STL](../../thin_gap_L20.stl) · [Python](../../thin_gap_L20.py) |
-| **L18, accepted alternative** | 0.8 / 0.2 / 0.8 mm | **1.8 mm** | **30.4 mm** | 18.2% | [STEP](../../thin_gap_L18.step) · [STL](../../thin_gap_L18.stl) · [Python](../../thin_gap_L18.py) |
+| **L20, preferred baseline** | 0.8 / 0.4 / 0.8 mm | **2.0 mm** | **30.0 mm** | 9.1% | [STEP](../../thin_gap_L20.step) · [Python](../../thin_gap_L20.py) |
+| **L18, accepted alternative** | 0.8 / 0.2 / 0.8 mm | **1.8 mm** | **30.4 mm** | 18.2% | [STEP](../../thin_gap_L18.step) · [Python](../../thin_gap_L18.py) |
 
 **L20/L18 encode total upright wall thickness**, not skin thickness. Both have
 compact M1-style full IDs on cup and pad, with solid backing and no revision line.
@@ -30,7 +30,7 @@ supplied bed coordinates: arrange them if importing both pairs on one plate.
 ## Fastest print: both cups, reuse the T08 pad
 
 [**Two-cup STEP plate**](../../thin_gap_cups.step) ·
-[matching STL](../../thin_gap_cups.stl) · [Python](../../thin_gap_cups.py) ·
+[Python](../../thin_gap_cups.py) ·
 [preview](../../renders/print/thin_gap_cups_isometric.png).
 This plate contains **L20 + L18 cups only**, already separated on the bed; use the
 printed T08 pad with each test. The full marked cup/pad pairs in the table remain
@@ -146,8 +146,8 @@ the G-code archives remain inspectable after raw cleanup.
 | --- | --- | --- | --- |
 | T08 M1 control | Yes — approved control | Existing pair retained unchanged | Exact settings, durability and application transfer remain unqualified. |
 | T16 M1 | Yes — rejected | Historical pair retained | Too firm/noisier; do not recommend as the improved baseline. |
-| L20 liner (matching pad print unknown) | Yes — walls/damping preferred; floor limited by 2026-10-23 clarification | `thin_gap_L20.py` / `.step` / `.stl`; cup also in `thin_gap_cups.step` | Damping like T08/L18, print quality almost like T08, slightly fewer bottom defects with ironing on; thinner than T08. Gap separation and durability unmeasured. |
-| L18 liner (matching pad print unknown) | Yes — accepted, 2026-10-21 | `thin_gap_L18.py` / `.step` / `.stl`; cup also in `thin_gap_cups.step` | Damping similarly good; L20 preferred for print quality. Gap separation and durability unmeasured. |
+| L20 liner (matching pad print unknown) | Yes — walls/damping preferred; floor limited by 2026-10-23 clarification | `thin_gap_L20.py` / `.step`; cup also in `thin_gap_cups.step` | Damping like T08/L18, print quality almost like T08, slightly fewer bottom defects with ironing on; thinner than T08. Gap separation and durability unmeasured. |
+| L18 liner (matching pad print unknown) | Yes — accepted, 2026-10-21 | `thin_gap_L18.py` / `.step`; cup also in `thin_gap_cups.step` | Damping similarly good; L20 preferred for print quality. Gap separation and durability unmeasured. |
 | Application liner | N/A | None new | No dental/sunglasses adaptation is delivered or qualified. |
 
 Attribution, 2026-10-21: GPT-6 family; exact runtime identifier/reasoning effort

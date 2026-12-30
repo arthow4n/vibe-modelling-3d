@@ -119,10 +119,10 @@ or full-product backpack qualification is claimed.
 
 ## Mounting and operating the mini box
 
-| Material plate | STEP — preferred | Matching STL | Layout |
-| --- | --- | --- | --- |
-| **PETG mini box** | [C8 shells and keeper](../c8_mini_shells.step) | [STL](../c8_mini_shells.stl) | Base floor down, lid roof down, keeper on its proven side-print face |
-| **TPU 95A spines** | [Two matching spines](../c8_spines.step) | [STL](../c8_spines.stl) | Flat strip faces on bed, mounting buttons upward; print separately from PETG |
+| Material plate | STEP | Layout |
+| --- | --- | --- |
+| **PETG mini box** | [C8 shells and keeper](../c8_mini_shells.step) | Base floor down, lid roof down, keeper on its proven side-print face |
+| **TPU 95A spines** | [Two matching spines](../c8_spines.step) | Flat strip faces on bed, mounting buttons upward; print separately from PETG |
 
 [PETG plate view](../renders/tests/c8/c8_mini_shells_isometric.png) ·
 [TPU plate view](../renders/tests/c8/c8_spines_isometric.png)

@@ -499,7 +499,7 @@ inspections = {'rim': good, 'bad': bad}
 ''')
     folder = tmp_path/'renders'/'scratch'
     path = folder/'example_review.html'
-    run = call(source, '--isolated', '--export')
+    run = call(source, '--isolated', '--mesh')
     assert run.returncode == 0, run.stderr+run.stdout
     report = json.loads(run.stdout)
     assert 'report_path' not in report and not list(tmp_path.glob('*.json'))
@@ -521,7 +521,8 @@ inspections = {'rim': good, 'bad': bad}
             assert profile[:w].sum()/profile[w:].sum() == pytest.approx(8/6, abs=.04)
     else:
         assert 'warning' in report['review']  # hosts without EGL keep the HTML
-    exports = {p: p.read_bytes() for p in (source.with_suffix('.step'), source.with_suffix('.stl'))}
+    mesh = source.parent / '.execution' / source.with_suffix('.stl').name
+    exports = {p: p.read_bytes() for p in (source.with_suffix('.step'), mesh)}
     for _ in range(2):
         run = call(source, '--inspect', 'rim', '--reuse')
         assert run.returncode == 0, run.stderr+run.stdout
@@ -536,7 +537,7 @@ inspections = {'rim': good, 'bad': bad}
     assert saved == path.read_bytes()
     for p, original in exports.items():
         assert p.read_bytes() == original
-    for args in [('--list-inspections',), ('--dependency', str(path)), ('--slice-existing', str(source.with_suffix('.stl')))]:
+    for args in [('--list-inspections',), ('--dependency', str(path)), ('--slice-existing', str(mesh))]:
         assert call(source, *args).returncode == 2
     assert saved == path.read_bytes()
 

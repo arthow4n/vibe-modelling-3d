@@ -54,9 +54,10 @@ against the real handle before printing the larger socket/shoulder test.
 
 ## Reproduction
 
-Run from the repository root after regenerating exports with the shared CadQuery command:
+Run from the repository root with the archived input.
 
 ```sh
+uv run --locked python -m execution.print_mesh model/dental_travel_case/{dental_travel_case,accessories,test_pieces}.step
 prusa-slicer --load model/dental_travel_case/notes/slicer_review/review.ini \
   --center 130,130 --export-gcode \
   --output model/dental_travel_case/notes/slicer_review/run/dental_travel_case.gcode \

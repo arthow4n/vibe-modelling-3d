@@ -45,14 +45,14 @@ glasses still need a fit check. [How the printed case informed the two alternati
 
 ## Which plate to print
 
-**Trial first.** [PETG runners STEP](runner_trial.step) · [STL](runner_trial.stl) ·
+**Trial first.** [PETG runners STEP](runner_trial.step) ·
 [Source](runner_trial.py). OrcaSlicer estimates 56.22 g and 1 h 53 min
 on the QIDI Q2C. [Test both stops](#test-the-two-stops) before making the long roof.
 
 **Full case.** Make both plates below. The times and weights are slicer estimates.
 
-- Well and roof in PETG · [STEP](sunglasses_slide.step) · [STL](sunglasses_slide.stl) · [Layout](sunglasses_slide.py) · [Parts](slide.py) · 201.09 g, 5 h 06 min
-- Cup and pad in TPU 95A · [STEP](slide_lining.step) · [STL](slide_lining.stl) · [Layout](slide_lining.py) · [Parts](cushion.py) · 115.07 g, 17 h 39 min
+- Well and roof in PETG · [STEP](sunglasses_slide.step) · [Layout](sunglasses_slide.py) · [Parts](slide.py) · 201.09 g, 5 h 06 min
+- Cup and pad in TPU 95A · [STEP](slide_lining.step) · [Layout](slide_lining.py) · [Parts](cushion.py) · 115.07 g, 17 h 39 min
 
 Use the [Q2C 0.4 mm nozzle and Generic PETG](../../.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/).
 Centre each layout in mm. Keep each pair together in the supplied orientation.

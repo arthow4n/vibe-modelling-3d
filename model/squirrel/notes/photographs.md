@@ -2,7 +2,7 @@
 
 Two views of *Sciurus carolinensis* guided this squirrel. One shows the
 whole back and raised brush. The other shows where the forepaws meet
-the mouth. The right column shows the two printable STLs in a single
+the mouth. The right column shows the two [original print meshes](../../../execution/README.md#recover-an-earlier-slice-input) in a single
 colour. Both photographs are [CC BY-SA 2.0](photos/LICENSE.md).
 
 | Jeff Kubina · [Squirrel, 2008](https://commons.wikimedia.org/wiki/File:NorthAmericanSquirrel.jpg) | Printed shape in profile · CAD render |

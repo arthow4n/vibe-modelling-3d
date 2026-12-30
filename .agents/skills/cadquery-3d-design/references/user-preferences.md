@@ -23,6 +23,8 @@ of offering another menu of fixes. Do not treat silence as acceptance.
 
 ## Printer, manufacturing and available hardware
 
+- The owner normally prints from STEP. Publish STEP and source, use
+  interactive reviews for preview, and keep diagnostic meshes local.
 - [QIDI Q2C](https://us.qidi3d.com/products/q2c), working envelope
   **270 × 270 × 256 mm**. Allow room for print aids. Use the actual selected
   Orca printer profile for printable area and height.

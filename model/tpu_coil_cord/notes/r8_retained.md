@@ -10,7 +10,7 @@ rounded blends on its exterior ridges, so the corners are gently recessed and
 the transition between faces is less abrupt. The broad facets and inner
 printing geometry remain octagonal.
 
-For an R8 comparison in Orca 2.4.2, use the [R8 STL](../coil_r8_soft_octagon.stl),
+For an R8 comparison in Orca 2.4.2, use the [archived R8 STL](https://github.com/arthow4n/vibe-modelling-3d/blob/65969f9f7aa9ecfcf3f6eff5bab9758cd2644275/model/tpu_coil_cord/coil_r8_soft_octagon.stl),
 horizontal and flat-down as supplied. The retained [R8 STEP](../coil_r8_soft_octagon.step)
 gave a [mesh warning](#orca-import-comparison). [Python source](../coil_r8_soft_octagon.py)
 applies the edge treatment to the unchanged [R5 source](../coil_r5_octagonal.py).

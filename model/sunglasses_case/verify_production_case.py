@@ -1,5 +1,6 @@
 """Check production interfaces, dimensions and exports with the shared CadQuery command."""
 from pathlib import Path
+from execution.print_mesh import artifact_bytes
 from collections import Counter, defaultdict
 import ast
 import hashlib
@@ -10,7 +11,7 @@ import cadquery as cq
 from OCP.Bnd import Bnd_Box
 from OCP.BRepBndLib import BRepBndLib
 
-ROOT=Path(globals().get('__file__','/home/hevar/git/vibe-modelling-3d/model/sunglasses_case/verify_production_case.py')).resolve().parent
+ROOT = Path(__file__).resolve().parent
 model=runpy.run_path(str(ROOT/'sunglasses_case.py'))
 # Load the historical E definitions without executing its export/build loop.
 # This is a verification-only reference, not the production geometry dependency.
@@ -50,7 +51,7 @@ def exact_bounds(shape):
     return list(b.Get())
 order=lambda b:tuple(round(v,2) for v in b[:2])
 step_bounds=sorted([exact_bounds(s) for s in solids],key=order)
-raw=(ROOT/'sunglasses_case.stl').read_bytes()
+raw=artifact_bytes(ROOT/'sunglasses_case.stl')
 count=struct.unpack_from('<I',raw,80)[0]
 assert len(raw)==84+50*count
 edges=Counter();owners=defaultdict(list);triangles=[];parent=list(range(count))

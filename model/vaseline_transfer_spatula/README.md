@@ -8,7 +8,7 @@ The owner reported that the tool worked well and the handle felt right.
 At 141 mm long it takes up enough storage space to prompt interest in a
 shorter version.
 
-[STEP](vaseline_transfer_spatula.step) · [STL](vaseline_transfer_spatula.stl) · [Print orientation and material](#print-plan)
+[STEP](vaseline_transfer_spatula.step) · [Print orientation and material](#print-plan)
 
 ## Design and use
 
@@ -26,7 +26,7 @@ small jar mouth, and press/draw the blade against the inner wall to release the
 material. Repeat as needed and leave headspace below the thread.
 
 The [CadQuery source](vaseline_transfer_spatula.py) produces one solid in
-print orientation. The STEP and STL are matching exports.
+print orientation. The STEP preserves this placement.
 
 ## Print plan
 
@@ -65,7 +65,7 @@ the user's actual print.
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
 | Test piece(s) | N/A | None | No separate specimen; the complete tool was the trial print. |
-| Final printable object(s) | Yes | Existing `vaseline_transfer_spatula` model; exact file used for the print was not reported. Available exports: `vaseline_transfer_spatula.stl`, `vaseline_transfer_spatula.step` | User reports the existing print works well and does its job; the handle size feels right. The storage footprint motivates exploring a more compact revision. Release feel, cleanup, long-term wear and print settings were not reported separately. |
+| Final printable object(s) | Yes | Existing `vaseline_transfer_spatula` model; exact file used for the print was not reported. Print layout in `vaseline_transfer_spatula.step` | User reports the existing print works well and does its job; the handle size feels right. The storage footprint motivates exploring a more compact revision. Release feel, cleanup, long-term wear and print settings were not reported separately. |
 
 The user reported this physical print on **2026-10-04**. This is positive use
 feedback for the existing design, not a rejection: no functional problem was

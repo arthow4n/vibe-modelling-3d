@@ -1,6 +1,7 @@
 """Send the light display meshes and CAD travel to stdout. Use the STEP files for printing."""
 import json
 from pathlib import Path
+from execution.print_mesh import temporary_mesh
 
 import cadquery as cq
 import numpy as np
@@ -16,13 +17,14 @@ from model.squirrel.plume import tail
 
 def display(stl, count):
     source = vtkSTLReader()
-    source.SetFileName(str(stl))
-    source.Update()
+    with temporary_mesh(stl) as snapshot:
+        source.SetFileName(str(snapshot))
+        source.Update()
     size = source.GetOutput().GetNumberOfPolys()
     if size <= count:
         raise ValueError('Check the export before reducing its triangles')
     reduced = vtkQuadricDecimation()
-    reduced.SetInputConnection(source.GetOutputPort())
+    reduced.SetInputData(source.GetOutput())
     reduced.SetTargetReduction(1 - count/size)
     reduced.VolumePreservationOn()
     reduced.Update()

@@ -39,7 +39,7 @@ def difference(a, b):
 def fingerprints(name):
     directory = ROOT/'model'/name
     # This protects accepted artifact bytes, rather than re-auditing their meshes.
-    return {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for ext in ('*.step', '*.stl') for p in directory.glob(ext)}
+    return {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for ext in ('*.step', '*.stl', '.execution/*.stl', '.execution/*.mesh.json') for p in directory.glob(ext)}
 
 
 def test_sunglasses_production_configs_motion_retention_and_layout(monkeypatch):

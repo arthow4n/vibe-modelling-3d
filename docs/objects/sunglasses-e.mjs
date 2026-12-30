@@ -107,5 +107,5 @@ fetch(new URL('sunglasses-e.json',import.meta.url)).then(async response=>{
   for(const id of ['steps','share','angles','tools'])$(id).hidden=true
   document.querySelector('canvas').hidden=true
   $('poster').hidden=false
-  $('hint').textContent='Still images · STEP and STL files below'
+  $('hint').textContent='Still images · STEP files below'
 })

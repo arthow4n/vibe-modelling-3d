@@ -1,13 +1,24 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
-import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
+import {mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {dirname, join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {withSketch,withUse,playback} from '../docs/portable-review.mjs'
 import {checkPlayback,modules} from '../docs/interaction-proof.mjs'
 import {compare} from '../examples/fit/review.mjs'
+
+test('published reviews keep their STEP links and drop obsolete mesh downloads',()=>{
+  const folder=new URL('../docs/reviews/',import.meta.url)
+  const links=page=>[...page.matchAll(/href="([^"]+\.step)"/gi)].map(match=>match[1])
+  for(const name of readdirSync(folder).filter(name=>name.endsWith('.html'))){
+    const original=readFileSync(new URL(name,folder),'utf8')
+    const page=withUse(original,'docs/reviews/'+name)
+    assert.deepEqual(links(page),links(original),name)
+    assert.doesNotMatch(page,/href="[^"]+\.stl"/i,name)
+  }
+})
 
 test('the published copy of an archived review has one offline editor and the same scene data',()=>{
   const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8')

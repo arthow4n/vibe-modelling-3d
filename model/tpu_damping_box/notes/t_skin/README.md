@@ -10,10 +10,10 @@ T16 as a damping improvement merely because its extra perimeter paths look clean
 B/S remain historical approved references. The subsequent [thinner-gap print report](../thin_gap/README.md#physical-feedback--2026-10-21) led to L20. The [uniform L20 design](../l20_standard.md) also updates the floor.
 See [reported feedback](#physical-feedback--2026-10-21).
 
-| Pair | Primary STEP / matching STL / source | Upright construction | Contents width | Pad width |
+| Pair | STEP / source | Upright construction | Contents width | Pad width |
 | --- | --- | --- | --- | --- |
-| T08 M1 | [STEP](../../t_skin_T08_m1.step) · [STL](../../t_skin_T08_m1.stl) · [Python](../../t_skin_T08_m1.py) | 0.8 / 0.6 air / 0.8 mm = **2.2 mm total wall** | 29.6 mm | 32.0 mm |
-| T16 M1 | [STEP](../../t_skin_T16_m1.step) · [STL](../../t_skin_T16_m1.stl) · [Python](../../t_skin_T16_m1.py) | 1.6 / 0.6 air / 1.6 mm = **3.8 mm total wall** | 26.4 mm | 30.4 mm |
+| T08 M1 | [STEP](../../t_skin_T08_m1.step) · [Python](../../t_skin_T08_m1.py) | 0.8 / 0.6 air / 0.8 mm = **2.2 mm total wall** | 29.6 mm | 32.0 mm |
+| T16 M1 | [STEP](../../t_skin_T16_m1.step) · [Python](../../t_skin_T16_m1.py) | 1.6 / 0.6 air / 1.6 mm = **3.8 mm total wall** | 26.4 mm | 30.4 mm |
 
 Each file contains **one complete upright cup and its matching flat lid pad**,
 with both undersides on the bed. Each file is a separate plate; arrange the
@@ -186,8 +186,8 @@ remain physical properties, even where toolpaths are present.
 
 | Item | Print status | Artifacts | User result / remaining physical checks |
 | --- | --- | --- | --- |
-| T08 M1 cup/pad | Yes — approved, earlier golden standard; now retained control | Paired Python / STEP / STL and retained native slice | User reports damping like prior approved models and much better appearance; exact print settings, label readability and long-term integrity remain unreported. |
-| T16 M1 cup/pad | Yes — rejected for damping | Paired Python / STEP / STL and retained native slice | User reports too firm and somewhat noisier; retain files as rejected evidence, not a recommended reprint. |
+| T08 M1 cup/pad | Yes — approved, earlier golden standard; now retained control | Python, STEP and retained native slice | User reports damping like prior approved models and much better appearance; exact print settings, label readability and long-term integrity remain unreported. |
+| T16 M1 cup/pad | Yes — rejected for damping | Python, STEP and retained native slice | User reports too firm and somewhat noisier; retain files as rejected evidence, not a recommended reprint. |
 | Final application liner | N/A | None new | These are existing-shell experiments, not qualified dental/sunglasses adaptations. |
 
 Attribution, 2026-10-21: GPT-6 family; exact runtime identifier/reasoning effort not

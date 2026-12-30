@@ -2,7 +2,7 @@
 
 The [uniform L20 revision](uniform_l20.md) now implements identical 0.8/0.4/0.8 walls and floors. This record preserves the prior construction, observations and decision process.
 
-Hold repeat printing while the interior floor is reviewed. Existing two TPU cups: [STEP](../rotary_l20_liner.step), [STL](../rotary_l20_liner.stl) or [Python](../rotary_l20_liner.py). This version belongs to the latest 75.8 × 52.8 × 264 mm [rotary case](../../dental_travel_case/notes/covered_rotary.md), whose hard parts are unchanged. The old M1 S16 liner is retained only as rejected history.
+Hold repeat printing while the interior floor is reviewed. Existing two TPU cups: [STEP](../rotary_l20_liner.step) or [Python](../rotary_l20_liner.py). This version belongs to the latest 75.8 × 52.8 × 264 mm [rotary case](../../dental_travel_case/notes/covered_rotary.md), whose hard parts are unchanged. The old M1 S16 liner is retained only as rejected history.
 
 ## User direction
 

@@ -1,5 +1,6 @@
 """Orthographic shaded STL preview with a depth buffer; no mesh changes."""
 from pathlib import Path
+from execution.print_mesh import artifact_bytes
 import numpy as np
 from PIL import Image
 import argparse
@@ -11,7 +12,7 @@ args = parser.parse_args()
 
 root = Path(__file__).resolve().parents[2]
 dtype = np.dtype([('normal','<f4',(3,)), ('vertices','<f4',(3,3)), ('attribute','<u2')])
-data = np.fromfile(args.input or root/'faceted_storage_tray.stl', dtype=dtype, offset=84)
+data = np.frombuffer(artifact_bytes(args.input or root/'faceted_storage_tray.stl'), dtype=dtype, offset=84)
 triangles = data['vertices'].astype(float)
 normals = np.cross(triangles[:,1]-triangles[:,0],triangles[:,2]-triangles[:,0])
 normals /= np.linalg.norm(normals,axis=1)[:,None]

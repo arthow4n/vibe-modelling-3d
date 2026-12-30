@@ -11,10 +11,10 @@ filament axle was judged unsuitable for a load-bearing ring. See the
 in Bow and Span remain untested, not proven safe. The designs below are
 retained for comparison while the axle and retention are reconsidered.
 
-- **Glide alone** · [Trial STEP](glide_trial.step) · [STL](glide_trial.stl) ·
+- **Glide alone** · [Trial STEP](glide_trial.step) ·
   [Play the trial assembly](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html#play=all&start=trial-hoop) ·
   34.74 g of PETG, about an hour. Cut a 42 mm filament pin.
-- **All three on one plate** · [Comparison STEP](compare.step) · [STL](compare.stl) ·
+- **All three on one plate** · [Comparison STEP](compare.step) ·
   [Parts and settings](#start-with-one-plate) · 91.55 g, about 2 h 48 min.
 
 These are [Q2C slicer estimates](notes/build.md). Use a dummy in the rigid frames.
@@ -102,7 +102,7 @@ trial shows a small manual cleanup of the carrier described below.
 [compare.step](compare.step) carries **17 PETG parts** including three
 rigid test frames. The QIDI Q2C estimate is **91.55 g and 2 h 48 min**.
 Keep the supplied layout together as a single object with multiple parts.
-The [STL](compare.stl) carries the same layout. Use the 270 × 270 mm bed,
+Use the 270 × 270 mm bed,
 0.4 mm nozzle, 0.20 mm layers, four walls, 100% infill and supports off.
 Leave orientation and spacing as supplied. No brim in this slice.
 [Profile, support probe and tight spots](notes/build.md).
@@ -235,27 +235,27 @@ have no TPU slice or physical fit check.
 
 The trial includes the grip and frame. [Fit the hoop](#1--bow) · [Play the trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-bow-4dfd78ae4109.html#play=all&start=trial-hoop)
 
-- **PETG trial** · [STEP](bow_trial.step) · [STL](bow_trial.stl) · [Source](bow_trial.py) · 26.71 g, 49 min. Add a 42 mm pin of 1.75 mm PETG filament.
-- PETG grip only · [STEP](bow.step) · [STL](bow.stl) · [Source](bow.py)
-- TPU case and guard · [STEP](bow_case.step) · [STL](bow_case.stl) · [Source](bow_case.py)
+- **PETG trial** · [STEP](bow_trial.step) · [Source](bow_trial.py) · 26.71 g, 49 min. Add a 42 mm pin of 1.75 mm PETG filament.
+- PETG grip only · [STEP](bow.step) · [Source](bow.py)
+- TPU case and guard · [STEP](bow_case.step) · [Source](bow_case.py)
 - [Inspect the assembled Bow](bow_assembled.step) · Reference only.
 
 ### Glide files
 
 The trial includes the grip and frame. [Dry fit the bare carrier before pinning](#glide-fit) · [Play the trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-glide-23c9e596ca3b.html#play=all&start=trial-hoop)
 
-- **PETG trial** · [STEP](glide_trial.step) · [STL](glide_trial.stl) · [Source](glide_trial.py) · 34.74 g, 1 h 02 min. Add a 42 mm pin of 1.75 mm PETG filament.
-- PETG grip only · [STEP](glide.step) · [STL](glide.stl) · [Source](glide.py)
-- TPU case and guard · [STEP](glide_case.step) · [STL](glide_case.stl) · [Source](glide_case.py)
+- **PETG trial** · [STEP](glide_trial.step) · [Source](glide_trial.py) · 34.74 g, 1 h 02 min. Add a 42 mm pin of 1.75 mm PETG filament.
+- PETG grip only · [STEP](glide.step) · [Source](glide.py)
+- TPU case and guard · [STEP](glide_case.step) · [Source](glide_case.py)
 - [Inspect the assembled Glide](glide_assembled.step) · Reference only.
 
 ### Span files
 
 The trial includes the grip and frame. [Fit the links and sleeve](#3--span) · [Play the trial](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-span-329680e188e2.html#play=all&start=trial-inner_l)
 
-- **PETG trial** · [STEP](span_trial.step) · [STL](span_trial.stl) · [Source](span_trial.py) · 30.17 g, 1 h 01 min. Add a 47 mm pin of 1.75 mm PETG filament.
-- PETG grip only · [STEP](span.step) · [STL](span.stl) · [Source](span.py)
-- TPU case and guard · [STEP](span_case.step) · [STL](span_case.stl) · [Source](span_case.py)
+- **PETG trial** · [STEP](span_trial.step) · [Source](span_trial.py) · 30.17 g, 1 h 01 min. Add a 47 mm pin of 1.75 mm PETG filament.
+- PETG grip only · [STEP](span.step) · [Source](span.py)
+- TPU case and guard · [STEP](span_case.step) · [Source](span_case.py)
 - [Inspect the assembled Span](span_assembled.step) · Reference only.
 
 ### Fit the flexible case

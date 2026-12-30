@@ -7,7 +7,7 @@ to take up play between the shackle and lock body. Three flexible strips
 grip the shaft. If the ring is too tall, the lock may be hard to release
 or fail to engage fully.
 
-**Start with the engraved 8.5 mm ring** ([STEP](grip_85.step) · [STL](grip_85.stl)).
+**Start with the engraved 8.5 mm ring** ([STEP](grip_85.step)).
 The owner said this height seemed to work well enough. Both short rings
 were printed, but the 8.6 mm ring has no separate fit verdict. The 8.8 mm
 grip made release difficult. Do not repeat that trial.
@@ -22,13 +22,13 @@ shortens the straight middle by 0.20 mm and retains both ramps, the
 body-side recess and the same radial grip. The revised 8.8 mm plain
 ring has a different bore and could still hinder release.
 
-| Bench trials | STEP | Sliced STL | Source |
-| --- | --- | --- | --- |
-| [Plain Ø16.00 × 8.8 mm](renders/print/biltema_lock_ring_isometric.png) | [Plain](biltema_lock_ring.step) | [Plain](biltema_lock_ring.stl) | [Plain](biltema_lock_ring.py) |
-| Two rings, 8.6 left and 8.5 right | [Pair](short_pair.step) | [Pair](short_pair.stl) | [Layout](short_pair.py) |
-| 8.3 mm trial | [8.3](grip_83.step) | [8.3](grip_83.stl) | [8.3](grip_83.py) |
-| [8.5 mm preview](renders/print/grip_85.png) | [8.5](grip_85.step) | [8.5](grip_85.stl) | [8.5](grip_85.py) |
-| [8.6 mm preview](renders/print/grip_86.png) | [8.6](grip_86.step) | [8.6](grip_86.stl) | [8.6](grip_86.py) |
+| Bench trials | STEP | Source |
+| --- | --- | --- |
+| [Plain Ø16.00 × 8.8 mm](renders/print/biltema_lock_ring_isometric.png) | [Plain](biltema_lock_ring.step) | [Plain](biltema_lock_ring.py) |
+| Two rings, 8.6 left and 8.5 right | [Pair](short_pair.step) | [Layout](short_pair.py) |
+| 8.3 mm trial | [8.3](grip_83.step) | [8.3](grip_83.py) |
+| [8.5 mm preview](renders/print/grip_85.png) | [8.5](grip_85.step) | [8.5](grip_85.py) |
+| [8.6 mm preview](renders/print/grip_86.png) | [8.6](grip_86.step) | [8.6](grip_86.py) |
 
 Use one file at 100%, bore upright. QIDI Q2C, TPU 95A trial profile, 0.4 mm nozzle, Classic two walls, 7% adaptive cubic, supports off. Use 0.20 mm layers for the 8.8 mm rings. For engraved rings and bench coupons use **0.20 mm first layer and 0.10 mm thereafter**. Check the sliced top matches the chosen height (8.30, 8.50 or 8.60 mm). A uniform 0.20 mm step cannot reproduce this comparison.
 
@@ -64,8 +64,7 @@ A larger grip opening at the ramp and the spaces behind the strips allow inserti
 
 ## Flat thickness test • off the lock
 
-For the 1 cm thickness test use the [flat pair STEP](flat_coupons.step)
-or [STL](flat_coupons.stl). The square-corner piece is 0.20 mm thick
+For the 1 cm thickness test use the [flat pair STEP](flat_coupons.step). The square-corner piece is 0.20 mm thick
 and the clipped one is 0.30 mm. [Source](flat_coupons.py).
 
 Both pieces measure 10.00 × 6.00 mm in plan. The 6 mm width gives room to pick them up and measure away from the edges. A 2 × 2 mm corner cut distinguishes the thicker piece without changing its thickness. The preview colours and lettering are annotations only. Print flat at 100% in one TPU, supports off, with a 0.20 mm first layer and 0.10 mm subsequent layers.
@@ -78,7 +77,7 @@ Let the pieces cool and lift them without stretching. Check for tears, open line
 
 The owner clarified that the tiny gap is axial. The approximate Ø16 bare and Ø18 coated diameters do not tell us where a washer could safely bear. The next useful reference is **one straight-on, scale-referenced photo of the detached opposite-leg shoulder beside its matching socket**, showing the full lip and flat bearing surfaces. The fully closed gap also remains unknown.
 
-[Earlier Ø18 circular coupon STEP](off_lock_coupons.step) · [STL](off_lock_coupons.stl) · [Source](off_lock_coupons.py) · [Sliced paths](renders/print/off_lock_paths.png). Measure the left 0.20 mm and right 0.30 mm samples on the bench only. Keep them away from the lock. Neither is a fit recommendation.
+[Earlier Ø18 circular coupon STEP](off_lock_coupons.step) · [Source](off_lock_coupons.py) · [Sliced paths](renders/print/off_lock_paths.png). Measure the left 0.20 mm and right 0.30 mm samples on the bench only. Keep them away from the lock. Neither is a fit recommendation.
 
 ## Owner feedback on the earlier prints
 
@@ -90,11 +89,11 @@ The reference designs are in revision `c4a15a5`. The exact printed files, print 
 
 ## 8.8 mm comparison plate
 
-| Print choice | STEP | STL tested in Orca | CadQuery |
-| --- | --- | --- | --- |
-| **Revised A + unchanged B** • comparison only, 12 mm apart | [Pair](grip_pair.step) | [Pair](grip_pair.stl) | [Layout](grip_pair.py) |
-| A • revised Ø16.00 plain bore | [Plain](biltema_lock_ring.step) | [Plain](biltema_lock_ring.stl) | [Plain](biltema_lock_ring.py) |
-| B • earlier grip, difficult release | [Grip](grip.step) | [Grip](grip.stl) | [Grip](grip.py) |
+| Print choice | STEP | CadQuery |
+| --- | --- | --- |
+| **Revised A + unchanged B** • comparison only, 12 mm apart | [Pair](grip_pair.step) | [Layout](grip_pair.py) |
+| A • revised Ø16.00 plain bore | [Plain](biltema_lock_ring.step) | [Plain](biltema_lock_ring.py) |
+| B • earlier grip, difficult release | [Grip](grip.step) | [Grip](grip.py) |
 
 [Plate view](renders/print/grip_pair_top.png) shows A on the left and B on the right.
 The review used TPU on a QIDI Q2C with a 0.4 mm nozzle, 0.20 mm layers, Classic walls, two loops, 7% adaptive cubic and supports off. The bore runs vertically.
@@ -129,14 +128,14 @@ OrcaSlicer 2.4.2 completed each 8.8 mm STL on one centred plate, 44 layers, with
 
 | Item | Print status | Artifact(s) | User result or remaining physical checks |
 | --- | --- | --- | --- |
-| Flat test pieces | Unknown | `flat_coupons.step`, `flat_coupons.stl` | Check cooled heights and handling off the lock |
-| Circular test pieces | Unknown | `off_lock_coupons.step`, `off_lock_coupons.stl` | Off-lock thickness and survival only |
+| Flat test pieces | Unknown | `flat_coupons.step` | Check cooled heights and handling off the lock |
+| Circular test pieces | Unknown | `off_lock_coupons.step` | Off-lock thickness and survival only |
 | Short grip trial (8.3 mm) | Not tested | [8.3 STEP](grip_83.step) | CAD and STL slicing checked. Compare play, full engagement and normal release against the 8.5 mm ring. |
 | Short grip trials (8.5 and 8.6 mm) | Yes, both | [8.5 STEP](grip_85.step) · [8.6 STEP](grip_86.step) · [Pair STEP](short_pair.step) | 2026-12-17 owner report: 8.5 mm seemed to work well enough. No separate 8.6 fit result, measured print dimensions, print settings, or explicit engagement and release checks were reported. Short-ring geometry is unchanged since `f7764e0`; exact print input unknown. |
-| Revised plain A | Unknown | `biltema_lock_ring.step`, `biltema_lock_ring.stl` | Check zero-clearance fit, engagement and release |
-| Earlier plain A | Yes | `biltema_lock_ring.step` / `biltema_lock_ring.stl` at `c4a15a5` | Ø16.4 too loose, exact printed file unknown |
-| Unchanged grip B | Yes | `grip.step`, `grip.stl` | Retained, difficult release. Engagement unconfirmed. |
-| Revised 8.8 mm layout | Unknown | `grip_pair.step`, `grip_pair.stl` | Print layout unknown |
+| Revised plain A | Unknown | `biltema_lock_ring.step` | Check zero-clearance fit, engagement and release |
+| Earlier plain A | Yes | `biltema_lock_ring.step` and [archived mesh](https://github.com/arthow4n/vibe-modelling-3d/blob/c4a15a544e486f57a63c3c04acb95dc2ce9621ef/model/biltema_lock_ring/biltema_lock_ring.stl) at `c4a15a5` | Ø16.4 too loose, exact printed file unknown |
+| Unchanged grip B | Yes | `grip.step` | Retained, difficult release. Engagement unconfirmed. |
+| Revised 8.8 mm layout | Unknown | `grip_pair.step` | Print layout unknown |
 
 ### Reproduce the revised 8.8 mm comparison
 

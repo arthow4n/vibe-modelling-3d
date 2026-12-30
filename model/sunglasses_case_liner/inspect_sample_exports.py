@@ -5,6 +5,7 @@ contains the old 20 mm crop. Compare delivered STEP to source, STL coordinates
 and the prior committed STEP; do not rewrite or reslice accepted geometry.
 """
 from pathlib import Path
+from execution.print_mesh import artifact_bytes
 import json
 import struct
 import subprocess
@@ -25,7 +26,7 @@ def main():
     source=sample.result.val()
     residuals=[step.cut(source).Volume(),source.cut(step).Volume()]
     assert max(residuals)<1e-7, 'Delivered STEP differs from current source'
-    data=(ROOT/'bottom_sample.stl').read_bytes()
+    data=artifact_bytes(ROOT/'bottom_sample.stl')
     triangles=struct.unpack_from('<I',data,80)[0]
     vertices=[struct.unpack_from('<3f',data,84+i*50+12+j*12)
               for i in range(triangles) for j in range(3)]

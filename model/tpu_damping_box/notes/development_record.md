@@ -86,8 +86,8 @@ corner/label details, native reviews and remaining physical questions.
 
 | Pair | Primary print file | Matching mesh / source |
 | --- | --- | --- |
-| T08 M1 | [STEP](../t_skin_T08_m1.step) | [STL](../t_skin_T08_m1.stl) · [Python](../t_skin_T08_m1.py) |
-| T16 M1 | [STEP](../t_skin_T16_m1.step) | [STL](../t_skin_T16_m1.stl) · [Python](../t_skin_T16_m1.py) |
+| T08 M1 | [STEP](../t_skin_T08_m1.step) | [Python](../t_skin_T08_m1.py) |
+| T16 M1 | [STEP](../t_skin_T16_m1.step) | [Python](../t_skin_T16_m1.py) |
 
 ## Current result and reading routes
 
@@ -205,12 +205,12 @@ through the floor-core region and the pad's enclosing edge. The total lining,
 34 mm cup envelope and existing-shell fit are retained. Each part now also bears
 an engraved **R2** below its large variant ID, so it can be distinguished from R1.
 
-| ID — use the R2-marked files | Total lining | Upright support/core geometry | Primary STEP | Matching STL / Python |
+| ID — use the R2-marked files | Total lining | Upright support/core geometry | Primary STEP | Python |
 | --- | --- | --- | --- | --- |
-| **A16 R2** | **1.6 mm** | 0.5 / 0.6 / 0.5 mm sandwich; 0.2 mm square frame openings | [STEP](../support_A16.step) | [STL](../support_A16.stl) · [Python](../support_A16.py) |
-| **A20 R2** | **2.0 mm** | 0.5 / 1.0 / 0.5 mm sandwich; 0.6 mm square frame openings | [STEP](../support_A20.step) | [STL](../support_A20.stl) · [Python](../support_A20.py) |
-| **B08 R2** | **1.6 mm** | 0.5 / 0.6 / 0.5 mm; 0.8 × 0.8 mm ties across the 0.6 mm gap | [STEP](../support_B08.step) | [STL](../support_B08.stl) · [Python](../support_B08.py) |
-| **B16 R2** | **1.6 mm** | Same sandwich; 1.6 × 1.6 mm ties | [STEP](../support_B16.step) | [STL](../support_B16.stl) · [Python](../support_B16.py) |
+| **A16 R2** | **1.6 mm** | 0.5 / 0.6 / 0.5 mm sandwich; 0.2 mm square frame openings | [STEP](../support_A16.step) | [Python](../support_A16.py) |
+| **A20 R2** | **2.0 mm** | 0.5 / 1.0 / 0.5 mm sandwich; 0.6 mm square frame openings | [STEP](../support_A20.step) | [Python](../support_A20.py) |
+| **B08 R2** | **1.6 mm** | 0.5 / 0.6 / 0.5 mm; 0.8 × 0.8 mm ties across the 0.6 mm gap | [STEP](../support_B08.step) | [Python](../support_B08.py) |
+| **B16 R2** | **1.6 mm** | Same sandwich; 1.6 × 1.6 mm ties | [STEP](../support_B16.step) | [Python](../support_B16.py) |
 
 A's parallel frame rails add **0.2 mm to the adjacent 0.5 mm skin**, making a
 **combined 0.7 mm local section**. They are fused into that skin throughout their
@@ -366,8 +366,8 @@ use these full IDs and filenames.
 
 | ID | Solid wall/floor thickness | Lid pad, including squeeze | Deliverables: one cup and matching pad |
 | --- | --- | --- | --- |
-| **C12** | **1.2 mm** | **1.4 mm** | [STEP](../solid_C12.step) · [STL](../solid_C12.stl) · [Python](../solid_C12.py) |
-| **C16** | **1.6 mm** | **1.8 mm** | [STEP](../solid_C16.step) · [STL](../solid_C16.stl) · [Python](../solid_C16.py) |
+| **C12** | **1.2 mm** | **1.4 mm** | [STEP](../solid_C12.step) · [Python](../solid_C12.py) |
+| **C16** | **1.6 mm** | **1.8 mm** | [STEP](../solid_C16.step) · [Python](../solid_C16.py) |
 
 These are solid CAD walls, floors and pads: **no channels, ribs, frames, ties or
 internal lattice**. Large 12 mm bold C12/C16 IDs and a smaller **SOLID** subtitle
@@ -445,7 +445,7 @@ no minimum safe thickness is established.
 ## Surface-finish coupons — 2026-10-17
 
 **Print batch: [surface_samples.step](../surface_samples.step)** ·
-[matching STL](../surface_samples.stl) · [CadQuery entry point](../surface_samples.py) ·
+[CadQuery entry point](../surface_samples.py) ·
 [parametric builders](../surface_design.py) ·
 [required comparison process](../profiles/tpu-surface-process.json).
 Eight separate **30 × 30 mm** plates fit one **138 × 66 mm** unrotated layout,
@@ -694,7 +694,7 @@ internal lines remain unresolved.
 ## Closed-skin follow-up
 
 **Printed comparison batch: [liners_closed.step](../liners_closed.step)** ·
-[matching STL](../liners_closed.stl) · [entry point](../liners_closed.py) ·
+[entry point](../liners_closed.py) ·
 [builders](../skin_design.py) · **[required reference process](../profiles/tpu-closed-process.json)**.
 The plate contains exactly **S16 and S12**, one cup/pad pair each. Keep your printed
 I22 as a historical reference; S16 is now preferred. No reprint is needed.
@@ -888,12 +888,12 @@ TPU properties or quietness. No extra CAD/slice is needed for this retrospective
 
 ## Print files
 
-| Print | Primary STEP | Matching STL | Parametric entry point |
-| --- | --- | --- | --- |
-| Historical R6 plate — includes rejected I10; not the current print | [liners_thin.step](../liners_thin.step) | [liners_thin.stl](../liners_thin.stl) | [liners_thin.py](../liners_thin.py) |
-| New S16/S12 closed-skin batch | [liners_closed.step](../liners_closed.step) | [liners_closed.stl](../liners_closed.stl) | [liners_closed.py](../liners_closed.py) |
-| Existing shared shell (PLA in user test); no reprint needed | [tpu_damping_box.step](../tpu_damping_box.step) | [tpu_damping_box.stl](../tpu_damping_box.stl) | [tpu_damping_box.py](../tpu_damping_box.py) |
-| Retained A/E/H/I set; I approved | [liners_selected.step](../liners_selected.step) | [liners_selected.stl](../liners_selected.stl) | [liners_selected.py](../liners_selected.py) |
+| Print | Primary STEP | Parametric entry point |
+| --- | --- | --- |
+| Historical R6 plate — includes rejected I10; not the current print | [liners_thin.step](../liners_thin.step) | [liners_thin.py](../liners_thin.py) |
+| New S16/S12 closed-skin batch | [liners_closed.step](../liners_closed.step) | [liners_closed.py](../liners_closed.py) |
+| Existing shared shell (PLA in user test); no reprint needed | [tpu_damping_box.step](../tpu_damping_box.step) | [tpu_damping_box.py](../tpu_damping_box.py) |
+| Retained A/E/H/I set; I approved | [liners_selected.step](../liners_selected.step) | [liners_selected.py](../liners_selected.py) |
 
 [design.py](../design.py) and [selection.py](../selection.py) own the unchanged baseline.
 Its selected plate contains exactly eight named parts:
@@ -1178,7 +1178,7 @@ impact speed or larger box.
 
 ## Historical batch
 
-The initial [A–F STEP](../liners_batch.step), [STL](../liners_batch.stl),
+The initial [A–F STEP](../liners_batch.step),
 [source](../liners_batch.py), [core diagram](../renders/core_sections.png) and
 [slice report](tpu_final.json) are retained as historical exports; the exact
 plate the user printed is unknown. They are not the
