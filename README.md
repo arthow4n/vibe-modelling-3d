@@ -105,7 +105,7 @@ has yet to be made. A trial checks only part of a design.
 [Play assembly](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-f158b69e4f67.html#play=all) ·
 [7 g trial and print files](model/squirrel/README.md#print-files)
 
-**Pixel 11 Pro XL grips.** The Glide print revealed loose fit and an unsuitable filament axle. [Read the print feedback](model/pixel_three/README.md#glide-print-feedback--2026-12-30). Reconsider the joint and retention before printing again.
+**Pixel 11 Pro XL grips.** The Glide print revealed loose fit and an unsuitable filament axle. Reconsider the joint and retention before printing again.
 [Watch Glide in use](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=glide&play=use) ·
 [Compare four grips](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#compare) ·
 [Bow](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-three.html#case&v=bow) ·
