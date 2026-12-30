@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="552" viewBox="0 0 1040 552" role="img" aria-labelledby="title description">
+  <title id="title">Two ways to lift one rigid brush at the hips</title>
+  <desc id="description">Each side view shows the same crouching squirrel and the two ends of the rising arc. Below, through the hips, the separate pin passes out one side of the left animal. On the right a transverse bar stays inside the body. The root swings off it only when lifted in line with its flats.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#087268"/></marker>
+    <path id="brush" d="M0 0Q20 4 52-45C84-103 61-162 -11-190Q-48-204-53-169C-57-130-4-123 10-85Q28-49-8-13Z"/>
+    <g id="body">
+      <path d="M-284-29Q-253-69-232-76Q-231-113-207-100L-209-75Q-82-98-44-78Q25-52 10 5Q3 37-51 37L-93 37Q-106 27-66 16Q-103-3-122-4L-153-5L-179 36L-237 36Q-241 27-201 20L-189-12Q-227-9-259-16Q-284-19-284-29Z" fill="#d69862"/>
+      <path d="M-122-4Q-118-60-61-64M-195-14Q-174-24-164-43M-209-75L-218-56" fill="none"/>
+      <circle cx="-240" cy="-49" r="7" fill="#2a332c"/>
+      <circle cx="-282" cy="-29" r="4" fill="#2a332c"/>
+      <path d="M-301 38H111" stroke="#958e81"/>
+    </g>
+    <g id="animal" stroke="#554435" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#brush" fill="#f3c790" stroke-dasharray="6 6"/>
+      <use href="#brush" fill="#b66d40" transform="rotate(-36)"/>
+      <use href="#body"/>
+      <path d="M-97-128Q-47-176 5-164" fill="none" stroke="#087268" stroke-width="4" marker-end="url(#arrow)"/>
+      <circle r="25" fill="none" stroke-dasharray="3 5"/>
+    </g>
+    <g id="hips" stroke-width="2.5" stroke="#554435">
+      <path d="M-108 32Q-118-50-27-50V32ZM108 32Q118-50 27-50V32Z" fill="#d69862"/>
+      <path d="M-20 27V-56H20V27Z" fill="#b66d40"/>
+    </g>
+  </defs>
+  <path fill="#fffaf0" d="M0 0H1040V552H0Z"/>
+  <path stroke="#cdc3ac" stroke-width="1.5" d="M520 38V526"/>
+  <g font-family="DejaVu Sans,sans-serif" fill="#293d37" text-anchor="middle">
+    <g font-size="24" font-weight="bold"><text x="260" y="46">A   Pull a cross pin</text><text x="780" y="46">B   Turn and lift</text></g>
+    <g font-size="17"><text x="260" y="76">Three pieces  ·  either stop can lock</text><text x="780" y="76">Two pieces  ·  one release angle</text></g>
+    <g transform="translate(363 299)"><use href="#animal"/><circle r="12" fill="#254749" stroke="#fff9ec" stroke-width="4"/></g>
+    <g transform="translate(883 299)"><use href="#animal"/>
+      <path d="M4-6L23-44" fill="none" stroke="#087268" stroke-width="4" marker-end="url(#arrow)"/>
+    </g>
+    <g transform="translate(260 447)"><use href="#hips"/>
+      <path d="M-112-12H117V12H-112ZM-112-22H-128V22H-112Z" fill="#254749"/>
+      <path d="M-143 0H-194" stroke="#087268" stroke-width="4" marker-end="url(#arrow)"/>
+    </g>
+    <g transform="translate(780 447)"><use href="#hips"/>
+      <path d="M-48-12H48V12H-48Z" fill="#254749"/>
+      <g transform="translate(164 0)rotate(24)">
+       <circle r="34" fill="#b66d40"/><path d="M-12 0V43H12V0" fill="#fffaf0"/>
+       <circle r="20" fill="#fffaf0"/>
+       <path d="M-9-15Q0-19 9-15V15Q0 19-9 15Z" fill="#254749"/>
+       <path d="M0-40V-72" stroke="#087268" stroke-width="4" marker-end="url(#arrow)"/>
+      </g>
+    </g>
+    <g font-size="18"><text x="260" y="522">Access from outside both hips</text><text x="780" y="522">Fixed bar inside the hips</text></g>
+  </g>
+</svg>
