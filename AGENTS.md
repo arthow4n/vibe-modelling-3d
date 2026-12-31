@@ -193,12 +193,13 @@ Commit coherent milestones locally as work proceeds.
 
 **Before every push**, including feature and dependency checkpoints,
 regenerate and stage affected evidence, including shared viewer dependencies.
-Run `git diff --cached --check` and every applicable push CI check locally
-on the exact candidate tree. Use the commands in
-[Check print claims](.github/workflows/verification.yml), including Python
-and Node tests, the staged catalog check and the actual Pages build.
-Use a clean checkout for builds that rewrite files. Repeat the checks if
-the candidate changes. Keep checkpoints local while any required check
+Run `git diff --cached --check` and commit locally. In a clean checkout
+or worktree of that exact local SHA, run every applicable push CI check
+using the commands in [Check print claims](.github/workflows/verification.yml).
+Include the Python and Node tests and both Pages commands.
+`node docs/build-index.mjs --check` reads staged inputs. The ordinary
+build reads and rewrites working files. Repeat the checks if the candidate
+changes. A local commit is the checkpoint while any required check
 is failing or pending. A correctly reported model DENY can pass CI.
 Keep model acceptance and any incomplete validation explicit.
 
