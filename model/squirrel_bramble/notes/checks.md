@@ -88,8 +88,8 @@ at frames 1076 and 1078 and at all three stops.
 
 All 20 named positions balanced. At each end of the bounded horizontal
 reach of the brush the combined weight projects inside the paw
-footprint. The smaller of those two margins was 6.55 mm at nominal
-mass, 5.93 mm at 5% extra brush mass and 5.61 mm even counting all
+footprint. The smaller of those two margins was 6.53 mm at nominal
+mass, 5.91 mm at 5% extra brush mass and 5.61 mm even counting all
 17.07 g on the plate as part of the brush. The gravity moment varies
 linearly between the two reach limits for each mass. These are dry
 static calculations on level ground. They give no material strength,
@@ -245,15 +245,15 @@ With the brush at 21° the least draw gap is 0.165 mm across
 the first 11 mm, sampled every 0.25 mm. A 1 mm pull before
 turning overlaps by 0.225 mm. Turning 1° the wrong way gives at
 least 0.089 mm interference. At the three captive rings the
-smallest calculated radial gaps are 0.445 mm on a single layer
-and 0.265 mm across adjacent layers.
+smallest calculated radial gaps are 0.4456 mm on a single layer
+and 0.2655 mm across adjacent layers.
 
-The nominal wall bands overlap by as much as 0.0194 mm at the
+The nominal wall bands overlap by as much as 0.0195 mm at the
 ideal CAD seat. They separate by 3° in these samples. Solving for
-resting contact gives 1.14° at nominal size. Nine trials with
+resting contact gives 1.145° at nominal size. Nine trials with
 horizontal shifts of ±0.10 mm and effective key radius shifts of
-±0.04 mm give resting angles from −0.51° to 5.12°. The shifts test sensitivity.
-Actual printer tolerances remain unknown.
+±0.04 mm give resting angles from −0.505° to 5.117°.
+The shifts test sensitivity. Actual printer tolerances remain unknown.
 
 The distinction matters under load. In the [band contact model](../../squirrel_lookout_flex/seat.py)
 the raised brush cannot balance at the nominal seat with zero
@@ -261,6 +261,16 @@ friction. A solution exists at an **assumed** coefficient of
 0.03. Surface finish, actual friction, distortion and release
 force have no measurement here. The exact solid balance above
 cannot guarantee that a printed latch will hold.
+
+The [five-contact sensitivity check](../../squirrel_lookout_flex/settling.py)
+also lets the stem move off centre. The 57-section sample and six
+171-section samples settled around −4.065° pitch and a 1.373 mm
+shift in X. With zero friction the coarser fit could carry the raised
+brush. Only one of the six finer choices of contact location could do
+so. None balanced the print pose with those five contacts. This is a
+linear approximation with fixed strip normals. It neither predicts
+escape nor proves reliable retention. The mixed results leave the
+printed contact question open.
 
 ## The shorter stem
 
@@ -380,7 +390,8 @@ enter through that catalog on a phone and desktop.
 ## Decision checks
 
 Run these against the exact delivered files. Both commands should deny
-the present combination. The first requires complete digital evidence.
+the present combination. The strict replay differs on support paths.
+Coverage and settling remain inconclusive. The first requires complete digital evidence.
 The second also needs physical evidence. If an input changes, repeat
 the affected measurements before recording their new identities.
 

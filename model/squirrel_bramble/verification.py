@@ -240,6 +240,19 @@ def make_plan(variant):
                 return Status.INCONCLUSIVE, ()
         return True, ()
 
+    def settled():
+        bands = note('checkpaths')
+        trials = bands['settling']
+        if len(trials) != 7 or [t['sections'] for t in trials] != [57]+[171]*6:
+            return Status.INCONCLUSIVE, ()
+        for t in trials:
+            for case in ('upright_stress', 'all_stops', '1076', '1078', 'as_printed'):
+                r = t['cases'][case]
+                if r['status'] != 'possible' or r.get('without_front') != 'impossible':
+                    return Status.INCONCLUSIVE, ()
+        return (Status.PASS if bands['seats'][0]['zero_friction'] == 'possible'
+                else Status.INCONCLUSIVE), ()
+
     def passage():
         rings, bands = note('beds')['tail']['radial_gaps_mm'], note('checkpaths')
         seat = bands['seats']
@@ -262,6 +275,7 @@ def make_plan(variant):
         check('capture', 'load', 'load.json', 'Shared tail on the reopened body, rigid gravity balance without friction', load),
         check('capture', 'escape', 'root.json', 'Blocked pitch, pull and lift with reduced journal control', escape),
         check('capture', 'shared', 'stem.json', 'Same shorter Flex stem, unchanged socket, fitted and tilted', shared),
+        check('capture', 'settled', 'checkpaths.json', 'Full brush on centred and off-centre sliced contacts', settled),
         check('release', 'path', 'installation.json', 'First assembly, slide and turn with the open brush', path),
         check('release', 'playback', 'playback.json', 'Desktop, mobile, exports and separate grip study', playback),
         check('bed', 'relief', 'relief.json', 'Original underside, guard material and bearing clearance', relief, FLEX),

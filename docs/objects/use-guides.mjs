@@ -296,6 +296,7 @@ function stand(brush) {
 export function guides(source,page,params,options=params) {
   const left=options?.get('hand')==='left'
   switch(source.id){
+    case 'pixel-harbour':
     case 'pixel-key':
     case 'pixel-roll':
     case 'pixel-bridge':
