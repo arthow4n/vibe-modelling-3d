@@ -279,7 +279,7 @@ export function usePlayer({source,view,link,keepAngle}) {
   }
   function update([page,q],params,camera){
     model=source()
-    choices=guides(model,page,q,params)
+    choices=model.movieModule?[model.guide]:guides(model,page,q,params)
     bar.hidden=!choices.length
     if(!choices.length){bookmark=null;return false}
     // A direct clip link can name the short lid without specifying paste.
@@ -332,7 +332,7 @@ export function usePlayer({source,view,link,keepAngle}) {
   },true)
   videoControls([video,$('useVideo')],()=>{
     pause()
-    return {model:model.id,guide,only:active?only:manual?.id,rate:speed.value}
+    return {model:model.id,movieModule:model.movieModule,guide,only:active?only:manual?.id,rate:speed.value}
   },()=>playing)
   return {leave,update,fragment,caption,active:()=>active}
 }
