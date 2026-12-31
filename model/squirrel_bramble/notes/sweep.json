@@ -1,0 +1,69 @@
+{
+  "stance": "bramble",
+  "frames": 1086,
+  "tests": 9194,
+  "seamWitnesses": 5108,
+  "maxPlaneOffset": 0.0003580319321105918,
+  "blocked": {
+    "pull before rocking": 129,
+    "bearing 1 at -1": 82,
+    "bearing 1 at 35": 69,
+    "bearing 2 at -1": 90,
+    "bearing 2 at 89": 91,
+    "bearing 3 at -1": 84,
+    "bearing 3 at 133": 117
+  },
+  "removalSamples": 301,
+  "bearingSamples": [
+    412,
+    511,
+    551
+  ],
+  "backGap": [
+    {
+      "id": "lookout",
+      "x_mm": -12.03,
+      "gap_mm": 10.22
+    },
+    {
+      "id": "lookout",
+      "x_mm": 0.03,
+      "gap_mm": 5.408
+    },
+    {
+      "id": "lookout",
+      "x_mm": 8.03,
+      "gap_mm": 2.637
+    },
+    {
+      "id": "lookout-flex",
+      "x_mm": -12.03,
+      "gap_mm": 15.95
+    },
+    {
+      "id": "lookout-flex",
+      "x_mm": 0.03,
+      "gap_mm": 9.199
+    },
+    {
+      "id": "lookout-flex",
+      "x_mm": 8.03,
+      "gap_mm": 8.658
+    },
+    {
+      "id": "bramble",
+      "x_mm": -12.03,
+      "gap_mm": 17.151
+    },
+    {
+      "id": "bramble",
+      "x_mm": 0.03,
+      "gap_mm": 9.177
+    },
+    {
+      "id": "bramble",
+      "x_mm": 8.03,
+      "gap_mm": 8.679
+    }
+  ]
+}

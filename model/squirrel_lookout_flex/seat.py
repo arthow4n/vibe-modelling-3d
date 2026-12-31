@@ -40,7 +40,7 @@ def groups(data):
                 yield i, y, rows[close.any(axis=1)], rect[close.any(axis=0)]
 
 
-def solve(data, pairs, dx, bias):
+def solve(data, pairs, dx, bias, load):
     def contacts(angle, dz):
         found = [[], []]
         for group, y, rows, boxes in pairs:
@@ -73,7 +73,6 @@ def solve(data, pairs, dx, bias):
                 raise ValueError('Check left and right closure')
             (x, z), (u, w) = closest(line, box, angle, (dx, dz))
             sites.append(((x, y, z), (u, 0., w)))
-    load = json.loads((DIR/'notes/load.json').read_text())
     x, y, z = load['cases']['upright_stress']['cg_mm']
     a = np.radians(angle)
     px, _, pz = PIVOT_LINE
@@ -93,10 +92,11 @@ def solve(data, pairs, dx, bias):
     return result
 
 
-def compare():
-    data = [record for offset in (-.0999, 0., .0999) for record in sections(offset)]
+def compare(body_name='body', notes=DIR/'notes'):
+    load = json.loads((notes/'load.json').read_text())
+    data = [record for offset in (-.0999, 0., .0999) for record in sections(offset, body_name)]
     pairs = list(groups(data))
-    return [solve(data, pairs, dx, bias) for dx in (0., -.1, .1) for bias in (0., -.04, .04)]
+    return [solve(data, pairs, dx, bias, load) for dx in (0., -.1, .1) for bias in (0., -.04, .04)]
 
 
 if __name__ == '__main__':

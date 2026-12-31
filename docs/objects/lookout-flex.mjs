@@ -1,14 +1,16 @@
 // Flex shares Lookout's body mesh and Flick's 17 measured frame labels.
 // Keep the body fixed. Open the brush before turning the stem into the slot.
 import {flickReview} from './flick.mjs'
+import crouch from './flick-flex.json' with {type:'json'}
+import sculpture from './bramble.json' with {type:'json'}
 import {action} from './use-sequence.mjs'
 
 const degrees=Math.PI/180
 const clamp=x=>Math.min(1,Math.max(0,x))
 
-function guide(film){
+function guide(film,name){
   const step=(page,title,cues)=>({...action(page,title,{page,look:'side'},0,cues),scale:100})
-  return {name:'Lookout Flex',notice:'Unprinted PETG · Guide and support the brush by hand',steps:[
+  return {name,notice:'Unprinted PETG · Guide and support the brush by hand',steps:[
     film,
     step('remove','Open, rock and lift',[
       [1,2.4,'Brace the shoulders. Open all three bends to the print pose so the tip clears the ears.'],
@@ -25,14 +27,29 @@ function guide(film){
   ]}
 }
 
-export function flexReview(tail,lookout){
-  const [points,faces]=lookout.parts.body,[vertex,xyz]=tail.elbow
+// The movie worker opens the family, then reads the selected stance
+// from each action. Manual inspection selects the same mesh at startup.
+export async function loadFlex(variant,read){
+  const [tail,lookout]=await Promise.all([read('lookout-flex'),read('lookout')])
+  return flexReview(tail,lookout,variant)
+}
+
+export function flexReview(tail,lookout,variant='lookout-flex'){
+  if(!['lookout-flex','flick-flex','bramble'].includes(variant))throw Error('Unknown Flex body')
+  const bramble=variant==='bramble',sitting=variant==='flick-flex'
+  const alternatives=new Map()
+  const [points,faces]=(bramble?sculpture:sitting?crouch:lookout).parts.body,[vertex,xyz]=tail.elbow
   const body=[points.slice(),faces]
-  body[0].splice(vertex*3,3,...xyz)
+  if(variant==='lookout-flex')body[0].splice(vertex*3,3,...xyz)
   const data={...tail,parts:{body,...tail.parts}}
   const base=flickReview(data)
   const [x,,z]=data.pivot
   function pose(state={}){
+    if(state.stance&&state.stance!==variant){
+      const key=state.stance
+      if(!alternatives.has(key))alternatives.set(key,flexReview(tail,lookout,key))
+      return alternatives.get(key).pose(state)
+    }
     const {page='flick',at=0,look,plain}=state
     const moving=page==='remove'||page==='refit'
     const t=moving?Math.min(3,Math.max(0,page==='remove'?+at:3-at)):0
@@ -59,8 +76,17 @@ export function flexReview(tail,lookout){
       scene.focus=side?{target:[6,0,54],span:133,aspect:1.015}:
         {target:[5,0,scene.focus.target[2]],span:Math.max(124,scene.focus.span),aspect:1.04}
     }
+    if(bramble&&look==='face'){
+      scene.eye=[-.94,-1,.21]
+      scene.focus={target:[-32,-5,25],span:60,aspect:1.04}
+    }else if(bramble&&page==='off'){
+      scene.focus={target:[-12,0,23],span:103,aspect:1.22}
+    }
     if(root)scene.focus={target:[24+dx*.5,0,18+dz*.46],span:43+dz,aspect:1.04}
     return {...scene,angle,draw,dx,dz,t}
   }
-  return {...base,id:'lookout-flex',pose,guide:guide(base.guide.steps[0])}
+  const tour=guide(base.guide.steps[0],bramble?'Bramble':sitting?'Flick Flex':'Lookout Flex')
+  if(bramble)tour.notice='Study only · Do not print · Guide and support the brush by hand'
+  for(const step of tour.steps)step.view={...step.view,stance:variant}
+  return {...base,id:'lookout-flex',variant,pose,guide:tour}
 }

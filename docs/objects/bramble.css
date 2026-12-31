@@ -1,0 +1,25 @@
+#compare{display:grid;grid-template-columns:1fr 1.4fr;align-items:center;gap:clamp(20px,4vw,63px);margin:38px 0;padding-top:38px;border-top:1px solid var(--line)}
+#compare p,#compare h2{margin-block:14px}
+#compare .angles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#compare label{display:block;min-width:0;font-weight:625}
+#compare select{background:var(--panel);color:var(--ink);border:1px solid var(--line);display:block;width:100%;margin-top:5px;font:inherit;font-weight:400;border-radius:10px;padding:8px}
+#compare figure{margin:0;min-width:0}
+#compare .wipe{--split:44%;position:relative;overflow:hidden;border-radius:18px}
+#compare .wipe img{display:block;width:100%;height:auto}
+#compare #new{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}
+#compare .wipe::after{content:'';position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:#fff9ea;box-shadow:0 0 3px #26170555}
+#compare input{display:block;width:100%;margin:12px 0 0}
+#compare figcaption{display:flex;justify-content:space-between;align-items:center;gap:5px}
+#compare button{font-size:.875rem;padding:7px 10px}
+#looks{flex-wrap:wrap}
+@media(max-width:850px){
+  #compare{grid-template-columns:minmax(0,1fr)}
+  .product:has([data-look="face"][aria-pressed="true"]) .tools{right:7px;pointer-events:none}
+  .tools button{pointer-events:auto}
+  #reset{margin-left:auto}
+  header .status{font-size:.78rem}
+}
+@media(max-width:360px){
+  #compare label,#compare select{font-size:.875rem}
+  #compare select{padding-inline:4px}
+}

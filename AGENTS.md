@@ -188,8 +188,23 @@ material contributors. Mark unavailable facts unknown. Preserve
 ## Git workflow and handoff
 
 Inspect status and relevant diffs. Protect concurrent work. Stage only
-intended changes. Run relevant tests and `git diff --cached --check`. Leave
-exporter whitespace to `.gitattributes`. **Commit and push coherent milestones
-as work proceeds** to the agreed upstream without switching branches. Never
-force push. Report actual Git outcome, verification, assumptions, remaining
-limitations and direct links. Never pre-record success.
+intended changes. Leave exporter whitespace to `.gitattributes`.
+Commit coherent milestones locally as work proceeds.
+
+**Before every push**, including feature and dependency checkpoints,
+regenerate and stage affected evidence, including shared viewer dependencies.
+Run `git diff --cached --check` and commit locally. In a clean checkout
+or worktree of that exact local SHA, run every applicable push CI check
+using the commands in [Check print claims](.github/workflows/verification.yml).
+Include the Python and Node tests and both Pages commands.
+`node docs/build-index.mjs --check` reads staged inputs. The ordinary
+build reads and rewrites working files. Repeat the checks if the candidate
+changes. A local commit is the checkpoint while any required check
+is failing or pending. A correctly reported model DENY can pass CI.
+Keep model acceptance and any incomplete validation explicit.
+
+Push only the tested commit to the agreed upstream without switching
+branches or force pushing. Verify and report the remote SHA and actual
+CI outcome. For a GitHub-only failure, inspect logs, reproduce the runner
+conditions and verify a fix before pushing again. Report assumptions,
+remaining limitations and direct links. Never pre-record success.

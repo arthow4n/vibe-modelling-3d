@@ -1,0 +1,50 @@
+{
+  "margin_mm": 1.5,
+  "seated": {
+    "lower": {
+      "accepted": 1,
+      "least_bound_mm": 4.660523832736898,
+      "sampled_mm": 14.445537233011741,
+      "angles_deg": [
+        17.0,
+        0.0,
+        0.0
+      ]
+    },
+    "middle": {
+      "accepted": 7,
+      "least_bound_mm": 2.256536410702509,
+      "sampled_mm": 12.761780910997672,
+      "angles_deg": [
+        4.25,
+        11.0,
+        0.0
+      ]
+    },
+    "tip": {
+      "accepted": 48,
+      "least_bound_mm": 1.6813946952819174,
+      "sampled_mm": 5.910748343308377,
+      "angles_deg": [
+        1.0625,
+        1.375,
+        4.125
+      ]
+    }
+  },
+  "removal": {
+    "lower": {
+      "rock_mm": 9.5696,
+      "slide_mm": 9.8052
+    },
+    "middle": {
+      "rock_mm": 12.1657,
+      "slide_mm": 12.4781
+    },
+    "tip": {
+      "rock_mm": 17.8466,
+      "slide_mm": 18.2101
+    }
+  },
+  "obstruction_detected": true
+}

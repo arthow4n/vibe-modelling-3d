@@ -1,0 +1,56 @@
+{
+  "stl_sha256": "0fd1d1f27139277d72daf23a3bb05a3057223d57f833bfb0fd19eb3174eadba5",
+  "original_gcode_sha256": "6c3101f06e0786cc77ac88d7cafc1990bdefd3e5ebada43cd21cf2c5a3dd6213",
+  "fresh_gcode_sha256": "e560f03e528f2a533c1f51bc4ebf912b9812b50d22dad477143a7f797a04da21",
+  "fresh": true,
+  "same_placements_and_feeds": false,
+  "paths": 323332,
+  "fresh_paths": 323326,
+  "common_prefix": 305932,
+  "original_only": {
+    "count": 707,
+    "roles": [
+      "Support"
+    ],
+    "bed_x_mm": [
+      117.209,
+      121.443
+    ],
+    "bed_y_mm": [
+      118.348,
+      123.154
+    ],
+    "z_mm": [
+      37.0,
+      43.4
+    ],
+    "feed_g": 0.0179392
+  },
+  "fresh_only": {
+    "count": 701,
+    "roles": [
+      "Support"
+    ],
+    "bed_x_mm": [
+      117.209,
+      121.443
+    ],
+    "bed_y_mm": [
+      118.348,
+      123.154
+    ],
+    "z_mm": [
+      37.0,
+      43.4
+    ],
+    "feed_g": 0.017926187
+  },
+  "version": "2.4.2",
+  "estimates": [
+    {
+      "plate": 1,
+      "filament_g": 21.05,
+      "normal_time": "1h 22m 10s"
+    }
+  ]
+}

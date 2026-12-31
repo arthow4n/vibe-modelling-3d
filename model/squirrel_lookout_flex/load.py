@@ -65,7 +65,7 @@ def brush(build):
 
 
 def load(plates):
-    body, = components('body')
+    body, = components(plates['body']['name'])
     ground, sole, pin = supports(body, installed(components('tail')[0]))
     b, t = plates['body'], plates['tail']
     pose, (lo, hi) = brush(t['build'])

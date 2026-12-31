@@ -1,0 +1,40 @@
+{
+  "body_sha256": "0fd8b6b4780b6a6c1484556b19428025645555313f77a8c6ed9a2bc812871955",
+  "original_sha256": "f5a53c068503fad4e09e425495fc040c8b442057992b5fe1a8c5c0489f7ff6b2",
+  "shared_sha256": "b893faddde0ce8c45f1bfe22ec071e7799bd9aa5c6e135927c9f97a8be1875fa",
+  "cheek_x_mm": 29.55768,
+  "original_span_mm": 7.00512,
+  "shared_span_mm": 2.14242,
+  "differences_below_x30_mm3": [
+    0,
+    0
+  ],
+  "seated_overlap_mm3": 0.0,
+  "seated_gap_mm": 2.220446049250313e-16,
+  "tilted_overlap_mm3": 0.0,
+  "tilted_gap_mm": 0.21999999999988962,
+  "full_tail_g": 15.875857,
+  "upright": {
+    "bends_deg": [
+      34.0,
+      76.0,
+      44.0
+    ],
+    "cg_mm": [
+      43.23873,
+      -0.02729,
+      61.19841
+    ],
+    "tail_g": 15.875857,
+    "paw_margin_mm": 7.3489,
+    "moment_Nmm": 3.10424,
+    "sole_N": 1.02727,
+    "each_journal_N": [
+      0.6163,
+      0.6163
+    ],
+    "no_ledge": "impossible",
+    "no_heel": "impossible"
+  },
+  "least_paw_margin_mm": 5.60987
+}

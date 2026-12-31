@@ -3,12 +3,13 @@ import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
 import {raster} from '../../docs/objects/orbit.mjs'
 import {unpack} from '../../docs/objects/solids.mjs'
+import {loadFlex} from '../../docs/objects/lookout-flex.mjs'
 import {loadModel} from '../../docs/objects/use-model.mjs'
 const sharp=createRequire(import.meta.url)('sharp')
 const read=id=>JSON.parse(readFileSync('docs/objects/'+id+'.json'))
-const product=await loadModel('lookout-flex',read)
+const product=await loadFlex(process.argv[2]||'lookout-flex',read)
 const {data}=product
-const folder='docs/images/lookout-flex/'
+const folder='docs/images/'+product.variant+'/'
 mkdirSync(folder,{recursive:true})
 
 function render(parts,eye,target,span,w,h){
@@ -60,3 +61,25 @@ for(const id of ['lookout','flick','lookout-flex']){
 }
 await sharp({create:{width:3*width,height,channels:3,background:'#f7f4ec'}})
   .composite(shots).webp({quality:91}).toFile(folder+'comparison.webp')
+
+// Both current bodies share one camera and scale. The earlier tail
+// comes from the immutable pre-shortening revision for comparison.
+if(product.variant==='flick-flex'){
+  const {execFileSync}=await import('node:child_process')
+  const baseline=JSON.parse(execFileSync('git',['show','576288ca:docs/objects/lookout-flex.json'],{maxBuffer:2e6}))
+  const earlier=await loadModel('lookout-flex',id=>id==='lookout-flex'?baseline:read(id))
+  const current=await loadModel('lookout-flex',read)
+  for(const [name,models,eye,target,span] of [
+    ['bodies',[current,product],[.28,-1,.21],[4,0,35],128],
+    ['shorter',[earlier,current],[Math.sin(.37965348668)*Math.cos(.29879437788),-Math.cos(.37965348668)*Math.cos(.29879437788),Math.sin(.29879437788)],[32,0,19],33]
+  ]){
+    const panels=[]
+    for(const model of models){
+      const parts=model.pose({page:'refit',at:3}).parts
+      const input=await render(parts,eye,target,span,width,height).png().toBuffer()
+      panels.push({input,top:0,left:panels.length*(width+4)})
+    }
+    await sharp({create:{width:2*width+4,height,channels:3,background:'#fff'}})
+      .composite(panels).webp({quality:95}).toFile(folder+name+'.webp')
+  }
+}

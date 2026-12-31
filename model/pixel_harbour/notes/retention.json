@@ -1,0 +1,427 @@
+{
+  "local": [
+    {
+      "error_per_surface_mm": 0.0,
+      "shoulder_minus_large_throat_mm": 0.3999999999999999,
+      "small_throat_minus_neck_mm": 0.3999999999999999
+    },
+    {
+      "error_per_surface_mm": 0.05,
+      "shoulder_minus_large_throat_mm": 0.1999999999999999,
+      "small_throat_minus_neck_mm": 0.1999999999999999
+    },
+    {
+      "error_per_surface_mm": 0.1,
+      "shoulder_minus_large_throat_mm": -1.1102230246251565e-16,
+      "small_throat_minus_neck_mm": -1.1102230246251565e-16
+    },
+    {
+      "error_per_surface_mm": 0.15,
+      "shoulder_minus_large_throat_mm": -0.20000000000000007,
+      "small_throat_minus_neck_mm": -0.20000000000000007
+    },
+    {
+      "error_per_surface_mm": 0.2,
+      "shoulder_minus_large_throat_mm": -0.40000000000000013,
+      "small_throat_minus_neck_mm": -0.40000000000000013
+    }
+  ],
+  "witnesses": [
+    {
+      "fold_deg": 0.0,
+      "offset_mm": [
+        0,
+        0,
+        0.2
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.0,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 0.0,
+      "offset_mm": [
+        0,
+        0,
+        0.3
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.8683999461520104,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 0.0,
+      "offset_mm": [
+        0,
+        0,
+        -0.4
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.0,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 0.0,
+      "offset_mm": [
+        0,
+        0,
+        -0.5
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.0,
+      "floor_mm3": 0.9571757111767425
+    },
+    {
+      "fold_deg": 0.0,
+      "offset_mm": [
+        0.3,
+        0,
+        0
+      ],
+      "cock_deg": 0,
+      "back_mm3": 2.4793407219925472e-06,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 0.0,
+      "offset_mm": [
+        0.8,
+        0,
+        0
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.20228003037152198,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 0.0,
+      "offset_mm": [
+        0,
+        0.3,
+        0
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.0,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 0.0,
+      "offset_mm": [
+        0,
+        -0.3,
+        0
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.0,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 0.0,
+      "offset_mm": [
+        0,
+        0,
+        0
+      ],
+      "cock_deg": 0.4,
+      "back_mm3": 0.0,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 0.0,
+      "offset_mm": [
+        0,
+        0,
+        0
+      ],
+      "cock_deg": 0.8,
+      "back_mm3": 0.28823855873366383,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 0.0,
+      "offset_mm": [
+        0.2,
+        0,
+        0.1
+      ],
+      "cock_deg": 0.4,
+      "back_mm3": 0.104434153094161,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 0.0,
+      "offset_mm": [
+        0.2,
+        0.2,
+        0.1
+      ],
+      "cock_deg": 0.8,
+      "back_mm3": 1.000462838216968,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 55.0,
+      "offset_mm": [
+        0,
+        0,
+        0.2
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.0,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 55.0,
+      "offset_mm": [
+        0,
+        0,
+        0.3
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.4169360899605643,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 55.0,
+      "offset_mm": [
+        0,
+        0,
+        -0.4
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.0,
+      "floor_mm3": 1.163317858650244
+    },
+    {
+      "fold_deg": 55.0,
+      "offset_mm": [
+        0,
+        0,
+        -0.5
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.0,
+      "floor_mm3": 2.069780961739784
+    },
+    {
+      "fold_deg": 55.0,
+      "offset_mm": [
+        0.3,
+        0,
+        0
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.0,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 55.0,
+      "offset_mm": [
+        0.8,
+        0,
+        0
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.42448594633164244,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 55.0,
+      "offset_mm": [
+        0,
+        0.3,
+        0
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.0,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 55.0,
+      "offset_mm": [
+        0,
+        -0.3,
+        0
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.0,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 55.0,
+      "offset_mm": [
+        0,
+        0,
+        0
+      ],
+      "cock_deg": 0.4,
+      "back_mm3": 0.0,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 55.0,
+      "offset_mm": [
+        0,
+        0,
+        0
+      ],
+      "cock_deg": 0.8,
+      "back_mm3": 0.06647470944406621,
+      "floor_mm3": 0.06647470833311171
+    },
+    {
+      "fold_deg": 55.0,
+      "offset_mm": [
+        0.2,
+        0,
+        0.1
+      ],
+      "cock_deg": 0.4,
+      "back_mm3": 0.02560033990116609,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 55.0,
+      "offset_mm": [
+        0.2,
+        0.2,
+        0.1
+      ],
+      "cock_deg": 0.8,
+      "back_mm3": 0.38038307518261516,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 90.0,
+      "offset_mm": [
+        0,
+        0,
+        0.2
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.0,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 90.0,
+      "offset_mm": [
+        0,
+        0,
+        0.3
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.4169360899602545,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 90.0,
+      "offset_mm": [
+        0,
+        0,
+        -0.4
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.0,
+      "floor_mm3": 5.300389685274871
+    },
+    {
+      "fold_deg": 90.0,
+      "offset_mm": [
+        0,
+        0,
+        -0.5
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.0,
+      "floor_mm3": 10.952724189508354
+    },
+    {
+      "fold_deg": 90.0,
+      "offset_mm": [
+        0.3,
+        0,
+        0
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.00020001789583275073,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 90.0,
+      "offset_mm": [
+        0.8,
+        0,
+        0
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.5140048964003131,
+      "floor_mm3": 0.0001319160585649909
+    },
+    {
+      "fold_deg": 90.0,
+      "offset_mm": [
+        0,
+        0.3,
+        0
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.0,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 90.0,
+      "offset_mm": [
+        0,
+        -0.3,
+        0
+      ],
+      "cock_deg": 0,
+      "back_mm3": 0.0,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 90.0,
+      "offset_mm": [
+        0,
+        0,
+        0
+      ],
+      "cock_deg": 0.4,
+      "back_mm3": 0.0,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 90.0,
+      "offset_mm": [
+        0,
+        0,
+        0
+      ],
+      "cock_deg": 0.8,
+      "back_mm3": 0.06647470944406687,
+      "floor_mm3": 0.14452675458089279
+    },
+    {
+      "fold_deg": 90.0,
+      "offset_mm": [
+        0.2,
+        0,
+        0.1
+      ],
+      "cock_deg": 0.4,
+      "back_mm3": 0.025600339901105027,
+      "floor_mm3": 0.0
+    },
+    {
+      "fold_deg": 90.0,
+      "offset_mm": [
+        0.2,
+        0.2,
+        0.1
+      ],
+      "cock_deg": 0.8,
+      "back_mm3": 0.37329029474595266,
+      "floor_mm3": 0.0
+    }
+  ]
+}

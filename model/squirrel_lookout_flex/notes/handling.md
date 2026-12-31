@@ -71,3 +71,19 @@ GigaHands examples by Rao Fu and colleagues, [CC BY-NC 4.0](https://creativecomm
 [Carton credit](../../sunglasses_wrap/notes/recordings/ATTRIBUTION.md) ·
 [Cap credit](../../dental_pods/notes/recordings/ATTRIBUTION.md) ·
 [WebXR hands, MyoSim and Reach&Grasp credits](../../../README.md#hand-models-in-interactive-reviews).
+
+## The crouching body
+
+The new body uses Flick’s original brace together with the same
+moving pinch on the shared brush. Across the [260 mm](flick/hold-260.json)
+and [340 mm](flick/hold-340.json) shoulder offsets each run checked
+121 poses. Maximum closure was 0.222 mm for the moving pads and
+0.167 mm for the brace. Relative slip stayed below 0.005 mm.
+These checks use the new socket and leave comfort and actual finger
+force open.
+
+| Approach | Pinch | Turn from behind |
+| --- | --- | --- |
+| ![Open hand](flick/approach.webp) | ![Fingers below the ring](flick/pinch.webp) | ![Clearance at the rump](flick/lift.webp) |
+| Out | Out from behind | Release |
+| ![Lift clear](flick/out.webp) | ![Brace from behind](flick/far.webp) | ![Refitted](flick/release.webp) |

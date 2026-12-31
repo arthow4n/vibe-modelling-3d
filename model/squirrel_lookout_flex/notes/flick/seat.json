@@ -1,0 +1,124 @@
+[
+  {
+    "x_shift_mm": 0.0,
+    "key_radius_bias_mm": 0.0,
+    "angle_deg": 1.14592,
+    "z_shift_mm": -0.010733,
+    "net_gap_mm": 0.0,
+    "sites_mm_and_normals": [
+      [
+        [
+          24.9594401,
+          -1.4999,
+          13.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      [
+        [
+          24.9594401,
+          1.4999,
+          13.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      [
+        [
+          23.931474,
+          -1.4999,
+          16.0
+        ],
+        [
+          0.0199987,
+          0.0,
+          -0.9998
+        ]
+      ],
+      [
+        [
+          23.9314701,
+          1.4999,
+          16.0
+        ],
+        [
+          0.0199987,
+          0.0,
+          -0.9998004
+        ]
+      ]
+    ],
+    "zero_friction": "impossible",
+    "assumed_friction": 0.03,
+    "friction_case": "possible",
+    "reactions_N": [
+      0.07927,
+      2.63829,
+      0.0,
+      2.56186
+    ]
+  },
+  {
+    "x_shift_mm": 0.0,
+    "key_radius_bias_mm": -0.04,
+    "angle_deg": -0.49588,
+    "z_shift_mm": 0.00962,
+    "net_gap_mm": -0.0
+  },
+  {
+    "x_shift_mm": 0.0,
+    "key_radius_bias_mm": 0.04,
+    "angle_deg": 4.77291,
+    "z_shift_mm": -0.018459,
+    "net_gap_mm": -0.0
+  },
+  {
+    "x_shift_mm": -0.1,
+    "key_radius_bias_mm": 0.0,
+    "angle_deg": 1.26403,
+    "z_shift_mm": -0.011999,
+    "net_gap_mm": -0.0
+  },
+  {
+    "x_shift_mm": -0.1,
+    "key_radius_bias_mm": -0.04,
+    "angle_deg": -0.48886,
+    "z_shift_mm": 0.009776,
+    "net_gap_mm": 0.0
+  },
+  {
+    "x_shift_mm": -0.1,
+    "key_radius_bias_mm": 0.04,
+    "angle_deg": 5.11866,
+    "z_shift_mm": -0.02396,
+    "net_gap_mm": -0.0
+  },
+  {
+    "x_shift_mm": 0.1,
+    "key_radius_bias_mm": 0.0,
+    "angle_deg": 1.04697,
+    "z_shift_mm": -0.009688,
+    "net_gap_mm": -0.0
+  },
+  {
+    "x_shift_mm": 0.1,
+    "key_radius_bias_mm": -0.04,
+    "angle_deg": -0.5031,
+    "z_shift_mm": 0.00946,
+    "net_gap_mm": -0.0
+  },
+  {
+    "x_shift_mm": 0.1,
+    "key_radius_bias_mm": 0.04,
+    "angle_deg": 4.464,
+    "z_shift_mm": -0.013684,
+    "net_gap_mm": 0.0
+  }
+]

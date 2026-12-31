@@ -1,7 +1,7 @@
 {
   "body_g": 15.105615,
-  "tail_g": 15.831351,
-  "weight_N": 0.155253,
+  "tail_g": 15.875857,
+  "weight_N": 0.155689,
   "seam_points_mm": [
     [
       25.0,
@@ -42,16 +42,16 @@
         0.0
       ],
       "cg_mm": [
-        26.69748,
-        0.00126,
-        48.29263
+        26.72341,
+        -0.02729,
+        48.20222
       ],
-      "gravity_moment_Nmm": 0.52747,
-      "peak_rise_on_rock_mm": 0.09023,
-      "sole_N": 0.16551,
+      "gravity_moment_Nmm": 0.53299,
+      "peak_rise_on_rock_mm": 0.0925,
+      "sole_N": 0.16732,
       "each_journal_N": [
-        0.00725,
-        0.00725
+        0.00823,
+        0.00823
       ]
     },
     "1071": {
@@ -61,16 +61,16 @@
         4.0
       ],
       "cg_mm": [
-        26.92212,
-        0.00126,
-        49.5853
+        26.94653,
+        -0.02729,
+        49.49144
       ],
-      "gravity_moment_Nmm": 0.56234,
-      "peak_rise_on_rock_mm": 0.1039,
-      "sole_N": 0.17717,
+      "gravity_moment_Nmm": 0.56772,
+      "peak_rise_on_rock_mm": 0.10619,
+      "sole_N": 0.17894,
       "each_journal_N": [
-        0.0155,
-        0.0155
+        0.01644,
+        0.01644
       ]
     },
     "1072": {
@@ -80,16 +80,16 @@
         1.0
       ],
       "cg_mm": [
-        27.89472,
-        0.00126,
-        51.92765
+        27.91503,
+        -0.02729,
+        51.82738
       ],
-      "gravity_moment_Nmm": 0.71334,
-      "peak_rise_on_rock_mm": 0.18359,
-      "sole_N": 0.22767,
+      "gravity_moment_Nmm": 0.71851,
+      "peak_rise_on_rock_mm": 0.18624,
+      "sole_N": 0.22937,
       "each_journal_N": [
-        0.05121,
-        0.05121
+        0.0521,
+        0.0521
       ]
     },
     "1073": {
@@ -99,16 +99,16 @@
         1.0
       ],
       "cg_mm": [
-        27.89472,
-        0.00126,
-        51.92765
+        27.91503,
+        -0.02729,
+        51.82738
       ],
-      "gravity_moment_Nmm": 0.71334,
-      "peak_rise_on_rock_mm": 0.18359,
-      "sole_N": 0.22767,
+      "gravity_moment_Nmm": 0.71851,
+      "peak_rise_on_rock_mm": 0.18624,
+      "sole_N": 0.22937,
       "each_journal_N": [
-        0.05121,
-        0.05121
+        0.0521,
+        0.0521
       ]
     },
     "1074": {
@@ -118,16 +118,16 @@
         30.0
       ],
       "cg_mm": [
-        32.49132,
-        0.00126,
-        58.36359
+        32.49501,
+        -0.02729,
+        58.24886
       ],
-      "gravity_moment_Nmm": 1.42698,
-      "peak_rise_on_rock_mm": 0.80894,
-      "sole_N": 0.46635,
+      "gravity_moment_Nmm": 1.43156,
+      "peak_rise_on_rock_mm": 0.81191,
+      "sole_N": 0.46785,
       "each_journal_N": [
-        0.21998,
-        0.21998
+        0.22073,
+        0.22073
       ]
     },
     "1075": {
@@ -137,16 +137,16 @@
         41.0
       ],
       "cg_mm": [
-        35.46895,
-        0.00126,
-        60.08151
+        35.46362,
+        -0.02729,
+        59.96399
       ],
-      "gravity_moment_Nmm": 1.88926,
-      "peak_rise_on_rock_mm": 1.43756,
-      "sole_N": 0.62096,
+      "gravity_moment_Nmm": 1.89374,
+      "peak_rise_on_rock_mm": 1.44008,
+      "sole_N": 0.62242,
       "each_journal_N": [
-        0.3293,
-        0.3293
+        0.33003,
+        0.33003
       ]
     },
     "1076": {
@@ -156,16 +156,16 @@
         49.0
       ],
       "cg_mm": [
-        36.31731,
-        0.00126,
-        60.36743
+        36.30961,
+        -0.02729,
+        60.24956
       ],
-      "gravity_moment_Nmm": 2.02097,
-      "peak_rise_on_rock_mm": 1.65024,
-      "sole_N": 0.66501,
+      "gravity_moment_Nmm": 2.02545,
+      "peak_rise_on_rock_mm": 1.65256,
+      "sole_N": 0.66647,
       "each_journal_N": [
-        0.36045,
-        0.36045
+        0.36118,
+        0.36118
       ],
       "no_ledge": "impossible",
       "no_heel": "impossible"
@@ -177,16 +177,16 @@
         67.0
       ],
       "cg_mm": [
-        36.97744,
-        0.00126,
-        59.80012
+        36.96824,
+        -0.02729,
+        59.68485
       ],
-      "gravity_moment_Nmm": 2.12346,
-      "peak_rise_on_rock_mm": 1.85717,
-      "sole_N": 0.69928,
+      "gravity_moment_Nmm": 2.12799,
+      "peak_rise_on_rock_mm": 1.85941,
+      "sole_N": 0.70077,
       "each_journal_N": [
-        0.38469,
-        0.38469
+        0.38543,
+        0.38543
       ]
     },
     "1078": {
@@ -196,16 +196,16 @@
         131.0
       ],
       "cg_mm": [
-        36.92427,
-        0.00126,
-        57.07514
+        36.9157,
+        -0.02729,
+        56.96815
       ],
-      "gravity_moment_Nmm": 2.1152,
-      "peak_rise_on_rock_mm": 1.96379,
-      "sole_N": 0.69652,
+      "gravity_moment_Nmm": 2.11981,
+      "peak_rise_on_rock_mm": 1.96627,
+      "sole_N": 0.69803,
       "each_journal_N": [
-        0.38274,
-        0.38274
+        0.3835,
+        0.3835
       ],
       "no_ledge": "impossible",
       "no_heel": "impossible"
@@ -217,16 +217,16 @@
         131.0
       ],
       "cg_mm": [
-        36.92427,
-        0.00126,
-        57.07514
+        36.9157,
+        -0.02729,
+        56.96815
       ],
-      "gravity_moment_Nmm": 2.1152,
-      "peak_rise_on_rock_mm": 1.96379,
-      "sole_N": 0.69652,
+      "gravity_moment_Nmm": 2.11981,
+      "peak_rise_on_rock_mm": 1.96627,
+      "sole_N": 0.69803,
       "each_journal_N": [
-        0.38274,
-        0.38274
+        0.3835,
+        0.3835
       ]
     },
     "1080": {
@@ -236,16 +236,16 @@
         131.0
       ],
       "cg_mm": [
-        36.92427,
-        0.00126,
-        57.07514
+        36.9157,
+        -0.02729,
+        56.96815
       ],
-      "gravity_moment_Nmm": 2.1152,
-      "peak_rise_on_rock_mm": 1.96379,
-      "sole_N": 0.69652,
+      "gravity_moment_Nmm": 2.11981,
+      "peak_rise_on_rock_mm": 1.96627,
+      "sole_N": 0.69803,
       "each_journal_N": [
-        0.38274,
-        0.38274
+        0.3835,
+        0.3835
       ]
     },
     "1081": {
@@ -255,16 +255,16 @@
         122.0
       ],
       "cg_mm": [
-        36.28991,
-        0.00126,
-        57.87393
+        36.28307,
+        -0.02729,
+        57.76357
       ],
-      "gravity_moment_Nmm": 2.01672,
-      "peak_rise_on_rock_mm": 1.74092,
-      "sole_N": 0.66358,
+      "gravity_moment_Nmm": 2.02132,
+      "peak_rise_on_rock_mm": 1.74357,
+      "sole_N": 0.66509,
       "each_journal_N": [
-        0.35944,
-        0.35944
+        0.3602,
+        0.3602
       ]
     },
     "1082": {
@@ -274,16 +274,16 @@
         122.0
       ],
       "cg_mm": [
-        36.28991,
-        0.00126,
-        57.87393
+        36.28307,
+        -0.02729,
+        57.76357
       ],
-      "gravity_moment_Nmm": 2.01672,
-      "peak_rise_on_rock_mm": 1.74092,
-      "sole_N": 0.66358,
+      "gravity_moment_Nmm": 2.02132,
+      "peak_rise_on_rock_mm": 1.74357,
+      "sole_N": 0.66509,
       "each_journal_N": [
-        0.35944,
-        0.35944
+        0.3602,
+        0.3602
       ]
     },
     "1083": {
@@ -293,16 +293,16 @@
         84.0
       ],
       "cg_mm": [
-        35.39488,
-        0.00126,
-        59.49427
+        35.39045,
+        -0.02729,
+        59.37776
       ],
-      "gravity_moment_Nmm": 1.87776,
-      "peak_rise_on_rock_mm": 1.4381,
-      "sole_N": 0.61711,
+      "gravity_moment_Nmm": 1.88235,
+      "peak_rise_on_rock_mm": 1.44086,
+      "sole_N": 0.61861,
       "each_journal_N": [
-        0.32658,
-        0.32658
+        0.32734,
+        0.32734
       ]
     },
     "1084": {
@@ -312,16 +312,16 @@
         84.0
       ],
       "cg_mm": [
-        35.39488,
-        0.00126,
-        59.49427
+        35.39045,
+        -0.02729,
+        59.37776
       ],
-      "gravity_moment_Nmm": 1.87776,
-      "peak_rise_on_rock_mm": 1.4381,
-      "sole_N": 0.61711,
+      "gravity_moment_Nmm": 1.88235,
+      "peak_rise_on_rock_mm": 1.44086,
+      "sole_N": 0.61861,
       "each_journal_N": [
-        0.32658,
-        0.32658
+        0.32734,
+        0.32734
       ]
     },
     "1085": {
@@ -331,16 +331,16 @@
         84.0
       ],
       "cg_mm": [
-        35.39488,
-        0.00126,
-        59.49427
+        35.39045,
+        -0.02729,
+        59.37776
       ],
-      "gravity_moment_Nmm": 1.87776,
-      "peak_rise_on_rock_mm": 1.4381,
-      "sole_N": 0.61711,
+      "gravity_moment_Nmm": 1.88235,
+      "peak_rise_on_rock_mm": 1.44086,
+      "sole_N": 0.61861,
       "each_journal_N": [
-        0.32658,
-        0.32658
+        0.32734,
+        0.32734
       ]
     },
     "1086": {
@@ -350,16 +350,16 @@
         106.0
       ],
       "cg_mm": [
-        35.73144,
-        0.00126,
-        58.12053
+        35.72624,
+        -0.02729,
+        58.00923
       ],
-      "gravity_moment_Nmm": 1.93001,
-      "peak_rise_on_rock_mm": 1.57556,
-      "sole_N": 0.63458,
+      "gravity_moment_Nmm": 1.93463,
+      "peak_rise_on_rock_mm": 1.57834,
+      "sole_N": 0.6361,
       "each_journal_N": [
-        0.33894,
-        0.33894
+        0.3397,
+        0.3397
       ]
     },
     "as_printed": {
@@ -369,16 +369,16 @@
         32.0
       ],
       "cg_mm": [
-        31.16275,
-        0.00126,
-        57.18478
+        31.17084,
+        -0.02729,
+        57.07254
       ],
-      "gravity_moment_Nmm": 1.22071,
-      "peak_rise_on_rock_mm": 0.58489,
-      "sole_N": 0.39736,
+      "gravity_moment_Nmm": 1.2254,
+      "peak_rise_on_rock_mm": 0.58792,
+      "sole_N": 0.3989,
       "each_journal_N": [
-        0.1712,
-        0.1712
+        0.17198,
+        0.17198
       ]
     },
     "upright_stress": {
@@ -388,16 +388,16 @@
         44.0
       ],
       "cg_mm": [
-        43.26543,
-        0.00126,
-        61.3147
+        43.23873,
+        -0.02729,
+        61.19841
       ],
-      "gravity_moment_Nmm": 3.09968,
-      "peak_rise_on_rock_mm": 3.88846,
-      "sole_N": 1.02578,
+      "gravity_moment_Nmm": 3.10424,
+      "peak_rise_on_rock_mm": 3.88661,
+      "sole_N": 1.02727,
       "each_journal_N": [
-        0.61556,
-        0.61556
+        0.6163,
+        0.6163
       ],
       "no_ledge": "impossible",
       "no_heel": "impossible"
@@ -409,16 +409,16 @@
         132.0
       ],
       "cg_mm": [
-        44.64154,
-        0.00126,
-        59.19308
+        44.61152,
+        -0.02729,
+        59.08289
       ],
-      "gravity_moment_Nmm": 3.31333,
-      "peak_rise_on_rock_mm": 4.52253,
-      "sole_N": 1.09723,
+      "gravity_moment_Nmm": 3.31797,
+      "peak_rise_on_rock_mm": 4.51909,
+      "sole_N": 1.09875,
       "each_journal_N": [
-        0.66608,
-        0.66608
+        0.66685,
+        0.66685
       ],
       "no_ledge": "impossible",
       "no_heel": "impossible"
@@ -426,43 +426,43 @@
   },
   "continuous_bounds": [
     {
-      "x_mm": 26.59602,
+      "x_mm": 26.62226,
       "tail_mass_factor": 1.0,
-      "paw_margin_mm": 12.86348,
-      "sole_N": 0.16024,
+      "paw_margin_mm": 12.82619,
+      "sole_N": 0.16206,
       "each_journal_N": [
-        0.00353,
-        0.00353
+        0.0045,
+        0.0045
       ]
     },
     {
-      "x_mm": 26.59602,
+      "x_mm": 26.62226,
       "tail_mass_factor": 1.05,
-      "paw_margin_mm": 12.48112,
-      "sole_N": 0.16825,
+      "paw_margin_mm": 12.44351,
+      "sole_N": 0.17016,
       "each_journal_N": [
-        0.0037,
-        0.0037
+        0.00473,
+        0.00473
       ]
     },
     {
-      "x_mm": 44.94328,
+      "x_mm": 44.91286,
       "tail_mass_factor": 1.0,
-      "paw_margin_mm": 3.53662,
-      "sole_N": 1.1129,
+      "paw_margin_mm": 3.51681,
+      "sole_N": 1.11444,
       "each_journal_N": [
-        0.67716,
-        0.67716
+        0.67794,
+        0.67794
       ]
     },
     {
-      "x_mm": 44.94328,
+      "x_mm": 44.91286,
       "tail_mass_factor": 1.05,
-      "paw_margin_mm": 2.9272,
-      "sole_N": 1.16855,
+      "paw_margin_mm": 2.90781,
+      "sole_N": 1.17017,
       "each_journal_N": [
-        0.71102,
-        0.71102
+        0.71184,
+        0.71184
       ]
     }
   ]

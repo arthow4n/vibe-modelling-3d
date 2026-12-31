@@ -1,0 +1,19 @@
+{
+  "z_mm": 17.9,
+  "brush_y_mm": -1.9001,
+  "cheek_y_mm": -2.2,
+  "before_x_mm": 36.5628,
+  "after_x_mm": 31.7001,
+  "body": {
+    "cheek_x_mm": 28.7302,
+    "before_mm": 7.8326,
+    "after_mm": 2.9699,
+    "reduction_pct": 62.08
+  },
+  "flick_body": {
+    "cheek_x_mm": 29.3579,
+    "before_mm": 7.2048,
+    "after_mm": 2.3422,
+    "reduction_pct": 67.49
+  }
+}

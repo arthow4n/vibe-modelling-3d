@@ -1,0 +1,75 @@
+{
+  "stock": {
+    "floor": {
+      "start_mm": [
+        15.4,
+        -4.12,
+        7.350000000000001
+      ],
+      "size_mm": [
+        11.62,
+        8.24,
+        2.4
+      ],
+      "missing_mm3": 0
+    },
+    "left": {
+      "start_mm": [
+        19.55,
+        2.121,
+        13.3
+      ],
+      "size_mm": [
+        7.5,
+        3.0,
+        9.0
+      ],
+      "missing_mm3": 0
+    },
+    "right": {
+      "start_mm": [
+        19.55,
+        -5.121,
+        13.3
+      ],
+      "size_mm": [
+        7.5,
+        3.0,
+        9.0
+      ],
+      "missing_mm3": 0
+    }
+  },
+  "chin": {
+    "bands": 204,
+    "auxiliary": 94
+  },
+  "muzzle": {
+    "bands": 94,
+    "auxiliary": 33
+  },
+  "pins": {
+    "bands": 56,
+    "auxiliary": 0
+  },
+  "stops": {
+    "bands": 72,
+    "auxiliary": 0
+  },
+  "including_interface": {
+    "max_flag_mm": 0.92,
+    "xyz_mm": [
+      -54.011,
+      -8.804,
+      22.8
+    ]
+  },
+  "including_tree_base": {
+    "max_flag_mm": 0.595,
+    "xyz_mm": [
+      -15.385,
+      0.123,
+      14.2
+    ]
+  }
+}

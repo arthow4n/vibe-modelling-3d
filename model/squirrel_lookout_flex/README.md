@@ -1,6 +1,13 @@
-# Lookout Flex · A removable brush with three bends
+# Lookout Flex and Flick Flex · One removable brush for two stances
 
-[![Lookout Flex in one finish, tail curled above the shoulders](../../docs/images/lookout-flex/folded.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-flex.html#flick)
+[![Lookout Flex on the left and Flick Flex on the right, at the same scale](../../docs/images/flick-flex/bodies.webp)](notes/brief.md)
+
+**[Lookout Flex](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-flex.html#refit&at=3)** on the left accepts the original Lookout print.
+**[Flick Flex](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-flick-flex.html#refit&at=3)** on the right keeps Flick’s lower stance and turned head. Print its adapted body. The earlier Flick pocket cannot take this tail.
+
+Both use the same four-piece brush. The exposed tongue is now 2.97 mm
+on Lookout and 2.34 mm on Flick Flex at the measured cross section.
+The [before and after views](notes/brief.md#shorter-tongue) show the change.
 
 **[Move the tail](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-flex.html#flick)** · [How to use](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-flex.html#flick&play=use) · [Film beside CAD](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-flex.html#evidence) · [Bend each joint](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-flex.html#bend&bends=19,63,67) · [See the back](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-flex.html#flick&look=back&plain=1)
 
@@ -11,9 +18,9 @@ The slot turns across their flats to keep the tail on. A deliberate
 turn towards the ears lines it up for removal.
 
 **No physical result yet.** The [digital print decision](notes/acceptance.json)
-covers this body and tail. The strongest next test is the **new [tail STEP](tail.step)
+covers both bodies and the shared tail. The strongest next test is the **new [tail STEP](tail.step)
 on an existing Lookout body**. That keeps the full lever for a single
-17.06 g job. A short key alone cannot tell us whether the raised tail
+17.07 g job. A short key alone cannot tell us whether the raised tail
 will stay attached. Keep a hand ready to catch it.
 
 | Raise | Turn the end down | See the body joint |
@@ -25,18 +32,20 @@ will stay attached. Keep a hand ready to catch it.
 Open a STEP link and choose **Download raw file**. Use millimetres, 100%
 scale and the supplied orientations. Keep the four solids in the tail
 file in their original positions as one object. No separate axles,
-springs, glue or other hardware. The Flick body takes a different hook.
+springs, glue or other hardware. The original Flick body takes a different hook.
 
 | Job | File and source | Placement | OrcaSlicer estimate |
 | --- | --- | --- | --- |
-| New brush | [Tail STEP](tail.step) · [Python](tail.py) | Flat side down, automatic trees on, critical regions only | 51 min 52 s · 17.06 g |
+| New brush | [Tail STEP](tail.step) · [Python](tail.py) | Flat side down, automatic trees on, critical regions only | 51 min 55 s · 17.07 g |
 | Body, if needed | [Body STEP](body.step) · [Python](body.py) | Paws down, supports off | 58 min 35 s · 16.03 g |
-| Both | Two separate jobs | Centre each on the plate | 1 h 50 min 27 s · 33.09 g |
+| Crouching body | [Flick Flex STEP](flick_body.step) · [Python](flick_body.py) | Paws down, automatic trees under chest and muzzle | 1 h 03 min 40 s · 18.10 g |
+| Flick Flex pair | Two separate jobs | Centre each on the plate | 1 h 55 min 35 s · 35.17 g |
+| Lookout Flex pair | Two separate jobs | Centre each on the plate | 1 h 50 min 30 s · 33.10 g |
 
 Use **QIDI Q2C · 0.4 mm nozzle · Generic PETG**. High Temp Plate at
 80 °C, nozzle 245 °C for the first layer then 250 °C, flow 0.95.
 Use 0.20 mm layers, two walls, 7% adaptive cubic and automatic brim
-with 5 mm width and 0.10 mm separation. On the tail, use tree supports
+with 5 mm width and 0.10 mm separation. On the crouching body, use automatic trees under the chest and muzzle. Remove them after cooling. On the tail, use tree supports
 with the critical regions option, 30° threshold and 10 mm maximum bridge.
 Check the [support under the key](notes/key.svg) and [clear bearing](notes/bearing.svg)
 in preview. Stop if support fills a bearing or leaves the key in mid-air.
@@ -48,7 +57,9 @@ and the actual print times are untested.
 
 ## Fit and remove
 
-[Play all](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-flex-317f463a6674.html#play=all) · [Inspect step](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-flex-317f463a6674.html#view=seat&sample=15) · [Take off](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-flex.html#remove&at=1) · [Refit](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-flex.html#refit) · [Body alone](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-flex.html#off)
+**Flick Flex** · [Play all](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-flick-flex-3e673411cd69.html#play=all) · [Inspect step](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-flick-flex-3e673411cd69.html#view=seat&sample=15) · [How to use](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-flick-flex.html#flick&play=use) · [Refit](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-flick-flex.html#refit)
+
+**Lookout Flex** · [Play all](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-flex-378b0afe32f4.html#play=all) · [Inspect step](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-flex-378b0afe32f4.html#view=seat&sample=15) · [Take off](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-flex.html#remove&at=1) · [Refit](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-flex.html#refit) · [Body alone](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-lookout-flex.html#off)
 
 1. Cool both prints. Peel the brim from the shallow curved grooves and round ends. Remove the trees and interface under the key. Clear strings from both slot edges and the two sloping ledges. Leave the bearings captive. Gently move one bend at a time.
 2. With the nose to your left, brace the shoulders. Return the three bends to the shape they had on the bed, about **15°, 30°, 32°**. Hold the stem below the first ring. Keep the end clear of the ears.
@@ -73,6 +84,7 @@ fingers out of closing gaps. Carry by the body.
 | Scope | Physical report | What still needs checking |
 | --- | --- | --- |
 | [New tail](tail.step) on the earlier Lookout body | Unknown | Slot fit, removal, cleaning the underside and retention at full height |
+| [Flick Flex body](flick_body.step) with the shared brush | Unknown | Crouch balance, bridges under the chest, pivot fit and full-load retention |
 | [Body](body.step) and [tail](tail.step) together | Unknown | Balance, free movement, repeated use, wear and actual strength |
 
 The owner reported [Lookout](../squirrel_lookout/README.md) printed
