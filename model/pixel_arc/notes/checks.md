@@ -229,6 +229,13 @@ USB still leaves 915.33 mm³ through the bow. At the true first contact,
 centre. A flat face balances on neither. The gauge is a comparison
 envelope. The owner's power bank dimensions are unknown.
 
+The [repeatable check](../../../product_verification/acceptance.md#repeat-the-comparison)
+clips the installed solids to each complete face at 0°. The signed
+support margins at the two flat arch tops are **−24.89 mm** centred
+and **−9.89 mm** towards USB. Even counting the whole rounded shoulders
+up to Y = −23.75 mm leaves both centres unsupported. This is a rigid
+centre load with no magnetic preload. The old Ø56 disc still clears.
+
 ## Whole case
 
 The [reference and uncertainty ranges](../../pixel_11_pro_xl/README.md)

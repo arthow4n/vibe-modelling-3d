@@ -156,3 +156,44 @@ def test_conformance_rejects_local_argument_and_output_overrides(local_code, inv
         "    raise SystemExit(cli(make_plan, ('candidate',)))\n")
     with pytest.raises(AssertionError, match=message):
         assert_common_protocol(entrypoint, invocation, 'argument_error', 1, monkeypatch, capsys)
+
+
+def test_registered_candidates_reach_real_plans_with_required_behaviours(monkeypatch, capsys):
+    """Resolve reviewed products independently of which scripts happen to exist."""
+    from product_verification.acceptance import reviewed
+
+    for path in (ROOT / 'model').glob('*/notes/verification_sources.json'):
+        inventory = json.loads(path.read_text())
+        root = path.parents[1]
+        entry = root / 'verification.py'
+        assert entry in ENTRYPOINTS, f'Missing verification command for {root}'
+        monkeypatch.setattr(sys, 'argv', [str(entry), '--help'])
+        with pytest.raises(SystemExit) as result:
+            runpy.run_path(str(entry), run_name='__main__')
+        assert result.value.code == 0
+        variants = json.loads(capsys.readouterr().out)['available_variants']
+        # Older per-variant snapshots cover a subset of diagnostic commands.
+        assert set(inventory.get('variants', {})) <= set(variants)
+        for records in [inventory['user_requirements'], *inventory.get('variants', {}).values()]:
+            ids = [row['id'] for row in records]
+            assert all(ids) and len(ids) == len(set(ids)), f'Invalid requirement IDs in {path}'
+        if 'candidates' not in inventory:
+            continue
+        assert sorted(variants) == sorted(c['variant'] for c in inventory['candidates'])
+        monkeypatch.syspath_prepend(str(root))
+        make_plan = runpy.run_path(str(entry))['make_plan']
+        for variant in variants:
+            expected, candidate, fixtures = reviewed(root, variant)
+            plan = make_plan(variant)
+            plan.validate()
+            assert (plan.variant, plan.scope) == (variant, expected.scope)
+            pv.protect_recorded_intent(root, plan.requirements)
+            actual = {(q.requirement_id, q.id): q for q in plan.questions}
+            supplied = {t for item in (*plan.checks, *plan.retained) for t in item.targets}
+            for q in expected.questions:
+                key = (q.requirement_id, q.id)
+                assert actual[key].criterion == q.criterion
+                assert (actual[key].mode == 'physical') == (q.mode == 'physical')
+                # Rejected controls intentionally stop at a decisive failure.
+                if '/'.join(key) in fixtures or (q.mode != 'physical' and not candidate.get('declined')):
+                    assert key in supplied, f'{variant}: missing provider for {key}'

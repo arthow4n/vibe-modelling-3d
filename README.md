@@ -93,6 +93,7 @@ above the preview. On a phone, open **…** next to **Blame** and choose
 **No report** means the outcome is unknown. **Unprinted** means the part
 has yet to be made. A trial checks only part of a design.
 
+- [Checked recommendations](product_verification/acceptance.md) name the variant. **Print-ready** means its digital checks support making the linked files. **Product verified** also requires the recorded physical checks. Neither label follows from a successful script run.
 - [Status definitions](.agents/skills/cadquery-3d-design/references/physical-experiments.md#standard-per-object-print-status-record) distinguish trial pieces from complete objects. A CAD fit or a slicer estimate cannot establish a physical fit.
 - The linked `agent_effort.md` files record token categories and timing for specific runs. They supplement the design credits.
 - See [reusable model lessons](.agents/skills/cadquery-3d-design/references/reusable-model-lessons.md) for tested interfaces and transfer limits.

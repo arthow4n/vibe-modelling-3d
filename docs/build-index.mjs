@@ -10,7 +10,7 @@ const repo = 'https://github.com/arthow4n/vibe-modelling-3d/blob/master/'
 // The catalog and the tracked file list must describe the same commit, even
 // when another round of edits is already in the working tree.
 const check = process.argv.includes('--check')
-// Pages checks out docs/ only. Read the shared portable player from the
+// Pages omits the model and CAD tools. Read the shared portable player from the
 // same Git index in a sparse checkout, and from disk in a local build.
 const read = file => check || (file.startsWith('cad_inspection/') && !existsSync(file))
   ? execFileSync('git', ['show', ':'+file], {encoding:'utf8', maxBuffer:32 * 1024 * 1024})
@@ -249,17 +249,67 @@ function review([name,tag,description,pictures]) {
     '<a class="open" href="'+html(target)+'">'+(tour ? 'Play assembly' : 'Open 3D view')+'</a></article>')
 }
 
+// A family can register a replacement under a different model directory.
+// Resolve its owner from staged inventories, never from a saved PASS.
+const registered = new Map()
+const staged = file => execFileSync('git',['show',':'+file],{encoding:'utf8'})
+for (const path of paths) {
+  const owner = path.match(/^model\/([^/]+)\/notes\/verification_sources\.json$/)?.[1]
+  if (!owner) continue
+  for (const candidate of JSON.parse(staged(path)).candidates ?? []) {
+    local('model/'+owner+'/verification.py')
+    local('model/'+candidate.model+'/README.md')
+    const key = candidate.model+'/'+candidate.variant
+    if (registered.has(key)) throw Error('Duplicate print candidate '+key)
+    registered.set(key, {...candidate, owner})
+  }
+}
+
+// Reserve readiness claims for a checked catalog row. Free-form prose still
+// needs review. Trial instructions and reports of earlier prints are distinct.
+const reviewRows = rows(section('### Open 3D reviews from a link'))
+const promotes = text => /(?<!\b(?:not|no) )\b(?:print[ -]?ready|ready[ -](?:to|for)[ -]print(?:ing)?|product verified|(?:approved|recommended) for printing|print (?:the )?(?:full|whole|complete) \w+)\b/i.test(text)
+if (notes.some(note=>promotes(note.text)) || reviewRows.some(row=>promotes(row.join(' '))))
+  throw Error('Put the checked print recommendation in the model status and link to it.')
+function printStatus(slug,name,status,decision,files) {
+  const claim = status.match(/^\*\*(Print-ready|Product verified) · ([\w.-]+)\*\*(?:$| · )/)
+  const adopted = [...registered.values()].some(c => c.model === slug)
+  const opening = adopted ? staged('model/'+slug+'/README.md').split('\n\n').slice(0,2).join(' ') : ''
+  const wording = [name,status,decision,...files,opening].join(' ')
+  if (!claim) {
+    const limited = /^\*\*(Archive|Declined|Rejected|Study only|Trial only|Unverified)\b/.test(status)
+    if (promotes(wording) || (adopted && !limited))
+      throw Error('Unverified print recommendation for '+slug+'. Use a checked status or limit the claim.')
+    return
+  }
+  const [,label,variant] = claim
+  if (label === 'Print-ready' && /(?<!\b(?:not|no) )\bproduct verified\b/i.test(wording))
+    throw Error('Product verified requires physical evidence for '+slug)
+  const candidate = registered.get(slug+'/'+variant)
+  if (!candidate) throw Error('Unregistered print candidate '+slug+'/'+variant)
+  const receipt = local('model/'+slug+'/notes/acceptance.json')
+  const linksOffered = links([status,decision,...files].join(' ')).map(link=>link.url)
+  const jobs = linksOffered.filter(url => /\.step$/i.test(url))
+  const expected = candidate.inputs.filter(f=>f.startsWith('model/'+slug+'/') && /\.step$/i.test(f))
+  if (!linksOffered.includes(receipt) || !jobs.length || jobs.some(job=>!expected.includes(job)) ||
+      expected.some(job=>!jobs.includes(job)))
+    throw Error('Link the checked STEP files and acceptance record for '+slug+'/'+variant)
+  execFileSync('python3',['-m','product_verification.acceptance',candidate.owner,slug,variant,
+    label === 'Print-ready' ? 'print' : 'product'])
+}
+
 const seenModels = new Set()
 function model([name,status,decision,...files]) {
   const slug = links(name)[0].url.split('/')[1]
   if (!/^[a-zA-Z0-9_-]+$/.test(slug) || seenModels.has(slug)) throw Error('Model ID ' + slug)
   seenModels.add(slug)
+  printStatus(slug,name,status,decision,files)
   return '<li id="'+slug+'"><div><h4>'+format(name)+'</h4><p class="result">'+format(status)+
     '</p><p>'+html(decision)+'</p></div><div class="files">'+
     files.map(line=>'<div>'+format(line)+'</div>').join('')+'</div></li>'
 }
 
-rows(section('### Open 3D reviews from a link')).forEach(review)
+reviewRows.forEach(review)
 const bench = notes.filter(n => !n.used).map(n => '<p>'+format(n.text)+'</p>').join('\n')
 const reviews = active.join('\n')
 const archive = additional.join('\n')

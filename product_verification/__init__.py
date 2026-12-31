@@ -1,6 +1,6 @@
 """Small declared-intent reports above existing engineering operations.
 
-No discovery, execution scheduling, identity/cache, geometry or promotion gates.
+Ordinary reports remain diagnostic. Explicit promotion uses acceptance.py.
 """
 from dataclasses import asdict, dataclass
 from contextlib import redirect_stdout
@@ -98,6 +98,7 @@ class Evidence:
     summary: str
     reference: str
     scope: dict[str, str]
+    observations: tuple[dict, ...] = ()  # measured fixture and result, when required
 
 
 @dataclass(frozen=True)
@@ -111,16 +112,30 @@ class CalculationInconclusive(Exception):
     """An attempted calculation cannot answer its declared criterion."""
 
 
-def assertion_check(id, targets, run, reference, scope):
+def assertion_check(id: str, targets: tuple[tuple[str, str], ...],
+                    run: Callable[[], None | dict | list | tuple],
+                    reference: str, scope: dict[str, str]) -> Check:
     """Adapt a consequential existing assertion group, without copying it.
 
     Invalid calculations must raise CalculationInconclusive. Assembly's existing
     require_passed dictionaries preserve failed versus inconclusive status.
+    Legacy groups may also return collections of measurements. A predicate
+    or a native answer needs an explicit adapter, not an ignored return.
     Unexpected programming exceptions are deliberately NOT swallowed.
     """
     def evaluate():
         try:
-            run()
+            if not __debug__:
+                raise RuntimeError(f'{id}: assertions disabled')
+            result = run()
+            if result is not None and type(result) not in (dict, list, tuple):
+                raise TypeError(f'{id}: assertion callback returned {type(result).__name__}. '
+                                'Assert the criterion or return explicit Evidence from a Check')
+            items = result if isinstance(result, (list, tuple)) else (result,)
+            if any(isinstance(item, bool) or isinstance(item, dict)
+                   and 'status' in item and item['status'] not in ('PASS', 'passed')
+                   for item in items):
+                raise TypeError(f'{id}: use a Check for returned verdicts')
             status, message = Status.PASS, 'Existing assertion group passed; see linked criteria/limits'
         except CalculationInconclusive as exc:
             status, message = Status.INCONCLUSIVE, str(exc)
@@ -175,6 +190,9 @@ def protect_user_requirements(previous, current, *, changes=None):
     audit helper, not security against editing Python.
     """
     changes = changes or {}
+    previous, current = tuple(previous), tuple(current)
+    if any(len({r.id for r in rows}) != len(rows) for rows in (previous, current)):
+        raise ValueError('Duplicate requirement IDs in intent comparison')
     now = {r.id: r for r in current}
     for old in previous:
         if not isinstance(old, UserRequirement):
@@ -316,7 +334,8 @@ class Plan:
         return dict(variant=self.variant, scope=self.scope, focused=selected is not None,
                     directives=[asdict(x) for x in self.directives],
                     decisions=[asdict(x) for x in self.decisions],
-                    requirements=rows, evidence=[asdict(e) for e in evidence],
+                    requirements=rows, evidence=[{k: v for k, v in asdict(e).items()
+                        if k != 'observations' or v} for e in evidence],
                     hypotheses=[asdict(x) for x in self.hypotheses])
 
 
@@ -375,41 +394,61 @@ def _check_depth(obj, depth=0, max_depth=50):
             _check_depth(v, depth + 1, max_depth)
 
 
+def report_outcome(report):
+    """Keep the live and published run summaries consistent with their questions."""
+    rows = report['requirements']
+    statuses = {q['status'] for r in rows for q in r['questions'] if q['status']}
+    if not statuses or any(not r['non_applicable'] and not r['questions'] for r in rows):
+        statuses.add('UNKNOWN')
+    if 'FAIL' in statuses:
+        return 'criterion_failed'
+    return 'unresolved_evidence' if statuses & {'UNKNOWN', 'INCONCLUSIVE'} else 'verification_complete'
+
+
 def cli(make_plan, variants, *, argv=None):
     """Mandatory command adapter for object-owned verification.py entry points.
 
-    One JSON envelope on stdout; exit 0 for completed reports or help,
-    exit 1 for command failures. Engineering outcomes remain in the JSON.
+    One JSON envelope on stdout. Completed diagnostics or help exit 0.
+    Command failures and explicit acceptance denials exit 1.
 
     Fatal runner errors remain errors, never synthetic requirement outcomes.
     Python progress/debug prints go to stderr. Variant selection is explicit;
     help lists declared choices without executing their checks.
     """
-    args = argparse.Namespace(variant=None, check=None, help=False)
+    args = argparse.Namespace(variant=None, check=None, help=False, accept=None)
     result = dict(schema_version=1, variant=args.variant, selected_checks=None,
                   exit_reason=None, error=None, report=None, help=None,
                   available_variants=[], available_checks=None)
     stage = 'arguments'
     try:
         variants = tuple(variants)
-        if not variants or any(not isinstance(v,str) or not v for v in variants):
-            raise ValueError('Declared variant names must be nonempty strings')
+        if (not variants or any(not isinstance(v,str) or not v.strip() for v in variants)
+                or len(set(variants)) != len(variants)):
+            raise ValueError('Declared variant names must be unique nonempty strings')
         result['available_variants'] = list(variants)
         parser = _JSONArgumentParser(add_help=False, allow_abbrev=False,
-            usage='%(prog)s --variant VARIANT [--check ID] | --help',
+            usage='%(prog)s --variant VARIANT [--check ID | --accept {print,product}] | --help',
             description='Declared product verification; JSON stdout, no global product score')
         parser.add_argument('--variant', metavar='{' + ','.join(variants) + '}',
                             help='Required candidate variant; listed in available_variants')
         parser.add_argument('--check', action='append', help='Focus a check ID; all requirements remain visible')
+        parser.add_argument('--accept', choices=('print', 'product'),
+                            help='Require a full run against recorded obligations. Denial exits 1.')
         parser.add_argument('-h', '--help', action='store_true', help='Return usage in the JSON help field')
         with redirect_stdout(sys.stderr):
             parser.parse_args(argv, namespace=args)
+            if args.accept:
+                result['acceptance'] = dict(claim=args.accept, decision='DENY', reasons=[])
+                if args.check or args.help:
+                    raise _CLIArgumentError('Acceptance requires a full run without --check or --help')
             plan = None
             if args.variant is not None:
                 if args.variant not in variants:
                     raise _CLIArgumentError(f'Unknown variant {args.variant!r}; choose from {variants}')
                 stage = 'planning'
                 plan = make_plan(args.variant)
+                if isinstance(plan, Plan) and plan.variant != args.variant:
+                    raise ValueError(f'Factory returned {plan.variant!r} for {args.variant!r}')
                 checks = [c.id for c in plan.checks]
                 if any(not isinstance(id,str) or not id for id in checks):
                     raise ValueError('Declared check IDs must be nonempty strings')
@@ -427,14 +466,19 @@ def cli(make_plan, variants, *, argv=None):
                 if unknown:
                     raise _CLIArgumentError(f'Unknown check IDs {sorted(unknown)}; choose from available_checks')
                 stage = 'verification'
-                report = plan.evaluate(args.check)
-                statuses = {q['status'] for r in report['requirements'] for q in r['questions'] if q['status']}
-                if any(not r['non_applicable'] and not r['questions'] for r in report['requirements']):
-                    statuses.add('UNKNOWN')
+                if args.accept:
+                    from inspect import getfile
+                    from product_verification.acceptance import assess
+                    root = Path(getfile(make_plan)).resolve().parent
+                    report, reasons = assess(root, plan, variant=args.variant, claim=args.accept)
+                    result['acceptance'].update(decision='DENY' if reasons else 'PASS', reasons=reasons)
+                else:
+                    report = plan.evaluate(args.check)
+                result['exit_reason'] = report_outcome(report)
                 result['report'] = report
-                result['exit_reason'] = ('criterion_failed' if 'FAIL' in statuses else
-                    'unresolved_evidence' if statuses & {'UNKNOWN', 'INCONCLUSIVE'} else 'verification_complete')
     except (Exception, KeyboardInterrupt, SystemExit) as exc:
+        if args.accept:
+            result['acceptance'] = dict(claim=args.accept, decision='DENY', reasons=[str(exc)])
         result['exit_reason'] = ('argument_error' if isinstance(exc, _CLIArgumentError) else
                                 'interrupted' if isinstance(exc, KeyboardInterrupt) else 'execution_error')
         result['error'] = dict(type=type(exc).__name__, message=str(exc), stage=stage)
@@ -448,8 +492,12 @@ def cli(make_plan, variants, *, argv=None):
         # An invalid report cannot be represented as trustworthy JSON evidence.
         result.update(exit_reason='report_error', report=None,
                       error=dict(type=type(exc).__name__, message=str(exc), stage='serialization'))
+        if args.accept:
+            result['acceptance'] = dict(claim=args.accept, decision='DENY', reasons=[str(exc)])
         encoded = json.dumps(result, indent=2, allow_nan=False)+'\n'
     print(encoded, end='')
+    if args.accept:
+        return int(result['acceptance']['decision'] != 'PASS')
     # A completed, serializable report is command success, regardless of its
     # engineering outcomes. Inspect the JSON for product evidence and coverage.
     return 0 if result['exit_reason'] in ('verification_complete', 'criterion_failed',
@@ -470,6 +518,11 @@ def recorded_design_scope(root, inventory='notes/verification_sources.json'):
     return 'migration-reviewed' if matches else 'modified-or-missing-source'
 
 
+def recorded_requirements(record):
+    return tuple(UserRequirement(x['id'], x['text'], UserSource(**x['source']),
+        tuple(x['acceptance_criteria'])) for x in record['user_requirements'])
+
+
 def protect_recorded_intent(root, current, *, changes=None):
     """Compare the product's reviewed user-intent snapshot before any run.
 
@@ -477,6 +530,4 @@ def protect_recorded_intent(root, current, *, changes=None):
     user supersession is explicit UserSource in changes; retain the old record.
     """
     record = json.loads((root/'notes/verification_sources.json').read_text())
-    previous = tuple(UserRequirement(x['id'], x['text'], UserSource(**x['source']),
-        tuple(x['acceptance_criteria'])) for x in record['user_requirements'])
-    protect_user_requirements(previous,current,changes=changes)
+    protect_user_requirements(recorded_requirements(record), current, changes=changes)

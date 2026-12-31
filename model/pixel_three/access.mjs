@@ -8,6 +8,14 @@ import {crown,gauges,inside,land,seats,standoff,support} from '../../docs/object
 
 const mm=x=>+x.toFixed(2)
 
+// Hand the same comparison faces to the archived Arc check. Test the
+// working footprint at the corners and just outside, irrespective of label.
+const banks = gauges.filter(g => {
+  const at = (u,v) => inside(g,[(g.x??0)+u,g.y+v])
+  return [-32.5,32.5].every(u=>[-50,50].every(v=>at(u,v))) &&
+    !at(32.51,0) && !at(0,50.01)
+}).map(g=>[g.x??0,g.y])
+
 // Same integration as the broad plate. Clip the signed prisms at the
 // normal back and count the rotating hardware plus any fixed inserts.
 function above({points,faces},floor){
@@ -151,10 +159,16 @@ function sight(kit){
     for(const lens of Object.values(lenses))assert(frame(kit.fixed[k],{...lens,z:2.5}).top===1)
   }
 }
-for(const type of selected.length?selected:types){
-  const kit=designs[type]
-  bulk(kit)
-  bearing(kit)
-  uneven(kit)
-  sight(kit)
+if(selected.length===1 && selected[0]==='--bank-faces'){
+  console.log(JSON.stringify(banks))
+}else{
+  for(const y of [0,-15])
+    assert(banks.some(([u,v])=>u===0 && v===y),'Missing full 65 × 100 face at y='+y)
+  for(const type of selected.length?selected:types){
+    const kit=designs[type]
+    bulk(kit)
+    bearing(kit)
+    uneven(kit)
+    sight(kit)
+  }
 }

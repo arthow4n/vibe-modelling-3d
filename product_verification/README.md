@@ -3,13 +3,14 @@
 This small reporting layer preserves declared intent across variant iteration.
 It consumes object-owned callables, `assembly_geometry` answers, existing
 analytical/physical-question records and explicitly scoped user observations.
-It has no geometry, scheduler, result cache, solver, automatic check discovery,
-Markdown parser, promotion gate or overall product score.
+It has no geometry, scheduler, result cache, solver, automatic check discovery
+or overall product score. Use [acceptance](acceptance.md) for a specific
+print or product claim.
 
 ## Read a result or add a consumer
 
-This layer answers “which declared obligations have evidence for this variant?”
-It does not answer “is this product ready?” A trustworthy report may contain CAD
+The diagnostic report answers “which declared obligations have evidence
+for this variant?” A trustworthy report may contain CAD
 PASS alongside physical FAIL and UNKNOWN, plus a user directive stopping work.
 Successful command execution does not override those distinctions.
 
@@ -78,8 +79,8 @@ From the repository root:
 ./execute.py model/sunglasses_case/verification.py --variant replacement-fixture > /tmp/case-verification.json
 ```
 
-The verification CLI has only required `--variant`, optional repeatable `--check`
-for focused iteration, and `--help`. There is no implicit variant selection and
+During iteration use `--variant`, optional repeatable `--check` for focused
+work, and `--help`. There is no implicit variant selection and
 no output/format flags. Generic help returns `available_variants`; variant help
 also returns the plan's declared `available_checks` without running them. Use those
 names, rather than guessing arguments. Omitted checks remain visibly UNKNOWN.
@@ -98,9 +99,10 @@ produces `report_error` with a null report. Direct Python APIs still raise progr
 errors; translation happens only at the CLI boundary. Interpreter startup failure
 or external termination before that boundary cannot produce a CLI receipt.
 
-Shell codes are **0** or **1** only. Read `exit_reason` and the per-question results
-to distinguish engineering outcomes. Exit 0 means verification produced a valid
-report or help; exit 1 means the command failed, not that the product failed:
+Shell codes are **0** or **1** only. The table covers ordinary diagnostics.
+Read `exit_reason` and the per-question results to distinguish engineering
+outcomes. [`--accept print` or `--accept product`](acceptance.md) adds an
+`acceptance` decision and exits 1 on denial, even for a completed run.
 
 | `exit_reason` | Meaning |
 | --- | --- |
@@ -173,8 +175,11 @@ INCONCLUSIVE, UNKNOWN, PASS. All sources remain visible, including contradictory
 ones. This is a conservative question summary, not a product score. Different
 questions keep different answers; digital PASS never overwrites physical FAIL.
 
-`assertion_check()` adapts existing consequential assertion groups. Ordinary
-criterion assertions produce FAIL; `CalculationInconclusive` and native
+`assertion_check()` adapts existing consequential assertion groups. Raise
+an assertion on failure. Returning `False`, `True` or a scalar is a checker
+error. A successful group may return nothing or its existing measurement
+dictionary, list or tuple. Use `Check` and typed `Evidence` for a predicate.
+Ordinary criterion assertions produce FAIL. `CalculationInconclusive` and native
 `require_passed()` inconclusive dictionaries produce INCONCLUSIVE. Independent
 checks continue. A group must answer one composite obligation, or only targets with the
 same conclusion. For independent obligations, compose adapters returning separate
