@@ -3,7 +3,7 @@ import {readFileSync, writeFileSync} from "node:fs"
 import {reach} from "../../docs/objects/myoarm.mjs"
 import {add, apply, rotate} from "../../docs/objects/myohand.mjs"
 import {forearm} from "../../docs/objects/palm.mjs"
-import {stock, subtract, checkSolid} from "../../docs/objects/solids.mjs"
+import {stock, subtract, checkSolid, unpack} from "../../docs/objects/solids.mjs"
 import {witness} from "../../examples/fit/action.mjs"
 import {inspectPose} from "../../examples/fit/scene.mjs"
 import {selfClear, inspectSurface} from "../../examples/fit/hand-clearance.mjs"
@@ -76,7 +76,48 @@ function pressure(src,i){
   ]
 }
 
-const ringOrigin=[0,-34,0], axis=[0,13.4,3.2]
+function withdraw(src,i){
+  const [x0,x1,y0,y1]=src.lane
+  const shell=stock()
+  shell.block(-40.5,40.5,-83.5,83.5,-10,7)
+  shell.block(x0,x1,y0,y1,.7,7,false)
+  const section=[]
+  for(let k=0;k<72;k++)section.push([15.8+1.8*Math.cos(angle(5*k)),1.8*Math.sin(angle(5*k))])
+  return [
+    {name:"back",color:"#8cafa7",mesh:shell.finish()},
+    {name:"loop",color:"#de8749",mesh:map(sweep(section),p=>add(p,src.motion[i].eye))}
+  ]
+}
+
+function threshold(src,i){
+  const {parts,angle}=src.motion[i]
+  const shell=stock(), frame=stock()
+  for (const rect of parts.slice(0,-1))shell.block(...rect)
+  for (const rect of src.frame)frame.block(...rect)
+  const lift=v=>add(src.centre,turn(z(src.yaw),turn(x(angle),v)))
+  return [
+    {name:"back",color:"#8cafa7",mesh:shell.finish()},
+    {name:"floor",color:"#dbb960",mesh:block(parts.at(-1))},
+    {name:"loop",color:"#de8749",mesh:map(frame.finish(),lift)}
+  ]
+}
+
+function reference(src,i){
+  const c=src.control,R=c.radius,r=c.tube, section=[]
+  for(let k=0;k<72;k++)section.push([R+r*Math.cos(angle(5*k)),r*Math.sin(angle(5*k))])
+  function locate(p){return add(c.pivot,turn(z(src.yaw),turn(x(-src.fold[i]),add(p,[0,-R,0]))))}
+  return [
+    {name:"phone",color:"#315064",mesh:block(c.body)},
+    {name:"base",color:"#454954",mesh:block(c.mount)},
+    {name:"hinge",color:"#8494ab",mesh:block(c.hinge)},
+    {name:"loop",color:"#d5a25e",mesh:map(sweep(section),locate)}
+  ]
+}
+
+const fitted=process.argv.includes("--fitted")?
+  JSON.parse(readFileSync(new URL("../../docs/objects/pixel-harbour.json",import.meta.url))):null
+const ringOrigin=[0,fitted?.bearing??-34,0]
+const axis=fitted?subtract(fitted.pivot,ringOrigin):[0,13.4,3.2]
 function pose(src,i,base){
   const right=reach("r",src.poses[i],[0,0,0]),left=reach("l",src.left,[0,0,0])
   const hand={name:"middle finger hand",color:"#c78967",mesh:forearm(right,"elbow")}
@@ -87,38 +128,68 @@ function pose(src,i,base){
   // basis is stored as rows. Position in room via its transpose.
   const columns=src.basis[0].map((_,j)=>src.basis.map(row=>row[j]))
   const world=v=>add(p,apply(columns,apply(z(src.diagonal),v)))
-  const objects=base.map(part=>({...part,mesh:map(part.mesh,v=>world(part.name==='loop'&&!src.centre?swing(v):v))}))
+  const objects=base.map(part=>({...part,mesh:map(part.mesh,v=>world(part.name==='loop'&&!src.centre&&!src.control?swing(v):v))}))
   const cloth=[{name:"leg",color:"#394654",mesh:block([-120,115,-120,160,-120,-13])}]
   cloth.push({name:"pocket",color:"#627184",mesh:block([-72,72,-60,105,54,56])})
   for(const item of cloth)item.mesh=map(item.mesh,v=>add(src.start,apply(columns,v)))
-  const parts=[...objects,...cloth,hand,other]
+  const parts=[...objects,...(src.room==="open"?[]:cloth),hand,other]
   return {parts,hands:{[hand.name]:right,[other.name]:left},world,hand,objects}
 }
 const round=v=>Math.round(v*100)/100
-function check(scene,i){
+function check(scene,i,src){
   const {parts,hands,hand,objects}=scene
   let problem
   try {inspectPose("sample "+i,parts,hands,.04)} catch(e){problem=e.message}
   const right=hands[hand.name]
-  for(const name of (objects.length===4?["floor","loop"]:["loop"])){
+  const measurements={}
+  for(const name of (objects.some(o=>o.name==="floor")?["floor","loop"]:["loop"])){
   const target=inspectSurface(objects.find(p=>p.name===name).mesh)
   const all=right.shapes.map(s=>[s.name,round(target.bound(s,10))]).sort((a,b)=>a[1]-b[1])
   const hit=witness(right,hand.mesh,"middle",target,14)
   const gap=hit?[hit.gap,hit.palmar,hit.alignment].map(round):null
+  measurements[name]={gap,nearest:all[0],middle:all.find(([n])=>n.startsWith("distph3_"))}
+  if((fitted||src.control)&&hit){
+    const local=v=>turn(z(-src.diagonal),
+      src.basis[0].map((_,j)=>src.basis.reduce((s,row,k)=>s+row[j]*v[k],0)))
+    const n=turn(z(-src.yaw),local(hit.into))
+    const point=local(subtract(hit.v,src.origins?.[i]??src.start))
+    const pivot=fitted?add(ringOrigin,turn(z(src.yaw),axis)):src.control.pivot
+    const p=turn(z(-src.yaw),subtract(point,pivot))
+    // Component of p cross n along the opening (-X) axis. No pad traction.
+    measurements[name].normal=n.map(round)
+    measurements[name].openingArm=round(p[2]*n[1]-p[1]*n[2])
+  }
+  if(src.lane&&hit){
+    const n=src.basis[0].map((_,j)=>src.basis.reduce((s,row,k)=>s+row[j]*hit.into[k],0))
+    const [x,y,z0]=turn(z(-src.diagonal),n)
+    const s=src.motion[i].slope, drive=(-y+s*z0)/Math.hypot(s,1)
+    const reaction=Math.sqrt(Math.max(0,1-drive*drive))
+    measurements[name].normal=[x,y,z0].map(round)
+    measurements[name].drive=[0,.15,.3,.45].map(mu=>round(drive-mu*reaction))
+    console.log("actual into", measurements[name].normal,"guide margin mu 0/.15/.3/.45",
+      measurements[name].drive)
+  }
   console.log("sample",i,name,"self",round(Math.min(...selfClear(right))),"capsule",all[0],"skin gap, palmar, alignment",gap,"scene",problem??"clear")
   }
+  return {sample:i,problem:problem??null,measurements}
 }
 
 const [source,location] = process.argv.slice(2)
 const data=JSON.parse(readFileSync(source))
-const kit=rough()
+const kit=fitted?Object.entries(unpack(fitted.meshes)).map(([name,mesh])=>({
+  name,mesh,color:fitted.colors[name]})):rough()
+const observations=[]
 for(let i=0;i<data.poses.length;i++){
-  const scene=pose(data,i,data.centre?pressure(data,i):kit)
-  check(scene,i)
-  if(location)for(const [id,eye,span] of [["far",[1,.3,.3],780],["front",[1,.35,.08],260],["side",[.27,-1,.15],185],["palm",[-.4,1,-.2],175]]){
+  const scene=pose(data,i,data.control?reference(data,i):data.frame?threshold(data,i):data.lane?withdraw(data,i):data.centre?pressure(data,i):kit)
+  observations.push(check(scene,i,data))
+  if(location&&!location.startsWith("--"))for(const [id,eye,span] of [["far",[1,.3,.3],780],["front",[1,.35,.08],260],["side",[.27,-1,.15],185],["palm",[-.4,1,-.2],175]]){
     const target=id==="far"?[0,0,-410]:scene.world([0,data.centre?.[1]??-34,11])
     const selected=id==="far"?scene.parts:scene.parts.filter(p=>p.name!=="pocket"&&(id==="front"||p.name!=="leg"))
     const image=snapshot(selected,{eye,target,span,width:520,height:450})
     writeFileSync(location+"/"+id+i+".rgba",Buffer.from(image.rgba,"base64"))
   }
+}
+if(process.argv.includes("--log")){
+  const to=process.argv[process.argv.indexOf("--log")+1]
+  writeFileSync(to,JSON.stringify({input:data,observations},null,2)+"\n")
 }

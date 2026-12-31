@@ -82,7 +82,7 @@ def distal(arm, xyz, R):
     return middle+8*along, normal/np.linalg.norm(normal), along
 
 
-def fit(arm, guess, origin, basis, target, toward, approach, target_lateral, *, mode, check=None):
+def fit(arm, guess, origin, basis, target, toward, approach, target_lateral, *, mode, check=None, natural=False):
     """Optimise position, orientation and wrist approach within native limits."""
     prior=Coordination()
     scale=np.array([.8,.4,.65,.6,.7,.3,.45]+[.35]*20)
@@ -106,13 +106,15 @@ def fit(arm, guess, origin, basis, target, toward, approach, target_lateral, *, 
     # Only the shoulder, wrist and middle finger affect the target.
     # Retain exact sparse obstacle derivatives for the full hand.
     bounds=arm.bounds.T.copy()
-    bounds[0,0]=max(bounds[0,0],-1.6)
-    bounds[:,6]=[-.34,.40]
-    bounds[:,12]=[.045,.14]
-    bounds[:,16]=[-.05,.03]
-    bounds[:,20]=[-.075,-.02]
-    bounds[:,24]=[-.14,-.07]
-    bounds[:,5]=[-.15,.36]
+    if not natural:
+        # Original narrow posture search, preserved for direct comparison.
+        bounds[0,0]=max(bounds[0,0],-1.6)
+        bounds[:,6]=[-.34,.40]
+        bounds[:,12]=[.045,.14]
+        bounds[:,16]=[-.05,.03]
+        bounds[:,20]=[-.075,-.02]
+        bounds[:,24]=[-.14,-.07]
+        bounds[:,5]=[-.15,.36]
     def residual(q):
         e,x,R=main(q)
         if check is None:return e

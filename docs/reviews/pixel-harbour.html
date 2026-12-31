@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; media-src blob:; img-src 'self' data:">
+<link rel="icon" href="../workshop.svg">
+<title>Harbour · Rejected folding grip for Pixel 11 Pro XL</title>
+<meta name="description" content="Inspect an unprinted case. Compare full accessories on level and uneven supports, examine a failed pickup and see why this design was rejected.">
+<link rel="stylesheet" href="../objects/product.css">
+<link rel="stylesheet" href="../objects/use.css">
+<script type="module" src="../objects/pixel-harbour-ui.mjs"></script>
+<style>
+:root{--accent:#116561;--ink:#172e35;--sub:#40565a;--panel:#edf2ee;--warm:#a2364c}
+header{padding-block:15px}
+.intro h1{margin-block:5px 12px}
+.guide nav{margin:12px 0}
+#ticks,.actions{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#ticks button{padding:7px;min-height:37px;flex:auto}
+.actions{justify-content:space-between;margin:9px 0}
+.actions label{font-size:.92em;cursor:pointer}
+#examples strong{color:var(--accent)}
+.guide-links{gap:10px 18px;font-size:.95rem;margin:12px 0}
+#examples{margin-block:42px}
+#examples .sequence{margin:18px 0}
+#examples figure img{width:100%;display:block;aspect-ratio:auto}
+#examples figcaption{padding:12px 16px 18px;text-align:left;font-weight:450}
+#print{margin-bottom:36px}
+#print p,#examples p{margin-block:10px;max-width:76ch}
+#jobs{display:flex;flex-wrap:wrap;gap:8px;margin-block:16px}
+#jobs a{color:white;background:var(--accent);border-radius:8px;padding:10px 14px;font-weight:625}
+#jobs a:hover{background:#274c53}
+@media(max-width:850px){
+  .guide nav{margin-block:0 10px}
+  .guide nav a{min-height:40px}
+  .intro h1{font-size:2rem}
+  .status{font-size:.73rem}
+  .intro p{font-size:.95rem;margin-bottom:12px}
+  #useTools{margin:0 0 9px}
+}
+@media(max-width:620px){
+  #examples .sequence{grid-template-columns:1fr;gap:12px}
+  #examples figure{display:grid;grid-template-columns:45% 1fr;align-items:center}
+  #examples figcaption{padding:12px;font-size:.9rem;overflow-wrap:anywhere}
+}
+@media(min-width:851px) and (max-width:1220px){
+  #useTools{margin-top:14px}
+}
+@media(max-width:470px),(min-width:851px) and (max-width:1220px){
+  #useTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #useTools #reviewVideo{margin-left:0}
+}
+@media(max-width:370px){
+  header{font-size:.8rem;gap:4px;padding-block:10px}
+  header a{white-space:nowrap}
+  .status{font-size:.68rem;letter-spacing:0;padding:4px 6px;text-align:center;text-wrap:balance}
+  .guide nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+.guide nav a{padding-inline:7px;line-height:1.2}
+#contact{display:flex;align-items:center;gap:12px;padding:12px 15px;background:#edf3ef;border-radius:14px}
+#contact svg{flex:none;width:87px;height:168px}
+#contact p{font-size:.89rem;line-height:1.36;margin:6px 0}
+#balance{display:block;color:var(--accent);font-size:1.25rem;font-weight:700}
+#balance.blocked{color:var(--warm)}
+#choose{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:10px auto 15px}
+#choose label{font-size:.8rem;color:var(--sub);grid-column:span 2;display:block}
+#choose label:nth-child(-n+2){grid-column:span 3}
+#choose select{display:block;width:100%;margin-top:3px;font:inherit;font-size:.92rem;color:var(--ink);border:1px solid #b0bfbc;border-radius:8px;padding:8px;background:white}
+#choose select:disabled{color:#879396}
+#cue{font-size:.95rem;margin:10px 0}
+#section,#bench{border-radius:16px;background:#edf3ef;padding:14px 18px}
+#section svg,#testRig{display:block;width:100%;margin:auto}
+#section p,#reading{font-size:.94rem}
+#bench{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;align-items:center;margin-bottom:36px}
+#bench select{width:100%;margin:12px 0;font:inherit;color:inherit;background:white;border-radius:8px;border:1px solid #8da49e;padding:9px}
+#bench h2{line-height:1.16}
+#bench a{display:inline-block;margin-top:12px}
+#bench input{display:block;width:100%}
+#testRig{max-width:510px}
+#examples .sequence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#examples figure{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#examples img{display:block;width:100%}
+@media(max-width:750px){
+  #bench,#examples .sequence{grid-template-columns:1fr}
+  #examples figure{display:grid;grid-template-columns:42% 1fr;align-items:center}
+  #examples figcaption{font-size:.89rem;padding:10px}
+  #contact{padding:9px}
+  #choose select{padding-inline:4px}
+  .guide nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+</head>
+<body data-model="harbour">
+<header>
+  <a href="../#pixel_harbour">← Workshop</a>
+  <span class="status">Rejected · Do not print</span>
+  <a href="#print">STEP files</a>
+</header>
+<main>
+<section class="product" aria-label="Inspect the Harbour ring and case">
+  <div class="intro">
+    <small>Pixel 11 Pro XL · Fold-flat grip</small>
+    <h1 id="sceneName">Harbour</h1>
+    <p id="intro">An uneven back can rock under a small disc. Skip printing.</p>
+  </div>
+  <div class="stage">
+    <div class="scene">
+      <canvas hidden tabindex="0" aria-label="Turn the model with the arrow keys or by dragging."></canvas>
+      <img id="poster" alt="A complete bank on the case with its ring attached" src="../images/harbour/bank.webp">
+      <div id="pin" hidden></div>
+      <div class="tools" id="tools" hidden>
+        <button id="minus" aria-label="Zoom out">−</button>
+        <button id="plus" aria-label="Zoom in">+</button>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+    <div class="under">
+      <span id="hint">Harbour · Rejected study</span>
+      <button id="share" hidden>Copy for chat</button>
+    </div>
+    <p id="message" role="status"></p>
+    <input hidden id="manual" readonly aria-label="View link for chat">
+  </div>
+  <div class="guide">
+
+    <div id="useTools">
+      <a data-assembly href="pixel-harbour-f8dffb0ca127.html#play=all">Play all · Assembly</a>
+      <a href="pixel-harbour-f8dffb0ca127.html#view=rim&amp;sample=16">Inspect step · Rim collision</a>
+    </div>
+    <nav aria-label="Inspect the case" hidden>
+      <a href="#bank">Flat faces</a><a href="#seat">Lower bank</a><a href="#rock">Uneven print</a>
+      <a href="#lift">Open grip</a><a href="#room">Finger room</a><a href="#turn">Swivel</a><a href="#close">Fold</a>
+    </nav>
+    <div id="controls" hidden>
+      <label for="move"><span id="action">Swivel</span><output id="position" for="move"></output></label>
+      <input type="range" id="move" min="0" max="360" step="1" value="0">
+      <div id="ticks"></div>
+      <div class="actions">
+        <button id="detail" aria-pressed="false">Sight along face</button>
+        <button id="above" aria-pressed="false">Lift gauge</button>
+        <label><input type="checkbox" id="colour"> One colour</label>
+      </div>
+      <div id="choose" hidden>
+        <label>Flat face, mm<select id="size">
+          <option value="65">65 × 100</option><option value="60">60 × 95</option><option value="70">70 × 110</option>
+          <option value="40">Ø40 disc</option><option value="56">Ø56 disc</option></select></label>
+        <label>Reference centre<select id="base"><option value="0">Case centre</option><option value="-15">15 mm to USB</option></select></label>
+        <label>Across, mm<select id="x"><option value="0">0</option><option value="-5">−5</option><option value="5">+5</option></select></label>
+        <label>Along, mm<select id="y"><option value="0">0</option><option value="-5">−5 USB</option><option value="5">+5 top</option></select></label>
+        <label>Bank angle<select id="skew"><option value="0">0°</option><option value="-5">−5°</option><option value="5">+5°</option></select></label>
+      </div>
+      <p id="cue"></p>
+      <div id="contact">
+        <svg id="map" role="img" aria-label="Top view of the footprint, sampled contacts, support span and load disc" viewBox="-45 -86 90 172"></svg>
+        <div><strong id="what"></strong><output id="balance"></output><p id="explain"></p></div>
+      </div>
+      <div id="section" hidden>
+        <strong id="tiltNote"></strong>
+        <svg viewBox="0 0 310 147" role="img" aria-label="The disc rocks about the middle ridge">
+          <path fill="#597987" d="M25 121L155 69 285 121V129H25Z"/>
+          <path id="tilted" stroke="#b74e59" stroke-width="4" fill="none"/>
+          <path id="load" fill="#613547" d="M-2-34H2V-16H6L0-6 -6-16H-2Z"/>
+          <text x="25" y="144" font-size="12">USB</text>
+          <text x="285" y="144" font-size="12" text-anchor="end">Camera</text>
+        </svg>
+        <p>Height ×40 in this section only. The far side of the disc lifts 0.40 mm. The three-dimensional view uses the true scale.</p>
+      </div>
+    </div>
+    <div class="guide-links">
+      <a href="#bench">Other mechanisms</a><a href="#examples">Hand tests</a>
+      <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/codex/pixel-ground-up-redesign-20261231/model/pixel_harbour/README.md">Design record</a>
+    </div>
+    <p class="note"><strong>Rejected study.</strong> The plug collides and the rim slice has unsupported starts. Hand and cloth are omitted from playback. No pickup or print is approved.</p>
+  </div>
+</section>
+<section id="bench" aria-label="Compare the rejected approaches">
+  <div>
+    <small>Mechanism studies · Before detailed parts</small>
+    <h2>Where does the force come from?</h2>
+    <label for="principle">Inspect a proposed motion</label>
+    <select id="principle">
+      <option value="edge">Push from beyond USB</option>
+      <option value="slide">Pull a rising eye</option>
+      <option value="floor">Lower the centre</option>
+      <option value="gate">Press ahead of the arch</option>
+      <option value="return">Turn the arch around</option>
+    </select>
+    <label for="phase">Imposed travel <output id="stage"></output></label>
+    <input id="phase" type="range" min="0" max="6" step="1" value="0">
+    <p id="reading" aria-live="polite"></p>
+    <a id="study" href="https://github.com/arthow4n/vibe-modelling-3d/blob/codex/pixel-ground-up-redesign-20261231/model/pixel_harbour/notes/loads.md">Read the experiment</a>
+  </div>
+  <div>
+    <svg id="testRig" viewBox="0 -12 360 230" role="img" aria-label="Cross section of the selected mechanism from USB to the camera"></svg>
+    <p>USB is on the left. Orange sections cut through the grip. Dashes connect them across the opening. The arrow shows the proposed push. Gold is the moving floor. No force is credited across a gap.</p>
+  </div>
+</section>
+<section id="examples">
+  <h2>Can the test recognise a real pickup?</h2>
+  <p>A commercial grip works in use. These size comparisons use published dimensions and approximate shapes. The pocket wall is hidden in the close views. None of the frames demonstrates a loaded pull.</p>
+  <div class="sequence">
+    <figure><img loading="lazy" src="../images/harbour/controls-sweep0pocket-side0.webp" alt="Middle finger reaching down at a folded external ring"><figcaption><strong>Folded control.</strong> The pad gets close, but its estimated push would close this ring.</figcaption></figure>
+    <figure><img loading="lazy" src="../images/harbour/newctl-advance-palm19.webp" alt="Middle finger threaded through an already open ring"><figcaption><strong>Already open.</strong> A different reach lets the middle finger pass through a 25 mm opening.</figcaption></figure>
+    <figure><img loading="lazy" src="../images/harbour/newctl-shift-palm19.webp" alt="The shifted phone cuts into the hand"><figcaption><strong>Broken control.</strong> Moving the phone 12 mm sideways makes the same hand intersect the model.</figcaption></figure>
+  </div>
+  <p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/codex/pixel-ground-up-redesign-20261231/model/pixel_harbour/notes/control.md">See the control, the footage and the limits of the test</a></p>
+  <h2>Try the same hand on Harbour</h2>
+  <div class="sequence">
+    <figure><img loading="lazy" src="../images/harbour/f3-front0.webp" alt="Straight reach from the USB end"><figcaption><strong>Straight sweep.</strong> The rigid fingertip goes through the loop by 0.45 mm. The visible pad stays 1.88 mm away.</figcaption></figure>
+    <figure><img loading="lazy" src="../images/harbour/f4-side0.webp" alt="A steep hook above the folded grip"><figcaption><strong>Steep hook.</strong> The skin misses by 3.62 mm. The next pose crosses the pocket wall.</figcaption></figure>
+    <figure><img loading="lazy" src="../images/harbour/f5-front2.webp" alt="Diagonal reach with nearby fingers over the rim"><figcaption><strong>Diagonal.</strong> The arm reaches the fabric while this forced motion opens the ring to 30°.</figcaption></figure>
+  </div>
+  <p>These attempts failed. Opening a folded commercial control also remains unresolved. The hand results cannot rule out every real pickup. <a href="#lift&amp;at=30&amp;detail=1">Inspect the grip at 30°</a>.</p>
+</section>
+<section id="print">
+  <h2>Skip both prints</h2>
+  <p>The fitted phone traps the bearing floor. The rigid installation path intersects the rim. A 14 × 8 mm plug hits the rigid back when shifted. Tilting on the crest independently rules out release.</p>
+  <p>QIDI Q2C · 0.4 mm nozzle · OrcaSlicer estimates from the matching meshes. The two STEP files preserve the rejected study.</p>
+  <div id="jobs">
+    <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/codex/pixel-ground-up-redesign-20261231/model/pixel_harbour/rigid.step">PETG · 36.14 g · 1 h 9 min</a>
+    <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/codex/pixel-ground-up-redesign-20261231/model/pixel_harbour/soft.step">TPU 95A · 18.25 g · 1 h 57 min</a>
+  </div>
+  <p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/codex/pixel-ground-up-redesign-20261231/model/pixel_harbour/notes/checks.md">See the measurements and release decision</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/codex/pixel-ground-up-redesign-20261231/model/pixel_harbour/notes/research.md">Real hardware and engineering sources</a></p>
+</section>
+</main>
+<footer><a href="../">← Workshop</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/codex/pixel-ground-up-redesign-20261231/model/pixel_harbour/README.md#credits">Credits</a></footer>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 [Case and decision](../README.md) · [Real examples behind the comparison](research.md)
 
-**Rejected.** Both forced hand paths failed. [The second search](second-search.md) reopens the case layout and the way the finger supplies the force. The two integral ends of the hoop run directly inside a circular recess in the back. The line between them is a chord of that circle. They turn together around the back and the hoop can tilt on them. This puts the whole mechanism inside the camera-end and USB-end outlines. It needs no separate swivel plate, latch, spring or inserted pin.
+**Rejected.** Both forced hand paths failed. The [commercial comparison](control.md) could only reproduce insertion through an already open ring. Real pickup remains inconclusive. [The second search](second-search.md) reopens the case layout and the way the finger supplies the force. The two integral ends of the hoop run directly inside a circular recess in the back. The line between them is a chord of that circle. They turn together around the back and the hoop can tilt on them. This puts the whole mechanism inside the camera-end and USB-end outlines. It needs no separate swivel plate, latch, spring or inserted pin.
 
 ## What loses before CAD
 

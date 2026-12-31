@@ -2,7 +2,7 @@
 
 [Decision](../README.md) · [First research pass](research.md) · [Why the recessed hoop lost](experiments.md)
 
-**Reject the direct-running hoop.** The finger needed help before it could carry any weight. This round changes which surface moves, which way the pad pushes and what has to move over the finger. First test each principle in an ideal envelope without the difficult printed bearings. The same requirements for swivel, retention, support, comfort, access, rim, assembly and materials still apply.
+**Reject the direct-running hoop.** Neither attempted finger path could establish a first pull. The [commercial control](control.md) limits what these misses can tell us about a real hand. This round changes which surface moves, which way the pad pushes and what has to move over the finger. First test each principle in an ideal envelope without the difficult printed bearings. The same requirements for swivel, retention, support, comfort, access, rim, assembly and materials still apply.
 
 ## Push a gate ahead of the finger
 

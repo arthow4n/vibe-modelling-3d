@@ -1,0 +1,741 @@
+{
+  "schema_version": 1,
+  "variant": "harbour",
+  "selected_checks": null,
+  "exit_reason": "criterion_failed",
+  "error": null,
+  "report": {
+    "variant": "harbour",
+    "scope": {
+      "variant": "harbour",
+      "model": "pixel_harbour",
+      "owner": "pixel_arc",
+      "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+    },
+    "focused": false,
+    "directives": [],
+    "decisions": [],
+    "requirements": [
+      {
+        "id": "pixel.seat",
+        "text": "A complete flat accessory must sit level and stable on the fitted case with the ring attached and folded.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_arc/notes/checks.md#folded-accessories",
+          "statement": "The owner rejected tipping under a flat power bank, and the omission of that test. Earlier use included flat chargers and mounts."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "bank",
+            "criterion": "At 0\u00b0 the complete rectangular comparison face balances at first contact, centred and 15 mm towards USB.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "bank"
+            ],
+            "evidence": [
+              "bank"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "alignment",
+            "criterion": "Full \u00d840 and \u00d856 discs and full rectangles including the 65 \u00d7 100 mm reference at both placements must sit without intrusion at every folded angle, allowing placement error.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "alignment"
+            ],
+            "evidence": [
+              "alignment"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "balance",
+            "criterion": "Bound tilt and rocking under shifted loads, play and height differences including the camera. Require positive supporting area and at least 2 mm residual margin on fixed material.",
+            "mode": "statics",
+            "rationale": "",
+            "status": "FAIL",
+            "coverage": "evidence",
+            "strategies": [
+              "balance"
+            ],
+            "evidence": [
+              "balance"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "printed",
+            "criterion": "The actual accessories resist rocking on the folded grip.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "No tipping under the intended load.",
+          "No special folded swivel alignment, removal or separate fitting step."
+        ],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "pixel.pickup",
+        "text": "A middle finger can find and open the ring by feel from the USB end or diagonally and the same hand can lift the phone out of a pocket.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_grip/feedback.md",
+          "statement": "Camera end in first. The hand reaches from below, often at an angle. A flat recess or needing the other hand to raise the grip defeated the action."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "approach",
+            "criterion": "A whole hand finds and starts the folded grip from USB and diagonally without forbidden contact.",
+            "mode": "kinematics",
+            "rationale": "",
+            "status": "INCONCLUSIVE",
+            "coverage": "evidence",
+            "strategies": [
+              "approach"
+            ],
+            "evidence": [
+              "approach"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "transfer",
+            "criterion": "Follow contact and both arms through lift, transfer and release. Check the alternate hand representation.",
+            "mode": "kinematics",
+            "rationale": "",
+            "status": "INCONCLUSIVE",
+            "coverage": "evidence",
+            "strategies": [
+              "transfer"
+            ],
+            "evidence": [
+              "transfer"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "hold",
+            "criterion": "Balance the load during withdrawal and after losing pocket support.",
+            "mode": "statics",
+            "rationale": "",
+            "status": "INCONCLUSIVE",
+            "coverage": "evidence",
+            "strategies": [
+              "hold"
+            ],
+            "evidence": [
+              "hold"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "blind",
+            "criterion": "The owner can pick up and return the phone without looking.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "One hand, without looking or prying with a nail."
+        ],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "pixel.motion",
+        "text": "A useful single-finger ring folds freely and turns around the grip while remaining securely captured.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_three/README.md#glide-print-feedback--2026-12-30",
+          "statement": "Free folding is welcome. Ring play and an unreliable axle were objectionable. The grip has to stay together in use."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "retention",
+            "criterion": "Fold and swivel through use without release. Check capture, play and the loaded and off-axis paths.",
+            "mode": "mechanics",
+            "rationale": "",
+            "status": "INCONCLUSIVE",
+            "coverage": "evidence",
+            "strategies": [
+              "retention"
+            ],
+            "evidence": [
+              "retention"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "wear",
+            "criterion": "The printed grip folds, turns and stays captured during use.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "Rotation and folding must not unlock the grip."
+        ],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "pixel.profile",
+        "text": "Keep the ring seat and base slim enough for everyday use.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_grip/feedback.md",
+          "statement": "The bulky dial and its seat were unacceptable even if printed cleanly."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "bulk",
+            "criterion": "Compare the folded thickness, added volume and usable finger opening with the rejected bases.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "INCONCLUSIVE",
+            "coverage": "evidence",
+            "strategies": [
+              "bulk"
+            ],
+            "evidence": [
+              "bulk"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "carry",
+            "criterion": "The fitted profile is comfortable to carry.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "pixel.fit",
+        "text": "The fitted case holds the handset and backing stably through assembly, grip and release.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_arc/notes/checks.md#two-different-fits",
+          "statement": "The phone normally stays in the case. Keeping the empty parts locked together is unnecessary."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "stack",
+            "criterion": "Check assembly, fit, backing and retention on the handset under expected displacement.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "INCONCLUSIVE",
+            "coverage": "evidence",
+            "strategies": [
+              "stack"
+            ],
+            "evidence": [
+              "stack"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "device",
+            "criterion": "The actual phone and back fit securely.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "Check with the phone fitted."
+        ],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "pixel.protect",
+        "text": "Protect the screen, camera and buttons while preserving access to the controls, cameras, audio and USB.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_grip/case.md",
+          "statement": "Keep the raised edges, usable camera opening and covered buttons. Leave room for the plug and the openings."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "access",
+            "criterion": "Check protective edges, lens fields, buttons, USB and audio openings with tolerances.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "FAIL",
+            "coverage": "evidence",
+            "strategies": [
+              "access"
+            ],
+            "evidence": [
+              "access"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "device",
+            "criterion": "Protection and access work on the device.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "pixel.make",
+        "text": "Make the complete case and grip printable and practical to assemble on the owner's equipment.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_arc/notes/checks.md#what-changed-the-design",
+          "statement": "Use the approved polymers and a printable axis. The loose filament axle and proposed pin, screws and nuts were declined."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "kit",
+            "criterion": "Match every printable STEP to the kit and material. Check assembly from loose parts through the intermediate moves.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "INCONCLUSIVE",
+            "coverage": "evidence",
+            "strategies": [
+              "kit"
+            ],
+            "evidence": [
+              "kit"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "slice",
+            "criterion": "Check the actual jobs, settings, bed fit, supports, printed clearances and load-bearing sections from the sliced paths.",
+            "mode": "manufacturing",
+            "rationale": "",
+            "status": "FAIL",
+            "coverage": "evidence",
+            "strategies": [
+              "slice"
+            ],
+            "evidence": [
+              "slice"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "print",
+            "criterion": "The complete kit prints and assembles successfully.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "QIDI Q2C with 0.4 mm nozzle.",
+          "PETG and TPU 95A. No filament axle or added hardware."
+        ],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "pixel.review",
+        "text": "Show the complete power-bank fit and actual assembly and use. Deny delivery if an invariant lacks valid evidence.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_arc/notes/checks.md#folded-accessories",
+          "statement": "The owner flagged the missing power-bank simulation in the folded view and required denial on missing verification."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "use",
+            "criterion": "Exercise the public assembly, pickup and full accessory comparison against the checked poses.",
+            "mode": "review",
+            "rationale": "",
+            "status": "INCONCLUSIVE",
+            "coverage": "evidence",
+            "strategies": [
+              "use"
+            ],
+            "evidence": [
+              "use"
+            ],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "All applicable invariants must have current, conclusive passing evidence."
+        ],
+        "coverage": "evidence"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "bank",
+        "targets": [
+          [
+            "pixel.seat",
+            "bank"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Centre load at first contact, rigid faces, no preload",
+        "reference": "model/pixel_arc/verification.py",
+        "scope": {
+          "variant": "harbour",
+          "model": "pixel_harbour",
+          "owner": "pixel_arc",
+          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+        },
+        "observations": [
+          {
+            "fixture": {
+              "width_mm": 65.0,
+              "length_mm": 100.0,
+              "area_mm2": 6500.0,
+              "x_mm": 0.0,
+              "y_mm": 0.0,
+              "swivel_deg": 0
+            },
+            "first_mm": 7.0,
+            "parts": [
+              "back"
+            ],
+            "lands": 1,
+            "margin_mm": 32.5,
+            "support_y_bound_mm": 45.58693759524965,
+            "status": "PASS"
+          },
+          {
+            "fixture": {
+              "width_mm": 65.0,
+              "length_mm": 100.0,
+              "area_mm2": 6500.0,
+              "x_mm": 0.0,
+              "y_mm": -15.0,
+              "swivel_deg": 0
+            },
+            "first_mm": 7.0,
+            "parts": [
+              "back"
+            ],
+            "lands": 1,
+            "margin_mm": 32.5,
+            "support_y_bound_mm": 35.0,
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "id": "alignment",
+        "targets": [
+          [
+            "pixel.seat",
+            "alignment"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "{\"extra\": [{\"margin\": {\"centre_mm\": 11.76696810829104, \"hull_mm2\": 1020.125, \"residual_mm\": 7.7669681082910405, \"sites\": 3589}, \"name\": \"D40 @ -5,-10 / 0deg\"}, {\"margin\": {\"centre_mm\": 11.5, \"hull_mm2\": 1011.75, \"residual_mm\": 7.5, \"sites\": 3529}, \"name\": \"D40 @ 0,-10 / 0deg\"}, {\"margin\": {\"centre_mm\": 11.766968108291044, \"hull_mm2\": 1020.125, \"residual_mm\": 7.766968108291044, \"sites\": 3589}, \"name\": \"D40 @ 5,-10 / 0deg\"}, {\"margin\": {\"centre_mm\": 9.276926766438299, \"hull_mm2\": 938.625, \"residual_mm\": 5.276926766438299, \"sites\": 2961}, \"name\": \"D40 @ -5,-15 / 0deg\"}, {\"margin\": {\"centre_mm\": 9.0, \"hull_mm2\": 929.25, \"residual_mm\": 5.0, \"sites\": 2879}, \"name\": \"D40 @ 0,-15 / 0deg\"}, {\"margin\": {\"centre_mm\": 9.276926766438303, \"hull_mm2\": 938.625, \"residual_mm\": 5.276926766438303, \"sites\": 2961}, \"name\": \"D40 @ 5,-15 / 0deg\"}, {\"margin\": {\"centre_mm\": 6.561314210464666, \"hull_mm2\": 842.5, \"residual_mm\": 2.5613142104646656, \"sites\": 2288}, \"name\": \"D40 @ -5,-20 / 0deg\"}, {\"margin\": {\"centre_mm\": 6.0, \"hull_mm2\": 821.75, \"residual_mm\": 2.0, \"sites\": 2169}, \"name\": \"D40 @ 0,-20 / 0deg\"}, {\"margin\": {\"centre_mm\": 6.561314210464666, \"hull_mm2\": 842.5, \"residual_mm\": 2.5613142104646656, \"sites\": 2288}, \"name\": \"D40 @ 5,-20 / 0deg\"}, {\"margin\": {\"centre_mm\": 19.169670157769374, \"hull_mm2\": 2132.3749999999995, \"residual_mm\": 15.169670157769374, \"sites\": 7042}, \"name\": \"D56 @ -5,-10 / 0deg\"}, {\"margin\": {\"centre_mm\": 19.0, \"hull_mm2\": 2126.0000000000005, \"residual_mm\": 15.0, \"sites\": 6965}, \"name\": \"D56 @ 0,-10 / 0deg\"}, {\"margin\": {\"centre_mm\": 19.169670157769374, \"hull_mm2\": 2132.3749999999995, \"residual_mm\": 15.169670157769374, \"sites\": 7042}, \"name\": \"D56 @ 5,-10 / 0deg\"}, {\"margin\": {\"centre_mm\": 18.55363866499748, \"hull_mm2\": 2108.125, \"residual_mm\": 14.553638664997479, \"sites\": 6272}, \"name\": \"D56 @ -5,-15 / 0deg\"}, {\"margin\": {\"centre_mm\": 18.0, \"hull_mm2\": 2086.0000000000005, \"residual_mm\": 14.0, \"sites\": 6175}, \"name\": \"D56 @ 0,-15 / 0deg\"}, {\"margin\": {\"centre_mm\": 18.55363866499748, \"hull_mm2\": 2108.1250000000005, \"residual_mm\": 14.553638664997479, \"sites\": 6272}, \"name\": \"D56 @ 5,-15 / 0deg\"}, {\"margin\": {\"centre_mm\": 18.49999581106167, \"hull_mm2\": 2106.1250000000005, \"residual_mm\": 14.49999581106167, \"sites\": 5502}, \"name\": \"D56 @ -5,-20 / 0deg\"}, {\"margin\": {\"centre_mm\": 18.5, \"hull_mm2\": 2106.2500000000005, \"residual_mm\": 14.5, \"sites\": 5371}, \"name\": \"D56 @ 0,-20 / 0deg\"}, {\"margin\": {\"centre_mm\": 18.49999581106167, \"hull_mm2\": 2106.1250000000005, \"residual_mm\": 14.49999581106167, \"sites\": 5502}, \"name\": \"D56 @ 5,-20 / 0deg\"}], \"fixed\": {\"bank\": {\"at\": \"60x95 @ -0.5,-0.5 / 0deg\", \"cells\": 250, \"covered\": 250, \"extra_inset_mm\": 5.608225867258252, \"residual_mm\": 14.792893218813452}, \"discs\": {\"at\": \"D40 @ -0.5,-4.5 / 0deg\", \"cells\": 100, \"covered\": 100, \"extra_inset_mm\": 0.7071067811865476, \"residual_mm\": 9.292893218813452}}, \"groups\": {\"bank\": {\"placements\": 162, \"turns\": 72, \"uncertified\": 0, \"without_support\": 0, \"worst\": {\"contact\": {\"centre_mm\": 29.497384372228698, \"hull_mm2\": 5406.875000000001, \"residual_mm\": 21.497384372228698, \"sites\": 16854}, \"face\": \"60x95 @ -5,-5 / 5deg\", \"face_area_mm2\": 5700, \"height\": {\"drop_mm\": 0.22466960220893833, \"reversal_mm\": 0.47812856660469294, \"rise_mm\": 0.49933920441787666, \"tilt_deg\": 0.3139463373829382}, \"height_cases\": 16, \"patches\": 1, \"shape\": \"bank\"}}, \"discs\": {\"placements\": 18, \"turns\": 72, \"uncertified\": 0, \"without_support\": 0, \"worst\": {\"contact\": {\"centre_mm\": 14.467494862413318, \"hull_mm2\": 1097.125, \"residual_mm\": 10.467494862413318, \"sites\": 4138}, \"face\": \"D40 @ -5,-5 / 0deg\", \"face_area_mm2\": 1256.6370614359173, \"height\": {\"drop_mm\": 0.21258990334186095, \"reversal_mm\": 0.021067640162617994, \"rise_mm\": 0.219178084, \"tilt_deg\": 0.3139463373829382}, \"height_cases\": 16, \"patches\": 1, \"shape\": \"discs\"}}}, \"nominal_gap_mm\": {\"dummy\": 2.4000001000000006, \"floor\": 5.8000001, \"rim\": 0.5999999999999979, \"ring\": 0.8999999999999959}, \"poses\": 12960}",
+        "reference": "model/pixel_harbour/support.py",
+        "scope": {
+          "variant": "harbour",
+          "model": "pixel_harbour",
+          "owner": "pixel_arc",
+          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+        }
+      },
+      {
+        "id": "balance",
+        "targets": [
+          [
+            "pixel.seat",
+            "balance"
+          ]
+        ],
+        "status": "FAIL",
+        "summary": "{\"adverse_clearance_mm\": {\"dummy\": 1.738765070309292, \"floor\": 5.138765070309291, \"rim\": -0.06123502969071093, \"ring\": 0.03876497030928716}, \"crest\": {\"centre_y_mm\": 5.0, \"height_mm\": 0.2, \"load_y_mm\": [1.0, 9.0], \"radius_mm\": 20.0, \"tilt_deg\": 0.5729386976834859}, \"fixed_support\": {\"bank\": {\"at\": \"60x95 @ -0.5,-0.5 / 0deg\", \"cells\": 250, \"covered\": 250, \"extra_inset_mm\": 5.608225867258252, \"residual_mm\": 14.792893218813452}, \"discs\": {\"at\": \"D40 @ -0.5,-4.5 / 0deg\", \"cells\": 100, \"covered\": 100, \"extra_inset_mm\": 0.7071067811865476, \"residual_mm\": 9.292893218813452}}, \"ridge\": {\"X_bank\": {\"count\": 162, \"reversal_mm\": {\"at\": \"70x110 @ 0,-5 / -5deg\", \"value\": 0.49878871604325253}, \"rise_mm\": {\"at\": \"70x110 @ 0,-5 / -5deg\", \"value\": 0.5036238727233568}, \"tilt_deg\": {\"at\": \"60x95 @ 0,-5 / 0deg\", \"value\": 0.467710259687746}}, \"X_disc\": {\"count\": 18, \"reversal_mm\": {\"at\": \"D56 @ 5,-5 / 0deg\", \"value\": 0.407272729}, \"rise_mm\": {\"at\": \"D56 @ 5,-5 / 0deg\", \"value\": 0.4072727288}, \"tilt_deg\": {\"at\": \"D40 @ 5,-5 / 0deg\", \"value\": 0.5729386976834859}}, \"Y_bank\": {\"count\": 162, \"reversal_mm\": {\"at\": \"70x110 @ -5,0 / -5deg\", \"value\": 0.4949978831009997}, \"rise_mm\": {\"at\": \"70x110 @ -5,0 / -5deg\", \"value\": 0.5380572977385708}, \"tilt_deg\": {\"at\": \"60x95 @ 0,0 / 0deg\", \"value\": 0.30557459154876115}}, \"Y_disc\": {\"count\": 18, \"reversal_mm\": {\"at\": \"D56 @ 0,5 / 0deg\", \"value\": 0.43696969690000004}, \"rise_mm\": {\"at\": \"D56 @ 0,5 / 0deg\", \"value\": 0.4666666648}, \"tilt_deg\": {\"at\": \"D40 @ -5,5 / 0deg\", \"value\": 0.5729386976834859}}, \"diagonal_bank\": {\"count\": 162, \"reversal_mm\": {\"at\": \"70x110 @ -5,-5 / 5deg\", \"value\": 0.4996417436198694}, \"rise_mm\": {\"at\": \"70x110 @ -5,-5 / 5deg\", \"value\": 0.5328145884494536}, \"tilt_deg\": {\"at\": \"60x95 @ -5,-5 / 5deg\", \"value\": 0.2678607522096056}}, \"diagonal_disc\": {\"count\": 18, \"reversal_mm\": {\"at\": \"D56 @ -5,0 / 0deg\", \"value\": 0.47130477810267823}, \"rise_mm\": {\"at\": \"D56 @ -5,0 / 0deg\", \"value\": 0.47281170212932544}, \"tilt_deg\": {\"at\": \"D40 @ -5,0 / 0deg\", \"value\": 0.5729386967221408}}}, \"sampled_play_mm\": {\"ring\": 0.2}, \"unresolved\": \"Load and actual height field\"}",
+        "reference": "model/pixel_harbour/support.py",
+        "scope": {
+          "variant": "harbour",
+          "model": "pixel_harbour",
+          "owner": "pixel_arc",
+          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+        }
+      },
+      {
+        "id": "approach",
+        "targets": [
+          [
+            "pixel.pickup",
+            "approach"
+          ]
+        ],
+        "status": "INCONCLUSIVE",
+        "summary": "{\"external\": {\"measurements\": {\"loop\": {\"gap\": [0.37, 7.61, 0.93], \"middle\": [\"distph3_coll_r\", 0.12], \"nearest\": [\"distph3_coll_r\", 0.12], \"normal\": [0.01, -0.32, -0.95], \"openingArm\": -27.96}}, \"problem\": null, \"sample\": 0}, \"starts\": {\"h3\": {\"measurements\": {\"floor\": {\"gap\": [3.4, 4.52, 0.84], \"middle\": [\"distph3_coll_r\", 0.26], \"nearest\": [\"distph3_coll_r\", 0.26], \"normal\": [0, 0, -1], \"openingArm\": -12.84}, \"loop\": {\"gap\": [1.88, 8.26, 0.96], \"middle\": [\"distph3_coll_2_r\", -0.45], \"nearest\": [\"distph3_coll_2_r\", -0.45], \"normal\": [0.03, -0.4, -0.91], \"openingArm\": -25.44}}, \"problem\": \"sample 0 middle finger hand against loop distph3_coll_r bound -0.1406326217909415\", \"sample\": 0}, \"h4\": {\"measurements\": {\"floor\": {\"gap\": [4, 0.99, 0.34], \"middle\": [\"distph3_coll_2_r\", 0.3], \"nearest\": [\"distph3_coll_2_r\", 0.3], \"normal\": [0, 0, -1], \"openingArm\": -13.79}, \"loop\": {\"gap\": [3.62, -4.06, -0.31], \"middle\": [\"distph3_coll_2_r\", 0.06], \"nearest\": [\"distph3_coll_2_r\", 0.06], \"normal\": [0.55, 0.76, -0.34], \"openingArm\": 0.86}}, \"problem\": null, \"sample\": 0}, \"h5\": {\"measurements\": {\"floor\": {\"gap\": [3.77, 4.52, 0.87], \"middle\": [\"distph3_coll_r\", 0.8], \"nearest\": [\"distph3_coll_r\", 0.8], \"normal\": [0, 0, -1], \"openingArm\": -12.28}, \"loop\": {\"gap\": [1.67, 8.25, 0.99], \"middle\": [\"distph3_coll_2_r\", 0.27], \"nearest\": [\"distph3_coll_2_r\", 0.27], \"normal\": [0, -0.36, -0.93], \"openingArm\": -25.84}}, \"problem\": null, \"sample\": 0}}, \"unresolved\": \"Attempted poses fail. No successful folded external pickup control.\"}",
+        "reference": "model/pixel_harbour/notes/control.md",
+        "scope": {
+          "variant": "harbour",
+          "model": "pixel_harbour",
+          "owner": "pixel_arc",
+          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+        }
+      },
+      {
+        "id": "transfer",
+        "targets": [
+          [
+            "pixel.pickup",
+            "transfer"
+          ]
+        ],
+        "status": "INCONCLUSIVE",
+        "summary": "{\"dense_open_control\": 77, \"lateral_negative\": 20, \"poses\": {\"h3\": [{\"measurements\": {\"floor\": {\"gap\": [3.4, 4.52, 0.84], \"middle\": [\"distph3_coll_r\", 0.26], \"nearest\": [\"distph3_coll_r\", 0.26], \"normal\": [0, 0, -1], \"openingArm\": -12.84}, \"loop\": {\"gap\": [1.88, 8.26, 0.96], \"middle\": [\"distph3_coll_2_r\", -0.45], \"nearest\": [\"distph3_coll_2_r\", -0.45], \"normal\": [0.03, -0.4, -0.91], \"openingArm\": -25.44}}, \"problem\": \"sample 0 middle finger hand against loop distph3_coll_r bound -0.1406326217909415\", \"sample\": 0}, {\"measurements\": {\"floor\": {\"gap\": [7.53, 0.99, 0.68], \"middle\": [\"distph3_coll_r\", 4], \"nearest\": [\"distph3_coll_r\", 4], \"normal\": [0, 0, -1], \"openingArm\": -6.17}, \"loop\": {\"gap\": [2.59, 8.16, 0.92], \"middle\": [\"distph3_coll_2_r\", 0.26], \"nearest\": [\"distph3_coll_2_r\", 0.26], \"normal\": [0, -0.59, -0.81], \"openingArm\": -25.8}}, \"problem\": null, \"sample\": 1}, {\"measurements\": {\"floor\": {\"gap\": [11.12, 0.99, 0.49], \"middle\": [\"distph3_coll_2_r\", 7.6], \"nearest\": [\"distph3_coll_2_r\", 7.6], \"normal\": [0, 0, -1], \"openingArm\": -4.06}, \"loop\": {\"gap\": [3.29, 7.65, 0.91], \"middle\": [\"distph3_coll_2_r\", 1.05], \"nearest\": [\"distph3_coll_2_r\", 1.05], \"normal\": [0, -0.73, -0.68], \"openingArm\": -26.25}}, \"problem\": null, \"sample\": 2}, {\"measurements\": {\"floor\": {\"gap\": [6.98, -5.06, -0.41], \"middle\": [\"distph3_coll_2_r\", 2.51], \"nearest\": [\"distph3_coll_2_r\", 2.51], \"normal\": [0, 0, -1], \"openingArm\": -4.54}, \"loop\": {\"gap\": [0, -4.13, -0.53], \"middle\": [\"distph3_coll_r\", -1.34], \"nearest\": [\"distph3_coll_r\", -1.34], \"normal\": [-0.87, -0.28, 0.41], \"openingArm\": 0.11}}, \"problem\": \"sample 3 middle finger hand skin self-intersection\", \"sample\": 3}, {\"measurements\": {\"floor\": {\"gap\": [12.8, -5.06, -0.35], \"middle\": [\"distph3_coll_2_r\", 8.15], \"nearest\": [\"distph3_coll_2_r\", 8.15], \"normal\": [0, 0, -1], \"openingArm\": 0.46}, \"loop\": {\"gap\": [0, -6.05, -0.6], \"middle\": [\"distph3_coll_r\", -1.35], \"nearest\": [\"distph3_coll_r\", -1.35], \"normal\": [-0.87, -0.09, 0.49], \"openingArm\": 0.29}}, \"problem\": \"sample 4 middle finger hand skin self-intersection\", \"sample\": 4}], \"h4\": [{\"measurements\": {\"floor\": {\"gap\": [4, 0.99, 0.34], \"middle\": [\"distph3_coll_2_r\", 0.3], \"nearest\": [\"distph3_coll_2_r\", 0.3], \"normal\": [0, 0, -1], \"openingArm\": -13.79}, \"loop\": {\"gap\": [3.62, -4.06, -0.31], \"middle\": [\"distph3_coll_2_r\", 0.06], \"nearest\": [\"distph3_coll_2_r\", 0.06], \"normal\": [0.55, 0.76, -0.34], \"openingArm\": 0.86}}, \"problem\": null, \"sample\": 0}, {\"measurements\": {\"floor\": {\"gap\": [8.4, -5.9, 0.05], \"middle\": [\"distph3_coll_2_r\", 3.58], \"nearest\": [\"distph3_coll_2_r\", 3.58], \"normal\": [0, 0, -1], \"openingArm\": -6.85}, \"loop\": {\"gap\": [4.82, -5.36, -0.43], \"middle\": [\"distph3_coll_2_r\", 0.64], \"nearest\": [\"distph3_coll_2_r\", 0.64], \"normal\": [0.52, 0.59, -0.62], \"openingArm\": 0.29}}, \"problem\": \"sample 1 middle finger hand against pocket skin crosses surface\", \"sample\": 1}, {\"measurements\": {\"floor\": {\"gap\": [11.97, -5.9, -0.04], \"middle\": [\"distph3_coll_2_r\", 7.2], \"nearest\": [\"distph3_coll_2_r\", 7.2], \"normal\": [0, 0, -1], \"openingArm\": -4.03}, \"loop\": {\"gap\": [6.11, 5.78, 0.91], \"middle\": [\"distph3_coll_2_r\", 2.1], \"nearest\": [\"distph3_coll_2_r\", 2.1], \"normal\": [-0.05, -0.93, -0.35], \"openingArm\": -22.4}}, \"problem\": \"sample 2 middle finger hand against leg skin crosses surface\", \"sample\": 2}], \"h5\": [{\"measurements\": {\"floor\": {\"gap\": [3.77, 4.52, 0.87], \"middle\": [\"distph3_coll_r\", 0.8], \"nearest\": [\"distph3_coll_r\", 0.8], \"normal\": [0, 0, -1], \"openingArm\": -12.28}, \"loop\": {\"gap\": [1.67, 8.25, 0.99], \"middle\": [\"distph3_coll_2_r\", 0.27], \"nearest\": [\"distph3_coll_2_r\", 0.27], \"normal\": [0, -0.36, -0.93], \"openingArm\": -25.84}}, \"problem\": null, \"sample\": 0}, {\"measurements\": {\"floor\": {\"gap\": [8.16, 0.99, 0.75], \"middle\": [\"distph3_coll_r\", 4.9], \"nearest\": [\"distph3_coll_r\", 4.9], \"normal\": [0, 0, -1], \"openingArm\": -5.94}, \"loop\": {\"gap\": [2.39, 8.09, 0.99], \"middle\": [\"distph3_coll_2_r\", 1.05], \"nearest\": [\"distph3_coll_2_r\", 1.05], \"normal\": [0, -0.55, -0.84], \"openingArm\": -26.14}}, \"problem\": null, \"sample\": 1}, {\"measurements\": {\"floor\": {\"gap\": [10.77, 0.99, 0.56], \"middle\": [\"distph3_coll_r\", 7.94], \"nearest\": [\"distph3_coll_r\", 7.94], \"normal\": [0, 0, -1], \"openingArm\": -4.58}, \"loop\": {\"gap\": [3.19, 7.59, 0.99], \"middle\": [\"distph3_coll_2_r\", 2.24], \"nearest\": [\"distph3_coll_2_r\", 2.24], \"normal\": [0, -0.76, -0.65], \"openingArm\": -26.03}}, \"problem\": \"sample 2 middle finger hand against pocket proxph3_coll_r bound -0.09786200689513258\", \"sample\": 2}]}, \"unresolved\": \"Insertion only. No sustained physical opening, carry or return.\"}",
+        "reference": "model/pixel_harbour/notes/control.md",
+        "scope": {
+          "variant": "harbour",
+          "model": "pixel_harbour",
+          "owner": "pixel_arc",
+          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+        }
+      },
+      {
+        "id": "hold",
+        "targets": [
+          [
+            "pixel.pickup",
+            "hold"
+          ]
+        ],
+        "status": "INCONCLUSIVE",
+        "summary": "{\"normal\": [0.03, -0.4, -0.91], \"opening_arm_mm\": -25.44, \"unresolved\": \"No valid force at a gap or equilibrated hand after pocket support ends.\", \"visible_gap_mm\": 1.88}",
+        "reference": "model/pixel_harbour/notes/control.md",
+        "scope": {
+          "variant": "harbour",
+          "model": "pixel_harbour",
+          "owner": "pixel_arc",
+          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+        }
+      },
+      {
+        "id": "retention",
+        "targets": [
+          [
+            "pixel.motion",
+            "retention"
+          ]
+        ],
+        "status": "INCONCLUSIVE",
+        "summary": "{\"count\": 45, \"displacements\": {\"local\": [{\"error_per_surface_mm\": 0.0, \"shoulder_minus_large_throat_mm\": 0.3999999999999999, \"small_throat_minus_neck_mm\": 0.3999999999999999}, {\"error_per_surface_mm\": 0.05, \"shoulder_minus_large_throat_mm\": 0.1999999999999999, \"small_throat_minus_neck_mm\": 0.1999999999999999}, {\"error_per_surface_mm\": 0.1, \"shoulder_minus_large_throat_mm\": -1.1102230246251565e-16, \"small_throat_minus_neck_mm\": -1.1102230246251565e-16}, {\"error_per_surface_mm\": 0.15, \"shoulder_minus_large_throat_mm\": -0.20000000000000007, \"small_throat_minus_neck_mm\": -0.20000000000000007}, {\"error_per_surface_mm\": 0.2, \"shoulder_minus_large_throat_mm\": -0.40000000000000013, \"small_throat_minus_neck_mm\": -0.40000000000000013}], \"witnesses\": [{\"back_mm3\": 0.0, \"cock_deg\": 0, \"floor_mm3\": 0.0, \"fold_deg\": 0.0, \"offset_mm\": [0, 0, 0.2]}, {\"back_mm3\": 0.8683999461520104, \"cock_deg\": 0, \"floor_mm3\": 0.0, \"fold_deg\": 0.0, \"offset_mm\": [0, 0, 0.3]}, {\"back_mm3\": 0.0, \"cock_deg\": 0, \"floor_mm3\": 0.0, \"fold_deg\": 0.0, \"offset_mm\": [0, 0, -0.4]}, {\"back_mm3\": 0.0, \"cock_deg\": 0, \"floor_mm3\": 0.9571757111767425, \"fold_deg\": 0.0, \"offset_mm\": [0, 0, -0.5]}, {\"back_mm3\": 2.4793407219925472e-06, \"cock_deg\": 0, \"floor_mm3\": 0.0, \"fold_deg\": 0.0, \"offset_mm\": [0.3, 0, 0]}, {\"back_mm3\": 0.20228003037152198, \"cock_deg\": 0, \"floor_mm3\": 0.0, \"fold_deg\": 0.0, \"offset_mm\": [0.8, 0, 0]}, {\"back_mm3\": 0.0, \"cock_deg\": 0, \"floor_mm3\": 0.0, \"fold_deg\": 0.0, \"offset_mm\": [0, 0.3, 0]}, {\"back_mm3\": 0.0, \"cock_deg\": 0, \"floor_mm3\": 0.0, \"fold_deg\": 0.0, \"offset_mm\": [0, -0.3, 0]}, {\"back_mm3\": 0.0, \"cock_deg\": 0.4, \"floor_mm3\": 0.0, \"fold_deg\": 0.0, \"offset_mm\": [0, 0, 0]}, {\"back_mm3\": 0.28823855873366383, \"cock_deg\": 0.8, \"floor_mm3\": 0.0, \"fold_deg\": 0.0, \"offset_mm\": [0, 0, 0]}, {\"back_mm3\": 0.104434153094161, \"cock_deg\": 0.4, \"floor_mm3\": 0.0, \"fold_deg\": 0.0, \"offset_mm\": [0.2, 0, 0.1]}, {\"back_mm3\": 1.000462838216968, \"cock_deg\": 0.8, \"floor_mm3\": 0.0, \"fold_deg\": 0.0, \"offset_mm\": [0.2, 0.2, 0.1]}, {\"back_mm3\": 0.0, \"cock_deg\": 0, \"floor_mm3\": 0.0, \"fold_deg\": 55.0, \"offset_mm\": [0, 0, 0.2]}, {\"back_mm3\": 0.4169360899605643, \"cock_deg\": 0, \"floor_mm3\": 0.0, \"fold_deg\": 55.0, \"offset_mm\": [0, 0, 0.3]}, {\"back_mm3\": 0.0, \"cock_deg\": 0, \"floor_mm3\": 1.163317858650244, \"fold_deg\": 55.0, \"offset_mm\": [0, 0, -0.4]}, {\"back_mm3\": 0.0, \"cock_deg\": 0, \"floor_mm3\": 2.069780961739784, \"fold_deg\": 55.0, \"offset_mm\": [0, 0, -0.5]}, {\"back_mm3\": 0.0, \"cock_deg\": 0, \"floor_mm3\": 0.0, \"fold_deg\": 55.0, \"offset_mm\": [0.3, 0, 0]}, {\"back_mm3\": 0.42448594633164244, \"cock_deg\": 0, \"floor_mm3\": 0.0, \"fold_deg\": 55.0, \"offset_mm\": [0.8, 0, 0]}, {\"back_mm3\": 0.0, \"cock_deg\": 0, \"floor_mm3\": 0.0, \"fold_deg\": 55.0, \"offset_mm\": [0, 0.3, 0]}, {\"back_mm3\": 0.0, \"cock_deg\": 0, \"floor_mm3\": 0.0, \"fold_deg\": 55.0, \"offset_mm\": [0, -0.3, 0]}, {\"back_mm3\": 0.0, \"cock_deg\": 0.4, \"floor_mm3\": 0.0, \"fold_deg\": 55.0, \"offset_mm\": [0, 0, 0]}, {\"back_mm3\": 0.06647470944406621, \"cock_deg\": 0.8, \"floor_mm3\": 0.06647470833311171, \"fold_deg\": 55.0, \"offset_mm\": [0, 0, 0]}, {\"back_mm3\": 0.02560033990116609, \"cock_deg\": 0.4, \"floor_mm3\": 0.0, \"fold_deg\": 55.0, \"offset_mm\": [0.2, 0, 0.1]}, {\"back_mm3\": 0.38038307518261516, \"cock_deg\": 0.8, \"floor_mm3\": 0.0, \"fold_deg\": 55.0, \"offset_mm\": [0.2, 0.2, 0.1]}, {\"back_mm3\": 0.0, \"cock_deg\": 0, \"floor_mm3\": 0.0, \"fold_deg\": 90.0, \"offset_mm\": [0, 0, 0.2]}, {\"back_mm3\": 0.4169360899602545, \"cock_deg\": 0, \"floor_mm3\": 0.0, \"fold_deg\": 90.0, \"offset_mm\": [0, 0, 0.3]}, {\"back_mm3\": 0.0, \"cock_deg\": 0, \"floor_mm3\": 5.300389685274871, \"fold_deg\": 90.0, \"offset_mm\": [0, 0, -0.4]}, {\"back_mm3\": 0.0, \"cock_deg\": 0, \"floor_mm3\": 10.952724189508354, \"fold_deg\": 90.0, \"offset_mm\": [0, 0, -0.5]}, {\"back_mm3\": 0.00020001789583275073, \"cock_deg\": 0, \"floor_mm3\": 0.0, \"fold_deg\": 90.0, \"offset_mm\": [0.3, 0, 0]}, {\"back_mm3\": 0.5140048964003131, \"cock_deg\": 0, \"floor_mm3\": 0.0001319160585649909, \"fold_deg\": 90.0, \"offset_mm\": [0.8, 0, 0]}, {\"back_mm3\": 0.0, \"cock_deg\": 0, \"floor_mm3\": 0.0, \"fold_deg\": 90.0, \"offset_mm\": [0, 0.3, 0]}, {\"back_mm3\": 0.0, \"cock_deg\": 0, \"floor_mm3\": 0.0, \"fold_deg\": 90.0, \"offset_mm\": [0, -0.3, 0]}, {\"back_mm3\": 0.0, \"cock_deg\": 0.4, \"floor_mm3\": 0.0, \"fold_deg\": 90.0, \"offset_mm\": [0, 0, 0]}, {\"back_mm3\": 0.06647470944406687, \"cock_deg\": 0.8, \"floor_mm3\": 0.14452675458089279, \"fold_deg\": 90.0, \"offset_mm\": [0, 0, 0]}, {\"back_mm3\": 0.025600339901105027, \"cock_deg\": 0.4, \"floor_mm3\": 0.0, \"fold_deg\": 90.0, \"offset_mm\": [0.2, 0, 0.1]}, {\"back_mm3\": 0.37329029474595266, \"cock_deg\": 0.8, \"floor_mm3\": 0.0, \"fold_deg\": 90.0, \"offset_mm\": [0.2, 0.2, 0.1]}]}, \"overtravel\": [{\"back\": {\"overlap_mm3\": 0.74964}, \"floor\": {\"overlap_mm3\": 0.0}, \"fold\": 110.0, \"phone\": {\"overlap_mm3\": 0.0}, \"rim\": {\"overlap_mm3\": 0.0}, \"yaw\": 0.0, \"zmax_mm\": 30.087317286182497}, {\"back\": {\"overlap_mm3\": 45.239624}, \"floor\": {\"overlap_mm3\": 1.274169}, \"fold\": 135.0, \"phone\": {\"overlap_mm3\": 0.0}, \"rim\": {\"overlap_mm3\": 0.0}, \"yaw\": 0.0, \"zmax_mm\": 23.854762721388084}, {\"back\": {\"overlap_mm3\": 0.74964}, \"floor\": {\"overlap_mm3\": 0.0}, \"fold\": 110.0, \"phone\": {\"overlap_mm3\": 0.0}, \"rim\": {\"overlap_mm3\": 0.0}, \"yaw\": 45.0, \"zmax_mm\": 30.087317286182497}, {\"back\": {\"overlap_mm3\": 45.239626}, \"floor\": {\"overlap_mm3\": 1.274169}, \"fold\": 135.0, \"phone\": {\"overlap_mm3\": 0.0}, \"rim\": {\"overlap_mm3\": 0.0}, \"yaw\": 45.0, \"zmax_mm\": 23.854762721388084}, {\"back\": {\"overlap_mm3\": 0.74964}, \"floor\": {\"overlap_mm3\": 0.0}, \"fold\": 110.0, \"phone\": {\"overlap_mm3\": 0.0}, \"rim\": {\"overlap_mm3\": 0.0}, \"yaw\": 90.0, \"zmax_mm\": 30.087317286182497}, {\"back\": {\"overlap_mm3\": 45.239626}, \"floor\": {\"overlap_mm3\": 1.274169}, \"fold\": 135.0, \"phone\": {\"overlap_mm3\": 0.0}, \"rim\": {\"overlap_mm3\": 0.0}, \"yaw\": 90.0, \"zmax_mm\": 23.854762721388084}, {\"back\": {\"overlap_mm3\": 0.74964}, \"floor\": {\"overlap_mm3\": 0.0}, \"fold\": 110.0, \"phone\": {\"overlap_mm3\": 0.0}, \"rim\": {\"overlap_mm3\": 0.0}, \"yaw\": 180.0, \"zmax_mm\": 30.087317286182497}, {\"back\": {\"overlap_mm3\": 45.239624}, \"floor\": {\"overlap_mm3\": 1.274169}, \"fold\": 135.0, \"phone\": {\"overlap_mm3\": 0.0}, \"rim\": {\"overlap_mm3\": 0.0}, \"yaw\": 180.0, \"zmax_mm\": 23.854762721388084}, {\"back\": {\"overlap_mm3\": 0.74964}, \"floor\": {\"overlap_mm3\": 0.0}, \"fold\": 110.0, \"phone\": {\"overlap_mm3\": 0.0}, \"rim\": {\"overlap_mm3\": 0.0}, \"yaw\": 270.0, \"zmax_mm\": 30.087317286182497}, {\"back\": {\"overlap_mm3\": 45.239625}, \"floor\": {\"overlap_mm3\": 1.274169}, \"fold\": 135.0, \"phone\": {\"overlap_mm3\": 0.0}, \"rim\": {\"overlap_mm3\": 0.0}, \"yaw\": 270.0, \"zmax_mm\": 23.854762721388084}], \"unresolved\": \"Off-axis reactions, escape under deformation, wear and drag\"}",
+        "reference": "model/pixel_harbour/retention.py",
+        "scope": {
+          "variant": "harbour",
+          "model": "pixel_harbour",
+          "owner": "pixel_arc",
+          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+        }
+      },
+      {
+        "id": "bulk",
+        "targets": [
+          [
+            "pixel.profile",
+            "bulk"
+          ]
+        ],
+        "status": "INCONCLUSIVE",
+        "summary": "{\"above_3_4_mm3\": {\"back\": 19493.726133667893, \"floor\": 0.0, \"loop\": 895.3315442974857}, \"comparison\": \"Key 17.60 mm, 4.598 cm3 above 3.40 mm. See model/pixel_key/notes/checks.md\", \"height_mm\": 16.8000001, \"interferences_23\": 9, \"opening\": [{\"diameter_mm\": 18.0, \"gap_mm\": 3.1, \"overlap_mm3\": 0.0}, {\"diameter_mm\": 20.0, \"gap_mm\": 2.1, \"overlap_mm3\": 0.0}, {\"diameter_mm\": 22.0, \"gap_mm\": 1.1, \"overlap_mm3\": 0.0}, {\"diameter_mm\": 24.0, \"gap_mm\": 0.1, \"overlap_mm3\": 0.0}, {\"diameter_mm\": 25.0, \"gap_mm\": 0.0, \"overlap_mm3\": 30.640583}], \"straight_tests\": [{\"back_mm3\": 0.0, \"degrees\": 0, \"diameter_mm\": 18, \"floor_mm3\": 0.0, \"loop_mm3\": 0.0, \"raise_mm\": 0}, {\"back_mm3\": 0.0, \"degrees\": 0, \"diameter_mm\": 20, \"floor_mm3\": 0.0, \"loop_mm3\": 0.0, \"raise_mm\": 0}, {\"back_mm3\": 36.53954333294785, \"degrees\": 0, \"diameter_mm\": 22, \"floor_mm3\": 0.0, \"loop_mm3\": 0.0, \"raise_mm\": 0}, {\"back_mm3\": 0.0, \"degrees\": -12, \"diameter_mm\": 22, \"floor_mm3\": 0.0, \"loop_mm3\": 5.881277274516142, \"raise_mm\": 0.9}, {\"back_mm3\": 0.0, \"degrees\": 0, \"diameter_mm\": 22, \"floor_mm3\": 0.0, \"loop_mm3\": 0.0, \"raise_mm\": 0.9}, {\"back_mm3\": 124.71276639108429, \"degrees\": 12, \"diameter_mm\": 22, \"floor_mm3\": 0.0, \"loop_mm3\": 0.4380545286172992, \"raise_mm\": 0.9}, {\"back_mm3\": 80.552145270533, \"degrees\": 0, \"diameter_mm\": 23, \"floor_mm3\": 0.0, \"loop_mm3\": 0.0, \"raise_mm\": 0}, {\"back_mm3\": 0.0, \"degrees\": -24, \"diameter_mm\": 23, \"floor_mm3\": 3.180371187677399, \"loop_mm3\": 73.9100991456515, \"raise_mm\": 0.45}, {\"back_mm3\": 0.0, \"degrees\": -12, \"diameter_mm\": 23, \"floor_mm3\": 0.0, \"loop_mm3\": 8.600723784230249, \"raise_mm\": 0.45}, {\"back_mm3\": 0.0, \"degrees\": -6, \"diameter_mm\": 23, \"floor_mm3\": 0.0, \"loop_mm3\": 0.1568246938451848, \"raise_mm\": 0.45}, {\"back_mm3\": 41.22965932187593, \"degrees\": 0, \"diameter_mm\": 23, \"floor_mm3\": 0.0, \"loop_mm3\": 0.0, \"raise_mm\": 0.45}, {\"back_mm3\": 132.30109952796948, \"degrees\": 6, \"diameter_mm\": 23, \"floor_mm3\": 0.0, \"loop_mm3\": 0.0, \"raise_mm\": 0.45}, {\"back_mm3\": 166.79700028193042, \"degrees\": 12, \"diameter_mm\": 23, \"floor_mm3\": 0.0, \"loop_mm3\": 0.9865629088115155, \"raise_mm\": 0.45}, {\"back_mm3\": 195.64917370582842, \"degrees\": 24, \"diameter_mm\": 23, \"floor_mm3\": 8.5502863700961, \"loop_mm3\": 46.66423441528624, \"raise_mm\": 0.45}, {\"back_mm3\": 0.0, \"degrees\": 0, \"diameter_mm\": 23, \"floor_mm3\": 0.0, \"loop_mm3\": 29.32457131505836, \"raise_mm\": 1.3}, {\"back_mm3\": 124.80233988403005, \"degrees\": 0, \"diameter_mm\": 24, \"floor_mm3\": 0.0, \"loop_mm3\": 0.0, \"raise_mm\": 0}, {\"back_mm3\": 0.0, \"degrees\": 0, \"diameter_mm\": 24, \"floor_mm3\": 0.0, \"loop_mm3\": 131.90935009007114, \"raise_mm\": 1.8}], \"unresolved\": \"No comfort or bulk acceptance. The back reduces usable finger space.\"}",
+        "reference": "model/pixel_harbour/room.py",
+        "scope": {
+          "variant": "harbour",
+          "model": "pixel_harbour",
+          "owner": "pixel_arc",
+          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+        }
+      },
+      {
+        "id": "stack",
+        "targets": [
+          [
+            "pixel.fit",
+            "stack"
+          ]
+        ],
+        "status": "INCONCLUSIVE",
+        "summary": "{\"pairs\": {\"back / floor\": {\"gap_mm\": 0.18, \"overlap_mm3\": 0.0}, \"back / loop\": {\"gap_mm\": 0.2, \"overlap_mm3\": 0.0}, \"back / phone\": {\"gap_mm\": 0.0, \"overlap_mm3\": 0.0}, \"back / rim\": {\"gap_mm\": 0.106066, \"overlap_mm3\": 0.0}, \"floor / phone\": {\"gap_mm\": 0.0, \"overlap_mm3\": 0.0}, \"floor / rim\": {\"gap_mm\": 12.370162, \"overlap_mm3\": 0.0}, \"loop / floor\": {\"gap_mm\": 0.4, \"overlap_mm3\": 0.0}, \"loop / phone\": {\"gap_mm\": 1.6, \"overlap_mm3\": 0.0}, \"loop / rim\": {\"gap_mm\": 14.562366, \"overlap_mm3\": 0.0}, \"phone / rim\": {\"gap_mm\": 0.0, \"overlap_mm3\": 2.469665}}, \"steps\": {\"floor\": {\"fixed\": [\"back\", \"loop\"], \"maximum_sampled_overlap\": {\"at\": 0.0, \"first\": \"floor\", \"overlap_mm3\": 0.0, \"sample\": 0, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 12, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 19.0], \"turn_deg\": 0.0}], \"moving\": [\"floor\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 13, \"status\": \"passed\"}, \"loop\": {\"fixed\": [\"back\"], \"maximum_sampled_overlap\": {\"at\": 0.0, \"first\": \"loop\", \"overlap_mm3\": 0.0, \"sample\": 0, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 12, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 24.0], \"turn_deg\": 0.0}], \"moving\": [\"loop\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 13, \"status\": \"passed\"}, \"phone\": {\"fixed\": [\"back\", \"loop\", \"floor\"], \"maximum_sampled_overlap\": {\"at\": 0.0, \"first\": \"phone\", \"overlap_mm3\": 0.0, \"sample\": 0, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 12, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 27.0], \"turn_deg\": 0.0}], \"moving\": [\"phone\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 13, \"status\": \"passed\"}, \"rim\": {\"first_failed\": {\"at\": 0.5782074502906248, \"error\": null, \"first\": \"rim\", \"gap_mm\": null, \"overlap_mm3\": 1.4887125558202712, \"sample\": 10, \"second\": \"phone\"}, \"fixed\": [\"back\", \"loop\", \"floor\", \"phone\"], \"maximum_sampled_overlap\": {\"at\": 0.875, \"first\": \"rim\", \"overlap_mm3\": 469.90053714849614, \"sample\": 16, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 16, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 35.0], \"turn_deg\": 0.0}], \"moving\": [\"rim\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 19, \"status\": \"failed\"}}, \"unresolved\": \"Relaxed rim intersects during fit. No elastic recovery or load retention proof.\"}",
+        "reference": "model/pixel_harbour/guide.py",
+        "scope": {
+          "variant": "harbour",
+          "model": "pixel_harbour",
+          "owner": "pixel_arc",
+          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+        }
+      },
+      {
+        "id": "access",
+        "targets": [
+          [
+            "pixel.protect",
+            "access"
+          ]
+        ],
+        "status": "FAIL",
+        "summary": "{\"blocked\": [{\"args\": [-0.9, -3.4, 14.0, 8.0, 1.4], \"back\": {\"gap_mm\": 0.0, \"overlap_mm3\": 1.921867}, \"name\": \"plug\", \"rim\": {\"gap_mm\": 0.7, \"overlap_mm3\": 0.0}}, {\"args\": [0.9, -3.4, 14.0, 8.0, 1.4], \"back\": {\"gap_mm\": 0.0, \"overlap_mm3\": 1.921867}, \"name\": \"plug\", \"rim\": {\"gap_mm\": 0.7, \"overlap_mm3\": 0.0}}], \"gauges\": [{\"args\": [-17.5, -4.0, 12.7, 3.6, 0.0], \"back\": {\"gap_mm\": 2.2, \"overlap_mm3\": 0.0}, \"name\": \"lower left\", \"rim\": {\"gap_mm\": 2.75, \"overlap_mm3\": 0.0}}, {\"args\": [17.5, -4.0, 12.7, 3.6, 0.0], \"back\": {\"gap_mm\": 2.2, \"overlap_mm3\": 0.0}, \"name\": \"lower right\", \"rim\": {\"gap_mm\": 2.75, \"overlap_mm3\": 0.0}}, {\"args\": [-25.0, -4.0, 4.1, 2.9, 0.85, true], \"back\": {\"gap_mm\": 2.55, \"overlap_mm3\": 0.0}, \"name\": \"mic\", \"rim\": {\"gap_mm\": 0.4, \"overlap_mm3\": 0.0}}, {\"args\": [0.0, -4.0, 12.35, 6.5, 2.6], \"back\": {\"gap_mm\": 0.75, \"overlap_mm3\": 0.0}, \"name\": \"plug\", \"rim\": {\"gap_mm\": 2.05, \"overlap_mm3\": 0.0}}, {\"args\": [-0.9, -4.6, 12.35, 6.5, 2.6], \"back\": {\"gap_mm\": 1.35, \"overlap_mm3\": 0.0}, \"name\": \"plug\", \"rim\": {\"gap_mm\": 2.65, \"overlap_mm3\": 0.0}}, {\"args\": [0.9, -4.6, 12.35, 6.5, 2.6], \"back\": {\"gap_mm\": 1.35, \"overlap_mm3\": 0.0}, \"name\": \"plug\", \"rim\": {\"gap_mm\": 2.65, \"overlap_mm3\": 0.0}}, {\"args\": [-0.9, -3.4, 12.35, 6.5, 2.6], \"back\": {\"gap_mm\": 0.15, \"overlap_mm3\": 0.0}, \"name\": \"plug\", \"rim\": {\"gap_mm\": 1.45, \"overlap_mm3\": 0.0}}, {\"args\": [0.9, -3.4, 12.35, 6.5, 2.6], \"back\": {\"gap_mm\": 0.15, \"overlap_mm3\": 0.0}, \"name\": \"plug\", \"rim\": {\"gap_mm\": 1.45, \"overlap_mm3\": 0.0}}, {\"args\": [0.0, -4.0, 14.0, 8.0, 1.4], \"back\": {\"gap_mm\": 0.0, \"overlap_mm3\": 0.0}, \"name\": \"plug\", \"rim\": {\"gap_mm\": 1.3, \"overlap_mm3\": 0.0}}, {\"args\": [-0.9, -4.6, 14.0, 8.0, 1.4], \"back\": {\"gap_mm\": 0.6, \"overlap_mm3\": 0.0}, \"name\": \"plug\", \"rim\": {\"gap_mm\": 1.9, \"overlap_mm3\": 0.0}}, {\"args\": [0.9, -4.6, 14.0, 8.0, 1.4], \"back\": {\"gap_mm\": 0.6, \"overlap_mm3\": 0.0}, \"name\": \"plug\", \"rim\": {\"gap_mm\": 1.9, \"overlap_mm3\": 0.0}}, {\"args\": [-0.9, -3.4, 14.0, 8.0, 1.4], \"back\": {\"gap_mm\": 0.0, \"overlap_mm3\": 1.921867}, \"name\": \"plug\", \"rim\": {\"gap_mm\": 0.7, \"overlap_mm3\": 0.0}}, {\"args\": [0.9, -3.4, 14.0, 8.0, 1.4], \"back\": {\"gap_mm\": 0.0, \"overlap_mm3\": 1.921867}, \"name\": \"plug\", \"rim\": {\"gap_mm\": 0.7, \"overlap_mm3\": 0.0}}], \"guard\": {\"added_mm3\": {\"back\": 19493.726133667893, \"floor\": 0.0, \"loop\": 895.3315442974857}, \"keys\": [{\"nominal_gap_mm\": 0.23999999999999488, \"y_mm\": 35.05}, {\"nominal_gap_mm\": 0.2400000000000091, \"y_mm\": 21.35}, {\"nominal_gap_mm\": 0.240000000000002, \"y_mm\": 10.75}], \"lenses\": {\"ultra\": {\"fixed_mm\": {\"back\": 0.24794353027312926, \"floor\": 29.697882124863618, \"rim\": 5.642253152518307}, \"swept_mm\": 2.116129479235779}, \"wide\": {\"fixed_mm\": {\"back\": 3.8261324203594316, \"floor\": 48.67192060297184, \"rim\": 4.937415572066841}, \"swept_mm\": 26.015641329972738}}, \"pivot_bound_mm\": 33.021243162546135, \"screen_mm\": 1.3000001, \"tall_camera_lip_mm\": 2.4000000000000004, \"thickness_mm\": 16.8000001, \"upright_overlap_mm3\": {\"22\": {\"back\": 52.62042123213136, \"floor\": 0.0, \"loop\": 0.0, \"phone\": 0.0, \"rim\": 0.0}, \"23\": {\"back\": 115.70956822735624, \"floor\": 0.0, \"loop\": 0.0, \"phone\": 0.0, \"rim\": 0.0}, \"24\": {\"back\": 183.94836511342422, \"floor\": 0.0, \"loop\": 0.0, \"phone\": 0.0, \"rim\": 0.0}}}}",
+        "reference": "model/pixel_harbour/parts.py",
+        "scope": {
+          "variant": "harbour",
+          "model": "pixel_harbour",
+          "owner": "pixel_arc",
+          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+        }
+      },
+      {
+        "id": "kit",
+        "targets": [
+          [
+            "pixel.make",
+            "kit"
+          ]
+        ],
+        "status": "INCONCLUSIVE",
+        "summary": "{\"jobs\": {\"rigid\": \"e5fbd90ff8465ab2a22d47b0c6243017f90ca454a969be4aeb2d99c8945e6b9a\", \"soft\": \"53cca7db9947b6c10ecdd923ccf22711a7bbe03c326cc68af5c3ff3507e6f5d3\"}, \"steps\": {\"floor\": {\"fixed\": [\"back\", \"loop\"], \"maximum_sampled_overlap\": {\"at\": 0.0, \"first\": \"floor\", \"overlap_mm3\": 0.0, \"sample\": 0, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 12, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 19.0], \"turn_deg\": 0.0}], \"moving\": [\"floor\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 13, \"status\": \"passed\"}, \"loop\": {\"fixed\": [\"back\"], \"maximum_sampled_overlap\": {\"at\": 0.0, \"first\": \"loop\", \"overlap_mm3\": 0.0, \"sample\": 0, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 12, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 24.0], \"turn_deg\": 0.0}], \"moving\": [\"loop\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 13, \"status\": \"passed\"}, \"phone\": {\"fixed\": [\"back\", \"loop\", \"floor\"], \"maximum_sampled_overlap\": {\"at\": 0.0, \"first\": \"phone\", \"overlap_mm3\": 0.0, \"sample\": 0, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 12, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 27.0], \"turn_deg\": 0.0}], \"moving\": [\"phone\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 13, \"status\": \"passed\"}, \"rim\": {\"first_failed\": {\"at\": 0.5782074502906248, \"error\": null, \"first\": \"rim\", \"gap_mm\": null, \"overlap_mm3\": 1.4887125558202712, \"sample\": 10, \"second\": \"phone\"}, \"fixed\": [\"back\", \"loop\", \"floor\", \"phone\"], \"maximum_sampled_overlap\": {\"at\": 0.875, \"first\": \"rim\", \"overlap_mm3\": 469.90053714849614, \"sample\": 16, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 16, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 35.0], \"turn_deg\": 0.0}], \"moving\": [\"rim\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 19, \"status\": \"failed\"}}, \"unresolved\": \"Matching exchange bodies. Assembly requires unproved rim stretch and recovery.\"}",
+        "reference": "model/pixel_harbour/notes/checks.md",
+        "scope": {
+          "variant": "harbour",
+          "model": "pixel_harbour",
+          "owner": "pixel_arc",
+          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+        }
+      },
+      {
+        "id": "slice",
+        "targets": [
+          [
+            "pixel.make",
+            "slice"
+          ]
+        ],
+        "status": "FAIL",
+        "summary": "{\"jobs\": {\"rigid\": {\"commands\": {\"chain_starts\": 8312, \"edge_mm\": 53.400000500000004, \"land_counts\": [9, 9, 9, 9, 9, 9, 9, 9, 9], \"layers\": 35, \"least_start_overlap_mm\": 0.0023124, \"misses\": 0, \"necks\": [{\"central_width_mm\": 2.8761, \"centre_layers\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], \"x_mm\": 31.0}, {\"central_width_mm\": 2.8769, \"centre_layers\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], \"x_mm\": 55.0}, {\"central_width_mm\": 2.8763, \"centre_layers\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], \"x_mm\": 29.0}, {\"central_width_mm\": 2.8766, \"centre_layers\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], \"x_mm\": 57.0}, {\"central_width_mm\": 2.8766, \"centre_layers\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], \"x_mm\": 27.0}, {\"central_width_mm\": 2.8764, \"centre_layers\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], \"x_mm\": 59.0}, {\"central_width_mm\": 2.8768, \"centre_layers\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], \"x_mm\": 25.0}, {\"central_width_mm\": 2.8762, \"centre_layers\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], \"x_mm\": 61.0}, {\"central_width_mm\": 2.877, \"centre_layers\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], \"x_mm\": 23.5}, {\"central_width_mm\": 2.876, \"centre_layers\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], \"x_mm\": 62.5}, {\"central_width_mm\": 1.1478, \"centre_layers\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], \"x_mm\": 21.6}, {\"central_width_mm\": 1.1478, \"centre_layers\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], \"x_mm\": 64.4}], \"roofs\": [{\"layers\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], \"x_mm\": -19.0, \"y_mm\": 8.0}, {\"layers\": [1, 2, 3, 4, 5, 6], \"x_mm\": -19.0, \"y_mm\": 12.0}, {\"layers\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], \"x_mm\": 19.0, \"y_mm\": 8.0}, {\"layers\": [1, 2, 3, 4, 5, 6], \"x_mm\": 19.0, \"y_mm\": 12.0}], \"weakest_line\": [53.154000610351574, -22.320999999999998, 32.81000061035155, -22.320999999999998, 0.4, 0.419999, \"Outer wall\"]}, \"settings\": {\"filament_settings_id\": [\"Generic PETG @Qidi Q2C 0.4 nozzle\"], \"filament_type\": [\"PETG\"], \"layer_height\": \"0.2\", \"nozzle_diameter\": [\"0.4\"], \"printer_model\": \"Qidi Q2C\", \"sparse_infill_density\": \"100%\", \"wall_loops\": \"4\"}, \"support\": {\"effective_max_bridge_length_mm\": \"10\", \"effective_support_threshold_angle\": \"30\", \"effective_support_type\": \"tree(auto)\", \"generated\": false, \"ok\": true, \"supported_plates\": []}}, \"soft\": {\"commands\": {\"chain_starts\": 1331, \"edge_mm\": 51.2500005, \"key_web\": [{\"layers\": 27, \"min_width_mm\": 0.7595, \"y_mm\": 6.0}, {\"layers\": 27, \"min_width_mm\": 0.7595, \"y_mm\": 15.95}, {\"layers\": 27, \"min_width_mm\": 0.7595, \"y_mm\": 28.0}], \"layers\": 81, \"least_start_overlap_mm\": -0.0491555, \"misses\": 3, \"weakest_line\": [-40.423999618530274, -39.265, -40.319999618530275, -39.265, 8.6, 0.510229, \"Overhang wall\"]}, \"settings\": {\"filament_settings_id\": [\"Diagnostic Generic TPU 95A Q2C 0.4 - damping study\"], \"filament_type\": [\"TPU\"], \"layer_height\": \"0.2\", \"nozzle_diameter\": [\"0.4\"], \"printer_model\": \"Qidi Q2C\", \"sparse_infill_density\": \"100%\", \"wall_loops\": \"2\"}, \"support\": {\"effective_max_bridge_length_mm\": \"10\", \"effective_support_threshold_angle\": \"30\", \"effective_support_type\": \"tree(auto)\", \"generated\": false, \"ok\": true, \"supported_plates\": []}}}, \"total_missed_starts\": 3}",
+        "reference": "model/pixel_harbour/paths.py",
+        "scope": {
+          "variant": "harbour",
+          "model": "pixel_harbour",
+          "owner": "pixel_arc",
+          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+        }
+      },
+      {
+        "id": "use",
+        "targets": [
+          [
+            "pixel.review",
+            "use"
+          ]
+        ],
+        "status": "INCONCLUSIVE",
+        "summary": "{\"assembly\": {\"floor\": {\"fixed\": [\"back\", \"loop\"], \"maximum_sampled_overlap\": {\"at\": 0.0, \"first\": \"floor\", \"overlap_mm3\": 0.0, \"sample\": 0, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 12, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 19.0], \"turn_deg\": 0.0}], \"moving\": [\"floor\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 13, \"status\": \"passed\"}, \"loop\": {\"fixed\": [\"back\"], \"maximum_sampled_overlap\": {\"at\": 0.0, \"first\": \"loop\", \"overlap_mm3\": 0.0, \"sample\": 0, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 12, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 24.0], \"turn_deg\": 0.0}], \"moving\": [\"loop\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 13, \"status\": \"passed\"}, \"phone\": {\"fixed\": [\"back\", \"loop\", \"floor\"], \"maximum_sampled_overlap\": {\"at\": 0.0, \"first\": \"phone\", \"overlap_mm3\": 0.0, \"sample\": 0, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 12, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 27.0], \"turn_deg\": 0.0}], \"moving\": [\"phone\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 13, \"status\": \"passed\"}, \"rim\": {\"first_failed\": {\"at\": 0.5782074502906248, \"error\": null, \"first\": \"rim\", \"gap_mm\": null, \"overlap_mm3\": 1.4887125558202712, \"sample\": 10, \"second\": \"phone\"}, \"fixed\": [\"back\", \"loop\", \"floor\", \"phone\"], \"maximum_sampled_overlap\": {\"at\": 0.875, \"first\": \"rim\", \"overlap_mm3\": 469.90053714849614, \"sample\": 16, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 16, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 35.0], \"turn_deg\": 0.0}], \"moving\": [\"rim\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 19, \"status\": \"failed\"}}, \"movies\": {\"assembly\": {\"bytes\": 2009185, \"captions\": true, \"changed\": 14822, \"codec\": \"avc1\", \"entry\": \"#play=all&t=2.1\", \"file\": \"pixel-harbour-f8dffb0ca127.html\", \"height\": 720, \"seconds\": 9.583333, \"silent\": true, \"width\": 1280}, \"use\": {\"bytes\": 972646, \"captions\": true, \"changed\": 18344, \"codec\": \"avc1\", \"entry\": \"#seat&at=10\", \"file\": \"pixel-harbour.html\", \"height\": 720, \"seconds\": 10.5, \"silent\": true, \"width\": 1280}}, \"unresolved\": \"Mechanism and full gauge shown. Successful human pickup is absent.\"}",
+        "reference": "model/pixel_harbour/notes/checks.md",
+        "scope": {
+          "variant": "harbour",
+          "model": "pixel_harbour",
+          "owner": "pixel_arc",
+          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+        }
+      }
+    ],
+    "hypotheses": []
+  },
+  "help": null,
+  "available_variants": [
+    "arc",
+    "bridge",
+    "roll",
+    "key",
+    "harbour"
+  ],
+  "available_checks": [
+    "bank",
+    "alignment",
+    "balance",
+    "approach",
+    "transfer",
+    "hold",
+    "retention",
+    "bulk",
+    "stack",
+    "access",
+    "kit",
+    "slice",
+    "use"
+  ],
+  "acceptance": {
+    "claim": "product",
+    "decision": "DENY",
+    "reasons": [
+      "pixel.seat/balance: FAIL",
+      "pixel.seat/printed: missing evidence provider",
+      "pixel.pickup/approach: INCONCLUSIVE",
+      "pixel.pickup/transfer: INCONCLUSIVE",
+      "pixel.pickup/hold: INCONCLUSIVE",
+      "pixel.pickup/blind: missing evidence provider",
+      "pixel.motion/retention: INCONCLUSIVE",
+      "pixel.motion/wear: missing evidence provider",
+      "pixel.profile/bulk: INCONCLUSIVE",
+      "pixel.profile/carry: missing evidence provider",
+      "pixel.fit/stack: INCONCLUSIVE",
+      "pixel.fit/device: missing evidence provider",
+      "pixel.protect/access: FAIL",
+      "pixel.protect/device: missing evidence provider",
+      "pixel.make/kit: INCONCLUSIVE",
+      "pixel.make/slice: FAIL",
+      "pixel.make/print: missing evidence provider",
+      "pixel.review/use: INCONCLUSIVE"
+    ]
+  }
+}

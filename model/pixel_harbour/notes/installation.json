@@ -1,0 +1,157 @@
+{
+  "guide": "2df29b873546dd30dc5fe1d5df2e9ee59bcbff0634756f951622161d4b7e7755",
+  "revision": "f8dffb0ca127",
+  "steps": {
+    "loop": {
+      "status": "passed",
+      "moving": [
+        "loop"
+      ],
+      "fixed": [
+        "back"
+      ],
+      "samples": 13,
+      "moves": [
+        {
+          "shift_mm": [
+            0.0,
+            0.0,
+            24.0
+          ],
+          "intervals": 12,
+          "turn_deg": 0.0,
+          "axis": null,
+          "pivot_mm": null
+        }
+      ],
+      "requirement": {
+        "intent": "No rigid interference beyond CAD roundoff",
+        "max_overlap_mm3": 0.001
+      },
+      "maximum_sampled_overlap": {
+        "sample": 0,
+        "at": 0.0,
+        "first": "loop",
+        "second": "back",
+        "overlap_mm3": 0.0
+      }
+    },
+    "floor": {
+      "status": "passed",
+      "moving": [
+        "floor"
+      ],
+      "fixed": [
+        "back",
+        "loop"
+      ],
+      "samples": 13,
+      "moves": [
+        {
+          "shift_mm": [
+            0.0,
+            0.0,
+            19.0
+          ],
+          "intervals": 12,
+          "turn_deg": 0.0,
+          "axis": null,
+          "pivot_mm": null
+        }
+      ],
+      "requirement": {
+        "intent": "No rigid interference beyond CAD roundoff",
+        "max_overlap_mm3": 0.001
+      },
+      "maximum_sampled_overlap": {
+        "sample": 0,
+        "at": 0.0,
+        "first": "floor",
+        "second": "back",
+        "overlap_mm3": 0.0
+      }
+    },
+    "phone": {
+      "status": "passed",
+      "moving": [
+        "phone"
+      ],
+      "fixed": [
+        "back",
+        "loop",
+        "floor"
+      ],
+      "samples": 13,
+      "moves": [
+        {
+          "shift_mm": [
+            0.0,
+            0.0,
+            27.0
+          ],
+          "intervals": 12,
+          "turn_deg": 0.0,
+          "axis": null,
+          "pivot_mm": null
+        }
+      ],
+      "requirement": {
+        "intent": "No rigid interference beyond CAD roundoff",
+        "max_overlap_mm3": 0.001
+      },
+      "maximum_sampled_overlap": {
+        "sample": 0,
+        "at": 0.0,
+        "first": "phone",
+        "second": "back",
+        "overlap_mm3": 0.0
+      }
+    },
+    "rim": {
+      "status": "failed",
+      "moving": [
+        "rim"
+      ],
+      "fixed": [
+        "back",
+        "loop",
+        "floor",
+        "phone"
+      ],
+      "samples": 19,
+      "moves": [
+        {
+          "shift_mm": [
+            0.0,
+            0.0,
+            35.0
+          ],
+          "intervals": 16,
+          "turn_deg": 0.0,
+          "axis": null,
+          "pivot_mm": null
+        }
+      ],
+      "requirement": {
+        "intent": "No rigid interference beyond CAD roundoff",
+        "max_overlap_mm3": 0.001
+      },
+      "first_failed": {
+        "sample": 10,
+        "at": 0.5782074502906248,
+        "first": "rim",
+        "second": "phone",
+        "error": null,
+        "overlap_mm3": 1.4887125558202712,
+        "gap_mm": null
+      },
+      "maximum_sampled_overlap": {
+        "sample": 16,
+        "at": 0.875,
+        "first": "rim",
+        "second": "back",
+        "overlap_mm3": 469.90053714849614
+      }
+    }
+  }
+}

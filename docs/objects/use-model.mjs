@@ -10,6 +10,10 @@ export async function readModel(id) {
 
 export async function loadModel(id,read=readModel) {
   switch(id){
+    case 'pixel-harbour':{
+      const [{harbour},data]=await Promise.all([import('./pixel-harbour.mjs'),read(id)])
+      return harbour(data)
+    }
     case 'pixel-key':{
       const [{keyStudy},data,old]=await Promise.all([import('./pixel-key.mjs'),read(id),read('pixel-arc')])
       return keyStudy(data,old)
