@@ -29,7 +29,7 @@ done
 ```sh
 p=model/pixel_harbour
 work=$(mktemp -d)
-for study in compare section entry limits compliance relief flotation; do
+for study in compare section entry limits touch compliance relief flotation; do
   ./execute.py --threads 1 "$p/$study.py"
 done
 ```

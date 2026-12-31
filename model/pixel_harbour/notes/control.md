@@ -30,6 +30,27 @@ In the middle row at zero yaw with a straight wrist approach, the shallow sweep 
 
 The model follows a prescribed point on the moving ring. A real pad can flatten, slide, roll and change the point it loads. The case and cloth can move. [Measurements of fingertip motion under compression](https://pmc.ncbi.nlm.nih.gov/articles/PMC8778951/) distinguish specimens and loading conditions. A 2 mm imposed displacement in one test supplies no general allowance to close a simulated gap. There is no adjustment for favourable friction or for ignored skin overlap here.
 
+## What changes if the finger finds a different spot?
+
+[Separate the first force from the arm pose](../touch.py). Use the same 25 mm commercial-size opening. Grant a round local patch of skin contact, once on the outside as the finger reaches down and once on the inside as it curls back. A tangency must reach the actual tube and avoid the hinge. Exclude positions on the far side of the opening where the opposite tube would contact first. Test 72 starting swivel angles, and sample the contact angle around the tube every quarter degree. There is no imposed turn.
+
+For opening axis **u**, contact location **p** relative to the pivot and unit force **n** normal to the tube, the opening moment per unit pressure force is (**u** × **p**) · **n**. Add friction either in the most favourable tangent direction or along the projected horizontal finger motion. The first is an optimistic bound. The second gives friction its full assumed value during sliding. A purely horizontal normal has no slip along its tangent in this comparison. With the fingertip above the tube centre, the normal component alone always closes or gives zero moment for this circular hinge geometry. The calculation checks that sign analytically.
+
+The table counts starting positions that admit **any positive opening moment** with the sliding direction, out of 72. The last two columns allow the contact to move up to 30° each way around the opening in 5° steps while the finger keeps its direction. All columns allow either side of the rim, 1.5 mm of local flattening against the backing, zero joint drag and no other finger obstructions. The coefficients and flattening are sensitivity assumptions.
+
+| Local radius | Approach | On the approach line, μ = 0.50 | Contact can shift, μ = 0.50 | Contact can shift, μ = 0.80 |
+| ---: | --- | ---: | ---: | ---: |
+| 7.5 mm | Straight | 53 | 61 | 72 |
+| 7.5 mm | ±24° | 53 | 67 | 72 |
+| 13.2 mm | Straight | 25 | 25 | 53 |
+| 13.2 mm | ±24° | 26 | 26 | 53 |
+| 18.7 mm | Straight | 0 | 0 | 31 |
+| 18.7 mm | ±24° | 0 | 0 | 38 |
+
+At 13.2 mm radius and μ = 0.50 the straight-line test finds 25 outside starts and **zero inside starts** in the sliding direction. Giving the contact a sideways search and the best possible static traction increases the straight approach to 39. At μ = 0.80 that optimistic limit reaches 72, while horizontal slip gives only 53. Removing the 1.5 mm backing allowance at μ = 0.50 leaves zero straight-line starts for this radius.
+
+This reveals how a single forced approach can miss useful contacts. It gives no licence to select the best friction, contact or finger size for the owner. A tangent point can still be unreachable. The calculation does not enforce the approach path, finger and nail shape, reaction balance, preload, unintended swivel, friction during actual movement or handoff. Even **72 possible starts** cannot demonstrate one continuous pickup.
+
 ## A control that distinguishes success and failure
 
 Start with the ring **already upright**. With the original arm restrictions the straight five-position search clears only the middle sample. Removing the cloth and leg still fails to produce a complete path. The artificial lip alone cannot explain this.
