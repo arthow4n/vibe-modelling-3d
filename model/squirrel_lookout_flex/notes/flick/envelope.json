@@ -1,0 +1,80 @@
+{
+  "margin_mm": 1.5,
+  "seated": {
+    "body / lower": {
+      "accepted": 1,
+      "least_bound_mm": 3.0493709229370847,
+      "sampled_mm": 12.834384323211928,
+      "angles_deg": [
+        17.0,
+        0.0,
+        0.0
+      ]
+    },
+    "body / middle": {
+      "accepted": 16,
+      "least_bound_mm": 1.7310314688370032,
+      "sampled_mm": 5.400066990025813,
+      "angles_deg": [
+        2.125,
+        2.75,
+        0.0
+      ]
+    },
+    "stem / middle": {
+      "accepted": 2048,
+      "least_bound_mm": 1.8114430146439413,
+      "sampled_mm": 2.7286297944326936,
+      "angles_deg": [
+        0.53125,
+        15.125,
+        0.0
+      ]
+    },
+    "body / tip": {
+      "accepted": 81,
+      "least_bound_mm": 1.5503630607262338,
+      "sampled_mm": 3.6616918718240967,
+      "angles_deg": [
+        0.53125,
+        0.6875,
+        2.0625
+      ]
+    },
+    "stem / tip": {
+      "accepted": 81,
+      "least_bound_mm": 1.6999652029401897,
+      "sampled_mm": 14.660226272529925,
+      "angles_deg": [
+        29.75,
+        82.5,
+        123.75
+      ]
+    },
+    "lower / tip": {
+      "accepted": 4096,
+      "least_bound_mm": 1.776730124060828,
+      "sampled_mm": 2.728902692499645,
+      "angles_deg": [
+        0.0,
+        51.5625,
+        130.96875
+      ]
+    }
+  },
+  "removal": {
+    "lower": {
+      "rock_mm": 5.7931,
+      "slide_mm": 6.0288
+    },
+    "middle": {
+      "rock_mm": 9.5893,
+      "slide_mm": 9.9017
+    },
+    "tip": {
+      "rock_mm": 18.5019,
+      "slide_mm": 18.8654
+    }
+  },
+  "rejected_obstructed_pivot": true
+}

@@ -4,7 +4,7 @@
     "width": 390,
     "height": 844
   },
-  "assembly": "reviews/squirrel-bramble-c16902778e2e.html",
+  "assembly": "reviews/squirrel-bramble-eb7f5b52bd05.html",
   "movies": {
     "remove": {
       "codec_name": "h264",
@@ -13,7 +13,7 @@
       "height": 720,
       "duration": "2.291667",
       "nb_frames": "55",
-      "bytes": 522700
+      "bytes": 527190
     },
     "whole": {
       "codec_name": "h264",
@@ -22,7 +22,7 @@
       "height": 1280,
       "duration": "8.041667",
       "nb_frames": "193",
-      "bytes": 1749895
+      "bytes": 1764317
     },
     "assembly": {
       "codec_name": "h264",
@@ -31,19 +31,19 @@
       "height": 720,
       "duration": "5.583333",
       "nb_frames": "134",
-      "bytes": 1399232
+      "bytes": 1400827
     }
   },
   "feedback": {
     "use": {
       "notes": 2,
       "characters": 12137,
-      "hash": 336
+      "hash": 349
     },
     "seat": {
       "notes": 2,
       "characters": 12137,
-      "hash": 633
+      "hash": 636
     },
     "build": {
       "notes": 2,
@@ -75,5 +75,10 @@
     "build",
     "video",
     "tour"
-  ]
+  ],
+  "entry": {
+    "model": "bramble",
+    "position": "Seated",
+    "at": "3"
+  }
 }

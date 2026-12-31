@@ -484,14 +484,14 @@
   },
   "tail": {
     "name": "tail",
-    "step_sha256": "36e76b286fc4ee9bf85cfc3a8570fcc4008341a74e1efb7309457de4c7641df4",
-    "stl_sha256": "379fab6ec08d3a2c3255c11fdea00c80295191f633ab9627e8f7d4296f54bf29",
+    "step_sha256": "45a5427418285fce38d01e3cc3315c738d03acef8b25f5585c7cb6458de7de0f",
+    "stl_sha256": "da7e0ed23d33a7432263eed402105697a9abcafe3204da2a55d6f4158e467353",
     "solids": 4,
     "enclosed_voids": 0,
-    "triangles": 353114,
-    "step_mm3": 35268.2102,
-    "stl_mm3": 35319.315,
-    "max_coordinate_error_mm": 0.041212,
+    "triangles": 357078,
+    "step_mm3": 35497.9332,
+    "stl_mm3": 35547.8346,
+    "max_coordinate_error_mm": 0.040827,
     "max_relative_volume_error": 0.00172494,
     "orca": {
       "slicer_version": "2.4.2",
@@ -525,13 +525,13 @@
       "plate_estimates": [
         {
           "plate": 1,
-          "filament_g": 17.06,
-          "normal_time": "51m 52s"
+          "filament_g": 17.07,
+          "normal_time": "51m 55s"
         }
       ],
       "review_required": true,
       "primary_gcode_sha256": {
-        "plate_1.gcode": "9d2c223f0afa7a31d34df687594a35b29c819fe2067c91f1d076f6b8ab9d62f2"
+        "plate_1.gcode": "1208dd51fb3bc4a15714f4987a82a861dfdb3e2a7ab208b9023ed808d03c9370"
       },
       "notice_count": 0,
       "support_probe": {
@@ -571,9 +571,9 @@
           "cadquery": "2.8.0",
           "ocp": "7.9.3.1"
         },
-        "artifact_identity": "87fcf234068147397fbce6b3bf9eecd52cfc593cc36b78bf7c5ea0b887894531",
-        "step_sha256": "36e76b286fc4ee9bf85cfc3a8570fcc4008341a74e1efb7309457de4c7641df4",
-        "stl_sha256": "379fab6ec08d3a2c3255c11fdea00c80295191f633ab9627e8f7d4296f54bf29",
+        "artifact_identity": "67fc96a10747f1880e4d1bd13649db07422bf93d1114e07ab38bde2d823b68be",
+        "step_sha256": "45a5427418285fce38d01e3cc3315c738d03acef8b25f5585c7cb6458de7de0f",
+        "stl_sha256": "da7e0ed23d33a7432263eed402105697a9abcafe3204da2a55d6f4158e467353",
         "tessellation": {
           "linear_mm": 0.003,
           "angular_rad": 0.5,
@@ -641,89 +641,89 @@
       "sparse_infill_pattern": "adaptivecubic",
       "curr_bed_type": "High Temp Plate"
     },
-    "delivered_step_sha256": "f5a53c068503fad4e09e425495fc040c8b442057992b5fe1a8c5c0489f7ff6b2",
+    "delivered_step_sha256": "b893faddde0ce8c45f1bfe22ec071e7799bd9aa5c6e135927c9f97a8be1875fa",
     "feed": {
       "stem": {
-        "feed_g": 4.441461,
+        "feed_g": 4.48745,
         "feed_centre_mm": [
-          44.55164,
-          34.28433,
-          9.209
+          44.4629,
+          34.14078,
+          9.3257
         ]
       },
       "lower": {
-        "feed_g": 4.393175,
+        "feed_g": 4.394309,
         "feed_centre_mm": [
-          38.38208,
-          52.81422,
-          10.67415
+          38.38276,
+          52.8139,
+          10.67275
         ]
       },
       "middle": {
-        "feed_g": 4.284607,
+        "feed_g": 4.282261,
         "feed_centre_mm": [
-          22.11118,
-          69.15266,
-          10.55659
+          22.08297,
+          69.13942,
+          10.55603
         ]
       },
       "tip": {
-        "feed_g": 2.712109,
+        "feed_g": 2.711836,
         "feed_centre_mm": [
-          11.84216,
-          82.86017,
-          12.23536
+          11.83994,
+          82.86519,
+          12.23456
         ]
       }
     },
     "radial_gaps_mm": [
       {
         "same": [
-          0.4454,
+          0.4456,
           5.8,
           5.8
         ],
         "adjoining": [
-          0.2656,
+          0.2655,
           6.0,
           5.8
         ]
       },
       {
         "same": [
-          0.4454,
-          5.8,
-          5.8
-        ],
-        "adjoining": [
-          0.2651,
-          6.0,
-          5.8
-        ]
-      },
-      {
-        "same": [
-          0.4453,
+          0.4458,
           10.6,
           10.6
         ],
         "adjoining": [
-          0.2653,
+          0.2658,
           6.0,
           5.8
+        ]
+      },
+      {
+        "same": [
+          0.4456,
+          10.6,
+          10.6
+        ],
+        "adjoining": [
+          0.266,
+          4.4,
+          4.2
         ]
       }
     ],
     "support_bounds_mm": {
       "Support": [
         [
-          12.56,
-          8.59,
+          12.68,
+          9.66,
           0.2
         ],
         [
-          36.48,
-          27.91,
+          35.22,
+          27.19,
           8.0
         ]
       ],
@@ -734,8 +734,8 @@
           8.2
         ],
         [
-          34.93,
-          24.03,
+          33.78,
+          23.95,
           8.4
         ]
       ]

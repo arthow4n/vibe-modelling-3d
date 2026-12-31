@@ -1,10 +1,10 @@
 import {links} from './flick.mjs'
-import {brambleReview,flexReview} from './lookout-flex.mjs'
+import {loadFlex} from './lookout-flex.mjs'
+const variant=document.body.dataset.model||'lookout-flex'
 import {sequence} from './use-sequence.mjs'
 import {usePlayer} from './use-player.mjs'
 import {linkView} from './view-link.mjs'
 
-const bramble=document.body.dataset.model==='bramble'
 const $=id=>document.getElementById(id)
 const slider=$('move'),play=$('play')
 const steps={
@@ -159,7 +159,7 @@ function film(){
     slider.value=n
     const frame=1070+n
     $('field').src='../images/flick/field-'+frame+'.jpg'
-    $('sample').src='../images/'+(bramble?'bramble':'lookout-flex')+'/cad-'+frame+'.webp'
+    $('sample').src='../images/'+variant+'/cad-'+frame+'.webp'
     $('stamp').value=(frame/25).toFixed(2)+' s · '+frame
     $('inspectPair').href='#flick&at='+n+'&look=side'
     if(n===16)stop()
@@ -188,8 +188,7 @@ async function start(){
     if(!reply.ok)throw Error('Could not load '+name)
     return reply.json()
   }
-  const review=bramble?brambleReview:flexReview
-  source=review(...await Promise.all([load('lookout-flex'),load(bramble?'bramble':'lookout')]))
+  source=await loadFlex(variant,load)
   $('root').setAttribute('d',source.bodySlice)
   $('socket').setAttribute('d',source.tailSlice)
   view=linkView({name:document.title,fragment,
@@ -216,6 +215,6 @@ async function start(){
 }
 start().catch(error=>{
   console.error(error)
-  $('hint').textContent='3D is unavailable. See the film and notes below.'
+  $('hint').textContent='3D is unavailable. See the film and the print notes below.'
   $('poster').hidden=false
 })

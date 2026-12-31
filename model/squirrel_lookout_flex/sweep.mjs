@@ -5,14 +5,14 @@ import assert from 'node:assert/strict'
 import {readFileSync as file} from 'node:fs'
 import {chain} from '../../docs/objects/flick.mjs'
 import {transverse} from '../../docs/objects/sections.mjs'
+import {loadFlex} from '../../docs/objects/lookout-flex.mjs'
 import {loadModel} from '../../docs/objects/use-model.mjs'
 import {inspectSurface} from '../../examples/fit/hand-clearance.mjs'
 
 const read=id=>JSON.parse(file('docs/objects/'+id+'.json'))
-const bramble=process.argv.includes('--bramble')
-const source=await loadModel(bramble?'bramble':'lookout-flex',read)
+const source=await loadFlex(process.argv[2]||'lookout-flex',read)
 const {data}=source
-const metrics={frames:0,tests:0,seamWitnesses:0,maxPlaneOffset:0,blocked:{}}
+const metrics={stance:source.variant,frames:0,tests:0,seamWitnesses:0,maxPlaneOffset:0,blocked:{}}
 const forward=[60,66,71],back=[55,51,20]
 const axes=chain(data,[0,0,0])
 const resting=source.pose().parts.map(p=>p.mesh)
@@ -122,9 +122,10 @@ metrics.bearingSamples=seen.map(set=>set.size)
 // Measure daylight in the side projection. This is a visual gap
 // at three stations, separate from the mechanical clearance tests.
 metrics.backGap=[]
-const models=bramble?['lookout','lookout-flex','bramble']:['lookout','flick','lookout-flex']
-for(const id of models){
-  const model=await loadModel(id,read)
+const ids=source.variant==='bramble'?['lookout','lookout-flex','bramble']:
+  ['lookout','flick','lookout-flex','flick-flex']
+for(const id of ids){
+  const model=await (id==='bramble'||id.endsWith('-flex')?loadFlex:loadModel)(id,read)
   const [body,...rest]=model.pose().parts
   for(const x of [-12.03,.03,8.03]){
     function levels({mesh,shift=[0,0,0]}){

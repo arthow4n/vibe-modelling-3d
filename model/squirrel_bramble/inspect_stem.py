@@ -1,4 +1,4 @@
-"""Measure a supplied Flex stem checkpoint without replacing either delivered bed."""
+"""Check the shared Flex stem against its predecessor on the same sculpted body."""
 import json
 from pathlib import Path
 import sys
@@ -20,25 +20,27 @@ def section(shape, y):
     return sorted(v.X for v in line.intersect(shape).Vertices())
 
 
-def compare(folder):
+def compare(original):
     b = json.loads((DIR/'notes/beds.json').read_text())['body']
-    t = json.loads((folder/'beds.json').read_text())['tail']
-    step = folder/'tail.step'
+    t = json.loads((FLEX/'notes/beds.json').read_text())['tail']
+    step = FLEX/'tail.step'
     if digest(step) != t['step_sha256'] or digest(DIR/'body.step') != b['step_sha256']:
         raise ValueError('Check the STEP to slice links on both plates')
     body = open_body()
-    parts = cq.importers.importStep(str(step)).solids().vals()
+    parts = cq.importers.importStep(str(original)).solids().vals()
     if len(parts) != 4 or any(not p.isValid() or len(p.Shells()) != 1 for p in parts):
         raise ValueError('Check all four brush solids')
-    key = min(parts, key=lambda p: p.BoundingBox().ymin)
-    current = installed(components('tail')[0])
+    previous = installed(min(parts, key=lambda p: p.BoundingBox().ymin))
+    key = components('tail')[0]
     stem = installed(key)
     cheek = max(section(body, -2.2))
-    before = min(section(current, -1.9001))-cheek
+    before = min(section(previous, -1.9001))-cheek
     after = min(section(stem, -1.9001))-cheek
+    if not 0 < after < before:
+        raise ValueError('Check that the exposed stem is shorter')
     print('Visible spans', before, after, file=sys.stderr, flush=True)
     clip = cq.Solid.makeBox(30., 30., 70., (0., -15., 0.))
-    old = current.intersect(clip)
+    old = previous.intersect(clip)
     new = stem.intersect(clip)
     if not old.Solids() or not new.Solids():
         raise ValueError('Cannot compare empty clips')
@@ -48,9 +50,9 @@ def compare(folder):
     seat = meet(body, stem, SEATED, 'New stem seated on Bramble')
     tilted = meet(body, installed(key, UNLOCK), PairRequirement('Rocked', min_gap_mm=.15,
                   max_overlap_mm3=0), 'New stem before withdrawal')
-    return dict(body_sha256=digest(DIR/'body.step'), original_sha256=digest(FLEX/'tail.step'),
-                alternative_sha256=digest(step), cheek_x_mm=round(cheek, 5),
-                original_span_mm=round(before, 5), alternative_span_mm=round(after, 5),
+    return dict(body_sha256=digest(DIR/'body.step'), original_sha256=digest(original),
+                shared_sha256=digest(step), cheek_x_mm=round(cheek, 5),
+                original_span_mm=round(before, 5), shared_span_mm=round(after, 5),
                 differences_below_x30_mm3=differences, seated_overlap_mm3=seat.overlap_mm3,
                 seated_gap_mm=seat.gap_mm, tilted_overlap_mm3=tilted.overlap_mm3, tilted_gap_mm=tilted.gap_mm,
                 full_tail_g=load['tail_g'], upright=load['cases']['upright_stress'],

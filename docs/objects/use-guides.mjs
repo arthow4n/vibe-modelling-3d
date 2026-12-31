@@ -301,7 +301,6 @@ export function guides(source,page,params,options=params) {
     case 'pixel-bridge':
     case 'pixel-arc':return [source.guide]
     case 'flick':return [source.guide]
-    case 'bramble':
     case 'lookout-flex':return [source.guide]
     case 'lookout':return [lookout()]
     case 'squirrel':return [tail()]

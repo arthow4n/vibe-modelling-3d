@@ -27,7 +27,7 @@ def handling(height):
     q[11] -= .02773
     posture['left'] = q
     request = json.dumps(dict(posture=posture, step=STEPS), default=lambda a: a.round(10).tolist())
-    output = subprocess.run(['node', str(FLEX/'grip.mjs'), '--bramble'], input=request, text=True,
+    output = subprocess.run(['node', str(FLEX/'grip.mjs'), 'bramble'], input=request, text=True,
                             check=True, stdout=subprocess.PIPE)
     record = json.loads(output.stdout)
     replay(record['limbs'], record['results'], STEPS)

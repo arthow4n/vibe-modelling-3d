@@ -10,7 +10,7 @@
       "variant": "flex",
       "model": "squirrel_lookout_flex",
       "owner": "squirrel_lookout_flex",
-      "inputs": "95844bc797e6230f34d746d50c6d1f7c6e8c93c56278cc69c19a81247feebaaf"
+      "inputs": "f0dfef9738746b0dc93e9932b8a00053cbfa974a9d5eb7f78530e8fd0a2db149"
     },
     "focused": false,
     "directives": [],
@@ -28,7 +28,7 @@
         "questions": [
           {
             "id": "original",
-            "criterion": "Match Lookout\u2019s body geometry and sliced mesh. Preserve both earlier designs. Keep more projected space than Flick at three stations.",
+            "criterion": "Match Lookout\u2019s body geometry and sliced mesh. Preserve both earlier designs. Keep more projected space than Flick at three stations on Lookout Flex. Check the shorter exposed span and common brush on both bodies.",
             "mode": "CAD",
             "rationale": "",
             "status": "PASS",
@@ -70,7 +70,8 @@
         ],
         "acceptance_criteria": [
           "Use Lookout\u2019s body and the extra space between body and tail.",
-          "Leave Lookout and Flick unchanged."
+          "Leave Lookout and Flick unchanged.",
+          "Shorten the exposed stem. Offer the same articulated brush on the original Lookout and on the crouching Flick sculpt with an adapted socket."
         ],
         "coverage": "uncovered"
       },
@@ -359,13 +360,13 @@
           ]
         ],
         "status": "PASS",
-        "summary": "Lookout body identity and projected gaps at three stations",
+        "summary": "Both exposed spans, Lookout identity, back gaps and common tail",
         "reference": "model/squirrel_lookout_flex/notes/sweep.json",
         "scope": {
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "95844bc797e6230f34d746d50c6d1f7c6e8c93c56278cc69c19a81247feebaaf"
+          "inputs": "f0dfef9738746b0dc93e9932b8a00053cbfa974a9d5eb7f78530e8fd0a2db149"
         }
       },
       {
@@ -383,7 +384,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "95844bc797e6230f34d746d50c6d1f7c6e8c93c56278cc69c19a81247feebaaf"
+          "inputs": "f0dfef9738746b0dc93e9932b8a00053cbfa974a9d5eb7f78530e8fd0a2db149"
         }
       },
       {
@@ -401,7 +402,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "95844bc797e6230f34d746d50c6d1f7c6e8c93c56278cc69c19a81247feebaaf"
+          "inputs": "f0dfef9738746b0dc93e9932b8a00053cbfa974a9d5eb7f78530e8fd0a2db149"
         }
       },
       {
@@ -419,7 +420,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "95844bc797e6230f34d746d50c6d1f7c6e8c93c56278cc69c19a81247feebaaf"
+          "inputs": "f0dfef9738746b0dc93e9932b8a00053cbfa974a9d5eb7f78530e8fd0a2db149"
         }
       },
       {
@@ -437,7 +438,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "95844bc797e6230f34d746d50c6d1f7c6e8c93c56278cc69c19a81247feebaaf"
+          "inputs": "f0dfef9738746b0dc93e9932b8a00053cbfa974a9d5eb7f78530e8fd0a2db149"
         },
         "observations": [
           {
@@ -450,26 +451,27 @@
               ]
             },
             "status": "PASS",
-            "weight_N": 0.155253,
+            "weight_N": 0.155689,
             "bends_deg": [
               23.0,
               51.0,
               49.0
             ],
             "cg_mm": [
-              36.31731,
-              0.00126,
-              60.36743
+              36.30961,
+              -0.02729,
+              60.24956
             ],
-            "gravity_moment_Nmm": 2.02097,
-            "peak_rise_on_rock_mm": 1.65024,
-            "sole_N": 0.66501,
+            "gravity_moment_Nmm": 2.02545,
+            "peak_rise_on_rock_mm": 1.65256,
+            "sole_N": 0.66647,
             "each_journal_N": [
-              0.36045,
-              0.36045
+              0.36118,
+              0.36118
             ],
             "no_ledge": "impossible",
-            "no_heel": "impossible"
+            "no_heel": "impossible",
+            "body": "body"
           },
           {
             "fixture": {
@@ -481,26 +483,27 @@
               ]
             },
             "status": "PASS",
-            "weight_N": 0.155253,
+            "weight_N": 0.155689,
             "bends_deg": [
               9.0,
               82.0,
               131.0
             ],
             "cg_mm": [
-              36.92427,
-              0.00126,
-              57.07514
+              36.9157,
+              -0.02729,
+              56.96815
             ],
-            "gravity_moment_Nmm": 2.1152,
-            "peak_rise_on_rock_mm": 1.96379,
-            "sole_N": 0.69652,
+            "gravity_moment_Nmm": 2.11981,
+            "peak_rise_on_rock_mm": 1.96627,
+            "sole_N": 0.69803,
             "each_journal_N": [
-              0.38274,
-              0.38274
+              0.3835,
+              0.3835
             ],
             "no_ledge": "impossible",
-            "no_heel": "impossible"
+            "no_heel": "impossible",
+            "body": "body"
           },
           {
             "fixture": {
@@ -512,26 +515,27 @@
               ]
             },
             "status": "PASS",
-            "weight_N": 0.155253,
+            "weight_N": 0.155689,
             "bends_deg": [
               34.0,
               76.0,
               44.0
             ],
             "cg_mm": [
-              43.26543,
-              0.00126,
-              61.3147
+              43.23873,
+              -0.02729,
+              61.19841
             ],
-            "gravity_moment_Nmm": 3.09968,
-            "peak_rise_on_rock_mm": 3.88846,
-            "sole_N": 1.02578,
+            "gravity_moment_Nmm": 3.10424,
+            "peak_rise_on_rock_mm": 3.88661,
+            "sole_N": 1.02727,
             "each_journal_N": [
-              0.61556,
-              0.61556
+              0.6163,
+              0.6163
             ],
             "no_ledge": "impossible",
-            "no_heel": "impossible"
+            "no_heel": "impossible",
+            "body": "body"
           },
           {
             "fixture": {
@@ -543,26 +547,155 @@
               ]
             },
             "status": "PASS",
-            "weight_N": 0.155253,
+            "weight_N": 0.155689,
             "bends_deg": [
               34.0,
               88.0,
               132.0
             ],
             "cg_mm": [
-              44.64154,
-              0.00126,
-              59.19308
+              44.61152,
+              -0.02729,
+              59.08289
             ],
-            "gravity_moment_Nmm": 3.31333,
-            "peak_rise_on_rock_mm": 4.52253,
-            "sole_N": 1.09723,
+            "gravity_moment_Nmm": 3.31797,
+            "peak_rise_on_rock_mm": 4.51909,
+            "sole_N": 1.09875,
             "each_journal_N": [
-              0.66608,
-              0.66608
+              0.66685,
+              0.66685
             ],
             "no_ledge": "impossible",
-            "no_heel": "impossible"
+            "no_heel": "impossible",
+            "body": "body"
+          },
+          {
+            "fixture": {
+              "parts": 4,
+              "bends_deg": [
+                23.0,
+                51.0,
+                49.0
+              ]
+            },
+            "status": "PASS",
+            "weight_N": 0.155689,
+            "bends_deg": [
+              23.0,
+              51.0,
+              49.0
+            ],
+            "cg_mm": [
+              36.30961,
+              -0.02729,
+              60.24956
+            ],
+            "gravity_moment_Nmm": 2.02545,
+            "peak_rise_on_rock_mm": 1.65256,
+            "sole_N": 0.66647,
+            "each_journal_N": [
+              0.36118,
+              0.36118
+            ],
+            "no_ledge": "impossible",
+            "no_heel": "impossible",
+            "body": "flick_body"
+          },
+          {
+            "fixture": {
+              "parts": 4,
+              "bends_deg": [
+                9.0,
+                82.0,
+                131.0
+              ]
+            },
+            "status": "PASS",
+            "weight_N": 0.155689,
+            "bends_deg": [
+              9.0,
+              82.0,
+              131.0
+            ],
+            "cg_mm": [
+              36.9157,
+              -0.02729,
+              56.96815
+            ],
+            "gravity_moment_Nmm": 2.11981,
+            "peak_rise_on_rock_mm": 1.96627,
+            "sole_N": 0.69803,
+            "each_journal_N": [
+              0.3835,
+              0.3835
+            ],
+            "no_ledge": "impossible",
+            "no_heel": "impossible",
+            "body": "flick_body"
+          },
+          {
+            "fixture": {
+              "parts": 4,
+              "bends_deg": [
+                34.0,
+                76.0,
+                44.0
+              ]
+            },
+            "status": "PASS",
+            "weight_N": 0.155689,
+            "bends_deg": [
+              34.0,
+              76.0,
+              44.0
+            ],
+            "cg_mm": [
+              43.23873,
+              -0.02729,
+              61.19841
+            ],
+            "gravity_moment_Nmm": 3.10424,
+            "peak_rise_on_rock_mm": 3.88661,
+            "sole_N": 1.02727,
+            "each_journal_N": [
+              0.6163,
+              0.6163
+            ],
+            "no_ledge": "impossible",
+            "no_heel": "impossible",
+            "body": "flick_body"
+          },
+          {
+            "fixture": {
+              "parts": 4,
+              "bends_deg": [
+                34.0,
+                88.0,
+                132.0
+              ]
+            },
+            "status": "PASS",
+            "weight_N": 0.155689,
+            "bends_deg": [
+              34.0,
+              88.0,
+              132.0
+            ],
+            "cg_mm": [
+              44.61152,
+              -0.02729,
+              59.08289
+            ],
+            "gravity_moment_Nmm": 3.31797,
+            "peak_rise_on_rock_mm": 4.51909,
+            "sole_N": 1.09875,
+            "each_journal_N": [
+              0.66685,
+              0.66685
+            ],
+            "no_ledge": "impossible",
+            "no_heel": "impossible",
+            "body": "flick_body"
           }
         ]
       },
@@ -581,7 +714,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "95844bc797e6230f34d746d50c6d1f7c6e8c93c56278cc69c19a81247feebaaf"
+          "inputs": "f0dfef9738746b0dc93e9932b8a00053cbfa974a9d5eb7f78530e8fd0a2db149"
         }
       },
       {
@@ -599,7 +732,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "95844bc797e6230f34d746d50c6d1f7c6e8c93c56278cc69c19a81247feebaaf"
+          "inputs": "f0dfef9738746b0dc93e9932b8a00053cbfa974a9d5eb7f78530e8fd0a2db149"
         }
       },
       {
@@ -617,7 +750,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "95844bc797e6230f34d746d50c6d1f7c6e8c93c56278cc69c19a81247feebaaf"
+          "inputs": "f0dfef9738746b0dc93e9932b8a00053cbfa974a9d5eb7f78530e8fd0a2db149"
         }
       },
       {
@@ -635,7 +768,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "95844bc797e6230f34d746d50c6d1f7c6e8c93c56278cc69c19a81247feebaaf"
+          "inputs": "f0dfef9738746b0dc93e9932b8a00053cbfa974a9d5eb7f78530e8fd0a2db149"
         }
       },
       {
@@ -653,7 +786,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "95844bc797e6230f34d746d50c6d1f7c6e8c93c56278cc69c19a81247feebaaf"
+          "inputs": "f0dfef9738746b0dc93e9932b8a00053cbfa974a9d5eb7f78530e8fd0a2db149"
         },
         "observations": [
           {
@@ -665,14 +798,15 @@
               "trees": false
             },
             "status": "PASS",
-            "step_sha256": "a45160514696047184b25adbecdf35e77b82c8aa7ebb4214bef1b5731c18ba10",
+            "step_sha256": "10153117e4f4e73e7fc4b0f581654e0f2e454ec3e87fab02fd0016b11ede07b1",
             "size_mm": [
               78.211,
               43.592,
               44.1
             ],
             "part_g": 15.105615,
-            "support_review": true
+            "support_review": true,
+            "body": "body"
           },
           {
             "fixture": {
@@ -683,14 +817,53 @@
               "trees": true
             },
             "status": "PASS",
-            "step_sha256": "f5a53c068503fad4e09e425495fc040c8b442057992b5fe1a8c5c0489f7ff6b2",
+            "step_sha256": "b893faddde0ce8c45f1bfe22ec071e7799bd9aa5c6e135927c9f97a8be1875fa",
             "size_mm": [
               59.389,
-              86.109,
+              86.197,
               23.374
             ],
-            "part_g": 15.831351,
-            "support_review": true
+            "part_g": 15.875857,
+            "support_review": true,
+            "body": "body"
+          },
+          {
+            "fixture": {
+              "file": "flick_body.step",
+              "solids": 1,
+              "nozzle_mm": 0.4,
+              "layer_mm": 0.2,
+              "trees": true
+            },
+            "status": "PASS",
+            "step_sha256": "38be3d93a270585513ef9f94d880cb643a8d1bbd6b92bb807677fb489e97ba25",
+            "size_mm": [
+              78.062,
+              44.674,
+              43.567
+            ],
+            "part_g": 16.10886,
+            "support_review": true,
+            "body": "flick_body"
+          },
+          {
+            "fixture": {
+              "file": "tail.step",
+              "solids": 4,
+              "nozzle_mm": 0.4,
+              "layer_mm": 0.2,
+              "trees": true
+            },
+            "status": "PASS",
+            "step_sha256": "b893faddde0ce8c45f1bfe22ec071e7799bd9aa5c6e135927c9f97a8be1875fa",
+            "size_mm": [
+              59.389,
+              86.197,
+              23.374
+            ],
+            "part_g": 15.875857,
+            "support_review": true,
+            "body": "flick_body"
           }
         ]
       },
@@ -709,7 +882,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "95844bc797e6230f34d746d50c6d1f7c6e8c93c56278cc69c19a81247feebaaf"
+          "inputs": "f0dfef9738746b0dc93e9932b8a00053cbfa974a9d5eb7f78530e8fd0a2db149"
         }
       }
     ],

@@ -3,11 +3,11 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
 import {raster} from '../../docs/objects/orbit.mjs'
-import {loadModel} from '../../docs/objects/use-model.mjs'
+import {loadFlex} from '../../docs/objects/lookout-flex.mjs'
 
 const sharp=createRequire(import.meta.url)('sharp')
 const read=id=>JSON.parse(readFileSync('docs/objects/'+id+'.json'))
-const product=await loadModel('bramble',read)
+const product=await loadFlex('bramble',read)
 const dir='docs/images/bramble/'
 async function still(file,page,at,eye,target,span,width,height){
   const {parts}=product.pose({page,at})

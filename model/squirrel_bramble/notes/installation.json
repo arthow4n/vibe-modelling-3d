@@ -1,7 +1,7 @@
 {
-  "revision": "c16902778e2e",
-  "review_sha256": "2cc606651789aef94a5ef74ee238bc6af993705fc2702650c2b369d8dddee52a",
-  "guide_sha256": "78dbe7d46ae55764a7b421f4e7d851e28d76fbae7ffca89826a6b3d1ea206e58",
+  "revision": "eb7f5b52bd05",
+  "review_sha256": "aed22ddcbb06f391c1c28db7b75183ca63054acb7f6f756ed53cc31fae3ecd0b",
+  "guide_sha256": "ebba6fe0008809c49c4d2543f331ecdbfc23dc67527b013cf5c98dbcdac470e8",
   "versions": {
     "python": "3.14.11",
     "cadquery": "2.8.0",

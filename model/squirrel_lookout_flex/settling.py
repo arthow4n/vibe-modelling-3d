@@ -65,10 +65,10 @@ def solve(data, divide, load):
                 sites_mm_normals=np.round([(p.point_mm, p.normal) for p in sites], 7).tolist(), cases=cases)
 
 
-def compare():
-    load = json.loads((DIR/'notes/load.json').read_text())
+def compare(body_name='body', notes=DIR/'notes'):
+    load = json.loads((notes/'load.json').read_text())
     offsets = [-.0999, -.075, -.05, -.025, 0., .025, .05, .075, .0999]
-    layers = [sections(offset) for offset in offsets]
+    layers = [sections(offset, body_name) for offset in offsets]
     fine = sum(layers, [])
     coarse = sum(layers[::4], [])
     return [solve(coarse, -1.85, load), *(solve(fine, split_y, load)

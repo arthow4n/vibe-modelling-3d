@@ -39,11 +39,11 @@ needs all four parts at the intended angles.
 
 [Reactions](load.json) · [Sliced beds](beds.json) · [Contact calculation](../load.py)
 
-The new Q2C jobs give 15.106 g of body and 15.831 g of brush after
+The new Q2C jobs give 15.106 g of body and 15.876 g of brush after
 removing brim, support and other auxiliary paths. Positive feed is
 assigned by part, using the midpoint of each extrusion and nominal
-PETG density 1.27 g/cm³. This puts 0.1553 N of gravity on the joint.
-The [new stem](../brush.py) centres the brush to within 0.002 mm
+PETG density 1.27 g/cm³. This puts 0.1557 N of gravity on the joint.
+The [new stem](../brush.py) centres the brush to within 0.028 mm
 laterally on this estimate. Flick’s line-area estimate was 3.94 mm
 off centre.
 
@@ -58,27 +58,33 @@ no friction or preload. Forces below are one feasible distribution.
 
 | Setting | Gravity moment about pins, N·mm | Up at sole, N | Each pin, N | Peak rise on release turn, mm |
 | --- | ---: | ---: | ---: | ---: |
-| 1076 · Lift | 2.021 | 0.665 | 0.360 | 1.65 |
-| 1078 · Curl | 2.115 | 0.697 | 0.383 | 1.96 |
-| 34°, 76°, 44° · Upright load | 3.100 | 1.026 | 0.616 | 3.89 |
-| 34°, 88°, 132° · All stops | 3.313 | 1.097 | 0.666 | 4.52 |
+| 1076 · Lift | 2.025 | 0.666 | 0.361 | 1.65 |
+| 1078 · Curl | 2.120 | 0.698 | 0.384 | 1.97 |
+| 34°, 76°, 44° · Upright load | 3.104 | 1.027 | 0.616 | 3.89 |
+| 34°, 88°, 132° · All stops | 3.318 | 1.099 | 0.667 | 4.52 |
 
 For each row, deleting the ledges **or** deleting the sole leaves
 no static solution. The rise is along the prescribed turn about
 X = 24.35 with the listed bends held. It is not a minimum energy
 over every route. Opening the links first reduces that rise to
-0.585 mm and avoids striking the ears.
+0.588 mm and avoids striking the ears.
 
 The centre of mass is a fixed contribution plus three rotating
 vectors. Bounding their X components over their entire heading
-intervals, allowing even incompatible extrema, gives 26.596 to
-44.943 mm. Lateral position is fixed. With purely vertical gravity,
+intervals, allowing even incompatible extrema, gives 26.622 to
+44.913 mm. Lateral position is fixed. With purely vertical gravity,
 interpolating the two endpoint solutions covers the intermediate
-wrenches. The combined centre stays at least 3.54 mm inside the
-sliced paw hull, or 2.93 mm for a 5% heavier brush. The first
+wrenches. The combined centre stays at least 3.52 mm inside the
+sliced paw hull, or 2.91 mm for a 5% heavier brush. The first
 stem concept put the folded centre near X = 24.65 mm, ahead of
 the supporting land. Moving the first bearing another 2.15 mm
 back and filling out the stem corrected that.
+
+The [crouching body calculation](flick/load.json) uses the 16.109 g
+body after removing support. The same full brush gives the same
+reactions at the two journals and foot. The smaller of the two
+combined paw margins is 4.43 mm at nominal mass and 3.83 mm with
+the 5% increase. These are geometric bounds for vertical gravity.
 
 ## Capture and release
 
@@ -125,20 +131,25 @@ to a half step.
   reverses from a shorter, already separated 32 mm standoff.
   Neither path claims continuous CAD collision checking.
 
+On the [adapted Flick body](flick/root.json) the same three slot
+clearances are 0.22 mm. A side miss gives 9.77 mm³ interference and
+the folded tip crosses the head by 61.39 mm³. The [crouching assembly](flick/installation.json)
+also starts with the whole brush held clear. Always open the bends first.
+
 ## What changes on a printer
 
 The [toolpath sections](bands.json) put about 0.019 mm of nominal
 bead overlap at the ideal seat. With 57 transverse cuts, solving for
 the foot and ledges to touch simultaneously gives a [centred seat](seat.json)
-1.14° towards the ears and 0.011 mm lower. A ±0.10 mm fore-aft offset
+1.15° towards the ears and 0.011 mm lower. A ±0.10 mm fore-aft offset
 and ±0.04 mm key bead radius change in nine combinations give −0.58°
-to +5.11°. These computed positions stay within the nominal-pin gate
+to +5.12°. These computed positions stay within the nominal-pin gate
 range. Stop when the foot rests. Do not force it to zero.
 
 On the centred slice the slanted contact normals have a small
 horizontal component. Four sampled sites on the fixed body **cannot**
 balance the upright brush there at zero friction. With an assumed
-coefficient of 0.03 the same sites can, with reactions up to 1.58 N.
+coefficient of 0.03 the same sites can, with reactions up to 2.23 N.
 This [model](../seat.py) allows local settling before the geometrical
 barrier. It does not measure friction, solve every shifted equilibrium
 or verify retention of a physical print.
@@ -162,3 +173,15 @@ The barrier argument covers in-plane translation and rotation with
 limited lateral play. Side tilt, twist, dynamic motion, compliance,
 surface defects, fatigue, creep, wear and the comfortable release
 force need the [real trial](../README.md#try-the-full-load).
+
+### Crouching body with the same tail
+
+The [supported Q2C job](flick/beds.json) places every support path
+forward of X = −9.3 mm. The [nine seating cases](flick/seat.json)
+span −0.51° to 5.12°. The central case rests at 1.15° with a
+0.011 mm drop. The sliced contacts require friction in this model.
+At an assumed coefficient of 0.03 the largest reaction is 2.64 N.
+The [free settling comparison](flick/settling.json) gives a different
+balance near −4.05°. As on Lookout, the refined solution depends
+on where the front contacts fall. Neither numerical result establishes
+what a print will do when released.

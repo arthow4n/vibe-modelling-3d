@@ -1,4 +1,4 @@
-"""Reopen the Bramble body and the actual four-part Flex reference bed."""
+"""Reopen the Bramble body and the shared four-part Flex bed."""
 from pathlib import Path
 
 import cadquery as cq
@@ -30,8 +30,8 @@ def guide(assembly):
     return assembly_inspections(
         Configuration.explicit(assembly, name='seat'), {'seat': step},
         title='Bramble · Fit study',
-        overview='Study only. Do not print. The open tail and its socket use the reference Flex design.',
-        assumptions='Unprinted PETG. The shorter attachment remains unverified on this body.',
+        overview='Study only. Do not print. Bramble uses the shorter shared Flex stem.',
+        assumptions='Unprinted PETG. Retention, removal force and cleanup need physical checks.',
         requirement=PairRequirement('Seat contact allowed. No overlap.', max_overlap_mm3=0),
         finish_camera=Camera((-.56, -1, .23)),
         finish_note='To reverse this motion, open the brush before leaning the stem towards the ears.')

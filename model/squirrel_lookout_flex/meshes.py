@@ -51,6 +51,35 @@ def generate():
             raise ValueError(f'Check {name} resolution')
     for key, (centre, _) in zip(NAMES[1:], chain(motion.PRINT), strict=True):
         restore_rim(parts[key][0], centre)
+    crouch = DIR/'.execution/flick_body.stl'
+    flick = json.loads((DIR/'notes/flick/beds.json').read_text())
+    if digest(crouch) != flick['body']['stl_sha256']:
+        raise ValueError('Check crouching body')
+    # Quadric collapse at the pocket left a non-manifold edge even
+    # at 0.0001 mm resolution. Retain the original vertex coordinates.
+    from vtkmodules.vtkIOGeometry import vtkSTLReader
+    from vtkmodules.vtkFiltersCore import vtkDecimatePro
+    from vtkmodules.util.numpy_support import vtk_to_numpy
+
+    reader = vtkSTLReader()
+    reader.SetFileName(str(crouch))
+    reader.Update()
+    mesh = reader.GetOutput()
+    reducer = vtkDecimatePro()
+    reducer.SetInputData(mesh)
+    reducer.PreserveTopologyOn()
+    reducer.SplittingOff()
+    reducer.SetTargetReduction(1-38000/mesh.GetNumberOfCells())
+    reducer.Update()
+    out = reducer.GetOutput()
+    xyz = vtk_to_numpy(out.GetPoints().GetData()).astype(float)
+    tri = vtk_to_numpy(out.GetPolys().GetConnectivityArray()).reshape(-1, 3)
+    edges = np.sort((tri*len(xyz)+np.roll(tri, -1, axis=1)).ravel())
+    back = np.sort((tri*len(xyz)+np.roll(tri, 1, axis=1)).ravel())
+    if not np.array_equal(edges, back) or np.any(np.diff(edges) == 0):
+        raise ValueError('Check crouching body edges')
+    obj = dict(parts=dict(body=[(xyz*100).round(5).ravel().tolist(), tri.ravel().tolist()]))
+    Path('docs/objects/flick-flex.json').write_text(json.dumps(obj, separators=(',', ':'))+'\n')
     return dict(first=FIRST, pitch=motion.PITCH, rest=motion.REST, print=motion.PRINT,
                 travel=motion.TRAVEL, side=SIDE, centre=1.62, pivot=PIVOT_LINE,
                 unlock=UNLOCK, incline=FIT.incline, draw=DRAW, lift=0,

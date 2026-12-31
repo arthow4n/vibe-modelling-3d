@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
-import {loadModel} from '../../docs/objects/use-model.mjs'
+import {loadFlex} from '../../docs/objects/lookout-flex.mjs'
 import {reach} from '../../docs/objects/myoarm.mjs'
 import {forearm} from '../../docs/objects/palm.mjs'
 import {crossings,inspectSurface} from '../../examples/fit/hand-clearance.mjs'
@@ -23,7 +23,7 @@ for(let i=84;i<binary.length;i+=50){
   }
   faces.push(face)
 }
-const product=await loadModel('bramble',id=>read('docs/objects/'+id+'.json'))
+const product=await loadFlex('bramble',id=>read('docs/objects/'+id+'.json'))
 const [body]=product.pose({page:'off'}).parts
 function measure(mesh){
   return {triangles:mesh.faces.length,crossings:crossings(mesh).length}
@@ -34,7 +34,7 @@ const {brace,shoulders}=read('model/squirrel_lookout/notes/purchase.json')
 const hand=forearm(reach('l',brace,shoulders),220)
 result.originalBraceCrossings={}
 for(const id of ['lookout-flex','bramble']){
-  const model=await loadModel(id,key=>read('docs/objects/'+key+'.json'))
+  const model=await loadFlex(id,key=>read('docs/objects/'+key+'.json'))
   const target=inspectSurface(model.pose({page:'remove',at:1}).parts[0].mesh)
   result.originalBraceCrossings[id]=target.against(hand).length
 }

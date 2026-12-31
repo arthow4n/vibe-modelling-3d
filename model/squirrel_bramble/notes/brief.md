@@ -13,12 +13,11 @@ a curved STEP solid and check the Q2C with a 0.4 mm nozzle and PETG.
 
 ## Shared attachment
 
-The shorter shared attachment needs verification on the earlier
-squirrels and on this body. The study keeps the original Flex brush
-and the exact Lookout receiver at a separate datum. These results
-apply to that pair alone. Check the smaller mechanism with the full
-brush before recommending a print. A proof for another body cannot
-establish Bramble's fit, strength, balance or hand clearance.
+Use the [shorter shared brush](../../squirrel_lookout_flex/README.md)
+from Lookout Flex and Flick Flex. Keep the receiver separate from
+the skin, with the original Lookout pivot datum. Check the shorter
+mechanism with the entire brush on this body. A result for another
+body cannot establish Bramble’s fit, balance or hand clearance.
 
 ## Reference checks
 

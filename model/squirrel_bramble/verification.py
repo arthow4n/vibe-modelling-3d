@@ -1,4 +1,4 @@
-"""Bramble, with the original Flex tail as a measured reference fit."""
+"""Bramble, with the shared shorter Flex stem and a new sculpted body."""
 from dataclasses import replace
 from functools import cache
 import json
@@ -6,7 +6,7 @@ from pathlib import Path
 
 from model.squirrel_lookout_flex.verification import bed_case, digest, read, status, tested_inputs
 from product_verification import Check, Evidence, Status, cli
-from product_verification.acceptance import reviewed
+from product_verification.acceptance import denials, reviewed
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
@@ -41,14 +41,14 @@ def make_plan(variant):
                 yield Evidence(key, targets, Status.INCONCLUSIVE, 'Inputs changed. Repeat affected checks.',
                                reference, plan.scope)
                 return
-            if test is None:
-                yield Evidence(key, targets, Status.INCONCLUSIVE, summary, reference, plan.scope)
-                return
-            valid, rows = test()
+            result, rows = test()
+            outcome = result if isinstance(result, Status) else status(result)
             observed = [row['fixture'] for row in rows]
-            valid = valid and all(case in observed for case in required)
-            valid = valid and all(row['status'] == Status.PASS for row in rows)
-            yield Evidence(key, targets, status(valid), summary, reference, plan.scope, tuple(rows))
+            if any(row['status'] != Status.PASS for row in rows):
+                outcome = Status.FAIL
+            elif any(case not in observed for case in required):
+                outcome = Status.INCONCLUSIVE
+            yield Evidence(key, targets, outcome, summary, reference, plan.scope, tuple(rows))
 
         return Check(key, targets, run)
 
@@ -113,6 +113,24 @@ def make_plan(variant):
                              status=status(yes), weight_N=full['weight_N'], **r))
         return json.loads(json.dumps(full)) == note('load') and len(full['cases']) == 20, rows
 
+    def shared():
+        profile, plates, parent = note('stem'), note('beds'), note('acceptance', FLEX)
+        # Re-evaluate completeness and identity of the two-body claim
+        # rather than taking the parent label as a third-body result.
+        expected = reviewed(FLEX, 'flex')
+        other = denials(*expected, parent['report'], claim='print')
+        fit = profile['seated_overlap_mm3'] == profile['tilted_overlap_mm3'] == 0
+        return (not other and parent['acceptance'] == dict(claim='print', decision='PASS', reasons=[])
+                and profile['body_sha256'] == plates['body']['step_sha256'] == digest(ROOT/'body.step')
+                and profile['shared_sha256'] == digest(FLEX/'tail.step') == plates['tail']['delivered_step_sha256']
+                and profile['shared_sha256'] != profile['original_sha256']
+                and profile['differences_below_x30_mm3'] == [0, 0]
+                and 0 < profile['shared_span_mm'] < .5*profile['original_span_mm']
+                and fit and abs(profile['seated_gap_mm']) < 1e-6 and profile['tilted_gap_mm'] >= .15
+                and profile['full_tail_g'] == gravity()['tail_g']
+                and profile['upright'] == gravity()['cases']['upright_stress']
+                and profile['least_paw_margin_mm'] > 0 and note('sweep')['stance'] == 'bramble'), ()
+
     def escape():
         latch = note('root')
         gate = latch['gate']
@@ -139,6 +157,7 @@ def make_plan(variant):
         hands = [note('hold-'+h)['Key'] for h in ('260', '340')]
         return (app['assembly'] == f"reviews/squirrel-bramble-{build['revision']}.html"
                 and digest(REPO/'docs'/app['assembly']) == build['review_sha256']
+                and app['entry'] == dict(model='bramble', position='Seated', at='3')
                 and app['phone']['width'] <= 390 and app['passed'] == ['use', 'build', 'video', 'tour']
                 and all(app['movies'][k]['codec_name'] == 'h264' for k in ('whole', 'remove', 'assembly'))
                 and all(app['feedback'][k]['notes'] == 2 for k in ('use', 'seat', 'build'))
@@ -160,6 +179,7 @@ def make_plan(variant):
     def beds():
         parts = note('beds')
         body, tail, old = parts['body'], parts['tail'], note('beds', FLEX)['tail']
+        repeat = note('repeat')
         setup = body['settings']
         report = body['orca']
         shape = report['cad']
@@ -172,6 +192,9 @@ def make_plan(variant):
         case = dict(file='body.step', solids=body['solids'], nozzle_mm=float(setup['nozzle_diameter'][0]),
                     layer_mm=float(setup['layer_height']), trees=setup['enable_support']=='1')
         yes = (shape['source_sha256'] == digest(ROOT/'body.py')
+               and repeat['stl_sha256'] == body['stl_sha256'] and repeat['paths'] > 0
+               and repeat['original_gcode_sha256'] == report['primary_gcode_sha256']['plate_1.gcode']
+               and repeat['same_placements_and_feeds'] and repeat['fresh']
                and shape['step_sha256'] == body['step_sha256'] == digest(ROOT/'body.step')
                and shape['stl_sha256'] == body['stl_sha256'] and not body['enclosed_voids']
                and body['max_coordinate_error_mm'] <= .06 and body['max_relative_volume_error'] <= .0035
@@ -182,7 +205,9 @@ def make_plan(variant):
                and bool(report['primary_gcode_sha256']) and setup['support_type'] == 'tree(auto)'
                and body['support_lines_in_socket_box'] == 0 and body['support_bounds_mm']['Support interface'][1][0] < 14)
         return match, (dict(fixture=case, status=status(yes), step_sha256=body['step_sha256'],
-                            part_g=body['part_g'], support_review=report['review_required']), bed_case('tail', old))
+                            part_g=body['part_g'], support_review=report['review_required'],
+                            identical_paths_and_feeds=repeat['same_placements_and_feeds'],
+                            first_job=repeat['original_only'], repeat_job=repeat['fresh_only']), bed_case('tail', old))
 
     def stock():
         sections, ears = note('sections'), note('ears')
@@ -195,6 +220,26 @@ def make_plan(variant):
                 and sections['muzzle']['bands'] > 0 and sections['chin']['auxiliary'] > 0
                 and sections['pins']['auxiliary'] == sections['stops']['auxiliary'] == 0), ()
 
+    def coverage():
+        measured, sections = note('support'), note('sections')
+        original, closer = measured['original'], measured['closer']
+        if (original['gcode_sha256'] != note('repeat')['original_gcode_sha256']
+                or original['support_lines_in_socket_box']
+                or original['spacing_mm'] != .5 or closer['spacing_mm'] != .25
+                or original['gcode_sha256'] == closer['gcode_sha256']
+                or original['angle_deg'] != 30 or closer['angle_deg'] != 45
+                or original['including_interface'] != sections['including_interface']
+                or original['including_tree_base'] != sections['including_tree_base']):
+            return False, ()
+        # A separate diagnostic slice cannot clear a flag on the primary job.
+        # Project each flagged sample onto the nearest lower bead. A 0.08 mm
+        # spacing can overstate the gap on equal-width lines by up to 0.04 mm.
+        for key, point in [('including_tree_base', 'full_point'), ('nose_with_base', 'nose_point')]:
+            if original[key]['max_flag_mm'] > .04 or (
+                    original[point] is not None and original[point]['edge_gap_mm'] > .04):
+                return Status.INCONCLUSIVE, ()
+        return True, ()
+
     def passage():
         rings, bands = note('beds')['tail']['radial_gaps_mm'], note('checkpaths')
         seat = bands['seats']
@@ -202,6 +247,9 @@ def make_plan(variant):
                 and bands['section_count'] == 57 and len(bands['cases']) == 3 and all(
                     b['least_draw_gap_mm'] > .14 and max(b['pull_first_mm'], b['rear_1_deg_mm']) < -.05
                     and min(b['turn_gap_mm'][str(i)] for i in range(3, 22)) > 0 for b in bands['cases'])
+                and len(bands['settling']) == 7
+                and [t['sections'] for t in bands['settling']] == [57]+[171]*6
+                and all(abs(t['least_gap_mm']) < 1e-6 for t in bands['settling'])
                 and len(seat) == 9 and max(abs(r['angle_deg']) for r in seat) <= 5.5
                 and all(abs(r['net_gap_mm']) < 1e-6 for r in seat)
                 and seat[0]['friction_case'] == 'possible' and seat[0]['assumed_friction'] == .03), ()
@@ -211,15 +259,15 @@ def make_plan(variant):
         check('bramble', 'stance', 'load.json', 'Whole working range with nominal and extra tail weight', stance),
         check('motion', 'film', 'playback.json', 'All 17 film frames and measured bends', film),
         check('motion', 'captive', 'envelope.json', 'Three bearings, travel limits, pull and clearance controls', captive),
-        check('capture', 'load', 'load.json', 'Reopened reference fit, rigid gravity balance without friction', load),
+        check('capture', 'load', 'load.json', 'Shared tail on the reopened body, rigid gravity balance without friction', load),
         check('capture', 'escape', 'root.json', 'Blocked pitch, pull and lift with reduced journal control', escape),
-        check('capture', 'shared', 'brief.md', 'The smaller shared joint has no verified fit on this body.', None),
+        check('capture', 'shared', 'stem.json', 'Same shorter Flex stem, unchanged socket, fitted and tilted', shared),
         check('release', 'path', 'installation.json', 'First assembly, slide and turn with the open brush', path),
         check('release', 'playback', 'playback.json', 'Desktop, mobile, exports and separate grip study', playback),
         check('bed', 'relief', 'relief.json', 'Original underside, guard material and bearing clearance', relief, FLEX),
-        check('print', 'beds', 'beds.json', 'Two matched Q2C PETG jobs and tree placement', beds),
+        check('print', 'beds', 'beds.json', 'Two Q2C PETG jobs, tree placement and exact body feed replay', beds),
         check('print', 'stock', 'sections.json', 'Stock at both journals and floor, chin and slot sections', stock),
-        check('print', 'muzzle', 'checks.md', 'Review the remaining supported wall flag at the muzzle.', None),
+        check('print', 'muzzle', 'support.json', 'Check exterior wall coverage under the muzzle and chest.', coverage),
         check('print', 'passage', 'checkpaths.json', 'Nominal bands and nine seat solutions. Assumed friction 0.03', passage)))
 
 

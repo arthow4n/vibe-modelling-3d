@@ -8,8 +8,8 @@ from execution.identity import digest
 from model.squirrel_lookout_flex.motion import DIR, FIT, PIVOT_LINE, UNLOCK
 
 
-def record():
-    report = json.loads(Path('.execution/flex-assembly.json').read_text())
+def record(guide='assembly_guide', path='.execution/flex-assembly.json'):
+    report = json.loads(Path(path).read_text())
     review = report['review']
     step, = report['inspections']
     result = step['evidence']
@@ -18,7 +18,7 @@ def record():
             or step['name'] != 'seat' or not step['ok'] or not result['separated_start']
             or result['moving'] != ['tail'] or result['fixed'] != ['body']
             or result['samples'] != 23 or not result['calculation_completed']
-            or report['source_sha256'] != digest(DIR/'assembly_guide.py')):
+            or report['source_sha256'] != digest(DIR/(guide+'.py'))):
         raise ValueError('Check the entire first assembly')
     poses = []
     for pose in result['poses']:

@@ -20,12 +20,12 @@ def paths(name):
             yield x-dx, y-dy, u-dx, v-dy, z, w, role
 
 
-def sections(side_shift=0.):
+def sections(side_shift=0., body_name='body'):
     key, body = defaultdict(list), defaultdict(list)
     for x, y, u, v, z, w, role in paths('tail'):
         if 8.79 < z < 12.41 and min(x, u) < 33. and min(y, v) < 30:
             key[z].append((x, y, u, v, w/2))
-    for x, y, u, v, z, w, role in paths('body'):
+    for x, y, u, v, z, w, role in paths(body_name):
         if 10.1 < z < 30 and max(u, x) > 11 and min(y, v) < 3 and max(y, v) > -3:
             body[z].append((y, x, v, u, z, w, role))
     if len(key) != 19:
@@ -77,11 +77,11 @@ def least(data, angle, draw=0., shift=(0., 0.)):
     return min(distance(rows, boxes, angle, draw, shift)[0] for _, rows, boxes in data)
 
 
-def key():
+def key(body_name='body'):
     results = []
     for side in (-.0999, 0., .0999):
         # Centre and near each edge of the 19 transverse tail layers.
-        data = sections(side)
+        data = sections(side, body_name)
         turns = {str(a): round(least(data, a), 5) for a in range(22)}
         draw = min(least(data, UNLOCK, d) for d in np.arange(0., 11.01, .25))
         stop = least(data, 0., 1.)

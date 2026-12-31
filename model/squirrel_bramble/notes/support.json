@@ -1,0 +1,142 @@
+{
+  "original": {
+    "angle_deg": 30,
+    "spacing_mm": 0.5,
+    "gcode_sha256": "6c3101f06e0786cc77ac88d7cafc1990bdefd3e5ebada43cd21cf2c5a3dd6213",
+    "estimates": [
+      {
+        "plate": 1,
+        "filament_g": 21.05,
+        "normal_time": "1h 22m 10s"
+      }
+    ],
+    "support_lines_in_socket_box": 0,
+    "including_interface": {
+      "max_flag_mm": 0.92,
+      "xyz_mm": [
+        -54.011,
+        -8.804,
+        22.8
+      ]
+    },
+    "including_tree_base": {
+      "max_flag_mm": 0.595,
+      "xyz_mm": [
+        -15.385,
+        0.123,
+        14.2
+      ]
+    },
+    "nose_with_base": {
+      "max_flag_mm": 0.241,
+      "xyz_mm": [
+        -53.302,
+        -11.451,
+        24.8
+      ]
+    },
+    "interface_point": {
+      "wall": "Overhang wall",
+      "width_mm": 0.4,
+      "prior_role": "Outer wall",
+      "prior_width_mm": 0.42,
+      "closest_axis_xy_mm": [
+        -52.7208,
+        -8.486
+      ],
+      "edge_gap_mm": 0.9188
+    },
+    "full_point": {
+      "wall": "Overhang wall",
+      "width_mm": 0.4,
+      "prior_role": "Support",
+      "prior_width_mm": 0.42,
+      "closest_axis_xy_mm": [
+        -14.4908,
+        0.569
+      ],
+      "edge_gap_mm": 0.5892
+    },
+    "nose_point": {
+      "wall": "Overhang wall",
+      "width_mm": 0.4,
+      "prior_role": "Outer wall",
+      "prior_width_mm": 0.42,
+      "closest_axis_xy_mm": [
+        -53.8738,
+        -11.186
+      ],
+      "edge_gap_mm": 0.2202
+    }
+  },
+  "closer": {
+    "angle_deg": 45,
+    "spacing_mm": 0.25,
+    "gcode_sha256": "3284df9265196d150ac47c7cadd5f4eca60f80b8503053398f2e7a54e33a01af",
+    "estimates": [
+      {
+        "plate": 1,
+        "filament_g": 23.82,
+        "normal_time": "1h 36m 9s"
+      }
+    ],
+    "support_lines_in_socket_box": 1785,
+    "including_interface": {
+      "max_flag_mm": 1.357,
+      "xyz_mm": [
+        -28.997,
+        0.459,
+        14.2
+      ]
+    },
+    "including_tree_base": {
+      "max_flag_mm": 1.357,
+      "xyz_mm": [
+        -28.997,
+        0.459,
+        14.2
+      ]
+    },
+    "nose_with_base": {
+      "max_flag_mm": 0.241,
+      "xyz_mm": [
+        -53.302,
+        -11.451,
+        24.8
+      ]
+    },
+    "interface_point": {
+      "wall": "Overhang wall",
+      "width_mm": 0.4,
+      "prior_role": "Overhang wall",
+      "prior_width_mm": 0.4,
+      "closest_axis_xy_mm": [
+        -28.193,
+        2.0215
+      ],
+      "edge_gap_mm": 1.3572
+    },
+    "full_point": {
+      "wall": "Overhang wall",
+      "width_mm": 0.4,
+      "prior_role": "Overhang wall",
+      "prior_width_mm": 0.4,
+      "closest_axis_xy_mm": [
+        -28.193,
+        2.0215
+      ],
+      "edge_gap_mm": 1.3572
+    },
+    "nose_point": {
+      "wall": "Overhang wall",
+      "width_mm": 0.4,
+      "prior_role": "Outer wall",
+      "prior_width_mm": 0.42,
+      "closest_axis_xy_mm": [
+        -53.8738,
+        -11.186
+      ],
+      "edge_gap_mm": 0.2202
+    }
+  }
+}

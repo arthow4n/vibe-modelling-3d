@@ -1,12 +1,13 @@
 {
+  "stance": "bramble",
   "frames": 1086,
   "tests": 9194,
-  "seamWitnesses": 5115,
+  "seamWitnesses": 5108,
   "maxPlaneOffset": 0.0003580319321105918,
   "blocked": {
     "pull before rocking": 129,
-    "bearing 1 at -1": 80,
-    "bearing 1 at 35": 71,
+    "bearing 1 at -1": 82,
+    "bearing 1 at 35": 69,
     "bearing 2 at -1": 90,
     "bearing 2 at 89": 91,
     "bearing 3 at -1": 84,

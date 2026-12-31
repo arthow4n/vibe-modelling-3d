@@ -2,8 +2,8 @@
 
 **Study only · DENY. Do not print.** One front paw reaches ahead as the
 head turns towards a sound. Guide the brush at its three bends. This
-study uses the current Lookout Flex attachment. The shorter shared
-mechanism still needs verification on this body.
+study uses the shorter brush shared with Lookout Flex and Flick Flex.
+Support gaps under the muzzle and chest need review.
 
 ![Bramble, crouched with the articulated brush folded over the back](../../docs/images/bramble/bramble-near.webp)
 
@@ -33,10 +33,10 @@ easier to see from the front. [Photographs and surface construction](notes/form.
 | --- | --- |
 | [![Bramble without the brush from the side](../../docs/images/bramble/body.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble.html#off) | [![A cupped ear, paired muzzle pads and leading paw](../../docs/images/bramble/face.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble.html#off&look=face&plain=1) |
 
-## Reference fit
+## Fitting the shared brush
 
-[Play all](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble-c16902778e2e.html#play=all) ·
-[Inspect step](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble-c16902778e2e.html#view=seat&sample=15) ·
+[Play all](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble-eb7f5b52bd05.html#play=all) ·
+[Inspect step](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble-eb7f5b52bd05.html#view=seat&sample=15) ·
 [Line up the slot](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble.html#remove&at=2&look=root) ·
 [Take off the brush](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble.html#remove&at=3) ·
 [Inspect the body](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble.html#off)
@@ -48,26 +48,30 @@ down onto the seat. The animation guides each rigid piece by hand.
 
 | Approach | Slot aligned | Seated |
 | --- | --- | --- |
-| [![Open brush near the socket](../../docs/images/bramble/entry.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble-c16902778e2e.html#view=seat&sample=4) | [![Slotted stem over both pivots](../../docs/images/bramble/aligned.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble-c16902778e2e.html#view=seat&sample=15) | [![Stem resting on the heel](../../docs/images/bramble/open.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble-c16902778e2e.html#view=seat&sample=22) |
+| [![Open brush near the socket](../../docs/images/bramble/entry.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble-eb7f5b52bd05.html#view=seat&sample=4) | [![Slotted stem over both pivots](../../docs/images/bramble/aligned.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble-eb7f5b52bd05.html#view=seat&sample=15) | [![Stem resting on the heel](../../docs/images/bramble/open.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble-eb7f5b52bd05.html#view=seat&sample=22) |
 
 ## Study files
 
-[Body STEP for inspection](body.step) · [Existing Flex brush STEP](../squirrel_lookout_flex/tail.step) ·
+[Body STEP for inspection](body.step) · [Shared Flex brush STEP](../squirrel_lookout_flex/tail.step) ·
 [Build the body](body.py) · [Uncut sculpture](exterior.py) · [Socket operation](receiver.py)
 
-The reference socket uses Lookout’s cutter and two recessed journals.
+The socket uses Lookout’s cutter and two recessed journals.
 Their position, bearing flats and clearance come from that design.
 The separate socket operation can change without altering the skin.
-The full brush is needed to study its weight and leverage.
+The exposed stem measures 2.14 mm in the cheek section. With
+the earlier brush the same section measured 7.01 mm. The new
+lobe covers more of the tongue without changing the bearing flats.
 
 ## Print status
 
 **DENY. Do not print.** No physical print reported for this model. The two QIDI Q2C PETG jobs
 were simulated separately with a 0.4 mm nozzle and 0.20 mm layers.
-OrcaSlicer estimates 21.05 g with trees for the new body and 17.06 g
-with critical trees for the reference tail. These are mesh slices.
-The slicer leaves a possible unsupported edge near the nose.
-The simulated printed seat needs friction to hold the raised tail.
+OrcaSlicer estimates 21.05 g with trees for the new body and 17.07 g
+with critical trees for the shared tail. These are mesh slices.
+The toolpaths leave possible unsupported edges under the muzzle and
+chest. Denser trees made the worst gap larger. Repeating the same
+job changed some support moves. The part paths and feeds matched.
+In the centred simulation, the raised tail needs friction at the printed seat.
 Direct STEP import in the printer software, support cleanup,
 retention and wear remain unverified.
 
