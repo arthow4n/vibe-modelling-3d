@@ -1,0 +1,2153 @@
+{
+  "ratios": [
+    0.56,
+    0.75,
+    0.97
+  ],
+  "coefficients": [
+    0,
+    0.4,
+    0.9
+  ],
+  "controls": {
+    "newctl/dense": {
+      "samples": 77,
+      "clear": 77,
+      "clearWithGap": 77
+    },
+    "newctl/shift": {
+      "samples": 20,
+      "clear": 0,
+      "clearWithGap": 0
+    },
+    "controls/sweep0pocket": {
+      "samples": 6,
+      "clear": 3,
+      "clearWithGap": 3,
+      "between": {
+        "samples": 15,
+        "clear": 5,
+        "clearWithGap": 5,
+        "problems": [
+          "sample 0 middle finger hand against phone 5distph_coll_r bound -0.08616648517137282",
+          "sample 1 middle finger hand against phone 5distph_coll_r bound -0.2691516377434837",
+          "sample 2 middle finger hand against phone 5distph_coll_r bound -0.3874666986003614",
+          null,
+          null,
+          null,
+          null,
+          null,
+          "sample 8 middle finger hand against pocket skin crosses surface",
+          "sample 9 middle finger hand against leg distal_thumb_coll_r bound -0.4024743575711227",
+          "sample 10 middle finger hand against loop skin crosses surface",
+          "sample 11 middle finger hand against loop skin crosses surface",
+          "sample 12 middle finger hand skin self-intersection",
+          "sample 13 middle finger hand skin self-intersection",
+          "sample 14 middle finger hand skin self-intersection"
+        ],
+        "gaps": [
+          0.39,
+          0.39,
+          0.37,
+          0.31,
+          0.32,
+          0.31,
+          0.41,
+          0.55,
+          0.59,
+          2.16,
+          0,
+          0,
+          0,
+          3.7,
+          0
+        ]
+      }
+    },
+    "controls/sweep24pocket": {
+      "samples": 6,
+      "clear": 4,
+      "clearWithGap": 4,
+      "between": {
+        "samples": 15,
+        "clear": 7,
+        "clearWithGap": 7,
+        "problems": [
+          null,
+          null,
+          null,
+          "sample 3 middle finger hand against phone 5distph_coll_r bound -0.2433194310005602",
+          "sample 4 middle finger hand against phone 5distph_coll_r bound -0.3824155318687197",
+          "sample 5 middle finger hand against phone 5distph_coll_r bound -0.2410125772614249",
+          null,
+          null,
+          null,
+          null,
+          "sample 10 middle finger hand against loop skin crosses surface",
+          "sample 11 middle finger hand against loop skin crosses surface",
+          "sample 12 middle finger hand against loop skin crosses surface",
+          "sample 13 middle finger hand skin self-intersection",
+          "sample 14 middle finger hand skin self-intersection"
+        ],
+        "gaps": [
+          0.21,
+          0.22,
+          0.2,
+          0.21,
+          0.23,
+          0.21,
+          0.18,
+          0.21,
+          0.22,
+          0.44,
+          0.75,
+          0.88,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "controls/hook0pocket": {
+      "samples": 6,
+      "clear": 2,
+      "clearWithGap": 2,
+      "between": {
+        "samples": 15,
+        "clear": 3,
+        "clearWithGap": 3,
+        "problems": [
+          "sample 0 middle finger hand against phone 5distph_coll_r bound -0.7738428857457356",
+          "sample 1 middle finger hand against phone 5distph_coll_r bound -1.0990389239852076",
+          "sample 2 middle finger hand against phone 5distph_coll_r bound -0.7385013990566627",
+          null,
+          null,
+          null,
+          "sample 6 middle finger hand against pocket skin crosses surface",
+          "sample 7 middle finger hand against pocket skin crosses surface",
+          "sample 8 middle finger hand against pocket skin crosses surface",
+          "sample 9 middle finger hand against loop skin crosses surface",
+          "sample 10 middle finger hand against loop skin crosses surface",
+          "sample 11 middle finger hand against loop skin crosses surface",
+          "sample 12 middle finger hand against phone skin crosses surface",
+          "sample 13 middle finger hand against phone skin crosses surface",
+          "sample 14 middle finger hand against phone skin crosses surface"
+        ],
+        "gaps": [
+          2.83,
+          2.87,
+          2.91,
+          2.88,
+          2.89,
+          2.95,
+          2.67,
+          2.6,
+          2.69,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "starts": [
+    {
+      "id": "rest-24-90",
+      "i": 3,
+      "angle": 15,
+      "original": {
+        "gap": [
+          0.53,
+          7.88,
+          0.94
+        ],
+        "nearest": [
+          "distph3_coll_r",
+          0.07
+        ],
+        "middle": [
+          "distph3_coll_r",
+          0.07
+        ],
+        "normal": [
+          -0.09,
+          -0.26,
+          -0.96
+        ],
+        "openingArm": -15.69
+      },
+      "trials": [
+        {
+          "ratio": 0.56,
+          "pip": [
+            0.1085844,
+            0.10858536
+          ],
+          "first": "rigid",
+          "skinGap": 0.46815905,
+          "rigidGap": 5.8e-07
+        },
+        {
+          "ratio": 0.75,
+          "pip": [
+            0.10273647,
+            0.10273743
+          ],
+          "first": "rigid",
+          "skinGap": 0.47029592,
+          "rigidGap": 8e-08
+        },
+        {
+          "ratio": 0.97,
+          "pip": [
+            0.09670544,
+            0.09670639
+          ],
+          "first": "rigid",
+          "skinGap": 0.47249969,
+          "rigidGap": 5e-08
+        }
+      ],
+      "fromDown": {
+        "middle": 19.66291841,
+        "tip": 23.31744606
+      }
+    },
+    {
+      "id": "rest0-0",
+      "i": 0,
+      "angle": 0,
+      "original": {
+        "gap": [
+          0.37,
+          7.61,
+          0.93
+        ],
+        "nearest": [
+          "distph3_coll_r",
+          0.12
+        ],
+        "middle": [
+          "distph3_coll_r",
+          0.12
+        ],
+        "normal": [
+          0.01,
+          -0.32,
+          -0.95
+        ],
+        "openingArm": -27.96
+      },
+      "trials": [
+        {
+          "ratio": 0.56,
+          "pip": [
+            0.19399261,
+            0.19399357
+          ],
+          "first": "rigid",
+          "skinGap": 0.25072655,
+          "rigidGap": 5.4e-07
+        },
+        {
+          "ratio": 0.75,
+          "pip": [
+            0.18561935,
+            0.18562031
+          ],
+          "first": "rigid",
+          "skinGap": 0.25303281,
+          "rigidGap": 5.8e-07
+        },
+        {
+          "ratio": 0.97,
+          "pip": [
+            0.17678165,
+            0.17678261
+          ],
+          "first": "rigid",
+          "skinGap": 0.2554664,
+          "rigidGap": 5e-08
+        }
+      ],
+      "fromDown": {
+        "middle": 27.2455714,
+        "tip": 34.12896706
+      }
+    },
+    {
+      "id": "rest0-0",
+      "i": 2,
+      "angle": 10,
+      "original": {
+        "gap": [
+          0.23,
+          7.72,
+          0.93
+        ],
+        "nearest": [
+          "distph3_coll_r",
+          0.15
+        ],
+        "middle": [
+          "distph3_coll_r",
+          0.15
+        ],
+        "normal": [
+          0.01,
+          -0.53,
+          -0.85
+        ],
+        "openingArm": -27.49
+      },
+      "trials": [
+        {
+          "ratio": 0.56,
+          "pip": [
+            0.2286644,
+            0.22866535
+          ],
+          "first": "rigid",
+          "skinGap": 0.08585701,
+          "rigidGap": 2e-07
+        },
+        {
+          "ratio": 0.75,
+          "pip": [
+            0.21958447,
+            0.21958542
+          ],
+          "first": "rigid",
+          "skinGap": 0.0878967,
+          "rigidGap": 3.9e-07
+        },
+        {
+          "ratio": 0.97,
+          "pip": [
+            0.20992851,
+            0.20992947
+          ],
+          "first": "rigid",
+          "skinGap": 0.09006607,
+          "rigidGap": 5.5e-07
+        }
+      ],
+      "fromDown": {
+        "middle": 25.42618863,
+        "tip": 42.75810038
+      }
+    },
+    {
+      "id": "rest0-0",
+      "i": 3,
+      "angle": 15,
+      "original": {
+        "gap": [
+          0.18,
+          7.74,
+          0.92
+        ],
+        "nearest": [
+          "distph3_coll_r",
+          0.16
+        ],
+        "middle": [
+          "distph3_coll_r",
+          0.16
+        ],
+        "normal": [
+          0.01,
+          -0.59,
+          -0.8
+        ],
+        "openingArm": -27.61
+      },
+      "trials": [
+        {
+          "ratio": 0.56,
+          "pip": [
+            0.25174427,
+            0.25174522
+          ],
+          "first": "rigid",
+          "skinGap": 0.02329699,
+          "rigidGap": 5e-07
+        },
+        {
+          "ratio": 0.75,
+          "pip": [
+            0.24198818,
+            0.24198914
+          ],
+          "first": "rigid",
+          "skinGap": 0.02544245,
+          "rigidGap": 2.2e-07
+        },
+        {
+          "ratio": 0.97,
+          "pip": [
+            0.23159122,
+            0.23159218
+          ],
+          "first": "rigid",
+          "skinGap": 0.0277295,
+          "rigidGap": 1e-07
+        }
+      ],
+      "fromDown": {
+        "middle": 24.11994362,
+        "tip": 46.18635824
+      }
+    },
+    {
+      "id": "rest0-90",
+      "i": 0,
+      "angle": 0,
+      "original": {
+        "gap": [
+          0.77,
+          7.7,
+          0.93
+        ],
+        "nearest": [
+          "distph3_coll_r",
+          0.8
+        ],
+        "middle": [
+          "distph3_coll_r",
+          0.8
+        ],
+        "normal": [
+          -0.37,
+          0.01,
+          -0.93
+        ],
+        "openingArm": -13.7
+      },
+      "trials": [
+        {
+          "ratio": 0.56,
+          "pip": [
+            0.09045315,
+            0.0904541
+          ],
+          "first": "base",
+          "skinGap": 0.71181094,
+          "rigidGap": 0.74403539
+        },
+        {
+          "ratio": 0.75,
+          "pip": [
+            0.08576775,
+            0.0857687
+          ],
+          "first": "base",
+          "skinGap": 0.71332817,
+          "rigidGap": 0.74474681
+        },
+        {
+          "ratio": 0.97,
+          "pip": [
+            0.08091545,
+            0.0809164
+          ],
+          "first": "base",
+          "skinGap": 0.71489908,
+          "rigidGap": 0.74548273
+        }
+      ],
+      "fromDown": {
+        "middle": 20.02427525,
+        "tip": 32.65857239
+      }
+    },
+    {
+      "id": "rest0-90",
+      "i": 1,
+      "angle": 5,
+      "original": {
+        "gap": [
+          0.2,
+          7.71,
+          0.96
+        ],
+        "nearest": [
+          "distph4_coll_r",
+          0.25
+        ],
+        "middle": [
+          "distph3_coll_r",
+          0.48
+        ],
+        "normal": [
+          -0.39,
+          -0.09,
+          -0.92
+        ],
+        "openingArm": -13.74
+      },
+      "trials": [
+        {
+          "ratio": 0.56,
+          "pip": [
+            0.31438732,
+            0.31438828
+          ],
+          "first": "skin",
+          "skinGap": 4.4e-07,
+          "rigidGap": 0.26659887,
+          "contact": {
+            "point": [
+              7.75265243,
+              -12.92921376,
+              13.82477178
+            ],
+            "normal": [
+              -0.84247708,
+              -0.36810076,
+              0.39336268
+            ],
+            "face": [
+              401,
+              848,
+              846
+            ],
+            "palmar": 7.69289624,
+            "alignment": 0.95613049,
+            "velocity": [
+              -20.57822011,
+              -23.19282965,
+              28.36158129
+            ],
+            "advance": 37.03036465,
+            "slipRate": 19.86207132,
+            "arm": -13.7463235,
+            "swivelArm": -4.53862691,
+            "minMu": 2.22100096,
+            "slide": [
+              -13.7463235,
+              -12.47424634,
+              -10.88414989
+            ],
+            "upper": [
+              -13.7463235,
+              -11.27062471,
+              -8.17600122
+            ],
+            "hold": {
+              "minMu": 2.33724098,
+              "sidePerN": 0.46310075,
+              "offset": 19.53708272,
+              "possible": false
+            },
+            "smooth": {
+              "deviation": 0.00109548,
+              "arm": -13.53362348,
+              "upper": -7.55629372
+            }
+          }
+        },
+        {
+          "ratio": 0.75,
+          "pip": [
+            0.30616856,
+            0.30616951
+          ],
+          "first": "skin",
+          "skinGap": 9e-08,
+          "rigidGap": 0.26382794,
+          "contact": {
+            "point": [
+              7.75305304,
+              -12.92946825,
+              13.8254124
+            ],
+            "normal": [
+              -0.84672757,
+              -0.36961973,
+              0.38266655
+            ],
+            "face": [
+              401,
+              402,
+              384
+            ],
+            "palmar": 7.69107472,
+            "alignment": 0.95465165,
+            "velocity": [
+              -20.58562808,
+              -23.8281771,
+              30.27657925
+            ],
+            "advance": 37.82361711,
+            "slipRate": 21.85395497,
+            "arm": -13.81341855,
+            "swivelArm": -4.37974725,
+            "minMu": 2.28733944,
+            "slide": [
+              -13.81341855,
+              -12.50342942,
+              -10.86594301
+            ],
+            "upper": [
+              -13.81341855,
+              -11.39778782,
+              -8.37824942
+            ],
+            "hold": {
+              "minMu": 2.41433838,
+              "sidePerN": 0.47727196,
+              "offset": 19.53755713,
+              "possible": false
+            },
+            "smooth": {
+              "deviation": 0.00106668,
+              "arm": -13.53591459,
+              "upper": -7.56192116
+            },
+            "intrusion": 0.23185356
+          }
+        },
+        {
+          "ratio": 0.97,
+          "pip": [
+            0.29729366,
+            0.29729462
+          ],
+          "first": "skin",
+          "skinGap": 5.3e-07,
+          "rigidGap": 0.26069938,
+          "contact": {
+            "point": [
+              7.75617954,
+              -12.92959854,
+              13.83220456
+            ],
+            "normal": [
+              -0.84672757,
+              -0.36961973,
+              0.38266654
+            ],
+            "face": [
+              401,
+              402,
+              384
+            ],
+            "palmar": 7.69000702,
+            "alignment": 0.95451342,
+            "velocity": [
+              -20.58526315,
+              -24.55596716,
+              32.48831408
+            ],
+            "advance": 38.93867054,
+            "slipRate": 23.7911553,
+            "arm": -13.81468451,
+            "swivelArm": -4.37955386,
+            "minMu": 2.28701978,
+            "slide": [
+              -13.81468451,
+              -12.44769297,
+              -10.73895354
+            ],
+            "upper": [
+              -13.81468451,
+              -11.39849473,
+              -8.37825751
+            ],
+            "hold": {
+              "minMu": 2.41433841,
+              "sidePerN": 0.47727197,
+              "offset": 19.54031034,
+              "possible": false
+            },
+            "smooth": {
+              "deviation": 0.00075959,
+              "arm": -13.55731873,
+              "upper": -7.61923164
+            }
+          }
+        }
+      ],
+      "fromDown": {
+        "middle": 19.54523745,
+        "tip": 33.59486874
+      }
+    },
+    {
+      "id": "rest0-90",
+      "i": 2,
+      "angle": 10,
+      "original": {
+        "gap": [
+          0.18,
+          7.74,
+          0.96
+        ],
+        "nearest": [
+          "distph4_coll_r",
+          0.27
+        ],
+        "middle": [
+          "distph3_coll_r",
+          0.51
+        ],
+        "normal": [
+          -0.37,
+          -0.17,
+          -0.91
+        ],
+        "openingArm": -13.8
+      },
+      "trials": [
+        {
+          "ratio": 0.56,
+          "pip": [
+            0.27809143,
+            0.27809238
+          ],
+          "first": "skin",
+          "skinGap": 5.9e-07,
+          "rigidGap": 0.32357084,
+          "contact": {
+            "point": [
+              8.89205463,
+              -12.1198506,
+              14.01149387
+            ],
+            "normal": [
+              -0.81404376,
+              -0.44326905,
+              0.37529363
+            ],
+            "face": [
+              401,
+              848,
+              846
+            ],
+            "palmar": 7.72432538,
+            "alignment": 0.95923195,
+            "velocity": [
+              -19.14788498,
+              -24.29290374,
+              27.93670241
+            ],
+            "advance": 36.8399751,
+            "slipRate": 19.49518524,
+            "arm": -13.80766132,
+            "swivelArm": -2.97487147,
+            "minMu": 2.32372197,
+            "slide": [
+              -13.80766132,
+              -12.56447094,
+              -11.01048296
+            ],
+            "upper": [
+              -13.80766132,
+              -11.43084319,
+              -8.45982051
+            ],
+            "hold": {
+              "minMu": 2.46981536,
+              "sidePerN": 0.48709162,
+              "offset": 20.14273917,
+              "possible": false
+            },
+            "smooth": {
+              "deviation": 0.00056656,
+              "arm": -13.9792033,
+              "upper": -9.00542766
+            }
+          }
+        },
+        {
+          "ratio": 0.75,
+          "pip": [
+            0.27100277,
+            0.27100372
+          ],
+          "first": "skin",
+          "skinGap": 3.8e-07,
+          "rigidGap": 0.32103884,
+          "contact": {
+            "point": [
+              8.89217416,
+              -12.1200754,
+              14.01148762
+            ],
+            "normal": [
+              -0.81383861,
+              -0.4431754,
+              0.37584875
+            ],
+            "face": [
+              401,
+              848,
+              846
+            ],
+            "palmar": 7.72263344,
+            "alignment": 0.95919907,
+            "velocity": [
+              -19.14248682,
+              -24.88351351,
+              29.81585731
+            ],
+            "advance": 37.8129086,
+            "slipRate": 21.09012415,
+            "arm": -13.80457816,
+            "swivelArm": -2.98325042,
+            "minMu": 2.32015907,
+            "slide": [
+              -13.80457816,
+              -12.50132679,
+              -10.87226259
+            ],
+            "upper": [
+              -13.80457816,
+              -11.42464166,
+              -8.44972103
+            ],
+            "hold": {
+              "minMu": 2.465569,
+              "sidePerN": 0.48635077,
+              "offset": 20.14294805,
+              "possible": false
+            },
+            "smooth": {
+              "deviation": 0.00056823,
+              "arm": -13.97944584,
+              "upper": -9.00560554
+            },
+            "intrusion": 0.24048587
+          }
+        },
+        {
+          "ratio": 0.97,
+          "pip": [
+            0.26322842,
+            0.26322937
+          ],
+          "first": "skin",
+          "skinGap": 4.5e-07,
+          "rigidGap": 0.31826236,
+          "contact": {
+            "point": [
+              8.89230535,
+              -12.12032213,
+              14.01148076
+            ],
+            "normal": [
+              -0.81361332,
+              -0.44307253,
+              0.37645731
+            ],
+            "face": [
+              401,
+              848,
+              846
+            ],
+            "palmar": 7.72077664,
+            "alignment": 0.95916311,
+            "velocity": [
+              -19.13454004,
+              -25.56697722,
+              31.99477902
+            ],
+            "advance": 38.94081031,
+            "slipRate": 22.95822561,
+            "arm": -13.80119169,
+            "swivelArm": -2.99243763,
+            "minMu": 2.3162619,
+            "slide": [
+              -13.80119169,
+              -12.43935421,
+              -10.73705736
+            ],
+            "upper": [
+              -13.80119169,
+              -11.4178357,
+              -8.43864071
+            ],
+            "hold": {
+              "minMu": 2.460927,
+              "sidePerN": 0.48553887,
+              "offset": 20.14317731,
+              "possible": false
+            },
+            "smooth": {
+              "deviation": 0.00057006,
+              "arm": -13.97971204,
+              "upper": -9.0058008
+            }
+          }
+        }
+      ],
+      "fromDown": {
+        "middle": 18.19266697,
+        "tip": 32.24868968
+      }
+    },
+    {
+      "id": "rest0-90",
+      "i": 3,
+      "angle": 15,
+      "original": {
+        "gap": [
+          0.18,
+          7.74,
+          0.97
+        ],
+        "nearest": [
+          "distph4_coll_r",
+          0.16
+        ],
+        "middle": [
+          "distph3_coll_r",
+          0.64
+        ],
+        "normal": [
+          -0.38,
+          -0.25,
+          -0.89
+        ],
+        "openingArm": -13.75
+      },
+      "trials": [
+        {
+          "ratio": 0.56,
+          "pip": [
+            0.27964115,
+            0.27964211
+          ],
+          "first": "skin",
+          "skinGap": 3.7e-07,
+          "rigidGap": 0.43933911,
+          "contact": {
+            "point": [
+              9.83347386,
+              -11.3149018,
+              13.82686917
+            ],
+            "normal": [
+              -0.76874712,
+              -0.51050657,
+              0.38524136
+            ],
+            "face": [
+              401,
+              848,
+              846
+            ],
+            "palmar": 7.69527706,
+            "alignment": 0.97101516,
+            "velocity": [
+              -18.14655181,
+              -24.8078346,
+              28.62531214
+            ],
+            "advance": 37.64232618,
+            "slipRate": 18.63302915,
+            "arm": -13.71835122,
+            "swivelArm": -1.88768687,
+            "minMu": 2.26971242,
+            "slide": [
+              -13.71835122,
+              -12.27753328,
+              -10.47651087
+            ],
+            "upper": [
+              -13.71835122,
+              -11.30071433,
+              -8.27866821
+            ],
+            "hold": {
+              "minMu": 2.39542259,
+              "sidePerN": 0.47385276,
+              "offset": 20.64539579,
+              "possible": false
+            },
+            "smooth": {
+              "deviation": 0.00043762,
+              "arm": -13.45461297,
+              "upper": -7.50523851
+            }
+          }
+        },
+        {
+          "ratio": 0.75,
+          "pip": [
+            0.27230644,
+            0.2723074
+          ],
+          "first": "skin",
+          "skinGap": 5e-08,
+          "rigidGap": 0.43694582,
+          "contact": {
+            "point": [
+              9.83361355,
+              -11.3151169,
+              13.82686287
+            ],
+            "normal": [
+              -0.76854328,
+              -0.51039059,
+              0.38580134
+            ],
+            "face": [
+              401,
+              848,
+              846
+            ],
+            "palmar": 7.69357179,
+            "alignment": 0.97098384,
+            "velocity": [
+              -18.10433029,
+              -25.4034758,
+              30.54959387
+            ],
+            "advance": 38.66573049,
+            "slipRate": 20.28157608,
+            "arm": -13.71514088,
+            "swivelArm": -1.89616588,
+            "minMu": 2.26621527,
+            "slide": [
+              -13.71514088,
+              -12.22323782,
+              -10.358359
+            ],
+            "upper": [
+              -13.71514088,
+              -11.29433981,
+              -8.26833847
+            ],
+            "hold": {
+              "minMu": 2.39133926,
+              "sidePerN": 0.47310981,
+              "offset": 20.64561076,
+              "possible": false
+            },
+            "smooth": {
+              "deviation": 0.00043993,
+              "arm": -13.45484825,
+              "upper": -7.5053864
+            },
+            "intrusion": 0.23046772
+          }
+        },
+        {
+          "ratio": 0.97,
+          "pip": [
+            0.2642746,
+            0.26427555
+          ],
+          "first": "skin",
+          "skinGap": 3.7e-07,
+          "rigidGap": 0.43432564,
+          "contact": {
+            "point": [
+              9.83376659,
+              -11.31535256,
+              13.82685597
+            ],
+            "normal": [
+              -0.76831981,
+              -0.5102634,
+              0.38641421
+            ],
+            "face": [
+              401,
+              848,
+              846
+            ],
+            "palmar": 7.6917035,
+            "alignment": 0.97094986,
+            "velocity": [
+              -18.05368289,
+              -26.09268452,
+              32.7807972
+            ],
+            "advance": 39.85210984,
+            "slipRate": 22.20706326,
+            "arm": -13.71162063,
+            "swivelArm": -1.90544787,
+            "minMu": 2.26239638,
+            "slide": [
+              -13.71162063,
+              -12.1704199,
+              -10.24391899
+            ],
+            "upper": [
+              -13.71162063,
+              -11.28735567,
+              -8.25702448
+            ],
+            "hold": {
+              "minMu": 2.3868826,
+              "sidePerN": 0.47229695,
+              "offset": 20.64584627,
+              "possible": false
+            },
+            "smooth": {
+              "deviation": 0.00044246,
+              "arm": -13.45510603,
+              "upper": -7.50554845
+            }
+          }
+        }
+      ],
+      "fromDown": {
+        "middle": 18.81833458,
+        "tip": 33.21868885
+      }
+    },
+    {
+      "id": "rest24-0",
+      "i": 0,
+      "angle": 0,
+      "original": {
+        "gap": [
+          0.17,
+          7.63,
+          0.99
+        ],
+        "nearest": [
+          "distph3_coll_r",
+          0.77
+        ],
+        "middle": [
+          "distph3_coll_r",
+          0.77
+        ],
+        "normal": [
+          -0.01,
+          -0.33,
+          -0.94
+        ],
+        "openingArm": -27.93
+      },
+      "trials": [
+        {
+          "ratio": 0.56,
+          "pip": [
+            0.18122959,
+            0.18123055
+          ],
+          "first": "base",
+          "skinGap": 0.04970399,
+          "rigidGap": 0.63597383
+        },
+        {
+          "ratio": 0.75,
+          "pip": [
+            0.17195225,
+            0.1719532
+          ],
+          "first": "base",
+          "skinGap": 0.05290868,
+          "rigidGap": 0.63800141
+        },
+        {
+          "ratio": 0.97,
+          "pip": [
+            0.16233063,
+            0.16233158
+          ],
+          "first": "base",
+          "skinGap": 0.05623131,
+          "rigidGap": 0.64010224
+        }
+      ],
+      "fromDown": {
+        "middle": 31.31041959,
+        "tip": 39.25298371
+      }
+    },
+    {
+      "id": "rest24-0",
+      "i": 1,
+      "angle": 5,
+      "original": {
+        "gap": [
+          0.16,
+          7.57,
+          0.99
+        ],
+        "nearest": [
+          "distph3_coll_r",
+          0.7
+        ],
+        "middle": [
+          "distph3_coll_r",
+          0.7
+        ],
+        "normal": [
+          -0.01,
+          -0.41,
+          -0.91
+        ],
+        "openingArm": -27.91
+      },
+      "trials": [
+        {
+          "ratio": 0.56,
+          "pip": [
+            0.24008083,
+            0.24008179
+          ],
+          "first": "skin",
+          "skinGap": 4.8e-07,
+          "rigidGap": 0.52501799,
+          "contact": {
+            "point": [
+              8.02037669,
+              -9.5901389,
+              26.04960316
+            ],
+            "normal": [
+              -0.80926776,
+              -0.44951072,
+              0.37818753
+            ],
+            "face": [
+              401,
+              848,
+              846
+            ],
+            "palmar": 7.55616625,
+            "alignment": 0.98747665,
+            "velocity": [
+              -23.81622364,
+              -21.86809889,
+              23.64276819
+            ],
+            "advance": 38.0450469,
+            "slipRate": 12.52921195,
+            "arm": -27.85613809,
+            "swivelArm": 0.23537764,
+            "minMu": 3.62918776,
+            "slide": [
+              -27.85613809,
+              -24.82428783,
+              -21.03447499
+            ],
+            "upper": [
+              -27.85613809,
+              -24.78590421,
+              -20.94811186
+            ],
+            "hold": {
+              "minMu": 2.44780418,
+              "sidePerN": 0.48323219,
+              "offset": 25.29236649,
+              "possible": false
+            },
+            "smooth": {
+              "deviation": 8.93e-06,
+              "arm": -27.81479352,
+              "upper": -20.77311787
+            }
+          }
+        },
+        {
+          "ratio": 0.75,
+          "pip": [
+            0.23401546,
+            0.23401642
+          ],
+          "first": "skin",
+          "skinGap": 3.8e-07,
+          "rigidGap": 0.52301902,
+          "contact": {
+            "point": [
+              8.02045001,
+              -9.5903664,
+              26.04948966
+            ],
+            "normal": [
+              -0.80894454,
+              -0.44966178,
+              0.37869911
+            ],
+            "face": [
+              401,
+              848,
+              846
+            ],
+            "palmar": 7.55444414,
+            "alignment": 0.98747936,
+            "velocity": [
+              -23.73101197,
+              -22.74386595,
+              25.39108898
+            ],
+            "advance": 39.03970269,
+            "slipRate": 14.17932936,
+            "arm": -27.85133934,
+            "swivelArm": 0.23567724,
+            "minMu": 3.62036958,
+            "slide": [
+              -27.85133934,
+              -24.80462351,
+              -20.99622872
+            ],
+            "upper": [
+              -27.85133934,
+              -24.77415744,
+              -20.92768007
+            ],
+            "hold": {
+              "minMu": 2.4439451,
+              "sidePerN": 0.48255061,
+              "offset": 25.29256419,
+              "possible": false
+            },
+            "smooth": {
+              "deviation": 1.114e-05,
+              "arm": -27.81476673,
+              "upper": -20.77302689
+            },
+            "intrusion": 0.47763216
+          }
+        },
+        {
+          "ratio": 0.97,
+          "pip": [
+            0.22735786,
+            0.22735882
+          ],
+          "first": "skin",
+          "skinGap": 6.4e-07,
+          "rigidGap": 0.52082693,
+          "contact": {
+            "point": [
+              8.02053053,
+              -9.59061621,
+              26.04936503
+            ],
+            "normal": [
+              -0.80858957,
+              -0.44982731,
+              0.37926021
+            ],
+            "face": [
+              401,
+              848,
+              846
+            ],
+            "palmar": 7.55255519,
+            "alignment": 0.98748237,
+            "velocity": [
+              -23.63067669,
+              -23.758748,
+              27.41835416
+            ],
+            "advance": 40.19354297,
+            "slipRate": 16.09758479,
+            "arm": -27.84606218,
+            "swivelArm": 0.23600526,
+            "minMu": 3.61074087,
+            "slide": [
+              -27.84606218,
+              -24.78535403,
+              -20.95946884
+            ],
+            "upper": [
+              -27.84606218,
+              -24.76125901,
+              -20.90525505
+            ],
+            "hold": {
+              "minMu": 2.43972354,
+              "sidePerN": 0.48180332,
+              "offset": 25.2927813,
+              "possible": false
+            },
+            "smooth": {
+              "deviation": 1.357e-05,
+              "arm": -27.81473734,
+              "upper": -20.77292707
+            }
+          }
+        }
+      ],
+      "fromDown": {
+        "middle": 29.70275156,
+        "tip": 41.66004795
+      }
+    },
+    {
+      "id": "rest24-0",
+      "i": 2,
+      "angle": 10,
+      "original": {
+        "gap": [
+          0.16,
+          7.59,
+          0.99
+        ],
+        "nearest": [
+          "distph3_coll_r",
+          0.73
+        ],
+        "middle": [
+          "distph3_coll_r",
+          0.73
+        ],
+        "normal": [
+          -0.01,
+          -0.48,
+          -0.88
+        ],
+        "openingArm": -27.96
+      },
+      "trials": [
+        {
+          "ratio": 0.56,
+          "pip": [
+            0.23754311,
+            0.23754406
+          ],
+          "first": "skin",
+          "skinGap": 3e-07,
+          "rigidGap": 0.56197344,
+          "contact": {
+            "point": [
+              10.29643048,
+              -8.61029151,
+              25.58709797
+            ],
+            "normal": [
+              -0.7709252,
+              -0.45149853,
+              0.44924761
+            ],
+            "face": [
+              401,
+              848,
+              846
+            ],
+            "palmar": 7.5816435,
+            "alignment": 0.98782936,
+            "velocity": [
+              -21.49302902,
+              -20.89112495,
+              26.92440407
+            ],
+            "advance": 38.09755403,
+            "slipRate": 13.11065635,
+            "arm": -27.91732604,
+            "swivelArm": -0.21670804,
+            "minMu": 3.74819696,
+            "slide": [
+              -27.91732604,
+              -24.9673478,
+              -21.279875
+            ],
+            "upper": [
+              -27.91732604,
+              -24.93804546,
+              -21.21394474
+            ],
+            "hold": {
+              "minMu": 1.98867458,
+              "sidePerN": 0.39023292,
+              "offset": 26.57377457,
+              "possible": false
+            },
+            "smooth": {
+              "deviation": 0.00015998,
+              "arm": -27.81295333,
+              "upper": -20.76690021
+            }
+          }
+        },
+        {
+          "ratio": 0.75,
+          "pip": [
+            0.23153877,
+            0.23153973
+          ],
+          "first": "skin",
+          "skinGap": 3.9e-07,
+          "rigidGap": 0.56003848,
+          "contact": {
+            "point": [
+              10.2965039,
+              -8.61051398,
+              25.58700037
+            ],
+            "normal": [
+              -0.77058247,
+              -0.45159897,
+              0.4497344
+            ],
+            "face": [
+              401,
+              848,
+              846
+            ],
+            "palmar": 7.57996809,
+            "alignment": 0.98782994,
+            "velocity": [
+              -21.29050616,
+              -21.63143527,
+              28.72635161
+            ],
+            "advance": 39.09405312,
+            "slipRate": 14.76695405,
+            "arm": -27.91283008,
+            "swivelArm": -0.21721339,
+            "minMu": 3.7391316,
+            "slide": [
+              -27.91283008,
+              -24.95060305,
+              -21.24781927
+            ],
+            "upper": [
+              -27.91283008,
+              -24.92680732,
+              -21.19427888
+            ],
+            "hold": {
+              "minMu": 1.98597738,
+              "sidePerN": 0.38960512,
+              "offset": 26.57395797,
+              "possible": false
+            },
+            "smooth": {
+              "deviation": 0.00015797,
+              "arm": -27.81297799,
+              "upper": -20.76698309
+            },
+            "intrusion": 0.47761462
+          }
+        },
+        {
+          "ratio": 0.97,
+          "pip": [
+            0.22494984,
+            0.22495079
+          ],
+          "first": "skin",
+          "skinGap": 1.2e-07,
+          "rigidGap": 0.55791563,
+          "contact": {
+            "point": [
+              10.29658454,
+              -8.61075833,
+              25.58689319
+            ],
+            "normal": [
+              -0.77020614,
+              -0.45170895,
+              0.45026828
+            ],
+            "face": [
+              401,
+              848,
+              846
+            ],
+            "palmar": 7.57813013,
+            "alignment": 0.98783065,
+            "velocity": [
+              -21.05416638,
+              -22.48915056,
+              30.815562
+            ],
+            "advance": 40.24986888,
+            "slipRate": 16.69091762,
+            "arm": -27.90788585,
+            "swivelArm": -0.21776833,
+            "minMu": 3.72923295,
+            "slide": [
+              -27.90788585,
+              -24.93373856,
+              -21.21605446
+            ],
+            "upper": [
+              -27.90788585,
+              -24.9144675,
+              -21.17269456
+            ],
+            "hold": {
+              "minMu": 1.98302516,
+              "sidePerN": 0.38891671,
+              "offset": 26.57415939,
+              "possible": false
+            },
+            "smooth": {
+              "deviation": 0.00015576,
+              "arm": -27.81300509,
+              "upper": -20.76707419
+            }
+          }
+        }
+      ],
+      "fromDown": {
+        "middle": 27.72707816,
+        "tip": 43.53383148
+      }
+    },
+    {
+      "id": "rest24-0",
+      "i": 3,
+      "angle": 15,
+      "original": {
+        "gap": [
+          0.15,
+          7.58,
+          0.99
+        ],
+        "nearest": [
+          "distph3_coll_r",
+          0.72
+        ],
+        "middle": [
+          "distph3_coll_r",
+          0.72
+        ],
+        "normal": [
+          -0.01,
+          -0.55,
+          -0.83
+        ],
+        "openingArm": -28.01
+      },
+      "trials": [
+        {
+          "ratio": 0.56,
+          "pip": [
+            0.23304272,
+            0.23304367
+          ],
+          "first": "skin",
+          "skinGap": 4.8e-07,
+          "rigidGap": 0.55542289,
+          "contact": {
+            "point": [
+              12.49904384,
+              -7.58000169,
+              24.92320414
+            ],
+            "normal": [
+              -0.72198178,
+              -0.4652198,
+              0.51216486
+            ],
+            "face": [
+              401,
+              848,
+              846
+            ],
+            "palmar": 7.57154115,
+            "alignment": 0.98830649,
+            "velocity": [
+              -19.16384832,
+              -20.4910306,
+              28.77394893
+            ],
+            "advance": 38.10578808,
+            "slipRate": 12.7681036,
+            "arm": -27.9640452,
+            "swivelArm": -0.20359874,
+            "minMu": 3.84623022,
+            "slide": [
+              -27.9640452,
+              -25.07288492,
+              -21.45893458
+            ],
+            "upper": [
+              -27.9640452,
+              -25.05584224,
+              -21.42058855
+            ],
+            "hold": {
+              "minMu": 1.676974,
+              "sidePerN": 0.30964063,
+              "offset": 27.92752435,
+              "possible": false
+            },
+            "smooth": {
+              "deviation": 0.00018615,
+              "arm": -27.81263192,
+              "upper": -20.76582117
+            }
+          }
+        },
+        {
+          "ratio": 0.75,
+          "pip": [
+            0.22715187,
+            0.22715282
+          ],
+          "first": "skin",
+          "skinGap": 3.5e-07,
+          "rigidGap": 0.55351582,
+          "contact": {
+            "point": [
+              12.49911725,
+              -7.58022243,
+              24.92310711
+            ],
+            "normal": [
+              -0.72160591,
+              -0.46529681,
+              0.51262442
+            ],
+            "face": [
+              401,
+              848,
+              846
+            ],
+            "palmar": 7.56988539,
+            "alignment": 0.98830796,
+            "velocity": [
+              -18.81782308,
+              -21.16509061,
+              30.57853121
+            ],
+            "advance": 39.10240323,
+            "slipRate": 14.42637026,
+            "arm": -27.95969352,
+            "swivelArm": -0.20410692,
+            "minMu": 3.83679685,
+            "slide": [
+              -27.95969352,
+              -25.05832824,
+              -21.43162163
+            ],
+            "upper": [
+              -27.95969352,
+              -25.04479397,
+              -21.40116953
+            ],
+            "hold": {
+              "minMu": 1.67493572,
+              "sidePerN": 0.30905428,
+              "offset": 27.92769558,
+              "possible": false
+            },
+            "smooth": {
+              "deviation": 0.00018418,
+              "arm": -27.81265623,
+              "upper": -20.7659027
+            },
+            "intrusion": 0.47761335
+          }
+        },
+        {
+          "ratio": 0.97,
+          "pip": [
+            0.22068691,
+            0.22068787
+          ],
+          "first": "skin",
+          "skinGap": 2.1e-07,
+          "rigidGap": 0.55142407,
+          "contact": {
+            "point": [
+              12.49919786,
+              -7.58046484,
+              24.92300056
+            ],
+            "normal": [
+              -0.72119324,
+              -0.4653811,
+              0.51312839
+            ],
+            "face": [
+              850,
+              401,
+              846
+            ],
+            "palmar": 7.56806913,
+            "alignment": 0.98830965,
+            "velocity": [
+              -18.41517056,
+              -21.94596667,
+              32.67065598
+            ],
+            "advance": 40.25837574,
+            "slipRate": 16.35172482,
+            "arm": -27.95490777,
+            "swivelArm": -0.20466506,
+            "minMu": 3.82649722,
+            "slide": [
+              -27.95490777,
+              -25.04336399,
+              -21.40393426
+            ],
+            "upper": [
+              -27.95490777,
+              -25.03266257,
+              -21.37985608
+            ],
+            "hold": {
+              "minMu": 1.6727039,
+              "sidePerN": 0.30841126,
+              "offset": 27.92788362,
+              "possible": false
+            },
+            "smooth": {
+              "deviation": 0.000182,
+              "arm": -27.81268294,
+              "upper": -20.7659923
+            }
+          }
+        }
+      ],
+      "fromDown": {
+        "middle": 28.50356149,
+        "tip": 47.20484448
+      }
+    },
+    {
+      "id": "rest24-90",
+      "i": 3,
+      "angle": 15,
+      "original": {
+        "gap": [
+          0.17,
+          7.58,
+          0.99
+        ],
+        "nearest": [
+          "distph3_coll_r",
+          0.67
+        ],
+        "middle": [
+          "distph3_coll_r",
+          0.67
+        ],
+        "normal": [
+          -0.36,
+          -0.23,
+          -0.9
+        ],
+        "openingArm": -13.78
+      },
+      "trials": [
+        {
+          "ratio": 0.56,
+          "pip": [
+            0.25871372,
+            0.25871468
+          ],
+          "first": "skin",
+          "skinGap": 5.7e-07,
+          "rigidGap": 0.48669843,
+          "contact": {
+            "point": [
+              11.2527432,
+              -15.5046378,
+              7.22532383
+            ],
+            "normal": [
+              -0.74658164,
+              -0.62139701,
+              0.2376586
+            ],
+            "face": [
+              401,
+              848,
+              846
+            ],
+            "palmar": 7.56548234,
+            "alignment": 0.98744283,
+            "velocity": [
+              -24.43929325,
+              -24.02206169,
+              20.96205412
+            ],
+            "advance": 38.15497737,
+            "slipRate": 12.56757403,
+            "arm": -13.74026759,
+            "swivelArm": -1.72775079,
+            "minMu": 2.35388005,
+            "slide": [
+              -13.74026759,
+              -11.45913686,
+              -8.60772344
+            ],
+            "upper": [
+              -13.74026759,
+              -11.40535378,
+              -8.48671153
+            ],
+            "hold": {
+              "minMu": 4.08716011,
+              "sidePerN": 0.6812436,
+              "offset": 31.59176798,
+              "possible": false
+            },
+            "smooth": {
+              "deviation": 0.00022935,
+              "arm": -13.8777959,
+              "upper": -8.92569975
+            }
+          }
+        },
+        {
+          "ratio": 0.75,
+          "pip": [
+            0.25212097,
+            0.25212193
+          ],
+          "first": "skin",
+          "skinGap": 1.9e-07,
+          "rigidGap": 0.48463655,
+          "contact": {
+            "point": [
+              11.25288964,
+              -15.50485351,
+              7.22521989
+            ],
+            "normal": [
+              -0.74630614,
+              -0.62149859,
+              0.23825754
+            ],
+            "face": [
+              401,
+              848,
+              846
+            ],
+            "palmar": 7.56364335,
+            "alignment": 0.98744467,
+            "velocity": [
+              -24.51226768,
+              -24.86286775,
+              22.73184257
+            ],
+            "advance": 39.16192583,
+            "slipRate": 14.21596606,
+            "arm": -13.73690867,
+            "swivelArm": -1.73744927,
+            "minMu": 2.34983892,
+            "slide": [
+              -13.73690867,
+              -11.46027324,
+              -8.61447896
+            ],
+            "upper": [
+              -13.73690867,
+              -11.39855117,
+              -8.47560429
+            ],
+            "hold": {
+              "minMu": 4.07626983,
+              "sidePerN": 0.68034115,
+              "offset": 31.59202199,
+              "possible": false
+            },
+            "smooth": {
+              "deviation": 0.00022718,
+              "arm": -13.87808742,
+              "upper": -8.92597506
+            },
+            "intrusion": 0.23827598
+          }
+        },
+        {
+          "ratio": 0.97,
+          "pip": [
+            0.24488735,
+            0.24488831
+          ],
+          "first": "skin",
+          "skinGap": 3.5e-07,
+          "rigidGap": 0.48237671,
+          "contact": {
+            "point": [
+              11.25305043,
+              -15.50509033,
+              7.22510577
+            ],
+            "normal": [
+              -0.74600364,
+              -0.62160965,
+              0.23891422
+            ],
+            "face": [
+              401,
+              848,
+              846
+            ],
+            "palmar": 7.561627,
+            "alignment": 0.98744682,
+            "velocity": [
+              -24.59532732,
+              -25.83707098,
+              24.78439116
+            ],
+            "advance": 40.33012001,
+            "slipRate": 16.13170257,
+            "arm": -13.73321837,
+            "swivelArm": -1.74808448,
+            "minMu": 2.34541975,
+            "slide": [
+              -13.73321837,
+              -11.4604167,
+              -8.61941462
+            ],
+            "upper": [
+              -13.73321837,
+              -11.39108436,
+              -8.46341686
+            ],
+            "hold": {
+              "minMu": 4.06439043,
+              "sidePerN": 0.67935239,
+              "offset": 31.59230087,
+              "possible": false
+            },
+            "smooth": {
+              "deviation": 0.00022481,
+              "arm": -13.87840749,
+              "upper": -8.92627738
+            }
+          }
+        }
+      ],
+      "fromDown": {
+        "middle": 24.2885427,
+        "tip": 33.55142116
+      }
+    }
+  ],
+  "native": {
+    "newctl/dense": {
+      "samples": 77,
+      "minBodyGap": 0.57916,
+      "flagged": 0
+    },
+    "newctl/shift": {
+      "samples": 20,
+      "minBodyGap": 0.57916,
+      "flagged": 0
+    },
+    "controls/sweep0pocket": {
+      "samples": 6,
+      "minBodyGap": 13.61278,
+      "flagged": 1
+    },
+    "controls/sweep0pocket between": {
+      "samples": 15,
+      "minBodyGap": 13.75769,
+      "flagged": 0
+    },
+    "controls/sweep24pocket": {
+      "samples": 6,
+      "minBodyGap": 20.67607,
+      "flagged": 0
+    },
+    "controls/sweep24pocket between": {
+      "samples": 15,
+      "minBodyGap": 20.67607,
+      "flagged": 0
+    },
+    "controls/hook0pocket": {
+      "samples": 6,
+      "minBodyGap": 9.46052,
+      "flagged": 0
+    },
+    "controls/hook0pocket between": {
+      "samples": 15,
+      "minBodyGap": 11.66149,
+      "flagged": 0
+    },
+    "rest-24-0": {
+      "samples": 4,
+      "minBodyGap": 7.15994,
+      "flagged": 1
+    },
+    "rest-24-180": {
+      "samples": 4,
+      "minBodyGap": 14.2972,
+      "flagged": 1
+    },
+    "rest-24-270": {
+      "samples": 4,
+      "minBodyGap": 12.46184,
+      "flagged": 2
+    },
+    "rest-24-90": {
+      "samples": 4,
+      "minBodyGap": 13.46917,
+      "flagged": 0
+    },
+    "rest-24-90 curl": {
+      "samples": 6,
+      "minBodyGap": 14.25041,
+      "flagged": 0
+    },
+    "rest0-0": {
+      "samples": 4,
+      "minBodyGap": 14.74917,
+      "flagged": 0
+    },
+    "rest0-0 curl": {
+      "samples": 19,
+      "minBodyGap": 14.74917,
+      "flagged": 0
+    },
+    "rest0-180": {
+      "samples": 4,
+      "minBodyGap": 10.65869,
+      "flagged": 1
+    },
+    "rest0-270": {
+      "samples": 4,
+      "minBodyGap": 15.54554,
+      "flagged": 1
+    },
+    "rest0-90": {
+      "samples": 4,
+      "minBodyGap": 15.71209,
+      "flagged": 0
+    },
+    "rest0-90 curl": {
+      "samples": 36,
+      "minBodyGap": 15.71209,
+      "flagged": 0
+    },
+    "rest24-0": {
+      "samples": 4,
+      "minBodyGap": 20.67607,
+      "flagged": 0
+    },
+    "rest24-0 curl": {
+      "samples": 27,
+      "minBodyGap": 20.67607,
+      "flagged": 0
+    },
+    "rest24-0 stills": {
+      "samples": 2,
+      "minBodyGap": 20.67607,
+      "flagged": 0
+    },
+    "rest24-180": {
+      "samples": 4,
+      "minBodyGap": 18.91383,
+      "flagged": 0
+    },
+    "rest24-270": {
+      "samples": 4,
+      "minBodyGap": 20.67607,
+      "flagged": 0
+    },
+    "rest24-90": {
+      "samples": 4,
+      "minBodyGap": 20.67607,
+      "flagged": 0
+    },
+    "rest24-90 curl": {
+      "samples": 9,
+      "minBodyGap": 20.67607,
+      "flagged": 0
+    }
+  }
+}

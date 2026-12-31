@@ -4,6 +4,8 @@
 
 **Only part of it works.** The owner can get a phone out of a pocket with a commercial ring at arbitrary angles. The virtual hand still cannot reproduce that entire action on an external comparison ring. Reject the demonstrated paths for release. Treat the real pickup, transfer and hold as **inconclusive**. There are separate reasons to reject the case that do not depend on these hand models.
 
+[Continue the curl on the same starts](contact.md). The earlier solver deliberately left clearance. At seven tilted starts, a little more bend reaches the loop with the pad. Each measured normal points towards closing. **Do not use the model to decide the real pickup.**
+
 ## What is actually known
 
 - [Bunker Ring Essentials dimensions](https://store.shopping.yahoo.co.jp/haruco-sky/h001-014/free-space/) give a 38 × 48 × 7 mm envelope and a 25 mm inside diameter. Compare the [hand placement](https://biccamera.rakuten.co.jp/item/4571480951008/) with the [ring folded against the back](https://www.ebay.com/itm/126290950027). The plate is narrow relative to the phone. The outside edge is available from the side. A recessed case can hide this route.

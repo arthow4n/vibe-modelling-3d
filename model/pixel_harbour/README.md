@@ -12,7 +12,7 @@
 
 Filling the back out to one level helped the **whole bank**. The folded ring remains below it at every swivel angle. But a raised line just one layer high lets a small charger tip either way. The same thick back crowds a finger even when the grip is open. A wide plug strikes the hard case and three extrusion starts on the flexible rim lack support in the slice. [See the measured limits](notes/checks.md).
 
-The owner's commercial ring works for blind pickup. Our virtual hand can enter an already open commercial-size ring. It cannot yet reproduce the complete action from folded. That makes the first pull, transfer and hold **inconclusive**. The other failures are independent of this uncertainty. [Compare the hand tests](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-harbour.html#examples) · [What the comparison can tell us](notes/control.md)
+The owner's commercial ring works for blind pickup. The virtual hand can enter an already open loop. Continuing the curl from the same resting poses brings the pad to the tilted comparison ring seven times. Each push tends to close it. The first pull, transfer and hold remain **inconclusive**. Keep the next Pixel design on hold. [See the first contact and what would settle it](notes/contact.md). The other failures are independent of this uncertainty. [Compare the hand tests](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-harbour.html#examples) · [What the comparison can tell us](notes/control.md)
 
 ## Try the intended action
 
@@ -36,4 +36,4 @@ None of the later designs demonstrated both a continuous one-finger pull and sta
 
 New investigation and CAD by OpenAI GPT-6 in Codex Cloud. Reasoning effort unknown. The owner supplied the task, usage, measurements and physical observations. See the [source notes](notes/research.md) for product images, operating instructions, engineering drawings and material data. The accessory, print and interaction comparisons use the existing workshop tools and reference cases.
 
-The hand comparison uses [MyoArm](../../docs/objects/myoarm.mjs) by Vikash Kumar and Vittorio Caggiano under [Apache 2.0](../../docs/objects/myosim-license.txt), and the [WebXR hand](../../docs/objects/webxr-hand.mjs) under its [MIT licence](../../docs/objects/webxr-license.txt). The photographs and footage remain at the original sources.
+The hand comparison uses [MyoArm](../../docs/objects/myoarm.mjs) by Vikash Kumar and Vittorio Caggiano under [Apache 2.0](../../docs/objects/myosim-license.txt), and the [WebXR hand](../../docs/objects/webxr-hand.mjs) under its [MIT licence](../../docs/objects/webxr-license.txt). The photographs and footage remain at the original sources. [Commercial examples, measured lift and credits](notes/observations.md).

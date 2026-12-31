@@ -1,0 +1,51 @@
+{
+  "supportedOpening": {
+    "source": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/db102799-8eb7-4ed0-91e4-7d1323c18f51/default.vertical.jobtemplate.mp4.480.mp4",
+    "sha256": "4423354ebdc1082b32a6cb1c3759660ddc04a947c496b1698fc5273611706ff7",
+    "fps": [24000, 1001],
+    "width": 480,
+    "height": 854,
+    "columns": ["frame", "imageY", "hingeX", "oppositeRimX"],
+    "manualPixels": [
+      [116, 317, 90, 270],
+      [124, 317, 90, 268],
+      [128, 317, 86, 253],
+      [130, 350, 67, 230],
+      [132, 351, 69, 210],
+      [134, 351, 68, 161],
+      [136, 351, 67, 98],
+      [144, 351, 65, 29],
+      [158, 351, 64, 29],
+      [168, 351, 52, 119],
+      [176, 351, 50, 229]
+    ]
+  },
+  "precisionLift": {
+    "source": "https://data.nemar.org/nm000979/v1.0.9/sub-01/eeg/sub-01_task-graspandlift_run-01_eeg.bdf",
+    "sha256": "e031909adfcf3ed072386fe0004532b3d7b2c7df993bd0034246a85e22f7f9ea",
+    "events": "https://data.nemar.org/nm000979/v1.0.9/sub-01/eeg/sub-01_task-graspandlift_run-01_events.tsv",
+    "license": "CC0-1.0",
+    "citation": "Luciw, Jarocka & Edin (2014), doi:10.1038/sdata.2014.47. WAY (FP7-ICT-288551). NEMAR derivative v1.0.9.",
+    "lift": 1,
+    "massG": 330,
+    "samplingHz": 500,
+    "samples": {
+      "first_digit_touch": 1796,
+      "both_digit_touch": 1802,
+      "both_start_load_phase": 1842,
+      "lift_off": 1996,
+      "replace": 3608,
+      "both_released": 3735
+    },
+    "columns": ["firstSample", "stopExclusive", "meanFX1_N", "meanFX2_N", "meanPz1_native"],
+    "intervals": {
+      "before": [1600, 1750, -0.000307, -0.000660, 33.44839],
+      "bothTouching": [1802, 1842, -0.082825, -0.148000, 33.45695],
+      "loading": [1842, 1996, 1.043052, 1.290201, 33.46409],
+      "liftOff": [1996, 2011, 1.771667, 1.991267, 33.54353],
+      "hold": [2500, 3000, 1.773656, 1.698160, 39.39463],
+      "replaced": [3608, 3735, 0.677480, 0.561858, 33.47334],
+      "released": [3750, 3950, -0.001110, 0.002155, 33.45041]
+    }
+  }
+}
