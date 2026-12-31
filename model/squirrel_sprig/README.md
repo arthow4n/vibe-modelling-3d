@@ -49,7 +49,7 @@ The assembled figure is approximately 102 × 50 × 115 mm. Each study file conta
 | Separate trial | None proposed | No trial files | A short stem cannot establish full-tail stability. |
 | Whole figure | No physical report | [PETG body STEP](body.step), 26.99 g, 1 h 54 min · [TPU 95A tail STEP](tail.step), 11.08 g, 27 min | Can the supports come away cleanly, the brush move without binding, stay up and return without taking a set? |
 
-The selected trees leave the guide free of support. A 2.55 mm run remains under a forepaw. At the mouth, two approximate strand shapes give as little as 0.085 and 0.006 mm transverse clearance. Gravity seats an ideal rigid key. Adding just 0.10 mm to its clearance makes that retention check inconclusive. These unresolved checks keep this study at **DENY**.
+The selected trees leave the guide free of support. A 2.55 mm run remains under a forepaw. At the mouth, two approximate strand shapes give as little as 0.085 and 0.006 mm transverse clearance. Gravity seats an ideal rigid key. Adding just 0.10 mm to its clearance makes that retention check inconclusive. The [acceptance command](verification.py) keeps this study at **DENY**. [Check the result and its limits](notes/checks.md).
 
 [Body](body.py) · [Surface construction](skin.py) · [Head](face.py) · [Tail](tail.py) · [Brush and fit](brush.py) · [First assembly](assembly_guide.py) · [Product brief](notes/brief.md)
 

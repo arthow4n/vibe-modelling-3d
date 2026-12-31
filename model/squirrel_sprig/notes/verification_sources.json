@@ -1,0 +1,499 @@
+{
+  "user_requirements": [
+    {
+      "id": "squirrel.sprig",
+      "text": "Make a new, more attractive free-standing squirrel sculpture, preserving the earlier designs.",
+      "source": {
+        "reference": "model/squirrel_sprig/notes/brief.md#cq-013",
+        "statement": "The earlier sculpture looked strange. Research genuinely different alternatives and choose the whole form afresh."
+      },
+      "acceptance_criteria": [
+        "Compare original poses from the same three cameras at the same scale.",
+        "Use photographs, real movement and sculpture references to develop the face, limbs, stance and tail.",
+        "Keep a curved solid STEP and a balanced stance with the whole brush."
+      ]
+    },
+    {
+      "id": "squirrel.motion",
+      "text": "Keep a flexible tail with a natural direction of movement.",
+      "source": {
+        "reference": "model/squirrel_sprig/notes/brief.md#cq-013",
+        "statement": "The tail still has to flex. A different tail design is allowed."
+      },
+      "acceptance_criteria": [
+        "Use the direction of actual squirrel motion.",
+        "Show free motion and consider the effort and return."
+      ]
+    },
+    {
+      "id": "squirrel.capture",
+      "text": "The upright brush must stay on the body under its own weight.",
+      "source": {
+        "reference": "model/squirrel_sprig/notes/brief.md#what-carries-over",
+        "statement": "Retain the complete raised brush on the new body under its own weight."
+      },
+      "acceptance_criteria": [
+        "Retain the full upright tail.",
+        "A short trial cannot stand in for the whole brush.",
+        "Check actual clearance and sensitivity to the fit of the chosen attachment."
+      ]
+    },
+    {
+      "id": "squirrel.release",
+      "text": "Let the owner deliberately remove and refit the brush.",
+      "source": {
+        "reference": "model/squirrel_bramble/notes/brief.md#cq-009",
+        "statement": "Preserve deliberate removal and refit."
+      },
+      "acceptance_criteria": [
+        "The brush can still come off deliberately."
+      ]
+    },
+    {
+      "id": "squirrel.bed",
+      "text": "Soften the flat print side of the brush where feasible while preserving strength and movement.",
+      "source": {
+        "reference": "model/squirrel_sprig/notes/brief.md#what-carries-over",
+        "statement": "Keep relief on the bed side without losing the working load paths."
+      },
+      "acceptance_criteria": [
+        "Relief must leave the working flexure and load path intact."
+      ]
+    },
+    {
+      "id": "squirrel.print",
+      "text": "Make the parts printable in the approved materials on the owner’s equipment without added hardware.",
+      "source": {
+        "reference": "model/squirrel_bramble/notes/brief.md#cq-009",
+        "statement": "Use a Q2C with the approved polymer. Supply STEP and use no extra hardware."
+      },
+      "acceptance_criteria": [
+        "QIDI Q2C with 0.4 mm nozzle.",
+        "PETG or TPU. No added hardware.",
+        "Offer STEP files."
+      ]
+    }
+  ],
+  "digital": [
+    [
+      "squirrel.sprig",
+      "form",
+      "visual comparison",
+      "Keep distinct, equally scaled side, front and oblique boards for the nine gestures and the finished pair, with the animal and art references."
+    ],
+    [
+      "squirrel.sprig",
+      "stance",
+      "static balance",
+      "Keep the projected centre inside the actual first-layer model hull at rest and over the sampled travel with nominal and extra tail weight."
+    ],
+    [
+      "squirrel.motion",
+      "travel",
+      "geometry and field study",
+      "Follow the observed folding direction without contact in the free length. Check the visible tip and motion against the reimported parts and include a wrong-way control."
+    ],
+    [
+      "squirrel.motion",
+      "recovery",
+      "flexure",
+      "Compare the wider and narrower roots at the same turns and material cases. Establish a credible force and recovery range for the deposited TPU."
+    ],
+    [
+      "squirrel.capture",
+      "gravity",
+      "statics and potential",
+      "Check the full raised brush, a continuous guide and floor in the delivered solids, gravity seating across the clearance and the loss of the barrier on a level exit."
+    ],
+    [
+      "squirrel.capture",
+      "settled",
+      "contact",
+      "Establish actual closed contacts with play, a wider-fit case and a negative control without a stop."
+    ],
+    [
+      "squirrel.release",
+      "path",
+      "assembly",
+      "Check the two STEP parts through the full straight insertion and removal. Detect sideways insertion, reversed key and overtravel."
+    ],
+    [
+      "squirrel.release",
+      "hands",
+      "hand placement",
+      "Show an unobstructed grip and brace, including the other fingers, desk, two hands, load transfer, deliberate removal and refit."
+    ],
+    [
+      "squirrel.release",
+      "viewer",
+      "interaction",
+      "Exercise the catalog, five actions, two readers, manual poses, drawing and captioned exports."
+    ],
+    [
+      "squirrel.bed",
+      "relief",
+      "sliced surface",
+      "Keep a contact strip on the flat side and a rounded upper brush. Check the selected TPU surface for unsupported runs."
+    ],
+    [
+      "squirrel.print",
+      "beds",
+      "exchange and slicing",
+      "Validate the two curved STEP solids and match each to the exact Q2C mesh, process and material at the documented orientation."
+    ],
+    [
+      "squirrel.print",
+      "support",
+      "deposition",
+      "Keep the channel clear and establish credible exterior coverage, support access and finish at the chest, paws and muzzle."
+    ],
+    [
+      "squirrel.print",
+      "passage",
+      "deposition",
+      "Compare both deposition programs at the seating walls, including the lip, stop and a deliberately misaligned key. Establish a reliable tolerance."
+    ]
+  ],
+  "physical": [
+    [
+      "squirrel.sprig",
+      "appearance",
+      "The one-colour figure reads clearly in the round and stands on its feet."
+    ],
+    [
+      "squirrel.motion",
+      "use",
+      "The waist bends and returns without taking a set or splitting."
+    ],
+    [
+      "squirrel.capture",
+      "stay",
+      "The full raised brush remains seated after repeated use."
+    ],
+    [
+      "squirrel.release",
+      "refit",
+      "Both hands can remove and refit the brush without jamming or damaging it."
+    ],
+    [
+      "squirrel.bed",
+      "finish",
+      "The flat and rounded sides print cleanly and the flexure remains sound."
+    ],
+    [
+      "squirrel.print",
+      "observed",
+      "The matching two parts print and clean up on the owner’s equipment."
+    ]
+  ],
+  "fixtures": {
+    "squirrel.sprig/form": {
+      "source": "model/squirrel_sprig/notes/form.md",
+      "cases": [
+        "drink",
+        "kernel",
+        "updraft",
+        "turning",
+        "rill",
+        "sentry",
+        "dawn",
+        "eddy",
+        "sprig",
+        "final"
+      ]
+    },
+    "squirrel.sprig/stance": {
+      "source": "model/squirrel_sprig/notes/load.md",
+      "cases": [
+        "upright",
+        "tuck",
+        "open"
+      ]
+    },
+    "squirrel.motion/travel": {
+      "source": "model/squirrel_sprig/notes/load.md",
+      "cases": [
+        "tuck",
+        "open",
+        "sweep"
+      ]
+    },
+    "squirrel.motion/recovery": {
+      "source": "model/squirrel_sprig/notes/load.md",
+      "cases": [
+        [
+          "tuck",
+          8
+        ],
+        [
+          "tuck",
+          25
+        ],
+        [
+          "tuck",
+          62.6
+        ],
+        [
+          "open",
+          8
+        ],
+        [
+          "open",
+          25
+        ],
+        [
+          "open",
+          62.6
+        ]
+      ]
+    },
+    "squirrel.capture/gravity": {
+      "source": "model/squirrel_sprig/notes/load.md",
+      "cases": [
+        "full",
+        "nominal",
+        "horizontal"
+      ]
+    },
+    "squirrel.capture/settled": {
+      "source": "model/squirrel_sprig/notes/load.md",
+      "cases": [
+        "loose",
+        "no stop"
+      ]
+    },
+    "squirrel.release/path": {
+      "source": "model/squirrel_sprig/notes/load.md",
+      "cases": [
+        "refit",
+        "upside_down",
+        "off_axis",
+        "overtravel"
+      ]
+    },
+    "squirrel.release/hands": {
+      "source": "model/squirrel_sprig/notes/handling.md",
+      "cases": [
+        "l",
+        "r",
+        "paired"
+      ]
+    },
+    "squirrel.release/viewer": {
+      "source": "model/squirrel_sprig/notes/print.md",
+      "cases": [
+        "actions",
+        "feedback",
+        "phones",
+        "all",
+        "one",
+        "assembly"
+      ]
+    },
+    "squirrel.print/beds": {
+      "source": "model/squirrel_sprig/notes/print.md",
+      "cases": [
+        {
+          "file": "body.step",
+          "solids": 1,
+          "layer_mm": 0.2,
+          "supports": true,
+          "machine": "qidi-q2c-0.4-nozzle.json"
+        },
+        {
+          "file": "tail.step",
+          "solids": 1,
+          "layer_mm": 0.2,
+          "supports": false,
+          "machine": "qidi-q2c-0.4-nozzle.json"
+        }
+      ]
+    },
+    "squirrel.print/passage": {
+      "source": "model/squirrel_sprig/notes/print.md",
+      "cases": [
+        "rounded",
+        "box",
+        "shifted"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "variant": "sprig",
+      "model": "squirrel_sprig",
+      "tested_sha256": "0b11f6482d13c9038ec4a9e77a8b05cef1a2ff80f4b4b2bd9913be14df21f0f1",
+      "inputs": [
+        ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json",
+        ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.20-standard-adaptive-cubic-7.json",
+        ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json",
+        "assembly_geometry/__init__.py",
+        "assembly_geometry/approach.py",
+        "assembly_geometry/configuration.py",
+        "assembly_geometry/installation.py",
+        "assembly_geometry/queries.py",
+        "cad_inspection/__init__.py",
+        "cad_inspection/assembly_movie.js",
+        "cad_inspection/checks.py",
+        "cad_inspection/evaluation.py",
+        "cad_inspection/exchange.py",
+        "cad_inspection/export_video.js",
+        "cad_inspection/read-sketch.mjs",
+        "cad_inspection/render.py",
+        "cad_inspection/review.html",
+        "cad_inspection/review.py",
+        "cad_inspection/shading.py",
+        "cad_inspection/sliced.py",
+        "cad_inspection/spec.py",
+        "cad_inspection/walkthrough.js",
+        "docs/build-index.mjs",
+        "docs/images/flick/field-1070.jpg",
+        "docs/images/flick/field-1074.jpg",
+        "docs/images/flick/field-1076.jpg",
+        "docs/images/flick/field-1078.jpg",
+        "docs/images/flick/field-1081.jpg",
+        "docs/images/flick/field-1086.jpg",
+        "docs/images/sprig/back.webp",
+        "docs/images/sprig/brow.webp",
+        "docs/images/sprig/dawn.webp",
+        "docs/images/sprig/deposition.webp",
+        "docs/images/sprig/drink.webp",
+        "docs/images/sprig/eddy.webp",
+        "docs/images/sprig/eye.webp",
+        "docs/images/sprig/final.webp",
+        "docs/images/sprig/free.webp",
+        "docs/images/sprig/hero.webp",
+        "docs/images/sprig/kernel.webp",
+        "docs/images/sprig/open.webp",
+        "docs/images/sprig/piloted.webp",
+        "docs/images/sprig/profile.webp",
+        "docs/images/sprig/rejected-support.webp",
+        "docs/images/sprig/rill.webp",
+        "docs/images/sprig/seated.webp",
+        "docs/images/sprig/sentry.webp",
+        "docs/images/sprig/sprig.webp",
+        "docs/images/sprig/tuck.webp",
+        "docs/images/sprig/turning.webp",
+        "docs/images/sprig/updraft.webp",
+        "docs/images/sprig/waist.webp",
+        "docs/interaction-proof.mjs",
+        "docs/objects/mp4.mjs",
+        "docs/objects/myoarm.mjs",
+        "docs/objects/myohand.mjs",
+        "docs/objects/orbit.mjs",
+        "docs/objects/palm.mjs",
+        "docs/objects/solids.mjs",
+        "docs/objects/view-link.mjs",
+        "docs/objects/webxr-hand.mjs",
+        "docs/portable-review.mjs",
+        "docs/reviews/squirrel-sprig-89c125090a7f.html",
+        "docs/reviews/squirrel-sprig.html",
+        "docs/sketch/blank.mjs",
+        "docs/sketch/editor.mjs",
+        "docs/sketch/image.mjs",
+        "docs/sketch/ink.mjs",
+        "docs/sketch/launch.mjs",
+        "docs/sketch/paper.mjs",
+        "docs/sketch/portable.mjs",
+        "docs/sketch/portable.txt",
+        "docs/sketch/review.mjs",
+        "docs/sketch/selection.js",
+        "docs/sketch/sheet.mjs",
+        "docs/sketch/transfer.mjs",
+        "docs/sketch/ui.mjs",
+        "evaluate_model.py",
+        "examples/fit/action.mjs",
+        "examples/fit/arm.py",
+        "examples/fit/contact_pose.py",
+        "examples/fit/coordination.json",
+        "examples/fit/coordination.py",
+        "examples/fit/hand-clearance.mjs",
+        "examples/fit/obstacles.py",
+        "execute.py",
+        "execution/__init__.py",
+        "execution/artifacts.py",
+        "execution/batch.py",
+        "execution/bootstrap.py",
+        "execution/cad.py",
+        "execution/client.py",
+        "execution/coordinator.py",
+        "execution/history.py",
+        "execution/identity.py",
+        "execution/journal.py",
+        "execution/lifecycle.py",
+        "execution/native.py",
+        "execution/preload.py",
+        "execution/print_mesh.py",
+        "execution/process.py",
+        "execution/protocol.py",
+        "execution/qualification.py",
+        "execution/resources.py",
+        "execution/runner.py",
+        "execution/source.py",
+        "execution/telemetry.py",
+        "execution/tools.py",
+        "model/squirrel_bramble/notes/brief.md",
+        "model/squirrel_flick/notes/field.md",
+        "model/squirrel_sprig/README.md",
+        "model/squirrel_sprig/access.mjs",
+        "model/squirrel_sprig/access.py",
+        "model/squirrel_sprig/alternatives.py",
+        "model/squirrel_sprig/assembly_guide.py",
+        "model/squirrel_sprig/bending.py",
+        "model/squirrel_sprig/body.py",
+        "model/squirrel_sprig/body.step",
+        "model/squirrel_sprig/brush.py",
+        "model/squirrel_sprig/clear.py",
+        "model/squirrel_sprig/control.json",
+        "model/squirrel_sprig/face.py",
+        "model/squirrel_sprig/gallery.py",
+        "model/squirrel_sprig/loadcase.py",
+        "model/squirrel_sprig/notes/access.json",
+        "model/squirrel_sprig/notes/alternatives.json",
+        "model/squirrel_sprig/notes/brief.md",
+        "model/squirrel_sprig/notes/checks.md",
+        "model/squirrel_sprig/notes/evidence.json",
+        "model/squirrel_sprig/notes/form.md",
+        "model/squirrel_sprig/notes/geometry.json",
+        "model/squirrel_sprig/notes/handling.md",
+        "model/squirrel_sprig/notes/load.md",
+        "model/squirrel_sprig/notes/passage.json",
+        "model/squirrel_sprig/notes/playback.json",
+        "model/squirrel_sprig/notes/print.md",
+        "model/squirrel_sprig/notes/retention.json",
+        "model/squirrel_sprig/notes/studio/blank.py",
+        "model/squirrel_sprig/notes/studio/board.py",
+        "model/squirrel_sprig/notes/studio/cage.py",
+        "model/squirrel_sprig/notes/studio/expression.py",
+        "model/squirrel_sprig/notes/studio/life.py",
+        "model/squirrel_sprig/notes/studio/studies.py",
+        "model/squirrel_sprig/passage.py",
+        "model/squirrel_sprig/paths.py",
+        "model/squirrel_sprig/prints.py",
+        "model/squirrel_sprig/profiles/plume.json",
+        "model/squirrel_sprig/profiles/seat.json",
+        "model/squirrel_sprig/proof.py",
+        "model/squirrel_sprig/retention.py",
+        "model/squirrel_sprig/review/app.mjs",
+        "model/squirrel_sprig/review/browser.mjs",
+        "model/squirrel_sprig/review/build.mjs",
+        "model/squirrel_sprig/review/geometry.mjs",
+        "model/squirrel_sprig/review/model.mjs",
+        "model/squirrel_sprig/review/movie.mjs",
+        "model/squirrel_sprig/review/page.html",
+        "model/squirrel_sprig/review/style.css",
+        "model/squirrel_sprig/skin.py",
+        "model/squirrel_sprig/tail.py",
+        "model/squirrel_sprig/tail.step",
+        "model/squirrel_sprig/verification.py",
+        "model/tpu_damping_box/profiles/tpu95a.json",
+        "physical_analysis/__init__.py",
+        "physical_analysis/statics.py",
+        "product_verification/__init__.py",
+        "product_verification/acceptance.py",
+        "pyproject.toml",
+        "uv.lock"
+      ]
+    }
+  ]
+}

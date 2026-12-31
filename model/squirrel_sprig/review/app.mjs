@@ -95,7 +95,9 @@ if(offline)$('share').onclick=async()=>{
   stop()
   const camera=lastPaint(canvas).angle.map(v=>Number(v.toFixed(5)))
   const coords=$('message').textContent.match(/([-0-9.]+), ([-0-9.]+), ([-0-9.]+) mm$/)
-  const mark=!$('pin').hidden&&coords?{point:coords.slice(1).map(Number)}:null
+  const previous=new URLSearchParams(location.hash.slice(1)).get('mark')
+  const point=coords?coords.slice(1).map(Number):previous?.split(',').map(Number)
+  const mark=!$('pin').hidden&&point?{point}:null
   const hash=viewHash(fragment(),{camera:()=>camera,marker:()=>mark})
   history.replaceState(null,'',hash)
   const text='Sprig · '+caption()+'\n'+'squirrel-sprig.html'+hash
@@ -223,6 +225,10 @@ function route(first=false){
   if(params.get('play')==='use'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
     play(params.get('action')===s.id)
 }
+// The user may scroll down and choose the very same pose again.
+for(const a of $all('a[href^="#"]'))a.addEventListener('click',()=>{
+  if(a.hash===location.hash)route(false)
+})
 window.addEventListener('hashchange',()=>route(false))
 route(true)
 

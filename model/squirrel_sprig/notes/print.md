@@ -110,4 +110,4 @@ node "$D/review/geometry.mjs"
 node "$D/review/browser.mjs" http://127.0.0.1:8318/ "$S/browser" --catalog
 ```
 
-The last command needs Playwright, a Chromium with H.264 WebCodecs and the built workshop served at that address. The browser check visits the actual action controls. It compares 32 visible canvas rasters, reopens a shared mark and two numbered notes on each reader, and saves the full and single-action MP4s and the assembly video. The portable check uses the embedded assembly on narrow screens. A local file URL can be subject to a browser administrator's policy.
+The last command needs Playwright, a Chromium with H.264 WebCodecs and the built workshop served at that address. The browser check visits the actual action controls. It compares 32 manual canvas rasters, two playback endpoints and two phone views. It reopens a shared mark and two numbered notes on each reader, and saves the full and single-action MP4s and the assembly video. The portable check uses the embedded assembly on narrow screens. A local file URL can be subject to a browser administrator's policy.

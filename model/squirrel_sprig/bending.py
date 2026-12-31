@@ -39,15 +39,21 @@ def section_data(plate, tags, density):
     cell = (FINISH-START)/CELLS
     stations = START+cell*(np.arange(CELLS)+.5)
     inertia, extreme, gravity = [], [], []
+    offsets, datum_distance = [], []
     for at in stations:
         use = abs(u-at)<cell*.5
         neutral = np.average(v[use],weights=volume[use])
         inertia.append((volume[use]*(v[use]-neutral)**2).sum()/cell)
-        extreme.append(max(abs(v[use])))
+        # A tapered section shifts the centroid away from the straight
+        # reference line used for the imposed animation.
+        offsets.append(neutral)
+        extreme.append(max(abs(v[use]-neutral)))
+        datum_distance.append(max(abs(v[use])))
         ahead = u>at
         lever = pts[ahead,0]-(ROOT[0]+C*at)
         gravity.append(-9.80665e-6*density*np.dot(lever,volume[ahead]))
     return dict(u=stations, inertia=np.array(inertia), extreme=np.array(extreme),
+                neutral_offset=np.array(offsets), datum_distance=np.array(datum_distance),
                 sag_moment=np.array(gravity))
 
 
@@ -69,7 +75,8 @@ def flex(section,key):
         estimates.append(dict(E_MPa=E,sag_deg=np.rad2deg(sag),touch_N=touch,
                               seating_component_N=-touch*(force@DIRECTION)))
     return dict(turn=turn,curvature=curvature,
-                peak_strain=max(abs(curvature)*section['extreme']), cases=estimates)
+                peak_strain=max(abs(curvature)*section['extreme']),
+                datum_peak_strain=max(abs(curvature)*section['datum_distance']), cases=estimates)
 
 
 def mapped(points, curvature):

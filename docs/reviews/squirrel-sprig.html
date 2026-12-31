@@ -2981,7 +2981,9 @@ button.plain{border:1px solid var(--rule);background:white}
     stop();
     const camera = lastPaint(canvas).angle.map((v) => Number(v.toFixed(5)));
     const coords = $2("message").textContent.match(/([-0-9.]+), ([-0-9.]+), ([-0-9.]+) mm$/);
-    const mark = !$2("pin").hidden && coords ? { point: coords.slice(1).map(Number) } : null;
+    const previous = new URLSearchParams(location.hash.slice(1)).get("mark");
+    const point = coords ? coords.slice(1).map(Number) : previous?.split(",").map(Number);
+    const mark = !$2("pin").hidden && point ? { point } : null;
     const hash = viewHash(fragment(), { camera: () => camera, marker: () => mark });
     history.replaceState(null, "", hash);
     const text = "Sprig · " + caption() + "\nsquirrel-sprig.html" + hash;
@@ -3121,6 +3123,9 @@ button.plain{border:1px solid var(--rule);background:white}
     if (params.get("play") === "use" && !matchMedia("(prefers-reduced-motion: reduce)").matches)
       play(params.get("action") === s.id);
   }
+  for (const a of $all('a[href^="#"]')) a.addEventListener("click", () => {
+    if (a.hash === location.hash) route(false);
+  });
   window.addEventListener("hashchange", () => route(false));
   route(true);
   var workerURL = URL.createObjectURL(new Blob([json("worker")], { type: "text/javascript" }));
