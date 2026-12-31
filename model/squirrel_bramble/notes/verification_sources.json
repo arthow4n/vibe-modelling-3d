@@ -260,7 +260,7 @@
     {
       "variant": "bramble",
       "model": "squirrel_bramble",
-      "tested_sha256": "1716f353352ed1cf55121424e919ba805e19a8f58974f33e47553e458a6edebc",
+      "tested_sha256": "417883fd00e12fc74dc488c110e4ea48b43f9d0467bc5adb3c62d0c136eb2a5e",
       "inputs": [
         ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json",
         ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.20-standard-adaptive-cubic-7.json",

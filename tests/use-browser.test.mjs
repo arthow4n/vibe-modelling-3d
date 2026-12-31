@@ -474,6 +474,48 @@ test('product walkthroughs',{skip},async t=>{
     assert.equal(await tab.inputValue('#useTime'),'7.8')
   })
 
+  await t.test('a new self-contained guide uses its own scene for the page and MP4',async t=>{
+    // Reuse Harbour's fitted meshes under an ID absent from both switches.
+    const tab=await visit(t,'pixel-harbour','#close&play=use&action=close&time=2')
+    const snapshot=async()=>{
+      await tab.locator('#useTime').waitFor()
+      await settle(tab)
+      return tab.evaluate(()=>[location.hash,document.querySelector('#useName').textContent,
+        document.querySelector('canvas').toDataURL()])
+    }
+    const original=await snapshot()
+    const ui=await readFile(new URL('../docs/objects/pixel-harbour-ui.mjs',import.meta.url),'utf8')
+    const script=body=>route=>route.fulfill({contentType:'text/javascript',body})
+    await tab.route('**/objects/pixel-harbour-ui.mjs',script(ui
+      .replace("import {harbour} from './pixel-harbour.mjs'","import {load} from './study.mjs'")
+      .replace('source=harbour(data)','source=await load()')))
+    await tab.route('**/objects/study.mjs',script(`
+      import {standalone} from './use-video.mjs'
+      import {harbour} from './pixel-harbour.mjs'
+      export const load=standalone(import.meta.url,async()=>{
+        const data=await (await fetch(new URL('./pixel-harbour.json',import.meta.url))).json()
+        return {...harbour(data),id:'study'}
+      })`))
+    await tab.reload()
+    assert.deepEqual(await snapshot(),original)
+    await tab.click('#useVideo')
+    await tab.locator('#createVideo:visible,#movieError:visible').waitFor()
+    if(await tab.isVisible('#movieError')){
+      assert.match(await tab.innerText('#movieError'),/cannot create MP4/)
+      t.skip('No WebCodecs H.264 encoder')
+      return
+    }
+    assert.equal(await tab.inputValue('#movieScope'),'close')
+    await tab.selectOption('#movieSpeed','4')
+    const worker=tab.waitForEvent('worker')
+    await tab.click('#createVideo')
+    assert.match((await worker).url(),/\/objects\/study\.mjs$/)
+    await tab.locator('#videoReady:visible,#movieError:visible').waitFor({timeout:90000})
+    assert.equal(await tab.isVisible('#movieError'),false,await tab.textContent('#movieError'))
+    await tab.waitForFunction(()=>document.querySelector('#videoPreview').readyState>=2)
+    assert.equal(await tab.locator('#videoPreview').evaluate(v=>v.duration),1)
+  })
+
   await t.test('a selected normal action downloads as a moving silent MP4 without disturbing the live pose',async t=>{
     const tab=await visit(t,'sunglasses-carry','#slide&view=take&at=57')
     await tab.click('#reviewVideo')
