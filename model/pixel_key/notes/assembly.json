@@ -1,0 +1,503 @@
+{
+  "inputs": "ecc0456ee178b18091fae63e56145cb83272ad7d64156a4df55efcf8da88def1",
+  "sha256": "060ba012815c1610b0bf82492412c269a3461f300bbdc03032223ffabff96700",
+  "data": {
+    "link": {
+      "link": "#play=all",
+      "steps": [
+        "button",
+        "hoop",
+        "wheel",
+        "cover",
+        "dummy",
+        "wrap",
+        "port"
+      ]
+    },
+    "revision": "db54868253d0",
+    "steps": {
+      "button": {
+        "moving": [
+          "key"
+        ],
+        "prior": [
+          "ring"
+        ],
+        "status": "passed",
+        "configuration": "key_case",
+        "peak": {
+          "sample": 0,
+          "at": 0.0,
+          "first": "key",
+          "second": "ring",
+          "overlap_mm3": 0.0
+        },
+        "moves": [
+          {
+            "shift_mm": [
+              0.0,
+              -20.0,
+              0.0
+            ],
+            "intervals": 12,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          },
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              -4.0
+            ],
+            "intervals": 8,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ],
+        "overlap_mm3": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "hoop": {
+        "moving": [
+          "ring",
+          "key"
+        ],
+        "prior": [
+          "rotor"
+        ],
+        "status": "passed",
+        "configuration": "key_case",
+        "peak": {
+          "sample": 0,
+          "at": 0.0,
+          "first": "ring",
+          "second": "rotor",
+          "overlap_mm3": 0.0
+        },
+        "moves": [
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              36.0
+            ],
+            "intervals": 24,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ],
+        "overlap_mm3": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "wheel": {
+        "moving": [
+          "rotor",
+          "ring",
+          "key"
+        ],
+        "prior": [
+          "plate"
+        ],
+        "status": "passed",
+        "configuration": "key_case",
+        "peak": {
+          "sample": 0,
+          "at": 0.0,
+          "first": "rotor",
+          "second": "plate",
+          "overlap_mm3": 0.0
+        },
+        "moves": [
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              41.0
+            ],
+            "intervals": 24,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ],
+        "overlap_mm3": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cover": {
+        "moving": [
+          "shield"
+        ],
+        "prior": [
+          "plate",
+          "rotor",
+          "ring",
+          "key"
+        ],
+        "status": "passed",
+        "configuration": "key_case",
+        "peak": {
+          "sample": 0,
+          "at": 0.0,
+          "first": "shield",
+          "second": "plate",
+          "overlap_mm3": 0.0
+        },
+        "moves": [
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              17.0
+            ],
+            "intervals": 10,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ],
+        "overlap_mm3": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "dummy": {
+        "moving": [
+          "dummy"
+        ],
+        "prior": [
+          "plate",
+          "rotor",
+          "ring",
+          "key",
+          "shield"
+        ],
+        "status": "passed",
+        "configuration": "key_case",
+        "peak": {
+          "sample": 0,
+          "at": 0.0,
+          "first": "dummy",
+          "second": "plate",
+          "overlap_mm3": 0.0
+        },
+        "moves": [
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              21.0
+            ],
+            "intervals": 14,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ],
+        "overlap_mm3": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "wrap": {
+        "moving": [
+          "sleeve"
+        ],
+        "prior": [
+          "plate",
+          "rotor",
+          "ring",
+          "key",
+          "shield",
+          "dummy"
+        ],
+        "status": "passed",
+        "configuration": "stretched",
+        "peak": {
+          "sample": 0,
+          "at": 0.0,
+          "first": "sleeve",
+          "second": "plate",
+          "overlap_mm3": 0.0
+        },
+        "moves": [
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              -43.0
+            ],
+            "intervals": 27,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ],
+        "overlap_mm3": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "port": {
+        "moving": [
+          "cable"
+        ],
+        "prior": [
+          "plate",
+          "rotor",
+          "ring",
+          "key",
+          "shield",
+          "dummy",
+          "sleeve"
+        ],
+        "status": "passed",
+        "configuration": "key_case",
+        "peak": {
+          "sample": 0,
+          "at": 0.0,
+          "first": "cable",
+          "second": "plate",
+          "overlap_mm3": 0.0
+        },
+        "moves": [
+          {
+            "shift_mm": [
+              0.0,
+              18.0,
+              0.0
+            ],
+            "intervals": 9,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ],
+        "overlap_mm3": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "hoop-trial": {
+        "moving": [
+          "ring",
+          "key"
+        ],
+        "prior": [
+          "rotor"
+        ],
+        "status": "failed",
+        "configuration": "key_case",
+        "peak": {
+          "sample": 12,
+          "at": 0.4583333333333333,
+          "first": "ring",
+          "second": "rotor",
+          "overlap_mm3": 68.02428874850834
+        },
+        "moves": [
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              36.0
+            ],
+            "intervals": 24,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          },
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "intervals": 12,
+            "turn_deg": 30.0,
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "pivot_mm": [
+              0.0,
+              -45.35,
+              3.0
+            ]
+          }
+        ],
+        "overlap_mm3": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0007054103065772751,
+          0.02821111416421166,
+          5.256219052754622,
+          27.55883053981814,
+          57.08077581804544,
+          68.02428874850834,
+          50.7680396983913,
+          24.064789261140348,
+          7.957867506192514,
+          1.163434514674376,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0007182335066985284,
+          3.3172563896034193,
+          2.221724050802861,
+          1.2589599714706228,
+          0.5449778879220765,
+          0.13249013975840507,
+          0.06754163878710778,
+          0.05692202340324502,
+          0.02710786271901293,
+          0.0004163525924723829,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

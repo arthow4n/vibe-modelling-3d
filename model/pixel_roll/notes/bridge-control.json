@@ -10,7 +10,7 @@
       "variant": "bridge",
       "model": "pixel_bridge",
       "owner": "pixel_arc",
-      "inputs": "60d9be9e1739238f42ea06a1561b8a3ba8f25f24dd7f1cbeecd188a7898c99d3"
+      "inputs": "77dcbc9cb4ee8e429c6c02aa3021cc56d66f7f3d861130ef4fe4aeeb8d1a94e7"
     },
     "focused": false,
     "directives": [],
@@ -431,7 +431,7 @@
           "variant": "bridge",
           "model": "pixel_bridge",
           "owner": "pixel_arc",
-          "inputs": "60d9be9e1739238f42ea06a1561b8a3ba8f25f24dd7f1cbeecd188a7898c99d3"
+          "inputs": "77dcbc9cb4ee8e429c6c02aa3021cc56d66f7f3d861130ef4fe4aeeb8d1a94e7"
         },
         "observations": [
           {
@@ -487,7 +487,7 @@
           "variant": "bridge",
           "model": "pixel_bridge",
           "owner": "pixel_arc",
-          "inputs": "60d9be9e1739238f42ea06a1561b8a3ba8f25f24dd7f1cbeecd188a7898c99d3"
+          "inputs": "77dcbc9cb4ee8e429c6c02aa3021cc56d66f7f3d861130ef4fe4aeeb8d1a94e7"
         }
       },
       {
@@ -505,7 +505,7 @@
           "variant": "bridge",
           "model": "pixel_bridge",
           "owner": "pixel_arc",
-          "inputs": "60d9be9e1739238f42ea06a1561b8a3ba8f25f24dd7f1cbeecd188a7898c99d3"
+          "inputs": "77dcbc9cb4ee8e429c6c02aa3021cc56d66f7f3d861130ef4fe4aeeb8d1a94e7"
         }
       },
       {
@@ -523,7 +523,7 @@
           "variant": "bridge",
           "model": "pixel_bridge",
           "owner": "pixel_arc",
-          "inputs": "60d9be9e1739238f42ea06a1561b8a3ba8f25f24dd7f1cbeecd188a7898c99d3"
+          "inputs": "77dcbc9cb4ee8e429c6c02aa3021cc56d66f7f3d861130ef4fe4aeeb8d1a94e7"
         }
       },
       {
@@ -541,7 +541,7 @@
           "variant": "bridge",
           "model": "pixel_bridge",
           "owner": "pixel_arc",
-          "inputs": "60d9be9e1739238f42ea06a1561b8a3ba8f25f24dd7f1cbeecd188a7898c99d3"
+          "inputs": "77dcbc9cb4ee8e429c6c02aa3021cc56d66f7f3d861130ef4fe4aeeb8d1a94e7"
         }
       },
       {
@@ -559,7 +559,7 @@
           "variant": "bridge",
           "model": "pixel_bridge",
           "owner": "pixel_arc",
-          "inputs": "60d9be9e1739238f42ea06a1561b8a3ba8f25f24dd7f1cbeecd188a7898c99d3"
+          "inputs": "77dcbc9cb4ee8e429c6c02aa3021cc56d66f7f3d861130ef4fe4aeeb8d1a94e7"
         }
       },
       {
@@ -571,13 +571,13 @@
           ]
         ],
         "status": "PASS",
-        "summary": "{\"capture\": [{\"arc_deg\": 235.7614268550745, \"error_mm\": 0.0, \"lateral_bound_mm\": 0.55, \"least_span_mm\": 39.99298016691543, \"pinch_needed_mm\": 2.499999999999999, \"pinch_stop_mm\": 0.6383343171982947, \"rigid_spare_mm\": 1.7830009016330841, \"rise_mm\": 0.16311010022048744, \"tilt_deg\": 0.2879630404610519}, {\"arc_deg\": 235.02970710595503, \"error_mm\": 0.1, \"lateral_bound_mm\": 0.6000000000000001, \"least_span_mm\": 39.8389154718255, \"pinch_needed_mm\": 2.399999999999999, \"pinch_stop_mm\": 1.0307145136293414, \"rigid_spare_mm\": 1.4580012198840855, \"rise_mm\": 0.32794386683047955, \"tilt_deg\": 0.5767224155724882}, {\"arc_deg\": 234.29651408752906, \"error_mm\": 0.2, \"lateral_bound_mm\": 0.65, \"least_span_mm\": 39.68402573076816, \"pinch_needed_mm\": 2.299999999999999, \"pinch_stop_mm\": 1.6560303038032984, \"rigid_spare_mm\": 1.124847068251455, \"rise_mm\": 0.49485045666153643, \"tilt_deg\": 0.867756718598717}], \"sections\": {\"biased_flange_MPa\": 17.65800000000001, \"eight_courses_1mm_strip_MPa\": 6.966632812499999, \"flange_MPa\": 4.087500000000002, \"foot_mm\": 1.1999999999999997, \"hoop\": {\"biased_arm_MPa\": 2.6921045957085075, \"crown_MPa\": 3.752894586169201, \"crown_Z\": 5.803040692978878, \"crown_area\": 9.539418045669262, \"jammed_arm_MPa\": 16.082536309128354, \"journal_Z\": 3.850839088832251, \"journal_Z_ratio\": 7.318824464887259, \"journal_area\": 9.35642896046678, \"journal_flex_mm\": 0.026184931659914548, \"journal_shear_MPa\": 0.3145430818141089, \"least_arm_area\": 9.539418045669244, \"normal_journal_MPa\": 1.7959851971112246, \"round_175_Z\": 0.526155410244775, \"tip_loaded_journal_MPa\": 5.1968933363218435, \"worst_jam_at\": 7.1000000000000005}, \"lip_MPa\": 3.0030612244897967, \"lost_course_MPa\": 9.099275510204084, \"rim\": {\"peak_if_single_station_N\": 4.1620305140640195, \"peak_normal_N\": 1.6433899897443958, \"rear_contact_mm\": [3.100999999999999, 1.9969415671910156, 3.100999999999999, 1.9969415671910156], \"spread_each_USB_N\": 1.162052205882353, \"spread_each_camera_N\": 0.30944779411764706}, \"roof_MPa\": 1.2614998302399278, \"roof_mm\": 1.88, \"stop_mm\": 2.080000000000002}, \"sweep\": {\"arm_ahead_mm\": 0.6313165512074539, \"boss_to_bore_mm\": 0.18, \"flange_to_wall_mm\": 0.24, \"fold_deg\": [0, 130], \"minimum_bow_mm\": 0.21552876537098697, \"overtravel_mm3\": {\"-2\": 13.171157399422075, \"160\": 70.73828435545569}, \"raised_mm\": 4.008087172005052, \"ring_to_bore_mm\": 1.3871603106858608, \"stop_mm\": 3.1, \"yaw_deg\": [0, 360]}, \"through\": {\"bound\": 0.32225439212433526, \"drive\": 3.4408668021599764, \"margin\": 1.6904234157480698, \"reach\": 122.51525374417669, \"twist\": 1.1632029116136824}}",
+        "summary": "{\"capture\": [{\"arc_deg\": 235.7614268550745, \"error_mm\": 0.0, \"lateral_bound_mm\": 0.55, \"least_span_mm\": 39.99298016691543, \"pinch_needed_mm\": 2.499999999999999, \"pinch_stop_mm\": 0.6383343171982947, \"rigid_spare_mm\": 1.7830009016330841, \"rise_mm\": 0.16311010022048744, \"tilt_deg\": 0.2879630404610519}, {\"arc_deg\": 235.02970710595503, \"error_mm\": 0.1, \"lateral_bound_mm\": 0.6000000000000001, \"least_span_mm\": 39.8389154718255, \"pinch_needed_mm\": 2.399999999999999, \"pinch_stop_mm\": 1.0307145136293414, \"rigid_spare_mm\": 1.4580012198840855, \"rise_mm\": 0.32794386683047955, \"tilt_deg\": 0.5767224155724882}, {\"arc_deg\": 234.29651408752906, \"error_mm\": 0.2, \"lateral_bound_mm\": 0.65, \"least_span_mm\": 39.68402573076816, \"pinch_needed_mm\": 2.299999999999999, \"pinch_stop_mm\": 1.6560303038032984, \"rigid_spare_mm\": 1.124847068251455, \"rise_mm\": 0.49485045666153643, \"tilt_deg\": 0.867756718598717}], \"sections\": {\"biased_flange_MPa\": 17.65800000000001, \"eight_courses_1mm_strip_MPa\": 6.966632812499999, \"flange_MPa\": 4.087500000000002, \"foot_mm\": 1.1999999999999997, \"hoop\": {\"biased_arm_MPa\": 2.692104595708422, \"crown_MPa\": 3.752894586169201, \"crown_Z\": 5.803040692978878, \"crown_area\": 9.539418045669262, \"jammed_arm_MPa\": 16.08253630912794, \"journal_Z\": 3.850839088832251, \"journal_Z_ratio\": 7.318824464887259, \"journal_area\": 9.35642896046678, \"journal_flex_mm\": 0.026184931659914548, \"journal_shear_MPa\": 0.3145430818141089, \"least_arm_area\": 9.53941804566925, \"normal_journal_MPa\": 1.7959851971112246, \"round_175_Z\": 0.526155410244775, \"tip_loaded_journal_MPa\": 5.1968933363218435, \"worst_jam_at\": 7.1000000000000005}, \"lip_MPa\": 3.0030612244897967, \"lost_course_MPa\": 9.099275510204084, \"rim\": {\"peak_if_single_station_N\": 4.1620305140640195, \"peak_normal_N\": 1.6433899897443958, \"rear_contact_mm\": [3.100999999999999, 1.9969415671910156, 3.100999999999999, 1.9969415671910156], \"spread_each_USB_N\": 1.162052205882353, \"spread_each_camera_N\": 0.30944779411764706}, \"roof_MPa\": 1.2614998302399278, \"roof_mm\": 1.88, \"stop_mm\": 2.080000000000002}, \"sweep\": {\"arm_ahead_mm\": 0.6313165512074539, \"boss_to_bore_mm\": 0.18, \"flange_to_wall_mm\": 0.24, \"fold_deg\": [0, 130], \"minimum_bow_mm\": 0.21552876537098697, \"overtravel_mm3\": {\"-2\": 13.171157802235019, \"160\": 70.73828357595418}, \"raised_mm\": 4.008087172005052, \"ring_to_bore_mm\": 1.3871603106858608, \"stop_mm\": 3.1, \"yaw_deg\": [0, 360]}, \"through\": {\"bound\": 0.32225439212433526, \"drive\": 3.4408668021599764, \"margin\": 1.6904234157480698, \"reach\": 122.51525374417669, \"twist\": 1.1632029116136824}}",
         "reference": "model/pixel_bridge/fit.py",
         "scope": {
           "variant": "bridge",
           "model": "pixel_bridge",
           "owner": "pixel_arc",
-          "inputs": "60d9be9e1739238f42ea06a1561b8a3ba8f25f24dd7f1cbeecd188a7898c99d3"
+          "inputs": "77dcbc9cb4ee8e429c6c02aa3021cc56d66f7f3d861130ef4fe4aeeb8d1a94e7"
         }
       },
       {
@@ -589,13 +589,13 @@
           ]
         ],
         "status": "PASS",
-        "summary": "{\"added_mm3\": {\"plate\": 4014.3987333724253, \"ring\": 588.6713650624812, \"rotor\": 302.2854007217938, \"shield\": 0.0}, \"opening_gap_mm\": 0.75, \"opening_gauge_mm\": 23, \"total_cm3\": 4.905355499156701, \"total_mm\": 17.600000200000025}",
+        "summary": "{\"added_mm3\": {\"plate\": 4014.3987333724253, \"ring\": 588.671342929371, \"rotor\": 302.2854007217938, \"shield\": 0.0}, \"opening_gap_mm\": 0.75, \"opening_gauge_mm\": 23, \"total_cm3\": 4.9053554770235905, \"total_mm\": 17.600000200000025}",
         "reference": "model/pixel_bridge/fit.py",
         "scope": {
           "variant": "bridge",
           "model": "pixel_bridge",
           "owner": "pixel_arc",
-          "inputs": "60d9be9e1739238f42ea06a1561b8a3ba8f25f24dd7f1cbeecd188a7898c99d3"
+          "inputs": "77dcbc9cb4ee8e429c6c02aa3021cc56d66f7f3d861130ef4fe4aeeb8d1a94e7"
         }
       },
       {
@@ -613,7 +613,7 @@
           "variant": "bridge",
           "model": "pixel_bridge",
           "owner": "pixel_arc",
-          "inputs": "60d9be9e1739238f42ea06a1561b8a3ba8f25f24dd7f1cbeecd188a7898c99d3"
+          "inputs": "77dcbc9cb4ee8e429c6c02aa3021cc56d66f7f3d861130ef4fe4aeeb8d1a94e7"
         }
       },
       {
@@ -631,7 +631,7 @@
           "variant": "bridge",
           "model": "pixel_bridge",
           "owner": "pixel_arc",
-          "inputs": "60d9be9e1739238f42ea06a1561b8a3ba8f25f24dd7f1cbeecd188a7898c99d3"
+          "inputs": "77dcbc9cb4ee8e429c6c02aa3021cc56d66f7f3d861130ef4fe4aeeb8d1a94e7"
         }
       },
       {
@@ -643,13 +643,13 @@
           ]
         ],
         "status": "PASS",
-        "summary": "{\"assembly\": {\"blocked\": {\"at\": 0.25, \"first\": \"ring\", \"overlap_mm3\": 101.13763280656256, \"sample\": 7, \"second\": \"rotor\"}, \"pairs\": 361, \"poses\": 115, \"reference_only\": [\"dummy\", \"cable\"], \"rim_opening_percent\": [6, 2.8], \"steps\": [\"wheel\", \"hoop\", \"cover\", \"dummy\", \"wrap\", \"port\"]}, \"parts\": {\"plate\": {\"extents_error_mm\": 1.4210854715202004e-14, \"job\": \"full\", \"relative_error\": 3.709031372388812e-13, \"stock\": \"PETG\", \"volume_mm3\": 14796.02214031798}, \"ring\": {\"extents_error_mm\": 1.0000000116860974e-07, \"job\": \"full\", \"relative_error\": 2.9946938333405945e-11, \"stock\": \"PETG\", \"volume_mm3\": 880.6372858298461}, \"rotor\": {\"extents_error_mm\": 1.616484723854228e-12, \"job\": \"full\", \"relative_error\": 2.375525159774776e-09, \"stock\": \"PETG\", \"volume_mm3\": 3415.994150195116}, \"shield\": {\"extents_error_mm\": 4.4048098502003086e-14, \"job\": \"full\", \"relative_error\": 6.949340592213213e-13, \"stock\": \"PETG\", \"volume_mm3\": 16129.030597833542}, \"sleeve\": {\"extents_error_mm\": 5.186961971048731e-13, \"job\": \"rim\", \"relative_error\": 1.6297271695062978e-08, \"stock\": \"TPU 95A\", \"volume_mm3\": 17679.851131253134}}}",
+        "summary": "{\"assembly\": {\"blocked\": {\"at\": 0.25, \"first\": \"ring\", \"overlap_mm3\": 101.13763280656256, \"sample\": 7, \"second\": \"rotor\"}, \"pairs\": 361, \"poses\": 115, \"reference_only\": [\"dummy\", \"cable\"], \"rim_opening_percent\": [6, 2.8], \"steps\": [\"wheel\", \"hoop\", \"cover\", \"dummy\", \"wrap\", \"port\"]}, \"parts\": {\"plate\": {\"extents_error_mm\": 1.4210854715202004e-14, \"job\": \"full\", \"relative_error\": 3.709031372388812e-13, \"stock\": \"PETG\", \"volume_mm3\": 14796.02214031798}, \"ring\": {\"extents_error_mm\": 2.1600499167107046e-12, \"job\": \"full\", \"relative_error\": 2.994835839048845e-11, \"stock\": \"PETG\", \"volume_mm3\": 880.6372858298461}, \"rotor\": {\"extents_error_mm\": 1.616484723854228e-12, \"job\": \"full\", \"relative_error\": 2.375525159774776e-09, \"stock\": \"PETG\", \"volume_mm3\": 3415.994150195116}, \"shield\": {\"extents_error_mm\": 4.4048098502003086e-14, \"job\": \"full\", \"relative_error\": 6.949340592213213e-13, \"stock\": \"PETG\", \"volume_mm3\": 16129.030597833542}, \"sleeve\": {\"extents_error_mm\": 5.186961971048731e-13, \"job\": \"rim\", \"relative_error\": 1.6297271695062978e-08, \"stock\": \"TPU 95A\", \"volume_mm3\": 17679.851131253134}}}",
         "reference": "model/pixel_bridge/fit.py",
         "scope": {
           "variant": "bridge",
           "model": "pixel_bridge",
           "owner": "pixel_arc",
-          "inputs": "60d9be9e1739238f42ea06a1561b8a3ba8f25f24dd7f1cbeecd188a7898c99d3"
+          "inputs": "77dcbc9cb4ee8e429c6c02aa3021cc56d66f7f3d861130ef4fe4aeeb8d1a94e7"
         }
       },
       {
@@ -667,7 +667,7 @@
           "variant": "bridge",
           "model": "pixel_bridge",
           "owner": "pixel_arc",
-          "inputs": "60d9be9e1739238f42ea06a1561b8a3ba8f25f24dd7f1cbeecd188a7898c99d3"
+          "inputs": "77dcbc9cb4ee8e429c6c02aa3021cc56d66f7f3d861130ef4fe4aeeb8d1a94e7"
         }
       },
       {
@@ -679,13 +679,13 @@
           ]
         ],
         "status": "PASS",
-        "summary": "{\"controls\": {\"arc\": {\"at_zero\": [{\"angle\": 0, \"land\": {\"centre_mm\": -25.5, \"hull_mm2\": 264.0, \"residual_mm\": -33.5, \"sites\": 208}, \"y\": 0}, {\"angle\": 0, \"land\": {\"centre_mm\": -10.5, \"hull_mm2\": 264.0, \"residual_mm\": -18.5, \"sites\": 208}, \"y\": -15}], \"part\": \"rotor\", \"tilt\": [{\"difference_mm\": 0.0, \"lowered_003_mm3\": {\"rotor\": 2.6138806062665014}, \"tilt_deg\": 0.0}, {\"difference_mm\": 1.6734169554499725, \"lowered_003_mm3\": {\"rotor\": 0.35219996456016256}, \"tilt_deg\": 0.9588420438250259}, {\"difference_mm\": 3.3463652670712065, \"lowered_003_mm3\": {\"rotor\": 0.20704107506745228, \"sleeve\": 0.009528648887655256}, \"tilt_deg\": 1.9176840876500518}], \"unstable\": 134, \"z\": 7.500000000000001}, \"controls\": \"16 passed in 9.23s\", \"shifted_mm3\": 0.7835678778881979, \"spin_mm3\": 0.46591402218758204}, \"playback\": {\"live\": [\"ok 1 - exact folded Arc link to first contact, tip and stationary support\", \"ok 2 - both sections, turning and normal use to manual inspection and back\", \"ok 3 - the two printed pivot ends can be marked and annotated at the feed step\", \"ok 1 - Bridge on a phone\", \"ok 2 - 180 complete contact faces on the published assembly\", \"ok 3 - fixed rails support every folded turn including the old miss\", \"ok 4 - both players use the same complete ring and mating sections\"], \"movies\": {\"assembly\": {\"bytes\": 3100143, \"captions\": true, \"changed\": 11682, \"codec\": \"avc1\", \"entry\": \"#play=all&t=11.2\", \"file\": \"pixel-bridge-afffe833cb97.html\", \"height\": 720, \"seconds\": 13.333333, \"silent\": true, \"width\": 1280}, \"use\": {\"bytes\": 1469226, \"captions\": true, \"changed\": 25457, \"codec\": \"avc1\", \"entry\": \"#seat&at=10\", \"file\": \"pixel-bridge.html\", \"height\": 720, \"seconds\": 8.75, \"silent\": true, \"width\": 1280}}}}",
+        "summary": "{\"controls\": {\"arc\": {\"at_zero\": [{\"angle\": 0, \"land\": {\"centre_mm\": -25.5, \"hull_mm2\": 264.0, \"residual_mm\": -33.5, \"sites\": 208}, \"y\": 0}, {\"angle\": 0, \"land\": {\"centre_mm\": -10.5, \"hull_mm2\": 264.0, \"residual_mm\": -18.5, \"sites\": 208}, \"y\": -15}], \"part\": \"rotor\", \"tilt\": [{\"difference_mm\": 0.0, \"lowered_003_mm3\": {\"rotor\": 2.6138806062665014}, \"tilt_deg\": 0.0}, {\"difference_mm\": 1.6734169554499725, \"lowered_003_mm3\": {\"rotor\": 0.35219996456016256}, \"tilt_deg\": 0.9588420438250259}, {\"difference_mm\": 3.3463652670712065, \"lowered_003_mm3\": {\"rotor\": 0.20704107506745228, \"sleeve\": 0.009528648887655256}, \"tilt_deg\": 1.9176840876500518}], \"unstable\": 134, \"z\": 7.500000000000001}, \"controls\": \"16 passed in 11.98s\", \"shifted_mm3\": 0.7835678778881979, \"spin_mm3\": 0.46591402218758204}, \"playback\": {\"live\": [\"ok 1 - exact folded Arc link to first contact, tip and stationary support\", \"ok 2 - both sections, turning and normal use to manual inspection and back\", \"ok 3 - the two printed pivot ends can be marked and annotated at the feed step\", \"ok 1 - Bridge on a phone\", \"ok 2 - 180 complete contact faces on the published assembly\", \"ok 3 - fixed rails support every folded turn including the old miss\", \"ok 4 - both players use the same complete ring and mating sections\"], \"movies\": {\"assembly\": {\"bytes\": 3093183, \"captions\": true, \"changed\": 11688, \"codec\": \"avc1\", \"entry\": \"#play=all&t=11.2\", \"file\": \"pixel-bridge-afffe833cb97.html\", \"height\": 720, \"seconds\": 13.333333, \"silent\": true, \"width\": 1280}, \"use\": {\"bytes\": 1466451, \"captions\": true, \"changed\": 25457, \"codec\": \"avc1\", \"entry\": \"#seat&at=10\", \"file\": \"pixel-bridge.html\", \"height\": 720, \"seconds\": 8.75, \"silent\": true, \"width\": 1280}}}}",
         "reference": "model/pixel_bridge/assessments.py",
         "scope": {
           "variant": "bridge",
           "model": "pixel_bridge",
           "owner": "pixel_arc",
-          "inputs": "60d9be9e1739238f42ea06a1561b8a3ba8f25f24dd7f1cbeecd188a7898c99d3"
+          "inputs": "77dcbc9cb4ee8e429c6c02aa3021cc56d66f7f3d861130ef4fe4aeeb8d1a94e7"
         }
       }
     ],
@@ -695,7 +695,8 @@
   "available_variants": [
     "arc",
     "bridge",
-    "roll"
+    "roll",
+    "key"
   ],
   "available_checks": [
     "bank",

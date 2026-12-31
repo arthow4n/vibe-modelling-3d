@@ -9,7 +9,7 @@ from product_verification import Check, Evidence, Question, Status, cli
 from product_verification.acceptance import reviewed
 
 ROOT = Path(__file__).resolve().parent
-VARIANTS = ('arc', 'bridge', 'roll')
+VARIANTS = ('arc', 'bridge', 'roll', 'key')
 BANK = (('pixel.seat', 'bank'),)
 DISC = (('pixel.seat', 'aligned-disc'),)
 EPS = 1e-5  # mm, CAD roundoff only
@@ -85,6 +85,10 @@ def make_plan(variant):
         raise ValueError(variant)
     plan, _, fixtures = reviewed(ROOT, variant)
     cases = fixtures['pixel.seat/bank']['cases']
+
+    if variant == 'key':
+        from model.pixel_key.checks import provide
+        return provide(plan, cases)
 
     if variant != 'arc':
         from model.pixel_arc.family import provide

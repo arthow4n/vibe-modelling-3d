@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; media-src blob:; img-src 'self' data:">
+<link rel="icon" href="../workshop.svg">
+<title>Key · Rejected folding grip for Pixel 11 Pro XL</title>
+<meta name="description" content="Inspect an unprinted case. Compare full accessories on level and uneven supports, reverse the opening and see why this design was rejected.">
+<link rel="stylesheet" href="../objects/product.css">
+<link rel="stylesheet" href="../objects/use.css">
+<script type="module" src="../objects/pixel-bridge-ui.mjs"></script>
+<style>
+:root{--accent:#116561;--ink:#172e35;--sub:#40565a;--panel:#edf2ee;--warm:#a2364c}
+header{padding-block:15px}
+.intro h1{margin-block:5px 12px}
+.guide nav{margin:12px 0}
+#ticks,.actions{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#ticks button{padding:7px;min-height:37px;flex:auto}
+.actions{justify-content:space-between;margin:9px 0}
+.actions label{font-size:.92em;cursor:pointer}
+#sections[hidden]{display:none}
+#sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;background:var(--panel);padding:11px 12px;border-radius:12px;margin:14px auto}
+#sections svg{display:block;width:100%;height:145px;fill-rule:evenodd}
+#sections figcaption{font-size:.83rem;font-weight:650;text-align:center;padding:0}
+#sections p{font-size:.85rem;color:var(--sub);grid-column:1/-1}
+.blocked{color:#99323e;font-weight:650}
+#limit{background:var(--panel);padding:14px;border-radius:12px;margin:12px auto}
+
+#rock{border-radius:16px;background:#ecf2ef;color:#233b3b;max-width:640px;padding:12px}
+#rock svg{display:block;width:100%}
+#rock div{display:flex;flex-wrap:wrap;gap:8px}
+#rock button{flex:auto}
+#rock button[aria-pressed=true]{background:#763949;color:white}
+#examples strong{color:var(--accent)}
+#sections svg{background:#dce7e2;border-radius:9px}
+#sections figcaption{margin-bottom:5px}
+.guide-links{gap:10px 18px;font-size:.95rem;margin:12px 0}
+#examples{margin-block:42px}
+#examples .sequence{margin:18px 0}
+#examples figure img{width:100%;display:block;aspect-ratio:auto}
+#examples figcaption{padding:12px 16px 18px;text-align:left;font-weight:450}
+#print{margin-bottom:36px}
+#seat summary{color:var(--accent);font-weight:650;cursor:pointer;padding:12px 0}
+#seat img{width:min(100%,780px);display:block;height:auto}
+#print p,#examples p{margin-block:10px;max-width:76ch}
+#jobs{display:flex;flex-wrap:wrap;gap:8px;margin-block:16px}
+#jobs a{color:white;background:var(--accent);border-radius:8px;padding:10px 14px;font-weight:625}
+#jobs a:hover{background:#274c53}
+@media(max-width:850px){
+  .guide nav{margin-block:0 10px}
+  .guide nav a{min-height:40px}
+  .intro h1{font-size:2rem}
+  .status{font-size:.73rem}
+  .intro p{font-size:.95rem;margin-bottom:12px}
+  #useTools{margin:0 0 9px}
+}
+@media(max-width:620px){
+  #examples .sequence{grid-template-columns:1fr;gap:12px}
+  #examples figure{display:grid;grid-template-columns:45% 1fr;align-items:center}
+  #examples figcaption{padding:12px;font-size:.9rem;overflow-wrap:anywhere}
+  #sections svg{height:115px}
+}
+@media(min-width:851px) and (max-width:1220px){
+  #useTools{margin-top:14px}
+}
+@media(max-width:470px),(min-width:851px) and (max-width:1220px){
+  #useTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #useTools #reviewVideo{margin-left:0}
+}
+@media(max-width:370px){
+  header{font-size:.8rem;gap:4px;padding-block:10px}
+  header a{white-space:nowrap}
+  .status{font-size:.68rem;letter-spacing:0;padding:4px 6px;text-align:center;text-wrap:balance}
+  .guide nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+.guide nav a{padding-inline:7px;line-height:1.2}
+#contact{display:flex;align-items:center;gap:12px;padding:12px 15px;background:#edf3ef;border-radius:14px}
+#contact svg{flex:none;width:87px;height:168px}
+#contact p{font-size:.89rem;line-height:1.36;margin:6px 0}
+#balance{display:block;color:var(--accent);font-size:1.25rem;font-weight:700}
+#balance.blocked{color:var(--warm)}
+#choose{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:10px auto 15px}
+#choose label{font-size:.8rem;color:var(--sub);grid-column:span 2;display:block}
+#choose label:nth-child(-n+2){grid-column:span 3}
+#choose select{display:block;width:100%;margin-top:3px;font:inherit;font-size:.92rem;color:var(--ink);border:1px solid #b0bfbc;border-radius:8px;padding:8px;background:white}
+#choose select:disabled{color:#879396}
+#cue{font-size:.95rem;margin:10px 0}
+#contact+#showFace{display:inline-block;margin-top:8px}
+#sideviews{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#sideviews figure{border:1px solid var(--line);border-radius:13px;overflow:hidden}
+#sideviews figcaption{font-size:.96rem}
+@media(max-width:670px){
+  #sideviews{grid-template-columns:1fr}
+  #examples #sideviews figure{display:block}
+  #contact{padding:9px}
+  #choose select{padding-inline:4px}
+  .guide nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+#captionTag{position:absolute;inset:10px 10px auto;display:flex;align-items:center;justify-content:space-between;font-size:.81rem;font-weight:600;pointer-events:none;gap:6px;z-index:1}
+#captionTag span,#captionTag a{padding:7px 10px;border-radius:9px;background:#ffffffed;line-height:1.24}
+#captionTag a{pointer-events:auto;color:var(--accent);text-decoration:none}
+#captionTag a:hover{text-decoration:underline}
+.scene:has(canvas.marking) #captionTag{display:none}
+@media(max-width:350px){#captionTag{font-size:.76rem}#captionTag span,#captionTag a{padding:5px}}
+#sideviewsGrip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}#sideviewsGrip img{width:100%;height:auto}
+</style>
+</head>
+<body data-model="key">
+<header>
+  <a href="../#pixel_key">← Workshop</a>
+  <span class="status">Study only · Release denied</span>
+  <a href="#print">STEP files</a>
+</header>
+<main>
+<section class="product" aria-label="Inspect the Key ring and case">
+  <div class="intro">
+    <small>Pixel 11 Pro XL · Fold-flat grip</small>
+    <h1 id="sceneName">Key</h1>
+    <p id="intro">The bank rocks and the reversed pickup fails. Do not print.</p>
+  </div>
+  <div class="stage">
+    <div class="scene">
+      <canvas hidden tabindex="0" aria-label="Turn the model with the arrow keys or by dragging."></canvas>
+      <img id="poster" alt="A complete bank on the case with its ring attached" src="../images/key/bank.webp">
+      <div id="pin" hidden></div>
+      <div id="captionTag" hidden><span id="poseLabel"></span><a id="other" href="#failure">Compare Arc</a></div>
+      <div class="tools" id="tools" hidden>
+        <button id="minus" aria-label="Zoom out">−</button>
+        <button id="plus" aria-label="Zoom in">+</button>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+    <div class="under">
+      <span id="hint">Key · Rejected study</span>
+      <button id="share" hidden>Copy for chat</button>
+    </div>
+    <p id="message" role="status"></p>
+    <input hidden id="manual" readonly aria-label="View link for chat">
+  </div>
+  <div class="guide">
+
+    <div id="useTools">
+      <a data-assembly href="pixel-key-db54868253d0.html#play=all">Play all · Assembly</a>
+      <a href="pixel-key-db54868253d0.html#view=hoop&amp;sample=15">Inspect step · Feed ring</a>
+    </div>
+    <nav aria-label="Inspect the case" hidden>
+      <a href="#bank">Flat faces</a><a href="#failure">Failed Arc</a><a href="#seat">Lower bank</a>
+      <a href="#lift">Press</a><a href="#carry">Load trial</a><a href="#turn">Turn phone</a><a href="#close">Fold</a>
+      <a href="#jam">Reversed press</a><a href="#rock">Shift load</a>
+    </nav>
+    <div id="controls" hidden>
+      <label for="move"><span id="action">Swivel</span><output id="position" for="move"></output></label>
+      <input type="range" id="move" min="0" max="360" step="1" value="0">
+      <div id="ticks"></div>
+      <div class="actions">
+        <button id="detail" aria-pressed="false">Sight along face</button>
+        <button id="above" aria-pressed="false">Lift gauge</button>
+        <label><input type="checkbox" id="colour"> One colour</label>
+      </div>
+      <div id="choose" hidden>
+        <label>Flat face, mm<select id="size">
+          <option value="65">65 × 100</option><option value="60">60 × 95</option><option value="70">70 × 110</option>
+          <option value="40">Ø40 disc</option><option value="56">Ø56 disc</option></select></label>
+        <label>Reference centre<select id="base"><option value="0">Case centre</option><option value="-15">15 mm to USB</option></select></label>
+        <label>Across, mm<select id="x"><option value="0">0</option><option value="-5">−5</option><option value="5">+5</option></select></label>
+        <label>Along, mm<select id="y"><option value="0">0</option><option value="-5">−5 USB</option><option value="5">+5 top</option></select></label>
+        <label>Bank angle<select id="skew"><option value="0">0°</option><option value="-5">−5°</option><option value="5">+5°</option></select></label>
+      </div>
+      <p id="cue"></p>
+      <div id="contact">
+        <svg id="map" role="img" aria-label="Top view of the footprint, sampled contacts, support span and load disc" viewBox="-45 -86 90 172"></svg>
+        <div><strong id="what"></strong><output id="balance"></output><p id="explain"></p></div>
+      </div>
+      <a id="showFace" href="#bank" hidden>Compare Key</a>
+      <div id="sections">
+        <figure style="grid-column:1/-1">
+          <figcaption>Crank · Button and right pin</figcaption>
+          <svg id="bar" viewBox="-9 -7.2 18 10" role="img" aria-label="Cut through the sliding button, cover and dummy"></svg>
+        </figure>
+        <figure>
+          <figcaption>Pivot under the arch</figcaption>
+          <svg id="hinge" viewBox="-7 -8.6 14 11.6" role="img" aria-label="Cross section through the right pivot, cover and dummy"></svg>
+        </figure>
+        <figure>
+          <figcaption>Flange under the back</figcaption>
+          <svg id="flange" viewBox="-6 -8.5 13 11" role="img" aria-label="Section through the rotating flange and the lip of the back"></svg>
+        </figure>
+        <p>All three cuts face along the hinge. The light sheet lies between the moving parts and the grey dummy. Keep it supported until the soft rim is on.</p>
+      </div>
+
+    </div>
+    <div class="guide-links">
+      <a href="#load">Rocking test</a>
+      <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/codex/pixel-case-invariant-20261230/model/pixel_key/notes/handling.md">Hand trials and failed contacts</a><a href="#examples">Side views</a>
+      <a href="pixel-key-db54868253d0.html#view=hoop-trial&amp;sample=7">Angled collision</a>
+      <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/codex/pixel-case-invariant-20261230/model/pixel_key/README.md">Design record</a>
+    </div>
+    <p class="note"><strong>Rejected study. Do not print.</strong> A flat accessory can rock and the rising loop can hit a finger. The hand and cloth are omitted from this viewer.</p>
+  </div>
+</section>
+<section id="examples">
+  <h2>Same bank, same view</h2>
+  <div id="sideviews">
+    <figure><a href="#bank&amp;at=175&amp;detail=1"><img src="../images/key/seated.webp" alt="Flat purple gauge seated on the fixed upper and lower lands"></a><figcaption>Key at 175° · Nominal and level</figcaption></figure>
+    <figure><a href="#failure&amp;at=100&amp;detail=1"><img src="../images/key/tip.webp" alt="The red gauge tips into the camera guard"></a><figcaption>Arc · High pivots tip the gauge</figcaption></figure>
+  </div>
+  <p>The rectangle is a complete 65 × 100 mm comparison face. Personal accessory dimensions are unknown. Try both placements, nearby offsets, other gauges and the full turn. The green support map assumes a level print. The test says nothing about magnetic strength or charging.</p>
+  <h2 id="load">What happens with a one-layer ridge?</h2>
+  <p>A high line crosses both fixed lands 5 mm above centre. Each side drops 0.20 mm over 20 mm and then stays low. Move the load. The height scale in this section is exaggerated 40 times. The 3D comparison keeps the real proportions.</p>
+  <div id="rock">
+    <svg viewBox="0 0 440 182" role="img" aria-label="Side elevation looking across the support rails and the underside of the full bank">
+      <path fill="#367268" d="M20 132 H160 L240 100 L320 132 H357.6 V146 H20Z"/>
+      <path stroke="#455658" stroke-dasharray="4 4" d="M10 100 H430"/>
+      <path id="underside" stroke="#763949" stroke-width="4" fill="none"/>
+      <path id="force" d="M0 -29V-4M-5 -12L0 -4L5 -12" stroke="#763949" stroke-width="3" fill="none"/>
+      <g font-size="14" fill="#234b4b"><text x="20" y="165">USB</text><text x="420" y="165" text-anchor="end">Camera</text></g>
+    </svg>
+    <div>
+      <button id="usbLoad">8 mm to USB</button>
+      <button id="camLoad">8 mm to camera</button>
+    </div>
+    <p id="shiftResult" aria-live="polite"></p>
+    <a id="seeLoad" href="#rock&amp;at=1&amp;detail=1">Inspect this load in 3D</a>
+  </div>
+  <h2>Why the pickup fails</h2>
+  <p>The middle finger can press the same yellow button with the loop facing either end of the phone. From the reversed start, the bow swings through the approaching finger. From the other start, the finger leaves the button before it touches the arch.</p>
+  <div id="sideviewsGrip">
+    <figure><a href="#close&amp;at=0"><img src="../images/key/folded.webp" alt="Button between two covered pivots"></a><figcaption>Folded assembly</figcaption></figure>
+    <figure><a href="#lift&amp;at=94&amp;detail=1"><img src="../images/key/hook.webp" alt="The pin touches the underside of the button"></a><figcaption>Driven open at 94°</figcaption></figure>
+  </div>
+  <p><a href="#jam&amp;at=25&amp;detail=1">Reversed start</a> · <a href="pixel-arc.html#close&amp;at=0&amp;eye=1.6032645196995892%2C-0.009467315990053259%2C1">Original folded Arc view</a> · <a href="#bank&amp;base=-15&amp;at=6">Shifted bank</a></p>
+</section>
+<section id="print">
+  <h2>Six printed parts · Release denied</h2>
+  <p>Five rigid PETG parts and a TPU 95A rim. No extra hardware. The inner sheet closes the bearings when the dummy is fitted. The digital tests reject this unprinted study. Do not risk a phone or lift a load.</p>
+  <div id="jobs">
+    <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/codex/pixel-case-invariant-20261230/model/pixel_key/key_full.step">PETG study STEP</a>
+    <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/codex/pixel-case-invariant-20261230/model/pixel_key/key_rim.step">TPU study STEP</a>
+  </div>
+  <p><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/codex/pixel-case-invariant-20261230/model/pixel_key/notes/checks.md">Measurements and limitations</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/codex/pixel-case-invariant-20261230/model/pixel_key/notes/digital.json">Release check</a> · <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/codex/pixel-case-invariant-20261230/model/pixel_key/README.md">Parts and assembly</a></p>
+</section>
+</main>
+<footer><a href="../">← Workshop</a><a href="https://github.com/arthow4n/vibe-modelling-3d/blob/codex/pixel-case-invariant-20261230/model/pixel_key/README.md#credits">Credits</a></footer>
+</body>
+</html>

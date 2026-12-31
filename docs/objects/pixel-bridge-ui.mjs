@@ -1,11 +1,13 @@
 import {roll,grip} from './pixel-roll.mjs'
+import {keyStudy,rockAngle} from './pixel-key.mjs'
 import {bridge} from './pixel-bridge.mjs'
 import {linkView} from './view-link.mjs'
 import {usePlayer} from './use-player.mjs'
 
 const $=id=>document.getElementById(id)
 const rolling=document.body.dataset.model==='roll'
-const title=rolling?'Roll':'Bridge'
+const keyed=document.body.dataset.model==='key'
+const title=keyed?'Key':rolling?'Roll':'Bridge'
 const model=title.toLowerCase()
 const modes={
   bank:['Folded swivel',360,0,[['USB',0],['6°',6],['Across',90],['Reverse',180],['One turn',360]]],
@@ -21,10 +23,23 @@ if(rolling){
   modes.drift=['Missed pickup',180,180,[['Aligned',0],['Quarter',90],['Reversed',180]]]
   modes.carry=['Withdrawal',180,0,[['Grasp',0],['Partial',90],['Out',180]]]
 }
+if(keyed){
+  modes.lift=['Press',94,0,[['Flat',0],['Start',25],['Raise',60],['Open',94]]]
+  modes.jam=['Reversed press',94,25,[['Flat',0],['Blocked',25],['Through finger',40],['End',94]]]
+  modes.close=['Fold',94,94,[['Open',94],['Lower',30],['Park',0]]]
+  modes.carry=['Trial',180,0,[['Grasp',0],['Partial',90],['Out',180]]]
+  modes.rock=['Shift load',1,1,[['USB',0],['Camera',1]]]
+}
 const controls={size:[65,60,70,40,56],base:[0,-15],x:[0,-5,5],y:[0,-5,5],skew:[0,-5,5]}
 const slider=$('move'),canvas=document.querySelector('canvas')
 let source,link,state
 function cue({page,at},scene){
+  if(keyed){
+    if(page==='lift')return 'Press the yellow key. Each little pin lifts one arm. The middle finger loses contact before reaching the inside of the loop. Hand omitted.'
+    if(page==='carry')return 'External support required. The four simulated contacts cannot carry the load. The grey block represents the backing.'
+    if(page==='turn')return 'Supported turn with the loop held open. The wheel and button stay together. A loaded turn remains unverified.'
+    if(page==='close')return 'Support the dummy. Guide the loop down towards the camera. Both pins lift the key on the way down.'
+  }
   if(page==='failure')return at===0?
     'Arc stops on the moving arches. The centre of the bank is 25.5 mm outside the first support span. Choose Tipped to see the camera end drop.':
     'The bank pivots on the arches until it reaches the camera rim. The end-to-end difference is '+(100*Math.sin(scene.tip)).toFixed(2)+' mm here. The map shows first contact.'
@@ -61,7 +76,7 @@ function fragment(){
 }
 
 function cuts(scene){
-  for(const key of rolling?['bar','hinge','flange']:['hinge','flange']){
+  for(const key of rolling||keyed?['bar','hinge','flange']:['hinge','flange']){
     $(key).replaceChildren(...source.section(scene,key).map(({d,fill,key})=>{
       const path=document.createElementNS('http://www.w3.org/2000/svg','path')
       path.setAttribute('d',d)
@@ -123,21 +138,21 @@ function paint(params,keep=false){
   slider.value=at
   slider.setAttribute('aria-valuetext',scene.value)
   $('cue').textContent=scene.cue||cue(state,scene)
-  $('cue').classList.toggle('blocked',old||page==='drift')
+  $('cue').classList.toggle('blocked',old||page==='drift'||page==='jam'||page==='rock')
   $('detail').setAttribute('aria-pressed',String(detail))
   $('detail').textContent=scene.support?(detail?'Oblique view':'Sight along face'):(detail?'Whole case':'Closer')
   $('above').hidden=!bank
   $('above').setAttribute('aria-pressed',String(above))
   $('above').textContent=above?'Seat gauge':'Lift gauge'
   $('colour').checked=plain
-  $('sections').hidden=Boolean(scene.support)||page==='carry'||trial
+  $('sections').hidden=Boolean(scene.support)||page==='carry'||page==='rock'||trial
   $('detail').hidden=page==='carry'
   $('contact').hidden=!scene.support
   $('choose').hidden=!bank
   $('showFace').hidden=bank||page==='seat'
   $('showFace').textContent=old?'Compare '+title:'Check folded fit'
   if(scene.support)diagram(scene)
-  else if(page!=='carry'&&!trial)cuts(scene)
+  else if(page!=='carry'&&page!=='rock'&&!trial)cuts(scene)
   for(const key of Object.keys(controls)){
     $(key).value=state[key]
     $(key).disabled=size<=56&&(key==='base'||key==='skew')
@@ -190,16 +205,14 @@ function route(){
   paint(params)
 }
 async function start(){
-  // Only these two mechanisms are rendered here. The separate video
-  // worker has a general loader for all of the workshop's product lines.
   async function surfaces(file){
     const response=await fetch(new URL(file,import.meta.url))
     if(!response.ok)throw Error('Missing '+file)
     return response.json()
   }
   const data=await Promise.all([surfaces('./pixel-'+model+'.json'),surfaces('./pixel-arc.json')])
-  source=(rolling?roll:bridge)(...data)
-  if(rolling)loadDiagram()
+  source=(keyed?keyStudy:rolling?roll:bridge)(...data)
+  if(rolling||keyed)loadDiagram()
   link=linkView({name:'Pixel '+title,fragment,caption:()=>modes[state.page][0]+' · '+$('position').value,
     usePlayer,usage:()=>source,reset(){paint();link.replace()}})
   slider.oninput=()=>adjust({at:+slider.value})
@@ -223,13 +236,14 @@ start().catch(e=>{
 function loadDiagram(){
   const button=document.getElementById('camLoad'),usb=document.getElementById('usbLoad')
   function shiftLoad(camera){
-    const angle=camera?Math.asin(.50/Math.hypot(.70,25.76))-Math.atan2(.70,25.76):Math.asin(.20/55)
+    const angle=keyed?rockAngle(camera):camera?Math.asin(.50/Math.hypot(.70,25.76))-Math.atan2(.70,25.76):Math.asin(.20/55)
     const height=y=>100-160*(y-5)*Math.tan(angle)
     const load=camera?8:-8
     document.getElementById('underside').setAttribute('d','M20 '+height(-50)+' L420 '+height(50))
     document.getElementById('force').setAttribute('transform','translate('+(220+4*load)+' '+height(load)+')')
     document.getElementById('shiftResult').textContent=(100*Math.abs(Math.sin(angle))).toFixed(3)+
       ' mm end difference. '+(camera?'The camera end drops. This exceeds the 0.65 mm limit.':'The USB edge touches the low rails.')
+    if(keyed)$('seeLoad').href='#rock&at='+Number(camera)+'&detail=1'
     button.setAttribute('aria-pressed',String(camera))
     usb.setAttribute('aria-pressed',String(!camera))
   }

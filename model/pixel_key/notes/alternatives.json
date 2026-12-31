@@ -1,0 +1,3460 @@
+{
+  "inputs": "a6f21d0c8ce7a1ca84f3789120235e3d2cf46e5e648c0ec14a781e1538023e70",
+  "sha256": "7f731f5bd1fec6e5358be391a5c50b2432f616b0b855a6fb0a41b6706f03dadf",
+  "data": {
+    "turns": [
+      {
+        "s": 0,
+        "visible": 0.0002000000000030866,
+        "rigid": 0.00020000013695931074,
+        "errors": [],
+        "touch": true,
+        "after25": {
+          "min": 1.0375179689037637,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 5,
+        "visible": 0.00020000000000397478,
+        "rigid": 0.009677913342660105,
+        "errors": [],
+        "touch": false,
+        "after25": {
+          "min": 0.9953209754226648,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 10,
+        "visible": 0.00020000000000486295,
+        "rigid": 0.011350290232154059,
+        "errors": [],
+        "touch": false,
+        "after25": {
+          "min": 1.06002964872944,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 15,
+        "visible": 0.00020000000000397478,
+        "rigid": 0.004544840129764971,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -0.014387630462693757,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": 1.0632083673881727,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 20,
+        "visible": 0.00020000000000397478,
+        "rigid": -0.011913543133415416,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -0.5268976657686935,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -0.011913543133415416,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": 0.7369654269715564,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 25,
+        "visible": 0.0002000000000030866,
+        "rigid": -0.03986564239655266,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -0.941471601058602,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -0.03986564239655266,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": 0.1993165710612228,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 30,
+        "visible": 0.00020000000000397478,
+        "rigid": -0.20398048637772703,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.247527089275673,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -0.20398048637772703,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -0.1866895372249191,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 35,
+        "visible": 0.00020000000000397478,
+        "rigid": -0.7514091355776182,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.4414003065479015,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -0.7514091355776182,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -0.9001086447358277,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 40,
+        "visible": 0.0002000000000030866,
+        "rigid": -1.2537190551931312,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.5283693614740814,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -1.2537190551931312,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -1.2581811839024812,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 45,
+        "visible": 0.0002000000000030866,
+        "rigid": -1.6865355506340718,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.5361473921659599,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -1.6865355506340718,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -1.3514000809428834,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 50,
+        "visible": 0.00020000000000397478,
+        "rigid": -2.0243817272124316,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.631710134051362,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.0243817272124316,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -1.7512954087852037,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 55,
+        "visible": 0.00020000000000397478,
+        "rigid": -2.283073258947689,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.8520759541761596,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.283073258947689,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -2.0302021595614477,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 60,
+        "visible": 0.0002000000000030866,
+        "rigid": -2.4460320135780895,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.9913537126485146,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.4460320135780895,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -2.183279823763722,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 65,
+        "visible": 0.00020000000000486295,
+        "rigid": -2.486147392165961,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -2.074757450724193,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "ring",
+            "min": -0.07948122541028102,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.486147392165961,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -2.214482989169988,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 70,
+        "visible": 0.00020000000000397478,
+        "rigid": -2.4857277168523453,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -2.1173134176456525,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "ring",
+            "min": -0.2910570262203258,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.4857277168523453,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -2.1351856275465257,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 75,
+        "visible": 0.00020000000000397478,
+        "rigid": -2.4744462891629935,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -2.133583368889374,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "ring",
+            "min": -0.4641989967088005,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.4744462891629935,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -1.9627648264183168,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 80,
+        "visible": 0.0002000000000030866,
+        "rigid": -2.4703613373828315,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -2.098924418729742,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "ring",
+            "min": -0.6997442296647041,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.4703613373828315,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -1.7155902331425823,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 85,
+        "visible": 0.00020000000000486295,
+        "rigid": -2.486147392165961,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.9031866131292947,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "ring",
+            "min": -0.8498913609675531,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.486147392165961,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -1.410681504714507,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 90,
+        "visible": 0.00020000000000397478,
+        "rigid": -2.486147392165961,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.6409364446076964,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "ring",
+            "min": -0.88281794683434,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.486147392165961,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -1.1621159765420304,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 95,
+        "visible": 0.00020000000000397478,
+        "rigid": -2.486147392165961,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.9591467696097054,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "ring",
+            "min": -0.7953234999403609,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.486147392165961,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -0.8181786240238855,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 100,
+        "visible": 0.00020000000000397478,
+        "rigid": -2.461010924396457,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -2.1192374990237415,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "ring",
+            "min": -0.5950162669682637,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.461010924396457,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -0.6370807782645693,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 105,
+        "visible": 0.0002000000000030866,
+        "rigid": -2.4776837013413857,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -2.1316283370023363,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "ring",
+            "min": -0.2954549557040931,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.4776837013413857,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -0.3540333407834728,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 110,
+        "visible": 0.0002000000000030866,
+        "rigid": -2.486147392165961,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -2.1108362419657833,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.486147392165961,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": 0.011315617184946447,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 115,
+        "visible": 0.00020000000000486295,
+        "rigid": -2.486147392165961,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -2.0607484641425833,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.486147392165961,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": 0.4351406146791579,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 120,
+        "visible": 0.00020000000000397478,
+        "rigid": -2.4207776544217836,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.966546019201468,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.4207776544217836,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": 0.23218387185256084,
+          "crossings": 132
+        }
+      },
+      {
+        "s": 125,
+        "visible": 0.00020000000000486295,
+        "rigid": -2.2339920879279003,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.8133632177722818,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.2339920879279003,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -0.3703346584305631,
+          "crossings": 172
+        }
+      },
+      {
+        "s": 130,
+        "visible": 0.00020000000000397478,
+        "rigid": -1.9631107757989046,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.5645318031514535,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -1.9631107757989046,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -0.9698409268239523,
+          "crossings": 185
+        }
+      },
+      {
+        "s": 135,
+        "visible": 0.00020000000000397478,
+        "rigid": -1.6178793513683418,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.5361473921659599,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -1.6178793513683418,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -1.552265770743114,
+          "crossings": 225
+        }
+      },
+      {
+        "s": 140,
+        "visible": 0.0002000000000030866,
+        "rigid": -1.1919916457687991,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.5180678704796637,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -1.1919916457687991,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -2.099024799872379,
+          "crossings": 296
+        }
+      },
+      {
+        "s": 145,
+        "visible": 0.00020000000000397478,
+        "rigid": -0.7121593446900487,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.4089609136729448,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -0.7121593446900487,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -2.5993695515794277,
+          "crossings": 304
+        }
+      },
+      {
+        "s": 150,
+        "visible": 0.00020000000000397478,
+        "rigid": -0.23222454045630592,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.1910225429484438,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -0.23222454045630592,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -3.0402929059852406,
+          "crossings": 301
+        }
+      },
+      {
+        "s": 155,
+        "visible": 0.0002000000000030866,
+        "rigid": -0.16800126457916065,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -0.8609789038771138,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -0.16800126457916065,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -3.4051448217943037,
+          "crossings": 303
+        }
+      },
+      {
+        "s": 160,
+        "visible": 0.00020000000000397478,
+        "rigid": -0.11598577611607919,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -0.42420967718974634,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -0.11598577611607919,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -3.690297275301546,
+          "crossings": 302
+        }
+      },
+      {
+        "s": 165,
+        "visible": 0.0002000000000030866,
+        "rigid": -0.0742548272555803,
+        "errors": [
+          {
+            "key": "key",
+            "min": -0.0742548272555803,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -3.879149916585206,
+          "crossings": 308
+        }
+      },
+      {
+        "s": 170,
+        "visible": 0.00020000000000397478,
+        "rigid": -0.04148466585368382,
+        "errors": [
+          {
+            "key": "key",
+            "min": -0.04148466585368382,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -3.9745455358265893,
+          "crossings": 305
+        }
+      },
+      {
+        "s": 175,
+        "visible": 0.0002000000000030866,
+        "rigid": -0.01682031353107849,
+        "errors": [
+          {
+            "key": "key",
+            "min": -0.01682031353107849,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -3.992673654458227,
+          "crossings": 299
+        }
+      },
+      {
+        "s": 180,
+        "visible": 0.00020000000000397478,
+        "rigid": 0.00020000013695931074,
+        "errors": [],
+        "touch": true,
+        "after25": {
+          "min": -3.9575436910176096,
+          "crossings": 303
+        }
+      },
+      {
+        "s": 185,
+        "visible": 0.0002000000000030866,
+        "rigid": 0.009677913342660105,
+        "errors": [],
+        "touch": false,
+        "after25": {
+          "min": -3.8402522307450724,
+          "crossings": 306
+        }
+      },
+      {
+        "s": 190,
+        "visible": 0.00020000000000397478,
+        "rigid": 0.011350290232154059,
+        "errors": [],
+        "touch": false,
+        "after25": {
+          "min": -3.620300610221997,
+          "crossings": 306
+        }
+      },
+      {
+        "s": 195,
+        "visible": 0.00020000000000397478,
+        "rigid": 0.004544840129764971,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -0.014387630462692869,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -3.313294853709908,
+          "crossings": 310
+        }
+      },
+      {
+        "s": 200,
+        "visible": 0.00020000000000397478,
+        "rigid": -0.011913543133415416,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -0.5268976657686926,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -0.011913543133415416,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -2.919697513586068,
+          "crossings": 318
+        }
+      },
+      {
+        "s": 205,
+        "visible": 0.00020000000000486295,
+        "rigid": -0.03986564239655266,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -0.9414716010586011,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -0.03986564239655266,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -2.4537202078891243,
+          "crossings": 322
+        }
+      },
+      {
+        "s": 210,
+        "visible": 0.00020000000000397478,
+        "rigid": -0.20398048637772792,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.2475270892756747,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -0.20398048637772792,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -1.927760762836252,
+          "crossings": 327
+        }
+      },
+      {
+        "s": 215,
+        "visible": 0.00020000000000397478,
+        "rigid": -0.7514091355776182,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.4414003065479033,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -0.7514091355776182,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -1.3519696539277888,
+          "crossings": 236
+        }
+      },
+      {
+        "s": 220,
+        "visible": 0.0002000000000030866,
+        "rigid": -1.2537190551931312,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.5283693614740814,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -1.2537190551931312,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -0.7449930704032015,
+          "crossings": 191
+        }
+      },
+      {
+        "s": 225,
+        "visible": 0.00020000000000397478,
+        "rigid": -1.6865355506340718,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.5361473921659599,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -1.6865355506340718,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -0.11897412983051758,
+          "crossings": 175
+        }
+      },
+      {
+        "s": 230,
+        "visible": 0.00020000000000397478,
+        "rigid": -2.0243817272124316,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.631710134051362,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.0243817272124316,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": 0.5093162971759018,
+          "crossings": 117
+        }
+      },
+      {
+        "s": 235,
+        "visible": 0.0002000000000030866,
+        "rigid": -2.283073258947688,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.8520759541761578,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.283073258947688,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": 1.1070175719418511,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 240,
+        "visible": 0.00020000000000397478,
+        "rigid": -2.4460320135780895,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.9913537126485137,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.4460320135780895,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": 0.8015212595530388,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 245,
+        "visible": 0.00020000000000486295,
+        "rigid": -2.486147392165961,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -2.074757450724193,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.486147392165961,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": 0.3414340313644644,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 250,
+        "visible": 0.00020000000000397478,
+        "rigid": -2.4857277168523453,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -2.1173134176456525,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "ring",
+            "min": -0.0032486856888098714,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.4857277168523453,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -0.07361544190391367,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 255,
+        "visible": 0.00020000000000397478,
+        "rigid": -2.4745243936809933,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -2.133583368889374,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "ring",
+            "min": -0.3672731975889567,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.4745243936809933,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -0.4227990824380754,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 260,
+        "visible": 0.00020000000000397478,
+        "rigid": -2.470406456542909,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -2.098924418729742,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "ring",
+            "min": -0.646860009053837,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.470406456542909,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -0.6848830745108936,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 265,
+        "visible": 0.00020000000000397478,
+        "rigid": -2.486147392165961,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.9031866131292947,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "ring",
+            "min": -0.8242852346186451,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.486147392165961,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -0.8849890487886771,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 270,
+        "visible": 0.00020000000000397478,
+        "rigid": -2.486147392165961,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.6409364446076946,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "ring",
+            "min": -0.8859823710908685,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.486147392165961,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -1.2221255466980452,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 275,
+        "visible": 0.0002000000000030866,
+        "rigid": -2.486147392165961,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.9591467696097045,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "ring",
+            "min": -0.8268715515961986,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.486147392165961,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -1.480669866050996,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 280,
+        "visible": 0.00020000000000397478,
+        "rigid": -2.4609737414590365,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -2.1192374990237415,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "ring",
+            "min": -0.6535850163446204,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.4609737414590365,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -1.7742239625231644,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 285,
+        "visible": 0.0002000000000030866,
+        "rigid": -2.477784626841056,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -2.1316283370023363,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "ring",
+            "min": -0.43982481947897334,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.477784626841056,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -2.0067864365813834,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 290,
+        "visible": 0.00020000000000397478,
+        "rigid": -2.486147392165961,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -2.1108362419657833,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "ring",
+            "min": -0.23426198596284564,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.486147392165961,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -2.1607807552626612,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 295,
+        "visible": 0.00020000000000397478,
+        "rigid": -2.486147392165961,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -2.0607484641425833,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "ring",
+            "min": -0.0406401607907485,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.486147392165961,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -2.2176540559816766,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 300,
+        "visible": 0.0002000000000030866,
+        "rigid": -2.4207776544217854,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.966546019201468,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.4207776544217854,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -2.1609912306049157,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 305,
+        "visible": 0.00020000000000397478,
+        "rigid": -2.2339920879279003,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.8133632177722854,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -2.2339920879279003,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -1.980659770660159,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 310,
+        "visible": 0.00020000000000397478,
+        "rigid": -1.9631107757989037,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.5645318031514526,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -1.9631107757989037,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -1.6749638300055159,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 315,
+        "visible": 0.00020000000000397478,
+        "rigid": -1.6178793513683436,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.5361473921659599,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -1.6178793513683436,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -1.2501890054042812,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 320,
+        "visible": 0.0002000000000030866,
+        "rigid": -1.1919916457687991,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.5180678704796637,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -1.1919916457687991,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -1.1231759458995105,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 325,
+        "visible": 0.00020000000000397478,
+        "rigid": -0.7121593446900523,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.4089609136729475,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -0.7121593446900523,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -1.235965834266354,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 330,
+        "visible": 0.00020000000000397478,
+        "rigid": -0.23222454045630592,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -1.1910225429484464,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -0.23222454045630592,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": -0.6142898483037733,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 335,
+        "visible": 0.00020000000000486295,
+        "rigid": -0.16800126457916065,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -0.8609789038771138,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -0.16800126457916065,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": 0.13691780102038198,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 340,
+        "visible": 0.00020000000000397478,
+        "rigid": -0.11598577611607919,
+        "errors": [
+          {
+            "key": "rotor",
+            "min": -0.42420967718974456,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          },
+          {
+            "key": "key",
+            "min": -0.11598577611607919,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": 0.511832827686125,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 345,
+        "visible": 0.00020000000000397478,
+        "rigid": -0.0742548272555803,
+        "errors": [
+          {
+            "key": "key",
+            "min": -0.0742548272555803,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": 0.32034407531712894,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 350,
+        "visible": 0.00020000000000486295,
+        "rigid": -0.04148466585368382,
+        "errors": [
+          {
+            "key": "key",
+            "min": -0.04148466585368382,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": 0.8269371197012916,
+          "crossings": 0
+        }
+      },
+      {
+        "s": 355,
+        "visible": 0.00020000000000397478,
+        "rigid": -0.01682031353107849,
+        "errors": [
+          {
+            "key": "key",
+            "min": -0.01682031353107849,
+            "name": "distph3_coll_r",
+            "crossings": 0
+          }
+        ],
+        "touch": false,
+        "after25": {
+          "min": 1.090725983454794,
+          "crossings": 0
+        }
+      }
+    ],
+    "bends": [
+      {
+        "tilt": 3.374309,
+        "mid": [
+          0.182,
+          0.075,
+          0.005,
+          0.005
+        ],
+        "where": {
+          "name": "midph3_coll_r",
+          "a": 35
+        },
+        "worst": -8,
+        "mu": 0.3052354510657484,
+        "side": 7.690227656565984,
+        "alignment": 0.9307935210458809,
+        "normalZ": -0.9564370905962951
+      },
+      {
+        "tilt": 3.374309,
+        "mid": [
+          0.18,
+          0.075,
+          0.45,
+          0.25
+        ],
+        "where": {
+          "name": "midph3_coll_r",
+          "a": 65
+        },
+        "worst": -8,
+        "mu": 1.6492740147192892,
+        "side": 7.565517543729298,
+        "alignment": 0.9869609234509948,
+        "normalZ": -0.518468545955919
+      },
+      {
+        "tilt": 3.374309,
+        "mid": [
+          0.18,
+          0.075,
+          0.8,
+          0.4
+        ],
+        "where": {
+          "name": "midph3_coll_r",
+          "a": 94
+        },
+        "worst": -8,
+        "mu": 5.467586356599982,
+        "side": 6.032114832463744,
+        "alignment": 0.746310966570099,
+        "normalZ": -0.17991170136158452
+      },
+      {
+        "tilt": 3.374309,
+        "mid": [
+          0.3,
+          0.075,
+          1,
+          0.6
+        ]
+      },
+      {
+        "tilt": 3.374309,
+        "mid": [
+          0.56,
+          0.075,
+          1.1,
+          0.75
+        ]
+      },
+      {
+        "tilt": 3.374309,
+        "mid": [
+          0.6,
+          0.075,
+          1.3,
+          0.96
+        ]
+      },
+      {
+        "tilt": 3.374309,
+        "mid": [
+          0.7,
+          0.075,
+          1.4,
+          1.1
+        ]
+      },
+      {
+        "tilt": 10,
+        "mid": [
+          0.182,
+          0.075,
+          0.005,
+          0.005
+        ],
+        "where": {
+          "name": "midph3_coll_r",
+          "a": 45
+        },
+        "worst": -8,
+        "mu": 0.4343111733309694,
+        "side": 7.0964997755094075,
+        "alignment": 0.9258153338020617,
+        "normalZ": -0.9172281004670901
+      },
+      {
+        "tilt": 10,
+        "mid": [
+          0.18,
+          0.075,
+          0.45,
+          0.25
+        ],
+        "where": {
+          "name": "midph3_coll_r",
+          "a": 75
+        },
+        "worst": -8,
+        "mu": 1.862209097274423,
+        "side": 5.619326537197389,
+        "alignment": 0.8207018102595891,
+        "normalZ": -0.47309900401606103
+      },
+      {
+        "tilt": 10,
+        "mid": [
+          0.18,
+          0.075,
+          0.8,
+          0.4
+        ],
+        "where": {
+          "name": "midph3_coll_r",
+          "a": 94
+        },
+        "worst": -8,
+        "mu": 11.791462195090368,
+        "side": 6.035177352721076,
+        "alignment": 0.7463109665700991,
+        "normalZ": -0.08450378265013604
+      },
+      {
+        "tilt": 10,
+        "mid": [
+          0.3,
+          0.075,
+          1,
+          0.6
+        ]
+      },
+      {
+        "tilt": 10,
+        "mid": [
+          0.56,
+          0.075,
+          1.1,
+          0.75
+        ]
+      },
+      {
+        "tilt": 10,
+        "mid": [
+          0.6,
+          0.075,
+          1.3,
+          0.96
+        ]
+      },
+      {
+        "tilt": 10,
+        "mid": [
+          0.7,
+          0.075,
+          1.4,
+          1.1
+        ]
+      },
+      {
+        "tilt": 20,
+        "mid": [
+          0.182,
+          0.075,
+          0.005,
+          0.005
+        ],
+        "where": {
+          "name": "midph3_coll_r",
+          "a": 55
+        },
+        "worst": -8,
+        "mu": 0.6592296875740282,
+        "side": 7.051702199589322,
+        "alignment": 0.9344035401435627,
+        "normalZ": -0.8349049612089323
+      },
+      {
+        "tilt": 20,
+        "mid": [
+          0.18,
+          0.075,
+          0.45,
+          0.25
+        ],
+        "where": {
+          "name": "midph3_coll_r",
+          "a": 84
+        },
+        "worst": -8,
+        "mu": 2.772691423952305,
+        "side": 5.711908180963521,
+        "alignment": 0.8207018102595889,
+        "normalZ": -0.3392693677911385
+      },
+      {
+        "tilt": 20,
+        "mid": [
+          0.18,
+          0.075,
+          0.8,
+          0.4
+        ]
+      },
+      {
+        "tilt": 20,
+        "mid": [
+          0.3,
+          0.075,
+          1,
+          0.6
+        ]
+      },
+      {
+        "tilt": 20,
+        "mid": [
+          0.56,
+          0.075,
+          1.1,
+          0.75
+        ]
+      },
+      {
+        "tilt": 20,
+        "mid": [
+          0.6,
+          0.075,
+          1.3,
+          0.96
+        ]
+      },
+      {
+        "tilt": 20,
+        "mid": [
+          0.7,
+          0.075,
+          1.4,
+          1.1
+        ]
+      },
+      {
+        "tilt": 30,
+        "mid": [
+          0.182,
+          0.075,
+          0.005,
+          0.005
+        ],
+        "where": {
+          "name": "midph3_coll_r",
+          "a": 65
+        },
+        "worst": -8,
+        "mu": 0.9458663185210058,
+        "side": 7.019646211343366,
+        "alignment": 0.9418526571340203,
+        "normalZ": -0.7264972962654118
+      },
+      {
+        "tilt": 30,
+        "mid": [
+          0.18,
+          0.075,
+          0.45,
+          0.25
+        ],
+        "where": {
+          "name": "midph3_coll_r",
+          "a": 94
+        },
+        "worst": -8,
+        "mu": 4.955693162302441,
+        "side": 5.675261389103287,
+        "alignment": 0.8207018102595892,
+        "normalZ": -0.197801219799036
+      },
+      {
+        "tilt": 30,
+        "mid": [
+          0.18,
+          0.075,
+          0.8,
+          0.4
+        ]
+      },
+      {
+        "tilt": 30,
+        "mid": [
+          0.3,
+          0.075,
+          1,
+          0.6
+        ]
+      },
+      {
+        "tilt": 30,
+        "mid": [
+          0.56,
+          0.075,
+          1.1,
+          0.75
+        ]
+      },
+      {
+        "tilt": 30,
+        "mid": [
+          0.6,
+          0.075,
+          1.3,
+          0.96
+        ]
+      },
+      {
+        "tilt": 30,
+        "mid": [
+          0.7,
+          0.075,
+          1.4,
+          1.1
+        ]
+      },
+      {
+        "tilt": 40,
+        "mid": [
+          0.182,
+          0.075,
+          0.005,
+          0.005
+        ],
+        "where": {
+          "name": "midph3_coll_r",
+          "a": 75
+        },
+        "worst": -8,
+        "mu": 1.3495997038429333,
+        "side": 7.012504806414677,
+        "alignment": 0.9470613168388899,
+        "normalZ": -0.595341529562241
+      },
+      {
+        "tilt": 40,
+        "mid": [
+          0.18,
+          0.075,
+          0.45,
+          0.25
+        ]
+      },
+      {
+        "tilt": 40,
+        "mid": [
+          0.18,
+          0.075,
+          0.8,
+          0.4
+        ]
+      },
+      {
+        "tilt": 40,
+        "mid": [
+          0.3,
+          0.075,
+          1,
+          0.6
+        ]
+      },
+      {
+        "tilt": 40,
+        "mid": [
+          0.56,
+          0.075,
+          1.1,
+          0.75
+        ]
+      },
+      {
+        "tilt": 40,
+        "mid": [
+          0.6,
+          0.075,
+          1.3,
+          0.96
+        ]
+      },
+      {
+        "tilt": 40,
+        "mid": [
+          0.7,
+          0.075,
+          1.4,
+          1.1
+        ]
+      },
+      {
+        "tilt": 50,
+        "mid": [
+          0.182,
+          0.075,
+          0.005,
+          0.005
+        ],
+        "where": {
+          "name": "midph3_coll_r",
+          "a": 84
+        },
+        "worst": -8,
+        "mu": 2.0062550836191604,
+        "side": 7.032591072572495,
+        "alignment": 0.9491498979848512,
+        "normalZ": -0.44609709743210896
+      },
+      {
+        "tilt": 50,
+        "mid": [
+          0.18,
+          0.075,
+          0.45,
+          0.25
+        ]
+      },
+      {
+        "tilt": 50,
+        "mid": [
+          0.18,
+          0.075,
+          0.8,
+          0.4
+        ]
+      },
+      {
+        "tilt": 50,
+        "mid": [
+          0.3,
+          0.075,
+          1,
+          0.6
+        ]
+      },
+      {
+        "tilt": 50,
+        "mid": [
+          0.56,
+          0.075,
+          1.1,
+          0.75
+        ]
+      },
+      {
+        "tilt": 50,
+        "mid": [
+          0.6,
+          0.075,
+          1.3,
+          0.96
+        ]
+      },
+      {
+        "tilt": 50,
+        "mid": [
+          0.7,
+          0.075,
+          1.4,
+          1.1
+        ]
+      },
+      {
+        "tilt": 60,
+        "mid": [
+          0.182,
+          0.075,
+          0.005,
+          0.005
+        ]
+      },
+      {
+        "tilt": 60,
+        "mid": [
+          0.18,
+          0.075,
+          0.45,
+          0.25
+        ]
+      },
+      {
+        "tilt": 60,
+        "mid": [
+          0.18,
+          0.075,
+          0.8,
+          0.4
+        ]
+      },
+      {
+        "tilt": 60,
+        "mid": [
+          0.3,
+          0.075,
+          1,
+          0.6
+        ]
+      },
+      {
+        "tilt": 60,
+        "mid": [
+          0.56,
+          0.075,
+          1.1,
+          0.75
+        ]
+      },
+      {
+        "tilt": 60,
+        "mid": [
+          0.6,
+          0.075,
+          1.3,
+          0.96
+        ]
+      },
+      {
+        "tilt": 60,
+        "mid": [
+          0.7,
+          0.075,
+          1.4,
+          1.1
+        ]
+      },
+      {
+        "tilt": 72,
+        "mid": [
+          0.182,
+          0.075,
+          0.005,
+          0.005
+        ],
+        "where": {
+          "name": "midph3_coll_r",
+          "a": 94
+        },
+        "worst": -4.600673131237545,
+        "mu": 12.16592453709842,
+        "side": 7.168345699706763,
+        "alignment": 0.941106964288038,
+        "normalZ": -0.08192052010036961
+      },
+      {
+        "tilt": 72,
+        "mid": [
+          0.18,
+          0.075,
+          0.45,
+          0.25
+        ]
+      },
+      {
+        "tilt": 72,
+        "mid": [
+          0.18,
+          0.075,
+          0.8,
+          0.4
+        ]
+      },
+      {
+        "tilt": 72,
+        "mid": [
+          0.3,
+          0.075,
+          1,
+          0.6
+        ]
+      },
+      {
+        "tilt": 72,
+        "mid": [
+          0.56,
+          0.075,
+          1.1,
+          0.75
+        ]
+      },
+      {
+        "tilt": 72,
+        "mid": [
+          0.6,
+          0.075,
+          1.3,
+          0.96
+        ]
+      },
+      {
+        "tilt": 72,
+        "mid": [
+          0.7,
+          0.075,
+          1.4,
+          1.1
+        ]
+      }
+    ],
+    "brace": {
+      "point": [
+        -18,
+        -21,
+        7.6
+      ],
+      "samples": [
+        {
+          "bend": 0.003,
+          "gap": 6.446893433343101,
+          "near": [
+            -23.64842051383754,
+            -26.739729782209764,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 11.215060022226243
+        },
+        {
+          "bend": 0,
+          "gap": 6.493091529526863,
+          "near": [
+            -23.660762795531095,
+            -26.734257062223925,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 11.248123766014514
+        },
+        {
+          "bend": 0.017453292519943295,
+          "gap": 6.224543755158946,
+          "near": [
+            -23.58906055353212,
+            -26.76810479138009,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 11.052854783979557
+        },
+        {
+          "bend": 0.03490658503988659,
+          "gap": 5.956581606864821,
+          "near": [
+            -23.517618535812392,
+            -26.80679733045934,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 10.850597497203509
+        },
+        {
+          "bend": 0.05235987755982988,
+          "gap": 5.689286708510663,
+          "near": [
+            -23.44645850430258,
+            -26.850322893339456,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 10.64142827788962
+        },
+        {
+          "bend": 0.06981317007977318,
+          "gap": 5.42274048071185,
+          "near": [
+            -23.375602135037624,
+            -26.89866822171233,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 10.425428828817902
+        },
+        {
+          "bend": 0.08726646259971647,
+          "gap": 5.1570241160314705,
+          "near": [
+            -23.305071011554006,
+            -26.951818589122617,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 10.202686586992847
+        },
+        {
+          "bend": 0.10471975511965977,
+          "gap": 4.892218554248247,
+          "near": [
+            -23.234886618315183,
+            -27.00975780545352,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 9.973295211246862
+        },
+        {
+          "bend": 0.12217304763960307,
+          "gap": 4.628404457701537,
+          "near": [
+            -23.165070334167233,
+            -27.072468221858482,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 9.737355173009034
+        },
+        {
+          "bend": 0.13962634015954636,
+          "gap": 4.365662186720767,
+          "near": [
+            -23.09564342582663,
+            -27.139930736137167,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 9.494974474638642
+        },
+        {
+          "bend": 0.15707963267948966,
+          "gap": 4.104071775146922,
+          "near": [
+            -23.02662704140221,
+            -27.21212479855421,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 9.246742346273098
+        },
+        {
+          "bend": 0.17453292519943295,
+          "gap": 3.8437129059534545,
+          "near": [
+            -22.958042203953248,
+            -27.289028418098837,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 9.004356345227672
+        },
+        {
+          "bend": 0.19198621771937624,
+          "gap": 3.5846648869740623,
+          "near": [
+            -22.88990980508562,
+            -27.37061816918355,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 8.7735389677948
+        },
+        {
+          "bend": 0.20943951023931953,
+          "gap": 3.3271694392691913,
+          "near": [
+            -22.865580568414885,
+            -27.41832996864391,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 8.555299670428605
+        },
+        {
+          "bend": 0.22689280275926285,
+          "gap": 3.072227444571004,
+          "near": [
+            -22.881047635645974,
+            -27.435719718103616,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 8.350693651981748
+        },
+        {
+          "bend": 0.24434609527920614,
+          "gap": 2.820218228509395,
+          "near": [
+            -22.899029780867487,
+            -27.455937190199528,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 8.16081097319789
+        },
+        {
+          "bend": 0.2617993877991494,
+          "gap": 2.57142116391592,
+          "near": [
+            -22.919521526543797,
+            -27.4789762264938,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 6.7178969038773335,
+          "skin_to_site_mm": 7.986761627282177
+        },
+        {
+          "bend": 0.2792526803190927,
+          "gap": 2.326134718132044,
+          "near": [
+            -22.94251663069066,
+            -27.50482980907279,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 6.507449659276821,
+          "skin_to_site_mm": 7.829656264439132
+        },
+        {
+          "bend": 0.29670597283903605,
+          "gap": 2.084677994018886,
+          "near": [
+            -22.968008088776596,
+            -27.5334900626848,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 6.2955160759573445,
+          "skin_to_site_mm": 7.690582580830549
+        },
+        {
+          "bend": 0.3141592653589793,
+          "gap": 1.8473923059073094,
+          "near": [
+            -22.99598813585653,
+            -27.56494825713893,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 6.082038000875319,
+          "skin_to_site_mm": 7.5705778126761105
+        },
+        {
+          "bend": 0.3316125578789226,
+          "gap": 1.614642755369145,
+          "near": [
+            -23.026448248937072,
+            -27.59919480996442,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 5.866956053301699,
+          "skin_to_site_mm": 7.467585963111528
+        },
+        {
+          "bend": 0.3490658503988659,
+          "gap": 1.3868197580162196,
+          "near": [
+            -23.059379149572703,
+            -27.636219289329517,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 5.650209551698747,
+          "skin_to_site_mm": 7.3622342055305525
+        },
+        {
+          "bend": 0.3665191429188092,
+          "gap": 1.164340455637669,
+          "near": [
+            -23.094770806692082,
+            -27.67601041721915,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 5.4317364382299065,
+          "skin_to_site_mm": 7.25101576209213
+        },
+        {
+          "bend": 0.3839724354387525,
+          "gap": 0.9476499276106756,
+          "near": [
+            -23.13261243965361,
+            -27.718556072870292,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 5.211473200693538,
+          "skin_to_site_mm": 7.134077001187294
+        },
+        {
+          "bend": 0.40142572795869574,
+          "gap": 0.7361544279791508,
+          "near": [
+            -23.252130936542343,
+            -27.87116792611319,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 4.989354791662695,
+          "skin_to_site_mm": 7.011584520269225
+        },
+        {
+          "bend": 0.41887902047863906,
+          "gap": 0.5309887862008598,
+          "near": [
+            -23.29764271532614,
+            -27.93325136576508,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 4.765314544603592,
+          "skin_to_site_mm": 6.8837275688187525
+        },
+        {
+          "bend": 0.4363323129985824,
+          "gap": 0.3327102939846922,
+          "near": [
+            -23.34541739221243,
+            -27.998421665599956,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 4.538798937952058,
+          "skin_to_site_mm": 6.75072092400468
+        },
+        {
+          "bend": 0.4537856055185257,
+          "gap": 0.14182595749750604,
+          "near": [
+            -23.395440414571826,
+            -28.066658974113164,
+            7.6
+          ],
+          "blocked": false,
+          "travel": 4.310041938746445,
+          "skin_to_site_mm": 6.6128083038960295
+        },
+        {
+          "bend": 0.47123889803846897,
+          "gap": -0.04113348350616075,
+          "near": [
+            -23.44769654490714,
+            -28.137942505559508,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 4.166420034609451,
+          "skin_to_site_mm": 6.470266419504032
+        },
+        {
+          "bend": 0.4886921905584123,
+          "gap": -0.21561602113127876,
+          "near": [
+            -23.502169865494857,
+            -28.212250546284775,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 4.10043993124851,
+          "skin_to_site_mm": 6.3234097857445235
+        },
+        {
+          "bend": 0.5061454830783556,
+          "gap": -0.3810520766494898,
+          "near": [
+            -23.558843783233826,
+            -28.289560461339914,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 4.029828954311444,
+          "skin_to_site_mm": 6.17259643237706
+        },
+        {
+          "bend": 0.5235987755982988,
+          "gap": -0.5368596318149246,
+          "near": [
+            -23.617701034699692,
+            -28.36984870137588,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 3.9546715299906565,
+          "skin_to_site_mm": 6.0162666723510085
+        },
+        {
+          "bend": 0.5410520681182421,
+          "gap": -0.6824509674992267,
+          "near": [
+            -23.678723691403498,
+            -28.45309080981699,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 3.875042219278726,
+          "skin_to_site_mm": 5.852456096913759
+        },
+        {
+          "bend": 0.5585053606381855,
+          "gap": -0.8172411248173166,
+          "near": [
+            -23.74189316525287,
+            -28.539261430310635,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 3.7910062626311145,
+          "skin_to_site_mm": 5.68154554035904
+        },
+        {
+          "bend": 0.5759586531581288,
+          "gap": -0.9406581107817722,
+          "near": [
+            -23.807190214214135,
+            -28.62833431445105,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 3.7026200665349425,
+          "skin_to_site_mm": 5.518590976320885
+        },
+        {
+          "bend": 0.5934119456780721,
+          "gap": -1.0521547400398301,
+          "near": [
+            -23.874594948173637,
+            -28.720282329774864,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 3.609931637283072,
+          "skin_to_site_mm": 5.373160627602984
+        },
+        {
+          "bend": 0.6108652381980153,
+          "gap": -1.1512218398148804,
+          "near": [
+            -23.944086834996444,
+            -28.815077468025883,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 3.5129809666055296,
+          "skin_to_site_mm": 5.247285964593137
+        },
+        {
+          "bend": 0.6283185307179586,
+          "gap": -1.2374023581979081,
+          "near": [
+            -24.01564470678065,
+            -28.912690853686698,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 3.4118003732413693,
+          "skin_to_site_mm": 5.146930095957921
+        },
+        {
+          "bend": 0.6457718232379019,
+          "gap": -1.3103057269989868,
+          "near": [
+            -24.089246766305315,
+            -29.01309275277444,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 3.3064148040333707,
+          "skin_to_site_mm": 5.079709721347608
+        },
+        {
+          "bend": 0.6632251157578452,
+          "gap": -1.3696216683078024,
+          "near": [
+            -24.164870593670102,
+            -29.116252581898024,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 3.19684209768462,
+          "skin_to_site_mm": 5.046837242005506
+        },
+        {
+          "bend": 0.6806784082777885,
+          "gap": -1.4151325319561119,
+          "near": [
+            -24.242493153124613,
+            -29.222138917574167,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 3.0830932139232097,
+          "skin_to_site_mm": 5.048832826618847
+        },
+        {
+          "bend": 0.6981317007977318,
+          "gap": -1.446723240075789,
+          "near": [
+            -24.322090800085295,
+            -29.330719505799287,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 2.965172430470567,
+          "skin_to_site_mm": 5.08549199722717
+        },
+        {
+          "bend": 0.715584993317675,
+          "gap": -1.4643880149069854,
+          "near": [
+            -24.403639288337803,
+            -29.441961271874355,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 2.8430775098957075,
+          "skin_to_site_mm": 5.1559009204826305
+        },
+        {
+          "bend": 0.7330382858376184,
+          "gap": -1.4682332783938765,
+          "near": [
+            -24.487113777422636,
+            -29.55583033047981,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 2.7167998381553975,
+          "skin_to_site_mm": 5.258520210251504
+        },
+        {
+          "bend": 0.7504915783575616,
+          "gap": -1.4584764159066612,
+          "near": [
+            -24.572488840201782,
+            -29.672291995997323,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 3.316830294792752,
+          "skin_to_site_mm": 5.391319300361335
+        },
+        {
+          "bend": 0.767944870877505,
+          "gap": -1.4354404502774907,
+          "near": [
+            -24.659738470604072,
+            -29.791310793075386,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 3.5461559922813928,
+          "skin_to_site_mm": 5.551935283018667
+        },
+        {
+          "bend": 0.7853981633974483,
+          "gap": -1.4050230802122856,
+          "near": [
+            -24.986761569231128,
+            -30.283633164527004,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 3.758469049856343,
+          "skin_to_site_mm": 5.736544312675196
+        },
+        {
+          "bend": 0.8028514559173915,
+          "gap": -1.3699319200824025,
+          "near": [
+            -25.073114973468886,
+            -30.428277973489784,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 3.873108905149623,
+          "skin_to_site_mm": 5.921678299624321
+        },
+        {
+          "bend": 0.8203047484373349,
+          "gap": -1.323893705513699,
+          "near": [
+            -25.161059620285236,
+            -30.575588166415436,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.424209455571396,
+          "skin_to_site_mm": 6.099453737646034
+        },
+        {
+          "bend": 0.8377580409572781,
+          "gap": -1.2674623274644397,
+          "near": [
+            -25.25056872088883,
+            -30.725518871192172,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 6.276912135494737
+        },
+        {
+          "bend": 0.8552113334772214,
+          "gap": -1.2012313725618249,
+          "near": [
+            -25.341615009940526,
+            -30.878024417474904,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 6.457822704928615
+        },
+        {
+          "bend": 0.8726646259971648,
+          "gap": -1.1258216180924459,
+          "near": [
+            -25.43417075385869,
+            -31.033058350596875,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 6.641324467911851
+        },
+        {
+          "bend": 0.890117918517108,
+          "gap": -1.041869237451091,
+          "near": [
+            -25.52820775926712,
+            -31.19057344572021,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 6.822892127403001
+        },
+        {
+          "bend": 0.9075712110370514,
+          "gap": -0.9500151269216559,
+          "near": [
+            -25.623697381583007,
+            -31.350521722221053,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 6.996874411595815
+        },
+        {
+          "bend": 0.9250245035569946,
+          "gap": -0.8508956185565646,
+          "near": [
+            -25.720610533742374,
+            -31.512854458304936,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 7.163178253439545
+        },
+        {
+          "bend": 0.9424777960769379,
+          "gap": -0.7451347080450059,
+          "near": [
+            -25.81891769506025,
+            -31.67752220584789,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 7.321752995172932
+        },
+        {
+          "bend": 0.9599310885968813,
+          "gap": -0.6333378122974755,
+          "near": [
+            -25.91858892022297,
+            -31.84447480545883,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 7.4725503333935075
+        },
+        {
+          "bend": 0.9773843811168246,
+          "gap": -0.5160869845084806,
+          "near": [
+            -26.01959384840982,
+            -32.013661401758625,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 7.615524333771242
+        },
+        {
+          "bend": 0.9948376736367678,
+          "gap": -0.393937455257813,
+          "near": [
+            -26.12190171254121,
+            -32.18503045887108,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 7.750631445040596
+        },
+        {
+          "bend": 1.0122909661567112,
+          "gap": -0.2867131316357474,
+          "near": [
+            -26.502367191758342,
+            -32.91791071208311,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 7.882581035820649
+        },
+        {
+          "bend": 1.0297442586766543,
+          "gap": -0.17607129101131314,
+          "near": [
+            -26.59594517955155,
+            -33.11471520917293,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 8.03045194947579
+        },
+        {
+          "bend": 1.0471975511965976,
+          "gap": -0.06233983745832017,
+          "near": [
+            -26.69053138863488,
+            -33.31364010325606,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 8.1953644274248
+        },
+        {
+          "bend": 1.064650843716541,
+          "gap": 0.054081230549337,
+          "near": [
+            -26.786097007132774,
+            -33.51462479988276,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 8.37627058537609
+        },
+        {
+          "bend": 1.0821041362364843,
+          "gap": 0.172817250547328,
+          "near": [
+            -26.88261292483206,
+            -33.71760807716743,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 8.57211163071037
+        },
+        {
+          "bend": 1.0995574287564276,
+          "gap": 0.2935184894627989,
+          "near": [
+            -26.980049742049246,
+            -33.92252810443747,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 8.781837629612973
+        },
+        {
+          "bend": 1.117010721276371,
+          "gap": 0.4158594752668625,
+          "near": [
+            -27.078377778585907,
+            -34.129322461067474,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 9.004423358224287
+        },
+        {
+          "bend": 1.1344640137963142,
+          "gap": 0.5395381391736604,
+          "near": [
+            -27.1775670827696,
+            -34.337928155493145,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 9.238880359463689
+        },
+        {
+          "bend": 1.1519173063162575,
+          "gap": 0.6642748285233058,
+          "near": [
+            -27.277587440577392,
+            -34.54828164439916,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 9.484265545365558
+        },
+        {
+          "bend": 1.1693705988362006,
+          "gap": 0.765952791423965,
+          "near": [
+            -27.713372830667776,
+            -35.610367278697844,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 9.739686808184192
+        },
+        {
+          "bend": 1.1868238913561442,
+          "gap": 0.8602977230778226,
+          "near": [
+            -27.813392734434192,
+            -35.88481749009186,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 10.00430615096742
+        },
+        {
+          "bend": 1.2042771838760873,
+          "gap": 0.9530145615689039,
+          "near": [
+            -27.91174301529195,
+            -36.154686329749104,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 10.277340841314873
+        },
+        {
+          "bend": 1.2217304763960306,
+          "gap": 1.0441846394942331,
+          "near": [
+            -28.00849830736739,
+            -36.420178590425614,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 10.558063050575518
+        },
+        {
+          "bend": 1.239183768915974,
+          "gap": 1.1338856865083944,
+          "near": [
+            -28.10373030857832,
+            -36.68149100805055,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 10.845798380967462
+        },
+        {
+          "bend": 1.2566370614359172,
+          "gap": 1.2221920616171946,
+          "near": [
+            -28.197507918913857,
+            -36.93881264115989,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 11.139923616821488
+        },
+        {
+          "bend": 1.2740903539558606,
+          "gap": 1.309174970881383,
+          "near": [
+            -28.289897373917274,
+            -37.1923252371676,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 11.439863971136754
+        },
+        {
+          "bend": 1.2915436464758039,
+          "gap": 1.374255228809517,
+          "near": [
+            -28.609985691844788,
+            -38.24646595324651,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 11.745090039437864
+        },
+        {
+          "bend": 1.3089969389957472,
+          "gap": 1.4344422974008229,
+          "near": [
+            -28.675753312184334,
+            -38.49864901279149,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 12.055114621716953
+        },
+        {
+          "bend": 1.3264502315156903,
+          "gap": 1.4938529406774688,
+          "near": [
+            -28.740739383171118,
+            -38.747835255575446,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 12.369489530635953
+        },
+        {
+          "bend": 1.3439035240356338,
+          "gap": 1.5525319090607397,
+          "near": [
+            -28.804989667704124,
+            -38.994200157430114,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 12.687802469793453
+        },
+        {
+          "bend": 1.361356816555577,
+          "gap": 1.6105222995365445,
+          "near": [
+            -28.868548294191726,
+            -39.23791292680459,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 13.009674038861355
+        },
+        {
+          "bend": 1.3788101090755203,
+          "gap": 1.6678656782866614,
+          "near": [
+            -28.931457868728724,
+            -39.47913693490318,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 13.334754901688225
+        },
+        {
+          "bend": 1.3962634015954636,
+          "gap": 1.72460219609426,
+          "near": [
+            -28.993759580964085,
+            -39.71803012163076,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 13.66272313794691
+        },
+        {
+          "bend": 1.413716694115407,
+          "gap": 1.7801975337974199,
+          "near": [
+            -29.2250609762758,
+            -40.76108009912586,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 13.993281787548314
+        },
+        {
+          "bend": 1.43116998663535,
+          "gap": 1.8134357889146742,
+          "near": [
+            -29.263847140762863,
+            -41.00029064338912,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 14.326156588954005
+        },
+        {
+          "bend": 1.4486232791552935,
+          "gap": 1.8463644831643862,
+          "near": [
+            -29.30241403002672,
+            -41.23814882538143,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 14.661093906945437
+        },
+        {
+          "bend": 1.4660765716752369,
+          "gap": 1.8790054485394165,
+          "near": [
+            -29.340786078612357,
+            -41.474805343190155,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 14.997858841730709
+        },
+        {
+          "bend": 1.4835298641951802,
+          "gap": 1.9113799563128104,
+          "near": [
+            -29.37898725678708,
+            -41.71040803150754,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 15.334669774955385
+        },
+        {
+          "bend": 1.5009831567151233,
+          "gap": 1.9435087714307464,
+          "near": [
+            -29.417041129037404,
+            -41.94510222240542,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 15.66609409435231
+        },
+        {
+          "bend": 1.5184364492350666,
+          "gap": 1.9754122046901372,
+          "near": [
+            -29.454970910627473,
+            -42.17903109415484,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 15.991598963226503
+        },
+        {
+          "bend": 1.53588974175501,
+          "gap": 2.007110162974735,
+          "near": [
+            -29.492799522498355,
+            -42.41233600981296,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 16.31108522964167
+        },
+        {
+          "bend": 1.5533430342749535,
+          "gap": 2.0386221978090866,
+          "near": [
+            -29.53054964477458,
+            -42.645156847220356,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 16.62445557498613
+        },
+        {
+          "bend": 1.5707963267948966,
+          "gap": 2.05442422698588,
+          "near": [
+            -29.647006084211508,
+            -43.709094238970955,
+            7.6
+          ],
+          "blocked": true,
+          "travel": 6.82123149884019,
+          "skin_to_site_mm": 16.931614543616984
+        }
+      ]
+    }
+  }
+}

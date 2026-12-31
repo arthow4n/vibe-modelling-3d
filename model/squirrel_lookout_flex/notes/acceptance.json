@@ -10,7 +10,7 @@
       "variant": "flex",
       "model": "squirrel_lookout_flex",
       "owner": "squirrel_lookout_flex",
-      "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+      "inputs": "05658ef3c26459d3364f8868901caf16eaf4c746c8e7a9cbbd7b1f805f163502"
     },
     "focused": false,
     "directives": [],
@@ -365,7 +365,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+          "inputs": "05658ef3c26459d3364f8868901caf16eaf4c746c8e7a9cbbd7b1f805f163502"
         }
       },
       {
@@ -383,7 +383,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+          "inputs": "05658ef3c26459d3364f8868901caf16eaf4c746c8e7a9cbbd7b1f805f163502"
         }
       },
       {
@@ -401,7 +401,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+          "inputs": "05658ef3c26459d3364f8868901caf16eaf4c746c8e7a9cbbd7b1f805f163502"
         }
       },
       {
@@ -419,7 +419,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+          "inputs": "05658ef3c26459d3364f8868901caf16eaf4c746c8e7a9cbbd7b1f805f163502"
         }
       },
       {
@@ -437,7 +437,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+          "inputs": "05658ef3c26459d3364f8868901caf16eaf4c746c8e7a9cbbd7b1f805f163502"
         },
         "observations": [
           {
@@ -581,7 +581,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+          "inputs": "05658ef3c26459d3364f8868901caf16eaf4c746c8e7a9cbbd7b1f805f163502"
         }
       },
       {
@@ -599,7 +599,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+          "inputs": "05658ef3c26459d3364f8868901caf16eaf4c746c8e7a9cbbd7b1f805f163502"
         }
       },
       {
@@ -617,7 +617,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+          "inputs": "05658ef3c26459d3364f8868901caf16eaf4c746c8e7a9cbbd7b1f805f163502"
         }
       },
       {
@@ -635,7 +635,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+          "inputs": "05658ef3c26459d3364f8868901caf16eaf4c746c8e7a9cbbd7b1f805f163502"
         }
       },
       {
@@ -653,7 +653,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+          "inputs": "05658ef3c26459d3364f8868901caf16eaf4c746c8e7a9cbbd7b1f805f163502"
         },
         "observations": [
           {
@@ -709,7 +709,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+          "inputs": "05658ef3c26459d3364f8868901caf16eaf4c746c8e7a9cbbd7b1f805f163502"
         }
       }
     ],

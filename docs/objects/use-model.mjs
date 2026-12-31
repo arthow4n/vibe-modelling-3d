@@ -10,6 +10,10 @@ export async function readModel(id) {
 
 export async function loadModel(id,read=readModel) {
   switch(id){
+    case 'pixel-key':{
+      const [{keyStudy},data,old]=await Promise.all([import('./pixel-key.mjs'),read(id),read('pixel-arc')])
+      return keyStudy(data,old)
+    }
     case 'pixel-roll':{
       const [{roll},data,old]=await Promise.all([import('./pixel-roll.mjs'),read(id),read('pixel-arc')])
       return roll(data,old)
