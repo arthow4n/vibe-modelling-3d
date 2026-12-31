@@ -1,0 +1,140 @@
+{
+  "grooves": [
+    {
+      "xy_mm": [
+        42.75,
+        27.1
+      ],
+      "extra_guard_mm": 5.2347,
+      "to_key_mm": 8.0366,
+      "edge_mm": 1.3664,
+      "brim_gap_mm": 4.7953,
+      "first_coverage_mm": 0.8
+    },
+    {
+      "xy_mm": [
+        47.95,
+        30.75
+      ],
+      "extra_guard_mm": 1.8887,
+      "to_key_mm": 9.3268,
+      "edge_mm": 1.4945,
+      "brim_gap_mm": 3.3416,
+      "first_coverage_mm": 0.8
+    },
+    {
+      "xy_mm": [
+        51.45,
+        33.65
+      ],
+      "extra_guard_mm": 3.0974,
+      "to_key_mm": 13.1101,
+      "edge_mm": 1.0676,
+      "brim_gap_mm": 1.1926,
+      "first_coverage_mm": 0.6
+    },
+    {
+      "xy_mm": [
+        36.5146,
+        50.4211
+      ],
+      "extra_guard_mm": 1.3355,
+      "to_key_mm": 22.5954,
+      "edge_mm": 1.5029,
+      "brim_gap_mm": -0.1367,
+      "first_coverage_mm": 0.8
+    },
+    {
+      "xy_mm": [
+        39.1504,
+        54.5902
+      ],
+      "extra_guard_mm": 1.4205,
+      "to_key_mm": 27.3678,
+      "edge_mm": 1.4167,
+      "brim_gap_mm": 0.2299,
+      "first_coverage_mm": 0.8
+    },
+    {
+      "xy_mm": [
+        20.6858,
+        68.5524
+      ],
+      "extra_guard_mm": 2.0011,
+      "to_key_mm": 39.8815,
+      "edge_mm": 1.5086,
+      "brim_gap_mm": -0.1933,
+      "first_coverage_mm": 0.8
+    },
+    {
+      "xy_mm": [
+        25.0681,
+        70.7056
+      ],
+      "extra_guard_mm": 1.3116,
+      "to_key_mm": 42.2319,
+      "edge_mm": 1.5069,
+      "brim_gap_mm": -0.2009,
+      "first_coverage_mm": 0.8
+    },
+    {
+      "xy_mm": [
+        8.6685,
+        88.023
+      ],
+      "extra_guard_mm": 2.1501,
+      "to_key_mm": 61.0823,
+      "edge_mm": 1.3734,
+      "brim_gap_mm": 0.2083,
+      "first_coverage_mm": 0.8
+    },
+    {
+      "xy_mm": [
+        11.5659,
+        90.2435
+      ],
+      "extra_guard_mm": 3.0965,
+      "to_key_mm": 62.8782,
+      "edge_mm": 1.167,
+      "brim_gap_mm": 0.1265,
+      "first_coverage_mm": 0.8
+    }
+  ],
+  "webs": {
+    "ledge": {
+      "x_mm": [
+        23.4,
+        27.5
+      ],
+      "width_mm": 3.2,
+      "z_mm": [
+        13.9,
+        15.65
+      ],
+      "section_mm2": 5.6
+    },
+    "shank": {
+      "x_mm": [
+        26.3,
+        37.0
+      ],
+      "width_mm": 3.56,
+      "z_mm": [
+        15.1,
+        21.5
+      ],
+      "section_mm2": 22.784
+    }
+  },
+  "interface_samples": 3349,
+  "nearest_interface_edge_mm": [
+    -0.2227,
+    0.0042,
+    0.0278,
+    0.157
+  ],
+  "worst_xy_mm": [
+    24.34,
+    13.3539
+  ]
+}

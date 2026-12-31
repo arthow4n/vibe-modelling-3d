@@ -27,6 +27,10 @@ export async function loadModel(id,read=readModel) {
       const [{flickReview},data]=await Promise.all([import('./flick.mjs'),read(id)])
       return flickReview(data)
     }
+    case 'lookout-flex':{
+      const [{flexReview},tail,body]=await Promise.all([import('./lookout-flex.mjs'),read(id),read('lookout')])
+      return flexReview(tail,body)
+    }
     case 'lookout':{
       const [{lookoutReview},data]=await Promise.all([import('./lookout.mjs'),read(id)])
       return lookoutReview(data)

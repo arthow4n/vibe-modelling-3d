@@ -1,0 +1,139 @@
+{
+  "Key": {
+    "acquire": 11,
+    "release": 45,
+    "poses": 121,
+    "moves": 72,
+    "maxGap": 0.22133592082902423,
+    "slip": 0.004686575096228413,
+    "maxOpposition": -0.9628001796723142,
+    "actor": "Pinch",
+    "side": "r",
+    "object": "Stem",
+    "digits": [
+      "thumb",
+      "index"
+    ],
+    "followers": {
+      "Lower": 72,
+      "Middle": 72,
+      "Tip": 72
+    },
+    "refinement": {
+      "extra": 64,
+      "maxSurfaceStep": 4.3619934016588635
+    },
+    "support": {
+      "actor": "Brace",
+      "side": "l",
+      "object": "Body",
+      "digits": [
+        "thumb",
+        "index"
+      ],
+      "maxGap": 0.145666772291287,
+      "maxOpposition": -0.8398500226170043,
+      "maxSlip": 0,
+      "travelError": 0.001
+    },
+    "self": 0.592935091664387,
+    "other": 24.405229946545532,
+    "clearance": 0.12516038447382272,
+    "native": {
+      "poses": 242,
+      "bodyGap": 0.29999999608897043,
+      "degrees": 1.197993133217846,
+      "mm": 3.7965303019787653,
+      "coordination": {
+        "l": {
+          "peak": 6.328382839319123,
+          "at": 0,
+          "flagged": 0
+        },
+        "r": {
+          "peak": 4.910387377353391,
+          "at": 11,
+          "flagged": 0
+        }
+      },
+      "loadedWrist": [
+        {
+          "acquire": 11,
+          "release": 45,
+          "first": [
+            76.84,
+            1.64,
+            5.6
+          ],
+          "last": [
+            76.84,
+            1.64,
+            5.6
+          ],
+          "peak": [
+            89.14,
+            -9.13,
+            22.53
+          ],
+          "at": [
+            21.5,
+            20,
+            28
+          ],
+          "nearest": {
+            "arm": {
+              "joint": "shoulder_elv",
+              "at": 11,
+              "stop": "low",
+              "degrees": 11.798
+            },
+            "wrist": {
+              "joint": "pro_sup",
+              "at": 21.5,
+              "stop": "high",
+              "degrees": 0.859
+            },
+            "thumb": {
+              "joint": "mp_flexion",
+              "at": 11,
+              "stop": "high",
+              "degrees": 2.292
+            },
+            "index": {
+              "joint": "mcp2_abduction",
+              "at": 11,
+              "stop": "high",
+              "degrees": 2.292
+            }
+          }
+        }
+      ],
+      "supportLimits": {
+        "arm": {
+          "joint": "shoulder_elv",
+          "at": 0,
+          "stop": "low",
+          "degrees": 17.114
+        },
+        "wrist": {
+          "joint": "deviation",
+          "at": 0,
+          "stop": "low",
+          "degrees": 13.386
+        },
+        "thumb": {
+          "joint": "cmc_abduction",
+          "at": 0,
+          "stop": "high",
+          "degrees": 20.133
+        },
+        "index": {
+          "joint": "md2_flexion",
+          "at": 0,
+          "stop": "low",
+          "degrees": 1.604
+        }
+      }
+    }
+  }
+}
