@@ -14,7 +14,7 @@ from model.squirrel_lookout_flex.motion import DIR, DRAW, FIT, PIVOT_LINE, UNLOC
 STEPS = dict(degrees=4, mm=7, surface=5)
 
 
-def solve(height, delta):
+def solve(height, delta, crouch=False):
     arm = NativeArm()
     arm.bounds[4, 1] -= .015  # reserve room for cubic interpolation
     seed = json.loads((DIR.parent/'squirrel_flick/notes/hold.json').read_text())
@@ -31,6 +31,8 @@ def solve(height, delta):
     brace[19:23] += .275*(target-brace)[19:23]
     brace[16] += .03
     brace[20] -= .03
+    if crouch:
+        brace = np.array(seed['brace'])
     pivot = np.array(PIVOT_LINE)
     wrist = arm.model.body('lunate_r').id
     positions, bases = arm.pose(ref, 'r', q)
@@ -54,14 +56,16 @@ def solve(height, delta):
 
 
 if __name__ == '__main__':
-    for height in map(int, sys.argv[1:] or [260, 340]):
-        posture = solve(height, (10.6, 3.979, -1.1))
+    crouch = sys.argv[1:2] == ['flick-flex']
+    folder = DIR/'notes'/'flick' if crouch else DIR/'notes'
+    for height in map(int, sys.argv[2 if crouch else 1:] or [260, 340]):
+        posture = solve(height, (10.6, 3.979, -1.1), crouch)
         request = json.dumps(dict(posture=posture, step=STEPS),
                              default=lambda a: a.round(10).tolist())
-        result = subprocess.run(['node', str(DIR/'grip.mjs')], input=request,
+        result = subprocess.run(['node', str(DIR/'grip.mjs'), 'flick-flex' if crouch else 'lookout-flex'], input=request,
                                 text=True, stdout=subprocess.PIPE, check=True)
         record = json.loads(result.stdout)
         replay(record['limbs'], record['results'], STEPS)
         output = json.dumps(record['results'], indent=2)
-        (DIR/f'notes/hold-{height}.json').write_text(output+'\n')
+        (folder/f'hold-{height}.json').write_text(output+'\n')
         print(height, output)

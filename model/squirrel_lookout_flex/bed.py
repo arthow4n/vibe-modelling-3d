@@ -64,7 +64,8 @@ def plate(name):
     dx, dy = np.array([135, 135])-.5*(lo+hi)[:2]
     settings = source['effective_settings']
     tail = name == 'tail'
-    if (settings['enable_support'] == '1') != tail or not source['support_probe']['generated']:
+    trees = name in ('tail', 'flick_body')
+    if (settings['enable_support'] == '1') != trees or not source['support_probe']['generated']:
         raise ValueError(f'Check support use on {name}')
     paths, bridge, rings, aux, feed = [], [], [], [], {}
     for move, (words, label, grams) in zip(orca_linear_paths(code), feeds(code), strict=True):
@@ -84,7 +85,7 @@ def plate(name):
     total = sum(feed.values())+sum(aux)
     if abs(total-source['plate_estimates'][0]['filament_g']) > .15:
         raise ValueError(f'Check feed mass {total}')
-    auto = code if tail else run/'support_probe'/'plate_1.gcode'
+    auto = code if trees else run/'support_probe'/'plate_1.gcode'
     support = defaultdict(list)
     for x, y, u, v, z, w, role in orca_linear_paths(auto):
         if role.startswith('Support'):
@@ -99,6 +100,10 @@ def plate(name):
     else:
         if any(max(x for x, _, _ in points) > 0 for points in support.values()):
             raise ValueError('Check support near the body socket')
+    if name == 'flick_body':
+        if not support['Support interface'] or max(z for _, _, z in support['Support interface']) < 5.8:
+            raise ValueError('Check support under the crouching chest')
+    if name == 'body':
         old = DIR.parent/'squirrel_lookout'
         if report['stl_sha256'] != json.loads((old/'beds.json').read_text())['plates']['body']['stl_sha256']:
             raise ValueError('Changed body')

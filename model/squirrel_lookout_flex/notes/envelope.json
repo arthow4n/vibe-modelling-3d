@@ -43,8 +43,8 @@
     },
     "stem / tip": {
       "accepted": 81,
-      "least_bound_mm": 1.6976085243376726,
-      "sampled_mm": 14.656899102191304,
+      "least_bound_mm": 1.6999652029401897,
+      "sampled_mm": 14.660226272529925,
       "angles_deg": [
         29.75,
         82.5,

@@ -1,0 +1,84 @@
+{
+  "browser": "151.0.7922.173",
+  "phone": {
+    "width": 390,
+    "height": 844
+  },
+  "assembly": "reviews/squirrel-flick-flex-3e673411cd69.html",
+  "movies": {
+    "remove": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": "2.291667",
+      "nb_frames": "55",
+      "bytes": 535396
+    },
+    "whole": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 720,
+      "height": 1280,
+      "duration": "8.041667",
+      "nb_frames": "193",
+      "bytes": 1789659
+    },
+    "assembly": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": "5.583333",
+      "nb_frames": "134",
+      "bytes": 1351851
+    }
+  },
+  "feedback": {
+    "use": {
+      "notes": 2,
+      "characters": 12137,
+      "hash": 354
+    },
+    "seat": {
+      "notes": 2,
+      "characters": 12137,
+      "hash": 621
+    },
+    "build": {
+      "notes": 2,
+      "characters": 12137,
+      "hash": 450
+    }
+  },
+  "pairs": [
+    1070,
+    1071,
+    1072,
+    1073,
+    1074,
+    1075,
+    1076,
+    1077,
+    1078,
+    1079,
+    1080,
+    1081,
+    1082,
+    1083,
+    1084,
+    1085,
+    1086
+  ],
+  "passed": [
+    "use",
+    "build",
+    "video",
+    "tour"
+  ],
+  "entry": {
+    "model": "flick-flex",
+    "position": "Seated",
+    "at": "3"
+  }
+}

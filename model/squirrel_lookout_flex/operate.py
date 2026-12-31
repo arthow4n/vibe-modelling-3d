@@ -103,8 +103,8 @@ def obstruction(body, stem):
                 reduced_margin_through_3_deg_mm=round(band, 5), release_witness_mm=round(release, 5))
 
 
-def root():
-    body, = components('body')
+def root(name='body'):
+    body, = components(name)
     parts = components('tail')
     stem = parts[0]
     gate = obstruction(body, installed(stem))

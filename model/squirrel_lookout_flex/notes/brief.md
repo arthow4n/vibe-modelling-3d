@@ -20,6 +20,41 @@ would put the retention decision on layer strength and repeated flex.
 Lookout already has two flat-sided, opposed pivots. A new mating
 part achieves the change in one job on the existing body.
 
+## Shorter tongue
+
+![Earlier and shorter stems at the same angle and scale](../../../docs/images/flick-flex/shorter.webp)
+
+Left is the previous Lookout Flex. On the right the lower lobe reaches
+4.86 mm further into the gap, shortening the exposed load path. The
+first rotating centre stays at X = 47, Z = 45.3 mm. The three followers,
+stops, pivot eye, ledges and print orientation are unchanged.
+
+[Reopened STEP sections](measure.json) at Z = 17.9 mm use the first
+point of the broad stem just beyond the tongue face at Y = −1.9001 mm.
+Subtract the adjacent cheek at Y = −2.2 mm. This projected span is
+different from running clearance. The earlier brush comes from
+[576288ca](https://github.com/arthow4n/vibe-modelling-3d/commit/576288ca).
+The Flick Flex baseline places that brush on the newly adapted body.
+
+| Body | Earlier | Shortened | Reduction |
+| --- | ---: | ---: | ---: |
+| Lookout | 7.83 mm | 2.97 mm | 62% |
+| Flick Flex | 7.20 mm | 2.34 mm | 67% |
+
+A 2.17 mm span on Lookout failed the support test at 0.560 mm against
+a 0.20 mm limit. A steeper transition lost the stem during the union.
+The current taper keeps the broad stem away from the support interface
+on the bed side. The [union check](../brush.py) rejects missing stock.
+
+![Lookout Flex and Flick Flex at the same scale](../../../docs/images/flick-flex/bodies.webp)
+
+The [crouching body](../crouch.py) uses the original
+[Flick sculpt](../../squirrel_flick/animal.py) from fae1b656 before
+the rear pocket is cut. It keeps both elbows, the staggered paws,
+turned head, chest, back and thighs. Lookout’s twin journals and
+seat replace the old pocket at the same world coordinates as Lookout.
+Both bodies must pass the same checks with one tail file.
+
 ## Shape and movement
 
 ![Lookout, Flick, then Lookout Flex, at the same scale](../../../docs/images/lookout-flex/comparison.webp)
@@ -29,13 +64,18 @@ the back and the bottom of the folded brush in a side projection.
 These [display measurements](sweep.json) show the visual change.
 Physical spacing is checked separately on the moving solids.
 
-| Station X in mm | Lookout | Flick | Lookout Flex |
-| --- | ---: | ---: | ---: |
-| −12.03 | 10.22 | 8.92 | 15.95 |
-| 0.03 | 5.41 | 6.00 | 9.20 |
-| 8.03 | 2.64 | 5.89 | 8.66 |
+| Station X in mm | Lookout | Flick | Lookout Flex | Flick Flex |
+| --- | ---: | ---: | ---: | ---: |
+| −12.03 | 10.22 | 8.92 | 15.95 | 11.07 |
+| 0.03 | 5.41 | 6.00 | 9.20 | 3.46 |
+| 8.03 | 2.64 | 5.89 | 8.66 | 3.52 |
 
-The body uses the original Lookout build. The first bearing moved
+Lookout Flex retains the larger gap at all three stations. The higher
+back on Flick Flex leaves less daylight at the last two than on the
+original Flick. The same [independent bend checks](flick/envelope.json)
+apply to the crouch. No changes were made to flatten that back.
+
+Lookout Flex uses the original Lookout build. The first bearing moved
 11 mm back and 3.2 mm down from Flick. Growing the narrow stem out
 behind the foot brings the moving brush away from the back and keeps
 its weight on the seating side of the pin even in a tight curl.
@@ -72,8 +112,9 @@ Flick’s raised hook with the new joint, including a non-straight exit.
 Check the intentional movement, a folded-tip mistake, a side miss,
 a wider opening and smaller pivots.
 
-The print comparison requires the one-solid body bed with supports
-off and the four-solid tail bed with automatic trees on, both at
+The print comparison requires the original one-solid Lookout body with
+supports off, the crouching body with automatic trees and the
+four-solid tail bed with critical trees, all at
 0.20 mm layers in PETG. Keep the real first-layer brim, plate orientation,
 full material distribution, stops and slot. The [smallest useful trial](../README.md#try-the-full-load)
 pairs the new brush with an already printed Lookout body.

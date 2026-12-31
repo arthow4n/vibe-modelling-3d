@@ -53,7 +53,12 @@ def bed_case(key, plate):
         and profile['sparse_infill_pattern'] == 'adaptivecubic'
         and report['placement'] == 'center' and report['temperatures']['q2c_starts'][0]['verified']
         and report['support_probe']['generated'] and report['notice_count'] == 0
-        and (not setup['trees'] or (plate['critical_regions_only'] and profile['support_type'] == 'tree(auto)'
+        and setup['trees'] == (key in ('tail', 'flick_body'))
+        and (not setup['trees'] or profile['support_type'] == 'tree(auto)')
+        and (key != 'flick_body' or (
+             plate['support_bounds_mm']['Support interface'][1][2] >= 5.8
+             and max(b[1][0] for b in plate['support_bounds_mm'].values()) < 0))
+        and (key != 'tail' or (plate['critical_regions_only']
              and plate['support_bounds_mm']['Support interface'][1][2] == 8.4
              and plate['support_bounds_mm']['Support'][1][1] < 29.))
         and min(p['least_build_margin_mm'] for p in build.values()) > 0
@@ -71,14 +76,16 @@ def make_plan(variant):
         return tested_inputs(candidate['inputs']) == candidate['tested_sha256']
 
     @cache
-    def note(name):
+    def read_case(name, body):
+        if body == 'flick_body' and name not in ('pins', 'relief', 'flick'):
+            return read(ROOT/'notes/flick'/(name+'.json'))
         return read(ROOT/'notes'/(name+'.json'))
 
     @cache
-    def gravity():
+    def gravity(body):
         # A fresh load case, including actual normals on the two STEP solids.
         from model.squirrel_lookout_flex.load import load
-        return load(note('beds'))
+        return load(read_case('beds', body))
 
     def check(family, key, report, summary, test):
         target = (('squirrel.'+family, key),)
@@ -90,7 +97,11 @@ def make_plan(variant):
                 yield Evidence(key, target, Status.INCONCLUSIVE, 'Inputs changed. Repeat affected measurements.',
                                reference, plan.scope)
                 return
-            valid, rows = test()
+            valid, rows = True, []
+            for body in ('body', 'flick_body'):
+                passed, results = test(body, lambda name: read_case(name, body))
+                valid = valid and passed
+                rows.extend(dict(r, body=body) for r in results)
             observed = [row['fixture'] for row in rows]
             valid = valid and all(case in observed for case in required)
             valid = valid and all(row['status'] == Status.PASS for row in rows)
@@ -98,31 +109,44 @@ def make_plan(variant):
 
         return Check(key, target, run)
 
-    def original():
+    def original(body, note):
+        span = read(ROOT/'notes/measure.json')[body]
+        stance = 'lookout-flex' if body == 'body' else 'flick-flex'
+        if note('sweep')['stance'] != stance:
+            return False, ()
+        if not 0 < span['after_mm'] < .5*span['before_mm']:
+            return False, ()
+        gaps = {(r['id'], r['x_mm']): r['gap_mm'] for r in note('sweep')['backGap']}
+        if body == 'flick_body':
+            shape = note('beds')['body']
+            return (all(gaps[stance, x] > 0 for x in (-12.03, .03, 8.03))
+                    and shape['name'] == body and shape['stl_sha256'] != read_case('beds', 'body')['body']['stl_sha256']
+                    and note('beds')['tail'] == read_case('beds', 'body')['tail']
+                    and note('root')['gate'] == read_case('root', 'body')['gate']
+                    and note('installation')['review_sha256'] != read_case('installation', 'body')['review_sha256']), ()
         old = ROOT.parent/'squirrel_lookout'
         shared = read(old/'beds.json')['plates']['body']['stl_sha256']
         def shape(path):
             return path.read_bytes().split(b'DATA;', 1)[1]
-        gaps = {(r['id'], r['x_mm']): r['gap_mm'] for r in note('sweep')['backGap']}
         return (shared == note('beds')['body']['stl_sha256']
                 and shape(ROOT/'body.step') == shape(old/'body.step')
                 and all(gaps['lookout-flex', x] > gaps['flick', x] > 0
                         for x in (-12.03, .03, 8.03))), ()
 
-    def stance():
-        bounds = gravity()['continuous_bounds']
+    def stance(body, note):
+        bounds = gravity(body)['continuous_bounds']
         return (len(bounds) == 4 and {r['tail_mass_factor'] for r in bounds} == {1., 1.05}
                 and min(r['paw_margin_mm'] for r in bounds) > 0), ()
 
-    def film():
+    def film(body, note):
         source = read(REPO/'docs/objects/flick.json')
         model = read(REPO/'docs/objects/lookout-flex.json')
         frames = [n for n, _ in model['poses']]
         return (all(model[k] == source[k] for k in ('poses', 'print', 'travel', 'rest', 'pitch'))
                 and frames == note('playback')['pairs'] == list(range(1070, 1087))
-                and all(gravity()['cases'][str(n)]['bends_deg'] == tuple(b) for n, b in model['poses'])), ()
+                and all(gravity(body)['cases'][str(n)]['bends_deg'] == tuple(b) for n, b in model['poses'])), ()
 
-    def captive():
+    def captive(body, note):
         pins, envelope, sweep = map(note, ('pins', 'envelope', 'sweep'))
         return (len(pins) == 3 and all(
             pins[name]['stops_deg'] == [0., stop] and pins[name]['gap_on_bed_mm'] >= .3
@@ -133,8 +157,8 @@ def make_plan(variant):
             and sweep['frames'] >= 1086 and sweep['maxPlaneOffset'] < .02
             and len(sweep['blocked']) == 7 and min(sweep['blocked'].values()) > 0), ()
 
-    def load():
-        full = gravity()
+    def load(body, note):
+        full = gravity(body)
         rows = []
         for id in ('1076', '1078', 'upright_stress', 'all_stops'):
             r = full['cases'][id]
@@ -146,19 +170,19 @@ def make_plan(variant):
                              weight_N=full['weight_N'], **r))
         return json.loads(json.dumps(full)) == note('load') and len(full['cases']) == 20, rows
 
-    def escape():
+    def escape(body, note):
         old, latch = note('flick'), note('root')
         gate = latch['gate']
         case = old['loads']['upright_stress']
         return (old['max_pitch_draw_interference_mm3'] == 0 and old['straight_2mm_interference_mm3'] > 0
                 and old['other_links_box_margin_mm'] > 0 and case['height_change_mm'] < 0
-                and case['angles_deg'] == list(gravity()['cases']['upright_stress']['bends_deg'])
+                and case['angles_deg'] == list(gravity(body)['cases']['upright_stress']['bends_deg'])
                 and min(latch['blocked_mm3'][k] for k in ('reverse_1_deg', 'flick_pitch', 'lift_like_flick',
                                                           'pull_back', 'draw_without_rock')) > 0
                 and gate['reduced_margin_through_3_deg_mm'] > 0
                 and gate['planar_margin_through_5p5_deg_mm'] > 0 > gate['release_witness_mm']), ()
 
-    def path():
+    def path(body, note):
         build, root = note('installation'), note('root')
         poses = build['draw_mm_turn_deg_overlap_mm3']
         return (build['separated_start'] and len(poses) == 23 and poses[15] == [0, 21, 0]
@@ -167,10 +191,13 @@ def make_plan(variant):
                 and root['extracted_gap_mm'] >= 8 and note('sweep')['removalSamples'] >= 301
                 and min(root['blocked_mm3'][k] for k in ('off_centre', 'folded_tip')) > 0), ()
 
-    def playback():
+    def playback(body, note):
         app, build = note('playback'), note('installation')
         hands = [note('hold-'+h)['Key'] for h in ('260', '340')]
-        return (digest(REPO/'docs'/app['assembly']) == build['review_sha256']
+        return (app['assembly'].startswith('reviews/squirrel-'+('lookout' if body == 'body' else 'flick')+'-flex-')
+                and digest(REPO/'docs'/app['assembly']) == build['review_sha256']
+                and app['entry']['model'] == ('lookout-flex' if body == 'body' else 'flick-flex')
+                and app['entry']['position'] == 'Seated' and app['entry']['at'] == '3'
                 and app['phone']['width'] <= 390 and app['passed'] == ['use', 'build', 'video', 'tour']
                 and all(app['movies'][k]['codec_name'] == 'h264' for k in ('whole', 'remove', 'assembly'))
                 and all(app['feedback'][k]['notes'] == 2 for k in ('use', 'seat', 'build'))
@@ -179,19 +206,19 @@ def make_plan(variant):
                         and not any(side['flagged'] for side in r['native']['coordination'].values())
                         for r in hands)), ()
 
-    def relief():
+    def relief(body, note):
         data = note('relief')
         return (len(data['grooves']) == 9 and all(
             min(c['to_key_mm'], c['extra_guard_mm'], c['edge_mm']) > 0 and .4 <= c['first_coverage_mm'] < 1.
             for c in data['grooves']) and data['webs']['ledge']['section_mm2'] >= 5.6
             and data['webs']['shank']['section_mm2'] >= 22), ()
 
-    def beds():
+    def beds(body, note):
         support = note('relief')
         return (support['interface_samples'] > 0 and max(support['nearest_interface_edge_mm']) < .2,
-                [bed_case(k, note('beds')[k]) for k in ('body', 'tail')])
+                [bed_case(k, note('beds')['tail' if k == 'tail' else 'body']) for k in (body, 'tail')])
 
-    def passage():
+    def passage(body, note):
         rings, bands, seat = note('beds')['tail']['radial_gaps_mm'], note('bands'), note('seat')
         return (len(rings) == 3 and min(r[t][0] for r in rings for t in ('same', 'adjoining')) > .2
                 and bands['section_count'] == 57 and all(
@@ -202,7 +229,7 @@ def make_plan(variant):
                 and seat[0]['friction_case'] == 'possible' and seat[0]['assumed_friction'] == .03), ()
 
     return replace(plan, checks=(
-        check('lookout', 'original', 'sweep', 'Lookout body identity and projected gaps at three stations', original),
+        check('lookout', 'original', 'sweep', 'Both exposed spans, Lookout identity, back gaps and common tail', original),
         check('lookout', 'stance', 'load', 'Independent joint bounds and 5% heavier brush over the paws', stance),
         check('motion', 'film', 'playback', 'Flick poses, measured frames and matching CAD playback', film),
         check('motion', 'captive', 'pins', 'Printed spacing, both stops, axial pulls and other pairs', captive),

@@ -7,8 +7,8 @@
       ],
       "extra_guard_mm": 5.2347,
       "to_key_mm": 8.0366,
-      "edge_mm": 1.3664,
-      "brim_gap_mm": 4.7953,
+      "edge_mm": 1.3666,
+      "brim_gap_mm": 4.7926,
       "first_coverage_mm": 0.8
     },
     {
@@ -18,8 +18,8 @@
       ],
       "extra_guard_mm": 1.8887,
       "to_key_mm": 9.3268,
-      "edge_mm": 1.4945,
-      "brim_gap_mm": 3.3416,
+      "edge_mm": 1.4941,
+      "brim_gap_mm": 3.3417,
       "first_coverage_mm": 0.8
     },
     {
@@ -29,8 +29,8 @@
       ],
       "extra_guard_mm": 3.0974,
       "to_key_mm": 13.1101,
-      "edge_mm": 1.0676,
-      "brim_gap_mm": 1.1926,
+      "edge_mm": 1.0682,
+      "brim_gap_mm": 1.1937,
       "first_coverage_mm": 0.6
     },
     {
@@ -40,8 +40,8 @@
       ],
       "extra_guard_mm": 1.3355,
       "to_key_mm": 22.5954,
-      "edge_mm": 1.5029,
-      "brim_gap_mm": -0.1367,
+      "edge_mm": 1.5026,
+      "brim_gap_mm": -0.1371,
       "first_coverage_mm": 0.8
     },
     {
@@ -51,8 +51,8 @@
       ],
       "extra_guard_mm": 1.4205,
       "to_key_mm": 27.3678,
-      "edge_mm": 1.4167,
-      "brim_gap_mm": 0.2299,
+      "edge_mm": 1.4164,
+      "brim_gap_mm": 0.2295,
       "first_coverage_mm": 0.8
     },
     {
@@ -62,8 +62,8 @@
       ],
       "extra_guard_mm": 2.0011,
       "to_key_mm": 39.8815,
-      "edge_mm": 1.5086,
-      "brim_gap_mm": -0.1933,
+      "edge_mm": 1.5085,
+      "brim_gap_mm": -0.1928,
       "first_coverage_mm": 0.8
     },
     {
@@ -73,7 +73,7 @@
       ],
       "extra_guard_mm": 1.3116,
       "to_key_mm": 42.2319,
-      "edge_mm": 1.5069,
+      "edge_mm": 1.5072,
       "brim_gap_mm": -0.2009,
       "first_coverage_mm": 0.8
     },
@@ -84,8 +84,8 @@
       ],
       "extra_guard_mm": 2.1501,
       "to_key_mm": 61.0823,
-      "edge_mm": 1.3734,
-      "brim_gap_mm": 0.2083,
+      "edge_mm": 1.3737,
+      "brim_gap_mm": 0.2079,
       "first_coverage_mm": 0.8
     },
     {
@@ -95,8 +95,8 @@
       ],
       "extra_guard_mm": 3.0965,
       "to_key_mm": 62.8782,
-      "edge_mm": 1.167,
-      "brim_gap_mm": 0.1265,
+      "edge_mm": 1.1673,
+      "brim_gap_mm": 0.1272,
       "first_coverage_mm": 0.8
     }
   ],
@@ -126,15 +126,15 @@
       "section_mm2": 22.784
     }
   },
-  "interface_samples": 3349,
+  "interface_samples": 3370,
   "nearest_interface_edge_mm": [
-    -0.2227,
-    0.0042,
-    0.0278,
-    0.157
+    -0.2254,
+    0.004,
+    0.0264,
+    0.1623
   ],
   "worst_xy_mm": [
-    24.34,
-    13.3539
+    24.2639,
+    13.3746
   ]
 }

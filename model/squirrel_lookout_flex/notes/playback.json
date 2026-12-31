@@ -4,7 +4,7 @@
     "width": 390,
     "height": 844
   },
-  "assembly": "reviews/squirrel-lookout-flex-317f463a6674.html",
+  "assembly": "reviews/squirrel-lookout-flex-378b0afe32f4.html",
   "movies": {
     "remove": {
       "codec_name": "h264",
@@ -13,7 +13,7 @@
       "height": 720,
       "duration": "2.291667",
       "nb_frames": "55",
-      "bytes": 512543
+      "bytes": 513630
     },
     "whole": {
       "codec_name": "h264",
@@ -22,7 +22,7 @@
       "height": 1280,
       "duration": "8.041667",
       "nb_frames": "193",
-      "bytes": 1725168
+      "bytes": 1736346
     },
     "assembly": {
       "codec_name": "h264",
@@ -31,19 +31,19 @@
       "height": 720,
       "duration": "5.583333",
       "nb_frames": "134",
-      "bytes": 1363289
+      "bytes": 1369817
     }
   },
   "feedback": {
     "use": {
       "notes": 2,
       "characters": 12137,
-      "hash": 336
+      "hash": 357
     },
     "seat": {
       "notes": 2,
       "characters": 12137,
-      "hash": 620
+      "hash": 621
     },
     "build": {
       "notes": 2,
@@ -75,5 +75,10 @@
     "build",
     "video",
     "tour"
-  ]
+  ],
+  "entry": {
+    "model": "lookout-flex",
+    "position": "Seated",
+    "at": "3"
+  }
 }

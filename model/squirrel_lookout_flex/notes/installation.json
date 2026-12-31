@@ -1,6 +1,6 @@
 {
-  "revision": "317f463a6674",
-  "review_sha256": "2dfe06f65b1da0b39f7dd997689c6eda67f93086b7662a8a8780a56b55465a55",
+  "revision": "378b0afe32f4",
+  "review_sha256": "87d8f48eddc111f992cae2f6f609d2984a4ce9214996f669e1a3cddad56aa876",
   "guide_sha256": "1b90932aafb4e14ac11ac68f288abfe15913a33bb273aef8facc9e830425c51a",
   "versions": {
     "python": "3.14.11",

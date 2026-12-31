@@ -1,12 +1,13 @@
 {
+  "stance": "lookout-flex",
   "frames": 1086,
   "tests": 9194,
-  "seamWitnesses": 6024,
+  "seamWitnesses": 6017,
   "maxPlaneOffset": 0.0003580319321105918,
   "blocked": {
     "pull before rocking": 132,
-    "bearing 1 at -1": 80,
-    "bearing 1 at 35": 71,
+    "bearing 1 at -1": 82,
+    "bearing 1 at 35": 69,
     "bearing 2 at -1": 90,
     "bearing 2 at 89": 91,
     "bearing 3 at -1": 84,
@@ -63,6 +64,21 @@
       "id": "lookout-flex",
       "x_mm": 8.03,
       "gap_mm": 8.658
+    },
+    {
+      "id": "flick-flex",
+      "x_mm": -12.03,
+      "gap_mm": 11.07
+    },
+    {
+      "id": "flick-flex",
+      "x_mm": 0.03,
+      "gap_mm": 3.459
+    },
+    {
+      "id": "flick-flex",
+      "x_mm": 8.03,
+      "gap_mm": 3.518
     }
   ]
 }
