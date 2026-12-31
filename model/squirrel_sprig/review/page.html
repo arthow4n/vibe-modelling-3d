@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; font-src data:">
+<title>Sprig · A listening squirrel</title>
+<style>/*THEME*/</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="#listen"><svg width="29" height="32" viewBox="0 0 29 32" aria-hidden="true"><path fill="currentColor" d="M24 2C8 2 3 12 6 22c3-7 7-11 13-14C13 13 7 20 4 30l2 1 4-9C23 21 25 13 24 2Z"/></svg>Sprig</a>
+  <nav aria-label="Review"><a href="#listen">Sculpture</a><a href="#compare">Compare</a><a href="#evidence">Print check</a></nav>
+</header>
+<main class="wrap">
+<div class="intro"><span class="kicker">A listening squirrel</span><span class="flag">Study only · DENY · Do not print</span></div>
+<noscript>
+  <style>.hero,#compare,.byline,.links{display:none}</style>
+  <h1>Sprig, a listening squirrel</h1>
+  <img class="paths" src="@hero" alt="Listening squirrel with one paw lowered and a lifted tail">
+  <p>The tapered TPU tail slides into the hip at 34°. These three views show the intended movement. Turn on JavaScript to compare the nine sketches, move the tail and inspect assembly.</p>
+</noscript>
+<section class="hero" aria-label="Interactive sculpture">
+  <div class="workspace">
+    <div class="scene">
+      <span id="shade" hidden></span>
+      <span class="drag">Drag to turn</span>
+      <canvas tabindex="0" aria-label="Sprig, a listening squirrel. Drag to turn."></canvas>
+      <img hidden id="poster" alt="">
+      <span id="pin" hidden></span>
+    </div>
+    <div id="looks" class="row" aria-label="Camera">
+      <button data-look="three" title="Drag the figure to turn it">Full</button><button data-look="side">Side</button><button data-look="front">Front</button>
+      <button data-look="back">Back</button><button data-look="face">Face</button><button data-look="root">Joint</button>
+    </div>
+    <div id="tools" class="row">
+      <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button>
+      <button id="reset">Reset</button><button id="share">Copy for chat</button>
+    </div>
+    <div id="message" role="status"></div>
+    <input id="manual" hidden readonly aria-label="Link to this view">
+  </div>
+  <div class="control">
+    <p class="kicker" id="stepLabel">A listening squirrel</p>
+    <h1 id="action">The lifted brush</h1>
+    <p id="description">Turn the figure. Follow the open curve from the bent wrist to the tip of the tail.</p>
+    <div class="row" id="steps" aria-label="Select action"></div>
+    <div class="transport">
+      <label for="stroke" id="strokeName">Bend</label><output id="measure" for="stroke"></output>
+      <input id="stroke" type="range" min="0" max="1000" value="0" step="1">
+    </div>
+    <div class="row playback">
+      <button class="primary" id="play">How to use</button>
+      <button id="single">Play this step</button><button id="video">Video</button>
+    </div>
+    <p id="caution" class="caution"></p>
+    <div class="row byline"><label><input id="contrast" type="checkbox"> Highlight the TPU</label><label>Speed <select id="speed" aria-label="Playback speed"></select></label></div>
+    <div class="guide"><b>First assembly</b>
+      <div class="row">
+        <a id="build" href="squirrel-sprig-89c125090a7f.html#play=all">Play all</a>
+        <a id="inspect" href="squirrel-sprig-89c125090a7f.html#view=seat&amp;sample=11&amp;inside=1">Inspect step</a>
+        <a id="download" href="#" hidden>Save assembly</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="strip" aria-label="Fixed camera">
+  <a href="#tuck&amp;at=100&amp;look=side"><img src="@tuck" alt="Tail approaching the ears"><span>Fold · 7°</span></a>
+  <a href="#listen&amp;look=side"><img src="@profile" alt="Unbent brush with a clear curve beside the back"><span>Rest · 0°</span></a>
+  <a href="#open&amp;at=100&amp;look=side"><img src="@open" alt="Brush reaching away from the back"><span>Open · 9°</span></a>
+</section>
+<p class="fine">One fixed camera shows the tip travelling 24 mm horizontally. These are prescribed poses. The model omits the hands, rebound and friction.</p>
+<section class="spread" id="compare">
+  <div class="section-title">
+    <div><p class="kicker">02 &nbsp; / &nbsp; Proportions</p><h2>Which gesture holds up?</h2></div>
+    <p>Compare the finished form and the nine clay sketches at the same scale. Start in profile, then see what the tail hides when you face the animal.</p>
+  </div>
+  <div class="choices">
+    <label>First model <select id="left"></select></label>
+    <label>Second model <select id="right"></select></label>
+    <div class="row" id="angles"><button data-angle="0">Side</button><button data-angle="1">Front</button><button data-angle="2">Three-quarter</button></div>
+  </div>
+  <div class="plates">
+    <figure><div class="crop"><img id="imageA" src="@final" alt="Final STEP form"></div><figcaption><b id="nameA"></b><span id="reasonA"></span></figcaption></figure>
+    <figure><div class="crop"><img id="imageB" src="@eddy" alt="Eddy"></div><figcaption><b id="nameB"></b><span id="reasonB"></span></figcaption></figure>
+  </div>
+  <a class="textLink" data-doc="notes/form.md" href="#">See the photographs, art references and all nine studies</a>
+</section>
+<section class="spread split" id="detail">
+  <a href="#listen&amp;look=face"><img src="@eye" alt="Recessed eye and ear in the final CAD model"></a>
+  <div><p class="kicker">03 &nbsp; / &nbsp; One colour</p><h2>Follow the gaze</h2>
+  <p>The muzzle tilts towards a sound. One wrist drops lower. The hollow inside each ear catches a narrow shadow. Recessing the far eye keeps it within the outline of the cheek.</p>
+  <p>The flat back of the tail still presents a straight edge when seen head-on. PETG and TPU may catch the light differently.</p>
+  <a class="textLink" href="#listen&amp;look=back">Turn it around →</a></div>
+</section>
+<section class="spread" id="evidence">
+  <div class="section-title">
+    <div><p class="kicker">04 &nbsp; / &nbsp; Print check</p><h2>Will the tail stay up?</h2></div>
+    <p>With a rigid stem, the tail has to lift its centre of mass by at least 1.47 mm to slide 6 mm out. Add 0.10 mm of clearance and that check becomes inconclusive. The fit, flex and support removal still need physical evidence. Do not print.</p>
+  </div>
+  <div class="measures">
+    <div><b>34°</b><span>Slide up and back to release. The stem has 0.25 mm clearance per wall.</span></div>
+    <div><b>9.6 mm</b><span>Estimated balance margin at rest. Hold the body when moving the tail.</span></div>
+    <div><b>4.9 mm</b><span>Sampled clearance between the wide brush and the body at full tuck.</span></div>
+  </div>
+  <img class="paths" src="@deposition" alt="Side view of the deposited body and supports, with a plan view of the separate brush">
+  <p class="fine">The tightest estimated side clearance near the lip is 0.085 mm with rounded strands and just 0.006 mm with rectangular strands. No allowance remains for a reliable print tolerance. <a data-doc="notes/print.md" href="#">See the support and fit checks</a>.</p>
+  <p class="fine">Actual QIDI Q2C toolpaths · 0.4 mm nozzle · 0.20 mm layers · two walls · 7% adaptive cubic. OrcaSlicer ran on diagnostic meshes from the same solids as the STEP files. No physical test or GUI import.</p>
+  <div class="row links">
+    <a data-doc="README.md" href="#">Read the decision</a>
+    <a data-doc="body.step" href="#">Body STEP</a><a data-doc="tail.step" href="#">Brush STEP</a>
+    <a href="#release&amp;at=50&amp;look=root">Inspect the fitting ↑</a>
+  </div>
+</section>
+</main>
+<footer class="wrap">Sprig &nbsp; / &nbsp; PETG body · TPU 95A brush &nbsp; / &nbsp; No print report</footer>
+<dialog id="movie">
+  <form method="dialog"><button class="close" id="dismiss" aria-label="Close">×</button></form>
+  <h2>Save a silent video</h2><p>MP4 with captions and the guide camera at <span id="rate"></span>. Marks stay in the review.</p>
+  <div class="row"><button id="allMovie" class="primary">Whole guide</button><button id="oneMovie">This step</button></div>
+  <p id="progress" role="status"></p><a id="save" hidden>Download MP4</a>
+</dialog>
+<script type="application/json" id="cad">/*MODEL*/</script>
+<script type="application/json" id="art">/*ART*/</script>
+<script type="application/json" id="worker">/*WORKER*/</script>
+<script type="application/json" id="guide">/*GUIDE*/</script>
+<script>/*APP*/</script>
+</body></html>

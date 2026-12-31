@@ -1,0 +1,164 @@
+{
+  "geometry": {
+    "depth_mm": 18.0,
+    "witness_mm": 0.08,
+    "ring_mm3": 72.95327556141598,
+    "key_mm3": 2778.077925,
+    "residual_mm3": {
+      "missing_wall": 0.0,
+      "missing_key": 0.0,
+      "blocked_space": 0.0
+    }
+  },
+  "envelope": {
+    "clearance_mm": 0.25,
+    "travel_mm": 6.0,
+    "sections_mm": [
+      0.9365088169798191,
+      11.070471777728514
+    ],
+    "limit_degrees": 7.0,
+    "component_bounds": [
+      0.35246941989667013,
+      0.3614608118148512,
+      0.058505118968426376,
+      0.05985645808389842,
+      0.06624707667184362
+    ],
+    "norm_bound": 0.1067441787050907,
+    "sine_limit": 0.12186934340514748,
+    "angle_bounded": true
+  },
+  "rest_rise_mm": 1.4706432217207972,
+  "work_floor_mJ": 0.15883120839294293,
+  "samples": [
+    {
+      "action": "tuck",
+      "fraction": 0.0,
+      "rise_mm": 1.4706432217207972,
+      "margin_heavier_mm": 8.33851221966878
+    },
+    {
+      "action": "tuck",
+      "fraction": 0.125,
+      "rise_mm": 1.5009418982217795,
+      "margin_heavier_mm": 8.45143900357789
+    },
+    {
+      "action": "tuck",
+      "fraction": 0.25,
+      "rise_mm": 1.531315796582519,
+      "margin_heavier_mm": 8.563866256787836
+    },
+    {
+      "action": "tuck",
+      "fraction": 0.375,
+      "rise_mm": 1.5617581449852493,
+      "margin_heavier_mm": 8.676237108589342
+    },
+    {
+      "action": "tuck",
+      "fraction": 0.5,
+      "rise_mm": 1.59226215431028,
+      "margin_heavier_mm": 8.788526502403222
+    },
+    {
+      "action": "tuck",
+      "fraction": 0.625,
+      "rise_mm": 1.6228210200816773,
+      "margin_heavier_mm": 8.900709413975425
+    },
+    {
+      "action": "tuck",
+      "fraction": 0.75,
+      "rise_mm": 1.6534279243834198,
+      "margin_heavier_mm": 9.003550039208218
+    },
+    {
+      "action": "tuck",
+      "fraction": 0.875,
+      "rise_mm": 1.6840760377477673,
+      "margin_heavier_mm": 9.105998607999464
+    },
+    {
+      "action": "tuck",
+      "fraction": 1.0,
+      "rise_mm": 1.7147585210196126,
+      "margin_heavier_mm": 9.208281179227667
+    },
+    {
+      "action": "open",
+      "fraction": 0.0,
+      "rise_mm": 1.4706432217207972,
+      "margin_heavier_mm": 8.33851221966878
+    },
+    {
+      "action": "open",
+      "fraction": 0.125,
+      "rise_mm": 1.4316996615572237,
+      "margin_heavier_mm": 8.182574276886397
+    },
+    {
+      "action": "open",
+      "fraction": 0.25,
+      "rise_mm": 1.3929111482450438,
+      "margin_heavier_mm": 8.022760839900476
+    },
+    {
+      "action": "open",
+      "fraction": 0.375,
+      "rise_mm": 1.35429194957071,
+      "margin_heavier_mm": 7.858468812092212
+    },
+    {
+      "action": "open",
+      "fraction": 0.5,
+      "rise_mm": 1.3158562580423672,
+      "margin_heavier_mm": 7.692509776216561
+    },
+    {
+      "action": "open",
+      "fraction": 0.625,
+      "rise_mm": 1.2776181830863078,
+      "margin_heavier_mm": 7.519916466625437
+    },
+    {
+      "action": "open",
+      "fraction": 0.75,
+      "rise_mm": 1.2395917429419299,
+      "margin_heavier_mm": 7.347501339803236
+    },
+    {
+      "action": "open",
+      "fraction": 0.875,
+      "rise_mm": 1.20179085620277,
+      "margin_heavier_mm": 7.1674211550903735
+    },
+    {
+      "action": "open",
+      "fraction": 1.0,
+      "rise_mm": 1.1642293329424638,
+      "margin_heavier_mm": 6.985451506472703
+    }
+  ],
+  "flat_guide_bound_mm": -2.9199018148118934,
+  "enlarged": {
+    "clearance_mm": 0.35,
+    "travel_mm": 6.0,
+    "sections_mm": [
+      0.9365088169798191,
+      11.070471777728514
+    ],
+    "limit_degrees": 7.0,
+    "component_bounds": [
+      0.470951998145814,
+      0.47994339006399506,
+      0.07824073481532146,
+      0.07959207393079351,
+      0.08804502767820509
+    ],
+    "norm_bound": 0.14215638471733252,
+    "sine_limit": 0.12186934340514748,
+    "angle_bounded": false
+  }
+}
