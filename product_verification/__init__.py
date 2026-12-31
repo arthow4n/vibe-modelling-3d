@@ -394,6 +394,17 @@ def _check_depth(obj, depth=0, max_depth=50):
             _check_depth(v, depth + 1, max_depth)
 
 
+def report_outcome(report):
+    """Keep the live and published run summaries consistent with their questions."""
+    rows = report['requirements']
+    statuses = {q['status'] for r in rows for q in r['questions'] if q['status']}
+    if not statuses or any(not r['non_applicable'] and not r['questions'] for r in rows):
+        statuses.add('UNKNOWN')
+    if 'FAIL' in statuses:
+        return 'criterion_failed'
+    return 'unresolved_evidence' if statuses & {'UNKNOWN', 'INCONCLUSIVE'} else 'verification_complete'
+
+
 def cli(make_plan, variants, *, argv=None):
     """Mandatory command adapter for object-owned verification.py entry points.
 
@@ -463,12 +474,8 @@ def cli(make_plan, variants, *, argv=None):
                     result['acceptance'].update(decision='DENY' if reasons else 'PASS', reasons=reasons)
                 else:
                     report = plan.evaluate(args.check)
-                statuses = {q['status'] for r in report['requirements'] for q in r['questions'] if q['status']}
-                if not statuses or any(not r['non_applicable'] and not r['questions'] for r in report['requirements']):
-                    statuses.add('UNKNOWN')
+                result['exit_reason'] = report_outcome(report)
                 result['report'] = report
-                result['exit_reason'] = ('criterion_failed' if 'FAIL' in statuses else
-                    'unresolved_evidence' if statuses & {'UNKNOWN', 'INCONCLUSIVE'} else 'verification_complete')
     except (Exception, KeyboardInterrupt, SystemExit) as exc:
         if args.accept:
             result['acceptance'] = dict(claim=args.accept, decision='DENY', reasons=[str(exc)])

@@ -11,7 +11,8 @@ from pathlib import Path
 import subprocess
 import sys
 
-from product_verification import Plan, Question, protect_recorded_intent, recorded_requirements
+from product_verification import (Plan, Question, protect_recorded_intent,
+                                  recorded_requirements, report_outcome)
 
 
 def _git(repo, *args):
@@ -99,6 +100,7 @@ def denials(expected, candidate, fixtures, report, *, claim):
             raise ValueError('Unlinked evidence')
         for target in e['targets']:
             answers[tuple(target)].append(e)
+    reviewed_ids = {r.id for r in expected.requirements}
     for r in expected.requirements:
         row = rows.get(r.id)
         if (not row or row['kind'] != 'user' or row['non_applicable'] is not None
@@ -107,6 +109,8 @@ def denials(expected, candidate, fixtures, report, *, claim):
             raise ValueError(f'{r.id}: missing or changed user requirement')
     required = {(q.requirement_id, q.id): q for q in expected.questions}
     for rid, row in rows.items():
+        if row['kind'] == 'user' and rid not in reviewed_ids:
+            reasons.append(f'{rid}: unrecorded user requirement')
         excluded = row['non_applicable'] and row['kind'] == 'derived'
         if not row['questions'] and not excluded:
             reasons.append(f'{rid}: no obligations')
@@ -119,15 +123,19 @@ def denials(expected, candidate, fixtures, report, *, claim):
             if want and (want.criterion != q['criterion']
                          or (want.mode == 'physical') != (q['mode'] == 'physical')):
                 reasons.append(f'{key}: changed criterion or mode')
+            if (q['out_of_scope'] or sorted(q['evidence']) != sorted(e['id'] for e in related)
+                    or q['coverage'] != ('evidence' if related else 'uncovered')
+                    or any(e['scope'] != expected.scope or not e['summary'] or not e['reference']
+                           for e in related)):
+                reasons.append(f'{key}: stale or inconsistent evidence links')
+                continue
             # Unknown physical use need not block the first print. A known
             # failure in this candidate still matters.
             if (claim == 'print' and q['mode'] == 'physical' and q['status'] == 'UNKNOWN'
-                    and all(e['status'] == 'UNKNOWN' and e['scope'] == expected.scope for e in related)):
+                    and all(e['status'] == 'UNKNOWN' and not e.get('observations') for e in related)):
                 continue
-            if (not related or q['coverage'] != 'evidence' or q['status'] != 'PASS'
-                    or q['out_of_scope'] or set(q['evidence']) != {e['id'] for e in related}
-                    or any(e['status'] != 'PASS' or e['scope'] != expected.scope
-                           or not e['summary'] or not e['reference']
+            if (not related or q['status'] != 'PASS'
+                    or any(e['status'] != 'PASS'
                            or any(o['status'] != 'PASS' for o in e.get('observations', ()))
                            for e in related)):
                 detail = q['status'] if q['status'] != 'PASS' else 'stale, contradictory or incomplete evidence'
@@ -160,8 +168,10 @@ def check_publication(owner, model, variant, claim):
     repo = Path.cwd()
     path = f'model/{model}/notes/acceptance.json'
     saved = _read(repo, path, True)
-    if (saved['variant'] != variant or saved['selected_checks'] is not None or saved['error'] is not None
+    if (saved['schema_version'] != 1 or saved['variant'] != variant or variant not in saved['available_variants']
+            or saved['selected_checks'] is not None or saved['error'] is not None
             or saved['exit_reason'] not in ('verification_complete', 'unresolved_evidence')
+            or saved['exit_reason'] != report_outcome(saved['report'])
             or saved['acceptance'] != dict(claim=claim, decision='PASS', reasons=[])):
         raise ValueError(f'{model}: missing full {claim} acceptance for {variant}')
     report = saved['report']

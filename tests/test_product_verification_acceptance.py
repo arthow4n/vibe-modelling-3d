@@ -101,6 +101,10 @@ def test_mutations_cannot_approve(family):
         approve(family, replace(plan, scope={**plan.scope, 'inputs': 'old'}))
     with pytest.raises(ValueError, match='Unregistered'):
         reviewed(family, 'another-name')
+    extra = replace(plan.requirements[0], id='extra')
+    incomplete = replace(plan, requirements=plan.requirements + (extra,),
+                         questions=plan.questions + (replace(feel, requirement_id='extra'),))
+    assert approve(family, incomplete) == ['extra: unrecorded user requirement']
     for change in (dict(criterion='Centred disc only'), dict(mode='physical')):
         reasons = approve(family, replace(plan, questions=(replace(question, **change), feel)))
         assert 'rest/balance: changed criterion or mode' in reasons
@@ -243,7 +247,8 @@ def test_print_claim_checks_staged_evidence_and_offered_files(family):
     index.write_text(catalog.replace('Print-ready · new-rails', 'Product verified · new-rails'))
     rejected('missing full product acceptance')
     index.write_text(catalog)
-    for defect in ('missing', 'conflict', 'focused', 'wrong', 'failed', 'stale', 'edited', 'weakened'):
+    for defect in ('missing', 'conflict', 'focused', 'wrong', 'failed', 'stale', 'edited', 'weakened',
+                   'unlinked-trial', 'inconsistent-outcome'):
         data = json.loads(passed)
         report = data['report']
         if defect == 'missing':
@@ -262,6 +267,10 @@ def test_print_claim_checks_staged_evidence_and_offered_files(family):
             report['requirements'][0]['non_applicable'] = 'different mechanism'
         if defect == 'weakened':
             report['requirements'][0]['questions'][0]['criterion'] = 'The rails exist'
+        if defect == 'unlinked-trial':
+            report['requirements'][0]['questions'][1]['evidence'] = ['missing-trial']
+        if defect == 'inconsistent-outcome':
+            data['exit_reason'] = 'verification_complete'
         receipt.write_text(json.dumps(data))
         rejected('ValueError')
     receipt.write_text(passed)
