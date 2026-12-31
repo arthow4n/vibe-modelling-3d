@@ -1,6 +1,7 @@
 """Loaded checks on measured boxes and real parts. Dimensions in mm."""
 from functools import cache
 from hashlib import sha256
+from math import hypot
 import json
 from pathlib import Path
 
@@ -309,12 +310,50 @@ def axial(plan, target):
                   'butt. A tapered shoulder could pass farther. That shape remains unknown.', rows)
 
 
+def roll(plan, target):
+    """Sweep the centred head box past the posts, and the switch about the axis.
+
+    Each circumscribed cylinder contains every angle of its rectangle.
+    Positions include forward travel of 0.95 mm and the button location
+    uncertainty from the shorter butt. Keep possible neck contact separate.
+    """
+    parts = [d.body(plan.variant, p) for p in ('tray', 'lid')]
+    rows = []
+    for diameter in (27., 30.):
+        handle, _ = ref.brush_gauge(diameter)
+        z = handle.Center().z
+        for item, x0, x1, radius in [
+                ('button', -23.3, 3.45, hypot(7., diameter*.5+2.)),
+                ('head beyond posts', 43., 128.45, hypot(7.5, 12.5))]:
+            sweep = cq.Solid.makeCylinder(radius, x1-x0, (x0, d.BRUSH_Y, z), d.X)
+            gaps = [p.distance(sweep) for p in parts]
+            volumes = [overlap(p, sweep) for p in parts]
+            rows.append(row(min(gaps) > .1 and max(volumes) < EPS, diameter=diameter,
+                            zone=item, axial_mm=[x0, x1], radius_mm=radius,
+                            tray_lid_gaps_mm=gaps, tray_lid_overlap_mm3=volumes))
+    return result(plan, target, 'Roll through a full turn at the seated axis. Centre the assumed '
+                  'switch and head sections. The intervening neck and any lateral shift or tilt '
+                  'are outside this test. See retention for the shoulder control.', rows)
+
+
 def retention(plan, target):
-    trial = fit.jaw_test(30.)
-    row = dict(status=Status.INCONCLUSIVE, seated_spread_mm=trial['seated_spread_mm'],
-               rigid_arm_intrusion_mm3=trial['relaxed_jaw_overlap_mm3'])
-    return result(plan, target, 'Static room does not bound release effort or recovery. Both hand '
-                  'transfers, impact, rolling and loaded corner peel remain unqualified.', [row])
+    tray = d.body(plan.variant, 'tray')
+    rows = []
+    for diameter in (27., 30.):
+        trial = fit.jaw_test(diameter)
+        # No measured neck transition. Apply the full head diagonal at
+        # the posts as an adverse control, never as a neck measurement.
+        neck = cq.Solid.makeCylinder(hypot(7.5, 12.5), 11.3,
+                                     (31.7, d.BRUSH_Y, trial['centre_z_mm']), d.X)
+        hits = tray.intersect(neck)
+        zones = sorted([s.BoundingBox().xmin, s.BoundingBox().xmax] for s in hits.Solids())
+        rows.append(dict(status=Status.INCONCLUSIVE, diameter_mm=diameter,
+                         seated_spread_mm=trial['seated_spread_mm'],
+                         rigid_arm_intrusion_mm3=trial['relaxed_jaw_overlap_mm3'],
+                         rolled_neck_control_mm3=hits.Volume(), contact_x_mm=zones))
+    return result(plan, target, 'A full head section sweeping through an unknown neck can hit '
+                  'the shoulder stops. Neck shape, effort, spring recovery, both hand transfers, '
+                  'impact, rolling off axis and loaded corner peel remain unqualified.', rows)
 
 
 def flex(plan, target):
@@ -382,4 +421,4 @@ def sections(plan, target):
 
 PROVIDERS = dict(room=brush, capture=jaws, boxes=paste, opening=path, closure=latch,
                  approach=press, transfer=transfer, stops=stops, assembly=assembly, peel=peel, axial=axial,
-                 retention=retention, compliance=flex, plates=beds, sections=sections)
+                 roll=roll, retention=retention, compliance=flex, plates=beds, sections=sections)

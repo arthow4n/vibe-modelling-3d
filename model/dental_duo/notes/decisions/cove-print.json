@@ -10,7 +10,7 @@
       "variant": "cove",
       "model": "dental_duo",
       "owner": "dental_duo",
-      "inputs": "509c43cdbbedc7ed2396529ac18d475e25b0bd8aae22311b74a52226fde2b25d"
+      "inputs": "599b8b53e30a01733f42c7a3b8282d9b1f56118ede7895311401aa90be4de873"
     },
     "focused": false,
     "directives": [
@@ -190,6 +190,21 @@
             ],
             "evidence": [
               "assembly"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "roll",
+            "criterion": "Rotate the centred head gauge beyond the shoulder posts and the tentative switch through a full turn on each seated axis, including the 0.95 mm forward limit. Keep the uncertain neck in the retention check.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "roll"
+            ],
+            "evidence": [
+              "roll"
             ],
             "out_of_scope": []
           },
@@ -386,7 +401,7 @@
           "variant": "cove",
           "model": "dental_duo",
           "owner": "dental_duo",
-          "inputs": "509c43cdbbedc7ed2396529ac18d475e25b0bd8aae22311b74a52226fde2b25d"
+          "inputs": "599b8b53e30a01733f42c7a3b8282d9b1f56118ede7895311401aa90be4de873"
         },
         "observations": [
           {
@@ -436,7 +451,7 @@
           "variant": "cove",
           "model": "dental_duo",
           "owner": "dental_duo",
-          "inputs": "509c43cdbbedc7ed2396529ac18d475e25b0bd8aae22311b74a52226fde2b25d"
+          "inputs": "599b8b53e30a01733f42c7a3b8282d9b1f56118ede7895311401aa90be4de873"
         },
         "observations": [
           {
@@ -492,7 +507,7 @@
           "variant": "cove",
           "model": "dental_duo",
           "owner": "dental_duo",
-          "inputs": "509c43cdbbedc7ed2396529ac18d475e25b0bd8aae22311b74a52226fde2b25d"
+          "inputs": "599b8b53e30a01733f42c7a3b8282d9b1f56118ede7895311401aa90be4de873"
         },
         "observations": [
           {
@@ -501,7 +516,7 @@
             "diameter": 27.0,
             "end_control_mm3": 283.78543419641795,
             "shoulder_control_mm3": 91.38263026536231,
-            "head_gap": 1.1104085952579736,
+            "head_gap": 1.3000000000000007,
             "button_gap": 7.099999999999994
           },
           {
@@ -510,7 +525,7 @@
             "diameter": 27.0,
             "end_control_mm3": 283.78543419641807,
             "shoulder_control_mm3": 91.38263026536231,
-            "head_gap": 1.1104085952579736,
+            "head_gap": 1.3000000000000007,
             "button_gap": 7.099999999999994
           },
           {
@@ -519,7 +534,7 @@
             "diameter": 30.0,
             "end_control_mm3": 283.69729949480325,
             "shoulder_control_mm3": 122.55156461711539,
-            "head_gap": 1.1104085952579736,
+            "head_gap": 1.3000000000000007,
             "button_gap": 3.922949016875151
           },
           {
@@ -528,7 +543,7 @@
             "diameter": 30.0,
             "end_control_mm3": 283.6972994948033,
             "shoulder_control_mm3": 122.55156461711539,
-            "head_gap": 1.1104085952579736,
+            "head_gap": 1.3000000000000007,
             "button_gap": 3.922949016875151
           }
         ]
@@ -548,7 +563,7 @@
           "variant": "cove",
           "model": "dental_duo",
           "owner": "dental_duo",
-          "inputs": "509c43cdbbedc7ed2396529ac18d475e25b0bd8aae22311b74a52226fde2b25d"
+          "inputs": "599b8b53e30a01733f42c7a3b8282d9b1f56118ede7895311401aa90be4de873"
         },
         "observations": [
           {
@@ -579,7 +594,7 @@
             "after_mm3": 2.0778689373938994,
             "bare_after_mm3": 0.0,
             "stopped_mm3": 6497.882162828717,
-            "bare_lid_mm3": 5003.562968748704
+            "bare_lid_mm3": 5003.5629687487035
           }
         ]
       },
@@ -598,7 +613,7 @@
           "variant": "cove",
           "model": "dental_duo",
           "owner": "dental_duo",
-          "inputs": "509c43cdbbedc7ed2396529ac18d475e25b0bd8aae22311b74a52226fde2b25d"
+          "inputs": "599b8b53e30a01733f42c7a3b8282d9b1f56118ede7895311401aa90be4de873"
         },
         "observations": [
           {
@@ -613,7 +628,7 @@
             "slide_mm": 0,
             "angle_deg": 3,
             "contacts": 1,
-            "intrusion_mm3": 105.32820078693966
+            "intrusion_mm3": 105.32820078694057
           },
           {
             "status": "PASS",
@@ -651,7 +666,7 @@
           "variant": "cove",
           "model": "dental_duo",
           "owner": "dental_duo",
-          "inputs": "509c43cdbbedc7ed2396529ac18d475e25b0bd8aae22311b74a52226fde2b25d"
+          "inputs": "599b8b53e30a01733f42c7a3b8282d9b1f56118ede7895311401aa90be4de873"
         },
         "observations": [
           {
@@ -699,9 +714,9 @@
               2.5
             ],
             "collisions_mm3": [
-              105.32820078693996,
-              42.01394047748997,
-              11.484868853304565,
+              105.32820078694046,
+              42.013940477490266,
+              11.484868853315279,
               0.0,
               0.0
             ]
@@ -719,8 +734,8 @@
             ],
             "collisions_mm3": [
               84.55877465875031,
-              33.915572887234255,
-              12.918425212720134,
+              33.915572887234354,
+              12.918425212713998,
               0.0,
               0.0
             ]
@@ -742,7 +757,7 @@
           "variant": "cove",
           "model": "dental_duo",
           "owner": "dental_duo",
-          "inputs": "509c43cdbbedc7ed2396529ac18d475e25b0bd8aae22311b74a52226fde2b25d"
+          "inputs": "599b8b53e30a01733f42c7a3b8282d9b1f56118ede7895311401aa90be4de873"
         },
         "observations": [
           {
@@ -789,7 +804,7 @@
           "variant": "cove",
           "model": "dental_duo",
           "owner": "dental_duo",
-          "inputs": "509c43cdbbedc7ed2396529ac18d475e25b0bd8aae22311b74a52226fde2b25d"
+          "inputs": "599b8b53e30a01733f42c7a3b8282d9b1f56118ede7895311401aa90be4de873"
         },
         "observations": [
           {
@@ -817,7 +832,7 @@
           "variant": "cove",
           "model": "dental_duo",
           "owner": "dental_duo",
-          "inputs": "509c43cdbbedc7ed2396529ac18d475e25b0bd8aae22311b74a52226fde2b25d"
+          "inputs": "599b8b53e30a01733f42c7a3b8282d9b1f56118ede7895311401aa90be4de873"
         },
         "observations": [
           {
@@ -1080,12 +1095,12 @@
           "variant": "cove",
           "model": "dental_duo",
           "owner": "dental_duo",
-          "inputs": "509c43cdbbedc7ed2396529ac18d475e25b0bd8aae22311b74a52226fde2b25d"
+          "inputs": "599b8b53e30a01733f42c7a3b8282d9b1f56118ede7895311401aa90be4de873"
         },
         "observations": [
           {
             "status": "PASS",
-            "file": "docs/reviews/dental-cove-335a77a1f7d9.html"
+            "file": "docs/reviews/dental-cove-0728b30dbd34.html"
           },
           {
             "status": "PASS",
@@ -1162,6 +1177,98 @@
         ]
       },
       {
+        "id": "roll",
+        "targets": [
+          [
+            "brush.fit",
+            "roll"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Roll through a full turn at the seated axis. Centre the assumed switch and head sections. The intervening neck and any lateral shift or tilt are outside this test. See retention for the shoulder control.",
+        "reference": "model/dental_duo/checks.py",
+        "scope": {
+          "variant": "cove",
+          "model": "dental_duo",
+          "owner": "dental_duo",
+          "inputs": "599b8b53e30a01733f42c7a3b8282d9b1f56118ede7895311401aa90be4de873"
+        },
+        "observations": [
+          {
+            "status": "PASS",
+            "diameter": 27.0,
+            "zone": "button",
+            "axial_mm": [
+              -23.3,
+              3.45
+            ],
+            "radius_mm": 17.00735135169495,
+            "tray_lid_gaps_mm": [
+              1.9151881184713109,
+              5.592648648305044
+            ],
+            "tray_lid_overlap_mm3": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "status": "PASS",
+            "diameter": 27.0,
+            "zone": "head beyond posts",
+            "axial_mm": [
+              43.0,
+              128.45
+            ],
+            "radius_mm": 14.577379737113251,
+            "tray_lid_gaps_mm": [
+              0.20000000000000284,
+              0.5573038632242064
+            ],
+            "tray_lid_overlap_mm3": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "status": "PASS",
+            "diameter": 30.0,
+            "zone": "button",
+            "axial_mm": [
+              -23.3,
+              3.45
+            ],
+            "radius_mm": 18.384776310850235,
+            "tray_lid_gaps_mm": [
+              0.8923636816901287,
+              2.538172706024916
+            ],
+            "tray_lid_overlap_mm3": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "status": "PASS",
+            "diameter": 30.0,
+            "zone": "head beyond posts",
+            "axial_mm": [
+              43.0,
+              128.45
+            ],
+            "radius_mm": 14.577379737113251,
+            "tray_lid_gaps_mm": [
+              0.20000000000000284,
+              0.5544992950234633
+            ],
+            "tray_lid_overlap_mm3": [
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
         "id": "retention",
         "targets": [
           [
@@ -1170,19 +1277,48 @@
           ]
         ],
         "status": "INCONCLUSIVE",
-        "summary": "Static room does not bound release effort or recovery. Both hand transfers, impact, rolling and loaded corner peel remain unqualified.",
+        "summary": "A full head section sweeping through an unknown neck can hit the shoulder stops. Neck shape, effort, spring recovery, both hand transfers, impact, rolling off axis and loaded corner peel remain unqualified.",
         "reference": "model/dental_duo/checks.py",
         "scope": {
           "variant": "cove",
           "model": "dental_duo",
           "owner": "dental_duo",
-          "inputs": "509c43cdbbedc7ed2396529ac18d475e25b0bd8aae22311b74a52226fde2b25d"
+          "inputs": "599b8b53e30a01733f42c7a3b8282d9b1f56118ede7895311401aa90be4de873"
         },
         "observations": [
           {
             "status": "INCONCLUSIVE",
+            "diameter_mm": 27.0,
             "seated_spread_mm": 0.0,
-            "rigid_arm_intrusion_mm3": 0.0
+            "rigid_arm_intrusion_mm3": 0.0,
+            "rolled_neck_control_mm3": 559.1253920288398,
+            "contact_x_mm": [
+              [
+                38.449999899999995,
+                42.800000100000005
+              ],
+              [
+                38.449999899999995,
+                42.800000100000005
+              ]
+            ]
+          },
+          {
+            "status": "INCONCLUSIVE",
+            "diameter_mm": 30.0,
+            "seated_spread_mm": 0.0,
+            "rigid_arm_intrusion_mm3": 0.0,
+            "rolled_neck_control_mm3": 482.69157446298783,
+            "contact_x_mm": [
+              [
+                38.449999899999995,
+                42.800000100000005
+              ],
+              [
+                38.449999899999995,
+                42.800000100000005
+              ]
+            ]
           }
         ]
       },
@@ -1201,7 +1337,7 @@
           "variant": "cove",
           "model": "dental_duo",
           "owner": "dental_duo",
-          "inputs": "509c43cdbbedc7ed2396529ac18d475e25b0bd8aae22311b74a52226fde2b25d"
+          "inputs": "599b8b53e30a01733f42c7a3b8282d9b1f56118ede7895311401aa90be4de873"
         },
         "observations": [
           {
@@ -1252,7 +1388,7 @@
           "variant": "cove",
           "model": "dental_duo",
           "owner": "dental_duo",
-          "inputs": "509c43cdbbedc7ed2396529ac18d475e25b0bd8aae22311b74a52226fde2b25d"
+          "inputs": "599b8b53e30a01733f42c7a3b8282d9b1f56118ede7895311401aa90be4de873"
         },
         "observations": [
           {
@@ -1280,7 +1416,7 @@
           "variant": "cove",
           "model": "dental_duo",
           "owner": "dental_duo",
-          "inputs": "509c43cdbbedc7ed2396529ac18d475e25b0bd8aae22311b74a52226fde2b25d"
+          "inputs": "599b8b53e30a01733f42c7a3b8282d9b1f56118ede7895311401aa90be4de873"
         },
         "observations": [
           {
@@ -1290,7 +1426,7 @@
             "support": false,
             "misses": 0,
             "solids": 4,
-            "grams": 242.5
+            "grams": 242.97
           },
           {
             "status": "PASS",
@@ -1327,7 +1463,7 @@
           "variant": "cove",
           "model": "dental_duo",
           "owner": "dental_duo",
-          "inputs": "509c43cdbbedc7ed2396529ac18d475e25b0bd8aae22311b74a52226fde2b25d"
+          "inputs": "599b8b53e30a01733f42c7a3b8282d9b1f56118ede7895311401aa90be4de873"
         },
         "observations": [
           {
@@ -1335,7 +1471,7 @@
             "locked_mm3": 15.657586755122981,
             "installed_gap": 0.20000000000000284,
             "grip_outside_tray_mm3": 0.0,
-            "trial_mass_fraction": 0.12362886597938144
+            "trial_mass_fraction": 0.12338971889533687
           }
         ]
       }
@@ -1358,6 +1494,7 @@
     "transfer",
     "opening",
     "assembly",
+    "roll",
     "retention",
     "boxes",
     "compliance",

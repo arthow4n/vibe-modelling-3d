@@ -7,6 +7,16 @@ OrcaSlicer and the workshop browser tools.
 
 ## Check the decision
 
+| Case | Print | Product |
+| --- | --- | --- |
+| Cove | [DENY](decisions/cove-print.json) | [DENY](decisions/cove-product.json) |
+| Rail | [DENY](decisions/rail-print.json) | [DENY](decisions/rail-product.json) |
+
+Both print decisions require evidence on the flex needed for assembly
+and the strength of the loaded restraint. The product decisions also
+lack physical results for the brush, toothpaste, spring effort, life
+and short trials. Nothing in a slicer estimate can answer those questions.
+
 Run each command separately. Each study should produce **DENY** with a
 completed report and no command error. A denial uses exit code 1. Check
 the reasons and the measured observations, including the control failures.
@@ -85,6 +95,12 @@ node --test tests/dental-duo-browser.test.mjs
 mkdir -p .execution/duo/video
 node model/dental_duo/movie.mjs .execution/duo/video
 ```
+
+The [Cove](../../../docs/objects/dental-cove.mjs) and
+[Rail](../../../docs/objects/dental-rail.mjs) modules each load one
+walkthrough. They share the comparison page's mesh and pose code. Each
+export worker imports its matching module independently. Neither review
+adds a product to the existing shared registries.
 
 The browser checks use the public controls on a phone viewport. They
 compare the displayed mesh bounds, exchange the two gauges, seek to a

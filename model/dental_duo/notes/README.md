@@ -107,6 +107,41 @@ the short 250 mm check, assign the 5 mm difference to the butt and test
 the extra travel. A shorter head instead would trim the 255 mm envelope.
 This does not establish clearance for an offset or sharply tapered head.
 
+## If the handle rolls
+
+A circular handle can turn against the V. I checked the entire turn at
+the seated axis. Rotating a centred 15 × 25 mm rectangle about that axis
+sweeps a cylinder with a radius of 14.577 mm. I also swept the tentative
+14 × 2 mm raised button at the larger of its two corner radii. Both
+checks include the 0.95 mm forward limit for a straight shoulder.
+
+The [first version](https://github.com/arthow4n/vibe-modelling-3d/commit/10f9747a9559e4c9321e0d3b6fc8507961c41eaa)
+cleared the upright boxes. With a 27 mm handle and the head pushed to the
+forward stop, the turning head entered Cove's back corner near X = 126.27 mm.
+It also clipped the lower end of Rail's pocket between X = 128.30 and
+128.45 mm. These are conservative swept volumes. They include space
+between bristles and corners which the real head may never occupy.
+
+I reduced Cove's rear head-end radius from 22 to 15.5 mm and moved Rail's
+inner end from X = 128.3 to 129.2 mm. The outer lengths are unchanged.
+The new [roll check](../checks.py#L313) starts beyond the posts at
+X = 43 mm. It also checks the switch along the uncertain axial band.
+Both rotational sweeps now clear both cases at the seated axis. The
+smallest switch gap is 0.89 mm. The head sweep clears the lids by at
+least 0.55 mm on Cove and 8.34 mm on Rail. The 0.20 mm minimum to
+the tray comes from the deliberate split at X = 43, just 0.20 mm past
+the posts. It says nothing about the fit of a real neck.
+
+The transition at the shoulder is unknown. As a separate adverse check,
+extend the full head diagonal back through that region. It cuts both
+posts over X = 38.45 to 42.8 mm. Their 17.6 mm opening lets the upright
+15 mm width through but cannot pass the full diagonal. A slim round neck
+might clear and an early taper might bypass the stops instead. Check the
+neck, button and bristles through a real turn before relying on either
+case. The brush could also shift sideways or pitch in an impact.
+
+## Press and release
+
 The release is a 19.8 × 1.6 mm upright leaf. The [beam calculation](../../../physical_analysis/README.md#size-a-flexure-from-the-action)
 uses a force at height H to produce displacement d at a lower catch
 height L. With H and L measured up from the floor,

@@ -1,8 +1,8 @@
 [
   {
     "name": "cove_trial",
-    "step_sha256": "5a680b7091381285139d3f0b0bdf081621895d09a8702522cdf683c1bb9fcc68",
-    "stl_sha256": "552f1f7f6df9ce901269725ed5753a59f7aab65958640cbe4ca03cc3d15fd262",
+    "step_sha256": "243b7866690fcf1edca478a4d4061a914ca23dad8931359ff3a78eae6edb49c7",
+    "stl_sha256": "0699ea424d88571504769a1772922bf4cc7037b01b8eef894d0fb3eafe9597cc",
     "solids": 4,
     "enclosed_voids": 0,
     "triangles": 5450,
@@ -48,7 +48,7 @@
       ],
       "review_required": false,
       "primary_gcode_sha256": {
-        "plate_1.gcode": "93949e5d7dc636c78865e245c3e8962b1a22a7eb7f2b0f5110fd8615f38ce282"
+        "plate_1.gcode": "e3db880d63bc51acff6dd030f82c3f871b817ebce0dd3b8c35df94384a683c5a"
       },
       "notice_count": 0,
       "support_probe": {
@@ -80,9 +80,9 @@
           "cadquery": "2.8.0",
           "ocp": "7.9.3.1"
         },
-        "artifact_identity": "3d596b4b221c4a237b6f67bac972f6b962db4c395ab0784304f1376fc3841508",
-        "step_sha256": "5a680b7091381285139d3f0b0bdf081621895d09a8702522cdf683c1bb9fcc68",
-        "stl_sha256": "552f1f7f6df9ce901269725ed5753a59f7aab65958640cbe4ca03cc3d15fd262",
+        "artifact_identity": "34aee8e38bc85ef7b2ef8799581f596d6ef6f16eb0c33b88fe29ef21aabdf759",
+        "step_sha256": "243b7866690fcf1edca478a4d4061a914ca23dad8931359ff3a78eae6edb49c7",
+        "stl_sha256": "0699ea424d88571504769a1772922bf4cc7037b01b8eef894d0fb3eafe9597cc",
         "tessellation": {
           "linear_mm": 0.003,
           "angular_rad": 0.5,
@@ -195,8 +195,8 @@
   },
   {
     "name": "rail_trial",
-    "step_sha256": "9dfa6238eca82fb226656399caea24ceca360a60c1a1c80d75ddd9ece6d2637a",
-    "stl_sha256": "16f7c2317f963f0cb6aab8a647a801db1d170b26ca1d78ebd378d64a97513fe8",
+    "step_sha256": "cb9c9532a8928a34076b9a41fd81ae66e1f7f73e408282b1f2bbc9ff03d18843",
+    "stl_sha256": "9402c9bc6164ae43af910f3b408c2f3c1038475418b360a4a360f85eeaedd27e",
     "solids": 3,
     "enclosed_voids": 0,
     "triangles": 1960,
@@ -242,7 +242,7 @@
       ],
       "review_required": false,
       "primary_gcode_sha256": {
-        "plate_1.gcode": "a089476c584f6d2aab59b1ad52920a8a483b491d063bf50dfbe2556d73f129b7"
+        "plate_1.gcode": "3b66e6512c243bbdca472e8424e6f3a6946fdee73a1f76be72d0942d7513a18b"
       },
       "notice_count": 0,
       "support_probe": {
@@ -274,9 +274,9 @@
           "cadquery": "2.8.0",
           "ocp": "7.9.3.1"
         },
-        "artifact_identity": "8734850264b8d5e4b160555312c663b4cfbcc49715370c6dd5e02d51c6dd82c6",
-        "step_sha256": "9dfa6238eca82fb226656399caea24ceca360a60c1a1c80d75ddd9ece6d2637a",
-        "stl_sha256": "16f7c2317f963f0cb6aab8a647a801db1d170b26ca1d78ebd378d64a97513fe8",
+        "artifact_identity": "333386d948de4185e3895c486616a79f82ee039734e7ddacd55374c8b479bdd6",
+        "step_sha256": "cb9c9532a8928a34076b9a41fd81ae66e1f7f73e408282b1f2bbc9ff03d18843",
+        "stl_sha256": "9402c9bc6164ae43af910f3b408c2f3c1038475418b360a4a360f85eeaedd27e",
         "tessellation": {
           "linear_mm": 0.003,
           "angular_rad": 0.5,
@@ -378,13 +378,13 @@
   },
   {
     "name": "cove_case",
-    "step_sha256": "60a6a457cc20bcb72621d2a2913f4477b02a49a0a7311850894576e66558271a",
-    "stl_sha256": "2056186fcb573122a1ef55c51b692eaefcae899b2ad0a5ca23cf138063259c07",
+    "step_sha256": "06110089a17db7eb852fbbf5f302178dc2a2875ffaa7cdfdc25e9a2af13c6127",
+    "stl_sha256": "9f9bf1a8f0bb4d33b45e71d82d2852cc30a81ab5e83346411d2d76935c49282e",
     "solids": 4,
     "enclosed_voids": 0,
-    "triangles": 267146,
-    "step_mm3": 201827.4376,
-    "stl_mm3": 201819.1344,
+    "triangles": 256534,
+    "step_mm3": 202249.9588,
+    "stl_mm3": 202241.7149,
     "max_coordinate_error_mm": 0.001494,
     "max_relative_volume_error": 0.00088952,
     "orca": {
@@ -419,13 +419,13 @@
       "plate_estimates": [
         {
           "plate": 1,
-          "filament_g": 242.5,
-          "normal_time": "5h 50m 49s"
+          "filament_g": 242.97,
+          "normal_time": "5h 52m 14s"
         }
       ],
       "review_required": false,
       "primary_gcode_sha256": {
-        "plate_1.gcode": "8b8b9c8cfb184abfc4aef39f11db6548e42ef95e2a7520ebe4907f22cbbf19a4"
+        "plate_1.gcode": "4e2ec06176b70aea8936257ce1b4fee96276dde7a40b5c44bcf6696bc5796564"
       },
       "notice_count": 0,
       "support_probe": {
@@ -457,9 +457,9 @@
           "cadquery": "2.8.0",
           "ocp": "7.9.3.1"
         },
-        "artifact_identity": "74cee355bfd74f0450a402ee41d07fa9cff1d91a7ec19b77f3f62213d626f538",
-        "step_sha256": "60a6a457cc20bcb72621d2a2913f4477b02a49a0a7311850894576e66558271a",
-        "stl_sha256": "2056186fcb573122a1ef55c51b692eaefcae899b2ad0a5ca23cf138063259c07",
+        "artifact_identity": "4a482ba209ba1ae942f7a0153dd86ddcbe983c5d174a6cad2a5bd27c8e34c65b",
+        "step_sha256": "06110089a17db7eb852fbbf5f302178dc2a2875ffaa7cdfdc25e9a2af13c6127",
+        "stl_sha256": "9f9bf1a8f0bb4d33b45e71d82d2852cc30a81ab5e83346411d2d76935c49282e",
         "tessellation": {
           "linear_mm": 0.003,
           "angular_rad": 0.5,
@@ -477,20 +477,20 @@
         260.398
       ],
       "plate_margin_mm": 3.0,
-      "excluded_corner_margin_mm": 4.432,
+      "excluded_corner_margin_mm": 2.864,
       "layers": 200,
-      "strokes": 343529,
-      "chain_starts": 15246,
-      "least_start_overlap_mm": 0.0798754,
+      "strokes": 335725,
+      "chain_starts": 15287,
+      "least_start_overlap_mm": 0.1027416,
       "misses": 0,
       "weakest_line": [
-        56.839,
-        140.051,
-        56.994,
-        140.044,
-        24.6,
-        0.101511,
-        "Gap infill"
+        259.029,
+        134.957,
+        258.96,
+        134.997,
+        12.2,
+        0.410042,
+        "Internal solid infill"
       ],
       "bbox_centre_mm": [
         135.0,
@@ -600,14 +600,14 @@
   },
   {
     "name": "rail_case",
-    "step_sha256": "1c9aa0babff04c16542f2ef13052ea3b12e8a5c79190ebe3eab8a07160788591",
-    "stl_sha256": "0d6eb9034cf1b7f26bc2b57baeae29ef253d65341e87cc252c453e3903fa3b7d",
+    "step_sha256": "e22cd14bc5f48dca5d3ecb4daa7a6de01b1d2222bea545e4939409addffe91a2",
+    "stl_sha256": "70926c58c26104371bf707735e1c7cf09d4135267ce991178733ee63ae788ac7",
     "solids": 2,
     "enclosed_voids": 0,
-    "triangles": 93430,
-    "step_mm3": 273739.1729,
-    "stl_mm3": 273739.4247,
-    "max_coordinate_error_mm": 0.001308,
+    "triangles": 93618,
+    "step_mm3": 273278.1605,
+    "stl_mm3": 273278.4262,
+    "max_coordinate_error_mm": 0.001318,
     "max_relative_volume_error": 1.707e-05,
     "orca": {
       "slicer_version": "2.4.2",
@@ -641,13 +641,13 @@
       "plate_estimates": [
         {
           "plate": 1,
-          "filament_g": 329.6,
-          "normal_time": "8h 9m 38s"
+          "filament_g": 329.03,
+          "normal_time": "8h 8m 20s"
         }
       ],
       "review_required": false,
       "primary_gcode_sha256": {
-        "plate_1.gcode": "1a41d4e539f9e9dd3cc74f59cba7d5793166b1c98c60fba7686025796ec1273e"
+        "plate_1.gcode": "4e410105f074475292117b4930bb7aacc3105a67770a7c086039e45d0a1324ba"
       },
       "notice_count": 0,
       "support_probe": {
@@ -679,9 +679,9 @@
           "cadquery": "2.8.0",
           "ocp": "7.9.3.1"
         },
-        "artifact_identity": "9da765b2a060c50f484d24bb1e605f7d0203509c9e81906da6298530f8cb3871",
-        "step_sha256": "1c9aa0babff04c16542f2ef13052ea3b12e8a5c79190ebe3eab8a07160788591",
-        "stl_sha256": "0d6eb9034cf1b7f26bc2b57baeae29ef253d65341e87cc252c453e3903fa3b7d",
+        "artifact_identity": "87c5601a0203b81948a0f63b0b63c8193d982ee50113eb44f0fdc94d89eb24f3",
+        "step_sha256": "e22cd14bc5f48dca5d3ecb4daa7a6de01b1d2222bea545e4939409addffe91a2",
+        "stl_sha256": "70926c58c26104371bf707735e1c7cf09d4135267ce991178733ee63ae788ac7",
         "tessellation": {
           "linear_mm": 0.003,
           "angular_rad": 0.5,
@@ -701,15 +701,15 @@
       "plate_margin_mm": 2.505,
       "excluded_corner_margin_mm": 1.88,
       "layers": 257,
-      "strokes": 520435,
-      "chain_starts": 22388,
-      "least_start_overlap_mm": 0.0666807,
+      "strokes": 519722,
+      "chain_starts": 22409,
+      "least_start_overlap_mm": 0.0653667,
       "misses": 0,
       "weakest_line": [
-        40.308,
-        127.195,
-        40.325,
-        127.167,
+        228.308,
+        23.365,
+        228.325,
+        23.392,
         22.6,
         0.118112,
         "Gap infill"
@@ -858,7 +858,7 @@
       ],
       "review_required": false,
       "primary_gcode_sha256": {
-        "plate_1.gcode": "4cb3bb448e2236bdcd74cd97161702629308511f8cf65c5b696511a4c7c25b2f"
+        "plate_1.gcode": "a60f8cfa84f964359495f9155b99f6b7d244e66d227c0c1107d37f01c6351152"
       },
       "notice_count": 0,
       "support_probe": {

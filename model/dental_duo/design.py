@@ -178,7 +178,9 @@ def leaf(variant, *, pressed=False):
 
 
 def cove_blank():
-    corners = [22., 54., 22., 15.5]
+    # Sharper rear corners clear a rotating 15 × 25 head gauge right
+    # up to its forward stop. Keep the wide sweep on the tube side.
+    corners = [22., 54., 15.5, 15.5]
     a = soft_bottom(rounded(-132, 132, -COVE_W, COVE_W, 0, 24.9, corners), 5., 11.)
     b = soft_bottom(rounded(-130.2, 130.2, -54.4, 54.4, FLOOR, 27,
                              [r-1.8 for r in corners]), 3.8, 8.7, FLOOR)
@@ -273,7 +275,8 @@ def rail_pan():
     outer = soft_bottom(foot, 3.2, 4.6)
     # Support the long rails on a solid base. Keep the footing below their
     # engagement face continuous.
-    cavity = rounded(-128.3, 128.3, -51., 51., FLOOR, 13., [3.4]*4)
+    # Give the lower edge of the rolling head room above the pan.
+    cavity = rounded(-128.3, 129.2, -51., 51., FLOOR, 13., [3.4]*4)
     pan = drained(outer.cut(cavity.edges('<Z').fillet(1.1)))
     return pan.edges('>Z').fillet(.45)
 

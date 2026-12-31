@@ -113,8 +113,13 @@ test('Two travel cases',{skip},async t=>{
       await tab.locator('#move').waitFor()
       await tab.tap('#stops button[value="132"]')
       const empty=await pose(tab)
-      assert(empty.find(p=>p.name==='handle').high[1] < -110)
-      assert(empty.find(p=>p.name==='paste').high[1] < -60)
+      // All four items must land on the same counter, with room between
+      // the brush, paste and tray. Bound the total space shown in the record.
+      const [handle,paste,tray,parkedLid]=['handle','paste','tray','lid'].map(id=>empty.find(p=>p.name===id))
+      for(const item of [handle,paste,tray,parkedLid])assert(Math.abs(item.low[2])<.02)
+      assert(handle.high[1]<paste.low[1]&&paste.high[1]<tray.low[1])
+      const depth=Math.max(...empty.map(p=>p.high[1]))-Math.min(...empty.map(p=>p.low[1]))
+      assert.equal(Math.ceil(depth),which==='cove'?341:348)
       await tab.tap('#useTools a[href*="view='+part+'"]')
       await tab.locator('#playAll').waitFor()
       assert.equal(await tab.evaluate(()=>scene.name),part)

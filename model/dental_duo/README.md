@@ -36,8 +36,9 @@ print can jam them.
 | --- | --- | --- |
 | Packed, including controls | 264 × 125.8 × 50 mm | 264 × 114.8 × 52 mm |
 | Open as shown, lid behind | 264 × 239 mm | 294 × 247 mm |
+| With both items set down in front | 264 × 341 mm | 294 × 348 mm |
 | Moving closure | Front button, separate lifting ledge, two split PETG pins | Front button, end loop, staggered tracks |
-| [First assembly](#load-and-use) | [Play all](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cove-335a77a1f7d9.html#play=all) · [Inspect step](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cove-335a77a1f7d9.html#view=left&sample=12) | [Play all](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-rail-ece1efea04de.html#play=all) · [Inspect step](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-rail-ece1efea04de.html#view=slide&sample=25) |
+| [First assembly](#load-and-use) | [Play all](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cove-0728b30dbd34.html#play=all) · [Inspect step](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cove-0728b30dbd34.html#view=left&sample=12) | [Play all](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-rail-8c67f636674e.html#play=all) · [Inspect step](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-rail-8c67f636674e.html#view=slide&sample=25) |
 
 The [earlier M1](../dental_travel_case/notes/m1.md#full-box-print-feedback--2026-10-15)
 was much narrower at 74.2 mm. The owner could fit both items with effort,
@@ -64,8 +65,11 @@ shaped illustration of the 160 × 55 × 40 mm tube. The size views show
 the full **30 mm handle** and rectangular tube gauges. That handle hits the rigid jaws
 on insertion. The raised mouth lets the jaws return once it reaches the V.
 The extra 200 × 60 × 44 mm box is an engineering check for variation.
-The brush shoulder shape, bristle offset and switch height still need
-the real items. [What touches, what can give](notes/README.md#what-actually-touches).
+[Turning the head](notes/README.md#if-the-handle-rolls) exposed two tight
+corners. Both now have extra room. A wide neck can still catch on the
+shoulder posts, and a taper can miss them. The real shoulder, bristle
+offset and switch height remain unknown.
+[What touches, what can give](notes/README.md#what-actually-touches).
 
 | One colour | [Front edge](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-duo.html#compare&at=68&look=side&plain=1) | [Ends](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-duo.html#compare&at=68&look=end&plain=1) |
 | --- | --- | --- |
@@ -115,16 +119,16 @@ one. The small checks are independent of the full plates.
 
 | Item | Print report | STEP and raw Python | What remains unknown |
 | --- | --- | --- | --- |
-| Cove trial | None | [STEP](cove_trial.step) · [Source](cove_trial.py) · [Play](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cove-335a77a1f7d9.html#play=all&start=test-eyes) | Pin insertion, local catch and one handle grip |
+| Cove trial | None | [STEP](cove_trial.step) · [Source](cove_trial.py) · [Play](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-cove-0728b30dbd34.html#play=all&start=test-eyes) | Pin insertion, local catch and one handle grip |
 | Cove whole case | None | [STEP](cove_case.step) · [Source](cove_case.py) | Long-wall peel, regrip, loaded security and pin life |
-| Rail trial | None | [STEP](rail_trial.step) · [Source](rail_trial.py) · [Play](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-rail-ece1efea04de.html#play=all&start=test-slide) | One track, the button and a handle grip |
+| Rail trial | None | [STEP](rail_trial.step) · [Source](rail_trial.py) · [Play](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-rail-8c67f636674e.html#play=all&start=test-slide) | One track, the button and a handle grip |
 | Rail whole case | None | [STEP](rail_case.step) · [Source](rail_case.py) | Six-track alignment, wet purchase, bind and end retention |
 | Either case, short tube | None | [Spacer STEP](spacer.step) · [Source](spacer.py) | Actual tube shapes, rattle and cleaning |
 
 [Parametric parts](design.py) · [Plate layouts](layouts.py) ·
 [Assembly paths](guides.py) · [Real Orca slices and settings](notes/slicing.md) ·
 [What the small trials can answer](notes/README.md#first-print-and-test-procedure) ·
-[How to reproduce the checks](notes/repeat.md)
+[Decisions and how to repeat the checks](notes/repeat.md)
 
 ## Credits
 

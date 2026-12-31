@@ -9,11 +9,11 @@ parts. The brush and tube never go to the printer.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Cove trial](../cove_trial.step) | 4 | 29.98 g | 1 h 18 min 1 s | 71.550 mm | 61.379 mm |
 | [Rail trial](../rail_trial.step) | 3 | 28.42 g | 1 h 9 min 52 s | 69.550 mm | 99.300 mm |
-| [Cove](../cove_case.step) | 4 | 242.50 g | 5 h 50 min 49 s | 3.000 mm | 4.432 mm |
-| [Rail](../rail_case.step) | 2 | 329.60 g | 8 h 9 min 38 s | 2.505 mm | 1.880 mm |
+| [Cove](../cove_case.step) | 4 | 242.97 g | 5 h 52 min 14 s | 3.000 mm | 2.864 mm |
+| [Rail](../rail_case.step) | 2 | 329.03 g | 8 h 8 min 20 s | 2.505 mm | 1.880 mm |
 | [Spacer](../spacer.step) | 1 | 10.57 g | 31 min 54 s | 104.550 mm | 102.475 mm |
 
-The short tests use 12.4% and 8.6% of their respective main plates.
+The short tests use 12.3% and 8.6% of their respective main plates.
 They retain the grip section and a closure in its full orientation.
 Cove's two open frames keep the hinge-to-catch distance. Rail tests a
 single pair of tracks. The 160 mm tube needs **one** additional spacer.
@@ -62,11 +62,11 @@ Orca sliced the **mesh**. STEP import in the desktop slicer remains untested.
 | --- | ---: | ---: | ---: | ---: |
 | Cove trial | 7,006 | 0.103 mm | 3.569 mm | 0.480 mm |
 | Rail trial | 5,241 | 0.067 mm | None | None |
-| Cove | 15,246 | 0.080 mm | 3.569 mm | 0.480 mm |
-| Rail | 22,388 | 0.067 mm | None | None |
+| Cove | 15,287 | 0.103 mm | 3.569 mm | 0.480 mm |
+| Rail | 22,409 | 0.065 mm | None | None |
 | Spacer | 722 | 0.168 mm | None | None |
 
-All 50,603 starts had some previous-layer footprint under the initial
+All 50,665 starts had some previous-layer footprint under the initial
 bead. The straight 1.6 mm release stems, 1.5 mm jaws and 1.8 mm spacer
 wall were sampled at the recorded stations on every layer from 18 to
 105. No internal gap appeared at those cuts. Minimum covered widths
