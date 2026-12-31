@@ -56,16 +56,48 @@ for loc, power, radius, color in [
     ob.data.shape='DISK'
     ob.data.size=radius
     ob.rotation_euler=(mathutils.Vector((0,0,.4))-ob.location).to_track_quat('-Z','Y').to_euler()
-for filename in files:
-    bpy.ops.wm.ply_import(filepath=str(root / (filename+'.ply')))
-    obj=bpy.context.object
-    obj.scale=(.01,)*3
-    obj.data.materials.append(clay)
-    obj.data.polygons.foreach_set('use_smooth', [True]*len(obj.data.polygons))
-    for f,(yaw,pitch) in enumerate([(0,2),(-90,4),(-48,15),(134,22),(55,12),(-130,54),(-25,7),(180,5)][:frames]):
+
+if files[0]=='--gallery':
+    floor.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=(.442,.424,.388,1)
+    clay.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=(.525,.286,.147,1)
+    clay.node_tree.nodes.get('Principled BSDF').inputs['Roughness'].default_value=.445
+    studies = {
+    'hero':('chosen',-17,12,1.57,(10,0,57)),
+    'back':('chosen',133,15,1.55,(9,0,57)),
+    'open':('open',-5,6,1.58,(14,0,57)),
+    'tuck':('tuck',-5,6,1.58,(14,0,57)),
+    'profile':('chosen',-5,6,1.58,(14,0,57)),
+    'free':('free',16,16,2.0,(28,0,67)),
+    'piloted':('piloted',22,14,1.08,(30,0,37)),
+    'seated':('chosen',22,14,1.08,(30,0,37)),
+    'eye':('chosen',-18,8,.76,(-15,-4,76)),
+    }
+    for name in files[1:] or studies:
+        filename,yaw,pitch,scale,focus=studies[name]
+        bpy.ops.wm.ply_import(filepath=str(root / (filename+'.ply')))
+        obj=bpy.context.object
+        obj.scale=(.01,)*3
+        obj.data.materials.append(clay)
+        obj.data.polygons.foreach_set('use_smooth', [True]*len(obj.data.polygons))
         obj.rotation_euler.z=math.radians(-yaw)
-        cam.location=(0,-6*math.cos(math.radians(pitch)),.55+6*math.sin(math.radians(pitch)))
+        obj.location=-(obj.rotation_euler.to_matrix()@mathutils.Vector((focus[0],focus[1],0)))*.01
+        cam.data.ortho_scale=scale
+        cam.location=(0,-6*math.cos(math.radians(pitch)),.01*focus[2]+6*math.sin(math.radians(pitch)))
         cam.rotation_euler=(math.radians(90-pitch),0,0)
-        sc.render.filepath=str(root/(filename+str(f)+'.png'))
+        sc.render.filepath=str(root/(name+'-art.png'))
         bpy.ops.render.render(write_still=True)
-    bpy.data.objects.remove(obj,do_unlink=True)
+        bpy.data.objects.remove(obj,do_unlink=True)
+else:
+    for filename in files:
+        bpy.ops.wm.ply_import(filepath=str(root / (filename+'.ply')))
+        obj=bpy.context.object
+        obj.scale=(.01,)*3
+        obj.data.materials.append(clay)
+        obj.data.polygons.foreach_set('use_smooth', [True]*len(obj.data.polygons))
+        for f,(yaw,pitch) in enumerate([(0,2),(-90,4),(-48,15),(134,22),(55,12),(-130,54),(-25,7),(180,5)][:frames]):
+            obj.rotation_euler.z=math.radians(-yaw)
+            cam.location=(0,-6*math.cos(math.radians(pitch)),.55+6*math.sin(math.radians(pitch)))
+            cam.rotation_euler=(math.radians(90-pitch),0,0)
+            sc.render.filepath=str(root/(filename+str(f)+'.png'))
+            bpy.ops.render.render(write_still=True)
+        bpy.data.objects.remove(obj,do_unlink=True)
