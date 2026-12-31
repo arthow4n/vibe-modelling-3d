@@ -53,3 +53,19 @@ The mating cut belongs to a later operation and can change independently.
 
 Run `./execute.py --threads 1 model/squirrel_bramble/form.py` from the
 repository root to repeat the cage and fit checks.
+
+## Matching the camera
+
+For each comparison the body and tail were reopened from the delivered
+STEP files. The original brush uses Lookout’s installed placement at
+zero lift. The two jointed brushes use Flex’s installed fold, with
+all three bend angles at zero. Tessellations for Blender are temporary.
+Coordinates below are in millimetres. The material and lights stay fixed.
+
+| View | Direction from target | Target | Orthographic width |
+| --- | --- | --- | ---: |
+| Three-quarter | −0.54, −1, 0.32 | 0, 0, 34 | 134 |
+| Profile | 0, −1, 0.038 | 0, 0, 35 | 132 |
+
+Lookout and Lookout Flex have the same body geometry. Their identical
+body in these views comes from Lookout. Bramble uses a new solid.
