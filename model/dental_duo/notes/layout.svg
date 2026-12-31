@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1184" viewBox="0 0 680 592">
+<title>Two ways to carry an assembled toothbrush at the same scale</title>
+<desc>Plans, front and end elevations. Cove opens about the back edge. Rail pulls apart endways. Both carry the same 255 mm brush and 160 mm paste tube.</desc>
+<defs>
+ <linearGradient id="stone" x2="0" y2="100%"><stop stop-color="#9dcec7"/><stop offset=".13" stop-color="#c1dfd7"/><stop offset=".8" stop-color="#a8d1cb"/><stop offset="1" stop-color="#74aea8"/></linearGradient>
+ <linearGradient id="sand" x2="0" y2="100%"><stop stop-color="#c47759"/><stop offset=".16" stop-color="#e6ab8e"/><stop offset=".82" stop-color="#e4a384"/><stop offset="1" stop-color="#a75b46"/></linearGradient>
+ <pattern id="ribs" width="3" height="4" patternUnits="userSpaceOnUse"><path d="M1 0v4" stroke="#984331" stroke-width=".8"/></pattern>
+ <g id="brush">
+  <path d="M6 4Q6 0 10 0H142Q166 0 170 10L225 10V20H170Q166 30 142 30H10Q6 30 6 26Z" fill="#faf8ef"/>
+  <rect x="216" y="7.5" width="45" height="15" rx="7.5" fill="#faf8ef"/>
+  <rect x="231" y="9" width="28" height="12" rx="6" fill="#4a8f9c"/>
+  <ellipse cx="121" cy="15" rx="9" ry="6" fill="#d2ded9"/>
+ </g>
+ <g id="kit">
+  <path d="M15 43H251" stroke-width="2.4"/>
+  <use href="#brush" y="6"/>
+  <path d="M21 47Q111 46 145 55L158 59V89L145 93Q111 102 21 102Z" fill="#fff8eb"/>
+  <rect x="158" y="59" width="23" height="30" rx="3" fill="#607f8e"/>
+  <path d="M24 50V99M163 61V87M168 61V87M173 61V87M25 25v8m0-16V8m69 17v8m0-16V8" stroke-width="2.2"/>
+ </g>
+ <g id="vents" fill="#325854" stroke="none">
+  <rect width="3" height="13" rx="1.5" y="6"/><rect width="3" height="22" rx="1.5" x="6" y="1.5"/>
+  <rect width="3" height="25" rx="1.5" x="12"/><rect width="3" height="22" rx="1.5" x="18" y="1.5"/><rect width="3" height="13" rx="1.5" x="24" y="6"/>
+ </g>
+ <g id="hinge" fill="#76b1aa"><rect width="30" height="8" rx="2"/><path d="M8 0V8M22 0V8"/></g>
+ <g id="sleeve">
+  <rect width="250" height="112" rx="3" fill="url(#sand)"/>
+  <path d="M6 8H248M6 12H248M6 100H248M6 104H248M6 16H248M6 96H248" stroke="#b8694d"/>
+  <path d="M16 43H36M16 49H36M16 55H36M16 61H36M16 67H36" stroke-width="2.6" stroke-linecap="round"/>
+ </g>
+ <g id="front"><rect width="26" height="10" rx="4" fill="#326961"/><path d="M8 3H18M8 6H18" stroke="#d4ebe6"/></g>
+</defs>
+<rect width="100%" height="100%" fill="#fbfaf7"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#213b3d">
+ <text x="30" y="28" font-size="16" font-weight="bold">One brush, two ways in</text>
+ <text x="650" y="27" text-anchor="end" font-size="8">EARLY LAYOUT     /     SAME SCALE     /     mm</text>
+ <path d="M30 40H650M340 54V557" stroke="#c6d6d1" stroke-width=".75"/>
+ <text x="40" y="61" font-size="12" font-weight="bold">Cove     /     lift the lid</text>
+ <text x="375" y="61" font-size="12" font-weight="bold">Rail     /     draw out the tray</text>
+ <g font-size="8">
+  <text x="40" y="77">264 × 108 × 50, plus two hinge eyes</text>
+  <text x="375" y="77">264 × 112 × 54, with a 250 mm sleeve</text>
+ </g>
+ <g stroke="#274c4a" stroke-width=".8" stroke-linejoin="round" fill="none">
+  <g transform="translate(40 94)">
+   <use href="#hinge" x="39" y="-6"/><use href="#hinge" x="195" y="-6"/>
+   <rect width="264" height="108" rx="19" fill="url(#stone)"/>
+   <use href="#vents" x="218" y="12"/>
+   <path d="M111 108Q132 102 153 108"/>
+   <rect y="130" width="264" height="50" rx="10" fill="url(#stone)"/>
+   <path d="M0 155H264"/><use href="#front" x="119" y="142"/>
+   <rect y="200" width="108" height="50" rx="10" fill="url(#stone)"/>
+   <path d="M0 225H108"/><circle cx="112" cy="225" r="4" fill="#76b1aa"/>
+   <rect x="149" y="200" width="108" height="50" rx="10" fill="#fffdf7"/>
+   <circle cx="236" cy="225" r="15" fill="#d4e5e0"/><path d="M214 202V248"/>
+   <ellipse cx="183" cy="226" rx="27.5" ry="20" fill="#f3d9c4"/>
+  </g>
+  <g transform="translate(375 92)">
+   <use href="#sleeve"/>
+   <rect x="250" width="14" height="112" rx="3" fill="url(#ribs)"/>
+   <rect y="130" width="264" height="54" rx="4" fill="url(#sand)"/>
+   <path d="M250 130V184"/><rect x="250" y="131" width="12" height="52" rx="3" fill="url(#ribs)"/>
+   <rect x="218" y="150" width="17" height="12" rx="4" fill="#914432"/>
+   <rect y="200" width="112" height="54" rx="16" fill="url(#sand)"/>
+   <rect x="148" y="200" width="112" height="54" rx="16" fill="#fffdf7"/>
+   <path d="M151 225Q151 251 167 251H240Q257 251 257 225M215 228V251" stroke-width="2"/>
+   <circle cx="236" cy="225" r="15" fill="#d4e5e0"/>
+   <ellipse cx="183" cy="227" rx="27.5" ry="20" fill="#f3d9c4"/>
+  </g>
+  <g transform="translate(40 370) scale(1 .72)">
+   <rect width="264" height="108" rx="19" fill="#cae6df"/>
+   <rect x="4" y="4" width="256" height="100" rx="15"/>
+   <use href="#vents" x="218" y="70"/>
+   <use href="#hinge" x="39" y="108"/><use href="#hinge" x="195" y="108"/>
+   <rect y="116" width="264" height="108" rx="19" fill="#abcfca"/>
+   <use href="#kit" y="116"/>
+  </g>
+  <g transform="translate(375 370) scale(1 .72)">
+   <use href="#sleeve"/>
+   <rect y="118" width="264" height="108" rx="5" fill="#f4d0b6"/>
+   <use href="#kit" y="118"/>
+   <rect x="250" y="118" width="14" height="108" rx="3" fill="url(#ribs)"/>
+  </g>
+ </g>
+ <g font-size="8">
+  <text x="40" y="359">End and section   ·   both halves on the counter</text>
+  <text x="375" y="359">End and section   ·   pull 250 mm, park the sleeve behind</text>
+  <text x="40" y="552">One press point. The lid stays attached.</text>
+  <text x="375" y="552">The drawing exposes a problem at the right end.</text>
+  <text x="40" y="565">Check the rear swing and any peel at the ends.</text>
+  <text x="375" y="565">Move the vents over the head and test the short pull.</text>
+  <text x="40" y="582" fill="#617571">The lower pair tilts toward the viewer. Contents are approximate. The cutaway uses the 30 mm handle and full tube.</text>
+ </g>
+</g>
+</svg>
