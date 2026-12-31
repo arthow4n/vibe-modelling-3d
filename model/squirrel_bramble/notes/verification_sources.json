@@ -1,0 +1,577 @@
+{
+  "user_requirements": [
+    {
+      "id": "squirrel.bramble",
+      "text": "Create a distinct organic squirrel sculpture. Keep Lookout and Flex intact.",
+      "source": {
+        "reference": "model/squirrel_bramble/notes/brief.md#cq-009",
+        "statement": "Use a freeform surface and compare the squirrel with both predecessors."
+      },
+      "acceptance_criteria": [
+        "Use real references to develop the posture, face and paws.",
+        "Show the full body with its tail from the same cameras at the same scale.",
+        "Produce a solid STEP with curved, editable surfaces and a balanced stance."
+      ]
+    },
+    {
+      "id": "squirrel.motion",
+      "text": "Keep the natural, articulated movement that worked on Flick.",
+      "source": {
+        "reference": "model/squirrel_bramble/notes/brief.md#cq-009",
+        "statement": "Preserve the animated poses based on the licensed squirrel film."
+      },
+      "acceptance_criteria": [
+        "Keep the flexible tail style of Flick.",
+        "Base biological movement on real licensed squirrel footage."
+      ]
+    },
+    {
+      "id": "squirrel.capture",
+      "text": "The upright brush must stay on the body under its own weight.",
+      "source": {
+        "reference": "model/squirrel_bramble/notes/brief.md#shared-attachment",
+        "statement": "Match the shared joint and verify the full brush under gravity."
+      },
+      "acceptance_criteria": [
+        "Retain the full upright tail.",
+        "A short trial cannot stand in for the whole brush.",
+        "Check the shorter shared attachment on the delivered body before offering a print."
+      ]
+    },
+    {
+      "id": "squirrel.release",
+      "text": "Let the owner deliberately remove and refit the brush.",
+      "source": {
+        "reference": "model/squirrel_bramble/notes/brief.md#cq-009",
+        "statement": "Preserve deliberate removal and refit."
+      },
+      "acceptance_criteria": [
+        "The brush can still come off deliberately."
+      ]
+    },
+    {
+      "id": "squirrel.bed",
+      "text": "Soften the flat print side of the brush where feasible while preserving the print, captive bearings and strength.",
+      "source": {
+        "reference": "model/squirrel_bramble/notes/brief.md#cq-009",
+        "statement": "Preserve underside relief without compromising strength or movement."
+      },
+      "acceptance_criteria": [
+        "Relief must leave the working joints and load paths intact."
+      ]
+    },
+    {
+      "id": "squirrel.print",
+      "text": "Make the parts printable in the approved materials on the owner’s equipment without added hardware.",
+      "source": {
+        "reference": "model/squirrel_bramble/notes/brief.md#cq-009",
+        "statement": "Use a Q2C with the approved polymer. Supply STEP and use no extra hardware."
+      },
+      "acceptance_criteria": [
+        "QIDI Q2C with 0.4 mm nozzle.",
+        "PETG or TPU. No added hardware.",
+        "Offer STEP files."
+      ]
+    }
+  ],
+  "digital": [
+    [
+      "squirrel.bramble",
+      "form",
+      "CAD and review",
+      "Compare the photo-informed freeform body with both original squirrels. Require curved STEP faces, closed patch boundaries and independent surface samples."
+    ],
+    [
+      "squirrel.bramble",
+      "stance",
+      "statics",
+      "Keep the combined centre inside the paw hull through independent travel, including a heavier brush."
+    ],
+    [
+      "squirrel.motion",
+      "film",
+      "review",
+      "Use the same 17 measured pose labels and joint angles as Flick with the licensed film frames. Keep the hand reset separate."
+    ],
+    [
+      "squirrel.motion",
+      "captive",
+      "CAD",
+      "Three free print gaps, seated stops at the original angles, blocked overtravel and pull-apart controls, and separated non-neighbours."
+    ],
+    [
+      "squirrel.capture",
+      "load",
+      "statics",
+      "Support the upright gravity wrench of all four parts on actual closed contacts, without friction, including the filmed rise and curl, adverse upright posture and all stops. Removing essential reactions must fail."
+    ],
+    [
+      "squirrel.capture",
+      "escape",
+      "CAD",
+      "Oppose reverse pitch, pull and vertical lift at the reference seat, including a reduced journal and widened slot."
+    ],
+    [
+      "squirrel.capture",
+      "shared",
+      "CAD and slice",
+      "Use the verified shorter shared joint, with positive fit, load, release and clearance evidence on Bramble."
+    ],
+    [
+      "squirrel.release",
+      "path",
+      "CAD",
+      "Insert the open brush from loose pieces, seat without interference, and deliberately reverse through the flats, clearing the head. Include misalignment and folded-tip controls."
+    ],
+    [
+      "squirrel.release",
+      "playback",
+      "review",
+      "Inspect first assembly and normal use on the delivered geometry including mobile playback, marking, drawing and captioned export."
+    ],
+    [
+      "squirrel.bed",
+      "relief",
+      "CAD and slice",
+      "Resolve bowed valleys on every formerly flat link. Keep material below the bearing shoulders and clearance around each actual spindle."
+    ],
+    [
+      "squirrel.print",
+      "beds",
+      "slice",
+      "Reopen the delivered one-body and four-piece STEP beds, match every solid to the sliced input, and verify Q2C PETG profiles, placement, support access and build margins."
+    ],
+    [
+      "squirrel.print",
+      "stock",
+      "CAD and slice",
+      "Verify 2.4 mm under the seat and 3 mm behind both pivots. Check 1.5 mm at the sampled ear positions. Inspect the chin and socket sections for tree placement."
+    ],
+    [
+      "squirrel.print",
+      "muzzle",
+      "Slice",
+      "Resolve the remaining outer wall warning at the muzzle before recommending a print."
+    ],
+    [
+      "squirrel.print",
+      "passage",
+      "slice",
+      "Leave three open radial bands and an open extraction path on the nominal paths. Bound any stop bias inside the angular capture check."
+    ]
+  ],
+  "physical": [
+    [
+      "squirrel.bramble",
+      "stance-print",
+      "The assembled print stands on its feet throughout use."
+    ],
+    [
+      "squirrel.motion",
+      "movement-print",
+      "All three bends move freely between their stops and stay captive."
+    ],
+    [
+      "squirrel.capture",
+      "full-print",
+      "The full raised tail stays attached without hand support, including after repeated use."
+    ],
+    [
+      "squirrel.release",
+      "fit-print",
+      "Removal and refit are deliberate, comfortable and repeatable on the actual print."
+    ],
+    [
+      "squirrel.bed",
+      "finish-print",
+      "The underside prints cleanly and the working sections do not weaken in use."
+    ],
+    [
+      "squirrel.print",
+      "process-print",
+      "The chosen setup prints both pieces successfully and the supports come away cleanly."
+    ]
+  ],
+  "fixtures": {
+    "squirrel.capture/load": {
+      "source": "model/squirrel_bramble/notes/brief.md",
+      "cases": [
+        {
+          "parts": 4,
+          "bends_deg": [
+            23,
+            51,
+            49
+          ]
+        },
+        {
+          "parts": 4,
+          "bends_deg": [
+            9,
+            82,
+            131
+          ]
+        },
+        {
+          "parts": 4,
+          "bends_deg": [
+            34,
+            76,
+            44
+          ]
+        },
+        {
+          "parts": 4,
+          "bends_deg": [
+            34,
+            88,
+            132
+          ]
+        }
+      ]
+    },
+    "squirrel.print/beds": {
+      "source": "model/squirrel_bramble/notes/brief.md",
+      "cases": [
+        {
+          "file": "body.step",
+          "solids": 1,
+          "nozzle_mm": 0.4,
+          "layer_mm": 0.2,
+          "trees": true
+        },
+        {
+          "file": "tail.step",
+          "solids": 4,
+          "nozzle_mm": 0.4,
+          "layer_mm": 0.2,
+          "trees": true
+        }
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "variant": "bramble",
+      "model": "squirrel_bramble",
+      "tested_sha256": "b733ed27f7fec1a0d97412429f3c6c04ff8de630977b3d77d48f85daf7356a71",
+      "inputs": [
+        ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json",
+        ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.20-standard-adaptive-cubic-7.json",
+        ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json",
+        "assembly_geometry/__init__.py",
+        "assembly_geometry/approach.py",
+        "assembly_geometry/configuration.py",
+        "assembly_geometry/installation.py",
+        "assembly_geometry/queries.py",
+        "cad_inspection/assembly_movie.js",
+        "cad_inspection/checks.py",
+        "cad_inspection/evaluation.py",
+        "cad_inspection/exchange.py",
+        "cad_inspection/export_video.js",
+        "cad_inspection/read-sketch.mjs",
+        "cad_inspection/render.py",
+        "cad_inspection/review.html",
+        "cad_inspection/review.py",
+        "cad_inspection/sliced.py",
+        "cad_inspection/spec.py",
+        "cad_inspection/walkthrough.js",
+        "docs/images/bramble/align.svg",
+        "docs/images/bramble/aligned.webp",
+        "docs/images/bramble/body.webp",
+        "docs/images/bramble/bramble-near.webp",
+        "docs/images/bramble/bramble-profile.webp",
+        "docs/images/bramble/cad-1070.webp",
+        "docs/images/bramble/cad-1071.webp",
+        "docs/images/bramble/cad-1072.webp",
+        "docs/images/bramble/cad-1073.webp",
+        "docs/images/bramble/cad-1074.webp",
+        "docs/images/bramble/cad-1075.webp",
+        "docs/images/bramble/cad-1076.webp",
+        "docs/images/bramble/cad-1077.webp",
+        "docs/images/bramble/cad-1078.webp",
+        "docs/images/bramble/cad-1079.webp",
+        "docs/images/bramble/cad-1080.webp",
+        "docs/images/bramble/cad-1081.webp",
+        "docs/images/bramble/cad-1082.webp",
+        "docs/images/bramble/cad-1083.webp",
+        "docs/images/bramble/cad-1084.webp",
+        "docs/images/bramble/cad-1085.webp",
+        "docs/images/bramble/cad-1086.webp",
+        "docs/images/bramble/comparison-near.webp",
+        "docs/images/bramble/comparison-profile.webp",
+        "docs/images/bramble/entry.webp",
+        "docs/images/bramble/face.webp",
+        "docs/images/bramble/flex-near.webp",
+        "docs/images/bramble/flex-profile.webp",
+        "docs/images/bramble/hook.webp",
+        "docs/images/bramble/lookout-near.webp",
+        "docs/images/bramble/lookout-profile.webp",
+        "docs/images/bramble/off.webp",
+        "docs/images/bramble/open.webp",
+        "docs/images/bramble/raised.webp",
+        "docs/images/bramble/seat.svg",
+        "docs/images/bramble/slide.svg",
+        "docs/images/flick/field-1070.jpg",
+        "docs/images/flick/field-1071.jpg",
+        "docs/images/flick/field-1072.jpg",
+        "docs/images/flick/field-1073.jpg",
+        "docs/images/flick/field-1074.jpg",
+        "docs/images/flick/field-1075.jpg",
+        "docs/images/flick/field-1076.jpg",
+        "docs/images/flick/field-1077.jpg",
+        "docs/images/flick/field-1078.jpg",
+        "docs/images/flick/field-1079.jpg",
+        "docs/images/flick/field-1080.jpg",
+        "docs/images/flick/field-1081.jpg",
+        "docs/images/flick/field-1082.jpg",
+        "docs/images/flick/field-1083.jpg",
+        "docs/images/flick/field-1084.jpg",
+        "docs/images/flick/field-1085.jpg",
+        "docs/images/flick/field-1086.jpg",
+        "docs/images/lookout-flex/align.svg",
+        "docs/images/lookout-flex/aligned.webp",
+        "docs/images/lookout-flex/back.webp",
+        "docs/images/lookout-flex/cad-1070.webp",
+        "docs/images/lookout-flex/cad-1071.webp",
+        "docs/images/lookout-flex/cad-1072.webp",
+        "docs/images/lookout-flex/cad-1073.webp",
+        "docs/images/lookout-flex/cad-1074.webp",
+        "docs/images/lookout-flex/cad-1075.webp",
+        "docs/images/lookout-flex/cad-1076.webp",
+        "docs/images/lookout-flex/cad-1077.webp",
+        "docs/images/lookout-flex/cad-1078.webp",
+        "docs/images/lookout-flex/cad-1079.webp",
+        "docs/images/lookout-flex/cad-1080.webp",
+        "docs/images/lookout-flex/cad-1081.webp",
+        "docs/images/lookout-flex/cad-1082.webp",
+        "docs/images/lookout-flex/cad-1083.webp",
+        "docs/images/lookout-flex/cad-1084.webp",
+        "docs/images/lookout-flex/cad-1085.webp",
+        "docs/images/lookout-flex/cad-1086.webp",
+        "docs/images/lookout-flex/comparison.webp",
+        "docs/images/lookout-flex/entry.webp",
+        "docs/images/lookout-flex/folded.webp",
+        "docs/images/lookout-flex/hook.webp",
+        "docs/images/lookout-flex/loose.webp",
+        "docs/images/lookout-flex/off.webp",
+        "docs/images/lookout-flex/open.webp",
+        "docs/images/lookout-flex/plate.webp",
+        "docs/images/lookout-flex/raised.webp",
+        "docs/images/lookout-flex/seat.svg",
+        "docs/images/lookout-flex/slide.svg",
+        "docs/objects/bramble-compare.mjs",
+        "docs/objects/bramble.css",
+        "docs/objects/bramble.json",
+        "docs/objects/flick.css",
+        "docs/objects/flick.json",
+        "docs/objects/flick.mjs",
+        "docs/objects/lookout-flex-ui.mjs",
+        "docs/objects/lookout-flex.json",
+        "docs/objects/lookout-flex.mjs",
+        "docs/objects/lookout.css",
+        "docs/objects/lookout.json",
+        "docs/objects/lookout.mjs",
+        "docs/objects/mp4.mjs",
+        "docs/objects/myoarm.mjs",
+        "docs/objects/myohand.mjs",
+        "docs/objects/orbit.mjs",
+        "docs/objects/palm.mjs",
+        "docs/objects/product.css",
+        "docs/objects/sections.mjs",
+        "docs/objects/solids.mjs",
+        "docs/objects/squirrel.css",
+        "docs/objects/use-guides.mjs",
+        "docs/objects/use-model.mjs",
+        "docs/objects/use-movie.mjs",
+        "docs/objects/use-player.mjs",
+        "docs/objects/use-sequence.mjs",
+        "docs/objects/use-video.mjs",
+        "docs/objects/use.css",
+        "docs/objects/view-link.mjs",
+        "docs/objects/webxr-hand.mjs",
+        "docs/portable-review.mjs",
+        "docs/reviews/squirrel-bramble-c16902778e2e.html",
+        "docs/reviews/squirrel-bramble.html",
+        "docs/reviews/squirrel-lookout-flex-317f463a6674.html",
+        "docs/reviews/squirrel-lookout-flex.html",
+        "docs/sketch/blank.mjs",
+        "docs/sketch/editor.mjs",
+        "docs/sketch/image.mjs",
+        "docs/sketch/ink.mjs",
+        "docs/sketch/launch.mjs",
+        "docs/sketch/paper.mjs",
+        "docs/sketch/portable.mjs",
+        "docs/sketch/review.mjs",
+        "docs/sketch/selection.js",
+        "docs/sketch/sheet.mjs",
+        "docs/sketch/transfer.mjs",
+        "docs/sketch/ui.mjs",
+        "evaluate_model.py",
+        "examples/fit/action.mjs",
+        "examples/fit/arm.py",
+        "examples/fit/check.py",
+        "examples/fit/comparison.py",
+        "examples/fit/contact.mjs",
+        "examples/fit/coordination.json",
+        "examples/fit/coordination.py",
+        "examples/fit/hand-clearance.mjs",
+        "examples/fit/refine.mjs",
+        "examples/fit/scene.mjs",
+        "examples/fit/trace.mjs",
+        "examples/fit/trajectory.py",
+        "execution/identity.py",
+        "execution/print_mesh.py",
+        "model/squirrel/skin.py",
+        "model/squirrel_bramble/README.md",
+        "model/squirrel_bramble/assembly_guide.py",
+        "model/squirrel_bramble/beds.py",
+        "model/squirrel_bramble/body.py",
+        "model/squirrel_bramble/body.step",
+        "model/squirrel_bramble/catalog.mjs",
+        "model/squirrel_bramble/check-mesh.mjs",
+        "model/squirrel_bramble/checkpaths.py",
+        "model/squirrel_bramble/ears.py",
+        "model/squirrel_bramble/envelope.py",
+        "model/squirrel_bramble/exterior.py",
+        "model/squirrel_bramble/form.py",
+        "model/squirrel_bramble/handling.py",
+        "model/squirrel_bramble/inspect_stem.py",
+        "model/squirrel_bramble/installation.py",
+        "model/squirrel_bramble/mechanics.py",
+        "model/squirrel_bramble/mesh.py",
+        "model/squirrel_bramble/notes/approach.webp",
+        "model/squirrel_bramble/notes/beds.json",
+        "model/squirrel_bramble/notes/brief.md",
+        "model/squirrel_bramble/notes/checkpaths.json",
+        "model/squirrel_bramble/notes/checks.md",
+        "model/squirrel_bramble/notes/chin.svg",
+        "model/squirrel_bramble/notes/ears.json",
+        "model/squirrel_bramble/notes/envelope.json",
+        "model/squirrel_bramble/notes/far.webp",
+        "model/squirrel_bramble/notes/form.json",
+        "model/squirrel_bramble/notes/form.md",
+        "model/squirrel_bramble/notes/hold-260.json",
+        "model/squirrel_bramble/notes/hold-340.json",
+        "model/squirrel_bramble/notes/installation.json",
+        "model/squirrel_bramble/notes/lift.webp",
+        "model/squirrel_bramble/notes/load.json",
+        "model/squirrel_bramble/notes/muzzle.svg",
+        "model/squirrel_bramble/notes/out.webp",
+        "model/squirrel_bramble/notes/pinch.webp",
+        "model/squirrel_bramble/notes/pins.svg",
+        "model/squirrel_bramble/notes/playback.json",
+        "model/squirrel_bramble/notes/release.webp",
+        "model/squirrel_bramble/notes/sections.json",
+        "model/squirrel_bramble/notes/short-fit.json",
+        "model/squirrel_bramble/notes/short-sweep.json",
+        "model/squirrel_bramble/notes/skin.json",
+        "model/squirrel_bramble/notes/stops.svg",
+        "model/squirrel_bramble/notes/sweep.json",
+        "model/squirrel_bramble/receiver.py",
+        "model/squirrel_bramble/sculpt.py",
+        "model/squirrel_bramble/sections.py",
+        "model/squirrel_bramble/stills.mjs",
+        "model/squirrel_bramble/subdivision.py",
+        "model/squirrel_bramble/verification.py",
+        "model/squirrel_flick/README.md",
+        "model/squirrel_flick/animal.py",
+        "model/squirrel_flick/bands.py",
+        "model/squirrel_flick/bed.py",
+        "model/squirrel_flick/beds.json",
+        "model/squirrel_flick/body.py",
+        "model/squirrel_flick/body.step",
+        "model/squirrel_flick/brush.py",
+        "model/squirrel_flick/envelope.py",
+        "model/squirrel_flick/meshes.py",
+        "model/squirrel_flick/motion.py",
+        "model/squirrel_flick/notes/field.md",
+        "model/squirrel_flick/notes/hold.json",
+        "model/squirrel_flick/operate.py",
+        "model/squirrel_flick/sample.py",
+        "model/squirrel_flick/tail.py",
+        "model/squirrel_flick/tail.step",
+        "model/squirrel_flick/trial.py",
+        "model/squirrel_flick/trial.step",
+        "model/squirrel_lookout/README.md",
+        "model/squirrel_lookout/balance.py",
+        "model/squirrel_lookout/bed.py",
+        "model/squirrel_lookout/beds.json",
+        "model/squirrel_lookout/body.py",
+        "model/squirrel_lookout/body.step",
+        "model/squirrel_lookout/face.py",
+        "model/squirrel_lookout/haunch.py",
+        "model/squirrel_lookout/joint.py",
+        "model/squirrel_lookout/lower.py",
+        "model/squirrel_lookout/meshes.py",
+        "model/squirrel_lookout/notes/purchase.json",
+        "model/squirrel_lookout/operate.py",
+        "model/squirrel_lookout/plume.py",
+        "model/squirrel_lookout/stance.py",
+        "model/squirrel_lookout/tail.step",
+        "model/squirrel_lookout_flex/README.md",
+        "model/squirrel_lookout_flex/assembly_guide.py",
+        "model/squirrel_lookout_flex/bands.py",
+        "model/squirrel_lookout_flex/bed.py",
+        "model/squirrel_lookout_flex/body.py",
+        "model/squirrel_lookout_flex/body.step",
+        "model/squirrel_lookout_flex/browser.mjs",
+        "model/squirrel_lookout_flex/brush.py",
+        "model/squirrel_lookout_flex/envelope.py",
+        "model/squirrel_lookout_flex/grip.mjs",
+        "model/squirrel_lookout_flex/grip.py",
+        "model/squirrel_lookout_flex/installation.py",
+        "model/squirrel_lookout_flex/load.py",
+        "model/squirrel_lookout_flex/loose.py",
+        "model/squirrel_lookout_flex/meshes.py",
+        "model/squirrel_lookout_flex/motion.py",
+        "model/squirrel_lookout_flex/notes/approach.webp",
+        "model/squirrel_lookout_flex/notes/bands.json",
+        "model/squirrel_lookout_flex/notes/bearing.svg",
+        "model/squirrel_lookout_flex/notes/beds.json",
+        "model/squirrel_lookout_flex/notes/brief.md",
+        "model/squirrel_lookout_flex/notes/checks.md",
+        "model/squirrel_lookout_flex/notes/creases.svg",
+        "model/squirrel_lookout_flex/notes/envelope.json",
+        "model/squirrel_lookout_flex/notes/far.webp",
+        "model/squirrel_lookout_flex/notes/flick.json",
+        "model/squirrel_lookout_flex/notes/handling.md",
+        "model/squirrel_lookout_flex/notes/hold-260.json",
+        "model/squirrel_lookout_flex/notes/hold-340.json",
+        "model/squirrel_lookout_flex/notes/installation.json",
+        "model/squirrel_lookout_flex/notes/key.svg",
+        "model/squirrel_lookout_flex/notes/lift.webp",
+        "model/squirrel_lookout_flex/notes/load.json",
+        "model/squirrel_lookout_flex/notes/out.webp",
+        "model/squirrel_lookout_flex/notes/pinch.webp",
+        "model/squirrel_lookout_flex/notes/pins.json",
+        "model/squirrel_lookout_flex/notes/pins.svg",
+        "model/squirrel_lookout_flex/notes/playback.json",
+        "model/squirrel_lookout_flex/notes/release.webp",
+        "model/squirrel_lookout_flex/notes/relief.json",
+        "model/squirrel_lookout_flex/notes/retention.md",
+        "model/squirrel_lookout_flex/notes/root.json",
+        "model/squirrel_lookout_flex/notes/seat.json",
+        "model/squirrel_lookout_flex/notes/settling.json",
+        "model/squirrel_lookout_flex/notes/sweep.json",
+        "model/squirrel_lookout_flex/notes/verification_sources.json",
+        "model/squirrel_lookout_flex/operate.py",
+        "model/squirrel_lookout_flex/parts.py",
+        "model/squirrel_lookout_flex/relief.py",
+        "model/squirrel_lookout_flex/seat.py",
+        "model/squirrel_lookout_flex/settling.py",
+        "model/squirrel_lookout_flex/stills.mjs",
+        "model/squirrel_lookout_flex/sweep.mjs",
+        "model/squirrel_lookout_flex/tail.py",
+        "model/squirrel_lookout_flex/tail.step",
+        "model/squirrel_lookout_flex/verification.py",
+        "physical_analysis/manufacturing.py",
+        "physical_analysis/statics.py",
+        "product_verification/__init__.py",
+        "product_verification/acceptance.py",
+        "pyproject.toml",
+        "uv.lock"
+      ]
+    }
+  ]
+}

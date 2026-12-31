@@ -641,6 +641,105 @@
       "sparse_infill_pattern": "adaptivecubic",
       "curr_bed_type": "High Temp Plate"
     },
-    "delivered_step_sha256": "f5a53c068503fad4e09e425495fc040c8b442057992b5fe1a8c5c0489f7ff6b2"
+    "delivered_step_sha256": "f5a53c068503fad4e09e425495fc040c8b442057992b5fe1a8c5c0489f7ff6b2",
+    "feed": {
+      "stem": {
+        "feed_g": 4.441461,
+        "feed_centre_mm": [
+          44.55164,
+          34.28433,
+          9.209
+        ]
+      },
+      "lower": {
+        "feed_g": 4.393175,
+        "feed_centre_mm": [
+          38.38208,
+          52.81422,
+          10.67415
+        ]
+      },
+      "middle": {
+        "feed_g": 4.284607,
+        "feed_centre_mm": [
+          22.11118,
+          69.15266,
+          10.55659
+        ]
+      },
+      "tip": {
+        "feed_g": 2.712109,
+        "feed_centre_mm": [
+          11.84216,
+          82.86017,
+          12.23536
+        ]
+      }
+    },
+    "radial_gaps_mm": [
+      {
+        "same": [
+          0.4454,
+          5.8,
+          5.8
+        ],
+        "adjoining": [
+          0.2656,
+          6.0,
+          5.8
+        ]
+      },
+      {
+        "same": [
+          0.4454,
+          5.8,
+          5.8
+        ],
+        "adjoining": [
+          0.2651,
+          6.0,
+          5.8
+        ]
+      },
+      {
+        "same": [
+          0.4453,
+          10.6,
+          10.6
+        ],
+        "adjoining": [
+          0.2653,
+          6.0,
+          5.8
+        ]
+      }
+    ],
+    "support_bounds_mm": {
+      "Support": [
+        [
+          12.56,
+          8.59,
+          0.2
+        ],
+        [
+          36.48,
+          27.91,
+          8.0
+        ]
+      ],
+      "Support interface": [
+        [
+          15.78,
+          13.19,
+          8.2
+        ],
+        [
+          34.93,
+          24.03,
+          8.4
+        ]
+      ]
+    },
+    "critical_regions_only": true
   }
 }

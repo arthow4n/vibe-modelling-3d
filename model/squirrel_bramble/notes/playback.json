@@ -1,0 +1,79 @@
+{
+  "browser": "151.0.7922.173",
+  "phone": {
+    "width": 390,
+    "height": 844
+  },
+  "assembly": "reviews/squirrel-bramble-c16902778e2e.html",
+  "movies": {
+    "remove": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": "2.291667",
+      "nb_frames": "55",
+      "bytes": 522700
+    },
+    "whole": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 720,
+      "height": 1280,
+      "duration": "8.041667",
+      "nb_frames": "193",
+      "bytes": 1749895
+    },
+    "assembly": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": "5.583333",
+      "nb_frames": "134",
+      "bytes": 1399232
+    }
+  },
+  "feedback": {
+    "use": {
+      "notes": 2,
+      "characters": 12137,
+      "hash": 336
+    },
+    "seat": {
+      "notes": 2,
+      "characters": 12137,
+      "hash": 633
+    },
+    "build": {
+      "notes": 2,
+      "characters": 12137,
+      "hash": 448
+    }
+  },
+  "pairs": [
+    1070,
+    1071,
+    1072,
+    1073,
+    1074,
+    1075,
+    1076,
+    1077,
+    1078,
+    1079,
+    1080,
+    1081,
+    1082,
+    1083,
+    1084,
+    1085,
+    1086
+  ],
+  "passed": [
+    "use",
+    "build",
+    "video",
+    "tour"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "control_vertices": 1602,
+  "quads": 1600,
+  "edges": 3200,
+  "original_patches": {
+    "9": 576,
+    "4": 1024
+  },
+  "boundary_max_mm": 3.6255199397114215e-14,
+  "additional_samples": 332800,
+  "p99_mm": 0.0003636746245760475,
+  "max_mm": 0.0026024164967029455
+}

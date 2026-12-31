@@ -7,6 +7,12 @@ mechanism still needs verification on this body.
 
 ![Bramble, crouched with the articulated brush folded over the back](../../docs/images/bramble/bramble-near.webp)
 
+[Turn Bramble in 3D](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble.html#flick) ·
+[See the head](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble.html#off&look=face&plain=1) ·
+[Move each bend](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble.html#bend) ·
+[Watch the tail](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble.html#flick&play=use) ·
+[Compare all three](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble.html#compare)
+
 ## Same camera and scale
 
 From left to right, **Lookout**, **Lookout Flex** and **Bramble**.
@@ -23,7 +29,28 @@ joints. The body's continuous shoulder and folded ankle stand out
 in profile. The turned head, swept ear rims and staggered feet are
 easier to see from the front. [Photographs and surface construction](notes/form.md).
 
+| The trailing forefoot and folded ankle | The ear cups and turned muzzle |
+| --- | --- |
+| [![Bramble without the brush from the side](../../docs/images/bramble/body.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble.html#off) | [![A cupped ear, paired muzzle pads and leading paw](../../docs/images/bramble/face.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble.html#off&look=face&plain=1) |
+
 ## Reference fit
+
+[Play all](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble-c16902778e2e.html#play=all) ·
+[Inspect step](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble-c16902778e2e.html#view=seat&sample=15) ·
+[Line up the slot](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble.html#remove&at=2&look=root) ·
+[Take off the brush](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble.html#remove&at=3) ·
+[Inspect the body](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble.html#off)
+
+Open all three bends to clear the ears. Lean the stem 21° towards the
+head. The opening now lines up with the two flats on the pivots. Slide
+the brush up and back. Reverse the slide to refit, then rock the heel
+down onto the seat. The animation guides each rigid piece by hand.
+
+| Approach | Slot aligned | Seated |
+| --- | --- | --- |
+| [![Open brush near the socket](../../docs/images/bramble/entry.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble-c16902778e2e.html#view=seat&sample=4) | [![Slotted stem over both pivots](../../docs/images/bramble/aligned.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble-c16902778e2e.html#view=seat&sample=15) | [![Stem resting on the heel](../../docs/images/bramble/open.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/squirrel-bramble-c16902778e2e.html#view=seat&sample=22) |
+
+## Study files
 
 [Body STEP for inspection](body.step) · [Existing Flex brush STEP](../squirrel_lookout_flex/tail.step) ·
 [Build the body](body.py) · [Uncut sculpture](exterior.py) · [Socket operation](receiver.py)
@@ -35,12 +62,18 @@ The full brush is needed to study its weight and leverage.
 
 ## Print status
 
-No physical print reported for this model. The two QIDI Q2C PETG jobs
+**DENY. Do not print.** No physical print reported for this model. The two QIDI Q2C PETG jobs
 were simulated separately with a 0.4 mm nozzle and 0.20 mm layers.
 OrcaSlicer estimates 21.05 g with trees for the new body and 17.06 g
 with critical trees for the reference tail. These are mesh slices.
-Import through the printer's STEP interface, support cleanup, friction,
+The slicer leaves a possible unsupported edge near the nose.
+The simulated printed seat needs friction to hold the raised tail.
+Direct STEP import in the printer software, support cleanup,
 retention and wear remain unverified.
+
+[Read the fit and slicing checks](notes/checks.md) ·
+[Review the requirement](notes/brief.md) ·
+[Repeat the decision](notes/checks.md#decision-checks)
 
 ## Credits
 

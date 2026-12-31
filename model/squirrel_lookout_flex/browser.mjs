@@ -8,7 +8,9 @@ import {launchBrowser,openReview,readPaste} from '../../cad_inspection/read-sket
 
 const destination=process.argv[2]||'.execution/flex-browser'
 await mkdir(destination,{recursive:true})
-const name='reviews/squirrel-lookout-flex.html'
+const bramble=process.argv.includes('--bramble')
+const filter=process.argv.slice(3).filter(arg=>arg!=='--bramble')
+const name=bramble?'reviews/squirrel-bramble.html':'reviews/squirrel-lookout-flex.html'
 const product=await readFile('docs/'+name,'utf8')
 const assembly='reviews/'+product.match(/data-assembly href="([^"]+)#/)[1]
 const browser=await launchBrowser()
@@ -136,8 +138,9 @@ async function use(){
   await tab.locator('#print').scrollIntoViewIfNeeded()
   await tab.locator('#print img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())))
   const beds=await tab.locator('#print a[href$=".step"]').evaluateAll(links=>links.map(a=>a.href))
-  assert.deepEqual(beds,['tail','body'].map(bed=>
-    'https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/squirrel_lookout_flex/'+bed+'.step'))
+  const body=bramble?'squirrel_bramble':'squirrel_lookout_flex'
+  assert.deepEqual(beds,['squirrel_lookout_flex/tail',body+'/body'].map(bed=>
+    'https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/'+bed+'.step'))
   await snap(tab,'print')
   await tab.tap('#inspectPair')
   await tab.waitForFunction(()=>location.hash==='#flick&at=8&look=side')
@@ -285,7 +288,7 @@ async function tour(){
 
 try{
   for(const test of [use,build,video,tour]){
-    if(process.argv.length>3&&!process.argv.slice(3).includes(test.name))continue
+    if(filter.length&&!filter.includes(test.name))continue
     await test()
     assert.deepEqual(errors,[])
     measured.passed.push(test.name)

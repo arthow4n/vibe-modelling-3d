@@ -29,6 +29,10 @@ export function flexReview(tail,lookout){
   const [points,faces]=lookout.parts.body,[vertex,xyz]=tail.elbow
   const body=[points.slice(),faces]
   body[0].splice(vertex*3,3,...xyz)
+  return mounted(tail,body)
+}
+
+function mounted(tail,body){
   const data={...tail,parts:{body,...tail.parts}}
   const base=flickReview(data)
   const [x,,z]=data.pivot
@@ -63,4 +67,22 @@ export function flexReview(tail,lookout){
     return {...scene,angle,draw,dx,dz,t}
   }
   return {...base,id:'lookout-flex',pose,guide:guide(base.guide.steps[0])}
+}
+
+// Bramble supplies its complete sculpt. Lookout’s elbow correction
+// belongs only to the older display mesh in flexReview.
+export function brambleReview(tail,sculpt){
+  const base=mounted(tail,sculpt.parts.body)
+  const guide={...base.guide,name:'Bramble',notice:'Study only · Reference socket · Do not print'}
+  function pose(state={}){
+    const scene=base.pose(state)
+    if(state.look==='face'){
+      scene.eye=[-.94,-1,.21]
+      scene.focus={target:[-32,-5,25],span:60,aspect:1.04}
+    }else if(state.page==='off'&&state.look!=='root'){
+      scene.focus={target:[-12,0,23],span:103,aspect:1.22}
+    }
+    return scene
+  }
+  return {...base,id:'bramble',guide,pose}
 }

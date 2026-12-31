@@ -1,0 +1,15 @@
+{
+  "stl_sha256": "0fd1d1f27139277d72daf23a3bb05a3057223d57f833bfb0fd19eb3174eadba5",
+  "sliced": {
+    "triangles": 802514,
+    "crossings": 0
+  },
+  "viewer": {
+    "triangles": 39000,
+    "crossings": 0
+  },
+  "originalBraceCrossings": {
+    "lookout-flex": 0,
+    "bramble": 283
+  }
+}

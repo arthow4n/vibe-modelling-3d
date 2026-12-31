@@ -69,3 +69,34 @@ Coordinates below are in millimetres. The material and lights stay fixed.
 
 Lookout and Lookout Flex have the same body geometry. Their identical
 body in these views comes from Lookout. Bramble uses a new solid.
+
+### Repeating the comparison
+
+Use [Lookout placement](../../squirrel_lookout/joint.py) with
+`placed(tail, 0)`. For both flexible tails use
+`[installed(p) for p in from_bed(components('tail'), motion.FOLD)]`
+with the [Flex transforms](../../squirrel_lookout_flex/motion.py) and
+[component order](../../squirrel_lookout_flex/parts.py). Keep all five
+solids in the bed coordinate frame. Export temporary display triangles
+from the positioned shapes at 0.006 mm absolute deflection and
+0.22 rad angular deflection. These display triangles are independent
+of both the web viewer and the coarser OrcaSlicer export.
+
+In Blender 4.3 keep one scene unit per millimetre. Use a camera
+250 units from the target along the normalised direction, local
+−Z towards the target and Y up. Set 1,060 × 766 pixels for the
+three-quarter comparison and 1,060 × 692 for the profile. Shade
+smoothly up to 0.65 rad. The clay has linear RGB (0.57, 0.219,
+0.086) and roughness 0.44. The ground sits 0.013 below the feet.
+Cycles used 60 samples, four bounces, no denoising and AgX with
+medium high contrast and −1.24 exposure.
+
+| Disc light aimed at (0, 0, 20) | Position | Diameter | Power | RGB |
+| --- | --- | ---: | ---: | --- |
+| Key | −100, −100, 155 | 130 | 580,000 | 1, 0.91, 0.79 |
+| Fill | 54, −125, 100 | 110 | 110,000 | 0.76, 0.849, 1 |
+| Rim | 65, 85, 101 | 85 | 390,000 | 1, 0.96, 0.85 |
+
+Keep the camera fixed while switching the body or brush. The wipe
+in the viewer overlays these orthographic views. The interactive 3D
+poses instead use reduced meshes and their own framing.

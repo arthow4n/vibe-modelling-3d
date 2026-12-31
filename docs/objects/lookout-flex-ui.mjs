@@ -1,9 +1,10 @@
 import {links} from './flick.mjs'
-import {flexReview} from './lookout-flex.mjs'
+import {brambleReview,flexReview} from './lookout-flex.mjs'
 import {sequence} from './use-sequence.mjs'
 import {usePlayer} from './use-player.mjs'
 import {linkView} from './view-link.mjs'
 
+const bramble=document.body.dataset.model==='bramble'
 const $=id=>document.getElementById(id)
 const slider=$('move'),play=$('play')
 const steps={
@@ -158,7 +159,7 @@ function film(){
     slider.value=n
     const frame=1070+n
     $('field').src='../images/flick/field-'+frame+'.jpg'
-    $('sample').src='../images/lookout-flex/cad-'+frame+'.webp'
+    $('sample').src='../images/'+(bramble?'bramble':'lookout-flex')+'/cad-'+frame+'.webp'
     $('stamp').value=(frame/25).toFixed(2)+' s · '+frame
     $('inspectPair').href='#flick&at='+n+'&look=side'
     if(n===16)stop()
@@ -187,7 +188,8 @@ async function start(){
     if(!reply.ok)throw Error('Could not load '+name)
     return reply.json()
   }
-  source=flexReview(...await Promise.all([load('lookout-flex'),load('lookout')]))
+  const review=bramble?brambleReview:flexReview
+  source=review(...await Promise.all([load('lookout-flex'),load(bramble?'bramble':'lookout')]))
   $('root').setAttribute('d',source.bodySlice)
   $('socket').setAttribute('d',source.tailSlice)
   view=linkView({name:document.title,fragment,
@@ -208,12 +210,12 @@ async function start(){
   open()
   $('hint').textContent='Drag to turn · Pinch to zoom'
   addEventListener('hashchange',open)
-  for(const a of document.querySelectorAll('#evidence a[href^="#"], #hips a[href^="#"]')){
+  for(const a of document.querySelectorAll('#evidence a[href^="#"], #hips a[href^="#"], #compare a[href^="#"]')){
     a.addEventListener('click',()=>document.querySelector('.product').scrollIntoView())
   }
 }
 start().catch(error=>{
   console.error(error)
-  $('hint').textContent='3D is unavailable. See the film and the print notes below.'
+  $('hint').textContent='3D is unavailable. See the film and notes below.'
   $('poster').hidden=false
 })

@@ -12,7 +12,8 @@ import {study} from '../../examples/fit/scene.mjs'
 
 const read=path=>JSON.parse(readFileSync(path))
 const {posture,step}=read(0)
-const model=await loadModel('lookout-flex',id=>read('docs/objects/'+id+'.json'))
+const bramble=process.argv.includes('--bramble')
+const model=await loadModel(bramble?'bramble':'lookout-flex',id=>read('docs/objects/'+id+'.json'))
 const centre=posture.centre
 const approach=jointPath(posture.approach),tilt=jointPath(posture.tilt),draw=jointPath(posture.draw)
 const brace=reach('l',posture.left,centre)
@@ -44,7 +45,8 @@ function pads(isStem){
     const sign=i?1:-1
     return {digit,palmar:4,alignment:.7,gap:.26,region:([x,y,z],n)=>
       sign*n[1]<-.8&&sign*y>(isStem?9:14)&&(isStem?
-        x>42&&x<57&&z>29&&z<41:x> -22&&x< -16&&z>16&&z<21)}
+        x>42&&x<57&&z>29&&z<41:x> -22&&x< -16&&
+        (bramble?z>19&&z<26:z>16&&z<21))}
   })
 }
 const spec={label:'Key',actor:'Pinch',object:'Stem',followers:['Lower','Middle','Tip'],
@@ -74,13 +76,14 @@ for(let i=0;i<=end;i++){
 }
 const result=review.finish()
 if(centre[2]===260){
+  const folder=bramble?'squirrel_bramble':'squirrel_lookout_flex'
   const sharp=createRequire(import.meta.url)('sharp')
   for(const [name,at,reverse] of [['approach',0],['pinch',acquire],['lift',raised,true],
     ['out',out],['far',out,true],['release',end,true]]){
     const target=[12,0,50],span=355,w=650,h=394
     const pixels=Buffer.from(raster(frame(at).parts,2*w,2*h,reverse?[-.25,1,.48]:[.25,-1,.72],{target,span}))
     await sharp(pixels,{raw:{width:2*w,height:2*h,channels:4}}).flatten({background:'#f7f4ec'})
-      .resize(w,h).webp({quality:90}).toFile('model/squirrel_lookout_flex/notes/'+name+'.webp')
+      .resize(w,h).webp({quality:90}).toFile('model/'+folder+'/notes/'+name+'.webp')
   }
 }
 process.stdout.write(JSON.stringify(result))
