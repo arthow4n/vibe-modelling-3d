@@ -1,0 +1,116 @@
+{
+  "setup": [
+    0.0,
+    -420.0,
+    315.0
+  ],
+  "per_hand": [
+    {
+      "desk_mm": 14.20891059974366,
+      "body_mm": 0.1499704701966645,
+      "tail_mm": 28.334387642831608
+    },
+    {
+      "desk_mm": 31.312206774703228,
+      "body_mm": 23.657409935205305,
+      "tail_mm": -2.605108046350595
+    }
+  ],
+  "self_mm": [
+    -0.639524987942707,
+    -1.213300894456907
+  ],
+  "between_mm": 21.24150146095925,
+  "independent_targets": [
+    {
+      "side": "r",
+      "target": [
+        41,
+        -4,
+        71
+      ],
+      "unresolved": "Unresolved pad target, 1.76275 mm, cosine shortfall 0.002591"
+    },
+    {
+      "side": "r",
+      "target": [
+        36,
+        -4,
+        77
+      ],
+      "unresolved": "Unresolved pad target, 1.76273 mm, cosine shortfall 0.00257778"
+    },
+    {
+      "side": "r",
+      "target": [
+        47,
+        -4,
+        68
+      ],
+      "unresolved": "Unresolved pad target, 1.74107 mm, cosine shortfall 0.00111589"
+    },
+    {
+      "side": "r",
+      "target": [
+        35,
+        -4,
+        82
+      ],
+      "unresolved": "Unresolved pad target, 1.71114 mm, cosine shortfall 0.000129352"
+    },
+    {
+      "side": "r",
+      "target": [
+        41,
+        -4,
+        79
+      ],
+      "unresolved": "Unresolved pad target, 1.58743 mm, cosine shortfall -0"
+    },
+    {
+      "side": "l",
+      "target": [
+        -8,
+        0,
+        53
+      ],
+      "unresolved": "Unresolved pad target, 0.712954 mm, cosine shortfall 0.0120092"
+    },
+    {
+      "side": "l",
+      "target": [
+        -9,
+        0,
+        56
+      ],
+      "unresolved": "Unresolved pad target, 0.983057 mm, cosine shortfall 0.0169468"
+    },
+    {
+      "side": "l",
+      "target": [
+        -12,
+        0,
+        54
+      ],
+      "unresolved": "Unresolved pad target, 1.00636 mm, cosine shortfall -0"
+    },
+    {
+      "side": "l",
+      "target": [
+        1,
+        0,
+        50
+      ],
+      "unresolved": "Unresolved pad target, 1.18334 mm, cosine shortfall -0"
+    },
+    {
+      "side": "l",
+      "target": [
+        -6,
+        0,
+        60
+      ],
+      "unresolved": "Unresolved pad target, 0.537718 mm, cosine shortfall 0.00389454"
+    }
+  ]
+}

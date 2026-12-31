@@ -82,3 +82,21 @@ do
   montage "$S/$name"{0,1,2}.png -tile 3x -geometry +0+0 -quality 83 "$S/$name.webp"
 done
 ```
+
+## From clay to the two parts
+
+The upper row shows why the first eye failed. In the front view the far eye breaks the outline, leaving a second small nose. Below it, the eyelid and the shallow recess sit within the cheek. The lights, dimensions and camera stay fixed within each column.
+
+![An eye proud of the cheek above, then the recessed eye below](../../../docs/images/sprig/brow.webp)
+
+In the upper row the first tail filled the crease at the hip. The lower row keeps the weight near the tip and narrows the waist. The open curve reaches the body without an exposed collar. It also needs less [calculated bending force](load.md#why-the-waist-got-smaller). Seen directly from the front, most of the tail hides behind the head. The oblique view explains the turn of the cheek and the offset wrists best.
+
+![Two versions of the root on the same body, with the retained narrow waist below](../../../docs/images/sprig/waist.webp)
+
+The delivered parts, assembled at their nominal seat, return to the same 148 mm frame used for the sketches. The straight edge on the back of the brush remains visible near the end view. Its small flat is the TPU print surface. The two materials may differ in gloss even in the same colour.
+
+![Final geometry in the three original cameras](../../../docs/images/sprig/final.webp)
+
+The editable [control net](../control.json) came from [a separate blank](studio/blank.py) and a [quad layout](studio/cage.py) with target 1150 and seed 23. The saved 1046 control points and 1044 quads are authoritative. Remeshing a sketch may change the layout. [The CAD surface](../skin.py) shares edge poles between cubic patches. Tangents near irregular vertices are approximate. [Ear hollows, lids and nose](../face.py) are cuts and additions in the turned head's own coordinates. The finished STEP contains curved surfaces. Temporary triangles serve the image, motion and slicer checks.
+
+See [how to regenerate the final images](print.md#repeat-the-studio-views).

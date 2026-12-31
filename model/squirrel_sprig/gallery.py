@@ -39,7 +39,7 @@ def gallery(out):
     for name in ('tuck', 'open'):
         save(name, mapped(q, np.array(evidence['states'][name]['curvature'])))
     save('free', q+36*DIRECTION)
-    save('piloted', q+15*DIRECTION)
+    save('piloted', q+14*DIRECTION)
 
 
 if __name__ == '__main__':
