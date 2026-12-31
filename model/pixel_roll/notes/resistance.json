@@ -1,0 +1,85 @@
+{
+  "inputs": "176ee23e9409652968ce6abc7e6a8867fbd51817e85e5018ee790d9270b3e89e",
+  "sha256": "b5fe3e6ccdd9b1eba0359946981aee21c9d196d89c6545fff92c4d14f118ccec",
+  "data": {
+    "weight_N": 0.012255836205814764,
+    "centroid_mm": [
+      5.87888579996958e-15,
+      -30.082880294082024,
+      3.482931067074032
+    ],
+    "samples": 482,
+    "skin": {
+      "pad_gap_mm": [
+        0.00019619477347740388,
+        0.00027700867778161775
+      ],
+      "contacts": 964,
+      "sticking": 101,
+      "sliding": 381,
+      "worst_torque": {
+        "angle_deg": 118.75,
+        "stuck": false,
+        "normal_mm": 0.27502076659472474,
+        "drive_mm": 0.03315592340850165,
+        "pitch_Nmm": 0.2701909459401541,
+        "friction_cone_mm": 0.03315592340850171,
+        "gravity_Nmm": 0.12768013496186575,
+        "normal_N": 3.8508996835578024,
+        "yaw_per_N_mm": -0.3086716357297215
+      },
+      "min_sliding_cone_mm": 0.03315592340850171,
+      "worst_yaw": {
+        "angle_deg": 61.5,
+        "stuck": false,
+        "normal_mm": 0.558423903412861,
+        "drive_mm": 0.11794768183661047,
+        "pitch_Nmm": 1.2770070424394464,
+        "friction_cone_mm": 0.11794768183661047,
+        "gravity_Nmm": 0.13836513959987923,
+        "normal_N": 1.1731060538481162,
+        "yaw_per_N_mm": -0.31749509273573656
+      },
+      "negative_drive": 0,
+      "peak_N": 3.8527141501074547,
+      "insufficient_at_12N": 0,
+      "stalls_with_005_mm": 108
+    },
+    "rigid": {
+      "pad_gap_mm": [
+        0.00019651116806240765,
+        0.0005358311087251266
+      ],
+      "contacts": 964,
+      "sticking": 101,
+      "sliding": 381,
+      "worst_torque": {
+        "angle_deg": 117.75,
+        "stuck": false,
+        "normal_mm": 0.2267639237905999,
+        "drive_mm": 0.026164366373595108,
+        "pitch_Nmm": 0.1848737990401656,
+        "friction_cone_mm": 0.02616436637359512,
+        "gravity_Nmm": 0.1290985974429757,
+        "normal_N": 4.934138117453556,
+        "yaw_per_N_mm": -0.38632129168029705
+      },
+      "min_sliding_cone_mm": 0.02616436637359512,
+      "worst_yaw": {
+        "angle_deg": 120.281909,
+        "stuck": false,
+        "normal_mm": 0.24426582988023132,
+        "drive_mm": 0.04887083811392191,
+        "pitch_Nmm": 0.4610181511607365,
+        "friction_cone_mm": 0.048870838113921955,
+        "gravity_Nmm": 0.12543190620632647,
+        "normal_N": 2.5666002681176545,
+        "yaw_per_N_mm": -0.38703705705550917
+      },
+      "negative_drive": 0,
+      "peak_N": 4.934138117453556,
+      "insufficient_at_12N": 0,
+      "stalls_with_005_mm": 190
+    }
+  }
+}

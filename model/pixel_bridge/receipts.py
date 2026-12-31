@@ -42,7 +42,7 @@ SOURCES = {
                  *[O+f+'.mjs' for f in ('myohand','myoarm','three-hand','palm','webxr-hand')]],
     'movies': [*DISPLAY, B+'movie.mjs', 'docs/reviews/'+ASSEMBLY,
                'docs/reviews/pixel-bridge.html', 'cad_inspection/assembly_movie.js',
-               *[O+f+'.mjs' for f in ('pixel-bridge','pixel-bridge-ui','use-model','use-guides',
+               *[O+f+'.mjs' for f in ('pixel-bridge','pixel-roll','pixel-bridge-ui','use-model','use-guides',
                  'use-movie','use-sequence','use-player','use-video','mp4','orbit')]]
 }
 
@@ -78,12 +78,12 @@ def read(name):
     return item['data']
 
 
-def assembly(run):
+def assembly(run, *, script=B+'bridge_guide.py', published=ASSEMBLY):
     """Keep the peak at each pose, the obstructing pair and the setup."""
-    assert run['ok'] and run['source_sha256'] == digest(B+'bridge_guide.py')
+    assert run['ok'] and run['source_sha256'] == digest(script)
     page = run['review']
-    assert page['ok'] and page['revision'] in ASSEMBLY
-    assert sha256(Path(page['path']).read_bytes()).hexdigest() == digest('docs/reviews/'+ASSEMBLY)
+    assert page['ok'] and page['revision'] in published
+    assert sha256(Path(page['path']).read_bytes()).hexdigest() == digest('docs/reviews/'+published)
     rows = {}
     for step in run['inspections']:
         e = step['evidence']

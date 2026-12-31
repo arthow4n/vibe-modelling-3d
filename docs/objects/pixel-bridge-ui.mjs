@@ -1,8 +1,12 @@
+import {roll,grip} from './pixel-roll.mjs'
 import {bridge} from './pixel-bridge.mjs'
 import {linkView} from './view-link.mjs'
 import {usePlayer} from './use-player.mjs'
 
 const $=id=>document.getElementById(id)
+const rolling=document.body.dataset.model==='roll'
+const title=rolling?'Roll':'Bridge'
+const model=title.toLowerCase()
 const modes={
   bank:['Folded swivel',360,0,[['USB',0],['6°',6],['Across',90],['Reverse',180],['One turn',360]]],
   failure:['Arc · tip from first contact',100,0,[['First touch',0],['Halfway',50],['Tipped',100]]],
@@ -10,6 +14,12 @@ const modes={
   lift:['Lift',130,0,[['Flat',0],['Catch',15],['Through',105],['Past upright',130]]],
   turn:['Turn phone',360,0,[['Portrait',0],['Landscape',90],['Reverse',180],['One turn',360]]],
   close:['Fold',130,105,[['Through',105],['Lower',30],['Park',0]]]
+}
+if(rolling){
+  modes.lift=['Press',130,0,[['Flat',0],['Start',25],['Upright',90],['Grip',grip],['Limit',130]]]
+  modes.close=['Fold',130,90,[['Upright',90],['Lower',30],['Park',0]]]
+  modes.drift=['Missed pickup',180,180,[['Aligned',0],['Quarter',90],['Reversed',180]]]
+  modes.carry=['Withdrawal',180,0,[['Grasp',0],['Partial',90],['Out',180]]]
 }
 const controls={size:[65,60,70,40,56],base:[0,-15],x:[0,-5,5],y:[0,-5,5],skew:[0,-5,5]}
 const slider=$('move'),canvas=document.querySelector('canvas')
@@ -23,6 +33,12 @@ function cue({page,at},scene){
     'Only the fixed lands touch. The nearest obstruction is at least 1.10 mm below the plane in nominal CAD. Compare folded positions with the bank removed between checks.'
   if(page==='seat')return at<24?'The purple block has an uninterrupted 65 × 100 mm underside. Lower it over the folded ring.':
     'Check opposite corners of the real accessory. Stop if the bank clicks, rocks or rests on the ring.'
+  if(page==='carry')return 'The backing stays fixed while the dummy moves towards USB. Five finger contacts take the load. The hand and cloth are omitted.'
+  if(rolling&&page==='close')return 'Support the dummy and guide the bow towards the camera. Rest both arms on the small stops before setting down a flat gauge.'
+  if(rolling&&page==='lift')return at<=25?
+    'Feel between the two arches from USB. Press the central bar towards the glass with the pad of the middle finger. The short stroke needs a physical test.':
+    at<=grip?'The bow rolls back over that finger. Squeeze both flanks and brace the USB corner before lifting.':
+      'Past the simulated grip. Stop for resistance. The mechanism is shown without the hand.'
   if(page==='turn')return 'Support the dummy. Loosen the edge grip, leave a finger through the bow and turn the case around it. A tight hold can block the turn.'
   if(page==='close')return at>30?'Support the dummy. Withdraw your finger and guide the bow down. Keep clear of the arches.':
     'The two little stops set the folded height. Park over the USB scoop for pickup. A flat accessory needs no swivel alignment.'
@@ -45,7 +61,7 @@ function fragment(){
 }
 
 function cuts(scene){
-  for(const key of ['hinge','flange']){
+  for(const key of rolling?['bar','hinge','flange']:['hinge','flange']){
     $(key).replaceChildren(...source.section(scene,key).map(({d,fill,key})=>{
       const path=document.createElementNS('http://www.w3.org/2000/svg','path')
       path.setAttribute('d',d)
@@ -81,33 +97,47 @@ function diagram(scene){
 }
 
 function paint(params,keep=false){
-  const scene=source.pose(state)
+  const trial=state.page==='drift'
+  const scene=source.pose(trial?{...state,page:'bank'}:state)
+  if(trial){
+    // Hold the camera-down case fixed and turn the entire folded grip.
+    // No hand shown here. Retain the failed contact trials in the study.
+    scene.parts=scene.parts.filter(p=>p.key!=='gauge')
+    delete scene.support
+    const down=([x,y,z])=>[-x,-y,z]
+    for(const p of scene.parts)p.mesh={...p.mesh,points:p.mesh.points.map(down)}
+    scene.focus={target:[0,state.detail?36:0,4],span:state.detail?100:190,aspect:1}
+    scene.eye=[.36,.16,1.4]
+    scene.cue='Camera down. At 180° the same middle pad misses by 0.29 mm while the rigid fingertip crosses the bow by 1.08 mm. The attempted return also fails. Hands omitted.'
+    scene.alt='Roll · '+scene.value+' · USB up'
+  }
   const {at,page,plain,detail,above,size}=state
   const old=page==='failure',bank=page==='bank'
   $('captionTag').hidden=!scene.support||params?.get('play')==='use'
   if(scene.support){
     $('poseLabel').textContent=old?'Arc · '+scene.value:scene.label.replace(' mm bank','')+' · '+(scene.lift?scene.lift+' mm up':'seated')
-    $('other').textContent=old?'Compare Bridge':'Compare Arc'
+    $('other').textContent=old?'Compare '+title:'Compare Arc'
     $('other').href=(old?'#bank':'#failure&at=100')+(detail?'&detail=1':'')
   }
   $('position').value=scene.value
   slider.value=at
   slider.setAttribute('aria-valuetext',scene.value)
-  $('cue').textContent=cue(state,scene)
-  $('cue').classList.toggle('blocked',old)
+  $('cue').textContent=scene.cue||cue(state,scene)
+  $('cue').classList.toggle('blocked',old||page==='drift')
   $('detail').setAttribute('aria-pressed',String(detail))
   $('detail').textContent=scene.support?(detail?'Oblique view':'Sight along face'):(detail?'Whole case':'Closer')
   $('above').hidden=!bank
   $('above').setAttribute('aria-pressed',String(above))
   $('above').textContent=above?'Seat gauge':'Lift gauge'
   $('colour').checked=plain
-  $('sections').hidden=Boolean(scene.support)
+  $('sections').hidden=Boolean(scene.support)||page==='carry'||trial
+  $('detail').hidden=page==='carry'
   $('contact').hidden=!scene.support
   $('choose').hidden=!bank
   $('showFace').hidden=bank||page==='seat'
-  $('showFace').textContent=old?'Compare Bridge':'Check folded fit'
+  $('showFace').textContent=old?'Compare '+title:'Check folded fit'
   if(scene.support)diagram(scene)
-  else cuts(scene)
+  else if(page!=='carry'&&!trial)cuts(scene)
   for(const key of Object.keys(controls)){
     $(key).value=state[key]
     $(key).disabled=size<=56&&(key==='base'||key==='skew')
@@ -115,7 +145,7 @@ function paint(params,keep=false){
   for(const button of $('ticks').children)
     button.setAttribute('aria-pressed',String(Number(button.value)===at))
   $('hint').textContent='Drag to turn · Pinch to zoom'
-  $('sceneName').textContent=old?'Arc · Rejected':'Bridge'
+  $('sceneName').textContent=old?'Arc · Rejected':title
   $('intro').textContent=old?'The flat bank meets the tall arches first. Watch how it tips towards the camera.':
     'A folded ring under fixed supports. Try a whole power bank, then lift it away to inspect the grip.'
   link.show(scene,params,keep&&link.hasCamera())
@@ -133,7 +163,10 @@ function route(){
   const params=new URLSearchParams(fields.join('&'))
   const [label,max,start,ticks]=modes[page]
   const input=params.has('at')?Number(params.get('at')):start
-  const at=Number.isFinite(input)?Math.min(max,Math.max(0,Math.round(input))):start
+  const fine=rolling&&page==='lift'
+  slider.step=fine?'.001':'1'
+  const scale=fine?1000:1
+  const at=Number.isFinite(input)?Math.min(max,Math.max(0,Math.round(input*scale)/scale)):start
   state={page,at,plain:params.get('plain')==='1',detail:params.get('detail')==='1',
     above:page==='bank'&&params.get('above')==='1'}
   for(const [key,allowed] of Object.entries(controls)){
@@ -164,8 +197,10 @@ async function start(){
     if(!response.ok)throw Error('Missing '+file)
     return response.json()
   }
-  source=bridge(...await Promise.all([surfaces('./pixel-bridge.json'),surfaces('./pixel-arc.json')]))
-  link=linkView({name:'Pixel Bridge',fragment,caption:()=>modes[state.page][0]+' · '+$('position').value,
+  const data=await Promise.all([surfaces('./pixel-'+model+'.json'),surfaces('./pixel-arc.json')])
+  source=(rolling?roll:bridge)(...data)
+  if(rolling)loadDiagram()
+  link=linkView({name:'Pixel '+title,fragment,caption:()=>modes[state.page][0]+' · '+$('position').value,
     usePlayer,usage:()=>source,reset(){paint();link.replace()}})
   slider.oninput=()=>adjust({at:+slider.value})
   $('colour').onchange=e=>adjust({plain:e.target.checked})
@@ -184,3 +219,21 @@ start().catch(e=>{
   $('poster').hidden=false
   $('hint').textContent='3D unavailable. See the inspection views and print record below.'
 })
+
+function loadDiagram(){
+  const button=document.getElementById('camLoad'),usb=document.getElementById('usbLoad')
+  function shiftLoad(camera){
+    const angle=camera?Math.asin(.50/Math.hypot(.70,25.76))-Math.atan2(.70,25.76):Math.asin(.20/55)
+    const height=y=>100-160*(y-5)*Math.tan(angle)
+    const load=camera?8:-8
+    document.getElementById('underside').setAttribute('d','M20 '+height(-50)+' L420 '+height(50))
+    document.getElementById('force').setAttribute('transform','translate('+(220+4*load)+' '+height(load)+')')
+    document.getElementById('shiftResult').textContent=(100*Math.abs(Math.sin(angle))).toFixed(3)+
+      ' mm end difference. '+(camera?'The camera end drops. This exceeds the 0.65 mm limit.':'The USB edge touches the low rails.')
+    button.setAttribute('aria-pressed',String(camera))
+    usb.setAttribute('aria-pressed',String(!camera))
+  }
+  button.onclick=()=>shiftLoad(true)
+  usb.onclick=()=>shiftLoad(false)
+  shiftLoad(true)
+}

@@ -9,12 +9,13 @@ from model.pixel_bridge.receipts import ASSEMBLY, B, PROFILES, digest, read
 from product_verification import Status
 
 
-def build():
-    record = read('assembly')
+def build(record=None, *, published=ASSEMBLY, configuration='bridge_case', angle=60.5):
+    if record is None:
+        record = read('assembly')
     steps = record['steps']
     route = ['wheel','hoop','cover','dummy','wrap','port']
     assert record['link'] == dict(link='#play=all', steps=route)
-    assert record['revision'] in ASSEMBLY
+    assert record['revision'] in published
     assert set(steps) == set(route + ['hoop-trial'])
     fitted = ['plate']
     count = pairs = 0
@@ -23,12 +24,12 @@ def build():
         row = steps[name]
         assert row['status'] == 'passed'
         assert row['moving'] == [part] and row['prior'] == fitted
-        assert row['configuration'] == ('stretched' if name == 'wrap' else 'bridge_case')
+        assert row['configuration'] == ('stretched' if name == 'wrap' else configuration)
         assert len(row['overlap_mm3']) >= needed and max(row['overlap_mm3']) <= 1.e-5
         count += len(row['overlap_mm3'])
         pairs += len(fitted)*len(row['overlap_mm3'])
         fitted.append(part)
-    assert abs(steps['hoop']['moves'][1]['turn_deg']-60.5) < 1.e-6
+    assert abs(steps['hoop']['moves'][1]['turn_deg']-angle) < 1.e-6
     wrong = steps['hoop-trial']
     assert wrong['status'] == 'failed' and wrong['moving'] == ['ring']
     assert wrong['prior'] == ['plate','rotor'] and len(wrong['overlap_mm3']) >= 45
@@ -130,8 +131,9 @@ def hold():
                         reason='Load-bearing pose intersects the case' if gap < 0 else None)
 
 
-def slice_check():
-    data = read('beds')
+def slice_check(data=None, *, prefix=B+'bridge'):
+    if data is None:
+        data = read('beds')
     results = {}
     assert set(data['beds']) == {'full','rim'}
     for job, material, solids in (('full','PETG',4), ('rim','TPU',1)):
@@ -153,18 +155,23 @@ def slice_check():
         assert orca['temperatures']['q2c_starts'][0]['verified']
         assert bed['solids'] == solids and bed['max_coordinate_error_mm'] <= .005
         assert bed['max_relative_volume_error'] <= .001
-        assert bed['step_sha256'] == orca['cad']['step_sha256'] == digest(B+'bridge_'+job+'.step')
+        assert bed['step_sha256'] == orca['cad']['step_sha256'] == digest(prefix+'_'+job+'.step')
         assert bed['stl_sha256'] == orca['cad']['stl_sha256'] == run['input_sha256']
-        assert orca['cad']['source_sha256'] == digest(B+'bridge_'+job+'.py')
+        assert orca['cad']['source_sha256'] == digest(prefix+'_'+job+'.py')
         assert min(cmd[k] for k in ('chain_starts','edge_mm','least_start_overlap_mm')) > 0
         if job == 'full':
             assert min(cmd[k] for k in ('boss_running_mm','flange_running_mm','journal_room_mm',
                                          'axial_room_mm')) > 0
-            assert cmd['track_width_mm'] > 4.4 and cmd['pivot_start_span_mm'] < .35
+            assert cmd['pivot_start_span_mm'] < .35
             assert cmd['arch_span_mm'] < 2.5 and cmd['roof_stations'] >= 322
             assert cmd['roof_layers_min'] >= 8 and cmd['roof_centre_layers'] >= 9
             assert cmd['fixed_lands_layers'] == 28 and cmd['land_stations'] >= 78
-            assert cmd['rest_layers'] == 12
+            if prefix == B+'bridge':
+                assert cmd['track_width_mm'] > 4.4 and cmd['rest_layers'] == 12
+            else:
+                assert prefix == 'model/pixel_roll/roll'
+                assert min(cmd[k] for k in ('arm_side_mm','loaded_cam_clearance_mm','cam_floor_mm')) > 0
+                assert cmd['cam_layers'] >= 9 and cmd['rest_layers'] == 10
         else:
             assert cmd['land_min_mm'] > 0 and cmd['front_bias_min_mm'] > 0
             assert cmd['key_web_min_mm'] > .6 and max(cmd['mic_span_mm'],cmd['front_span_mm']) < .5

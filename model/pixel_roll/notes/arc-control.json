@@ -1,0 +1,493 @@
+{
+  "schema_version": 1,
+  "variant": "arc",
+  "selected_checks": null,
+  "exit_reason": "criterion_failed",
+  "error": null,
+  "report": {
+    "variant": "arc",
+    "scope": {
+      "variant": "arc",
+      "model": "pixel_arc",
+      "owner": "pixel_arc",
+      "inputs": "7ba5f0d65289af4e8a327c8d766e3e103b5c543247d7ac5a69e3d3c183dd320c"
+    },
+    "focused": false,
+    "directives": [],
+    "decisions": [],
+    "requirements": [
+      {
+        "id": "pixel.seat",
+        "text": "A complete flat accessory must sit level and stable on the fitted case with the ring attached and folded.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_arc/notes/checks.md#folded-accessories",
+          "statement": "The owner rejected tipping under a flat power bank, and the omission of that test. Earlier use included flat chargers and mounts."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "bank",
+            "criterion": "At 0\u00b0 the complete rectangular comparison face balances at first contact, centred and 15 mm towards USB.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "FAIL",
+            "coverage": "evidence",
+            "strategies": [
+              "bank"
+            ],
+            "evidence": [
+              "bank"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "alignment",
+            "criterion": "Full \u00d840 and \u00d856 discs and full rectangles including the 65 \u00d7 100 mm reference at both placements must sit without intrusion at every folded angle, allowing placement error.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          },
+          {
+            "id": "balance",
+            "criterion": "Bound tilt and rocking under shifted loads, play and height differences including the camera. Require positive supporting area and at least 2 mm residual margin on fixed material.",
+            "mode": "statics",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          },
+          {
+            "id": "printed",
+            "criterion": "The actual accessories resist rocking on the folded grip.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          },
+          {
+            "id": "aligned-disc",
+            "criterion": "A centred \u00d856 disc clears the aligned grip.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "disc"
+            ],
+            "evidence": [
+              "disc"
+            ],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "No tipping under the intended load.",
+          "No special folded swivel alignment, removal or separate fitting step."
+        ],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "pixel.pickup",
+        "text": "A middle finger can find and open the ring by feel from the USB end or diagonally and the same hand can lift the phone out of a pocket.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_grip/feedback.md",
+          "statement": "Camera end in first. The hand reaches from below, often at an angle. A flat recess or needing the other hand to raise the grip defeated the action."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "approach",
+            "criterion": "A whole hand finds and starts the folded grip from USB and diagonally without forbidden contact.",
+            "mode": "kinematics",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          },
+          {
+            "id": "transfer",
+            "criterion": "Follow contact and both arms through lift, transfer and release. Check the alternate hand representation.",
+            "mode": "kinematics",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          },
+          {
+            "id": "hold",
+            "criterion": "Balance the load during withdrawal and after losing pocket support.",
+            "mode": "statics",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          },
+          {
+            "id": "blind",
+            "criterion": "The owner can pick up and return the phone without looking.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "One hand, without looking or prying with a nail."
+        ],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "pixel.motion",
+        "text": "A useful single-finger ring folds freely and turns around the grip while remaining securely captured.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_three/README.md#glide-print-feedback--2026-12-30",
+          "statement": "Free folding is welcome. Ring play and an unreliable axle were objectionable. The grip has to stay together in use."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "retention",
+            "criterion": "Fold and swivel through use without release. Check capture, play and the loaded and off-axis paths.",
+            "mode": "mechanics",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          },
+          {
+            "id": "wear",
+            "criterion": "The printed grip folds, turns and stays captured during use.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "Rotation and folding must not unlock the grip."
+        ],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "pixel.profile",
+        "text": "Keep the ring seat and base slim enough for everyday use.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_grip/feedback.md",
+          "statement": "The bulky dial and its seat were unacceptable even if printed cleanly."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "bulk",
+            "criterion": "Compare the folded thickness, added volume and usable finger opening with the rejected bases.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          },
+          {
+            "id": "carry",
+            "criterion": "The fitted profile is comfortable to carry.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "pixel.fit",
+        "text": "The fitted case holds the handset and backing stably through assembly, grip and release.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_arc/notes/checks.md#two-different-fits",
+          "statement": "The phone normally stays in the case. Keeping the empty parts locked together is unnecessary."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "stack",
+            "criterion": "Check assembly, fit, backing and retention on the handset under expected displacement.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          },
+          {
+            "id": "device",
+            "criterion": "The actual phone and back fit securely.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "Check with the phone fitted."
+        ],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "pixel.protect",
+        "text": "Protect the screen, camera and buttons while preserving access to the controls, cameras, audio and USB.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_grip/case.md",
+          "statement": "Keep the raised edges, usable camera opening and covered buttons. Leave room for the plug and the openings."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "access",
+            "criterion": "Check protective edges, lens fields, buttons, USB and audio openings with tolerances.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          },
+          {
+            "id": "device",
+            "criterion": "Protection and access work on the device.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "pixel.make",
+        "text": "Make the complete case and grip printable and practical to assemble on the owner's equipment.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_arc/notes/checks.md#what-changed-the-design",
+          "statement": "Use the approved polymers and a printable axis. The loose filament axle and proposed pin, screws and nuts were declined."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "kit",
+            "criterion": "Match every printable STEP to the kit and material. Check assembly from loose parts through the intermediate moves.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          },
+          {
+            "id": "slice",
+            "criterion": "Check the actual jobs, settings, bed fit, supports, printed clearances and load-bearing sections from the sliced paths.",
+            "mode": "manufacturing",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          },
+          {
+            "id": "print",
+            "criterion": "The complete kit prints and assembles successfully.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "QIDI Q2C with 0.4 mm nozzle.",
+          "PETG and TPU 95A. No filament axle or added hardware."
+        ],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "pixel.review",
+        "text": "Show the complete power-bank fit and actual assembly and use. Deny delivery if an invariant lacks valid evidence.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_arc/notes/checks.md#folded-accessories",
+          "statement": "The owner flagged the missing power-bank simulation in the folded view and required denial on missing verification."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "use",
+            "criterion": "Exercise the public assembly, pickup and full accessory comparison against the checked poses.",
+            "mode": "review",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "All applicable invariants must have current, conclusive passing evidence."
+        ],
+        "coverage": "uncovered"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "disc",
+        "targets": [
+          [
+            "pixel.seat",
+            "aligned-disc"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Centred \u00d856 at 0\u00b0, grip gap 0.200 mm",
+        "reference": "model/pixel_arc/fit.py#puck",
+        "scope": {
+          "variant": "arc",
+          "model": "pixel_arc",
+          "owner": "pixel_arc",
+          "inputs": "7ba5f0d65289af4e8a327c8d766e3e103b5c543247d7ac5a69e3d3c183dd320c"
+        }
+      },
+      {
+        "id": "bank",
+        "targets": [
+          [
+            "pixel.seat",
+            "bank"
+          ]
+        ],
+        "status": "FAIL",
+        "summary": "Centre load at first contact, rigid faces, no preload",
+        "reference": "model/pixel_arc/verification.py",
+        "scope": {
+          "variant": "arc",
+          "model": "pixel_arc",
+          "owner": "pixel_arc",
+          "inputs": "7ba5f0d65289af4e8a327c8d766e3e103b5c543247d7ac5a69e3d3c183dd320c"
+        },
+        "observations": [
+          {
+            "fixture": {
+              "width_mm": 65.0,
+              "length_mm": 100.0,
+              "area_mm2": 6500.0,
+              "x_mm": 0.0,
+              "y_mm": 0.0,
+              "swivel_deg": 0
+            },
+            "first_mm": 7.5,
+            "parts": [
+              "rotor"
+            ],
+            "lands": 2,
+            "margin_mm": -24.89,
+            "support_y_bound_mm": -23.75,
+            "status": "FAIL"
+          },
+          {
+            "fixture": {
+              "width_mm": 65.0,
+              "length_mm": 100.0,
+              "area_mm2": 6500.0,
+              "x_mm": 0.0,
+              "y_mm": -15.0,
+              "swivel_deg": 0
+            },
+            "first_mm": 7.5,
+            "parts": [
+              "rotor"
+            ],
+            "lands": 2,
+            "margin_mm": -9.89,
+            "support_y_bound_mm": -23.75,
+            "status": "FAIL"
+          }
+        ]
+      }
+    ],
+    "hypotheses": []
+  },
+  "help": null,
+  "available_variants": [
+    "arc",
+    "bridge",
+    "roll"
+  ],
+  "available_checks": [
+    "disc",
+    "bank"
+  ],
+  "acceptance": {
+    "claim": "print",
+    "decision": "DENY",
+    "reasons": [
+      "Arc was declined in design review. Skip both prints.",
+      "pixel.seat/bank: FAIL",
+      "pixel.seat/alignment: missing evidence provider",
+      "pixel.seat/balance: missing evidence provider",
+      "pixel.pickup/approach: missing evidence provider",
+      "pixel.pickup/transfer: missing evidence provider",
+      "pixel.pickup/hold: missing evidence provider",
+      "pixel.motion/retention: missing evidence provider",
+      "pixel.profile/bulk: missing evidence provider",
+      "pixel.fit/stack: missing evidence provider",
+      "pixel.protect/access: missing evidence provider",
+      "pixel.make/kit: missing evidence provider",
+      "pixel.make/slice: missing evidence provider",
+      "pixel.review/use: missing evidence provider"
+    ]
+  }
+}

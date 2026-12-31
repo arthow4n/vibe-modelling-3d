@@ -1,6 +1,6 @@
 # Bridge · Pixel 11 Pro XL case and folding ring
 
-A flat power bank rests on two continuous rails. The folded ring stays
+On level rails a flat power bank clears the grip. The folded ring stays
 attached below them at any swivel angle. A low opening from USB lets
 a middle finger reach the rounded bow. Both ends of the bow are part
 of the print. The inner back closes their seats and captures the swivel.
@@ -8,8 +8,10 @@ of the print. The inner back closes their seats and captures the swivel.
 **Rejected digital experiment. Product release denied. Unprinted.**
 The rigid hand crosses the case in **308 of 533 poses**, including
 the loaded grip by 3.34 mm. A second stroke reaches 95° and stops
-before the hand takes the weight. The [release check](notes/digital.json)
-denies approach, transfer and hold. Skip printing this revision.
+before the hand takes the weight. The [original release check](notes/digital.json)
+denies approach, transfer and hold. The [family check](../pixel_arc/verification.py)
+also finds [rocking on the shared rails](../pixel_roll/notes/checks.md#whole-face)
+with a 0.20 mm transverse ridge. Skip printing this revision.
 
 The gap
 above the folded grip can be as small as **0.087 mm** in the combined

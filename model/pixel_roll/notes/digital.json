@@ -1,0 +1,724 @@
+{
+  "schema_version": 1,
+  "variant": "roll",
+  "selected_checks": null,
+  "exit_reason": "criterion_failed",
+  "error": null,
+  "report": {
+    "variant": "roll",
+    "scope": {
+      "variant": "roll",
+      "model": "pixel_roll",
+      "owner": "pixel_arc",
+      "inputs": "d9ef657803aa528c1c00e49a5086cb761fefd17dd1cc7e6975b84c7720a58874"
+    },
+    "focused": false,
+    "directives": [],
+    "decisions": [],
+    "requirements": [
+      {
+        "id": "pixel.seat",
+        "text": "A complete flat accessory must sit level and stable on the fitted case with the ring attached and folded.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_arc/notes/checks.md#folded-accessories",
+          "statement": "The owner rejected tipping under a flat power bank, and the omission of that test. Earlier use included flat chargers and mounts."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "bank",
+            "criterion": "At 0\u00b0 the complete rectangular comparison face balances at first contact, centred and 15 mm towards USB.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "bank"
+            ],
+            "evidence": [
+              "bank"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "alignment",
+            "criterion": "Full \u00d840 and \u00d856 discs and full rectangles including the 65 \u00d7 100 mm reference at both placements must sit without intrusion at every folded angle, allowing placement error.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "alignment"
+            ],
+            "evidence": [
+              "alignment"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "balance",
+            "criterion": "Bound tilt and rocking under shifted loads, play and height differences including the camera. Require positive supporting area and at least 2 mm residual margin on fixed material.",
+            "mode": "statics",
+            "rationale": "",
+            "status": "FAIL",
+            "coverage": "evidence",
+            "strategies": [
+              "balance"
+            ],
+            "evidence": [
+              "balance"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "printed",
+            "criterion": "The actual accessories resist rocking on the folded grip.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "No tipping under the intended load.",
+          "No special folded swivel alignment, removal or separate fitting step."
+        ],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "pixel.pickup",
+        "text": "A middle finger can find and open the ring by feel from the USB end or diagonally and the same hand can lift the phone out of a pocket.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_grip/feedback.md",
+          "statement": "Camera end in first. The hand reaches from below, often at an angle. A flat recess or needing the other hand to raise the grip defeated the action."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "approach",
+            "criterion": "A whole hand finds and starts the folded grip from USB and diagonally without forbidden contact.",
+            "mode": "kinematics",
+            "rationale": "",
+            "status": "FAIL",
+            "coverage": "evidence",
+            "strategies": [
+              "approach"
+            ],
+            "evidence": [
+              "approach"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "transfer",
+            "criterion": "Follow contact and both arms through lift, transfer and release. Check the alternate hand representation.",
+            "mode": "kinematics",
+            "rationale": "",
+            "status": "INCONCLUSIVE",
+            "coverage": "evidence",
+            "strategies": [
+              "transfer"
+            ],
+            "evidence": [
+              "transfer"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "hold",
+            "criterion": "Balance the load during withdrawal and after losing pocket support.",
+            "mode": "statics",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "hold"
+            ],
+            "evidence": [
+              "hold"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "blind",
+            "criterion": "The owner can pick up and return the phone without looking.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "One hand, without looking or prying with a nail."
+        ],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "pixel.motion",
+        "text": "A useful single-finger ring folds freely and turns around the grip while remaining securely captured.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_three/README.md#glide-print-feedback--2026-12-30",
+          "statement": "Free folding is welcome. Ring play and an unreliable axle were objectionable. The grip has to stay together in use."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "retention",
+            "criterion": "Fold and swivel through use without release. Check capture, play and the loaded and off-axis paths.",
+            "mode": "mechanics",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "retention"
+            ],
+            "evidence": [
+              "retention"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "wear",
+            "criterion": "The printed grip folds, turns and stays captured during use.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "Rotation and folding must not unlock the grip."
+        ],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "pixel.profile",
+        "text": "Keep the ring seat and base slim enough for everyday use.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_grip/feedback.md",
+          "statement": "The bulky dial and its seat were unacceptable even if printed cleanly."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "bulk",
+            "criterion": "Compare the folded thickness, added volume and usable finger opening with the rejected bases.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "bulk"
+            ],
+            "evidence": [
+              "bulk"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "carry",
+            "criterion": "The fitted profile is comfortable to carry.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "pixel.fit",
+        "text": "The fitted case holds the handset and backing stably through assembly, grip and release.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_arc/notes/checks.md#two-different-fits",
+          "statement": "The phone normally stays in the case. Keeping the empty parts locked together is unnecessary."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "stack",
+            "criterion": "Check assembly, fit, backing and retention on the handset under expected displacement.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "stack"
+            ],
+            "evidence": [
+              "stack"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "device",
+            "criterion": "The actual phone and back fit securely.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "Check with the phone fitted."
+        ],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "pixel.protect",
+        "text": "Protect the screen, camera and buttons while preserving access to the controls, cameras, audio and USB.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_grip/case.md",
+          "statement": "Keep the raised edges, usable camera opening and covered buttons. Leave room for the plug and the openings."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "access",
+            "criterion": "Check protective edges, lens fields, buttons, USB and audio openings with tolerances.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "access"
+            ],
+            "evidence": [
+              "access"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "device",
+            "criterion": "Protection and access work on the device.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "pixel.make",
+        "text": "Make the complete case and grip printable and practical to assemble on the owner's equipment.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_arc/notes/checks.md#what-changed-the-design",
+          "statement": "Use the approved polymers and a printable axis. The loose filament axle and proposed pin, screws and nuts were declined."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "kit",
+            "criterion": "Match every printable STEP to the kit and material. Check assembly from loose parts through the intermediate moves.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "kit"
+            ],
+            "evidence": [
+              "kit"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "slice",
+            "criterion": "Check the actual jobs, settings, bed fit, supports, printed clearances and load-bearing sections from the sliced paths.",
+            "mode": "manufacturing",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "slice"
+            ],
+            "evidence": [
+              "slice"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "print",
+            "criterion": "The complete kit prints and assembles successfully.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "QIDI Q2C with 0.4 mm nozzle.",
+          "PETG and TPU 95A. No filament axle or added hardware."
+        ],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "pixel.review",
+        "text": "Show the complete power-bank fit and actual assembly and use. Deny delivery if an invariant lacks valid evidence.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/pixel_arc/notes/checks.md#folded-accessories",
+          "statement": "The owner flagged the missing power-bank simulation in the folded view and required denial on missing verification."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "use",
+            "criterion": "Exercise the public assembly, pickup and full accessory comparison against the checked poses.",
+            "mode": "review",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "use"
+            ],
+            "evidence": [
+              "use"
+            ],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "All applicable invariants must have current, conclusive passing evidence."
+        ],
+        "coverage": "evidence"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "bank",
+        "targets": [
+          [
+            "pixel.seat",
+            "bank"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Centre load at first contact, rigid faces, no preload",
+        "reference": "model/pixel_arc/verification.py",
+        "scope": {
+          "variant": "roll",
+          "model": "pixel_roll",
+          "owner": "pixel_arc",
+          "inputs": "d9ef657803aa528c1c00e49a5086cb761fefd17dd1cc7e6975b84c7720a58874"
+        },
+        "observations": [
+          {
+            "fixture": {
+              "width_mm": 65.0,
+              "length_mm": 100.0,
+              "area_mm2": 6500.0,
+              "x_mm": 0.0,
+              "y_mm": 0.0,
+              "swivel_deg": 0
+            },
+            "first_mm": 7.6,
+            "parts": [
+              "plate"
+            ],
+            "lands": 2,
+            "margin_mm": 25.102930276435714,
+            "support_y_bound_mm": 31.26,
+            "status": "PASS"
+          },
+          {
+            "fixture": {
+              "width_mm": 65.0,
+              "length_mm": 100.0,
+              "area_mm2": 6500.0,
+              "x_mm": 0.0,
+              "y_mm": -15.0,
+              "swivel_deg": 0
+            },
+            "first_mm": 7.6,
+            "parts": [
+              "plate"
+            ],
+            "lands": 2,
+            "margin_mm": 22.61090544826892,
+            "support_y_bound_mm": 31.26,
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "id": "alignment",
+        "targets": [
+          [
+            "pixel.seat",
+            "alignment"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "{\"gaps_mm\": {\"dummy\": 3.0000000999999985, \"ring\": 2.1222552347183754, \"rotor\": 1.0999999999999979, \"shield\": 5.600000099999998, \"sleeve\": 2.400000099999998}, \"groups\": {\"bank\": {\"placements\": 162, \"turns\": 72, \"uncertified\": 0, \"without_support\": 0, \"worst\": {\"contact\": {\"centre_mm\": 20.912720033682156, \"hull_mm2\": 4030.375, \"residual_mm\": 12.912720033682156, \"sites\": 1711}, \"face\": \"60x95 @ -5,-20 / 5deg\", \"face_area_mm2\": 5700, \"height\": {\"drop_mm\": 0.24966960220893833, \"reversal_mm\": 0.45348152562333727, \"rise_mm\": 0.49933920441787666, \"tilt_deg\": 0.29382193303471144}, \"height_cases\": 20, \"patches\": 2, \"shape\": \"bank\"}}, \"discs\": {\"placements\": 18, \"turns\": 72, \"uncertified\": 0, \"without_support\": 0, \"worst\": {\"contact\": {\"centre_mm\": 9.5, \"hull_mm2\": 781.5, \"residual_mm\": 5.5, \"sites\": 522}, \"face\": \"D40 @ 0,-5 / 0deg\", \"face_area_mm2\": 1256.6370614359173, \"height\": {\"drop_mm\": 0.2285714277, \"reversal_mm\": 0.04908635842370136, \"rise_mm\": 0.266666668, \"tilt_deg\": 0.3819662066387999}, \"height_cases\": 20, \"patches\": 2, \"shape\": \"discs\"}}}, \"poses\": 12960, \"support_plane_mm\": 7.600000099999998}",
+        "reference": "model/pixel_bridge/seating.py",
+        "scope": {
+          "variant": "roll",
+          "model": "pixel_roll",
+          "owner": "pixel_arc",
+          "inputs": "d9ef657803aa528c1c00e49a5086cb761fefd17dd1cc7e6975b84c7720a58874"
+        }
+      },
+      {
+        "id": "balance",
+        "targets": [
+          [
+            "pixel.seat",
+            "balance"
+          ]
+        ],
+        "status": "FAIL",
+        "summary": "{\"baseline\": {\"balance\": true, \"bank\": true, \"discs\": true, \"height\": true}, \"continuous\": {\"bank\": {\"at\": \"60x95 @ -0.5,-7.5 / 0deg\", \"cells\": 250, \"covered\": 250, \"extra_inset_mm\": 5.608225867258252, \"residual_mm\": 5.779782908718701}, \"discs\": {\"at\": \"D40 @ -0.5,-4.5 / 0deg\", \"cells\": 100, \"covered\": 100, \"extra_inset_mm\": 0.7071067811865476, \"residual_mm\": 4.541764275134385}}, \"grid_cases\": 3600, \"height\": {\"drop_mm\": {\"drop_mm\": 0.3313646375648562, \"face\": \"70x110 @ -5,5 / -5deg\", \"planes\": 1, \"profile\": \"cross -20 -1\", \"reversal_mm\": 0.0, \"rise_mm\": 0.46272927512971235, \"tilt_deg\": 0.22918189575410042}, \"reversal_mm\": {\"drop_mm\": 0.2599691600514617, \"face\": \"70x110 @ -0.8984,-12.7984 / -4.904deg\", \"planes\": 2, \"profile\": \"cross -20 -1\", \"reversal_mm\": 0.5849306101157887, \"rise_mm\": 0.5779069001286542, \"tilt_deg\": 0.2864765102770745}, \"rise_mm\": {\"drop_mm\": 0.2642057969560702, \"face\": \"70x110 @ -5,-5 / -5deg\", \"planes\": 2, \"profile\": \"cross 0 -1\", \"reversal_mm\": 0.5327837445771979, \"rise_mm\": 0.5784115939121405, \"tilt_deg\": 0.2864765102770745}, \"tilt_deg\": {\"drop_mm\": 0.23481895210909492, \"face\": \"D40 @ -0.6641,-3.8752 / -0.0deg\", \"planes\": 2, \"profile\": \"pad 0 low\", \"reversal_mm\": 0.04098451787346419, \"rise_mm\": 0.31358888196978985, \"tilt_deg\": 0.44917378386867907}}, \"height_cases\": 10000, \"off_grid\": {\"cases\": 6400, \"placements\": 320}, \"patches\": 2, \"play_mm\": {\"ring\": 0.6229171121323143, \"rotor\": 0.101}, \"short_ridge\": {\"cases\": {\"D40\": {\"load_shift_mm\": 4, \"reversal_mm\": 0.399980001499875, \"rise_mm\": 0.399980001499875, \"tilt_deg\": 0.5729386976834859}, \"USB\": {\"contact_y_mm\": -49.99963636243425, \"cut_001_mm3\": 0.11229081021311561, \"gap_mm\": 0.9148966288834485, \"load_y_mm\": -8, \"rise_mm\": 0.36363636363636365, \"tilt_deg\": 0.20834874831099667}, \"camera\": {\"contact_y_mm\": 30.763881578151665, \"cut_001_mm3\": 0.13812877314582464, \"gap_mm\": 1.4415217232146738, \"load_y_mm\": 8, \"rise_mm\": 0.7763156303325247, \"tilt_deg\": -0.4448005597264672}}, \"crest_y_mm\": 5.0, \"half_run_mm\": 20.0, \"reversal_mm\": 0.6269735966828885, \"spread_mm\": 0.2}, \"worst_gap_mm\": {\"dummy\": 2.2686354624351424, \"ring\": 0.767973485021205, \"rotor\": 0.2676353624351417, \"shield\": 4.868635462435142, \"sleeve\": 1.6686354624351418}}",
+        "reference": "model/pixel_arc/bias.py",
+        "scope": {
+          "variant": "roll",
+          "model": "pixel_roll",
+          "owner": "pixel_arc",
+          "inputs": "d9ef657803aa528c1c00e49a5086cb761fefd17dd1cc7e6975b84c7720a58874"
+        }
+      },
+      {
+        "id": "approach",
+        "targets": [
+          [
+            "pixel.pickup",
+            "approach"
+          ]
+        ],
+        "status": "FAIL",
+        "summary": "{\"entered\": {\"-15\": {\"clear\": true, \"drive_mm\": 0.1397346622838229, \"first\": [], \"rejected\": 0, \"steering_mu\": 0.08473905035291081}, \"0\": {\"clear\": true, \"drive_mm\": 0.1397346622838229, \"first\": [], \"rejected\": 0, \"steering_mu\": 0.08473905035291081}, \"15\": {\"clear\": true, \"drive_mm\": 0.1397346622838229, \"first\": [], \"rejected\": 0, \"steering_mu\": 0.08473905035291081}, \"offset\": {\"clear\": true, \"drive_mm\": 0.1397346622838229, \"first\": [], \"rejected\": 0, \"steering_mu\": 0.3484503084117283}}, \"interruptions\": {\"broken\": {\"a\": 0, \"dz\": -1, \"rigid\": -0.9562370905962974, \"skin\": -0.9997999999999998}, \"high\": {\"a\": 0, \"dz\": 2.7, \"rigid\": 2.582580144609995, \"skin\": 2.7002000000000015}, \"lost\": {\"a\": 25, \"dz\": 2, \"rigid\": 1.9130741811926182, \"skin\": 2.0001999999999995}}, \"reason\": \"The same hand has no verified return from a turned start.\", \"recovery\": {\"contact_gaps\": [-0.987987543869572, -0.9977716257063118, -1.0094348903977046, -1.022981259618204, -1.0384271027022658, -1.0558012354354682, -1.0751451046088096, -1.0962436827501438, -1.114722913737464, -1.1295998958205065, -1.1397127348332567, -1.14490908259401, -1.146913179480113, -1.1441971155375317, -1.1362280667098963, -1.1229593160266118, -1.1043770218635878, -1.0805003522989294, -1.0513810954003473, -1.0197851724567597, -0.9861579757501389, -0.948412024807114, -0.9061020929894292, -0.8593823825744353, -0.8089772667103654, -0.7631192938116476, -0.7237541723109286, -0.6900323385348228, -0.6612448396244472, -0.6367979796229344, -0.6161929710377221, -0.5990095621829461, -0.5848928247550518, -0.5735424582806958, -0.5647041047532024, -0.5581622744564934, -0.5537345684777364, -0.5513383626585435, -0.5508400141519703, -0.5520492431461168, -0.5548772727806437, -0.5592517863581747, -0.5651151998618236, -0.5724232673544734, -0.581143970312815, -0.5912566524148009, -0.6027513698957483, -0.6156284347570757, -0.6298981342041161, -0.6455806149912071, -0.6627059261026655, -0.6813142176016926, -0.7014560977163269, -0.7231931544767747, -0.7465986526356794, -0.7717584213691646, -0.7987719535602196, -0.8277537435215665, -0.8588348970732076, -0.8921650562498717, -0.9279146909395166, -0.9641616075292969, -0.9972314057660316, -1.0268211160617913, -1.0526985820829964, -1.0752072866688733, -1.097206335881383, -1.1166665452011628, -1.1314595333044162, -1.1414060230628396, -1.1463529707955908, -1.1461757952354041, -1.1420575456947093, -1.1333859848743053, -1.1208053913941036, -1.1038317653183842, -1.0815394746555516, -1.0567127145563928, -1.0353654771132765, -1.0174118565575965, -1.0025759427045884, -0.9906219164558969, -0.9813485695322077, -0.9745847763332565, -0.970185750554668, -0.9680299524832661, -0.9680165394876905, -0.9700632735553301, -0.9741048169264923, -0.9800913608435113, -0.9879875438695676], \"crossings\": 91, \"degrees\": [180, 178, 176, 174, 172, 170, 168, 166, 164, 162, 160, 158, 156, 154, 152, 150, 148, 146, 144, 142, 140, 138, 136, 134, 132, 130, 128, 126, 124, 122, 120, 118, 116, 114, 112, 110, 108, 106, 104, 102, 100, 98, 96, 94, 92, 90, 88, 86, 84, 82, 80, 78, 76, 74, 72, 70, 68, 66, 64, 62, 60, 58, 56, 54, 52, 50, 48, 46, 44, 42, 40, 38, 36, 34, 32, 30, 28, 26, 24, 22, 20, 18, 16, 14, 12, 10, 8, 6, 4, 2, 0], \"disagreement\": 91, \"first_miss\": {\"original\": {\"rigid\": {\"gap\": 0.020756300698283603, \"key\": \"ring\"}, \"skin\": {\"force\": [-0.0011536254160368277, 0.03303550960723975, -0.9994535128025662], \"key\": \"ring\", \"point\": [-0.5797928547556896, -42.66652634654949, 4.192936700000001], \"travel\": -0.0005995199048111285}}, \"problems\": [{\"crosses\": 17, \"gap\": -1.5912376857478048, \"key\": \"plate\"}, {\"crosses\": 0, \"gap\": -0.9800913608435113, \"key\": \"rotor\"}, {\"crosses\": 0, \"gap\": -0.19123768574780442, \"key\": \"shield\"}, {\"crosses\": 104, \"gap\": -3.3912376857478046, \"key\": \"sleeve\"}], \"tip\": -0.9800913608435113, \"torque\": 0, \"yaw\": 2}, \"missed\": 91, \"reversed\": {\"original\": {\"rigid\": {\"gap\": -1.0768068317774997, \"key\": \"ring\"}, \"skin\": {\"force\": [0, -0.16272959676212598, -0.98667070410428], \"key\": \"ring\", \"point\": [-2.4093577377292785, -54.3243233, 5.3208846], \"travel\": 0.2928671465133894}}, \"problems\": [{\"crosses\": 34, \"gap\": -3.196129276592819, \"key\": \"plate\"}, {\"crosses\": 0, \"gap\": -0.987987543869572, \"key\": \"rotor\"}], \"tip\": -0.987987543869572, \"torque\": 0, \"yaw\": 180}, \"start\": {\"original\": {\"rigid\": {\"gap\": 0.0001999999999986457, \"key\": \"ring\"}, \"skin\": {\"force\": [0, 0.03289028043167834, -0.9994589683689499], \"key\": \"ring\", \"point\": [-0.5767305227543282, -42.6422308, 4.192936700000001], \"travel\": 0.00020000000000050533}}, \"problems\": [{\"crosses\": 28, \"gap\": -1.5912376857478119, \"key\": \"plate\"}, {\"crosses\": 0, \"gap\": -0.9879875438695676, \"key\": \"rotor\"}, {\"crosses\": 0, \"gap\": -0.19123768574781153, \"key\": \"shield\"}, {\"crosses\": 136, \"gap\": -3.3879436410285004, \"key\": \"sleeve\"}], \"tip\": -0.9879875438695676, \"torque\": 0, \"yaw\": 0}, \"straight_misses\": 90, \"worst\": {\"original\": {\"rigid\": {\"gap\": -0.6714935472089198, \"key\": \"ring\"}, \"skin\": {\"force\": [-0.051558634375648636, -0.15675295069520642, -0.9862911434610292], \"key\": \"ring\", \"point\": [-2.4764453372649853, -54.9091927910188, 5.31895371742373], \"travel\": 0.39125936724032656}}, \"problems\": [{\"crosses\": 0, \"gap\": -0.9457031856855629, \"key\": \"plate\"}, {\"crosses\": 0, \"gap\": -1.146913179480113, \"key\": \"rotor\"}], \"tip\": -1.146913179480113, \"torque\": 0, \"yaw\": 156}}}",
+        "reference": "model/pixel_roll/assessments.py",
+        "scope": {
+          "variant": "roll",
+          "model": "pixel_roll",
+          "owner": "pixel_arc",
+          "inputs": "d9ef657803aa528c1c00e49a5086cb761fefd17dd1cc7e6975b84c7720a58874"
+        }
+      },
+      {
+        "id": "transfer",
+        "targets": [
+          [
+            "pixel.pickup",
+            "transfer"
+          ]
+        ],
+        "status": "INCONCLUSIVE",
+        "summary": "{\"lost\": {\"a\": 25, \"dz\": 2, \"rigid\": 1.9130741811926182, \"skin\": 2.0001999999999995}, \"path\": {\"blocked\": true, \"body_gap_mm\": 22.80809159296781, \"clear\": 0.0001923438645654585, \"count\": 544, \"error\": 0.0002266679277198591, \"first\": [], \"joint_stop_deg\": 6.020564096643073, \"jump\": 5.000000000886487, \"largest_arm_step_deg\": 2.4416010395862098, \"loaded\": 0.0001923438645654585, \"nail\": 0.6923554554612767, \"opposite\": 239.4672719527752, \"peak_wrist_deg\": 38.97942654137276, \"phases\": {\"brace\": {\"contacts\": 40, \"passed\": 20, \"samples\": 20}, \"ease\": {\"contacts\": 0, \"passed\": 24, \"samples\": 24}, \"leave\": {\"contacts\": 0, \"passed\": 70, \"samples\": 70}, \"lift\": {\"contacts\": 185, \"passed\": 37, \"samples\": 37}, \"loosen\": {\"contacts\": 40, \"passed\": 20, \"samples\": 20}, \"lower\": {\"contacts\": 122, \"passed\": 122, \"samples\": 122}, \"press\": {\"contacts\": 121, \"passed\": 121, \"samples\": 121}, \"reach\": {\"contacts\": 0, \"passed\": 70, \"samples\": 70}, \"resume\": {\"contacts\": 0, \"passed\": 23, \"samples\": 23}, \"return\": {\"contacts\": 180, \"passed\": 36, \"samples\": 36}, \"turn\": {\"contacts\": 0, \"passed\": 1, \"samples\": 1}}, \"pocket\": {\"brace\": [26.438483777069617, 94.60724158473633], \"ease\": [41.13716972878178, 95.70285192842421], \"leave\": [32.80606141723381, 97.60021714155243], \"lift\": [26.53276258109455, 86.00115213055619], \"loosen\": [26.438483774493484, 94.60724158472863], \"lower\": [26.930662870851236, 94.80075675298235], \"press\": [26.93066287022608, 94.80075675297977], \"reach\": [32.80606141644505, 97.60021714156588], \"resume\": [40.44947063470077, 95.69019619988013], \"return\": [26.532762579000735, 86.00115213083424], \"turn\": [41.137169728253085, 95.70285192814171]}, \"rejected\": 0, \"turn\": {\"arrested\": -3.523085458338956, \"clear\": 0.45311935988712726, \"crossing\": 204, \"ends\": [4.47450786052445, -9.402304078879341]}}, \"press\": {\"alignment\": 0.9192898881127546, \"count\": 121, \"first\": {\"finger\": \"middle\", \"key\": \"ring\", \"rigid\": {\"force\": [3.489172672459851e-16, -0.2919385067641723, -0.9564370905962949], \"gap\": 0.0001999999999986457, \"point\": [-1.9279961950052922, -42.6422308, 4.192936700000001]}, \"shape\": 15, \"skin\": {\"force\": [0, 0.03289028043167834, -0.9994589683689499], \"point\": [-0.5767305227543282, -42.6422308, 4.192936700000001], \"travel\": -8.648205314315137}}, \"last\": {\"finger\": \"middle\", \"key\": \"ring\", \"rigid\": {\"force\": [-3.171975156781681e-17, -0.27849150571180403, -0.9604386920810576], \"gap\": 0.00020000000000486295, \"point\": [-1.9182369787683289, -42.57358773272066, 3.0439692322644305]}, \"shape\": 15, \"skin\": {\"force\": [0, 0.046854543563336494, -0.9989017227672957], \"point\": [-0.5665545535481211, -42.75757269386428, 3.0637131327937617], \"travel\": -7.650100224428681}}, \"max_steering_mu\": 0.08473905035291081, \"min_drive_mm\": 0.1397346622838229, \"side\": 7.127039901466374}, \"stroke_mm\": 0.9994941150244898, \"torque\": {\"centroid_mm\": [5.87888579996958e-15, -30.082880294082024, 3.482931067074032], \"rigid\": {\"contacts\": 964, \"insufficient_at_12N\": 0, \"min_sliding_cone_mm\": 0.02616436637359512, \"negative_drive\": 0, \"pad_gap_mm\": [0.00019651116806240765, 0.0005358311087251266], \"peak_N\": 4.934138117453556, \"sliding\": 381, \"stalls_with_005_mm\": 190, \"sticking\": 101, \"worst_torque\": {\"angle_deg\": 117.75, \"drive_mm\": 0.026164366373595108, \"friction_cone_mm\": 0.02616436637359512, \"gravity_Nmm\": 0.1290985974429757, \"normal_N\": 4.934138117453556, \"normal_mm\": 0.2267639237905999, \"pitch_Nmm\": 0.1848737990401656, \"stuck\": false, \"yaw_per_N_mm\": -0.38632129168029705}, \"worst_yaw\": {\"angle_deg\": 120.281909, \"drive_mm\": 0.04887083811392191, \"friction_cone_mm\": 0.048870838113921955, \"gravity_Nmm\": 0.12543190620632647, \"normal_N\": 2.5666002681176545, \"normal_mm\": 0.24426582988023132, \"pitch_Nmm\": 0.4610181511607365, \"stuck\": false, \"yaw_per_N_mm\": -0.38703705705550917}}, \"samples\": 482, \"skin\": {\"contacts\": 964, \"insufficient_at_12N\": 0, \"min_sliding_cone_mm\": 0.03315592340850171, \"negative_drive\": 0, \"pad_gap_mm\": [0.00019619477347740388, 0.00027700867778161775], \"peak_N\": 3.8527141501074547, \"sliding\": 381, \"stalls_with_005_mm\": 108, \"sticking\": 101, \"worst_torque\": {\"angle_deg\": 118.75, \"drive_mm\": 0.03315592340850165, \"friction_cone_mm\": 0.03315592340850171, \"gravity_Nmm\": 0.12768013496186575, \"normal_N\": 3.8508996835578024, \"normal_mm\": 0.27502076659472474, \"pitch_Nmm\": 0.2701909459401541, \"stuck\": false, \"yaw_per_N_mm\": -0.3086716357297215}, \"worst_yaw\": {\"angle_deg\": 61.5, \"drive_mm\": 0.11794768183661047, \"friction_cone_mm\": 0.11794768183661047, \"gravity_Nmm\": 0.13836513959987923, \"normal_N\": 1.1731060538481162, \"normal_mm\": 0.558423903412861, \"pitch_Nmm\": 1.2770070424394464, \"stuck\": false, \"yaw_per_N_mm\": -0.31749509273573656}}, \"weight_N\": 0.012255836205814764}, \"unresolved\": [\"No continuous bound between whole-hand samples\", \"The reverse stroke has no verified closing force\", \"skin sliding friction turns the free swivel\", \"skin cannot overcome the journal drag sensitivity case\", \"rigid sliding friction turns the free swivel\", \"rigid cannot overcome the journal drag sensitivity case\"]}",
+        "reference": "model/pixel_roll/assessments.py",
+        "scope": {
+          "variant": "roll",
+          "model": "pixel_roll",
+          "owner": "pixel_arc",
+          "inputs": "d9ef657803aa528c1c00e49a5086cb761fefd17dd1cc7e6975b84c7720a58874"
+        }
+      },
+      {
+        "id": "hold",
+        "targets": [
+          [
+            "pixel.pickup",
+            "hold"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "{\"free_axes\": 2, \"grips\": {\"rigid\": {\"sites\": [{\"force\": [-1.9031850940690055e-16, -0.2784915057118046, -0.9604386920810574], \"key\": \"ring\", \"point\": [-1.918610026372658, -42.575770663239176, 3.0433557794197355]}, {\"force\": [-2.2203831831757679e-16, 0.228237929664229, 0.9736053859046726], \"key\": \"ring\", \"point\": [-4.148885401146018, -57.01598072374675, 22.440499655111942]}, {\"force\": [0.9744822140526646, -0.0762361205185574, -0.2111219278599384], \"key\": \"ring\", \"point\": [-16.79012141856875, -53.03778901186519, 17.71961432894155]}, {\"force\": [-0.9587824984256456, 0.28314690691319966, 0.023747627632355658], \"key\": \"ring\", \"point\": [16.79012971254124, -53.532252139889565, 17.495872345429394]}, {\"force\": [-0.9157536084171426, 0.40174034265994285, -0.0001604694811634653], \"key\": \"sleeve\", \"point\": [39.31346596744942, -74.11635136289111, 1.4857834414399704]}], \"solutions\": {\"0.25_-0.15\": {\"backing_N\": 4.613756695384305, \"contact_N\": [0.4, 5.047023778340119, 0.8660305385601486, 1.5417325181871513, 0.11080065615735943]}, \"0.25_0.15\": \"impossible\", \"0.25_None\": \"impossible\", \"0.45_-0.15\": {\"backing_N\": 0.7686940298507468, \"contact_N\": [1.008377479933734, 2.557206177342569, 2.5088295086004466, 2.99499392232714, 0.0]}, \"0.45_0.15\": {\"backing_N\": 0.9332276330690837, \"contact_N\": [1.1280153506481403, 2.842769344730174, 2.575545640908645, 3.1222921444798724, 0.0]}, \"0.45_None\": {\"backing_N\": 0, \"contact_N\": [0.4, 4.358556417281164, 11.312054465109526, 10.939645153620123, 2.3050159484795323]}, \"0.50_-0.15\": {\"backing_N\": 0.7686940298507468, \"contact_N\": [1.1084964036417007, 2.4642305119294927, 1.6698612020948373, 2.1317209146012734, 0.0]}, \"0.50_0.15\": {\"backing_N\": 0.9332276330690832, \"contact_N\": [1.1447937244506656, 2.7403671192144268, 1.7531167695612533, 2.2381582673489175, 0.0]}, \"0.50_None\": {\"backing_N\": 0, \"contact_N\": [0.8890309044561835, 3.817833248434258, 6.223527007554578, 6.32989294892216, 1.7107692432506676]}, \"in\": {\"backing_N\": 0, \"contact_N\": [1.3267720550495508, 2.4614565951126837, 3.4726612048512346, 3.923551391320104, 0.44449450873745044]}, \"left\": {\"backing_N\": 0, \"contact_N\": [0.4736728647048613, 3.3838009176662265, 5.998591424969906, 5.977026016866252, 1.2002793937431597]}, \"no_corner\": \"impossible\", \"no_sides\": \"impossible\", \"out\": {\"backing_N\": 0, \"contact_N\": [0.49379933232838946, 5.143135752771724, 9.028319709671424, 8.73532304311779, 2.9770439777638855]}, \"right\": {\"backing_N\": 0, \"contact_N\": [0.7447153313681341, 4.664627429901626, 8.12504624171518, 8.170386810887647, 2.7144569098806666]}}}, \"skin\": {\"sites\": [{\"force\": [0, 0.046854543563336494, -0.9989017227672957], \"key\": \"ring\", \"point\": [-0.5669006046916714, -42.75985054170497, 3.062194194404769]}, {\"force\": [0, 0.43518372686567064, 0.9003416706291594], \"key\": \"ring\", \"point\": [-3.5601942338359236, -57.10611408543982, 22.473425652179113]}, {\"force\": [0.9555147691367633, -0.0845641928484348, -0.28256047715384847], \"key\": \"ring\", \"point\": [-16.7584051, -53.16120142495854, 17.910572569742044]}, {\"force\": [-0.9562678901500551, 0.27912927783046204, -0.08739890460301629], \"key\": \"ring\", \"point\": [16.726133915938174, -53.699611608605565, 17.84096891390525]}, {\"force\": [-0.8342419089138627, 0.5513985976338805, -0.0001547227981724809], \"key\": \"sleeve\", \"point\": [38.12029195882738, -76.51017785722941, 4.258524378764054]}], \"solutions\": {\"0.25_-0.15\": {\"backing_N\": 8.60346150999135, \"contact_N\": [0.4, 8.598155425255651, 0.5555519030470442, 0.8819750872081475, 0.05621986029377656]}, \"0.25_0.15\": \"impossible\", \"0.25_None\": \"impossible\", \"0.45_-0.15\": {\"backing_N\": 0.7686940298507465, \"contact_N\": [1.6473077901603563, 2.885469344340501, 4.645303701589916, 5.097996342879331, 0.0]}, \"0.45_0.15\": {\"backing_N\": 0.9332276330690827, \"contact_N\": [1.760142667788105, 3.197606424918378, 4.945501573200306, 5.425340139640322, 0.0]}, \"0.45_None\": {\"backing_N\": 0, \"contact_N\": [2.1068686796928016, 3.914270020111984, 9.45739157927018, 9.754386593191581, 1.1577756437535944]}, \"0.50_-0.15\": {\"backing_N\": 0.7686940298507464, \"contact_N\": [1.730040531833568, 2.710876705320161, 3.0899362779886994, 3.588668323436663, 0.0]}, \"0.50_0.15\": {\"backing_N\": 0.9332276330690827, \"contact_N\": [1.928336908103104, 3.0120798954489034, 3.223734308881032, 3.7811634936718823, 0.0]}, \"0.50_None\": {\"backing_N\": 0, \"contact_N\": [1.9348176845360485, 3.4814425437190786, 6.280765918152996, 6.608604435364448, 1.0200674503030114]}, \"in\": {\"backing_N\": 0, \"contact_N\": [1.8945134479486696, 2.527483326440696, 4.84250136656103, 5.199783728779896, 0.2650353821769433]}, \"left\": {\"backing_N\": 0, \"contact_N\": [1.662497978035887, 3.5986629400099135, 7.000922502033263, 7.168123901867322, 0.9216879530394989]}, \"no_corner\": \"impossible\", \"no_sides\": \"impossible\", \"out\": {\"backing_N\": 0, \"contact_N\": [2.147893155582209, 4.443016277413001, 7.751369307912207, 7.941043546014151, 1.775099518429079]}, \"right\": {\"backing_N\": 0, \"contact_N\": [2.3308799283827653, 3.67031277173638, 6.270810211809932, 6.710797088981704, 1.32808264066364]}}}}, \"scope\": \"Measured clamped pose only. Does not establish the opening motion.\", \"weight_N\": 2.943}",
+        "reference": "model/pixel_roll/assessments.py",
+        "scope": {
+          "variant": "roll",
+          "model": "pixel_roll",
+          "owner": "pixel_arc",
+          "inputs": "d9ef657803aa528c1c00e49a5086cb761fefd17dd1cc7e6975b84c7720a58874"
+        }
+      },
+      {
+        "id": "retention",
+        "targets": [
+          [
+            "pixel.motion",
+            "retention"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "{\"capture\": [{\"arc_deg\": 360, \"error_mm\": 0.0, \"lateral_bound_mm\": 0.25, \"least_span_mm\": 54.5, \"pinch_strain_percent\": 4.525382999068742, \"rigid_spare_mm\": 1.7830009016330841, \"rise_mm\": 0.101, \"tilt_deg\": 0.21131151908009682}, {\"arc_deg\": 360, \"error_mm\": 0.1, \"lateral_bound_mm\": 0.45, \"least_span_mm\": 54.5, \"pinch_strain_percent\": 3.69064123669133, \"rigid_spare_mm\": 1.454112647256384, \"rise_mm\": 0.201, \"tilt_deg\": 0.42157458524067404}, {\"arc_deg\": 360, \"error_mm\": 0.2, \"lateral_bound_mm\": 0.65, \"least_span_mm\": 54.5, \"pinch_strain_percent\": 2.8293737234120266, \"rigid_spare_mm\": 1.1147732470243383, \"rise_mm\": 0.30100000000000005, \"tilt_deg\": 0.631843329162741}], \"sections\": {\"biased_flange_MPa\": 17.65800000000001, \"eight_courses_1mm_strip_MPa\": 6.966632812499999, \"flange_MPa\": 4.087500000000002, \"foot_mm\": 1.1999999999999997, \"hoop\": {\"biased_arm_MPa\": 2.6921045957081806, \"cam_3N_MPa\": 28.411495543779225, \"cam_area_mm2\": 3.189628894421211, \"cam_modulus_mm3\": 0.7813738620619974, \"crown_MPa\": 3.752894586169201, \"crown_Z\": 5.803040692978878, \"crown_area\": 9.539418045669262, \"jammed_arm_MPa\": 16.082536309128354, \"journal_Z\": 3.850839088832251, \"journal_Z_ratio\": 7.318824464887259, \"journal_area\": 9.35642896046678, \"journal_flex_mm\": 0.026184931659914548, \"journal_shear_MPa\": 0.3145430818141089, \"least_arm_area\": 9.539418045669255, \"normal_journal_MPa\": 1.7959851971112246, \"pinch_12N_MPa\": 3.7621931570122413, \"round_175_Z\": 0.526155410244775, \"tip_loaded_journal_MPa\": 5.1968933363218435, \"worst_jam_at\": 7.1000000000000005}, \"lip_MPa\": 3.0030612244897967, \"lost_course_MPa\": 9.099275510204084, \"rim\": {\"peak_if_single_station_N\": 4.1620305140640195, \"peak_normal_N\": 1.9065772134278556, \"rear_contact_mm\": [3.100999999999999, 1.9969415671910156, 3.100999999999999, 1.9969415671910156], \"spread_each_USB_N\": 1.3481536764705881, \"spread_each_camera_N\": 0.12334632352941173}, \"roof_MPa\": 1.2614998302399278, \"roof_mm\": 1.88, \"stop_mm\": 2.0799999999999983}, \"sweep\": {\"arm_ahead_mm\": 2.879323504751298, \"boss_to_bore_mm\": 0.18, \"flange_to_wall_mm\": 0.24, \"fold_deg\": [0, 130], \"minimum_bow_mm\": 0.08683175479305616, \"overtravel_mm3\": {\"-2\": 45.92261271853469, \"180\": 48.49102571498614}, \"raised_mm\": 4.22387197998129, \"ring_to_bore_mm\": 1.3871603106858608, \"stop_mm\": 2.6999999999999997, \"yaw_deg\": [0, 360]}, \"through\": {\"arrested\": -3.523085458338956, \"clamped_blocked\": true, \"clear\": 0.45311935988712726, \"crossing\": 204, \"ends\": [4.47450786052445, -9.402304078879341]}}",
+        "reference": "model/pixel_roll/fit.py",
+        "scope": {
+          "variant": "roll",
+          "model": "pixel_roll",
+          "owner": "pixel_arc",
+          "inputs": "d9ef657803aa528c1c00e49a5086cb761fefd17dd1cc7e6975b84c7720a58874"
+        }
+      },
+      {
+        "id": "bulk",
+        "targets": [
+          [
+            "pixel.profile",
+            "bulk"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "{\"added_mm3\": {\"plate\": 4014.3987333724253, \"ring\": 535.0205643796496, \"rotor\": 304.44285761705237, \"shield\": 0.0}, \"opening_gap_mm\": 0.350000000000005, \"opening_gauge_mm\": 23, \"total_cm3\": 4.853862155369128, \"total_mm\": 17.600000200000025}",
+        "reference": "model/pixel_roll/fit.py",
+        "scope": {
+          "variant": "roll",
+          "model": "pixel_roll",
+          "owner": "pixel_arc",
+          "inputs": "d9ef657803aa528c1c00e49a5086cb761fefd17dd1cc7e6975b84c7720a58874"
+        }
+      },
+      {
+        "id": "stack",
+        "targets": [
+          [
+            "pixel.fit",
+            "stack"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "{\"assembly\": {\"blocked\": {\"at\": 0.625, \"first\": \"ring\", \"overlap_mm3\": 34.37110742705007, \"sample\": 16, \"second\": \"rotor\"}, \"pairs\": 381, \"poses\": 125, \"reference_only\": [\"dummy\", \"cable\"], \"rim_opening_percent\": [6, 2.8], \"steps\": [\"wheel\", \"hoop\", \"cover\", \"dummy\", \"wrap\", \"port\"]}, \"fit\": {\"first_001_lift_mm3\": 0.036226256967964554, \"fitted\": {\"plate\": {\"count\": 8, \"interference_mm\": 0.12, \"least_height_mm\": 0.9088235294117695, \"overlap_mm3\": 4.3047529411751375}, \"shield\": {\"count\": 8, \"interference_mm\": 0.12, \"least_height_mm\": 1.502941176470593, \"overlap_mm3\": 8.024357647056615}}, \"front_bias_mm\": {\"1.25\": 0.22644660940672623, \"1.5\": 0.08, \"1.75\": -0.06644660940672621}, \"front_seat_mm3\": 0.8156309138514115, \"gaps_mm\": {\"dummy_plate\": 1.7000000000000028, \"dummy_ring\": 0.7999999999999998, \"dummy_rotor\": 0.7, \"dummy_shield\": 0.0, \"dummy_sleeve\": 1.7763568394002505e-15, \"plate_ring\": 2.4111898876426636, \"plate_rotor\": 0.10000000000000009, \"plate_shield\": 0.0, \"plate_sleeve\": 0.0, \"ring_rotor\": 8.881784197001252e-16, \"ring_shield\": 0.19999999999999973, \"ring_sleeve\": 13.29999999999999, \"rotor_shield\": 0.09999999999999987, \"rotor_sleeve\": 5.848838439108417, \"shield_sleeve\": 0.0}, \"lateral_slack_at_020_mm\": 0.16000000000000003}}",
+        "reference": "model/pixel_bridge/fit.py",
+        "scope": {
+          "variant": "roll",
+          "model": "pixel_roll",
+          "owner": "pixel_arc",
+          "inputs": "d9ef657803aa528c1c00e49a5086cb761fefd17dd1cc7e6975b84c7720a58874"
+        }
+      },
+      {
+        "id": "access",
+        "targets": [
+          [
+            "pixel.protect",
+            "access"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "{\"guards\": {\"grip_to_cone_mm\": {\"ultra\": 1.804293514257826, \"wide\": 26.967138826979582}, \"guard_over_46_mm\": 0.6000000000000005, \"lens_clearance_mm\": {\"ultra_plate\": 3.4355430738691908, \"ultra_sleeve\": 2.2401708668879294, \"wide_plate\": 6.301824994860149, \"wide_sleeve\": 5.657259083721157}, \"screen_lip_mm\": 1.5000001000000047}, \"openings\": {\"buttons\": {\"power\": {\"pad_spacing_mm\": 12.549999999999997, \"return_mm\": 0.21999999999999886}, \"volume_down\": {\"pad_spacing_mm\": 5.0, \"return_mm\": 0.21999999999999886}, \"volume_up\": {\"pad_spacing_mm\": 5.0, \"return_mm\": 0.21999999999999176}}, \"ports_and_island_mm\": {\"USB_12.35_-0.9\": 0.8139410298049826, \"USB_12.35_0\": 1.0965856099730633, \"USB_12.35_0.9\": 0.8139410298049826, \"USB_14.0_-0.9\": 0.5999999999999992, \"USB_14.0_0\": 0.7999999999999972, \"USB_14.0_0.9\": 0.5999999999999992, \"audio_-17.5\": 1.3497784035046374, \"audio_17.5\": 1.349778403504632, \"guard_at_4.6\": 0.6000000000000005, \"island_extremes\": 0.2692235935955846, \"upper\": 0.6702795795510816}}}",
+        "reference": "model/pixel_bridge/fit.py",
+        "scope": {
+          "variant": "roll",
+          "model": "pixel_roll",
+          "owner": "pixel_arc",
+          "inputs": "d9ef657803aa528c1c00e49a5086cb761fefd17dd1cc7e6975b84c7720a58874"
+        }
+      },
+      {
+        "id": "kit",
+        "targets": [
+          [
+            "pixel.make",
+            "kit"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "{\"assembly\": {\"blocked\": {\"at\": 0.625, \"first\": \"ring\", \"overlap_mm3\": 34.37110742705007, \"sample\": 16, \"second\": \"rotor\"}, \"pairs\": 381, \"poses\": 125, \"reference_only\": [\"dummy\", \"cable\"], \"rim_opening_percent\": [6, 2.8], \"steps\": [\"wheel\", \"hoop\", \"cover\", \"dummy\", \"wrap\", \"port\"]}, \"parts\": {\"plate\": {\"extents_error_mm\": 1.4210854715202004e-14, \"job\": \"full\", \"relative_error\": 2.349751660423521e-13, \"stock\": \"PETG\", \"volume_mm3\": 15583.032585999727}, \"ring\": {\"extents_error_mm\": 1.1368683772161603e-12, \"job\": \"full\", \"relative_error\": 4.839098792837761e-11, \"stock\": \"PETG\", \"volume_mm3\": 961.0159340269859}, \"rotor\": {\"extents_error_mm\": 1.4210854715202004e-14, \"job\": \"full\", \"relative_error\": 4.500624316963006e-09, \"stock\": \"PETG\", \"volume_mm3\": 2686.2699020584255}, \"shield\": {\"extents_error_mm\": 4.4048098502003086e-14, \"job\": \"full\", \"relative_error\": 4.443429868668975e-13, \"stock\": \"PETG\", \"volume_mm3\": 16767.63405103309}, \"sleeve\": {\"extents_error_mm\": 5.186961971048731e-13, \"job\": \"rim\", \"relative_error\": 1.6297271695062978e-08, \"stock\": \"TPU 95A\", \"volume_mm3\": 17679.851131253134}}}",
+        "reference": "model/pixel_roll/fit.py",
+        "scope": {
+          "variant": "roll",
+          "model": "pixel_roll",
+          "owner": "pixel_arc",
+          "inputs": "d9ef657803aa528c1c00e49a5086cb761fefd17dd1cc7e6975b84c7720a58874"
+        }
+      },
+      {
+        "id": "slice",
+        "targets": [
+          [
+            "pixel.make",
+            "slice"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "{\"full\": {\"commands\": {\"arch_span_mm\": 1.554, \"arm_side_mm\": 0.19841, \"axial_room_mm\": 0.2, \"boss_running_mm\": 0.14683, \"cam_floor_mm\": 0.22825, \"cam_layers\": 11.0, \"cam_radius_mm\": 1.77175, \"chain_starts\": 4481.0, \"edge_mm\": 20.98, \"fixed_lands_layers\": 28.0, \"flange_running_mm\": 0.22531, \"journal_radius_mm\": 1.89423, \"journal_room_mm\": 0.10577, \"land_stations\": 78.0, \"layers\": 29.0, \"least_start_overlap_mm\": 0.04635, \"loaded_cam_clearance_mm\": 0.07678, \"pivot_start_span_mm\": 0.0, \"rest_layers\": 10.0, \"roof_below_nine\": 8.0, \"roof_centre_layers\": 9.0, \"roof_layers_max\": 9.0, \"roof_layers_min\": 8.0, \"roof_stations\": 322.0, \"rotor_x_mm\": 219.72, \"rotor_y_mm\": 161.37, \"seat_radius_mm\": 2.01738}, \"estimate\": {\"filament_g\": 43.55, \"normal_time\": \"1h 12m 6s\", \"plate\": 1}, \"gcode\": {\"plate_1.gcode\": \"b1a85c7c53e479bcbcb070d84db0d70ed098c9c4d15c1c7adbc5f75368467985\"}}, \"rim\": {\"commands\": {\"chain_starts\": 2410.0, \"edge_mm\": 51.6, \"front_bias_max_mm\": 0.08032, \"front_bias_min_mm\": 0.08032, \"front_span_mm\": 0.0, \"key_web_min_mm\": 0.75946, \"land_max_mm\": 0.12, \"land_min_mm\": 0.12, \"layers\": 76.0, \"least_start_overlap_mm\": 0.07018, \"mic_span_mm\": 0.1503}, \"estimate\": {\"filament_g\": 21.23, \"normal_time\": \"2h 25m 46s\", \"plate\": 1}, \"gcode\": {\"plate_1.gcode\": \"4f22f1916aa8db8b51083529aa504cddbac17893d6c722abdc8227630af75951\"}}}",
+        "reference": "model/pixel_roll/paths.py",
+        "scope": {
+          "variant": "roll",
+          "model": "pixel_roll",
+          "owner": "pixel_arc",
+          "inputs": "d9ef657803aa528c1c00e49a5086cb761fefd17dd1cc7e6975b84c7720a58874"
+        }
+      },
+      {
+        "id": "use",
+        "targets": [
+          [
+            "pixel.review",
+            "use"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "{\"controls\": {\"arc\": {\"at_zero\": [{\"angle\": 0, \"land\": {\"centre_mm\": -25.5, \"hull_mm2\": 264.0, \"residual_mm\": -33.5, \"sites\": 208}, \"y\": 0}, {\"angle\": 0, \"land\": {\"centre_mm\": -10.5, \"hull_mm2\": 264.0, \"residual_mm\": -18.5, \"sites\": 208}, \"y\": -15}], \"part\": \"rotor\", \"tilt\": [{\"difference_mm\": 0.0, \"lowered_003_mm3\": {\"rotor\": 2.6138806062665014}, \"tilt_deg\": 0.0}, {\"difference_mm\": 1.6734169554499725, \"lowered_003_mm3\": {\"rotor\": 0.35219996456016256}, \"tilt_deg\": 0.9588420438250259}, {\"difference_mm\": 3.3463652670712065, \"lowered_003_mm3\": {\"rotor\": 0.20704107506745228, \"sleeve\": 0.009528648887655256}, \"tilt_deg\": 1.9176840876500518}], \"unstable\": 134, \"z\": 7.500000000000001}, \"controls\": \"16 passed in 7.23s\", \"shifted_mm3\": 0.7835678778881979, \"spin_mm3\": 0.46591402218758204}, \"playback\": {\"live\": [\"ok 1 - 180 complete contact faces on the published assembly\", \"ok 2 - fixed rails support every folded turn including the old miss\", \"ok 3 - both players use the same complete ring and mating sections\", \"ok 4 - the drive bar turns with the bow and the whole case translates past the backing\", \"ok 5 - both hand surfaces and every native target match the study\", \"ok 1 - exact folded Arc link to first contact, tip and stationary support\", \"ok 2 - both sections, turning and normal use to manual inspection and back\", \"ok 3 - missed pickup on the public controls\", \"ok 4 - the two printed pivot ends can be marked and annotated at the feed step\", \"ok 6 - Roll on a phone\"], \"movies\": {\"assembly\": {\"bytes\": 3160468, \"captions\": true, \"changed\": 10747, \"codec\": \"avc1\", \"entry\": \"#play=all&t=11.2\", \"file\": \"pixel-roll-d1ab34f1d868.html\", \"height\": 720, \"seconds\": 13.333333, \"silent\": true, \"width\": 1280}, \"use\": {\"bytes\": 2168653, \"captions\": true, \"changed\": 22390, \"codec\": \"avc1\", \"entry\": \"#seat&at=10\", \"file\": \"pixel-roll.html\", \"height\": 720, \"seconds\": 13.25, \"silent\": true, \"width\": 1280}}}}",
+        "reference": "model/pixel_roll/assessments.py",
+        "scope": {
+          "variant": "roll",
+          "model": "pixel_roll",
+          "owner": "pixel_arc",
+          "inputs": "d9ef657803aa528c1c00e49a5086cb761fefd17dd1cc7e6975b84c7720a58874"
+        }
+      }
+    ],
+    "hypotheses": []
+  },
+  "help": null,
+  "available_variants": [
+    "arc",
+    "bridge",
+    "roll"
+  ],
+  "available_checks": [
+    "bank",
+    "alignment",
+    "balance",
+    "approach",
+    "transfer",
+    "hold",
+    "retention",
+    "bulk",
+    "stack",
+    "access",
+    "kit",
+    "slice",
+    "use"
+  ],
+  "acceptance": {
+    "claim": "print",
+    "decision": "DENY",
+    "reasons": [
+      "pixel.seat/balance: FAIL",
+      "pixel.pickup/approach: FAIL",
+      "pixel.pickup/transfer: INCONCLUSIVE"
+    ]
+  }
+}

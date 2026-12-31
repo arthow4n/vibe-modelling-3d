@@ -1,0 +1,30 @@
+{
+  "inputs": "0a209b6b7fc371528733120aa09932da9532858ed15ca0fc6210055bd823a880",
+  "sha256": "3825ad5b672b4abeb7bd2d030ca4a56f82084cbeb36f8dcee051647aef0d039a",
+  "data": {
+    "use": {
+      "file": "pixel-roll.html",
+      "entry": "#seat&at=10",
+      "bytes": 2168653,
+      "codec": "avc1",
+      "captions": true,
+      "silent": true,
+      "width": 1280,
+      "height": 720,
+      "seconds": 13.25,
+      "changed": 22390
+    },
+    "assembly": {
+      "file": "pixel-roll-d1ab34f1d868.html",
+      "entry": "#play=all&t=11.2",
+      "bytes": 3160468,
+      "codec": "avc1",
+      "captions": true,
+      "silent": true,
+      "width": 1280,
+      "height": 720,
+      "seconds": 13.333333,
+      "changed": 10747
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""Folded accessory regression on the archived fitted case. Glass Z=0, USB −Y."""
+"""Pixel family. Preserve the archived folded accessory regression. Glass Z=0, USB −Y."""
 from dataclasses import replace
 from functools import cache
 import json
@@ -9,7 +9,7 @@ from product_verification import Check, Evidence, Question, Status, cli
 from product_verification.acceptance import reviewed
 
 ROOT = Path(__file__).resolve().parent
-VARIANTS = ('arc',)
+VARIANTS = ('arc', 'bridge', 'roll')
 BANK = (('pixel.seat', 'bank'),)
 DISC = (('pixel.seat', 'aligned-disc'),)
 EPS = 1e-5  # mm, CAD roundoff only
@@ -81,10 +81,14 @@ def bank_evidence(parts, faces, scope, cases):
 
 
 def make_plan(variant):
-    if variant != 'arc':
+    if variant not in VARIANTS:
         raise ValueError(variant)
     plan, _, fixtures = reviewed(ROOT, variant)
     cases = fixtures['pixel.seat/bank']['cases']
+
+    if variant != 'arc':
+        from model.pixel_arc.family import provide
+        return provide(plan, cases)
 
     @cache
     def fitted():
