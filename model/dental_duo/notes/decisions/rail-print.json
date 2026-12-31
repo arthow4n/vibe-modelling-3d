@@ -1,0 +1,1341 @@
+{
+  "schema_version": 1,
+  "variant": "rail",
+  "selected_checks": null,
+  "exit_reason": "unresolved_evidence",
+  "error": null,
+  "report": {
+    "variant": "rail",
+    "scope": {
+      "variant": "rail",
+      "model": "dental_duo",
+      "owner": "dental_duo",
+      "inputs": "047841149b218a5c7243f1fa52ca6dbc237f5870a2f3ae211295a32afba47323"
+    },
+    "focused": false,
+    "directives": [
+      {
+        "id": "floss.optional",
+        "text": "Leave out the floss bay. Tissue packing and spare space are acceptable.",
+        "source": {
+          "reference": "notes/README.md#measured-items-and-user-intent",
+          "statement": "User said floss fit does not matter and requested removing its dedicated slot"
+        }
+      },
+      {
+        "id": "appearance.product",
+        "text": "Inspect real manufactured cases. Compare two distinct designs carrying the same items.",
+        "source": {
+          "reference": "notes/choice.md#compare-the-photos",
+          "statement": "Owner rejected both earlier exteriors on appearance and requested real references."
+        }
+      }
+    ],
+    "decisions": [],
+    "requirements": [
+      {
+        "id": "brush.fit",
+        "text": "Carry the measured electric toothbrush with its head attached",
+        "kind": "user",
+        "provenance": {
+          "reference": "notes/README.md#measured-items-and-user-intent",
+          "statement": "User measured 250\u2013255 mm overall, nearly cylindrical 30 mm handle, 165 mm handle and 90 mm shoulder-to-tip"
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "room",
+            "criterion": "Fit the 255 mm assembled brush, centred 90 mm neck and head envelope and tentative button band. Separate intended jaw contact from any intrusion.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "room"
+            ],
+            "evidence": [
+              "room"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "capture",
+            "criterion": "Touch both V seats. A rigid jaw must block straight lift. Allow either handle to pass the clips under the stated spread without touching the divider or rear wall.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "capture"
+            ],
+            "evidence": [
+              "capture"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "axial",
+            "criterion": "Test butt and shoulder stops at both ends of the length range. Preserve head and button clearance along the straight axis.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "axial"
+            ],
+            "evidence": [
+              "axial"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "stops",
+            "criterion": "Both stops must meet either handle before the jaw throat. The bare lid must miss at first pad contact but still block a straight rise to the higher throat.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "stops"
+            ],
+            "evidence": [
+              "stops"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "closure",
+            "criterion": "A relaxed release must block opening. Check six contacts on direct Rail lift and positive axial capture on both Cove pins. Test a split pin with and without flats.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "closure"
+            ],
+            "evidence": [
+              "closure"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "peel",
+            "criterion": "Block rigid end lift from either end. Challenge local positive capture independently with imposed wall spreading.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "peel"
+            ],
+            "evidence": [
+              "peel"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "approach",
+            "criterion": "An 8.5 mm pad reaches the catch at rest and pressed, stays clear at the first movements and hits if misplaced by 8 mm.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "approach"
+            ],
+            "evidence": [
+              "approach"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "transfer",
+            "criterion": "The moving rim intercepts the returning catch before the centred pad must withdraw.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "transfer"
+            ],
+            "evidence": [
+              "transfer"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "opening",
+            "criterion": "Sample the loaded opening through 180 degrees or 30 mm slide and 62 mm lift with the button displaced until clear. Include the larger tube and the removable spacer as separate checks.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "opening"
+            ],
+            "evidence": [
+              "opening"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "assembly",
+            "criterion": "Bring each loose part in from a separated start. Resolve all rigid conflicts, including hinges, catches and handle insertion in full and local setups.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "INCONCLUSIVE",
+            "coverage": "evidence",
+            "strategies": [
+              "assembly"
+            ],
+            "evidence": [
+              "assembly"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "retention",
+            "criterion": "Bound effort, recovery, both hand transfers and accidental release in arbitrary backpack orientations, including loaded long-wall peel and a sustained 30 mm grip.",
+            "mode": "mechanics",
+            "rationale": "",
+            "status": "INCONCLUSIVE",
+            "coverage": "evidence",
+            "strategies": [
+              "retention"
+            ],
+            "evidence": [
+              "retention"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "use",
+            "criterion": "Keep the real brush captured in any bag orientation with the button safe, bristles clear, closure secure at both ends and deliberate removal comfortable.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "paste.fit",
+        "text": "Carry toothpaste on its own side with room for tube variation",
+        "kind": "user",
+        "provenance": {
+          "reference": "notes/README.md#measured-items-and-user-intent",
+          "statement": "User measured a new tube about 160 x 55 x 40 mm with 30 mm cap and requested margins for other versions"
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "boxes",
+            "criterion": "Carry a full 160 \u00d7 55 \u00d7 40 mm tube box with the insert and a 200 \u00d7 60 \u00d7 44 mm box without it. Keep the floor in contact and the catch free.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "boxes"
+            ],
+            "evidence": [
+              "boxes"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "variation",
+            "criterion": "Carry the actual capped tube and alternatives separately without forcing, leaking or unacceptable movement.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "print.material",
+        "text": "Use a compliant printed design without a separate TPU print",
+        "kind": "user",
+        "provenance": {
+          "reference": "notes/README.md#measured-items-and-user-intent",
+          "statement": "User requested compliance and preferably no separately printed TPU part"
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "compliance",
+            "criterion": "Screen ideal clip, latch and applicable pin strains against the provisional one percent point-load limit.",
+            "mode": "analytical",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "compliance"
+            ],
+            "evidence": [
+              "compliance"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "plates",
+            "criterion": "Match the STEP and sliced mesh, Q2C PETG settings, support probe, plate boundaries and previous-layer contact at extrusion starts on each offered bed.",
+            "mode": "slicing",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "plates"
+            ],
+            "evidence": [
+              "plates"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "effort",
+            "criterion": "Real PETG flexures engage and release comfortably without whitening, cracking, sticking or accidental release.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          },
+          {
+            "id": "life",
+            "criterion": "Check warp, wet handling, cleaning, fatigue and long-term recovery over actual travel.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "test.fit",
+        "text": "Provide a small or simplified fit test that is easy and quick to print alongside the full model",
+        "kind": "user",
+        "provenance": {
+          "reference": "notes/README.md#first-print-and-test-procedure",
+          "statement": "User authorized both the small fit test and complete model in one phase"
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "sections",
+            "criterion": "Mirror the active surfaces and orientation in the small trials. Retain the grip section and lock with less than one fifth of the full case filament.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "sections"
+            ],
+            "evidence": [
+              "sections"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "trial",
+            "criterion": "The small checks give useful physical observations of grip, closure and effort.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [],
+        "coverage": "uncovered"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "room",
+        "targets": [
+          [
+            "brush.fit",
+            "room"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Whole 255 mm brush in the seated pose. The head box is centred. Only the four jaw contacts are excluded from the handle volume test.",
+        "reference": "model/dental_duo/checks.py",
+        "scope": {
+          "variant": "rail",
+          "model": "dental_duo",
+          "owner": "dental_duo",
+          "inputs": "047841149b218a5c7243f1fa52ca6dbc237f5870a2f3ae211295a32afba47323"
+        },
+        "observations": [
+          {
+            "status": "PASS",
+            "fixture": {
+              "length": 255.0,
+              "diameter": 27.0,
+              "handle": 165.0,
+              "neck_and_head": 90.0,
+              "width": 15.0,
+              "thickness": 25.0
+            },
+            "extra_mm3": 0.0,
+            "head_gap": 1.3000000000000007,
+            "handle_to_cover": 2.6999999999999886,
+            "button_gap": 9.099999999999994
+          },
+          {
+            "status": "PASS",
+            "fixture": {
+              "length": 255.0,
+              "diameter": 30.0,
+              "handle": 165.0,
+              "neck_and_head": 90.0,
+              "width": 15.0,
+              "thickness": 25.0
+            },
+            "extra_mm3": 0.0,
+            "head_gap": 1.3000000000000007,
+            "handle_to_cover": 0.9229490168751582,
+            "button_gap": 5.922949016875151
+          }
+        ]
+      },
+      {
+        "id": "capture",
+        "targets": [
+          [
+            "brush.fit",
+            "capture"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "V contact, blocked rigid lift, 0.25 mm seat drop control and lateral room for a prescribed opening. No spring force inferred.",
+        "reference": "model/dental_duo/fit.py",
+        "scope": {
+          "variant": "rail",
+          "model": "dental_duo",
+          "owner": "dental_duo",
+          "inputs": "047841149b218a5c7243f1fa52ca6dbc237f5870a2f3ae211295a32afba47323"
+        },
+        "observations": [
+          {
+            "status": "PASS",
+            "diameter_mm": 27.0,
+            "centre_z_mm": 25.200000000000003,
+            "throat_mm": 25.532526587469533,
+            "seat_gap_mm": 0.0,
+            "relaxed_jaw_overlap_mm3": 0.0,
+            "seated_spread_mm": 0.0,
+            "maximum_spread_mm": 0.5710702483712666,
+            "throat_z": 35.64413949378954,
+            "throat_spread_mm": 0.7357992633695366,
+            "relaxed_gap_mm": 1.8000000000000043,
+            "ideal_strain_percent": 0.1633075719555225,
+            "divider_margin_mm": 1.5246606846208604,
+            "rear_margin_mm": 2.2293829091929775,
+            "seat_drop_control_mm3": 16.07640142533475,
+            "lift_blocked_mm3": 9.24436849985797
+          },
+          {
+            "status": "PASS",
+            "diameter_mm": 30.0,
+            "centre_z_mm": 26.877050983124846,
+            "throat_mm": 25.532526587469533,
+            "seat_gap_mm": 5.0242958677880805e-15,
+            "relaxed_jaw_overlap_mm3": 0.0,
+            "seated_spread_mm": 0.0,
+            "maximum_spread_mm": 1.7387421295298695,
+            "throat_z": 35.64413949378954,
+            "throat_spread_mm": 2.2402938723326926,
+            "relaxed_gap_mm": 0.2571955314074124,
+            "ideal_strain_percent": 0.49722386385938105,
+            "divider_margin_mm": 0.8594367975647916,
+            "rear_margin_mm": 1.4715791944198513,
+            "seat_drop_control_mm3": 16.950247715798426,
+            "lift_blocked_mm3": 65.90524490252271
+          }
+        ]
+      },
+      {
+        "id": "axial",
+        "targets": [
+          [
+            "brush.fit",
+            "axial"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "End stops must intercept the straight cylinder if driven 2 mm beyond the long handle position. Use a further 5 mm of travel for a shortened butt. A tapered shoulder could pass farther. That shape remains unknown.",
+        "reference": "model/dental_duo/checks.py",
+        "scope": {
+          "variant": "rail",
+          "model": "dental_duo",
+          "owner": "dental_duo",
+          "inputs": "047841149b218a5c7243f1fa52ca6dbc237f5870a2f3ae211295a32afba47323"
+        },
+        "observations": [
+          {
+            "status": "PASS",
+            "length": 255.0,
+            "diameter": 27.0,
+            "end_control_mm3": 283.78530368238415,
+            "shoulder_control_mm3": 91.38263026536231,
+            "head_gap": 1.1500000000000057,
+            "button_gap": 9.099999999999994
+          },
+          {
+            "status": "PASS",
+            "length": 250.0,
+            "diameter": 27.0,
+            "end_control_mm3": 283.78530368238427,
+            "shoulder_control_mm3": 91.38263026536231,
+            "head_gap": 1.1500000000000057,
+            "button_gap": 9.099999999999994
+          },
+          {
+            "status": "PASS",
+            "length": 255.0,
+            "diameter": 30.0,
+            "end_control_mm3": 282.9716307223635,
+            "shoulder_control_mm3": 122.55156461711539,
+            "head_gap": 1.1500000000000057,
+            "button_gap": 5.922949016875151
+          },
+          {
+            "status": "PASS",
+            "length": 250.0,
+            "diameter": 30.0,
+            "end_control_mm3": 282.97163072236356,
+            "shoulder_control_mm3": 122.55156461711539,
+            "head_gap": 1.1500000000000057,
+            "button_gap": 5.922949016875151
+          }
+        ]
+      },
+      {
+        "id": "stops",
+        "targets": [
+          [
+            "brush.fit",
+            "stops"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Bracket first contact by 0.05 mm each way. Suppress both pads and require a clear first contact pose, then verify the bare roof still blocks the high throat. This excludes tilt and case flex.",
+        "reference": "model/dental_duo/checks.py",
+        "scope": {
+          "variant": "rail",
+          "model": "dental_duo",
+          "owner": "dental_duo",
+          "inputs": "047841149b218a5c7243f1fa52ca6dbc237f5870a2f3ae211295a32afba47323"
+        },
+        "observations": [
+          {
+            "status": "PASS",
+            "diameter": 27.0,
+            "available_lift_mm": 4.099999999999994,
+            "lift_to_throat_mm": 10.444139493789535,
+            "blocked_at_x": [
+              -102.99999999990025,
+              -45.999999999588205
+            ],
+            "before_mm3": 0.0,
+            "after_mm3": 1.9711300863090577,
+            "bare_after_mm3": 0.0,
+            "stopped_mm3": 1779.6229250519086,
+            "bare_lid_mm3": 0.08145773612823715
+          },
+          {
+            "status": "PASS",
+            "diameter": 30.0,
+            "available_lift_mm": 0.9229490168751511,
+            "lift_to_throat_mm": 8.767088510664692,
+            "blocked_at_x": [
+              -103.00000000012665,
+              -45.999999999868905
+            ],
+            "before_mm3": 0.0,
+            "after_mm3": 2.0778689373938994,
+            "bare_after_mm3": 0.0,
+            "stopped_mm3": 3021.389521788367,
+            "bare_lid_mm3": 931.258654368208
+          }
+        ]
+      },
+      {
+        "id": "closure",
+        "targets": [
+          [
+            "brush.fit",
+            "closure"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Attempt opening without pressing. Count all six stops on direct Rail lift. On Cove also try to withdraw the installed pins by 1 mm.",
+        "reference": "model/dental_duo/checks.py",
+        "scope": {
+          "variant": "rail",
+          "model": "dental_duo",
+          "owner": "dental_duo",
+          "inputs": "047841149b218a5c7243f1fa52ca6dbc237f5870a2f3ae211295a32afba47323"
+        },
+        "observations": [
+          {
+            "status": "PASS",
+            "slide_mm": 1,
+            "rise_mm": 0,
+            "contacts": 1,
+            "intrusion_mm3": 1.859110169491567
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 5,
+            "rise_mm": 0,
+            "contacts": 1,
+            "intrusion_mm3": 31.604872881355966
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 0,
+            "rise_mm": 1.25,
+            "contacts": 6,
+            "intrusion_mm3": 191.9999999999988
+          }
+        ]
+      },
+      {
+        "id": "peel",
+        "targets": [
+          [
+            "brush.fit",
+            "peel"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Whole rigid pitch about each end must hit. Slice away one catch wall and move it outwards as a bypass control. This imposes displacement, so it cannot establish resistance to peel, twist or accidental opening.",
+        "reference": "model/dental_duo/checks.py",
+        "scope": {
+          "variant": "rail",
+          "model": "dental_duo",
+          "owner": "dental_duo",
+          "inputs": "047841149b218a5c7243f1fa52ca6dbc237f5870a2f3ae211295a32afba47323"
+        },
+        "observations": [
+          {
+            "status": "PASS",
+            "pivot_x": -132.0,
+            "pitch_deg": -1,
+            "collision_mm3": 443.87935965799693,
+            "contacts": 7
+          },
+          {
+            "status": "PASS",
+            "pivot_x": 132.0,
+            "pitch_deg": 1,
+            "collision_mm3": 449.3742974536364,
+            "contacts": 8
+          },
+          {
+            "status": "PASS",
+            "edge": -1,
+            "rise_mm": 1.25,
+            "detached_wall_spread_mm": [
+              0.0,
+              1.0,
+              1.5,
+              2.0,
+              2.5
+            ],
+            "collisions_mm3": [
+              95.9999999999999,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "status": "PASS",
+            "edge": -1,
+            "rise_mm": 4.0,
+            "detached_wall_spread_mm": [
+              0.0,
+              1.0,
+              1.5,
+              2.0,
+              2.5
+            ],
+            "collisions_mm3": [
+              411.8620246330366,
+              153.0040581974472,
+              61.50000000000009,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "status": "PASS",
+            "edge": -1,
+            "rise_mm": 7.0,
+            "detached_wall_spread_mm": [
+              0.0,
+              1.0,
+              1.5,
+              2.0,
+              2.5
+            ],
+            "collisions_mm3": [
+              379.90532238887374,
+              184.0967993598965,
+              89.32500000000002,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "status": "PASS",
+            "edge": 1,
+            "rise_mm": 1.25,
+            "detached_wall_spread_mm": [
+              0.0,
+              1.0,
+              1.5,
+              2.0,
+              2.5
+            ],
+            "collisions_mm3": [
+              95.99999999999989,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "status": "PASS",
+            "edge": 1,
+            "rise_mm": 4.0,
+            "detached_wall_spread_mm": [
+              0.0,
+              1.0,
+              1.5,
+              2.0,
+              2.5
+            ],
+            "collisions_mm3": [
+              411.30000000000007,
+              152.99999999999994,
+              61.500000000000064,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "status": "PASS",
+            "edge": 1,
+            "rise_mm": 7.0,
+            "detached_wall_spread_mm": [
+              0.0,
+              1.0,
+              1.5,
+              2.0,
+              2.5
+            ],
+            "collisions_mm3": [
+              359.32500000000005,
+              179.32499999999996,
+              89.32500000000002,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "id": "approach",
+        "targets": [
+          [
+            "brush.fit",
+            "approach"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "An 8.5 mm radius pad touches the actual boss at rest and pressed. Screen the first movement and an 8 mm lateral miss.",
+        "reference": "model/dental_duo/fit.py",
+        "scope": {
+          "variant": "rail",
+          "model": "dental_duo",
+          "owner": "dental_duo",
+          "inputs": "047841149b218a5c7243f1fa52ca6dbc237f5870a2f3ae211295a32afba47323"
+        },
+        "observations": [
+          {
+            "status": "PASS",
+            "radius": 8.5,
+            "tip_motion": 2.1112629474867433,
+            "tangent_error": 1.080313344108545e-11,
+            "initial_gap": 0.6275801226090478,
+            "steps": [
+              [
+                1.0,
+                0.0
+              ],
+              [
+                2.0,
+                0.0
+              ],
+              [
+                3.0,
+                0.0
+              ]
+            ],
+            "gaps": [
+              0.6275801226090478,
+              0.6275801226090478,
+              0.15420238350408758
+            ],
+            "off_centre_mm3": 45.989408860518566
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "targets": [
+          [
+            "brush.fit",
+            "transfer"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "At first thumb withdrawal, a relaxed boss must still be blocked by the moving rim, and the prescribed pressed boss and pad must clear it. This tests positions only. It cannot settle drag or the hand change.",
+        "reference": "model/dental_duo/checks.py",
+        "scope": {
+          "variant": "rail",
+          "model": "dental_duo",
+          "owner": "dental_duo",
+          "inputs": "047841149b218a5c7243f1fa52ca6dbc237f5870a2f3ae211295a32afba47323"
+        },
+        "observations": [
+          {
+            "status": "PASS",
+            "slide_mm": 2.0,
+            "angle_deg": 0.0,
+            "relaxed_mm3": 9.295550847457667,
+            "held_mm3": 0.0,
+            "thumb_clearance_mm": 0.6275801226090478
+          }
+        ]
+      },
+      {
+        "id": "opening",
+        "targets": [
+          [
+            "brush.fit",
+            "opening"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Separate rigid samples. The initial deflection is imposed. In-between travel and the transfer onto the passing rim remain unverified.",
+        "reference": "model/dental_duo/checks.py",
+        "scope": {
+          "variant": "rail",
+          "model": "dental_duo",
+          "owner": "dental_duo",
+          "inputs": "047841149b218a5c7243f1fa52ca6dbc237f5870a2f3ae211295a32afba47323"
+        },
+        "observations": [
+          {
+            "status": "PASS",
+            "slide_mm": 0,
+            "rise_mm": 0,
+            "bent": true,
+            "load_mm3": 0.0,
+            "tray_mm3": 0.0,
+            "spacer_mm3": 0.0
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 1,
+            "rise_mm": 0,
+            "bent": true,
+            "load_mm3": 0.0,
+            "tray_mm3": 0.0,
+            "spacer_mm3": 0.0
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 2,
+            "rise_mm": 0,
+            "bent": true,
+            "load_mm3": 0.0,
+            "tray_mm3": 0.0,
+            "spacer_mm3": 0.0
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 3,
+            "rise_mm": 0,
+            "bent": true,
+            "load_mm3": 0.0,
+            "tray_mm3": 0.0,
+            "spacer_mm3": 0.0
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 5,
+            "rise_mm": 0,
+            "bent": true,
+            "load_mm3": 0.0,
+            "tray_mm3": 0.0,
+            "spacer_mm3": 0.0
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 10,
+            "rise_mm": 0,
+            "bent": true,
+            "load_mm3": 0.0,
+            "tray_mm3": 0.0,
+            "spacer_mm3": 0.0
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 15,
+            "rise_mm": 0,
+            "bent": true,
+            "load_mm3": 0.0,
+            "tray_mm3": 0.0,
+            "spacer_mm3": 0.0
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 20,
+            "rise_mm": 0,
+            "bent": true,
+            "load_mm3": 0.0,
+            "tray_mm3": 0.0,
+            "spacer_mm3": 0.0
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 25,
+            "rise_mm": 0,
+            "bent": true,
+            "load_mm3": 0.0,
+            "tray_mm3": 0.0,
+            "spacer_mm3": 0.0
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 30,
+            "rise_mm": 0,
+            "bent": true,
+            "load_mm3": 0.0,
+            "tray_mm3": 0.0,
+            "spacer_mm3": 0.0
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 30,
+            "rise_mm": 1,
+            "bent": true,
+            "load_mm3": 0.0,
+            "tray_mm3": 0.0,
+            "spacer_mm3": 0.0
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 30,
+            "rise_mm": 3,
+            "bent": true,
+            "load_mm3": 0.0,
+            "tray_mm3": 0.0,
+            "spacer_mm3": 0.0
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 30,
+            "rise_mm": 6,
+            "bent": true,
+            "load_mm3": 0.0,
+            "tray_mm3": 0.0,
+            "spacer_mm3": 0.0
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 30,
+            "rise_mm": 10,
+            "bent": true,
+            "load_mm3": 0.0,
+            "tray_mm3": 0.0,
+            "spacer_mm3": 0.0
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 30,
+            "rise_mm": 13,
+            "bent": true,
+            "load_mm3": 0.0,
+            "tray_mm3": 0.0,
+            "spacer_mm3": 0.0
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 30,
+            "rise_mm": 16,
+            "bent": true,
+            "load_mm3": 0.0,
+            "tray_mm3": 0.0,
+            "spacer_mm3": 0.0
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 30,
+            "rise_mm": 20,
+            "bent": true,
+            "load_mm3": 0.0,
+            "tray_mm3": 0.0,
+            "spacer_mm3": 0.0
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 30,
+            "rise_mm": 25,
+            "bent": true,
+            "load_mm3": 0.0,
+            "tray_mm3": 0.0,
+            "spacer_mm3": 0.0
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 30,
+            "rise_mm": 31,
+            "bent": true,
+            "load_mm3": 0.0,
+            "tray_mm3": 0.0,
+            "spacer_mm3": 0.0
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 30,
+            "rise_mm": 40,
+            "bent": false,
+            "load_mm3": 0.0,
+            "tray_mm3": 0.0,
+            "spacer_mm3": 0.0
+          },
+          {
+            "status": "PASS",
+            "slide_mm": 30,
+            "rise_mm": 62,
+            "bent": false,
+            "load_mm3": 0.0,
+            "tray_mm3": 0.0,
+            "spacer_mm3": 0.0
+          }
+        ]
+      },
+      {
+        "id": "assembly",
+        "targets": [
+          [
+            "brush.fit",
+            "assembly"
+          ]
+        ],
+        "status": "INCONCLUSIVE",
+        "summary": "Rigid insertions from separate parts. Contact at the pins, brush, gauge and sliding button still needs actual compliance. Unexplained collisions or missing paths fail.",
+        "reference": "model/dental_duo/notes/assembly.json",
+        "scope": {
+          "variant": "rail",
+          "model": "dental_duo",
+          "owner": "dental_duo",
+          "inputs": "047841149b218a5c7243f1fa52ca6dbc237f5870a2f3ae211295a32afba47323"
+        },
+        "observations": [
+          {
+            "status": "PASS",
+            "file": "docs/reviews/dental-rail-ece1efea04de.html"
+          },
+          {
+            "status": "PASS",
+            "name": "spacer",
+            "rigid": "passed",
+            "peak_mm3": 0.0,
+            "samples": 9,
+            "separated": true
+          },
+          {
+            "status": "INCONCLUSIVE",
+            "name": "brush",
+            "rigid": "failed",
+            "peak_mm3": 37.04058986243096,
+            "samples": 19,
+            "separated": true
+          },
+          {
+            "status": "PASS",
+            "name": "paste",
+            "rigid": "passed",
+            "peak_mm3": 0.0,
+            "samples": 10,
+            "separated": true
+          },
+          {
+            "status": "INCONCLUSIVE",
+            "name": "slide",
+            "rigid": "failed",
+            "peak_mm3": 124.93220338983056,
+            "samples": 34,
+            "separated": true
+          },
+          {
+            "status": "INCONCLUSIVE",
+            "name": "test-slide",
+            "rigid": "failed",
+            "peak_mm3": 124.93220338983056,
+            "samples": 34,
+            "separated": true
+          },
+          {
+            "status": "INCONCLUSIVE",
+            "name": "gauge",
+            "rigid": "failed",
+            "peak_mm3": 18.520294931215478,
+            "samples": 18,
+            "separated": true
+          }
+        ]
+      },
+      {
+        "id": "retention",
+        "targets": [
+          [
+            "brush.fit",
+            "retention"
+          ]
+        ],
+        "status": "INCONCLUSIVE",
+        "summary": "Static room does not bound release effort or recovery. Both hand transfers, impact, rolling and loaded corner peel remain unqualified.",
+        "reference": "model/dental_duo/checks.py",
+        "scope": {
+          "variant": "rail",
+          "model": "dental_duo",
+          "owner": "dental_duo",
+          "inputs": "047841149b218a5c7243f1fa52ca6dbc237f5870a2f3ae211295a32afba47323"
+        },
+        "observations": [
+          {
+            "status": "INCONCLUSIVE",
+            "seated_spread_mm": 0.0,
+            "rigid_arm_intrusion_mm3": 0.0
+          }
+        ]
+      },
+      {
+        "id": "boxes",
+        "targets": [
+          [
+            "paste.fit",
+            "boxes"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Separate full boxes resting on the floor, loaded and pressed. The large box must fail if the short-tube spacer stays in.",
+        "reference": "model/dental_duo/checks.py",
+        "scope": {
+          "variant": "rail",
+          "model": "dental_duo",
+          "owner": "dental_duo",
+          "inputs": "047841149b218a5c7243f1fa52ca6dbc237f5870a2f3ae211295a32afba47323"
+        },
+        "observations": [
+          {
+            "status": "PASS",
+            "fixture": {
+              "length": 160.0,
+              "width": 55.0,
+              "height": 40.0
+            },
+            "intrusions_mm3": {
+              "tray": 0.0,
+              "lid": 0.0,
+              "spacer": 0.0,
+              "pressed": 0.0
+            },
+            "drop_mm3": 1759.9999999999939,
+            "with_spacer_mm3": 0.0
+          },
+          {
+            "status": "PASS",
+            "fixture": {
+              "length": 200.0,
+              "width": 60.0,
+              "height": 44.0
+            },
+            "intrusions_mm3": {
+              "tray": 0.0,
+              "lid": 0.0,
+              "pressed": 0.0
+            },
+            "drop_mm3": 2399.999999999992,
+            "with_spacer_mm3": 8457.136629693423
+          }
+        ]
+      },
+      {
+        "id": "compliance",
+        "targets": [
+          [
+            "print.material",
+            "compliance"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Ideal point-loaded beams only. Compare percent outer-fibre strain with a provisional 1 percent screen, not a PETG rating.",
+        "reference": "model/dental_duo/fit.py",
+        "scope": {
+          "variant": "rail",
+          "model": "dental_duo",
+          "owner": "dental_duo",
+          "inputs": "047841149b218a5c7243f1fa52ca6dbc237f5870a2f3ae211295a32afba47323"
+        },
+        "observations": [
+          {
+            "status": "PASS",
+            "percent": {
+              "jaw": 0.49722386385938105,
+              "latch": 0.9002770083102493
+            }
+          }
+        ]
+      },
+      {
+        "id": "plates",
+        "targets": [
+          [
+            "print.material",
+            "plates"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Compare current STEP and settings with the matched STL and Q2C Orca receipts. This checks the recorded mesh run only.",
+        "reference": "model/dental_duo/notes/beds.json",
+        "scope": {
+          "variant": "rail",
+          "model": "dental_duo",
+          "owner": "dental_duo",
+          "inputs": "047841149b218a5c7243f1fa52ca6dbc237f5870a2f3ae211295a32afba47323"
+        },
+        "observations": [
+          {
+            "status": "PASS",
+            "bed": "rail_case",
+            "identity": true,
+            "support": false,
+            "misses": 0,
+            "solids": 2,
+            "grams": 329.6
+          },
+          {
+            "status": "PASS",
+            "bed": "rail_trial",
+            "identity": true,
+            "support": false,
+            "misses": 0,
+            "solids": 3,
+            "grams": 28.42
+          },
+          {
+            "status": "PASS",
+            "bed": "spacer",
+            "identity": true,
+            "support": false,
+            "misses": 0,
+            "solids": 1,
+            "grams": 10.57
+          }
+        ]
+      },
+      {
+        "id": "sections",
+        "targets": [
+          [
+            "test.fit",
+            "sections"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Lock the short pair in its full orientation, try the same forced opening, check the exact grip cut and compare filament with the long pair.",
+        "reference": "model/dental_duo/checks.py",
+        "scope": {
+          "variant": "rail",
+          "model": "dental_duo",
+          "owner": "dental_duo",
+          "inputs": "047841149b218a5c7243f1fa52ca6dbc237f5870a2f3ae211295a32afba47323"
+        },
+        "observations": [
+          {
+            "status": "PASS",
+            "locked_mm3": 1.8591101694915673,
+            "installed_gap": 0.3181980515339484,
+            "grip_outside_tray_mm3": 0.0,
+            "trial_mass_fraction": 0.08622572815533981
+          }
+        ]
+      }
+    ],
+    "hypotheses": []
+  },
+  "help": null,
+  "available_variants": [
+    "cove",
+    "rail"
+  ],
+  "available_checks": [
+    "room",
+    "capture",
+    "axial",
+    "stops",
+    "closure",
+    "peel",
+    "approach",
+    "transfer",
+    "opening",
+    "assembly",
+    "retention",
+    "boxes",
+    "compliance",
+    "plates",
+    "sections"
+  ],
+  "acceptance": {
+    "claim": "print",
+    "decision": "DENY",
+    "reasons": [
+      "brush.fit/assembly: INCONCLUSIVE",
+      "brush.fit/retention: INCONCLUSIVE"
+    ]
+  }
+}

@@ -1,0 +1,732 @@
+{
+  "cove": {
+    "file": "docs/reviews/dental-cove-335a77a1f7d9.html",
+    "sha256": "98c513fc24396e651ac56ded4a7cc3d99c5c800918f88af1a5edd947e28474ae",
+    "guide": "53412d33e8d2d0199d9fbf3a1c2dba17fb0d584a04968bc768f2a3cca4eef550",
+    "revision": "335a77a1f7d9",
+    "steps": {
+      "eyes": {
+        "status": "passed",
+        "samples": 10,
+        "separated_start": true,
+        "calculation_completed": true,
+        "maximum_sampled_overlap": {
+          "sample": 0,
+          "at": 0.0,
+          "first": "lid",
+          "second": "tray",
+          "overlap_mm3": 0.0
+        },
+        "moving": [
+          "lid"
+        ],
+        "fixed": [
+          "tray"
+        ],
+        "moves": [
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              -49.0
+            ],
+            "intervals": 9,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ]
+      },
+      "left": {
+        "status": "failed",
+        "samples": 30,
+        "separated_start": true,
+        "calculation_completed": true,
+        "maximum_sampled_overlap": {
+          "sample": 9,
+          "at": 1.0952380952380953,
+          "first": "pin_left",
+          "second": "tray",
+          "overlap_mm3": 0.6976495582554462
+        },
+        "first_failed": {
+          "sample": 8,
+          "at": 1.0541696416759319,
+          "first": "pin_left",
+          "second": "tray",
+          "error": null,
+          "overlap_mm3": 0.0013800326522488777,
+          "gap_mm": null
+        },
+        "moving": [
+          "pin_left"
+        ],
+        "fixed": [
+          "tray",
+          "lid"
+        ],
+        "moves": [
+          {
+            "shift_mm": [
+              45.0,
+              0.0,
+              0.0
+            ],
+            "intervals": 6,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          },
+          {
+            "shift_mm": [
+              31.0,
+              0.0,
+              0.0
+            ],
+            "intervals": 21,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ]
+      },
+      "right": {
+        "status": "failed",
+        "samples": 30,
+        "separated_start": true,
+        "calculation_completed": true,
+        "maximum_sampled_overlap": {
+          "sample": 21,
+          "at": 1.619047619047619,
+          "first": "pin_right",
+          "second": "lid",
+          "overlap_mm3": 0.6976495582553883
+        },
+        "first_failed": {
+          "sample": 8,
+          "at": 1.0541183003777737,
+          "first": "pin_right",
+          "second": "tray",
+          "error": null,
+          "overlap_mm3": 0.0012900321918699988,
+          "gap_mm": null
+        },
+        "moving": [
+          "pin_right"
+        ],
+        "fixed": [
+          "tray",
+          "lid",
+          "pin_left"
+        ],
+        "moves": [
+          {
+            "shift_mm": [
+              -45.0,
+              0.0,
+              0.0
+            ],
+            "intervals": 6,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          },
+          {
+            "shift_mm": [
+              -31.0,
+              0.0,
+              0.0
+            ],
+            "intervals": 21,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ]
+      },
+      "spacer": {
+        "status": "passed",
+        "samples": 9,
+        "separated_start": true,
+        "calculation_completed": true,
+        "maximum_sampled_overlap": {
+          "sample": 0,
+          "at": 0.0,
+          "first": "spacer",
+          "second": "tray",
+          "overlap_mm3": 0.0
+        },
+        "moving": [
+          "spacer"
+        ],
+        "fixed": [
+          "tray",
+          "lid",
+          "pin_left",
+          "pin_right"
+        ],
+        "moves": [
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              -52.0
+            ],
+            "intervals": 8,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ]
+      },
+      "brush": {
+        "status": "failed",
+        "samples": 19,
+        "separated_start": true,
+        "calculation_completed": true,
+        "maximum_sampled_overlap": {
+          "sample": 8,
+          "at": 1.1666666666666667,
+          "first": "brush",
+          "second": "tray",
+          "overlap_mm3": 37.04058986243096
+        },
+        "first_failed": {
+          "sample": 5,
+          "at": 0.9277314603136864,
+          "first": "brush",
+          "second": "tray",
+          "error": null,
+          "overlap_mm3": 0.08848183282562687,
+          "gap_mm": null
+        },
+        "moving": [
+          "brush"
+        ],
+        "fixed": [
+          "tray",
+          "lid",
+          "pin_left",
+          "pin_right",
+          "spacer"
+        ],
+        "moves": [
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              -39.0
+            ],
+            "intervals": 5,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          },
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              -12.0
+            ],
+            "intervals": 12,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ]
+      },
+      "paste": {
+        "status": "passed",
+        "samples": 10,
+        "separated_start": true,
+        "calculation_completed": true,
+        "maximum_sampled_overlap": {
+          "sample": 0,
+          "at": 0.0,
+          "first": "tube",
+          "second": "tray",
+          "overlap_mm3": 0.0
+        },
+        "moving": [
+          "tube"
+        ],
+        "fixed": [
+          "tray",
+          "lid",
+          "pin_left",
+          "pin_right",
+          "spacer",
+          "brush"
+        ],
+        "moves": [
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              -50.0
+            ],
+            "intervals": 9,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ]
+      },
+      "test-eyes": {
+        "status": "passed",
+        "samples": 10,
+        "separated_start": true,
+        "calculation_completed": true,
+        "maximum_sampled_overlap": {
+          "sample": 0,
+          "at": 0.0,
+          "first": "lid",
+          "second": "tray",
+          "overlap_mm3": 0.0
+        },
+        "moving": [
+          "lid"
+        ],
+        "fixed": [
+          "tray"
+        ],
+        "moves": [
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              -49.0
+            ],
+            "intervals": 9,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ]
+      },
+      "test-pin": {
+        "status": "failed",
+        "samples": 30,
+        "separated_start": true,
+        "calculation_completed": true,
+        "maximum_sampled_overlap": {
+          "sample": 19,
+          "at": 1.5238095238095237,
+          "first": "pin",
+          "second": "lid",
+          "overlap_mm3": 0.6976495582553731
+        },
+        "first_failed": {
+          "sample": 8,
+          "at": 1.0541183003777732,
+          "first": "pin",
+          "second": "tray",
+          "error": null,
+          "overlap_mm3": 0.0012900321918617966,
+          "gap_mm": null
+        },
+        "moving": [
+          "pin"
+        ],
+        "fixed": [
+          "tray",
+          "lid"
+        ],
+        "moves": [
+          {
+            "shift_mm": [
+              -45.0,
+              0.0,
+              0.0
+            ],
+            "intervals": 6,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          },
+          {
+            "shift_mm": [
+              -31.0,
+              0.0,
+              0.0
+            ],
+            "intervals": 21,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ]
+      },
+      "gauge": {
+        "status": "failed",
+        "samples": 18,
+        "separated_start": true,
+        "calculation_completed": true,
+        "maximum_sampled_overlap": {
+          "sample": 7,
+          "at": 1.1666666666666667,
+          "first": "gauge",
+          "second": "seat",
+          "overlap_mm3": 18.520294931215478
+        },
+        "first_failed": {
+          "sample": 4,
+          "at": 0.8915971904705289,
+          "first": "gauge",
+          "second": "seat",
+          "error": null,
+          "overlap_mm3": 0.04424091641278368,
+          "gap_mm": null
+        },
+        "moving": [
+          "gauge"
+        ],
+        "fixed": [
+          "seat"
+        ],
+        "moves": [
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              -26.0
+            ],
+            "intervals": 4,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          },
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              -12.0
+            ],
+            "intervals": 12,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ]
+      }
+    },
+    "still": {
+      "step": "left",
+      "sample": 12,
+      "x": -23.61904762
+    }
+  },
+  "rail": {
+    "file": "docs/reviews/dental-rail-ece1efea04de.html",
+    "sha256": "d0a04445c6280850af502d3ae13e93de17d93cf3bae1f4182e9c57dcb38887f2",
+    "guide": "cc657d7ff7c7caf3b943423c264e88c789a02dd11ff451d1b3ad417156e1e9fb",
+    "revision": "ece1efea04de",
+    "steps": {
+      "spacer": {
+        "status": "passed",
+        "samples": 9,
+        "separated_start": true,
+        "calculation_completed": true,
+        "maximum_sampled_overlap": {
+          "sample": 0,
+          "at": 0.0,
+          "first": "spacer",
+          "second": "tray",
+          "overlap_mm3": 0.0
+        },
+        "moving": [
+          "spacer"
+        ],
+        "fixed": [
+          "tray"
+        ],
+        "moves": [
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              -52.0
+            ],
+            "intervals": 8,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ]
+      },
+      "brush": {
+        "status": "failed",
+        "samples": 19,
+        "separated_start": true,
+        "calculation_completed": true,
+        "maximum_sampled_overlap": {
+          "sample": 8,
+          "at": 1.1666666666666667,
+          "first": "brush",
+          "second": "tray",
+          "overlap_mm3": 37.04058986243096
+        },
+        "first_failed": {
+          "sample": 5,
+          "at": 0.9277314603136864,
+          "first": "brush",
+          "second": "tray",
+          "error": null,
+          "overlap_mm3": 0.08848183282562687,
+          "gap_mm": null
+        },
+        "moving": [
+          "brush"
+        ],
+        "fixed": [
+          "tray",
+          "spacer"
+        ],
+        "moves": [
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              -39.0
+            ],
+            "intervals": 5,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          },
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              -12.0
+            ],
+            "intervals": 12,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ]
+      },
+      "paste": {
+        "status": "passed",
+        "samples": 10,
+        "separated_start": true,
+        "calculation_completed": true,
+        "maximum_sampled_overlap": {
+          "sample": 0,
+          "at": 0.0,
+          "first": "tube",
+          "second": "tray",
+          "overlap_mm3": 0.0
+        },
+        "moving": [
+          "tube"
+        ],
+        "fixed": [
+          "tray",
+          "spacer",
+          "brush"
+        ],
+        "moves": [
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              -50.0
+            ],
+            "intervals": 9,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ]
+      },
+      "slide": {
+        "status": "failed",
+        "samples": 34,
+        "separated_start": true,
+        "calculation_completed": true,
+        "maximum_sampled_overlap": {
+          "sample": 15,
+          "at": 1.7272727272727273,
+          "first": "lid",
+          "second": "tray",
+          "overlap_mm3": 124.93220338983056
+        },
+        "first_failed": {
+          "sample": 8,
+          "at": 1.1595916794985137,
+          "first": "lid",
+          "second": "tray",
+          "error": null,
+          "overlap_mm3": 0.013467391204561826,
+          "gap_mm": null
+        },
+        "moving": [
+          "lid"
+        ],
+        "fixed": [
+          "tray",
+          "spacer",
+          "brush",
+          "tube"
+        ],
+        "moves": [
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              -43.0
+            ],
+            "intervals": 6,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          },
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              -22.0
+            ],
+            "intervals": 11,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          },
+          {
+            "shift_mm": [
+              30.0,
+              0.0,
+              0.0
+            ],
+            "intervals": 15,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ]
+      },
+      "test-slide": {
+        "status": "failed",
+        "samples": 34,
+        "separated_start": true,
+        "calculation_completed": true,
+        "maximum_sampled_overlap": {
+          "sample": 15,
+          "at": 1.7272727272727273,
+          "first": "lid",
+          "second": "tray",
+          "overlap_mm3": 124.93220338983056
+        },
+        "first_failed": {
+          "sample": 8,
+          "at": 1.1595916794985137,
+          "first": "lid",
+          "second": "tray",
+          "error": null,
+          "overlap_mm3": 0.013467391204561823,
+          "gap_mm": null
+        },
+        "moving": [
+          "lid"
+        ],
+        "fixed": [
+          "tray"
+        ],
+        "moves": [
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              -43.0
+            ],
+            "intervals": 6,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          },
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              -22.0
+            ],
+            "intervals": 11,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          },
+          {
+            "shift_mm": [
+              30.0,
+              0.0,
+              0.0
+            ],
+            "intervals": 15,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ]
+      },
+      "gauge": {
+        "status": "failed",
+        "samples": 18,
+        "separated_start": true,
+        "calculation_completed": true,
+        "maximum_sampled_overlap": {
+          "sample": 7,
+          "at": 1.1666666666666667,
+          "first": "gauge",
+          "second": "seat",
+          "overlap_mm3": 18.520294931215478
+        },
+        "first_failed": {
+          "sample": 4,
+          "at": 0.8915971904705289,
+          "first": "gauge",
+          "second": "seat",
+          "error": null,
+          "overlap_mm3": 0.04424091641278368,
+          "gap_mm": null
+        },
+        "moving": [
+          "gauge"
+        ],
+        "fixed": [
+          "seat"
+        ],
+        "moves": [
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              -26.0
+            ],
+            "intervals": 4,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          },
+          {
+            "shift_mm": [
+              0.0,
+              0.0,
+              -12.0
+            ],
+            "intervals": 12,
+            "turn_deg": 0.0,
+            "axis": null,
+            "pivot_mm": null
+          }
+        ]
+      }
+    },
+    "still": {
+      "step": "slide",
+      "sample": 25,
+      "x": -16.0
+    }
+  }
+}

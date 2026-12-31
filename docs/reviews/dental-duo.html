@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; media-src blob:; img-src 'self' data: https://raw.githubusercontent.com/arthow4n/vibe-modelling-3d/">
+<title>Cove and Rail · Two cases for the same travel kit</title>
+<meta name="description" content="Turn and compare two travel cases. Follow a 255 mm assembled electric toothbrush and a separate tube from bag to counter and back.">
+<link rel="icon" href="../workshop.svg">
+<link rel="stylesheet" href="../objects/product.css">
+<link rel="stylesheet" href="../objects/use.css">
+<script type="module" src="../objects/dental-duo-ui.mjs"></script>
+<style>
+:root{--accent:#116358;--ink:#172f35;--sub:#435d60;--panel:#edf1ec;--paper:#fbfcf9;--line:#cbd9d1}
+body[data-case=rail]{--accent:#924128;--panel:#f3eee7}
+header{padding-block:14px}
+h1{font-size:clamp(2rem,4.2vw,3.8rem);margin-block:5px 11px}
+.guide nav{margin:14px 0}
+.guide nav a{text-align:center}
+#useTools,#choose{margin:12px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;order:-1}
+#useTools #reviewVideo{margin-left:0}
+body[data-case=compare] #useTools,body:not([data-case=compare]) #choose{display:none}
+#choose a{padding:9px 5px;text-align:center;border-radius:10px;font-size:.90rem;background:var(--accent);color:white;font-weight:625;text-decoration:none}
+#choose a:last-child{background:#924128}
+#choose a:hover{filter:brightness(.86)}
+#stops,.actions{gap:5px;display:flex;flex-wrap:wrap}
+#stops button,.actions button{flex:auto;min-height:39px;padding:6px 9px}
+.actions{margin-top:13px;align-items:center}
+.actions label{font-size:.92em;cursor:pointer;margin:0 6px}
+#cue{margin:13px 0 11px;min-height:4.5em;color:var(--ink)}
+.sizes{margin-top:13px;font-size:.92em;display:flex;align-items:center;gap:12px}
+#kit{font:inherit;border:1px solid var(--line);border-radius:8px;flex:auto;background:var(--paper);color:var(--ink);padding:8px 6px;min-width:0}
+#facts{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 2px}
+#facts span{background:var(--panel);border-radius:8px;padding:5px 9px;font-size:.81rem;font-weight:625}
+.guide-links{margin:13px 0}
+#compare-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin:18px 0 35px}
+#compare-row article{min-width:0}
+#compare-row img{width:100%;display:block;border-radius:15px;margin-bottom:16px}
+#compare-row p{max-width:52ch;margin-bottom:12px}
+#compare-row a{font-weight:620}
+#compare-row h3{margin-bottom:7px}
+#evidence{border-block-start:1px solid var(--line);padding-top:27px}
+#evidence>p{max-width:76ch;color:var(--sub)}
+@media(max-width:850px){
+  header{gap:6px;font-size:.85rem}
+  #choose{margin:0 0 10px}
+  .status{font-size:.75rem;text-align:center;padding:4px 8px;letter-spacing:0}
+  .product{margin-top:14px}
+  .intro p{font-size:.96rem;line-height:1.35}
+  #facts{margin-top:7px}
+  #facts span{font-size:.77rem}
+  .guide nav{margin:8px 0}
+  .guide nav a{padding:8px 7px;min-height:40px}
+  #useTools{margin:10px 0}
+  #cue{min-height:0}
+}
+@media(max-width:640px){
+  #compare-row{grid-template-columns:1fr}
+  header a{white-space:nowrap}
+  #stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .actions label{width:100%;margin:7px 0}
+  .guide nav a,#useTools a,#useTools button{padding-inline:6px}
+  .product:has(#controls:not([hidden])) .scene{height:clamp(300px,43svh,440px)}
+  #stops button{font-size:.84rem}
+}
+</style>
+</head>
+<body>
+<header>
+ <a href="../#dental_duo">← Workshop</a>
+ <span class="status">Unprinted · Design study</span>
+ <a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/dental_duo">Record &amp; STEP</a>
+</header>
+<main>
+<section class="product" aria-label="Compare the two travel cases in 3D">
+ <div class="intro">
+  <small>Travel kit · Head stays on</small>
+  <h1 id="sceneName">Cove and Rail</h1>
+  <p id="intro">One assembled brush and a full tube. Compare the same kit in both cases.</p>
+  <div id="facts"><span>255 mm brush</span><span>160 × 55 × 40 mm tube</span><span>PETG</span><span id="size">Cove 125.8 mm wide · Rail 114.8 mm</span></div>
+ </div>
+ <div class="stage">
+  <div class="scene">
+   <canvas hidden tabindex="0" aria-label="Turn the cases by dragging or using the arrow keys."></canvas>
+   <img id="poster" src="../images/dental-duo/studio.webp" alt="A green hinged case above a terracotta sliding case.">
+   <div id="pin" hidden></div>
+   <div class="tools" id="tools" hidden>
+    <button id="minus" aria-label="Zoom out">−</button>
+    <button id="plus" aria-label="Zoom in">+</button>
+    <button id="reset">Reset</button>
+   </div>
+  </div>
+  <div class="under">
+   <span id="hint">Drag to turn · Pinch to zoom</span>
+   <button id="share" hidden>Copy for chat</button>
+  </div>
+  <p id="message" role="status"></p>
+  <input hidden id="manual" readonly aria-label="View link for chat">
+ </div>
+ <div class="guide">
+  <nav aria-label="Choose a case" hidden>
+   <a href="#compare">Compare</a><a href="#cove">Cove · Hinge</a><a href="#rail">Rail · Slide</a>
+  </nav>
+  <div id="choose"><a href="#cove&amp;play=use">▶︎ Use Cove</a><a href="#rail&amp;play=use">▶︎ Use Rail</a></div>
+  <div id="useTools">
+   <a data-assembly data-case="cove" href="dental-cove-335a77a1f7d9.html#play=all">Play all · Assembly</a>
+   <a data-case="cove" href="dental-cove-335a77a1f7d9.html#view=left&amp;sample=12">Inspect step · Pin</a>
+   <a data-assembly data-case="rail" href="dental-rail-ece1efea04de.html#play=all" hidden>Play all · Assembly</a>
+   <a data-case="rail" href="dental-rail-ece1efea04de.html#view=slide&amp;sample=25" hidden>Inspect step · Slide</a>
+  </div>
+  <div id="controls" hidden>
+   <label for="move"><span id="action">Unpack and return</span><output id="position" for="move"></output></label>
+   <input type="range" id="move" min="0" max="264" step="1" value="0">
+   <div id="stops" aria-label="Jump to a position"></div>
+   <div class="sizes">
+    <label for="kit">Contents</label>
+    <select id="kit">
+     <option value="">Illustration · Ø27 mm grip</option>
+     <option value="short">Ø30 mm + 160 × 55 × 40 mm</option>
+     <option value="large">Ø30 mm + 200 × 60 × 44 mm</option>
+    </select>
+   </div>
+   <p id="cue" aria-live="polite"></p>
+   <div class="actions" aria-label="View the same pose from another side">
+    <button data-look="angle">Angle</button><button data-look="top">Top</button>
+    <button data-look="side">Side</button><button data-look="end">End</button><button data-look="back">Rear</button>
+    <label><input type="checkbox" id="colour"> One colour</label>
+   </div>
+  </div>
+  <div class="guide-links">
+   <a href="dental-cove-335a77a1f7d9.html#play=all">Assemble Cove</a>
+   <a href="dental-rail-ece1efea04de.html#play=all">Assemble Rail</a>
+   <a href="#evidence">Compare openings</a>
+  </div>
+ </div>
+</section>
+<section id="evidence">
+ <h2>Which opening suits your counter?</h2>
+ <p>Both are 264 mm long. The previous 74.2 mm wide case took effort to pack. These two leave separate space for the full tube. Select <strong>Contents</strong> above to try both tube sizes against the larger handle.</p>
+ <p>The pictures below are CAD renders. The moving parts show the proposed sequence. Flex is imposed. No hands, forces or wet-grip tests are shown. The short trials cannot establish that the full shells will stay closed in a bag.</p>
+ <div id="compare-row">
+  <article>
+   <a href="#cove&amp;at=68"><img src="../images/dental-duo/cove-studio.webp" alt="Cove laid open with the assembled brush behind the tube."></a>
+   <h3>Cove keeps the lid attached</h3>
+   <p><strong>264 × 125.8 × 50 mm</strong> including the hinges and ledge. Allow 239 mm front to back for the open pair.</p>
+   <p>Press the front catch and lift at the ledge. Two spring seats and two lid stops limit handle movement. Check the printed pins and try to lift each end without pressing.</p>
+   <a href="#cove&amp;play=use">How to use</a> · <a href="#cove&amp;at=10&amp;look=catch">See the press</a> · <a href="dental-cove-335a77a1f7d9.html#view=test-pin&amp;sample=12">Inspect the hinge trial</a>
+  </article>
+  <article>
+   <a href="#rail&amp;at=68"><img src="../images/dental-duo/rail-studio.webp" alt="Rail with its cover parked behind the tray and an oval pull at the right."></a>
+   <h3>Rail leaves the whole tray free</h3>
+   <p><strong>264 × 114.8 × 52 mm.</strong> The tray stays put. The arrangement shown needs 294 × 247 mm with the cover behind it.</p>
+   <p>Hold the loop. Press and slide the cover left by 30 mm, then lift. Try the short tracks first. A long warped edge could bind even after a short sample slides well.</p>
+   <a href="#rail&amp;play=use">How to use</a> · <a href="#rail&amp;at=24">See the offset</a> · <a href="dental-rail-ece1efea04de.html#view=test-slide&amp;sample=24">Inspect the rail trial</a>
+  </article>
+ </div>
+</section>
+</main>
+<footer><span>Unprinted studies. Do not print either case or trial.</span>
+<a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/dental_duo/notes/choice.md">Products and early drawings</a></footer>
+</body>
+</html>

@@ -1,0 +1,407 @@
+{
+  "user_requirements": [
+    {
+      "id": "brush.fit",
+      "text": "Carry the measured electric toothbrush with its head attached",
+      "source": {
+        "reference": "notes/README.md#measured-items-and-user-intent",
+        "statement": "User measured 250–255 mm overall, nearly cylindrical 30 mm handle, 165 mm handle and 90 mm shoulder-to-tip"
+      },
+      "acceptance_criteria": []
+    },
+    {
+      "id": "paste.fit",
+      "text": "Carry toothpaste on its own side with room for tube variation",
+      "source": {
+        "reference": "notes/README.md#measured-items-and-user-intent",
+        "statement": "User measured a new tube about 160 x 55 x 40 mm with 30 mm cap and requested margins for other versions"
+      },
+      "acceptance_criteria": []
+    },
+    {
+      "id": "print.material",
+      "text": "Use a compliant printed design without a separate TPU print",
+      "source": {
+        "reference": "notes/README.md#measured-items-and-user-intent",
+        "statement": "User requested compliance and preferably no separately printed TPU part"
+      },
+      "acceptance_criteria": []
+    },
+    {
+      "id": "test.fit",
+      "text": "Provide a small or simplified fit test that is easy and quick to print alongside the full model",
+      "source": {
+        "reference": "notes/README.md#first-print-and-test-procedure",
+        "statement": "User authorized both the small fit test and complete model in one phase"
+      },
+      "acceptance_criteria": []
+    }
+  ],
+  "digital": [
+    [
+      "brush.fit",
+      "room",
+      "CAD",
+      "Fit the 255 mm assembled brush, centred 90 mm neck and head envelope and tentative button band. Separate intended jaw contact from any intrusion."
+    ],
+    [
+      "brush.fit",
+      "capture",
+      "CAD",
+      "Touch both V seats. A rigid jaw must block straight lift. Allow either handle to pass the clips under the stated spread without touching the divider or rear wall."
+    ],
+    [
+      "brush.fit",
+      "axial",
+      "CAD",
+      "Test butt and shoulder stops at both ends of the length range. Preserve head and button clearance along the straight axis."
+    ],
+    [
+      "brush.fit",
+      "stops",
+      "CAD",
+      "Both stops must meet either handle before the jaw throat. The bare lid must miss at first pad contact but still block a straight rise to the higher throat."
+    ],
+    [
+      "brush.fit",
+      "closure",
+      "CAD",
+      "A relaxed release must block opening. Check six contacts on direct Rail lift and positive axial capture on both Cove pins. Test a split pin with and without flats."
+    ],
+    [
+      "brush.fit",
+      "peel",
+      "CAD",
+      "Block rigid end lift from either end. Challenge local positive capture independently with imposed wall spreading."
+    ],
+    [
+      "brush.fit",
+      "approach",
+      "CAD",
+      "An 8.5 mm pad reaches the catch at rest and pressed, stays clear at the first movements and hits if misplaced by 8 mm."
+    ],
+    [
+      "brush.fit",
+      "transfer",
+      "CAD",
+      "The moving rim intercepts the returning catch before the centred pad must withdraw."
+    ],
+    [
+      "brush.fit",
+      "opening",
+      "CAD",
+      "Sample the loaded opening through 180 degrees or 30 mm slide and 62 mm lift with the button displaced until clear. Include the larger tube and the removable spacer as separate checks."
+    ],
+    [
+      "brush.fit",
+      "assembly",
+      "CAD",
+      "Bring each loose part in from a separated start. Resolve all rigid conflicts, including hinges, catches and handle insertion in full and local setups."
+    ],
+    [
+      "brush.fit",
+      "retention",
+      "mechanics",
+      "Bound effort, recovery, both hand transfers and accidental release in arbitrary backpack orientations, including loaded long-wall peel and a sustained 30 mm grip."
+    ],
+    [
+      "paste.fit",
+      "boxes",
+      "CAD",
+      "Carry a full 160 × 55 × 40 mm tube box with the insert and a 200 × 60 × 44 mm box without it. Keep the floor in contact and the catch free."
+    ],
+    [
+      "print.material",
+      "compliance",
+      "analytical",
+      "Screen ideal clip, latch and applicable pin strains against the provisional one percent point-load limit."
+    ],
+    [
+      "print.material",
+      "plates",
+      "slicing",
+      "Match the STEP and sliced mesh, Q2C PETG settings, support probe, plate boundaries and previous-layer contact at extrusion starts on each offered bed."
+    ],
+    [
+      "test.fit",
+      "sections",
+      "CAD",
+      "Mirror the active surfaces and orientation in the small trials. Retain the grip section and lock with less than one fifth of the full case filament."
+    ]
+  ],
+  "physical": [
+    [
+      "brush.fit",
+      "use",
+      "Keep the real brush captured in any bag orientation with the button safe, bristles clear, closure secure at both ends and deliberate removal comfortable."
+    ],
+    [
+      "paste.fit",
+      "variation",
+      "Carry the actual capped tube and alternatives separately without forcing, leaking or unacceptable movement."
+    ],
+    [
+      "print.material",
+      "effort",
+      "Real PETG flexures engage and release comfortably without whitening, cracking, sticking or accidental release."
+    ],
+    [
+      "print.material",
+      "life",
+      "Check warp, wet handling, cleaning, fatigue and long-term recovery over actual travel."
+    ],
+    [
+      "test.fit",
+      "trial",
+      "The small checks give useful physical observations of grip, closure and effort."
+    ]
+  ],
+  "fixtures": {
+    "brush.fit/room": {
+      "source": "model/dental_travel_case/notes/README.md",
+      "cases": [
+        {
+          "length": 255,
+          "diameter": 27,
+          "handle": 165,
+          "neck_and_head": 90,
+          "width": 15,
+          "thickness": 25
+        },
+        {
+          "length": 255,
+          "diameter": 30,
+          "handle": 165,
+          "neck_and_head": 90,
+          "width": 15,
+          "thickness": 25
+        }
+      ]
+    },
+    "paste.fit/boxes": {
+      "source": "model/dental_travel_case/notes/README.md",
+      "cases": [
+        {
+          "length": 160,
+          "width": 55,
+          "height": 40
+        },
+        {
+          "length": 200,
+          "width": 60,
+          "height": 44
+        }
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "variant": "cove",
+      "model": "dental_duo",
+      "inputs": [
+        ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json",
+        ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json",
+        "assembly_geometry/__init__.py",
+        "assembly_geometry/approach.py",
+        "assembly_geometry/configuration.py",
+        "assembly_geometry/installation.py",
+        "assembly_geometry/queries.py",
+        "cad_inspection/__init__.py",
+        "cad_inspection/assembly_movie.js",
+        "cad_inspection/checks.py",
+        "cad_inspection/evaluation.py",
+        "cad_inspection/exchange.py",
+        "cad_inspection/read-sketch.mjs",
+        "cad_inspection/render.py",
+        "cad_inspection/review.py",
+        "cad_inspection/sliced.py",
+        "cad_inspection/spec.py",
+        "cad_inspection/walkthrough.js",
+        "docs/images/dental-duo/cove-closed.webp",
+        "docs/images/dental-duo/cove-large.webp",
+        "docs/images/dental-duo/cove-open.webp",
+        "docs/images/dental-duo/cove-release.webp",
+        "docs/images/dental-duo/cove-studio.webp",
+        "docs/images/dental-duo/cove-top.webp",
+        "docs/images/dental-duo/end-open.webp",
+        "docs/images/dental-duo/end.webp",
+        "docs/images/dental-duo/pair.webp",
+        "docs/images/dental-duo/pin.webp",
+        "docs/images/dental-duo/plain.webp",
+        "docs/images/dental-duo/side-open.webp",
+        "docs/images/dental-duo/side.webp",
+        "docs/images/dental-duo/slide.webp",
+        "docs/images/dental-duo/studio.webp",
+        "docs/objects/dental-cove.mjs",
+        "docs/objects/dental-duo-ui.mjs",
+        "docs/objects/dental-duo.json",
+        "docs/objects/dental-duo.mjs",
+        "docs/objects/dental-rail.mjs",
+        "docs/objects/mp4.mjs",
+        "docs/objects/orbit.mjs",
+        "docs/objects/product.css",
+        "docs/objects/solids.mjs",
+        "docs/objects/use-guides.mjs",
+        "docs/objects/use-model.mjs",
+        "docs/objects/use-movie.mjs",
+        "docs/objects/use-player.mjs",
+        "docs/objects/use-sequence.mjs",
+        "docs/objects/use-video.mjs",
+        "docs/objects/use.css",
+        "docs/objects/view-link.mjs",
+        "docs/portable-review.mjs",
+        "docs/reviews/dental-cove-335a77a1f7d9.html",
+        "docs/reviews/dental-duo.html",
+        "docs/sketch/blank.mjs",
+        "docs/sketch/editor.mjs",
+        "docs/sketch/image.mjs",
+        "docs/sketch/ink.mjs",
+        "docs/sketch/launch.mjs",
+        "docs/sketch/paper.mjs",
+        "docs/sketch/portable.mjs",
+        "docs/sketch/review.mjs",
+        "docs/sketch/sheet.mjs",
+        "docs/sketch/transfer.mjs",
+        "docs/sketch/ui.mjs",
+        "model/dental_duo/checks.py",
+        "model/dental_duo/contents.py",
+        "model/dental_duo/cove_case.py",
+        "model/dental_duo/cove_case.step",
+        "model/dental_duo/cove_guide.py",
+        "model/dental_duo/cove_trial.py",
+        "model/dental_duo/cove_trial.step",
+        "model/dental_duo/design.py",
+        "model/dental_duo/fit.py",
+        "model/dental_duo/guides.py",
+        "model/dental_duo/layouts.py",
+        "model/dental_duo/movie.mjs",
+        "model/dental_duo/notes/README.md",
+        "model/dental_duo/notes/assembly.json",
+        "model/dental_duo/notes/beds.json",
+        "model/dental_duo/notes/choice.md",
+        "model/dental_duo/notes/layout.svg",
+        "model/dental_duo/notes/process_2mm_brim.json",
+        "model/dental_duo/paths.py",
+        "model/dental_duo/record.py",
+        "model/dental_duo/review.py",
+        "model/dental_duo/spacer.py",
+        "model/dental_duo/spacer.step",
+        "model/dental_duo/views.mjs",
+        "model/dental_travel_case/notes/m1.md",
+        "model/dental_travel_case/notes/verification_sources.json",
+        "model/pixel_arc/paths.py",
+        "model/pixel_grip/paths.py",
+        "model/pixel_harbour/paths.py",
+        "model/pixel_three/retention_paths.py",
+        "model/pixel_three/steel_paths.py",
+        "physical_analysis/manufacturing.py",
+        "tests/dental-duo-browser.test.mjs",
+        "tests/use-sequence.test.mjs"
+      ]
+    },
+    {
+      "variant": "rail",
+      "model": "dental_duo",
+      "inputs": [
+        ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json",
+        ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json",
+        "assembly_geometry/__init__.py",
+        "assembly_geometry/approach.py",
+        "assembly_geometry/configuration.py",
+        "assembly_geometry/installation.py",
+        "assembly_geometry/queries.py",
+        "cad_inspection/__init__.py",
+        "cad_inspection/assembly_movie.js",
+        "cad_inspection/checks.py",
+        "cad_inspection/evaluation.py",
+        "cad_inspection/exchange.py",
+        "cad_inspection/read-sketch.mjs",
+        "cad_inspection/render.py",
+        "cad_inspection/review.py",
+        "cad_inspection/sliced.py",
+        "cad_inspection/spec.py",
+        "cad_inspection/walkthrough.js",
+        "docs/images/dental-duo/end-open.webp",
+        "docs/images/dental-duo/end.webp",
+        "docs/images/dental-duo/pair.webp",
+        "docs/images/dental-duo/pin.webp",
+        "docs/images/dental-duo/plain.webp",
+        "docs/images/dental-duo/rail-closed.webp",
+        "docs/images/dental-duo/rail-large.webp",
+        "docs/images/dental-duo/rail-open.webp",
+        "docs/images/dental-duo/rail-release.webp",
+        "docs/images/dental-duo/rail-studio.webp",
+        "docs/images/dental-duo/rail-top.webp",
+        "docs/images/dental-duo/side-open.webp",
+        "docs/images/dental-duo/side.webp",
+        "docs/images/dental-duo/slide.webp",
+        "docs/images/dental-duo/studio.webp",
+        "docs/objects/dental-cove.mjs",
+        "docs/objects/dental-duo-ui.mjs",
+        "docs/objects/dental-duo.json",
+        "docs/objects/dental-duo.mjs",
+        "docs/objects/dental-rail.mjs",
+        "docs/objects/mp4.mjs",
+        "docs/objects/orbit.mjs",
+        "docs/objects/product.css",
+        "docs/objects/solids.mjs",
+        "docs/objects/use-guides.mjs",
+        "docs/objects/use-model.mjs",
+        "docs/objects/use-movie.mjs",
+        "docs/objects/use-player.mjs",
+        "docs/objects/use-sequence.mjs",
+        "docs/objects/use-video.mjs",
+        "docs/objects/use.css",
+        "docs/objects/view-link.mjs",
+        "docs/portable-review.mjs",
+        "docs/reviews/dental-duo.html",
+        "docs/reviews/dental-rail-ece1efea04de.html",
+        "docs/sketch/blank.mjs",
+        "docs/sketch/editor.mjs",
+        "docs/sketch/image.mjs",
+        "docs/sketch/ink.mjs",
+        "docs/sketch/launch.mjs",
+        "docs/sketch/paper.mjs",
+        "docs/sketch/portable.mjs",
+        "docs/sketch/review.mjs",
+        "docs/sketch/sheet.mjs",
+        "docs/sketch/transfer.mjs",
+        "docs/sketch/ui.mjs",
+        "model/dental_duo/checks.py",
+        "model/dental_duo/contents.py",
+        "model/dental_duo/design.py",
+        "model/dental_duo/fit.py",
+        "model/dental_duo/guides.py",
+        "model/dental_duo/layouts.py",
+        "model/dental_duo/movie.mjs",
+        "model/dental_duo/notes/README.md",
+        "model/dental_duo/notes/assembly.json",
+        "model/dental_duo/notes/beds.json",
+        "model/dental_duo/notes/choice.md",
+        "model/dental_duo/notes/layout.svg",
+        "model/dental_duo/notes/process_2mm_brim.json",
+        "model/dental_duo/paths.py",
+        "model/dental_duo/rail_case.py",
+        "model/dental_duo/rail_case.step",
+        "model/dental_duo/rail_guide.py",
+        "model/dental_duo/rail_trial.py",
+        "model/dental_duo/rail_trial.step",
+        "model/dental_duo/record.py",
+        "model/dental_duo/review.py",
+        "model/dental_duo/spacer.py",
+        "model/dental_duo/spacer.step",
+        "model/dental_duo/views.mjs",
+        "model/dental_travel_case/notes/m1.md",
+        "model/dental_travel_case/notes/verification_sources.json",
+        "model/pixel_arc/paths.py",
+        "model/pixel_grip/paths.py",
+        "model/pixel_harbour/paths.py",
+        "model/pixel_three/retention_paths.py",
+        "model/pixel_three/steel_paths.py",
+        "physical_analysis/manufacturing.py",
+        "tests/dental-duo-browser.test.mjs",
+        "tests/use-sequence.test.mjs"
+      ]
+    }
+  ]
+}

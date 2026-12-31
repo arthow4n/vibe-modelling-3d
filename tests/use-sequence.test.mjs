@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {action,position,sequence} from '../docs/objects/use-sequence.mjs'
 import {guides} from '../docs/objects/use-guides.mjs'
+import {duo} from '../docs/objects/dental-duo.mjs'
 import {loadModel} from '../docs/objects/use-model.mjs'
 
 const read=id=>JSON.parse(readFileSync(new URL('../docs/objects/'+id+'.json',import.meta.url)))
@@ -41,6 +42,7 @@ const reviews=[
   ['sunglasses-carry',['slide','wrap'],['open take return close']],
   ['dental-pods',['pods'],['tall brush','short paste']],
   ['dental-wrap',['wrap'],['band front tip paste brush']],
+  ['dental-duo',['cove','rail'],['release open paste brush seat tube close']],
   ['dental-cup',['case'],['open brush','open paste']]
 ]
 
@@ -51,9 +53,9 @@ function locations(parts){
 }
 
 for(const [id,pages,orders] of reviews)test(id+' uses the review meshes for each full guide and individual action',async()=>{
-  const model=await loadModel(id,read)
+  const model=id==='dental-duo'?duo(read(id)):await loadModel(id,read)
   for(const page of pages){
-    const choices=guides(model,page,new URLSearchParams({v:page}))
+    const choices=id==='dental-duo'?[model.guide[page]]:guides(model,page,new URLSearchParams({v:page}))
     assert.deepEqual(choices.map(g=>g.steps.map(s=>s.id).join(' ')),orders)
     for(const guide of choices){
       const full=sequence(guide)
