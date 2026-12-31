@@ -1,10 +1,13 @@
 # A sunglasses case with a sliding roof
 
-**Unprinted.** The lid slides back on two tracks and stays attached.
+**Rejected before printing.** The owner rejected the exterior on visual review.
+The trial and case remain unprinted. **Do not print either.**
+
+The lid slides back on two tracks and stays attached.
 Allow **89.4 mm behind the case**. To repeat the case that worked for
 the owner, use the [hinged case (E)](../sunglasses_case/notes/printing_and_design.md).
 
-[Test the runners first](#which-plate-to-print) · [Fit the roof and lining](#line-and-load-the-full-case)
+[Archived runner trial](#which-plate-to-print) · [Fit the roof and lining](#line-and-load-the-full-case)
 
 Hold the deep well under the glasses. [Push in the nearer groove](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=open&at=45).
 At 72 mm pause, lift the thumb and push the exposed edge away from you.
@@ -16,7 +19,7 @@ down on the overhang can lock the runners.
 
 ![Closed case and the same roof pushed back over the rear stops. The frame is an example.](notes/slide.webp)
 
-[**Try the opening**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=open&at=25)
+[**Archived opening**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=open&at=25)
 · [Loaded](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=loaded)
 · [Empty](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=empty)
 · [Close](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#slide&view=close&at=15)
@@ -43,13 +46,17 @@ glasses still need a fit check. [How the printed case informed the two alternati
 
 ![Lined well without glasses and the short two-sided trial at its open stop.](notes/inside.webp)
 
-## Which plate to print
+<a id="which-plate-to-print"></a>
 
-**Trial first.** [PETG runners STEP](runner_trial.step) ·
+## Archived files · Trial and case
+
+**Rejected · Do not print.**
+
+**Trial.** [PETG runners STEP](runner_trial.step) ·
 [Source](runner_trial.py). OrcaSlicer estimates 56.22 g and 1 h 53 min
 on the QIDI Q2C. [Test both stops](#test-the-two-stops) before making the long roof.
 
-**Full case.** Make both plates below. The times and weights are slicer estimates.
+**Full case.** The case uses both plates below. The times and weights are slicer estimates.
 
 - Well and roof in PETG · [STEP](sunglasses_slide.step) · [Layout](sunglasses_slide.py) · [Parts](slide.py) · 201.09 g, 5 h 06 min
 - Cup and pad in TPU 95A · [STEP](slide_lining.step) · [Layout](slide_lining.py) · [Parts](cushion.py) · 115.07 g, 17 h 39 min

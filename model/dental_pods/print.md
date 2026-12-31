@@ -1,5 +1,7 @@
 # Printing the two pods
 
+**Rejected on visual review before printing. Do not print.**
+
 **Unprinted trial and full pair.** [Fit the joint](README.md#try-the-joint) · [Assembly and use](README.md#pack-use-and-clean) · [Compare three cases](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#compare)
 
 Use the placements as supplied, in millimetres. Centre the whole layout

@@ -1,10 +1,13 @@
 # Two travel pods for an electric toothbrush and toothpaste
 
-**Unprinted.** Give the brush and toothpaste separate screw lids. Take just
+**Rejected before printing.** The owner rejected the exterior on visual review.
+The trial and case remain unprinted. **Do not print either.**
+
+Give the brush and toothpaste separate screw lids. Take just
 the brush or slide the two cases together. The tall lid keeps them paired.
 The head stays on the brush. The tube stays covered when you take the brush out.
 
-[**Try the 27 g joint**](#try-the-joint) · [Print the full pair](#print-the-full-pair) · [Pack and clean](#pack-use-and-clean)
+[**Archived 27 g joint**](#try-the-joint) · [Archived full pair](#print-the-full-pair) · [Pack and clean](#pack-use-and-clean)
 
 **Keep hold of the narrow base.** With the tall lid off, lifting the pair by
 the short pod can drop the brush case. Turn either lid counterclockwise in
@@ -21,9 +24,13 @@ cannot reach one pair of shoulders on the test body. Use it to inspect
 the parts. [Compare four ways of turning the lid](notes/turn.md),
 including one where both hands turn.
 
-## Try the joint
+<a id="try-the-joint"></a>
 
-The sample and full pair are unprinted. Start with one PETG plate for
+## Archived files · Trial
+
+**Rejected · Do not print.**
+
+The sample uses one PETG plate for
 the brush thread and the end of the rail. OrcaSlicer estimates 26.91 g
 and 57 min. Keep both rings and the short rail section on their cut ends.
 
@@ -46,10 +53,13 @@ and 57 min. Keep both rings and the short rail section on their cut ends.
 
 ![Cross-sections of the sliding joint and its upper stop](notes/key.svg)
 
-## Print the full pair
+<a id="print-the-full-pair"></a>
 
-If the thread starts easily and the ring traps the slide, make both
-plates below. The Q2C estimate is 160 g and 9 h 05 min together.
+## Archived files · Complete case
+
+**Rejected · Do not print.**
+
+The full pair uses both plates below. The Q2C estimate is 160 g and 9 h 05 min together.
 
 - **Four shells in PETG** · [STEP](dental_pods.step) · [Source](dental_pods.py).
   Try the full slide and both lids dry, then with damp fingers.

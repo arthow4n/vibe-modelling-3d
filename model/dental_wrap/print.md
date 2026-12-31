@@ -1,5 +1,7 @@
 # Printing the front-opening dental case
 
+**Rejected on visual review before printing. Do not print.**
+
 **Unprinted trial and full case.** [Fit the band](README.md#try-the-band) · [Assembly and use](README.md#pack-and-open) · [Compare three cases](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-packing.html#compare)
 
 These are separate, centred QIDI Q2C jobs. Use millimetres. Keep all the

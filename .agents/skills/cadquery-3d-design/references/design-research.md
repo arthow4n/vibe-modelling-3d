@@ -7,6 +7,18 @@ does the job, including the version without an accessory.
 
 ## Find references for the actual problem
 
+For a new or reworked consumer product shape, start with several verified
+manufacturer or retailer photos of products on sale. Look for actual use
+when available. Favour a familiar silhouette with proportions, closure
+and seams that make sense together. Compare the proposal and references
+side by side at comparable angles and scale. Identify each product, link
+its source and state what the view shows. Omit trademarks and leave
+hidden dimensions unknown unless documented or measured.
+
+Use earlier repository designs for measured requirements and fit. Follow
+their exterior only when the owner explicitly accepted it. Never use a
+rejected shape as the primary visual reference.
+
 Search by **what people do** and where. Then look for the movement,
 load path or visual effect elsewhere. For example, to show a state across
 a desk, [a clock](https://lexon-design.com/en/flip-classic) or [a time

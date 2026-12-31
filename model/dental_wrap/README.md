@@ -1,11 +1,14 @@
 # Front-opening case for an electric toothbrush and toothpaste
 
-**Unprinted.** Push a wide band up over the shoulder, then take off
+**Rejected before printing.** The owner rejected the exterior on visual review.
+The trial and case remain unprinted. **Do not print either.**
+
+Push a wide band up over the shoulder, then take off
 the whole front. Keep the back tipped into your hand. Both items are
 visible, including the toothpaste cap. The brush travels with its head
 attached. There is no separate latch to press while pulling.
 
-[**Try the 39 g band and shells**](#try-the-band) · [Print the full case](#print-the-full-case) · [Pack and open](#pack-and-open)
+[**Archived 39 g band and shells**](#try-the-band) · [Archived full case](#print-the-full-case) · [Pack and open](#pack-and-open)
 
 <img src="../../docs/images/dental-wrap/family.webp" width="800" alt="The same case closed, open with toothpaste cap up and brush in place, and empty with the soft heel fitted.">
 
@@ -13,9 +16,13 @@ attached. There is no separate latch to press while pulling.
 [Play all five assembly steps](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-wrap-d2750fb0b8fb.html#play=all) ·
 [Check the brush angle](https://arthow4n.github.io/vibe-modelling-3d/reviews/dental-wrap-d2750fb0b8fb.html#view=brush&sample=21)
 
-## Try the band
+<a id="try-the-band"></a>
 
-The trial and complete case are unprinted. **Make both plates** below.
+## Archived files · Trial
+
+**Rejected · Do not print.**
+
+The trial uses both plates below.
 The band must stretch over two bumps and spring back. The two jobs
 together take about 39 g and 2 h 35 min by OrcaSlicer's estimate.
 
@@ -43,7 +50,11 @@ together take about 39 g and 2 h 35 min by OrcaSlicer's estimate.
 
 ![Vertical section through a stop and plan view of the overlapping edges](notes/band.svg)
 
-## Print the full case
+<a id="print-the-full-case"></a>
+
+## Archived files · Complete case
+
+**Rejected · Do not print.**
 
 If the halves meet flush and the band stays put and comes off by hand,
 reuse it. The complete case uses three plates including the band, about

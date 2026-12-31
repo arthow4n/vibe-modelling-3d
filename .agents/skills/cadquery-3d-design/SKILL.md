@@ -23,6 +23,8 @@ For a working product, start at the affected surfaces. Preserve the parts
 and habits people like. [Compare the changed area](../../../model/sunglasses_shell/README.md)
 and verify the rest still fits. Move on when the complaint is addressed.
 
+For a new or reworked consumer product exterior, [study real products first](references/design-research.md#find-references-for-the-actual-problem).
+
 For an open design, start with the action you'd like to show the owner.
 Try it with the simplest familiar solution. **What still gets in the way?**
 

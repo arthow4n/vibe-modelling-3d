@@ -106,6 +106,20 @@ const published = new Map()
 function prepareReview(file, label, tag, description, targets, views) {
   const original = read(file)
   let page = withUse(original,file)
+  // Keep the original motion evidence intact. Shared links can open at a
+  // trial, in comparison or in playback with the ordinary header hidden.
+  if (tag.includes('Do not print either') && !page.includes('id="caseDecision"')) {
+    if (!page.includes('<body>')) throw Error('Missing review body in '+file)
+    page = page.replace('<body>', () => '<body><div class="status" id="caseDecision" '+
+      'style="position:sticky;top:0;z-index:5;text-align:center">'+html(tag)+'</div>')
+      .replace('Before printing','Archived trials')
+      .replace('Try the joint in your hands','What the digital checks leave open')
+      .replaceAll('Print and test the','Archived plan for the')
+      .replace('Print <strong>both files</strong> for the 39 g trial.', 'The 39 g estimate covers both files.')
+      .replace(' Reuse the band on the full case.', '')
+      .replace('Test both runners','Archived runner trial')
+      .replace('Test the narrow strip','Archived strip trial')
+  }
   if (page !== original) published.set(file,page)
   const data = page.match(/<script type="application\/json" id="data">(.*?)<\/script>/s)
   if (data) {
@@ -141,7 +155,7 @@ function prepareReview(file, label, tag, description, targets, views) {
       const parent = links(tag).find(l => l.url.startsWith(site+'reviews/'))
       const use = links(tag).find(l => l.url.startsWith(site+'reviews/') && l.url.endsWith('&play=use'))
       const how = use ? '<a href="../'+html(reviewPath(use.url))+'">'+html(use.label)+'</a>' : ''
-      const print = links(tag).find(l => l.url.startsWith('model/') && l.label.startsWith('Print '))
+      const print = links(tag).find(l => l.url.startsWith('model/') && (l.label.startsWith('Print ') || l.label === 'Do not print'))
       const href = parent ? html('../'+reviewPath(parent.url)) : '../#assemblies'
       const back = '<a id="reviewReturn" href="'+href+'">← '+html(parent?.label || 'Assemblies')+'</a>'
       const files = print ? link(print.label,print.url) : ''
@@ -170,8 +184,9 @@ function prepareReview(file, label, tag, description, targets, views) {
       // printable pieces in the file link, not the contents of the case.
       const kit = scenes.get(model.walkthroughs[0].at(-1))?.parts?.map(p => p.name) ?? []
       if (kit.includes('brush') && kit.includes('tube')) {
+        const parts = print?.label === 'Do not print' ? (kit.length-2)+' case parts' : 'Print '+(kit.length-2)+' parts'
         page = page.replace("count+' loose parts'", "count+' items including brush and tube'")
-          .replaceAll("a.overview,a.assumptions", "a.overview,a.assumptions?.replace(/(Four|Six) printed (parts|pieces)/,'Print "+(kit.length-2)+" parts')")
+          .replaceAll("a.overview,a.assumptions", "a.overview,a.assumptions?.replace(/(Four|Six) printed (parts|pieces)/,'"+parts+"')")
       }
       if (tag.includes('No print report'))
         page = page.replaceAll("a.overview,a.assumptions", "a.overview,a.assumptions?.replace(/^Unprinted\\./,'No print report.')")

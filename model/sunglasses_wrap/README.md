@@ -1,10 +1,13 @@
 # A sunglasses case that unwraps at the front
 
-**Unprinted.** A soft sheet bends around two rigid shields. It needs room
+**Rejected before printing.** The owner rejected the exterior on visual review.
+The trial and case remain unprinted. **Do not print either.**
+
+A soft sheet bends around two rigid shields. It needs room
 in front and about **210 mm above the base** to stand upright.
 For the owner's working design, use the [hinged case (E)](../sunglasses_case/notes/printing_and_design.md).
 
-[Print the narrow trial](#print-one-pair-of-beds) · [Fit the shields](#assemble-it-flat-before-folding)
+[Archived narrow trial](#print-one-pair-of-beds) · [Fit the shields](#assemble-it-flat-before-folding)
 
 The owner rejected the [first grip at 47°](notes/grip.md). In the
 [revised opening](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=open&at=46)
@@ -19,7 +22,7 @@ around the button to close.
 
 ![The buttoned case and the same cover standing behind an example folded frame](notes/wrap.webp)
 
-[**Try the opening**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=open&at=30)
+[**Archived opening**](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=open&at=30)
 · [Loaded](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=loaded)
 · [Empty](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=empty)
 · [Close](https://arthow4n.github.io/vibe-modelling-3d/reviews/sunglasses-carry.html#wrap&view=close&at=65)
@@ -45,16 +48,20 @@ fold. The shape the material takes after a day closed is unknown.
 
 ![Empty lined cradle and the narrow trial with the same button and full folding length](notes/inside.webp)
 
-## Print one pair of beds
+<a id="print-one-pair-of-beds"></a>
 
-**Trial first.** Make both plates for the 46 mm strip. [Check the loop
+## Archived files · Trial and case
+
+**Rejected · Do not print.**
+
+**Trial.** The 46 mm strip uses two plates. [Check the loop
 and both folds](#what-changes-the-decision) after a night closed.
 All weights and times are OrcaSlicer estimates for the QIDI Q2C.
 
 - Trial cradle and shields in PETG · [STEP](button_trial.step) · [Source](button_trial.py) · 48.66 g, 1 h 49 min
 - Trial wrap in TPU 95A · [STEP](loop_trial.step) · [Source](loop_trial.py) · 22.87 g, 3 h 27 min
 
-**Full case.** Make this pair only if the narrow strip works.
+**Full case.** The full case uses a separate pair of plates.
 
 - Cradle and shields in PETG · [STEP](sunglasses_wrap.step) · [Layout](sunglasses_wrap.py) · 180.05 g, 4 h 28 min
 - Wrap and cup in TPU 95A · [STEP](wrap_lining.step) · [Layout](wrap_lining.py) · 129.14 g, 19 h 53 min
@@ -104,9 +111,11 @@ In the assembly player, **Play all → Video** exports a captioned MP4.
 Pause to **Draw** numbered notes, or **Inspect step → Mark** to point to a
 part. **Copy for chat** saves the pose with your feedback.
 
-### What changes the decision
+<a id="what-changes-the-decision"></a>
 
-Try the 46 mm strip first. Fold at the two thin bands, keeping the thick
+### Original test plan
+
+The trial uses a 46 mm strip. Fold at the two thin bands, keeping the thick
 pads flat. Seat the loop over both ears of the button. Nudge the front
 shield up without touching the bar. The loop should hold. Now catch the
 sloped underside of the bar and peel outward. Guide the shields up.
