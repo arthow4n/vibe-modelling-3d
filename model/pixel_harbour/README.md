@@ -2,7 +2,7 @@
 
 **Study only · Unprinted.** The challenge is to catch one finger in the grip as the phone leaves a pocket. A flat power bank must still be able to rest anywhere over the folded grip. Skip printing.
 
-[What real handles teach us](notes/research.md) · [Device and dimensional uncertainty](../pixel_11_pro_xl/README.md) · [Which tests decide](../../product_verification/acceptance.md)
+[What real handles teach us](notes/research.md) · [First contact and rejected paths](notes/experiments.md) · [Device and dimensional uncertainty](../pixel_11_pro_xl/README.md) · [Which tests decide](../../product_verification/acceptance.md)
 
 ## Two tests that can rule it out early
 
@@ -16,3 +16,5 @@ The phone normally stays fitted. The case can use it to close an assembly, provi
 ## Credits
 
 New investigation by OpenAI GPT-6 in Codex Cloud. Reasoning effort unknown. The owner supplied the task, usage, measurements and physical observations. See the [source notes](notes/research.md) for product images, operating instructions, engineering drawings and material data.
+
+The hand comparison uses [MyoArm](../../docs/objects/myoarm.mjs) by Vikash Kumar and Vittorio Caggiano under [Apache 2.0](../../docs/objects/myosim-license.txt), and the [WebXR hand](../../docs/objects/webxr-hand.mjs) under its [MIT licence](../../docs/objects/webxr-license.txt). The photographs and footage remain at the original sources.
