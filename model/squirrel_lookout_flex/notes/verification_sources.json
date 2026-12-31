@@ -81,7 +81,7 @@
     {
       "variant": "flex",
       "model": "squirrel_lookout_flex",
-      "tested_sha256": "7d6e70f7360de9cb78f5ea3706933d26b705a490f62b414c069fb0a05a476480",
+      "tested_sha256": "91aa1b2f986918078d07b860bd99c21b61e0fb1fea584b33d2dc754502cf32af",
       "inputs": [
         "model/squirrel_lookout_flex/assembly_guide.py",
         "model/squirrel_lookout_flex/bands.py",

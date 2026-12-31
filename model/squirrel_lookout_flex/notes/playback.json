@@ -13,7 +13,7 @@
       "height": 720,
       "duration": "2.291667",
       "nb_frames": "55",
-      "bytes": 513630
+      "bytes": 515232
     },
     "whole": {
       "codec_name": "h264",
@@ -22,7 +22,7 @@
       "height": 1280,
       "duration": "8.041667",
       "nb_frames": "193",
-      "bytes": 1736346
+      "bytes": 1733848
     },
     "assembly": {
       "codec_name": "h264",
@@ -31,7 +31,7 @@
       "height": 720,
       "duration": "5.583333",
       "nb_frames": "134",
-      "bytes": 1369817
+      "bytes": 1373461
     }
   },
   "feedback": {
