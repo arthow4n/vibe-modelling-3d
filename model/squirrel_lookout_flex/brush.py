@@ -81,12 +81,14 @@ def stem():
     rows = []
     for h, width, relief in brush.SECTIONS:
         ring = []
+        # Bring the lower lobe forward across the tongue. Preserve the
+        # print-side outline, and fade to the original before the ring.
         a = max(0., (h-6.)/17.31)
-        low = 17.4+11.5*a
-        x0 = 36.95+7.6*a
+        inset = exp(-((h-13.55)/3.85)**2)
         for t, u in contour:
-            z = low*(1-t)+FIRST[1]*t
-            x = x0*(1-t)+FIRST[0]*t+4.0*sin(t*pi)
+            fade = max(0., 1-2*t)**2
+            z = (17.4+11.5*a)*(1-t)+FIRST[1]*t-3.25*inset*fade
+            x = (36.95+7.6*a)*(1-t)+FIRST[0]*t+4.0*sin(t*pi)-3.85*inset*fade
             r = width*(.398+.602*t+.198*sin(t*pi))
             wave = .47*sin(z*.32+h*.61)+.31*cos(z*.74-h*.5)
             x += (r + relief*wave)*cos(u)
@@ -104,7 +106,10 @@ def stem():
 def base():
     s = brush.trim(stem(), 0, True, FIRST, brush.LOWER_DIRECTION)
     sweep = brush.smooth(s, 2, .78).cut(*(parting(*row) for row in CREASES[0]))
-    return sweep.fuse(tongue()).clean()
+    joined = sweep.fuse(tongue()).clean()
+    if len(joined.Solids()) != 1 or joined.Volume() < sweep.Volume():
+        raise ValueError("Check tongue union with stem")
+    return joined
 
 
 def tail():

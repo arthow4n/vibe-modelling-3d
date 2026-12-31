@@ -8,7 +8,8 @@ import {launchBrowser,openReview,readPaste} from '../../cad_inspection/read-sket
 
 const destination=process.argv[2]||'.execution/flex-browser'
 await mkdir(destination,{recursive:true})
-const name='reviews/squirrel-lookout-flex.html'
+const crouch=process.argv[3]==='flick-flex'
+const name=crouch?'reviews/squirrel-flick-flex.html':'reviews/squirrel-lookout-flex.html'
 const product=await readFile('docs/'+name,'utf8')
 const assembly='reviews/'+product.match(/data-assembly href="([^"]+)#/)[1]
 const browser=await launchBrowser()
@@ -94,6 +95,14 @@ async function feedback(tab,id,label){
   console.log(label,saved.page,words.length,'characters, compact hash',saved.hash.length)
 }
 async function use(){
+  const seated=await open(name,'#refit&look=portrait&at=3&play=use&time=32.1')
+  await seated.locator('#sketch').waitFor()
+  await snap(seated,'seated')
+  measured.entry=await seated.evaluate(()=>({model:document.body.dataset.model||'lookout-flex',
+    position:document.querySelector('#position').value,at:document.querySelector('#move').value}))
+  assert.equal(measured.entry.position,'Seated')
+  assert.equal(+measured.entry.at,3)
+  await seated.close()
   const tab=await open(name,'#flick')
   await tab.locator('#sketch').waitFor()
   await snap(tab,'home')
@@ -136,7 +145,7 @@ async function use(){
   await tab.locator('#print').scrollIntoViewIfNeeded()
   await tab.locator('#print img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())))
   const beds=await tab.locator('#print a[href$=".step"]').evaluateAll(links=>links.map(a=>a.href))
-  assert.deepEqual(beds,['tail','body'].map(bed=>
+  assert.deepEqual(beds,['tail',crouch?'flick_body':'body'].map(bed=>
     'https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/squirrel_lookout_flex/'+bed+'.step'))
   await snap(tab,'print')
   await tab.tap('#inspectPair')
@@ -285,7 +294,8 @@ async function tour(){
 
 try{
   for(const test of [use,build,video,tour]){
-    if(process.argv.length>3&&!process.argv.slice(3).includes(test.name))continue
+    const selected=process.argv.slice(crouch?4:3)
+    if(selected.length&&!selected.includes(test.name))continue
     await test()
     assert.deepEqual(errors,[])
     measured.passed.push(test.name)
