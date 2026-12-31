@@ -1,0 +1,740 @@
+{
+  "schema_version": 1,
+  "variant": "flex",
+  "selected_checks": null,
+  "exit_reason": "unresolved_evidence",
+  "error": null,
+  "report": {
+    "variant": "flex",
+    "scope": {
+      "variant": "flex",
+      "model": "squirrel_lookout_flex",
+      "owner": "squirrel_lookout_flex",
+      "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+    },
+    "focused": false,
+    "directives": [],
+    "decisions": [],
+    "requirements": [
+      {
+        "id": "squirrel.lookout",
+        "text": "Add a third squirrel with Lookout\u2019s body, balanced stance, space under the brush and removable joint style. Preserve both originals.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/squirrel_lookout_flex/notes/brief.md#cq-006",
+          "statement": "The owner likes both printed squirrels. The new instruction combines them in a separate design and supersedes a Flick-only repair."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "original",
+            "criterion": "Match Lookout\u2019s body geometry and sliced mesh. Preserve both earlier designs. Keep more projected space than Flick at three stations.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "original"
+            ],
+            "evidence": [
+              "original"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "stance",
+            "criterion": "Keep the combined centre inside the paw hull through independent travel, including a heavier brush.",
+            "mode": "statics",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "stance"
+            ],
+            "evidence": [
+              "stance"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "stance-print",
+            "criterion": "The assembled print stands on its feet throughout use.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "Use Lookout\u2019s body and the extra space between body and tail.",
+          "Leave Lookout and Flick unchanged."
+        ],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "squirrel.motion",
+        "text": "Keep the natural, articulated movement that worked on Flick.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/squirrel_flick/README.md",
+          "statement": "The owner found the flexible tail design correct overall. Use real squirrel footage and poses for the movement."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "film",
+            "criterion": "Use the same 17 measured pose labels and joint angles as Flick with the licensed film frames. Keep the hand reset separate.",
+            "mode": "review",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "film"
+            ],
+            "evidence": [
+              "film"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "captive",
+            "criterion": "Three free print gaps, seated stops at the original angles, blocked overtravel and pull-apart controls, and separated non-neighbours.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "captive"
+            ],
+            "evidence": [
+              "captive"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "movement-print",
+            "criterion": "All three bends move freely between their stops and stay captive.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "Keep the flexible tail style of Flick.",
+          "Base biological movement on real licensed squirrel footage."
+        ],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "squirrel.capture",
+        "text": "The upright brush must stay on the body under its own weight.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/squirrel_flick/README.md",
+          "statement": "The owner reported the raised tail coming loose too easily under its weight. Test the complete moving brush and its leverage."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "load",
+            "criterion": "Support the upright gravity wrench of all four parts on actual closed contacts, without friction, including the filmed rise and curl, adverse upright posture and all stops. Removing essential reactions must fail.",
+            "mode": "statics",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "load"
+            ],
+            "evidence": [
+              "load"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "escape",
+            "criterion": "Show why the printed Flick hook could release, then oppose that escape and a direct pull with an obstruction robust to small play and dimensional loss.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "escape"
+            ],
+            "evidence": [
+              "escape"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "full-print",
+            "criterion": "The full raised tail stays attached without hand support, including after repeated use.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "Retain the full upright tail.",
+          "A short trial cannot stand in for the whole brush."
+        ],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "squirrel.release",
+        "text": "Let the owner deliberately remove and refit the brush.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/squirrel_lookout_flex/notes/brief.md#cq-006",
+          "statement": "Keep the removable body joint style of Lookout."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "path",
+            "criterion": "Insert the open brush from loose pieces, seat without interference, and deliberately reverse through the flats, clearing the head. Include misalignment and folded-tip controls.",
+            "mode": "CAD",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "path"
+            ],
+            "evidence": [
+              "path"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "playback",
+            "criterion": "Inspect first assembly and normal use on the delivered geometry including mobile playback, marking, drawing and captioned export.",
+            "mode": "review",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "playback"
+            ],
+            "evidence": [
+              "playback"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "fit-print",
+            "criterion": "Removal and refit are deliberate, comfortable and repeatable on the actual print.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "The brush can still come off deliberately."
+        ],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "squirrel.bed",
+        "text": "Soften the flat print side of the brush where feasible while preserving the print, captive bearings and strength.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/squirrel_lookout_flex/notes/brief.md#cq-006",
+          "statement": "The owner wants a more organic underside without compromising printing or function."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "relief",
+            "criterion": "Resolve bowed valleys on every formerly flat link. Keep material below the bearing shoulders and clearance around each actual spindle.",
+            "mode": "CAD and slice",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "relief"
+            ],
+            "evidence": [
+              "relief"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "finish-print",
+            "criterion": "The underside prints cleanly and the working sections do not weaken in use.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "Relief must leave the working joints and load paths intact."
+        ],
+        "coverage": "uncovered"
+      },
+      {
+        "id": "squirrel.print",
+        "text": "Make the parts printable in the approved materials on the owner\u2019s equipment without added hardware.",
+        "kind": "user",
+        "provenance": {
+          "reference": "model/squirrel_lookout_flex/notes/brief.md#cq-006",
+          "statement": "The owner uses a QIDI Q2C with a 0.4 mm nozzle. Use the approved polymers and supply STEP files."
+        },
+        "non_applicable": null,
+        "questions": [
+          {
+            "id": "beds",
+            "criterion": "Reopen the delivered one-body and four-piece STEP beds, match every solid to the sliced input, and verify Q2C PETG profiles, placement, support access and build margins.",
+            "mode": "slice",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "beds"
+            ],
+            "evidence": [
+              "beds"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "passage",
+            "criterion": "Leave three open radial bands and an open extraction path on the nominal paths. Bound any stop bias inside the angular capture check.",
+            "mode": "slice",
+            "rationale": "",
+            "status": "PASS",
+            "coverage": "evidence",
+            "strategies": [
+              "passage"
+            ],
+            "evidence": [
+              "passage"
+            ],
+            "out_of_scope": []
+          },
+          {
+            "id": "process-print",
+            "criterion": "The chosen setup prints both pieces successfully and the supports come away cleanly.",
+            "mode": "physical",
+            "rationale": "",
+            "status": "UNKNOWN",
+            "coverage": "uncovered",
+            "strategies": [],
+            "evidence": [],
+            "out_of_scope": []
+          }
+        ],
+        "acceptance_criteria": [
+          "QIDI Q2C with 0.4 mm nozzle.",
+          "PETG or TPU. No added hardware.",
+          "Offer STEP files."
+        ],
+        "coverage": "uncovered"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "original",
+        "targets": [
+          [
+            "squirrel.lookout",
+            "original"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Lookout body identity and projected gaps at three stations",
+        "reference": "model/squirrel_lookout_flex/notes/sweep.json",
+        "scope": {
+          "variant": "flex",
+          "model": "squirrel_lookout_flex",
+          "owner": "squirrel_lookout_flex",
+          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+        }
+      },
+      {
+        "id": "stance",
+        "targets": [
+          [
+            "squirrel.lookout",
+            "stance"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Independent joint bounds and 5% heavier brush over the paws",
+        "reference": "model/squirrel_lookout_flex/notes/load.json",
+        "scope": {
+          "variant": "flex",
+          "model": "squirrel_lookout_flex",
+          "owner": "squirrel_lookout_flex",
+          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+        }
+      },
+      {
+        "id": "film",
+        "targets": [
+          [
+            "squirrel.motion",
+            "film"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Flick poses, measured frames and matching CAD playback",
+        "reference": "model/squirrel_lookout_flex/notes/playback.json",
+        "scope": {
+          "variant": "flex",
+          "model": "squirrel_lookout_flex",
+          "owner": "squirrel_lookout_flex",
+          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+        }
+      },
+      {
+        "id": "captive",
+        "targets": [
+          [
+            "squirrel.motion",
+            "captive"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Printed spacing, both stops, axial pulls and other pairs",
+        "reference": "model/squirrel_lookout_flex/notes/pins.json",
+        "scope": {
+          "variant": "flex",
+          "model": "squirrel_lookout_flex",
+          "owner": "squirrel_lookout_flex",
+          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+        }
+      },
+      {
+        "id": "load",
+        "targets": [
+          [
+            "squirrel.capture",
+            "load"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Full STEP contact reactions and gravity. Rigid links, no friction",
+        "reference": "model/squirrel_lookout_flex/notes/load.json",
+        "scope": {
+          "variant": "flex",
+          "model": "squirrel_lookout_flex",
+          "owner": "squirrel_lookout_flex",
+          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+        },
+        "observations": [
+          {
+            "fixture": {
+              "parts": 4,
+              "bends_deg": [
+                23.0,
+                51.0,
+                49.0
+              ]
+            },
+            "status": "PASS",
+            "weight_N": 0.155253,
+            "bends_deg": [
+              23.0,
+              51.0,
+              49.0
+            ],
+            "cg_mm": [
+              36.31731,
+              0.00126,
+              60.36743
+            ],
+            "gravity_moment_Nmm": 2.02097,
+            "peak_rise_on_rock_mm": 1.65024,
+            "sole_N": 0.66501,
+            "each_journal_N": [
+              0.36045,
+              0.36045
+            ],
+            "no_ledge": "impossible",
+            "no_heel": "impossible"
+          },
+          {
+            "fixture": {
+              "parts": 4,
+              "bends_deg": [
+                9.0,
+                82.0,
+                131.0
+              ]
+            },
+            "status": "PASS",
+            "weight_N": 0.155253,
+            "bends_deg": [
+              9.0,
+              82.0,
+              131.0
+            ],
+            "cg_mm": [
+              36.92427,
+              0.00126,
+              57.07514
+            ],
+            "gravity_moment_Nmm": 2.1152,
+            "peak_rise_on_rock_mm": 1.96379,
+            "sole_N": 0.69652,
+            "each_journal_N": [
+              0.38274,
+              0.38274
+            ],
+            "no_ledge": "impossible",
+            "no_heel": "impossible"
+          },
+          {
+            "fixture": {
+              "parts": 4,
+              "bends_deg": [
+                34.0,
+                76.0,
+                44.0
+              ]
+            },
+            "status": "PASS",
+            "weight_N": 0.155253,
+            "bends_deg": [
+              34.0,
+              76.0,
+              44.0
+            ],
+            "cg_mm": [
+              43.26543,
+              0.00126,
+              61.3147
+            ],
+            "gravity_moment_Nmm": 3.09968,
+            "peak_rise_on_rock_mm": 3.88846,
+            "sole_N": 1.02578,
+            "each_journal_N": [
+              0.61556,
+              0.61556
+            ],
+            "no_ledge": "impossible",
+            "no_heel": "impossible"
+          },
+          {
+            "fixture": {
+              "parts": 4,
+              "bends_deg": [
+                34.0,
+                88.0,
+                132.0
+              ]
+            },
+            "status": "PASS",
+            "weight_N": 0.155253,
+            "bends_deg": [
+              34.0,
+              88.0,
+              132.0
+            ],
+            "cg_mm": [
+              44.64154,
+              0.00126,
+              59.19308
+            ],
+            "gravity_moment_Nmm": 3.31333,
+            "peak_rise_on_rock_mm": 4.52253,
+            "sole_N": 1.09723,
+            "each_journal_N": [
+              0.66608,
+              0.66608
+            ],
+            "no_ledge": "impossible",
+            "no_heel": "impossible"
+          }
+        ]
+      },
+      {
+        "id": "escape",
+        "targets": [
+          [
+            "squirrel.capture",
+            "escape"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Downhill Flick route, blocked pitch and reduced journal gate",
+        "reference": "model/squirrel_lookout_flex/notes/root.json",
+        "scope": {
+          "variant": "flex",
+          "model": "squirrel_lookout_flex",
+          "owner": "squirrel_lookout_flex",
+          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+        }
+      },
+      {
+        "id": "path",
+        "targets": [
+          [
+            "squirrel.release",
+            "path"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Open links, slide down the flats and turn into the seat",
+        "reference": "model/squirrel_lookout_flex/notes/installation.json",
+        "scope": {
+          "variant": "flex",
+          "model": "squirrel_lookout_flex",
+          "owner": "squirrel_lookout_flex",
+          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+        }
+      },
+      {
+        "id": "playback",
+        "targets": [
+          [
+            "squirrel.release",
+            "playback"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Phone and desktop review, exports and separate grip study",
+        "reference": "model/squirrel_lookout_flex/notes/playback.json",
+        "scope": {
+          "variant": "flex",
+          "model": "squirrel_lookout_flex",
+          "owner": "squirrel_lookout_flex",
+          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+        }
+      },
+      {
+        "id": "relief",
+        "targets": [
+          [
+            "squirrel.bed",
+            "relief"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Nine shallow cutouts clear the spindles and lower ledge",
+        "reference": "model/squirrel_lookout_flex/notes/relief.json",
+        "scope": {
+          "variant": "flex",
+          "model": "squirrel_lookout_flex",
+          "owner": "squirrel_lookout_flex",
+          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+        }
+      },
+      {
+        "id": "beds",
+        "targets": [
+          [
+            "squirrel.print",
+            "beds"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Matched STEP beds and reviewed Q2C support paths",
+        "reference": "model/squirrel_lookout_flex/notes/beds.json",
+        "scope": {
+          "variant": "flex",
+          "model": "squirrel_lookout_flex",
+          "owner": "squirrel_lookout_flex",
+          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+        },
+        "observations": [
+          {
+            "fixture": {
+              "file": "body.step",
+              "solids": 1,
+              "nozzle_mm": 0.4,
+              "layer_mm": 0.2,
+              "trees": false
+            },
+            "status": "PASS",
+            "step_sha256": "a45160514696047184b25adbecdf35e77b82c8aa7ebb4214bef1b5731c18ba10",
+            "size_mm": [
+              78.211,
+              43.592,
+              44.1
+            ],
+            "part_g": 15.105615,
+            "support_review": true
+          },
+          {
+            "fixture": {
+              "file": "tail.step",
+              "solids": 4,
+              "nozzle_mm": 0.4,
+              "layer_mm": 0.2,
+              "trees": true
+            },
+            "status": "PASS",
+            "step_sha256": "f5a53c068503fad4e09e425495fc040c8b442057992b5fe1a8c5c0489f7ff6b2",
+            "size_mm": [
+              59.389,
+              86.109,
+              23.374
+            ],
+            "part_g": 15.831351,
+            "support_review": true
+          }
+        ]
+      },
+      {
+        "id": "passage",
+        "targets": [
+          [
+            "squirrel.print",
+            "passage"
+          ]
+        ],
+        "status": "PASS",
+        "summary": "Open bands and exit. Centred slice balance assumes friction 0.03",
+        "reference": "model/squirrel_lookout_flex/notes/seat.json",
+        "scope": {
+          "variant": "flex",
+          "model": "squirrel_lookout_flex",
+          "owner": "squirrel_lookout_flex",
+          "inputs": "11f5f751726f71cf4f646c9ae3f497d07a5a8e943bd1ec3a1539d6bfce7c431b"
+        }
+      }
+    ],
+    "hypotheses": []
+  },
+  "help": null,
+  "available_variants": [
+    "flex"
+  ],
+  "available_checks": [
+    "original",
+    "stance",
+    "film",
+    "captive",
+    "load",
+    "escape",
+    "path",
+    "playback",
+    "relief",
+    "beds",
+    "passage"
+  ],
+  "acceptance": {
+    "claim": "print",
+    "decision": "PASS",
+    "reasons": []
+  }
+}

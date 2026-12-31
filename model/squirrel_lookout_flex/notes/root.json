@@ -1,0 +1,67 @@
+{
+  "gate": {
+    "y_mm": [
+      -1.69,
+      1.69
+    ],
+    "slot_extra_per_side_mm": 0.09,
+    "planar_margin_through_5p5_deg_mm": 0.01796,
+    "smaller_pin_loss_mm": 0.06,
+    "reduced_margin_through_3_deg_mm": 0.02316,
+    "release_witness_mm": -0.33
+  },
+  "tested_deg": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    3.0,
+    5.0,
+    8.0,
+    11.0,
+    14.0,
+    17.0,
+    19.0,
+    20.0,
+    21.0
+  ],
+  "tested_draw_mm": [
+    0.0,
+    0.15,
+    0.5,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    9.0,
+    10.0,
+    14.0,
+    20.0,
+    25.0,
+    29.0,
+    32.0
+  ],
+  "extracted_gap_mm": 12.1413,
+  "gap_at_0_3p5_6p5_mm": [
+    0.22,
+    0.22,
+    0.22
+  ],
+  "lateral_offsets_at_3p5_mm": [
+    -0.15,
+    0.15
+  ],
+  "blocked_mm3": {
+    "reverse_1_deg": 0.34879,
+    "draw_without_rock": 6.27918,
+    "pull_back": 4.34983,
+    "lift_like_flick": 9.12926,
+    "off_centre": 8.28928,
+    "flick_pitch": 0.06604,
+    "folded_tip": 10.14112
+  }
+}
