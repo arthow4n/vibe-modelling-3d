@@ -1,8 +1,8 @@
 # Harbour · Pixel 11 Pro XL pocket case
 
-**Study only · Unprinted.** The challenge is to catch one finger in the grip as the phone leaves a pocket. A flat power bank must still be able to rest anywhere over the folded grip. Skip printing.
+**Rejected study · Unprinted.** The challenge is to catch one finger in the grip as the phone leaves a pocket. A flat power bank must still be able to rest anywhere over the folded grip. Skip printing.
 
-[What real handles teach us](notes/research.md) · [First contact and rejected paths](notes/experiments.md) · [Device and dimensional uncertainty](../pixel_11_pro_xl/README.md) · [Which tests decide](../../product_verification/acceptance.md)
+[Three different ways to make an opening](notes/second-search.md) · [What real handles teach us](notes/research.md) · [First contact and rejected paths](notes/experiments.md) · [Device and dimensional uncertainty](../pixel_11_pro_xl/README.md) · [Which tests decide](../../product_verification/acceptance.md)
 
 ## Two tests that can rule it out early
 

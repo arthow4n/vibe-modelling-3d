@@ -2,7 +2,7 @@
 
 [Case and decision](../README.md) · [Real examples behind the comparison](research.md)
 
-**Keep the single moving hoop for a full-size test. Reject the first circular blank and both forced hand paths.** The two integral ends of the hoop run directly inside a circular recess in the back. The line between them is a chord of that circle. They turn together around the back and the hoop can tilt on them. This puts the whole mechanism inside the camera-end and USB-end outlines. It needs no separate swivel plate, latch, spring or inserted pin.
+**Rejected.** Both forced hand paths failed. [The second search](second-search.md) reopens the case layout and the way the finger supplies the force. The two integral ends of the hoop run directly inside a circular recess in the back. The line between them is a chord of that circle. They turn together around the back and the hoop can tilt on them. This puts the whole mechanism inside the camera-end and USB-end outlines. It needs no separate swivel plate, latch, spring or inserted pin.
 
 ## What loses before CAD
 
@@ -14,7 +14,7 @@ In every comparison the fixed back has to protect the phone, stay with it under 
 | Stretch or pay out a strap | A taut band spanning 26 mm needs about **47.8 mm** of path around an 18 mm round finger tangent to the case. Even the shortest triangular path needs 44.4 mm. | The 84% extension or 21.8 mm of stored extra length has to come from somewhere. A slider must travel and lock before withdrawal. Entry runs across the direction of sliding. No approved elastic web or rewind hardware. | Reject. Retain the handset as the final keeper. |
 | Fold on printed flexures | An integrated hinge frees one hand. Rotating 90° in 8 mm of 0.8 mm thick PETG requires about **7.85%** outer-fibre strain in pure bending. | This exceeds the reference material's reported yield elongation. A longer bend also needs somewhere to go under the bank. Swivel would still require a second joint. | Reject the short bend. This does not rule out every compliant mechanism. |
 | Bias the grip open | Even a light leaf can present an edge to the finger. Pocket cloth can press it back down. | An assumed 0.03 N at 28 mm needs 0.42 N at a 2 mm lever to close. An offset charger can touch close to the hinge or miss the high part entirely. Retraction and creep are unresolved. | Reject the automatic opener here. Pressure-dependent seating is a poor trade for a missing first contact. |
-| Direct running ends | Pull goes from the ring into two enlarged ends, the stationary back, rim and phone. No moving plate. A shallow sweep might start a grip. A steep hook can miss the edge. | The grip turns inside one round well, away from the middle of the back. The thin neck, radial play and real contact during the curl are risks. | Test as a complete candidate. The opening stroke is still unproven. |
+| Direct running ends | Pull goes from the ring into two enlarged ends, the stationary back, rim and phone. No moving plate. A shallow sweep might start a grip. A steep hook can miss the edge. | The grip turns inside one round well, away from the middle of the back. The thin neck, radial play and real contact during the curl are risks. | Rejected after the hand comparison below. |
 
 The strap calculation uses two tangents and the arc over the top of a circle. The flexure calculation is thickness × rotation / (2 × bend length). The spring comparison balances moments about the hinge, omitting friction. [Run these calculations](../compare.py) with `./execute.py --threads 1 model/pixel_harbour/compare.py`.
 
