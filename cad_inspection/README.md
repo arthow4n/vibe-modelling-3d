@@ -238,16 +238,35 @@ contents, support and release. Separate independent goals when one would
 reset the other. Keep failed attempts and clearance checks in inspection.
 Show known limitations in the guide as well as in the object record.
 
-- For an orbit review, expose the existing scene builder and its native
-  pose parameters through [use-model.mjs](../docs/objects/use-model.mjs).
-  Pass `usePlayer` and `usage: () => source` to `linkView`. The review and
-  video worker should build their scenes from the same model. Follow
+- For a new orbit review with one guide, keep the loader beside the
+  scene. The page and video worker both call it. Adding the review
+  then leaves other guides and their evidence unchanged. For example,
+  in a module without page controls such as `study.mjs`, write
+
+  ```js
+  import {standalone} from './use-video.mjs'
+  import {build} from './study-scene.mjs'
+
+  export const load=standalone(import.meta.url,async()=>{
+    const response=await fetch(new URL('./study.json',import.meta.url))
+    if(!response.ok)throw Error('Could not load the study')
+    return build(await response.json()) // {id,guide,pose}
+  })
+  ```
+
+  Import `load` directly from `./study.mjs` in the page controller.
+  Pass `usePlayer` and `usage: () => source` to `linkView` after
+  `const source=await load()`. Keep imports literal and list fetched
+  meshes in the interaction study's assets. Follow
   [the sliding case](../docs/reviews/sunglasses-carry.html) for the shared
   stage, use controls, assembly link and worker permissions.
-- List the actions in [use-guides.mjs](../docs/objects/use-guides.mjs).
-  Each cue runs the original control up to a named stop over a number of
-  seconds, with a direction and optional camera change. Playback, seeking,
-  shared poses and video all use [one timeline](../docs/objects/use-sequence.mjs).
+- Existing families and reviews with multiple goals use
+  [use-model.mjs](../docs/objects/use-model.mjs) and
+  [use-guides.mjs](../docs/objects/use-guides.mjs). Changes there require
+  fresh shared evidence. Each cue runs the original control up to a named
+  stop over a number of seconds, with a direction and optional camera
+  change. Playback, seeking, shared poses and video all use
+  [one timeline](../docs/objects/use-sequence.mjs).
 - Append `&play=use` to the product fragment. For one step add its ID,
   e.g. `#slide&play=use&action=take`. **Copy for chat** includes the native
   pose, time, camera and any mark. A time or reduced motion opens paused.

@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os'
 import {dirname, join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {withSketch,withUse,playback} from '../docs/portable-review.mjs'
-import {checkPlayback,modules} from '../docs/interaction-proof.mjs'
+import {checkPlayback,inputs,modules} from '../docs/interaction-proof.mjs'
 import {compare} from '../examples/fit/review.mjs'
 
 test('published reviews keep their STEP links and drop obsolete mesh downloads',()=>{
@@ -79,7 +79,8 @@ test('older use guides keep the manual controls and require fresh comparisons',(
     assert.equal(page.match(/use-legacy\.mjs/g).length,1)
     const files=modules(file,read)
     checkPlayback(name,files,index,report)
-    for(const f of [file,'docs/objects/use-guides.mjs','docs/objects/use-movie.mjs',
+    for(const f of [file,'docs/objects/use-guides.mjs','docs/objects/use-model.mjs',
+      'docs/objects/use-video.mjs','docs/objects/use-movie.mjs','docs/objects/mp4.mjs',
       'docs/objects/pixel-pocket.json']){
       const changed=new Map(index).set(f,'changed')
       assert.throws(()=>checkPlayback(name,files,changed,report),/Stale guide comparison/)
@@ -90,6 +91,32 @@ test('older use guides keep the manual controls and require fresh comparisons',(
   }
   const file='docs/reviews/sink-kit.html'
   assert.equal(withUse(read(file),file),read(file))
+})
+
+test('a standalone scene keeps its dependencies local and preserves the export graph',()=>{
+  const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8')
+  const report=JSON.parse(read('docs/checks/sunglasses-carry.json'))
+  const extra=new Map([
+    ['docs/objects/study.mjs',`import {standalone} from './use-video.mjs'
+      import {build} from './study-pose.mjs'
+      export const load=standalone(import.meta.url,build)`],
+    ['docs/objects/study-pose.mjs',"export {harbour as build} from './pixel-harbour.mjs'"]
+  ])
+  const withStudy=file=>extra.get(file)??read(file)
+  const study=modules('docs/objects/study.mjs',withStudy)
+  assert.ok(study.has('docs/objects/study-pose.mjs'))
+  assert.ok(study.has('docs/objects/mp4.mjs'))
+  assert.ok(!study.has('docs/objects/use-model.mjs'))
+  assert.throws(()=>modules('docs/objects/study.mjs',file=>
+    file==='docs/objects/study-pose.mjs'?"import './unresolved.mjs'":withStudy(file)),/unresolved.mjs/)
+  const before=inputs(report,read)
+  assert.deepEqual(inputs(report,withStudy),before)
+  assert.deepEqual(inputs(report,withStudy,{sparse:true}).filter(f=>!report.blobs[f]),[])
+  for(const name of ['use-movie','use-video','mp4','lookout-flex','sunglasses-motion','myohand','orbit']){
+    const file='docs/objects/'+name+'.mjs'
+    assert.ok(before.includes(file),file)
+    assert.throws(()=>inputs(report,f=>{if(f===file)throw Error('Missing '+f);return read(f)}),/Missing/)
+  }
 })
 
 const builder = fileURLToPath(new URL('../docs/build-index.mjs', import.meta.url))
@@ -150,7 +177,11 @@ test('Pages requires a fresh staged report for a new hand review, even in a spar
     '<script type="module" src="../objects/try.mjs"></script>')
   write('docs/objects/try.mjs',"export {carry} from './grip.mjs'")
   const grip='docs/objects/grip.mjs'
-  write(grip,"import {hand} from './myohand.mjs'\nexport const carry=hand")
+  write('docs/objects/use-video.mjs','')
+  write('docs/objects/use-movie.mjs',"import('./export-only.mjs')")
+  const worker='docs/objects/export-only.mjs'
+  write(worker,"export const scale=1")
+  write(grip,"import './use-video.mjs'\nimport {hand} from './myohand.mjs'\nexport const carry=hand")
   write('docs/objects/myohand.mjs','export const hand=1')
   run('git','add','.')
   assert.throws(()=>build('--check'),/needs an interaction check/)
@@ -206,7 +237,12 @@ test('Pages requires a fresh staged report for a new hand review, even in a spar
   assert.throws(()=>build('--check'),/Missing guided control coverage/)
   write(page,manual)
   run('git','add',page)
-  for(const file of [grip,mesh,adapter,proof,image,records[2],balance,'examples/fit/arm.py','examples/fit/trajectory.py']){
+  write('docs/objects/unrelated.mjs',"import './use-video.mjs'")
+  write('docs/objects/unrelated.json','{}')
+  run('git','add','docs/objects')
+  build('--check')
+  for(const file of [grip,worker,mesh,adapter,proof,image,records[2],balance,
+    'examples/fit/arm.py','examples/fit/trajectory.py']){
     const old=readFileSync(join(cwd,file),'utf8')
     write(file,old+'\n')
     build('--check')

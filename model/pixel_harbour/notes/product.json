@@ -10,7 +10,7 @@
       "variant": "harbour",
       "model": "pixel_harbour",
       "owner": "pixel_arc",
-      "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
+      "inputs": "b4a38512af09ac03e8075c91180ac1404b71d5897d22a65485604a899b66d214"
     },
     "focused": false,
     "directives": [],
@@ -431,7 +431,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
+          "inputs": "b4a38512af09ac03e8075c91180ac1404b71d5897d22a65485604a899b66d214"
         },
         "observations": [
           {
@@ -487,7 +487,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
+          "inputs": "b4a38512af09ac03e8075c91180ac1404b71d5897d22a65485604a899b66d214"
         }
       },
       {
@@ -505,7 +505,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
+          "inputs": "b4a38512af09ac03e8075c91180ac1404b71d5897d22a65485604a899b66d214"
         }
       },
       {
@@ -523,7 +523,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
+          "inputs": "b4a38512af09ac03e8075c91180ac1404b71d5897d22a65485604a899b66d214"
         }
       },
       {
@@ -541,7 +541,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
+          "inputs": "b4a38512af09ac03e8075c91180ac1404b71d5897d22a65485604a899b66d214"
         }
       },
       {
@@ -559,7 +559,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
+          "inputs": "b4a38512af09ac03e8075c91180ac1404b71d5897d22a65485604a899b66d214"
         }
       },
       {
@@ -577,7 +577,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
+          "inputs": "b4a38512af09ac03e8075c91180ac1404b71d5897d22a65485604a899b66d214"
         }
       },
       {
@@ -595,7 +595,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
+          "inputs": "b4a38512af09ac03e8075c91180ac1404b71d5897d22a65485604a899b66d214"
         }
       },
       {
@@ -613,7 +613,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
+          "inputs": "b4a38512af09ac03e8075c91180ac1404b71d5897d22a65485604a899b66d214"
         }
       },
       {
@@ -631,7 +631,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
+          "inputs": "b4a38512af09ac03e8075c91180ac1404b71d5897d22a65485604a899b66d214"
         }
       },
       {
@@ -649,7 +649,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
+          "inputs": "b4a38512af09ac03e8075c91180ac1404b71d5897d22a65485604a899b66d214"
         }
       },
       {
@@ -667,7 +667,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
+          "inputs": "b4a38512af09ac03e8075c91180ac1404b71d5897d22a65485604a899b66d214"
         }
       },
       {
@@ -679,13 +679,13 @@
           ]
         ],
         "status": "INCONCLUSIVE",
-        "summary": "{\"assembly\": {\"floor\": {\"fixed\": [\"back\", \"loop\"], \"maximum_sampled_overlap\": {\"at\": 0.0, \"first\": \"floor\", \"overlap_mm3\": 0.0, \"sample\": 0, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 12, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 19.0], \"turn_deg\": 0.0}], \"moving\": [\"floor\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 13, \"status\": \"passed\"}, \"loop\": {\"fixed\": [\"back\"], \"maximum_sampled_overlap\": {\"at\": 0.0, \"first\": \"loop\", \"overlap_mm3\": 0.0, \"sample\": 0, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 12, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 24.0], \"turn_deg\": 0.0}], \"moving\": [\"loop\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 13, \"status\": \"passed\"}, \"phone\": {\"fixed\": [\"back\", \"loop\", \"floor\"], \"maximum_sampled_overlap\": {\"at\": 0.0, \"first\": \"phone\", \"overlap_mm3\": 0.0, \"sample\": 0, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 12, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 27.0], \"turn_deg\": 0.0}], \"moving\": [\"phone\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 13, \"status\": \"passed\"}, \"rim\": {\"first_failed\": {\"at\": 0.5782074502906248, \"error\": null, \"first\": \"rim\", \"gap_mm\": null, \"overlap_mm3\": 1.4887125558202712, \"sample\": 10, \"second\": \"phone\"}, \"fixed\": [\"back\", \"loop\", \"floor\", \"phone\"], \"maximum_sampled_overlap\": {\"at\": 0.875, \"first\": \"rim\", \"overlap_mm3\": 469.90053714849614, \"sample\": 16, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 16, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 35.0], \"turn_deg\": 0.0}], \"moving\": [\"rim\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 19, \"status\": \"failed\"}}, \"movies\": {\"assembly\": {\"bytes\": 2011391, \"captions\": true, \"changed\": 14816, \"codec\": \"avc1\", \"entry\": \"#play=all&t=2.1\", \"file\": \"pixel-harbour-f8dffb0ca127.html\", \"height\": 720, \"seconds\": 9.583333, \"silent\": true, \"width\": 1280}, \"use\": {\"bytes\": 973347, \"captions\": true, \"changed\": 18345, \"codec\": \"avc1\", \"entry\": \"#seat&at=10\", \"file\": \"pixel-harbour.html\", \"height\": 720, \"seconds\": 10.5, \"silent\": true, \"width\": 1280}}, \"unresolved\": \"Mechanism and full gauge shown. Successful human pickup is absent.\"}",
+        "summary": "{\"assembly\": {\"floor\": {\"fixed\": [\"back\", \"loop\"], \"maximum_sampled_overlap\": {\"at\": 0.0, \"first\": \"floor\", \"overlap_mm3\": 0.0, \"sample\": 0, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 12, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 19.0], \"turn_deg\": 0.0}], \"moving\": [\"floor\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 13, \"status\": \"passed\"}, \"loop\": {\"fixed\": [\"back\"], \"maximum_sampled_overlap\": {\"at\": 0.0, \"first\": \"loop\", \"overlap_mm3\": 0.0, \"sample\": 0, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 12, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 24.0], \"turn_deg\": 0.0}], \"moving\": [\"loop\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 13, \"status\": \"passed\"}, \"phone\": {\"fixed\": [\"back\", \"loop\", \"floor\"], \"maximum_sampled_overlap\": {\"at\": 0.0, \"first\": \"phone\", \"overlap_mm3\": 0.0, \"sample\": 0, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 12, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 27.0], \"turn_deg\": 0.0}], \"moving\": [\"phone\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 13, \"status\": \"passed\"}, \"rim\": {\"first_failed\": {\"at\": 0.5782074502906248, \"error\": null, \"first\": \"rim\", \"gap_mm\": null, \"overlap_mm3\": 1.4887125558202712, \"sample\": 10, \"second\": \"phone\"}, \"fixed\": [\"back\", \"loop\", \"floor\", \"phone\"], \"maximum_sampled_overlap\": {\"at\": 0.875, \"first\": \"rim\", \"overlap_mm3\": 469.90053714849614, \"sample\": 16, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 16, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 35.0], \"turn_deg\": 0.0}], \"moving\": [\"rim\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 19, \"status\": \"failed\"}}, \"movies\": {\"assembly\": {\"bytes\": 2008286, \"captions\": true, \"changed\": 14825, \"codec\": \"avc1\", \"entry\": \"#play=all&t=2.1\", \"file\": \"pixel-harbour-f8dffb0ca127.html\", \"height\": 720, \"seconds\": 9.583333, \"silent\": true, \"width\": 1280}, \"use\": {\"bytes\": 974944, \"captions\": true, \"changed\": 18344, \"codec\": \"avc1\", \"entry\": \"#seat&at=10\", \"file\": \"pixel-harbour.html\", \"height\": 720, \"seconds\": 10.5, \"silent\": true, \"width\": 1280}}, \"unresolved\": \"Mechanism and full gauge shown. Successful human pickup is absent.\"}",
         "reference": "model/pixel_harbour/notes/checks.md",
         "scope": {
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
+          "inputs": "b4a38512af09ac03e8075c91180ac1404b71d5897d22a65485604a899b66d214"
         }
       }
     ],
