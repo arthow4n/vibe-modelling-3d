@@ -125,6 +125,8 @@ check. Keep the actual rejected record intact.
 
 At normal session checks and before integration, ChatGPT Dot reads the
 actual diff, commands, logs, measured results and published claim together.
+On relevant pushes to `codex/*`, [Check print claims](../.github/workflows/verification.yml)
+shows the changes against master and builds the catalog without deploying.
 Compare the requirements and fixtures with the base. Watch for dropped
 coverage under a new name, easier reference cases, lower thresholds without
 evidence, a false print label, unnecessary infrastructure or a test tied to

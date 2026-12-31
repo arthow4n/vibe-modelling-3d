@@ -1,7 +1,8 @@
 name: Check print claims
 on:
-  pull_request:
-    paths: ['product_verification/**', 'tests/test_product_verification*.py', 'tests/pages.test.mjs', 'model/**', 'docs/**', 'README.md', 'uv.lock', 'pyproject.toml', '.github/workflows/**']
+  push:
+    branches: ['codex/**']
+    paths: ['product_verification/**', 'tests/test_product_verification*.py', 'tests/pages.test.mjs', 'tests/pixel-arc.test.mjs', 'model/**', 'docs/**', 'README.md', 'uv.lock', 'pyproject.toml', '.github/workflows/**']
 
 permissions:
   contents: read
@@ -12,12 +13,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 2
           persist-credentials: false
       - name: Show changed requirements, behaviours and reference cases
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-        run: git diff --word-diff=plain "$BASE" -- 'model/*/notes/verification_sources.json' 'model/*/verification.py' model/pixel_three/access.mjs docs/objects/three-seating.mjs
+        run: |
+          git fetch --no-tags --depth=1 origin master
+          git diff --word-diff=plain FETCH_HEAD HEAD -- 'model/*/notes/verification_sources.json' 'model/*/verification.py' model/pixel_three/access.mjs docs/objects/three-seating.mjs
       - name: Check reporting, acceptance, entry points and Arc
         run: |
           python3 -m venv "$RUNNER_TEMP/tools"
