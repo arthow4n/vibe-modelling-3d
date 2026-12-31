@@ -75,7 +75,19 @@ def provide(plan,cases):
         normal=fits["h3"][0]["measurements"]["loop"]
         assert normal["middle"][1]<0<normal["gap"][0]
         if phase=="approach":
-            return OPEN,dict(starts={k:v[0] for k,v in fits.items()},
+            rest=loaded("starts")
+            assert set(rest)=={f"rest{a}-{yaw}" for a in (-24,0,24) for yaw in range(0,360,90)}
+            independent={}
+            for name,run in rest.items():
+                entry=run["input"]
+                assert name==f"rest{int(entry['diagonal'])}-{int(entry['yaw'])}"
+                assert entry["fold"]==[0.,5.,10.,15.]
+                assert len(entry["poses"])==len(run["observations"])==4
+                independent[name]=[dict(fold_deg=a,problem=p["problem"],
+                    gap=p["measurements"]["loop"]["gap"],
+                    opening_arm_mm=p["measurements"]["loop"].get("openingArm"))
+                    for a,p in zip(entry["fold"],run["observations"],strict=True)]
+            return OPEN,dict(starts={k:v[0] for k,v in fits.items()},external_rest=independent,
                 external=path("controls/sweep0pocket")[0],
                 unresolved="Attempted poses fail. No successful folded external pickup control.")
         if phase=="transfer":

@@ -58,11 +58,14 @@ for(const [id,trial] of Object.entries(trials))
 JS
 ```
 
+The separate `rest.py` run groups four independent starts per wrist direction and swivel. Compare its `starts.json` with the retained record. These four poses have no connecting path.
+
 For a new fit, use another empty directory. Numerical optimisation can select different postures. The open-ring insertion is a control for threading only. Keep the deliberately displaced control with it.
 
 ```sh
 work=$(mktemp -d)
 ./execute.py --threads 1 "$p/control-grid.py" "$work/controls"
+./execute.py --threads 1 "$p/rest.py" "$work/rest"
 ./execute.py --threads 1 "$p/calibrate.py" "$work/newctl" direct 0 pocket 0
 ./execute.py --threads 1 "$p/calibrate.py" "$work/newctl" angle 24 pocket 0
 ./execute.py --threads 1 "$p/calibrate.py" "$work/newctl" clear 0 open 0

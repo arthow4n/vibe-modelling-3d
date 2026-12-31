@@ -1,6 +1,6 @@
 import {linkView} from './view-link.mjs'
 import {usePlayer} from './use-player.mjs'
-import {loadModel,readModel} from './use-model.mjs'
+import {harbour} from './pixel-harbour.mjs'
 
 const $=id=>document.getElementById(id)
 const modes={
@@ -140,8 +140,16 @@ function route(){
   paint(params)
 }
 async function start(){
-  source=await loadModel('pixel-harbour')
-  probes=await readModel('pixel-harbour-room')
+  // The manual review uses the case and rods only. The video worker
+  // selects this same pose source from the workshop's model registry.
+  async function read(file){
+    const response=await fetch(new URL(file,import.meta.url))
+    if(!response.ok)throw Error('Could not load '+file)
+    return response.json()
+  }
+  const [data,room]=await Promise.all([read('pixel-harbour.json'),read('pixel-harbour-room.json')])
+  source=harbour(data)
+  probes=room
   link=linkView({name:'Pixel Harbour',fragment,caption:()=>modes[state.page][0]+' · '+$('position').value,
     usePlayer,usage:()=>source,reset(){paint();link.replace()}})
   slider.oninput=()=>adjust({at:+slider.value})

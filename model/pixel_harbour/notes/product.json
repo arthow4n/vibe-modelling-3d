@@ -10,7 +10,7 @@
       "variant": "harbour",
       "model": "pixel_harbour",
       "owner": "pixel_arc",
-      "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+      "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
     },
     "focused": false,
     "directives": [],
@@ -431,7 +431,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
         },
         "observations": [
           {
@@ -487,7 +487,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
         }
       },
       {
@@ -505,7 +505,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
         }
       },
       {
@@ -517,13 +517,13 @@
           ]
         ],
         "status": "INCONCLUSIVE",
-        "summary": "{\"external\": {\"measurements\": {\"loop\": {\"gap\": [0.37, 7.61, 0.93], \"middle\": [\"distph3_coll_r\", 0.12], \"nearest\": [\"distph3_coll_r\", 0.12], \"normal\": [0.01, -0.32, -0.95], \"openingArm\": -27.96}}, \"problem\": null, \"sample\": 0}, \"starts\": {\"h3\": {\"measurements\": {\"floor\": {\"gap\": [3.4, 4.52, 0.84], \"middle\": [\"distph3_coll_r\", 0.26], \"nearest\": [\"distph3_coll_r\", 0.26], \"normal\": [0, 0, -1], \"openingArm\": -12.84}, \"loop\": {\"gap\": [1.88, 8.26, 0.96], \"middle\": [\"distph3_coll_2_r\", -0.45], \"nearest\": [\"distph3_coll_2_r\", -0.45], \"normal\": [0.03, -0.4, -0.91], \"openingArm\": -25.44}}, \"problem\": \"sample 0 middle finger hand against loop distph3_coll_r bound -0.1406326217909415\", \"sample\": 0}, \"h4\": {\"measurements\": {\"floor\": {\"gap\": [4, 0.99, 0.34], \"middle\": [\"distph3_coll_2_r\", 0.3], \"nearest\": [\"distph3_coll_2_r\", 0.3], \"normal\": [0, 0, -1], \"openingArm\": -13.79}, \"loop\": {\"gap\": [3.62, -4.06, -0.31], \"middle\": [\"distph3_coll_2_r\", 0.06], \"nearest\": [\"distph3_coll_2_r\", 0.06], \"normal\": [0.55, 0.76, -0.34], \"openingArm\": 0.86}}, \"problem\": null, \"sample\": 0}, \"h5\": {\"measurements\": {\"floor\": {\"gap\": [3.77, 4.52, 0.87], \"middle\": [\"distph3_coll_r\", 0.8], \"nearest\": [\"distph3_coll_r\", 0.8], \"normal\": [0, 0, -1], \"openingArm\": -12.28}, \"loop\": {\"gap\": [1.67, 8.25, 0.99], \"middle\": [\"distph3_coll_2_r\", 0.27], \"nearest\": [\"distph3_coll_2_r\", 0.27], \"normal\": [0, -0.36, -0.93], \"openingArm\": -25.84}}, \"problem\": null, \"sample\": 0}}, \"unresolved\": \"Attempted poses fail. No successful folded external pickup control.\"}",
+        "summary": "{\"external\": {\"measurements\": {\"loop\": {\"gap\": [0.37, 7.61, 0.93], \"middle\": [\"distph3_coll_r\", 0.12], \"nearest\": [\"distph3_coll_r\", 0.12], \"normal\": [0.01, -0.32, -0.95], \"openingArm\": -27.96}}, \"problem\": null, \"sample\": 0}, \"external_rest\": {\"rest-24-0\": [{\"fold_deg\": 0, \"gap\": [0.63, 7.91, 0.98], \"opening_arm_mm\": -29.43, \"problem\": \"sample 0 middle finger hand against leg skin crosses surface\"}, {\"fold_deg\": 5, \"gap\": [0.93, 3.42, 0.63], \"opening_arm_mm\": -27.88, \"problem\": \"sample 1 middle finger hand against loop distph3_coll_r bound -0.01383497312406412\"}, {\"fold_deg\": 10, \"gap\": [0.39, 3.73, 0.56], \"opening_arm_mm\": -27.29, \"problem\": \"sample 2 middle finger hand against loop distph3_coll_r bound -0.0665650158138682\"}, {\"fold_deg\": 15, \"gap\": [0.2, 3.76, 0.56], \"opening_arm_mm\": -28.13, \"problem\": \"sample 3 middle finger hand against loop distph3_coll_r bound -0.07566403138164102\"}], \"rest-24-180\": [{\"fold_deg\": 0, \"gap\": [0.98, 7.86, 0.98], \"opening_arm_mm\": -0.08, \"problem\": \"sample 0 middle finger hand against leg skin crosses surface\"}, {\"fold_deg\": 5, \"gap\": [0.94, 7.86, 0.98], \"opening_arm_mm\": -0.03, \"problem\": \"sample 1 middle finger hand against leg skin crosses surface\"}, {\"fold_deg\": 10, \"gap\": [1.24, 7.82, 0.98], \"opening_arm_mm\": -0.07, \"problem\": \"sample 2 middle finger hand against loop distph3_coll_r bound -0.0197112158216175\"}, {\"fold_deg\": 15, \"gap\": null, \"opening_arm_mm\": null, \"problem\": \"sample 3 middle finger hand skin self-intersection\"}], \"rest-24-270\": [{\"fold_deg\": 0, \"gap\": [1.07, 7.86, 0.98], \"opening_arm_mm\": -13.42, \"problem\": \"sample 0 middle finger hand against leg skin crosses surface\"}, {\"fold_deg\": 5, \"gap\": [1.22, 7.9, 0.96], \"opening_arm_mm\": -13.34, \"problem\": \"sample 1 middle finger hand against loop distph3_coll_r bound -0.020678229925161773\"}, {\"fold_deg\": 10, \"gap\": [3.4, 7.43, 0.93], \"opening_arm_mm\": -13.68, \"problem\": \"sample 2 middle finger hand against loop distph3_coll_r bound -0.26995603917965383\"}, {\"fold_deg\": 15, \"gap\": [4.05, 7.7, 0.86], \"opening_arm_mm\": -12.69, \"problem\": \"sample 3 middle finger hand against loop distph3_coll_r bound -0.42209207640333446\"}], \"rest-24-90\": [{\"fold_deg\": 0, \"gap\": [2.24, 7.7, 0.96], \"opening_arm_mm\": -14.93, \"problem\": \"sample 0 middle finger hand against hinge distph3_coll_r bound -0.2160369999275149\"}, {\"fold_deg\": 5, \"gap\": [1.88, 7.55, 0.85], \"opening_arm_mm\": -16.5, \"problem\": \"sample 1 middle finger hand against hinge distph3_coll_r bound -0.22251621192095605\"}, {\"fold_deg\": 10, \"gap\": [2.1, 7.66, 0.86], \"opening_arm_mm\": -16.28, \"problem\": \"sample 2 middle finger hand against hinge distph3_coll_r bound -0.18066225952412385\"}, {\"fold_deg\": 15, \"gap\": [0.53, 7.88, 0.94], \"opening_arm_mm\": -15.69, \"problem\": null}], \"rest0-0\": [{\"fold_deg\": 0, \"gap\": [0.37, 7.61, 0.93], \"opening_arm_mm\": -27.96, \"problem\": null}, {\"fold_deg\": 5, \"gap\": [0.36, 7.75, 0.93], \"opening_arm_mm\": -29.07, \"problem\": \"sample 1 middle finger hand against phone 5distph_coll_r bound -0.21557819796053668\"}, {\"fold_deg\": 10, \"gap\": [0.23, 7.72, 0.93], \"opening_arm_mm\": -27.49, \"problem\": null}, {\"fold_deg\": 15, \"gap\": [0.18, 7.74, 0.92], \"opening_arm_mm\": -27.61, \"problem\": null}], \"rest0-180\": [{\"fold_deg\": 0, \"gap\": [0.72, 7.75, 0.98], \"opening_arm_mm\": -0.07, \"problem\": \"sample 0 middle finger hand against leg skin crosses surface\"}, {\"fold_deg\": 5, \"gap\": [0.62, 7.76, 0.98], \"opening_arm_mm\": -0.03, \"problem\": \"sample 1 middle finger hand against leg skin crosses surface\"}, {\"fold_deg\": 10, \"gap\": null, \"opening_arm_mm\": null, \"problem\": \"sample 2 middle finger hand skin self-intersection\"}, {\"fold_deg\": 15, \"gap\": [0.53, 7.72, 0.98], \"opening_arm_mm\": -0.04, \"problem\": \"sample 3 middle finger hand against leg skin crosses surface\"}], \"rest0-270\": [{\"fold_deg\": 0, \"gap\": [0.22, 7.7, 0.97], \"opening_arm_mm\": -13.6, \"problem\": \"sample 0 middle finger hand against leg skin crosses surface\"}, {\"fold_deg\": 5, \"gap\": [0.19, 7.71, 0.97], \"opening_arm_mm\": -13.47, \"problem\": \"sample 1 middle finger hand against phone skin crosses surface\"}, {\"fold_deg\": 10, \"gap\": [0.41, 7.72, 0.97], \"opening_arm_mm\": -13.36, \"problem\": \"sample 2 middle finger hand against leg skin crosses surface\"}, {\"fold_deg\": 15, \"gap\": [0.26, 7.71, 0.98], \"opening_arm_mm\": -13.29, \"problem\": \"sample 3 middle finger hand against leg skin crosses surface\"}], \"rest0-90\": [{\"fold_deg\": 0, \"gap\": [0.77, 7.7, 0.93], \"opening_arm_mm\": -13.7, \"problem\": null}, {\"fold_deg\": 5, \"gap\": [0.2, 7.71, 0.96], \"opening_arm_mm\": -13.74, \"problem\": null}, {\"fold_deg\": 10, \"gap\": [0.18, 7.74, 0.96], \"opening_arm_mm\": -13.8, \"problem\": null}, {\"fold_deg\": 15, \"gap\": [0.18, 7.74, 0.97], \"opening_arm_mm\": -13.75, \"problem\": null}], \"rest24-0\": [{\"fold_deg\": 0, \"gap\": [0.17, 7.63, 0.99], \"opening_arm_mm\": -27.93, \"problem\": null}, {\"fold_deg\": 5, \"gap\": [0.16, 7.57, 0.99], \"opening_arm_mm\": -27.91, \"problem\": null}, {\"fold_deg\": 10, \"gap\": [0.16, 7.59, 0.99], \"opening_arm_mm\": -27.96, \"problem\": null}, {\"fold_deg\": 15, \"gap\": [0.15, 7.58, 0.99], \"opening_arm_mm\": -28.01, \"problem\": null}], \"rest24-180\": [{\"fold_deg\": 0, \"gap\": [0.6, 7.77, 0.99], \"opening_arm_mm\": 0.07, \"problem\": \"sample 0 middle finger hand against hinge skin crosses surface\"}, {\"fold_deg\": 5, \"gap\": [0.51, 7.71, 0.99], \"opening_arm_mm\": -0.08, \"problem\": \"sample 1 middle finger hand against leg skin crosses surface\"}, {\"fold_deg\": 10, \"gap\": [1.52, 7.23, 0.89], \"opening_arm_mm\": -0.03, \"problem\": \"sample 2 middle finger hand against phone skin crosses surface\"}, {\"fold_deg\": 15, \"gap\": [0.38, 7.73, 0.99], \"opening_arm_mm\": 0.1, \"problem\": \"sample 3 middle finger hand against leg skin crosses surface\"}], \"rest24-270\": [{\"fold_deg\": 0, \"gap\": [2.77, 5.75, 0.76], \"opening_arm_mm\": -17.31, \"problem\": \"sample 0 middle finger hand against loop distph3_coll_r bound -0.11364868967291919\"}, {\"fold_deg\": 5, \"gap\": [0.23, 7.7, 0.98], \"opening_arm_mm\": -13.35, \"problem\": \"sample 1 middle finger hand against phone skin crosses surface\"}, {\"fold_deg\": 10, \"gap\": [0.33, 3.87, 0.69], \"opening_arm_mm\": -20.72, \"problem\": \"sample 2 middle finger hand skin self-intersection\"}, {\"fold_deg\": 15, \"gap\": [0.21, 7.7, 0.96], \"opening_arm_mm\": -13.16, \"problem\": \"sample 3 middle finger hand LU_RB5 outside hand\"}], \"rest24-90\": [{\"fold_deg\": 0, \"gap\": [1.17, 7.63, 0.95], \"opening_arm_mm\": -14.27, \"problem\": \"sample 0 middle finger hand against leg skin crosses surface\"}, {\"fold_deg\": 5, \"gap\": [0.19, 7.55, 0.96], \"opening_arm_mm\": -14.68, \"problem\": \"sample 1 middle finger hand against leg skin crosses surface\"}, {\"fold_deg\": 10, \"gap\": [0.18, 7.59, 0.99], \"opening_arm_mm\": -13.67, \"problem\": \"sample 2 middle finger hand against leg skin crosses surface\"}, {\"fold_deg\": 15, \"gap\": [0.17, 7.58, 0.99], \"opening_arm_mm\": -13.78, \"problem\": null}]}, \"starts\": {\"h3\": {\"measurements\": {\"floor\": {\"gap\": [3.4, 4.52, 0.84], \"middle\": [\"distph3_coll_r\", 0.26], \"nearest\": [\"distph3_coll_r\", 0.26], \"normal\": [0, 0, -1], \"openingArm\": -12.84}, \"loop\": {\"gap\": [1.88, 8.26, 0.96], \"middle\": [\"distph3_coll_2_r\", -0.45], \"nearest\": [\"distph3_coll_2_r\", -0.45], \"normal\": [0.03, -0.4, -0.91], \"openingArm\": -25.44}}, \"problem\": \"sample 0 middle finger hand against loop distph3_coll_r bound -0.1406326217909415\", \"sample\": 0}, \"h4\": {\"measurements\": {\"floor\": {\"gap\": [4, 0.99, 0.34], \"middle\": [\"distph3_coll_2_r\", 0.3], \"nearest\": [\"distph3_coll_2_r\", 0.3], \"normal\": [0, 0, -1], \"openingArm\": -13.79}, \"loop\": {\"gap\": [3.62, -4.06, -0.31], \"middle\": [\"distph3_coll_2_r\", 0.06], \"nearest\": [\"distph3_coll_2_r\", 0.06], \"normal\": [0.55, 0.76, -0.34], \"openingArm\": 0.86}}, \"problem\": null, \"sample\": 0}, \"h5\": {\"measurements\": {\"floor\": {\"gap\": [3.77, 4.52, 0.87], \"middle\": [\"distph3_coll_r\", 0.8], \"nearest\": [\"distph3_coll_r\", 0.8], \"normal\": [0, 0, -1], \"openingArm\": -12.28}, \"loop\": {\"gap\": [1.67, 8.25, 0.99], \"middle\": [\"distph3_coll_2_r\", 0.27], \"nearest\": [\"distph3_coll_2_r\", 0.27], \"normal\": [0, -0.36, -0.93], \"openingArm\": -25.84}}, \"problem\": null, \"sample\": 0}}, \"unresolved\": \"Attempted poses fail. No successful folded external pickup control.\"}",
         "reference": "model/pixel_harbour/notes/control.md",
         "scope": {
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
         }
       },
       {
@@ -541,7 +541,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
         }
       },
       {
@@ -559,7 +559,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
         }
       },
       {
@@ -577,7 +577,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
         }
       },
       {
@@ -595,7 +595,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
         }
       },
       {
@@ -613,7 +613,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
         }
       },
       {
@@ -631,7 +631,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
         }
       },
       {
@@ -649,7 +649,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
         }
       },
       {
@@ -667,7 +667,7 @@
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
         }
       },
       {
@@ -679,13 +679,13 @@
           ]
         ],
         "status": "INCONCLUSIVE",
-        "summary": "{\"assembly\": {\"floor\": {\"fixed\": [\"back\", \"loop\"], \"maximum_sampled_overlap\": {\"at\": 0.0, \"first\": \"floor\", \"overlap_mm3\": 0.0, \"sample\": 0, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 12, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 19.0], \"turn_deg\": 0.0}], \"moving\": [\"floor\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 13, \"status\": \"passed\"}, \"loop\": {\"fixed\": [\"back\"], \"maximum_sampled_overlap\": {\"at\": 0.0, \"first\": \"loop\", \"overlap_mm3\": 0.0, \"sample\": 0, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 12, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 24.0], \"turn_deg\": 0.0}], \"moving\": [\"loop\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 13, \"status\": \"passed\"}, \"phone\": {\"fixed\": [\"back\", \"loop\", \"floor\"], \"maximum_sampled_overlap\": {\"at\": 0.0, \"first\": \"phone\", \"overlap_mm3\": 0.0, \"sample\": 0, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 12, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 27.0], \"turn_deg\": 0.0}], \"moving\": [\"phone\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 13, \"status\": \"passed\"}, \"rim\": {\"first_failed\": {\"at\": 0.5782074502906248, \"error\": null, \"first\": \"rim\", \"gap_mm\": null, \"overlap_mm3\": 1.4887125558202712, \"sample\": 10, \"second\": \"phone\"}, \"fixed\": [\"back\", \"loop\", \"floor\", \"phone\"], \"maximum_sampled_overlap\": {\"at\": 0.875, \"first\": \"rim\", \"overlap_mm3\": 469.90053714849614, \"sample\": 16, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 16, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 35.0], \"turn_deg\": 0.0}], \"moving\": [\"rim\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 19, \"status\": \"failed\"}}, \"movies\": {\"assembly\": {\"bytes\": 2009185, \"captions\": true, \"changed\": 14822, \"codec\": \"avc1\", \"entry\": \"#play=all&t=2.1\", \"file\": \"pixel-harbour-f8dffb0ca127.html\", \"height\": 720, \"seconds\": 9.583333, \"silent\": true, \"width\": 1280}, \"use\": {\"bytes\": 972646, \"captions\": true, \"changed\": 18344, \"codec\": \"avc1\", \"entry\": \"#seat&at=10\", \"file\": \"pixel-harbour.html\", \"height\": 720, \"seconds\": 10.5, \"silent\": true, \"width\": 1280}}, \"unresolved\": \"Mechanism and full gauge shown. Successful human pickup is absent.\"}",
+        "summary": "{\"assembly\": {\"floor\": {\"fixed\": [\"back\", \"loop\"], \"maximum_sampled_overlap\": {\"at\": 0.0, \"first\": \"floor\", \"overlap_mm3\": 0.0, \"sample\": 0, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 12, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 19.0], \"turn_deg\": 0.0}], \"moving\": [\"floor\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 13, \"status\": \"passed\"}, \"loop\": {\"fixed\": [\"back\"], \"maximum_sampled_overlap\": {\"at\": 0.0, \"first\": \"loop\", \"overlap_mm3\": 0.0, \"sample\": 0, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 12, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 24.0], \"turn_deg\": 0.0}], \"moving\": [\"loop\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 13, \"status\": \"passed\"}, \"phone\": {\"fixed\": [\"back\", \"loop\", \"floor\"], \"maximum_sampled_overlap\": {\"at\": 0.0, \"first\": \"phone\", \"overlap_mm3\": 0.0, \"sample\": 0, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 12, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 27.0], \"turn_deg\": 0.0}], \"moving\": [\"phone\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 13, \"status\": \"passed\"}, \"rim\": {\"first_failed\": {\"at\": 0.5782074502906248, \"error\": null, \"first\": \"rim\", \"gap_mm\": null, \"overlap_mm3\": 1.4887125558202712, \"sample\": 10, \"second\": \"phone\"}, \"fixed\": [\"back\", \"loop\", \"floor\", \"phone\"], \"maximum_sampled_overlap\": {\"at\": 0.875, \"first\": \"rim\", \"overlap_mm3\": 469.90053714849614, \"sample\": 16, \"second\": \"back\"}, \"moves\": [{\"axis\": null, \"intervals\": 16, \"pivot_mm\": null, \"shift_mm\": [0.0, 0.0, 35.0], \"turn_deg\": 0.0}], \"moving\": [\"rim\"], \"requirement\": {\"intent\": \"No rigid interference beyond CAD roundoff\", \"max_overlap_mm3\": 0.001}, \"samples\": 19, \"status\": \"failed\"}}, \"movies\": {\"assembly\": {\"bytes\": 2011391, \"captions\": true, \"changed\": 14816, \"codec\": \"avc1\", \"entry\": \"#play=all&t=2.1\", \"file\": \"pixel-harbour-f8dffb0ca127.html\", \"height\": 720, \"seconds\": 9.583333, \"silent\": true, \"width\": 1280}, \"use\": {\"bytes\": 973347, \"captions\": true, \"changed\": 18345, \"codec\": \"avc1\", \"entry\": \"#seat&at=10\", \"file\": \"pixel-harbour.html\", \"height\": 720, \"seconds\": 10.5, \"silent\": true, \"width\": 1280}}, \"unresolved\": \"Mechanism and full gauge shown. Successful human pickup is absent.\"}",
         "reference": "model/pixel_harbour/notes/checks.md",
         "scope": {
           "variant": "harbour",
           "model": "pixel_harbour",
           "owner": "pixel_arc",
-          "inputs": "5084515803eed0aca20f0eb09589802e1bccb564b15873302fc5a86909365d92"
+          "inputs": "a96dfc501a46a91fcc6c0bdafbdd2309cc2fdd8f53ea242385a2f98c69050b49"
         }
       }
     ],

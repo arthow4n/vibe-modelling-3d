@@ -30,6 +30,23 @@ In the middle row at zero yaw with a straight wrist approach, the shallow sweep 
 
 The model follows a prescribed point on the moving ring. A real pad can flatten, slide, roll and change the point it loads. The case and cloth can move. [Measurements of fingertip motion under compression](https://pmc.ncbi.nlm.nih.gov/articles/PMC8778951/) distinguish specimens and loading conditions. A 2 mm imposed displacement in one test supplies no general allowance to close a simulated gap. There is no adjustment for favourable friction or for ignored skin overlap here.
 
+## What if the ring starts slightly raised?
+
+The commercial grip can rest at a slight tilt. Starting perfectly flat and then forcing it through a sequence missed that distinction. An already upright control goes too far the other way. The actual resting angle, installed dimensions and pivot radius remain unknown. The two rough edge distances give neither a hinge centre nor a fit tolerance.
+
+[Start the reach again at each tilt](../rest.py). Keep the 25 mm comparison opening, the rigid pocket, the original shoulder height and the same shallow approach to the inside of the rim. Use a fresh arm solve at each of four swivel positions for each wrist direction. The flat column repeats the comparison for context. The 5°, 10° and 15° starts are sensitivity tests. No earlier pose pushes the ring to its starting angle.
+
+| Wrist direction | Flat | 5° | 10° | 15° |
+| --- | ---: | ---: | ---: | ---: |
+| Straight, scene clear out of four | 2 | 1 | 2 | 2 |
+| +24°, scene clear out of four | 1 | 1 | 1 | 2 |
+| −24°, scene clear out of four | 0 | 0 | 0 | 1 |
+| Smallest visible gap in a clear scene | 0.17 mm | 0.16 mm | 0.16 mm | 0.15 mm |
+
+At 15° the quarter-turn becomes accessible on both diagonals. That matters for the reach. Across the 36 tilted starts, ten clear the scene. The visible finger still misses by 0.15–0.53 mm. Extrapolating the nearest normal in those ten poses gives closing arms of 13.74–28.01 mm. On the +24° diagonal with reversed swivel, the 15° start gives a small positive arm of 0.10 mm, but the hand crosses the leg. Two other self-intersecting poses have no usable pad witness. No force acts across the measured gaps.
+
+These separate starts show that initial tilt changes which reaches look possible. They cannot establish a continuous under-edge curl. The rigid pocket, fixed phone attitude and restricted arm search remain limitations. The commercial success in real use remains evidence that a failed virtual reach alone cannot reject the physical action.
+
 ## What changes if the finger finds a different spot?
 
 [Separate the first force from the arm pose](../touch.py). Use the same 25 mm commercial-size opening. Grant a round local patch of skin contact, once on the outside as the finger reaches down and once on the inside as it curls back. A tangency must reach the actual tube and avoid the hinge. Exclude positions on the far side of the opening where the opposite tube would contact first. Test 72 starting swivel angles, and sample the contact angle around the tube every quarter degree. There is no imposed turn.

@@ -43,7 +43,7 @@ def field(origin,basis,cfg,fold,yaw,room):
     return geometry
 
 
-def poses(arm,cfg,diagonal,mode,room,yaw,drop,contact):
+def poses(arm,cfg,diagonal,mode,room,yaw,drop,contact,*,initial=0.):
     origin=START-[0.,0.,drop]
     basis=FRONT @ rotation('z',diagonal)
     q=SEED
@@ -54,7 +54,7 @@ def poses(arm,cfg,diagonal,mode,room,yaw,drop,contact):
         # Is the final held pose even available if the ring starts upright?
         phases=[(90.,distance) for distance in (-19.,-10.,0.,10.,19.)]
     elif mode=='touch':
-        phases=[(0.,0.)]
+        phases=[(initial,0.)]
     else:
         phases=[(a,0.) for a in (0.,10.,20.,35.,55.,80.)]
     for fold,distance in phases:
