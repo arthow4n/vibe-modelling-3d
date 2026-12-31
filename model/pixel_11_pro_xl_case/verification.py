@@ -109,7 +109,13 @@ def make_plan(variant):
             questions.append(Question("trial", key, trial, mode="physical"))
         for run in dict.fromkeys(g[1] for g in groups):
             targets = tuple((key,run.__name__) for key,f,_,_ in groups if f == run)
-            runs.append(assertion_check(variant.lower()+"."+run.__name__, targets, run, run.__module__.split(".")[-1]+".py", scope))
+            # V5 returns its checked contact area for the standalone study.
+            check = run
+            if run is slide.foundation:
+                def check():
+                    if type(slide.foundation()) is not float:
+                        raise TypeError("Expected the V5 contact area in mm²")
+            runs.append(assertion_check(variant.lower()+"."+run.__name__, targets, check, run.__module__.split(".")[-1]+".py", scope))
         return Plan(variant, REQ, scope, tuple(runs), questions=tuple(questions))
     pip = variant == "V4C"
     supported_shell = variant != "V4"

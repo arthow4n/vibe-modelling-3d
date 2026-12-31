@@ -131,6 +131,12 @@ Use the shared CLI and `make_plan(variant)` with explicit variant, no fallback.
 Read the JSON outcomes. Exit zero includes completed reports with failed or
 unresolved criteria. A straightforward model can keep local checks.
 
+For a print recommendation, keep renamed successors with their family's
+[recorded obligations and acceptance command](product_verification/acceptance.md).
+Check the matching STEP files and staged catalog. A scoped trial or a
+rejected study can still be shared. [ChatGPT Dot's review](product_verification/acceptance.md#chatgpt-dot-review)
+uses ordinary session checks. Keep iterating without waiting for Dot.
+
 ## Improve shared tools from concrete needs
 
 Fix demonstrated, reusable problems within scope. Prefer simplifying or

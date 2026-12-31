@@ -28,8 +28,9 @@ scope. Read-only review stays read-only.
 
 Use the shared [verification CLI](../../../product_verification/README.md#running-during-iteration)
 for adopted plans. Require explicit variant, declared checks, JSON stdout and
-diagnostics on stderr. Completed reports exit 0 even with failed criteria.
-Command failures exit 1. Retain user intent on focused runs and replacements.
+diagnostics on stderr. Completed diagnostics exit 0 even with failed criteria.
+Command failures and explicit [acceptance denials](../../../product_verification/acceptance.md)
+exit 1. Retain user intent on focused runs and replacements.
 
 Keep builders and [view recipes](../../../cad_inspection/README.md) free of
 implicit publication. Use supplied context for paths. Prevent outputs from

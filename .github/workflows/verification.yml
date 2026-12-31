@@ -1,0 +1,32 @@
+name: Check print claims
+on:
+  pull_request:
+    paths: ['product_verification/**', 'tests/test_product_verification*.py', 'tests/pages.test.mjs', 'model/**', 'docs/**', 'README.md', 'uv.lock', 'pyproject.toml', '.github/workflows/**']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Show changed requirements, behaviours and reference cases
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: git diff --word-diff=plain "$BASE" -- 'model/*/notes/verification_sources.json' 'model/*/verification.py' model/pixel_three/access.mjs docs/objects/three-seating.mjs
+      - name: Check reporting, acceptance, entry points and Arc
+        run: |
+          python3 -m venv "$RUNNER_TEMP/tools"
+          "$RUNNER_TEMP/tools/bin/pip" install uv==0.13.16
+          export PATH="$RUNNER_TEMP/tools/bin:$PATH"
+          uv run --locked pytest -q tests/test_product_verification{,_cli,_entrypoints,_acceptance,_pixel}.py
+          node model/pixel_three/access.mjs glide
+      - name: Exercise the catalog and build the Pages copy without deploying
+        run: |
+          node --test tests/pages.test.mjs tests/pixel-arc.test.mjs
+          node docs/build-index.mjs --check
+          node docs/build-index.mjs

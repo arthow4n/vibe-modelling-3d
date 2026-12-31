@@ -223,3 +223,33 @@ def test_malformed_report_remains_a_command_failure(capsys):
     result,stderr=read(capsys)
     assert result['exit_reason']=='execution_error' and result['report'] is None
     assert result['error']['type']=='KeyError' and 'Traceback' in stderr
+
+
+def test_empty_plan_cannot_complete_vacuously(capsys):
+    assert cli(lambda v: Plan(v, (), SCOPE), ('candidate',), argv=ARGS) == 0
+    assert read(capsys)[0]['exit_reason'] == 'unresolved_evidence'
+
+
+def test_factory_cannot_silently_substitute_a_variant(capsys):
+    from dataclasses import replace
+    assert cli(lambda v: replace(plan(), variant='other'), ('candidate',), argv=ARGS) == 1
+    result, _ = read(capsys)
+    assert result['report'] is None and 'other' in result['error']['message']
+
+
+@pytest.mark.parametrize('value', [False, True, 0, 'PASS', object(), (None, False), {'status': 'failed'}])
+def test_predicate_is_not_an_assertion_group(value, capsys):
+    from product_verification import assertion_check
+    check = assertion_check('accidental', TARGET, lambda: value, 'fixture.py', SCOPE)
+    candidate = Plan('candidate', (REQ,), SCOPE, (check,), questions=QUESTIONS)
+    assert cli(lambda _: candidate, ('candidate',), argv=ARGS) == 1
+    result, _ = read(capsys)
+    assert result['report'] is None and result['exit_reason'] == 'execution_error'
+    assert 'accidental' in result['error']['message']
+
+
+@pytest.mark.parametrize('value', [None, {}, [{'status': 'passed'}], (None, None), (3.4, 0.6)])
+def test_legacy_measurements_remain_valid_assertion_groups(value):
+    from product_verification import assertion_check
+    check = assertion_check('group', TARGET, lambda: value, 'fixture.py', SCOPE)
+    assert check.run()[0].status == Status.PASS

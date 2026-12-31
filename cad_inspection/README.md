@@ -433,9 +433,11 @@ before using colour to explain the joint.
    For a replacement, retire stale entries and images together. Preserve
    valuable comparisons and give archived links an immutable commit.
 4. Stage the files, then run `node docs/build-index.mjs --check`. The Pages
-   job runs `node docs/build-index.mjs` with a sparse checkout of `docs`
-   and root files. It checks tracked paths via Git. Try this in a disposable
-   copy before publishing. Do not edit the generated lists in HTML.
+   job runs `node docs/build-index.mjs` with a sparse checkout of `docs`,
+   `product_verification` and root files. It checks tracked paths via Git
+   and [print recommendations](../product_verification/acceptance.md)
+   against staged evidence. Try this in a disposable copy before publishing.
+   Do not edit the generated lists in HTML.
    When changing the builder or portable template, run
    `node --test tests/pages.test.mjs` for the title, view and thumbnail checks.
    Verify the current plate, cleanup steps and linked print files still
