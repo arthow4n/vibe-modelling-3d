@@ -1,6 +1,6 @@
 // A passive test article. Only the probe received a command in the simulation.
 // The film and manual view read identical stored samples, including contact loss.
-import {stock, oval, unit, cross, unpack} from './solids.mjs'
+import {stock, oval, unit, cross, dot, subtract, unpack} from './solids.mjs'
 import {action} from './use-sequence.mjs'
 import {standalone} from './use-video.mjs'
 
@@ -55,6 +55,35 @@ function hoop({radius:R,tube:r},sectors){
   return {points,faces}
 }
 
+// A soft contact can stop carrying force while the two surfaces still
+// overlap. Measure the signed gap independently from the recorded pose.
+// The closest points on two finite segments lie either on a boundary of
+// [0,1]² or at the common perpendicular of the two infinite lines.
+function probeGap(tip,{trial,stem},g,ring){
+  const clamp=x=>Math.max(0,Math.min(1,x))
+  const a=dot(stem,stem)
+  let start=ring([0,0,0]),best=Infinity
+  for(let i=1;i<=trial.facets;i++){
+    const theta=i*2*Math.PI/trial.facets
+    const end=ring([g.radius*Math.sin(theta),g.radius*(Math.cos(theta)-1),0])
+    const v=subtract(end,start),w=subtract(tip,start)
+    const b=dot(stem,v),c=dot(v,v),d=dot(stem,w),e=dot(v,w),det=a*c-b*b
+    function check(s,t){
+      best=Math.min(best,Math.hypot(...w.map((x,j)=>x+s*stem[j]-t*v[j])))
+    }
+    check(0,clamp(e/c))
+    check(1,clamp((e+b)/c))
+    check(clamp(-d/a),0)
+    check(clamp((b-d)/a),1)
+    if(det>1e-12*a*c){
+      const s=(b*e-c*d)/det,t=(a*e-b*d)/det
+      if(s>0&&s<1&&t>0&&t<1)check(s,t)
+    }
+    start=end
+  }
+  return best-trial.radius-g.tube
+}
+
 export function nearest(frames,ms){
   let k=0
   frames.forEach(([t],i)=>{if(Math.abs(ms-t)<Math.abs(ms-frames[k][0]))k=i})
@@ -70,10 +99,11 @@ export function events({frames,result,trial}){
     if(result.first_loss_s){
       list.push(['Lost',tick(result.first_loss_s*1000)])
       const spans=result.interruptions
-      if(spans[0].resumed_ms!=null)list.push(['Recontact',tick(spans[0].resumed_ms)])
+      if(spans[0].resumed_ms!=null)list.push(['Force back',tick(spans[0].resumed_ms)])
+      if(trial.diagonal)list.push(['Gap',tick(1660)],['Downforce',tick(1683.6)])
       if(spans[0].lost_ms<1850&&spans.at(-1).lost_ms>1850)list.push(['1.85 s',tick(1850)])
       if(spans.length>1){
-        list.push(['Last slip',tick(spans.at(-1).lost_ms)])
+        list.push(['Last loss',tick(spans.at(-1).lost_ms)])
         if(spans.at(-1).resumed_ms!=null)list.push(['Last catch',tick(spans.at(-1).resumed_ms)])
       }
     }
@@ -136,7 +166,7 @@ function walkthrough(trials){
       step('slip','Lose the load',[
         [1585,4,'New trial. Begin at 15° with friction set to 0.4. The entire block clears.'],
         [1799,2.8,'The first break in contact is at 1.799 s. The block is still moving up.',true],
-        [1850,3.8,'The solver alternates rapidly between contact and no contact. At 1.850 s the hoop gives 6.83 N upward.',true],
+        [1850,3.8,'The force falls to zero and returns repeatedly. At 1.850 s the hoop gives 6.83 N upward.',true],
         [1918,3.3,'The last contact breaks at 1.918 s. The guide and probe both carry zero load.'],
         [1981,2.8,'Stop the calculation after a 20 mm fall from the peak.']
       ]),
@@ -144,7 +174,9 @@ function walkthrough(trials){
         [2700,4.5,'At 0.5 the block stays up briefly. Neither coefficient was measured on the real grip.']
       ]),
       step('diagonal','Approach diagonally',[
-        [1643.6,4.2,'New 15° start. A diagonal pull breaks contact just after guide exit.'],
+        [1643.6,4.2,'New 15° start. On a diagonal pull the force goes to zero. The solver still has 0.034 mm of overlap.'],
+        [1660,3.2,'At 1.660 s there is now a 4.24 mm gap between the probe and hoop.',true],
+        [1683.6,3.2,'The probe hits the hoop again, pushing 3.07 N downward. It cannot support the block at this instant.',true],
         [2700,3.8,'This run catches again. Other numerical settings drop the block. The diagonal remains unresolved.']
       ]),
       action('bank','Try the solid fill',{page:'bank',size:1,base:-15,above:1},0,[
@@ -219,7 +251,7 @@ export function fixture(data){
           Math.abs(torque)<1e-6?'Contact':torque>0?'Opening push':'Closing push'
         pins.push({point:upright(contact),text,color:(transfer?reading[13]:torque)>0?'#006050':'#a13645'})
       }else if(trial?.result.first&&trial.trial.control==='draw'&&reading[0]+1e-6>=1000*trial.result.first.time_s){
-        // No real contact point exists now. Point at the probe itself.
+        // No compression-weighted centre is defined. Point at the probe.
         const lost=reading[0]+1e-6>=1000*(trial.result.first_loss_s??Infinity)
         pins.push({point:upright(tip),text:lost?'Lost · 0.00 N':'Hoop 0.00 N',color:'#a13645'})
       }else if(!detail){
@@ -236,6 +268,11 @@ export function fixture(data){
     }
     let eye=detail?[1,.47,.33]:[.86,1.52,.68]
     let target=upright(local(detail?[0,g.centre,12]:[0,-3,3])),span=detail?68:218
+    // Sight down the stem so it cannot hide the gap on the diagonal draw.
+    if(detail&&page==='diagonal'){
+      eye=upright(trial.stem)
+      span=54
+    }
     if(seat){
       const flat=page==='bank',test=witness[page]
       const [width,length]=flat?gauges[state.size??1]:[test.width,test.length]
@@ -279,7 +316,8 @@ export function fixture(data){
       target=detail?[y,0,10+lift/2]:[0,0,6+lift/2]
       span=detail?Math.max(length+20,95):198
     }
-    return {parts,pins,eye,focus:{target,span,aspect:1},reading,value,tilt,yaw,
+    const gap=trial?probeGap(tip,trial,g,ring):null
+    return {parts,pins,eye,focus:{target,span,aspect:1},reading,value,tilt,yaw,gap,
       alt:'Pixel pickup fixture · '+page+' · '+value}
   }
   return {id:'pixel-pickup',pose,guide:walkthrough(trials),data,gauges}

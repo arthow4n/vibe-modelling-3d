@@ -95,15 +95,33 @@ Across all 48 trials the largest difference between measured article momentum ch
 | [15°, friction 0.50](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#catch) | +2.266 / +0.461 | +0.197° | 210.45 mm | Brief suspension with only friction changed from 0.40. |
 | [15°, reversed](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#reverse) | −0.035 / +0.963 | +0.872° | <0.001 mm | Opens and pulls out. |
 | [15°, quarter turn](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#across) | −1.216 / +1.329 | +1.254° | 127.56 mm | Swivel moves from 90° to over 197°. Contact breaks at 1.5236 s in the guides. |
-| [15°, approach +15°](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#diagonal) | +1.955 / +0.464 | +0.225° | 210.63 mm | Contact lost for 108 ms in total. Mirroring the approach gives the same loss. |
+| [15°, approach +15°](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#diagonal) | +1.955 / +0.464 | +0.225° | 210.63 mm | Hoop force drops out for 108 ms in total. Mirroring the approach gives the same loss. |
 
 | 10° start, 1.750 s | 15° start, 1.799 s | Same 15° run, 1.981 s |
 | --- | --- | --- |
 | [![Ring supplies 2.93 N at this instant](../../../docs/images/pickup/carry.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#carry) | [![Ring contact lost](../../../docs/images/pickup/slip.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#slip) | [![The block falls away from the rising probe](../../../docs/images/pickup/drop.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#slip&at=344) |
 
-In the middle picture the probe still projects across the opening. The hoop carries zero at the first loss. The very next solver step at 1.7992 s shows 3.11 N upward. At 1.850 s the hoop supplies 6.83 N upward. During this brief recovery the solver switches rapidly between load and no load. The final zero interval lasts 63.0 ms from 1.918 s through the end of the run. The block falls 20 mm from its peak. Follow **Clear**, **Lost**, **Recontact**, **Last slip** and **End** to distinguish those events. When contact is lost the leader points at the probe itself.
+In the middle picture the probe still projects across the opening. The hoop carries zero at the first loss. The very next solver step at 1.7992 s shows 3.11 N upward. At 1.850 s the hoop supplies 6.83 N upward. During this brief recovery the solver switches rapidly between load and no load. The final zero interval lasts 63.0 ms from 1.918 s through the end of the run. The block falls 20 mm from its peak. Follow **Clear**, **Lost**, **Force back**, **Last loss** and **End** to distinguish those events. When hoop force vanishes the leader points at the probe itself.
 
 The base run has 74 zero intervals totalling 116.4 ms after the first millimetre of travel. Many last just one 0.20 ms step. Halving the time step gives 130 intervals totalling 115.8 ms and the last interruption lasts 62.5 ms. **The count and tiny pulses are numerical observations.** They cannot establish real repeated catches. The loss of the load persists. The 90° turn also shows brief reloads before a final 69.0 ms of separation inside the guides. The diagonal has four interruptions in its base run and can recover. Its outcome is sensitive to numerical settings.
+
+### Is there an actual gap?
+
+The red bands measure absence of **compressive force** on the hoop. A soft contact can stop carrying force while the two surfaces still overlap slightly. The [viewer](../../../docs/objects/pixel-pickup.mjs) also checks the geometry at each displayed sample. Minimise the distance from the finite probe centreline to each of the 32 finite hoop segments. Test the common perpendicular when it meets both segments and the four endpoint projections clamped to the opposite segment. Subtract the sum of the two radii. No force value or contact location enters the gap calculation.
+
+Of the 2,921 displayed poses, all 1,471 with a compressive reading have touching or overlapping surfaces within 0.00001 mm. Seven unloaded poses still show overlap. In the 15° straight draw the gap is just 0.00168 mm at the first loss and 0.01124 mm at the final loss. Both are smaller than the polygon approximation error. By the end it is **16.79 mm**.
+
+Try the [diagonal pull](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#diagonal&detail=1). Look along the blue shaft. Its rounded end crosses the middle of the opening before striking the opposite side.
+
+| Lost · 1.6436 s | Gap · 1.6600 s | Downforce · 1.6836 s |
+| --- | --- | --- |
+| [![The load disappears near the top of the hoop](../../../docs/images/pickup/diagonal.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#diagonal&detail=1) | [![Clear space around the probe](../../../docs/images/pickup/gap.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#diagonal&at=171&detail=1) | [![The probe pushes down near the hinge](../../../docs/images/pickup/impact.webp)](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#diagonal&at=174&detail=1) |
+| 0.034 mm solver overlap | 4.238 mm clear | 0.028 mm solver overlap |
+| 0 N upward | 0 N upward | **−3.07 N** upward |
+
+At the last sample the probe has reached the hoop again, but pushes down. Neither the backing nor the guides carry any load then. Keep a positive support reading, loss of force and physical separation distinct. The numerical overlaps give no allowance for printed parts.
+
+### What carried the weight on the 10° withdrawal?
 
 **The 10° trace is a useful near miss.** The first ring contact at 0.6164 s carries 0.738 N of compression. The normal alone gives a closing moment. Total opening impulse over 15 ms is +0.00421 N·mm·s. The probe does 0.423 mJ of positive opening work over the full trace. The maximum fold before exit is 19.53°. There is no evidence that a real middle finger can pass through that moving space.
 
@@ -113,10 +131,10 @@ After exit the guide reaction is zero, while direct probe contact on the back re
 
 ### How fragile is it?
 
-- Move the 10° aim 3 mm to either side. Both starts give a closing moment and lose contact after exit even though the block ends high. The 18 mm probe rises just 5.97 mm, loses contact and leaves the block supported. The 15 mm probe ends high despite a closing first impulse. Final height alone would misclassify these starts.
+- Move the 10° aim 3 mm to either side. Both starts give a closing moment and lose hoop force after exit even though the block ends high. The 18 mm probe raises the block just 5.97 mm, loses hoop force and leaves it on the stop. The 15 mm probe ends high despite a closing first impulse. Final height alone would misclassify these starts.
 - Increasing guide friction from 0.10 to 0.30 makes the 10° block fall after exit. The probe resultant reaches 13.37 N across multiple contacts. Peak single-patch force is 6.75 N. Identifying a numerical patch with a human contact would require more evidence.
 - [Return](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#return) puts the load back on the stop and disengages the probe. A 12.82 N single contact exceeds the 12 N comparison limit. Peak solver overlap is 0.280 mm. The controlled return remains unresolved.
 - Base settings are 0.20 ms, 32 capsule segments around the tube and 1.5 ms contact time. Repeat flat, 10°, both 15° frictions, reversed and diagonal with 0.10 ms, 64 segments or 0.9 ms contact time separately, then all three together. The original centreline chord error is at most 0.0713 mm. First-step force magnitudes vary, so report the integrated impulse too. All five settings leave flat and reversed lift below 0.001 mm. All five lose the forward 15° load at 0.40 and retain it briefly at 0.50. At 10° all five show temporary suspension.
-- The +15° diagonal changes outcome. Two settings recontact and three fall. All five lose contact for a cumulative 108–212 ms, with 0.137–0.258 mm peak overlap. One stiff-contact run reaches 14.06 N on one patch. The reversed test also reaches 0.104–0.263 mm overlap. These are substantial numerical effects, never allowances for interpenetrating printed parts.
+- The +15° diagonal changes outcome. Two settings recontact and three fall. All five lose hoop force for a cumulative 108–212 ms, with 0.137–0.258 mm peak overlap. One stiff-contact run reaches 14.06 N on one patch. The reversed test also reaches 0.104–0.263 mm overlap. These are substantial numerical effects, never allowances for interpenetrating printed parts.
 
 The bar-and-ball tests use favourable access, an ideal hinge and assumed resistance. The [bench protocol](bench.md) checks those assumptions on a working article. Neither the old rejected hand model nor a successful fixture pose can answer the outstanding human questions.

@@ -26,7 +26,7 @@ function transform(f,[i,j,k]){
 }
 
 test('every draw event, free joint and contact belongs to the saved trace',()=>{
-  let count=0
+  let count=0,loaded=0,overlapWithoutForce=0
   for(const [page,t] of Object.entries(data.trials)){
     const stops=events(t)
     assert.equal(stops.at(-1)[1],t.frames.length-1)
@@ -43,16 +43,38 @@ test('every draw event, free joint and contact belongs to the saved trace',()=>{
       const shift=r*(1-Math.cos(b))
       near(centre(part(scene,'ring')),transform(f,[-shift*Math.sin(a),cy+shift*Math.cos(a),pivot+r*Math.sin(b)]))
       assert.equal(scene.parts.some(p=>p.key==='contact'),f[19]!==null)
+      assert.ok(Number.isFinite(scene.gap))
       if(f[19]){
+        assert.ok(scene.gap<=1e-5 && scene.gap>=-t.result.max_depth_mm-1e-5)
+        loaded++
         const [u,v,w]=f[19]
         near(centre(part(scene,'contact')),[u,w+.0005,-v])
-      }
+      }else if(scene.gap< -1e-5)overlapWithoutForce++
       count++
     }
   }
   const final=data.trials.slip.frames.length-1
   assert.ok(readFileSync('README.md','utf8').includes('images/pickup/drop.webp#slip&at='+final+')'))
   assert.equal(count,2921)
+  assert.equal(loaded,1471)
+  assert.equal(overlapWithoutForce,7)
+})
+
+test('zero compression, separation and downward recontact are different events',()=>{
+  const pose=(page,label)=>{
+    const at=new Map(events(data.trials[page])).get(label)
+    return model.pose({page,at})
+  }
+  // Independent segment distance checks on the recorded rigid transforms.
+  near(['Lost','Last loss','End'].map(k=>pose('slip',k).gap),[.001678,.011244,16.789913])
+  const lost=pose('diagonal','Lost'),away=pose('diagonal','Gap'),hit=pose('diagonal','Downforce')
+  near([lost.gap,away.gap,hit.gap],[-.034089,4.238310,-.02803])
+  assert.equal(lost.reading[17],0)
+  assert.equal(away.reading[17],0)
+  assert.ok(hit.reading[17]>0 && hit.reading[13]<-3)
+  assert.ok(hit.pins.some(pin=>pin.text==='Hoop -3.07 N'))
+  assert.ok(readFileSync('model/pixel_pickup/notes/mechanics.md','utf8').includes(
+    '#diagonal&at='+new Map(events(data.trials.diagonal)).get('Gap')+'&detail=1)'))
 })
 
 test('all full gauges, offsets and ridge reversals preserve the rigid footprint',()=>{

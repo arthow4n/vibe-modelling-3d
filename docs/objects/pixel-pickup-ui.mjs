@@ -76,21 +76,21 @@ const findings={
   across:'A quarter turn redirects the pull. Ring contact breaks before the block clears the guides. The calculation stops on a 20 mm fall.',
   slip:'At 15° and friction 0.4 the first loss is at 1.799 s, after the last corner clears. Contact comes and goes until 1.918 s. The block falls.',
   catch:'Change only friction to 0.5. The block stays on the probe for this short run. Neither friction value is measured on the working grip.',
-  diagonal:'At a 15° diagonal the probe loses the hoop for 108 ms in total. Some numerical settings recover the load, others drop it. Inconclusive.',
+  diagonal:'At a 15° diagonal hoop force vanishes for 108 ms in total. The close view looks along the probe. Try Lost, Gap and Downforce. Some numerical settings recover the load, others drop it. Inconclusive.',
   return:'The probe reverses after 2.7 s. The stop takes the load again, but a 12.82 N contact and 0.28 mm overlap make the return inconclusive.',
   lever:'Press under a rim already 35° up. The measured normal lever arm is 24.249 mm. Geometry predicts 24.247 mm. This isolates opening direction.',
   hang:'The probe starts inside a raised hoop. With the block free, the final 0.4 s averages 2.94306 N against 2.943 N of weight. Entry was bypassed.',
   miss:'The probe starts 35 mm to one side. There is no contact and the block falls 1,225.76 mm in the simulated free space.'
 }
 
-function trace(item,f){
+function trace(item,{reading:f,gap}){
   const {frames,trial,result:r}=item
   const indices=[15,14,13],values=frames.flatMap(p=>indices.map(i=>p[i]))
   const max=Math.max(4,Math.ceil(Math.max(...values))),min=Math.min(0,Math.floor(Math.min(...values)))
   const x=t=>29+344*t/frames.at(-1)[0],y=v=>18+66*(max-v)/(max-min)
   const target=model.data.controls.load_N
   ruler([['Block lift',signed(-f[2],1)+' mm'],['Probe moment',signed(f[16])+' N·mm',f[16]<-.005],
-    ['Hoop lift force',signed(f[13])+' N']])
+    ['Hoop lift force',signed(f[13])+' N',f[13]<-.005]])
   let chart=line(29,y(0),373,y(0),'#adc1c3')+line(29,y(target),373,y(target),'#607778',1,dashed)
   chart+=label(23,22,max,'end')+label(23,88,min,'end')+label(0,52,'N')
   for(const pause of r.interruptions??[]){
@@ -116,12 +116,14 @@ function trace(item,f){
   diagram.innerHTML=chart
   diagram.setAttribute('aria-label','Upward force through the hoop, backing and guides over time. Dashed line at 2.943 newtons.'+
     (r.free_at_s?' Clear of guides at '+r.free_at_s+' seconds.':'')+
-    (r.first_loss_s?' Lost ring contact at '+r.first_loss_s+' seconds.':''))
+    (r.first_loss_s?' Lost hoop force at '+r.first_loss_s+' seconds.':''))
   $('cue').textContent=findings[state.page]
-  const clearance=trial.control==='draw'?(f[18]>0?fixed(f[18],1)+' mm clear. ':fixed(-f[18],1)+' mm to clear. '):''
-  $('chartReading').textContent=clearance+'Upward force on the back '+signed(f[14])+' N, guides '+signed(f[15])+
+  const clearance=trial.control==='draw'?(f[18]>0?fixed(f[18],1)+' mm clear of guides. ':fixed(-f[18],1)+' mm to clear guides. '):''
+  const distance=gap<-.0005?'Probe and hoop overlap by '+fixed(-gap,3)+' mm in the solver. ':
+    gap>.0005?'Probe to hoop gap '+fixed(gap,3)+' mm. ':'Probe and hoop within 0.0005 mm of touch. '
+  $('chartReading').textContent=distance+clearance+'Upward force on the back '+signed(f[14])+' N, guides '+signed(f[15])+
     ' N. Normal moment '+signed(f[20])+' N·mm. Positive opens. '+
-    (r.interruptions?.length?'Red bands show '+fixed(r.loss_after_1mm_ms,1)+' ms total without hoop contact during withdrawal. ':'')+
+    (r.interruptions?.length?'Red bands show '+fixed(r.loss_after_1mm_ms,1)+' ms total without hoop force during withdrawal. ':'')+
     'Tap the chart to move.'
   const collision=item.overlay?.first_ms
   $('limits').textContent=(trial.control==='draw'?
@@ -227,7 +229,7 @@ function configure(page){
       reverse:.8,across:r.first_loss_s,diagonal:r.first_loss_s,return:4.03,
       lever:r.first?.time_s,hang:.95,miss:.12}[page]
     options.at=nearest(frames,time*1000)
-    options.detail=+['flat','slight','lever','reverse'].includes(page)
+    options.detail=+['flat','slight','lever','reverse','diagonal'].includes(page)
     max=frames.length-1
     step=1
     ticks=events(sample)
@@ -293,7 +295,7 @@ function paint(params,keep=false){
   if(sample||map)legend([['Probe','#4788be'],['Hoop','#e39630'],['Hinge marks','#773944'],
     ...(sample&&sample.trial.control==='draw'?[['Guides','#a6b8b2']]:[])])
   else legend([['Test surface','#6a9c92'],['Gauge','#967bb4'],['Hoop','#e39630'],...(bank?[]:[['Load',red]])])
-  if(sample)trace(sample,scene.reading)
+  if(sample)trace(sample,scene)
   else if(map)mapDiagram(scene)
   else if(bank)gaugeDiagram(scene)
   else ridgeDiagram(scene)
