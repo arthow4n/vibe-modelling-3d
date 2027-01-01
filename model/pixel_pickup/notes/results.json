@@ -1,0 +1,4492 @@
+{
+  "inputs": {
+    "model/pixel_pickup/contact.py": "32ea79098d64e77c1dec457fe1d010da6e09946dc538a5a35b661ae22223f9c9",
+    "model/pixel_pickup/motion.py": "dd669ca59b7dcb09a9fa9a27b7089c42fd80f986138d1bd02f4e53026243b0cb",
+    "model/pixel_pickup/rig.py": "e17d9278d2e76185d903f13f40d01f2403d1c2510d0bc1e451e86ab2480a7359",
+    "model/pixel_pickup/screens.py": "71410fe3f476e757c017c217c6adbb859b9f1ef1d809981517d5eda0d726f438",
+    "model/pixel_pickup/study.py": "275522aa1a5f3b536b6603cc12d84bf89a96c91e2fca5921d168bd565ed9aa0f",
+    "model/pixel_pickup/support.py": "7130ac4fb40a26070eab048e20ff3ea59802bd4fc4f973a164ba6c9e635c209b",
+    "model/pixel_bridge/seating.py": "4a64ced20c8fc09adf77f5c628c76cf572f70b9267dd94cfd9834ca4db1d71ab",
+    "model/pixel_bridge/contract.py": "51bcd212c1190a787a3a059340ffdd83899bb1248b3b758589d0e11ae04d0907",
+    "model/pixel_bridge/notes/verification_sources.json": "f302506b0a1ac6cd20d6bab72b4589e00a673fefa76307191552a3a351c2b049",
+    "uv.lock": "decadf8943fd324455151518a1b14eef612e6df01d3faf4d57b5b7d754de1ec8"
+  },
+  "mujoco": "3.15.0",
+  "controls": {
+    "lever_expected_mm": 24.246901,
+    "lever_measured_mm": 24.249435,
+    "load_N": 2.943,
+    "fall_mm": 1225.7595,
+    "worst_momentum_error_Ns": 7.4712395e-06
+  },
+  "trials": {
+    "lever": {
+      "trial": {
+        "tilt": 35,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.0,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "lever",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": -0.0,
+        "final_mm": -0.00022771632,
+        "com_peak_mm": 0.0,
+        "com_final_mm": -0.010045928,
+        "angle_deg": [
+          35.0,
+          43.980307
+        ],
+        "yaw_deg": [
+          -1.5417666e-15,
+          2.0719422e-19
+        ],
+        "peak_N": 0.11408476,
+        "patch_peak_N": 0.057132081,
+        "max_depth_mm": 0.036283833,
+        "momentum_error_Ns": 6.390758e-08,
+        "duration_s": 0.3,
+        "first": {
+          "time_s": 0.0466,
+          "angle_deg": 35.017795,
+          "torque_Nmm": 2.7708247,
+          "normal_Nmm": 2.7708413,
+          "compression_N": 0.11426416,
+          "point_mm": [
+            -5.3373141e-16,
+            -47.212297,
+            17.865714
+          ]
+        },
+        "hold": null,
+        "opening_work_mJ": 0.026278278,
+        "closing_work_mJ": 0.0,
+        "guide_max_angle_deg": 43.980307,
+        "initial_change_deg": 2.5970582,
+        "first_15ms_Nmm_s": 0.0048309135
+      }
+    },
+    "hang": {
+      "trial": {
+        "tilt": 0,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "hang",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": -0.0,
+        "final_mm": -2.0823961,
+        "com_peak_mm": 0.0,
+        "com_final_mm": -2.0823962,
+        "angle_deg": [
+          17.225719,
+          17.22572
+        ],
+        "yaw_deg": [
+          -7.6808271e-17,
+          7.4338768e-15
+        ],
+        "peak_N": 4.5630567,
+        "patch_peak_N": 2.2900039,
+        "max_depth_mm": 0.043578224,
+        "momentum_error_Ns": 6.794706e-17,
+        "duration_s": 1.0,
+        "first": {
+          "time_s": 0.0,
+          "angle_deg": 17.225719,
+          "torque_Nmm": 1.7645607e-15,
+          "normal_Nmm": 3.8087006e-15,
+          "compression_N": 0.43603286,
+          "point_mm": [
+            4.9730297e-16,
+            -50.161798,
+            -3.7546812
+          ]
+        },
+        "hold": {
+          "clearance_mm": null,
+          "ring_up_N": 2.9430561,
+          "backing_up_N": 0.0,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.9566107,
+          "travel_mm": 0.0012489643,
+          "angle_range_deg": 1.6984691e-07
+        },
+        "opening_work_mJ": 8.0333968e-12,
+        "closing_work_mJ": 2.6028353e-13,
+        "initial_change_deg": 1.4141545e-06,
+        "first_15ms_Nmm_s": 2.0014925e-07
+      }
+    },
+    "miss": {
+      "trial": {
+        "tilt": 0,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "miss",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": -0.0,
+        "final_mm": -1225.7595,
+        "com_peak_mm": 0.0,
+        "com_final_mm": -1225.7595,
+        "angle_deg": [
+          17.225719,
+          17.225719
+        ],
+        "yaw_deg": [
+          0.0,
+          0.0
+        ],
+        "peak_N": 0.0,
+        "patch_peak_N": 0.0,
+        "max_depth_mm": 0.0,
+        "momentum_error_Ns": 3.8746784e-14,
+        "duration_s": 0.5,
+        "first": null,
+        "hold": {
+          "clearance_mm": null,
+          "ring_up_N": 0.0,
+          "backing_up_N": 0.0,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 0.0,
+          "travel_mm": 1176.6114,
+          "angle_range_deg": 3.1932856e-10
+        }
+      }
+    },
+    "flat": {
+      "trial": {
+        "tilt": 0,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 0.00039881055,
+        "final_mm": -0.00022492234,
+        "com_peak_mm": 9.5933281e-05,
+        "com_final_mm": -0.00022115566,
+        "angle_deg": [
+          -0.042843803,
+          1.3630968e-05
+        ],
+        "yaw_deg": [
+          -1.2927148e-08,
+          6.541625e-09
+        ],
+        "peak_N": 1.883166,
+        "patch_peak_N": 0.94310122,
+        "max_depth_mm": 0.0082501849,
+        "momentum_error_Ns": 7.0644816e-09,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6612,
+          "angle_deg": 1.7424329e-06,
+          "torque_Nmm": -3.9461159,
+          "normal_Nmm": -7.0034151,
+          "compression_N": 0.37297852,
+          "point_mm": [
+            -5.3777199e-15,
+            -50.76707,
+            4.6613169
+          ]
+        },
+        "hold": {
+          "clearance_mm": -139.35023,
+          "ring_up_N": 0.0,
+          "backing_up_N": 0.0,
+          "guide_peak_N": 2.943,
+          "minimum_contact_N": 0.0,
+          "travel_mm": 3.5270072e-14,
+          "angle_range_deg": 2.902052e-07
+        },
+        "opening_work_mJ": 0.0,
+        "closing_work_mJ": 0.23455183,
+        "guide_max_angle_deg": 1.3630968e-05,
+        "initial_change_deg": -0.020013589,
+        "first_15ms_Nmm_s": -0.10476518,
+        "free_at_s": null
+      },
+      "overlay": {
+        "min_sample_mm": -0.30046631,
+        "at_ms": 1100.0,
+        "station": 0,
+        "first_ms": 760.0
+      }
+    },
+    "slight": {
+      "trial": {
+        "tilt": 5,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 0.00054712325,
+        "final_mm": -0.00022492234,
+        "com_peak_mm": 0.00055324755,
+        "com_final_mm": 0.0001543008,
+        "angle_deg": [
+          -0.042843113,
+          5.0484672
+        ],
+        "yaw_deg": [
+          -2.1905475e-08,
+          1.014309e-08
+        ],
+        "peak_N": 2.4647588,
+        "patch_peak_N": 1.2381236,
+        "max_depth_mm": 0.015594635,
+        "momentum_error_Ns": 5.3714738e-07,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6304,
+          "angle_deg": 5.0367534,
+          "torque_Nmm": 0.4734268,
+          "normal_Nmm": -9.6406544,
+          "compression_N": 0.98889376,
+          "point_mm": [
+            1.4801114e-15,
+            -50.185,
+            6.3585228
+          ]
+        },
+        "hold": {
+          "clearance_mm": -139.35023,
+          "ring_up_N": 0.0,
+          "backing_up_N": 0.0,
+          "guide_peak_N": 2.943,
+          "minimum_contact_N": 0.0,
+          "travel_mm": 4.8294105e-14,
+          "angle_range_deg": 3.0084728e-07
+        },
+        "opening_work_mJ": 5.5682618e-05,
+        "closing_work_mJ": 0.28071769,
+        "guide_max_angle_deg": 5.0484672,
+        "initial_change_deg": -0.14234539,
+        "first_15ms_Nmm_s": -0.0017523814,
+        "free_at_s": null
+      },
+      "overlay": {
+        "min_sample_mm": -0.30290092,
+        "at_ms": 1100.0,
+        "station": 0,
+        "first_ms": 760.0
+      }
+    },
+    "carry": {
+      "trial": {
+        "tilt": 10,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 211.23973,
+        "final_mm": 210.35513,
+        "com_peak_mm": 208.87097,
+        "com_final_mm": 208.16284,
+        "angle_deg": [
+          8.2841358,
+          38.840354
+        ],
+        "yaw_deg": [
+          -2.9807416e-08,
+          4.8057426e-08
+        ],
+        "peak_N": 6.1513694,
+        "patch_peak_N": 3.1466385,
+        "max_depth_mm": 0.060594327,
+        "momentum_error_Ns": 2.3477697e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6164,
+          "angle_deg": 10.071592,
+          "torque_Nmm": 0.57832209,
+          "normal_Nmm": -2.2868911,
+          "compression_N": 0.73797563,
+          "point_mm": [
+            7.713075e-16,
+            -49.775049,
+            8.2011
+          ]
+        },
+        "hold": {
+          "clearance_mm": 68.199121,
+          "ring_up_N": 2.9257477,
+          "backing_up_N": 0.011429037,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.7970299,
+          "travel_mm": 3.3217002,
+          "angle_range_deg": 27.64635
+        },
+        "opening_work_mJ": 0.42270931,
+        "closing_work_mJ": 0.31555683,
+        "guide_max_angle_deg": 19.532951,
+        "initial_change_deg": 0.3324844,
+        "first_15ms_Nmm_s": 0.0042062096,
+        "free_at_s": 1.582,
+        "loss_after_1mm_ms": 0.0,
+        "first_loss_s": null,
+        "backing_peak_N": 2.9580036,
+        "withdrawal": {
+          "duration_s": 0.903,
+          "mean_ring_N": 3.2008917,
+          "mean_backing_N": -0.0052497882,
+          "mean_guide_N": -0.20877596,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.043866004,
+          "gravity_gain_mJ": 407.60318
+        },
+        "after_exit": {
+          "min_clear_mm": 0.035011238,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 1.8948245,
+          "min_normal_N": 1.9778704
+        }
+      },
+      "overlay": {
+        "min_sample_mm": 5.8652955,
+        "at_ms": 1582.0,
+        "station": 0,
+        "first_ms": null
+      }
+    },
+    "slip": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 185.97714,
+        "final_mm": 165.93376,
+        "com_peak_mm": 183.62795,
+        "com_final_mm": 163.12891,
+        "angle_deg": [
+          13.814887,
+          57.294721
+        ],
+        "yaw_deg": [
+          -4.2545337,
+          0.069922133
+        ],
+        "peak_N": 7.9059824,
+        "patch_peak_N": 6.4562917,
+        "max_depth_mm": 0.084771303,
+        "momentum_error_Ns": 2.2505611e-06,
+        "duration_s": 1.981,
+        "first": {
+          "time_s": 0.6162,
+          "angle_deg": 15.106664,
+          "torque_Nmm": 0.46110735,
+          "normal_Nmm": 2.26563,
+          "compression_N": 0.80802692,
+          "point_mm": [
+            -1.5430581e-15,
+            -49.352991,
+            10.088075
+          ]
+        },
+        "hold": null,
+        "opening_work_mJ": 0.51419894,
+        "closing_work_mJ": 0.10215992,
+        "guide_max_angle_deg": 24.494884,
+        "initial_change_deg": 0.19693126,
+        "first_15ms_Nmm_s": 0.0037118571,
+        "free_at_s": 1.5852,
+        "loss_after_1mm_ms": 116.4,
+        "first_loss_s": 1.799,
+        "backing_peak_N": 5.8338114,
+        "withdrawal": {
+          "duration_s": 0.906,
+          "mean_ring_N": 3.3487651,
+          "mean_backing_N": -0.0046618541,
+          "mean_guide_N": -0.33226457,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.068838664,
+          "gravity_gain_mJ": 408.16286
+        },
+        "after_exit": {
+          "min_clear_mm": 0.0070880941,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 5.8338114,
+          "min_normal_N": 0.0
+        }
+      },
+      "overlay": {
+        "min_sample_mm": -5.8104557,
+        "at_ms": 1900.0,
+        "station": 0,
+        "first_ms": 1860.0
+      }
+    },
+    "catch": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.5,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 210.44502,
+        "final_mm": 209.49174,
+        "com_peak_mm": 208.27229,
+        "com_final_mm": 207.42215,
+        "angle_deg": [
+          13.802842,
+          41.701052
+        ],
+        "yaw_deg": [
+          -0.0057852006,
+          0.00062832323
+        ],
+        "peak_N": 7.1607527,
+        "patch_peak_N": 3.6841707,
+        "max_depth_mm": 0.062779057,
+        "momentum_error_Ns": 3.3467057e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6162,
+          "angle_deg": 15.106664,
+          "torque_Nmm": 0.46110735,
+          "normal_Nmm": 2.26563,
+          "compression_N": 0.80802692,
+          "point_mm": [
+            -4.025369e-16,
+            -49.352991,
+            10.088075
+          ]
+        },
+        "hold": {
+          "clearance_mm": 67.977501,
+          "ring_up_N": 2.9136594,
+          "backing_up_N": 0.023804073,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.6942781,
+          "travel_mm": 2.8499669,
+          "angle_range_deg": 21.266348
+        },
+        "opening_work_mJ": 0.36051437,
+        "closing_work_mJ": 0.3196969,
+        "guide_max_angle_deg": 24.494614,
+        "initial_change_deg": 0.19676024,
+        "first_15ms_Nmm_s": 0.003711813,
+        "free_at_s": 1.5832,
+        "loss_after_1mm_ms": 0.0,
+        "first_loss_s": null,
+        "backing_peak_N": 3.4875399,
+        "withdrawal": {
+          "duration_s": 0.904,
+          "mean_ring_N": 3.3471102,
+          "mean_backing_N": -0.0072804657,
+          "mean_guide_N": -0.32839596,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.06843376,
+          "gravity_gain_mJ": 407.62976
+        },
+        "after_exit": {
+          "min_clear_mm": 0.052946126,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 3.0875915,
+          "min_normal_N": 0.92689334
+        }
+      },
+      "overlay": {
+        "min_sample_mm": 5.2552693,
+        "at_ms": 2480.0,
+        "station": 0,
+        "first_ms": null
+      }
+    },
+    "reverse": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 180,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 0.00042062003,
+        "final_mm": -0.00022784461,
+        "com_peak_mm": 0.028668909,
+        "com_final_mm": 0.02725781,
+        "angle_deg": [
+          14.886434,
+          47.527174
+        ],
+        "yaw_deg": [
+          180.0,
+          180.0
+        ],
+        "peak_N": 2.1784361,
+        "patch_peak_N": 1.1393479,
+        "max_depth_mm": 0.24863104,
+        "momentum_error_Ns": 2.5872917e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6608,
+          "angle_deg": 14.886434,
+          "torque_Nmm": 0.96305224,
+          "normal_Nmm": -0.034686365,
+          "compression_N": 1.0560747,
+          "point_mm": [
+            1.580503e-13,
+            -50.752101,
+            4.6735295
+          ]
+        },
+        "hold": {
+          "clearance_mm": -139.35023,
+          "ring_up_N": 0.0,
+          "backing_up_N": 0.0,
+          "guide_peak_N": 2.943,
+          "minimum_contact_N": 0.0,
+          "travel_mm": 9.3413948e-09,
+          "angle_range_deg": 0.19385061
+        },
+        "opening_work_mJ": 0.55205412,
+        "closing_work_mJ": 0.0,
+        "guide_max_angle_deg": 47.527174,
+        "initial_change_deg": 0.87209532,
+        "first_15ms_Nmm_s": 0.0079136224,
+        "free_at_s": null
+      },
+      "overlay": {
+        "min_sample_mm": -0.30184374,
+        "at_ms": 1100.0,
+        "station": 0,
+        "first_ms": 760.0
+      }
+    },
+    "across": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 90,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 127.56475,
+        "final_mm": 107.48176,
+        "com_peak_mm": 127.5319,
+        "com_final_mm": 107.50287,
+        "angle_deg": [
+          14.999998,
+          45.982285
+        ],
+        "yaw_deg": [
+          89.985915,
+          197.20545
+        ],
+        "peak_N": 10.066815,
+        "patch_peak_N": 10.066815,
+        "max_depth_mm": 0.079756522,
+        "momentum_error_Ns": 7.4712395e-06,
+        "duration_s": 1.6272,
+        "first": {
+          "time_s": 0.6262,
+          "angle_deg": 15.000014,
+          "torque_Nmm": 1.3289609,
+          "normal_Nmm": -1.2161247,
+          "compression_N": 0.91502405,
+          "point_mm": [
+            0.77643173,
+            -50.164488,
+            7.567282
+          ]
+        },
+        "hold": null,
+        "opening_work_mJ": 0.3628404,
+        "closing_work_mJ": 0.028624355,
+        "guide_max_angle_deg": 45.982285,
+        "initial_change_deg": 1.2543775,
+        "first_15ms_Nmm_s": 0.0061342916,
+        "free_at_s": null,
+        "loss_after_1mm_ms": 72.4,
+        "first_loss_s": 1.5236,
+        "backing_peak_N": 0.0
+      },
+      "overlay": {
+        "min_sample_mm": 0.10327047,
+        "at_ms": 1620.0,
+        "station": 0,
+        "first_ms": null
+      }
+    },
+    "diagonal": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 15,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 210.62768,
+        "final_mm": 210.62768,
+        "com_peak_mm": 208.30217,
+        "com_final_mm": 208.12204,
+        "angle_deg": [
+          13.285104,
+          38.113778
+        ],
+        "yaw_deg": [
+          -7.3074624,
+          10.976058
+        ],
+        "peak_N": 11.14132,
+        "patch_peak_N": 8.6336831,
+        "max_depth_mm": 0.25843909,
+        "momentum_error_Ns": 3.8117001e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6158,
+          "angle_deg": 15.106594,
+          "torque_Nmm": 0.46431436,
+          "normal_Nmm": 1.9549896,
+          "compression_N": 0.74811885,
+          "point_mm": [
+            -3.310312,
+            -48.923965,
+            9.9837092
+          ]
+        },
+        "hold": {
+          "clearance_mm": 66.876451,
+          "ring_up_N": 2.9209638,
+          "backing_up_N": 0.0097059712,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.7558485,
+          "travel_mm": 3.4387432,
+          "angle_range_deg": 24.828674
+        },
+        "opening_work_mJ": 0.41619688,
+        "closing_work_mJ": 0.29658838,
+        "guide_max_angle_deg": 24.234761,
+        "initial_change_deg": 0.22537261,
+        "first_15ms_Nmm_s": 0.0037442786,
+        "free_at_s": 1.6304,
+        "loss_after_1mm_ms": 108.0,
+        "first_loss_s": 1.6436,
+        "backing_peak_N": 4.3821192,
+        "withdrawal": {
+          "duration_s": 0.9486,
+          "mean_ring_N": 4.523489,
+          "mean_backing_N": -0.002707539,
+          "mean_guide_N": -1.3874807,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.1903008,
+          "gravity_gain_mJ": 411.08548
+        },
+        "after_exit": {
+          "min_clear_mm": 0.059464916,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 4.3821192,
+          "min_normal_N": 0.0
+        }
+      },
+      "overlay": {
+        "min_sample_mm": 3.315305,
+        "at_ms": 1700.0,
+        "station": 5,
+        "first_ms": null
+      }
+    },
+    "return": {
+      "trial": {
+        "tilt": 10,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": true
+      },
+      "result": {
+        "peak_mm": 211.23973,
+        "final_mm": -0.21704913,
+        "com_peak_mm": 208.87097,
+        "com_final_mm": -0.12368301,
+        "angle_deg": [
+          -0.037449932,
+          38.840354
+        ],
+        "yaw_deg": [
+          -3.8530071e-08,
+          1.2954304e-06
+        ],
+        "peak_N": 12.821246,
+        "patch_peak_N": 12.821246,
+        "max_depth_mm": 0.28012599,
+        "momentum_error_Ns": 5.3804987e-06,
+        "duration_s": 4.8,
+        "first": {
+          "time_s": 0.6164,
+          "angle_deg": 10.071592,
+          "torque_Nmm": 0.57832209,
+          "normal_Nmm": -2.2868911,
+          "compression_N": 0.73797563,
+          "point_mm": [
+            7.713075e-16,
+            -49.775049,
+            8.2011
+          ]
+        },
+        "hold": {
+          "clearance_mm": 68.199121,
+          "ring_up_N": 2.9257477,
+          "backing_up_N": 0.011429037,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.7970299,
+          "travel_mm": 3.3217002,
+          "angle_range_deg": 27.64635
+        },
+        "opening_work_mJ": 0.62343284,
+        "closing_work_mJ": 0.8146268,
+        "guide_max_angle_deg": 19.532951,
+        "initial_change_deg": 0.3324844,
+        "first_15ms_Nmm_s": 0.0042062096,
+        "free_at_s": 1.582,
+        "loss_after_1mm_ms": 0.0,
+        "first_loss_s": null,
+        "backing_peak_N": 2.9580036,
+        "withdrawal": {
+          "duration_s": 0.903,
+          "mean_ring_N": 3.2008917,
+          "mean_backing_N": -0.0052497882,
+          "mean_guide_N": -0.20877596,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.043866004,
+          "gravity_gain_mJ": 407.60318
+        },
+        "after_exit": {
+          "min_clear_mm": 0.035011238,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 1.8948245,
+          "min_normal_N": 1.9778704
+        },
+        "return": {
+          "rise_mm": -0.21704913,
+          "angle_deg": -4.4124857e-05,
+          "guide_up_N": 2.922747,
+          "ring_N": 0.0
+        }
+      },
+      "overlay": {
+        "min_sample_mm": 0.066616176,
+        "at_ms": 4799.8,
+        "station": 0,
+        "first_ms": null
+      }
+    },
+    "left": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": -15,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 210.62768,
+        "final_mm": 210.62768,
+        "com_peak_mm": 208.30217,
+        "com_final_mm": 208.12204,
+        "angle_deg": [
+          13.285104,
+          38.113778
+        ],
+        "yaw_deg": [
+          -10.976058,
+          7.3074624
+        ],
+        "peak_N": 11.14132,
+        "patch_peak_N": 8.6336831,
+        "max_depth_mm": 0.25843909,
+        "momentum_error_Ns": 3.8117001e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6158,
+          "angle_deg": 15.106594,
+          "torque_Nmm": 0.46431436,
+          "normal_Nmm": 1.9549896,
+          "compression_N": 0.74811885,
+          "point_mm": [
+            3.310312,
+            -48.923965,
+            9.9837092
+          ]
+        },
+        "hold": {
+          "clearance_mm": 66.876451,
+          "ring_up_N": 2.9209638,
+          "backing_up_N": 0.0097059712,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.7558485,
+          "travel_mm": 3.4387432,
+          "angle_range_deg": 24.828674
+        },
+        "opening_work_mJ": 0.41619688,
+        "closing_work_mJ": 0.29658838,
+        "guide_max_angle_deg": 24.234761,
+        "initial_change_deg": 0.22537261,
+        "first_15ms_Nmm_s": 0.0037442786,
+        "free_at_s": 1.6304,
+        "loss_after_1mm_ms": 108.0,
+        "first_loss_s": 1.6436,
+        "backing_peak_N": 4.3821192,
+        "withdrawal": {
+          "duration_s": 0.9486,
+          "mean_ring_N": 4.523489,
+          "mean_backing_N": -0.002707539,
+          "mean_guide_N": -1.3874807,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.1903008,
+          "gravity_gain_mJ": 411.08548
+        },
+        "after_exit": {
+          "min_clear_mm": 0.059464916,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 4.3821192,
+          "min_normal_N": 0.0
+        }
+      }
+    },
+    "high": {
+      "trial": {
+        "tilt": 10,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 18,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": -0.0,
+        "final_mm": -0.00022564295,
+        "com_peak_mm": 0.0,
+        "com_final_mm": -0.00031758756,
+        "angle_deg": [
+          10.0,
+          10.317369
+        ],
+        "yaw_deg": [
+          -5.8468428e-16,
+          6.2816574e-15
+        ],
+        "peak_N": 0.0,
+        "patch_peak_N": 0.0,
+        "max_depth_mm": 0.00022690409,
+        "momentum_error_Ns": 3.0031104e-14,
+        "duration_s": 2.7,
+        "first": null,
+        "hold": {
+          "clearance_mm": -139.35023,
+          "ring_up_N": 0.0,
+          "backing_up_N": 0.0,
+          "guide_peak_N": 2.943,
+          "minimum_contact_N": 0.0,
+          "travel_mm": 3.2901433e-09,
+          "angle_range_deg": 0.047619771
+        },
+        "free_at_s": null
+      }
+    },
+    "aim-left": {
+      "trial": {
+        "tilt": 10,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": -3.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 211.12584,
+        "final_mm": 210.84033,
+        "com_peak_mm": 208.77072,
+        "com_final_mm": 208.45871,
+        "angle_deg": [
+          8.8347777,
+          41.013695
+        ],
+        "yaw_deg": [
+          -5.8468428e-16,
+          24.567651
+        ],
+        "peak_N": 8.8578267,
+        "patch_peak_N": 6.9726911,
+        "max_depth_mm": 0.10008094,
+        "momentum_error_Ns": 2.4612977e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.5642,
+          "angle_deg": 10.065509,
+          "torque_Nmm": -0.47167999,
+          "normal_Nmm": -1.1952062,
+          "compression_N": 0.44655945,
+          "point_mm": [
+            -6.1663361,
+            -48.177252,
+            7.8954724
+          ]
+        },
+        "hold": {
+          "clearance_mm": 66.837997,
+          "ring_up_N": 2.9235887,
+          "backing_up_N": 0.011325078,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.8242598,
+          "travel_mm": 3.1863359,
+          "angle_range_deg": 30.269633
+        },
+        "opening_work_mJ": 0.44843582,
+        "closing_work_mJ": 0.29715208,
+        "guide_max_angle_deg": 20.390861,
+        "initial_change_deg": -0.08383704,
+        "first_15ms_Nmm_s": -0.0053358472,
+        "free_at_s": 1.5902,
+        "loss_after_1mm_ms": 8.0,
+        "first_loss_s": 1.6072,
+        "backing_peak_N": 2.4156319,
+        "withdrawal": {
+          "duration_s": 0.914,
+          "mean_ring_N": 3.7189559,
+          "mean_backing_N": -0.0012125273,
+          "mean_guide_N": -0.67825528,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.096488041,
+          "gravity_gain_mJ": 410.69125
+        },
+        "after_exit": {
+          "min_clear_mm": 0.017120378,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 1.5238367,
+          "min_normal_N": 0.0
+        }
+      }
+    },
+    "aim-right": {
+      "trial": {
+        "tilt": 10,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 3.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 211.12584,
+        "final_mm": 210.84033,
+        "com_peak_mm": 208.77072,
+        "com_final_mm": 208.45871,
+        "angle_deg": [
+          8.8347774,
+          41.013696
+        ],
+        "yaw_deg": [
+          -24.567651,
+          3.3762527e-16
+        ],
+        "peak_N": 8.8578265,
+        "patch_peak_N": 6.9726909,
+        "max_depth_mm": 0.10008094,
+        "momentum_error_Ns": 2.4612976e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.5642,
+          "angle_deg": 10.065509,
+          "torque_Nmm": -0.47167999,
+          "normal_Nmm": -1.1952062,
+          "compression_N": 0.44655945,
+          "point_mm": [
+            6.1663361,
+            -48.177252,
+            7.8954724
+          ]
+        },
+        "hold": {
+          "clearance_mm": 66.837997,
+          "ring_up_N": 2.9235887,
+          "backing_up_N": 0.011325077,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.8242598,
+          "travel_mm": 3.1863359,
+          "angle_range_deg": 30.269633
+        },
+        "opening_work_mJ": 0.44843583,
+        "closing_work_mJ": 0.29715208,
+        "guide_max_angle_deg": 20.39086,
+        "initial_change_deg": -0.08383704,
+        "first_15ms_Nmm_s": -0.0053358472,
+        "free_at_s": 1.5902,
+        "loss_after_1mm_ms": 8.0,
+        "first_loss_s": 1.6072,
+        "backing_peak_N": 2.415631,
+        "withdrawal": {
+          "duration_s": 0.914,
+          "mean_ring_N": 3.7189559,
+          "mean_backing_N": -0.0012125269,
+          "mean_guide_N": -0.67825526,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.096488038,
+          "gravity_gain_mJ": 410.69125
+        },
+        "after_exit": {
+          "min_clear_mm": 0.017120374,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 1.5238367,
+          "min_normal_N": 0.0
+        }
+      }
+    },
+    "small": {
+      "trial": {
+        "tilt": 10,
+        "yaw": 0,
+        "radius": 6.0,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 210.31117,
+        "final_mm": 209.73328,
+        "com_peak_mm": 207.99495,
+        "com_final_mm": 207.49948,
+        "angle_deg": [
+          7.6843065,
+          39.128313
+        ],
+        "yaw_deg": [
+          -0.24016717,
+          2.4991791
+        ],
+        "peak_N": 5.8786244,
+        "patch_peak_N": 3.5108481,
+        "max_depth_mm": 0.055865696,
+        "momentum_error_Ns": 2.2142198e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6342,
+          "angle_deg": 10.073667,
+          "torque_Nmm": 0.75229457,
+          "normal_Nmm": -1.8228474,
+          "compression_N": 1.1306045,
+          "point_mm": [
+            -2.3973949e-16,
+            -49.794952,
+            8.0878435
+          ]
+        },
+        "hold": {
+          "clearance_mm": 67.367391,
+          "ring_up_N": 2.9283146,
+          "backing_up_N": 0.0076453564,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.8439676,
+          "travel_mm": 3.1743697,
+          "angle_range_deg": 27.699233
+        },
+        "opening_work_mJ": 0.41920925,
+        "closing_work_mJ": 0.30188691,
+        "guide_max_angle_deg": 18.67434,
+        "initial_change_deg": 0.44398822,
+        "first_15ms_Nmm_s": 0.0043537087,
+        "free_at_s": 1.5904,
+        "loss_after_1mm_ms": 0.0,
+        "first_loss_s": null,
+        "backing_peak_N": 2.2861063,
+        "withdrawal": {
+          "duration_s": 0.901,
+          "mean_ring_N": 3.2238601,
+          "mean_backing_N": -0.0027467942,
+          "mean_guide_N": -0.22214823,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.055965047,
+          "gravity_gain_mJ": 408.18942
+        },
+        "after_exit": {
+          "min_clear_mm": 0.037216702,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 1.4736729,
+          "min_normal_N": 2.0337689
+        }
+      }
+    },
+    "large": {
+      "trial": {
+        "tilt": 10,
+        "yaw": 0,
+        "radius": 7.5,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 211.93996,
+        "final_mm": 210.94713,
+        "com_peak_mm": 209.58438,
+        "com_final_mm": 208.79759,
+        "angle_deg": [
+          8.5756266,
+          37.20923
+        ],
+        "yaw_deg": [
+          -1.5068752e-07,
+          2.6555507e-07
+        ],
+        "peak_N": 6.2446033,
+        "patch_peak_N": 3.1605008,
+        "max_depth_mm": 0.064185021,
+        "momentum_error_Ns": 2.5038465e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.5668,
+          "angle_deg": 10.065811,
+          "torque_Nmm": -0.48376699,
+          "normal_Nmm": -2.2294357,
+          "compression_N": 0.46216558,
+          "point_mm": [
+            4.105355e-16,
+            -49.763308,
+            8.3328609
+          ]
+        },
+        "hold": {
+          "clearance_mm": 68.960968,
+          "ring_up_N": 2.9253566,
+          "backing_up_N": 0.012331647,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.7551214,
+          "travel_mm": 3.2715023,
+          "angle_range_deg": 26.83291
+        },
+        "opening_work_mJ": 0.40335813,
+        "closing_work_mJ": 0.30815652,
+        "guide_max_angle_deg": 20.051836,
+        "initial_change_deg": -0.09574889,
+        "first_15ms_Nmm_s": -0.0053390064,
+        "free_at_s": 1.5802,
+        "loss_after_1mm_ms": 0.0,
+        "first_loss_s": null,
+        "backing_peak_N": 2.9877218,
+        "withdrawal": {
+          "duration_s": 0.9116,
+          "mean_ring_N": 3.2515521,
+          "mean_backing_N": -0.0021588939,
+          "mean_guide_N": -0.24528888,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.061104297,
+          "gravity_gain_mJ": 407.49375
+        },
+        "after_exit": {
+          "min_clear_mm": 0.0044810697,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 1.7583352,
+          "min_normal_N": 1.4606682
+        }
+      }
+    },
+    "wide": {
+      "trial": {
+        "tilt": 10,
+        "yaw": 0,
+        "radius": 9.0,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 5.9652106,
+        "final_mm": -0.00022492235,
+        "com_peak_mm": 5.9655394,
+        "com_final_mm": 0.0012778127,
+        "angle_deg": [
+          -0.062135393,
+          13.53178
+        ],
+        "yaw_deg": [
+          -1.1611337e-07,
+          1.5551521e-07
+        ],
+        "peak_N": 3.9725219,
+        "patch_peak_N": 1.9925968,
+        "max_depth_mm": 0.17089672,
+        "momentum_error_Ns": 1.0470712e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.5294,
+          "angle_deg": 10.061455,
+          "torque_Nmm": -0.63174964,
+          "normal_Nmm": -7.5022025,
+          "compression_N": 0.85969319,
+          "point_mm": [
+            -1.3872651e-15,
+            -49.771887,
+            8.6410249
+          ]
+        },
+        "hold": {
+          "clearance_mm": -139.35023,
+          "ring_up_N": 0.0,
+          "backing_up_N": 0.0,
+          "guide_peak_N": 2.943,
+          "minimum_contact_N": 0.0,
+          "travel_mm": 6.2727736e-14,
+          "angle_range_deg": 8.0011371e-07
+        },
+        "opening_work_mJ": 0.016735816,
+        "closing_work_mJ": 0.25163565,
+        "guide_max_angle_deg": 13.53178,
+        "initial_change_deg": -0.15784983,
+        "first_15ms_Nmm_s": -0.0019603067,
+        "free_at_s": null,
+        "loss_after_1mm_ms": 1996.8,
+        "first_loss_s": 0.6876,
+        "backing_peak_N": 0.0
+      }
+    },
+    "low-traction": {
+      "trial": {
+        "tilt": 10,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.3,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 211.2621,
+        "final_mm": 210.36723,
+        "com_peak_mm": 208.87794,
+        "com_final_mm": 208.17097,
+        "angle_deg": [
+          8.265566,
+          38.543135
+        ],
+        "yaw_deg": [
+          -5.959928e-08,
+          1.7951109e-08
+        ],
+        "peak_N": 6.1404798,
+        "patch_peak_N": 3.0822449,
+        "max_depth_mm": 0.067641723,
+        "momentum_error_Ns": 2.3742777e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6164,
+          "angle_deg": 10.071592,
+          "torque_Nmm": 0.57752682,
+          "normal_Nmm": -2.3094347,
+          "compression_N": 0.74525041,
+          "point_mm": [
+            1.4548159e-16,
+            -49.775049,
+            8.2011
+          ]
+        },
+        "hold": {
+          "clearance_mm": 68.200351,
+          "ring_up_N": 2.9285026,
+          "backing_up_N": 0.0082288112,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.8114933,
+          "travel_mm": 3.3431471,
+          "angle_range_deg": 27.783499
+        },
+        "opening_work_mJ": 0.42086145,
+        "closing_work_mJ": 0.31208818,
+        "guide_max_angle_deg": 19.532394,
+        "initial_change_deg": 0.33208916,
+        "first_15ms_Nmm_s": 0.0042061072,
+        "free_at_s": 1.5822,
+        "loss_after_1mm_ms": 0.0,
+        "first_loss_s": null,
+        "backing_peak_N": 2.9535374,
+        "withdrawal": {
+          "duration_s": 0.9032,
+          "mean_ring_N": 3.1900808,
+          "mean_backing_N": -0.0055055185,
+          "mean_guide_N": -0.20185868,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.039716618,
+          "gravity_gain_mJ": 407.55676
+        },
+        "after_exit": {
+          "min_clear_mm": 0.018230599,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 1.8689542,
+          "min_normal_N": 2.2547178
+        }
+      }
+    },
+    "low-drag": {
+      "trial": {
+        "tilt": 10,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.1,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 211.23272,
+        "final_mm": 210.33903,
+        "com_peak_mm": 208.8412,
+        "com_final_mm": 208.1548,
+        "angle_deg": [
+          8.2070867,
+          40.088738
+        ],
+        "yaw_deg": [
+          -0.40716677,
+          2.7337275
+        ],
+        "peak_N": 5.4006886,
+        "patch_peak_N": 4.2012669,
+        "max_depth_mm": 0.061669468,
+        "momentum_error_Ns": 2.4409006e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6164,
+          "angle_deg": 10.071592,
+          "torque_Nmm": 0.38958792,
+          "normal_Nmm": -2.2885544,
+          "compression_N": 0.73851237,
+          "point_mm": [
+            2.5691564e-16,
+            -49.775049,
+            8.2011
+          ]
+        },
+        "hold": {
+          "clearance_mm": 68.190329,
+          "ring_up_N": 2.9284197,
+          "backing_up_N": 0.0093555082,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.8317837,
+          "travel_mm": 3.3193694,
+          "angle_range_deg": 27.723247
+        },
+        "opening_work_mJ": 0.18174619,
+        "closing_work_mJ": 0.14930699,
+        "guide_max_angle_deg": 19.544806,
+        "initial_change_deg": 0.34886002,
+        "first_15ms_Nmm_s": 0.0012100924,
+        "free_at_s": 1.5832,
+        "loss_after_1mm_ms": 0.0,
+        "first_loss_s": null,
+        "backing_peak_N": 2.7697912,
+        "withdrawal": {
+          "duration_s": 0.9042,
+          "mean_ring_N": 3.2247412,
+          "mean_backing_N": -0.0019174568,
+          "mean_guide_N": -0.22616632,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.05365743,
+          "gravity_gain_mJ": 407.55408
+        },
+        "after_exit": {
+          "min_clear_mm": 0.022956883,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 1.708498,
+          "min_normal_N": 1.893271
+        }
+      }
+    },
+    "high-drag": {
+      "trial": {
+        "tilt": 10,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.6,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 211.05354,
+        "final_mm": 210.18978,
+        "com_peak_mm": 208.78134,
+        "com_final_mm": 208.04971,
+        "angle_deg": [
+          8.2363401,
+          38.324066
+        ],
+        "yaw_deg": [
+          -2.2889395,
+          0.024481579
+        ],
+        "peak_N": 5.4943657,
+        "patch_peak_N": 3.8351081,
+        "max_depth_mm": 0.056646346,
+        "momentum_error_Ns": 2.3015965e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6164,
+          "angle_deg": 10.071592,
+          "torque_Nmm": 0.86140183,
+          "normal_Nmm": -2.2845121,
+          "compression_N": 0.73720794,
+          "point_mm": [
+            -3.3090459e-16,
+            -49.775049,
+            8.2011
+          ]
+        },
+        "hold": {
+          "clearance_mm": 68.191462,
+          "ring_up_N": 2.9271822,
+          "backing_up_N": 0.010965207,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.7984555,
+          "travel_mm": 3.131962,
+          "angle_range_deg": 26.571556
+        },
+        "opening_work_mJ": 0.75794161,
+        "closing_work_mJ": 0.54116928,
+        "guide_max_angle_deg": 19.513856,
+        "initial_change_deg": 0.30649302,
+        "first_15ms_Nmm_s": 0.0087002685,
+        "free_at_s": 1.582,
+        "loss_after_1mm_ms": 0.0,
+        "first_loss_s": null,
+        "backing_peak_N": 2.7729522,
+        "withdrawal": {
+          "duration_s": 0.903,
+          "mean_ring_N": 3.2006103,
+          "mean_backing_N": -0.0035012729,
+          "mean_guide_N": -0.20853004,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.045579,
+          "gravity_gain_mJ": 407.55
+        },
+        "after_exit": {
+          "min_clear_mm": 0.014220928,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 1.78504,
+          "min_normal_N": 1.9790417
+        }
+      }
+    },
+    "no-guide-friction": {
+      "trial": {
+        "tilt": 10,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.0,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 211.20257,
+        "final_mm": 210.40589,
+        "com_peak_mm": 208.84149,
+        "com_final_mm": 208.19705,
+        "angle_deg": [
+          8.3189829,
+          37.539344
+        ],
+        "yaw_deg": [
+          -5.4059308e-05,
+          2.2385442e-07
+        ],
+        "peak_N": 4.2887284,
+        "patch_peak_N": 2.8571937,
+        "max_depth_mm": 0.062864302,
+        "momentum_error_Ns": 2.3772193e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6164,
+          "angle_deg": 10.071592,
+          "torque_Nmm": 0.57893046,
+          "normal_Nmm": -2.284847,
+          "compression_N": 0.73724489,
+          "point_mm": [
+            9.6032303e-05,
+            -49.775051,
+            8.2010312
+          ]
+        },
+        "hold": {
+          "clearance_mm": 68.203468,
+          "ring_up_N": 2.9249628,
+          "backing_up_N": 0.011495347,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.7907203,
+          "travel_mm": 3.2825396,
+          "angle_range_deg": 27.470138
+        },
+        "opening_work_mJ": 0.40098624,
+        "closing_work_mJ": 0.28296972,
+        "guide_max_angle_deg": 19.611451,
+        "initial_change_deg": 0.26042713,
+        "first_15ms_Nmm_s": 0.0042160837,
+        "free_at_s": 1.5844,
+        "loss_after_1mm_ms": 0.0,
+        "first_loss_s": null,
+        "backing_peak_N": 2.8571937,
+        "withdrawal": {
+          "duration_s": 0.906,
+          "mean_ring_N": 2.9873795,
+          "mean_backing_N": -0.0076170255,
+          "mean_guide_N": 0.0052510458,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.042013499,
+          "gravity_gain_mJ": 407.50167
+        },
+        "after_exit": {
+          "min_clear_mm": 0.010089521,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 1.8153178,
+          "min_normal_N": 2.6094197
+        }
+      }
+    },
+    "high-guide-friction": {
+      "trial": {
+        "tilt": 10,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.3,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 192.1542,
+        "final_mm": 172.08353,
+        "com_peak_mm": 190.0498,
+        "com_final_mm": 169.34002,
+        "angle_deg": [
+          8.4130144,
+          59.607085
+        ],
+        "yaw_deg": [
+          -2.1062382e-07,
+          4.1183326e-07
+        ],
+        "peak_N": 13.373453,
+        "patch_peak_N": 6.753727,
+        "max_depth_mm": 0.22992951,
+        "momentum_error_Ns": 4.093124e-06,
+        "duration_s": 2.0254,
+        "first": {
+          "time_s": 0.6164,
+          "angle_deg": 10.071592,
+          "torque_Nmm": 0.57832209,
+          "normal_Nmm": -2.2868911,
+          "compression_N": 0.73797563,
+          "point_mm": [
+            -8.3741957e-14,
+            -49.775049,
+            8.2011
+          ]
+        },
+        "hold": null,
+        "opening_work_mJ": 0.60448646,
+        "closing_work_mJ": 0.17350283,
+        "guide_max_angle_deg": 19.35404,
+        "initial_change_deg": 0.33248169,
+        "first_15ms_Nmm_s": 0.004206209,
+        "free_at_s": 1.6302,
+        "loss_after_1mm_ms": 224.6,
+        "first_loss_s": 1.6462,
+        "backing_peak_N": 4.319032,
+        "withdrawal": {
+          "duration_s": 0.9494,
+          "mean_ring_N": 4.4388096,
+          "mean_backing_N": -0.0030849543,
+          "mean_guide_N": -1.3197964,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.17292826,
+          "gravity_gain_mJ": 407.5507
+        },
+        "after_exit": {
+          "min_clear_mm": 0.045150565,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 4.319032,
+          "min_normal_N": 0.0
+        }
+      }
+    },
+    "flat-time": {
+      "trial": {
+        "tilt": 0,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0001,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 0.00034738452,
+        "final_mm": -0.00022492234,
+        "com_peak_mm": 5.6878962e-05,
+        "com_final_mm": -0.00022115566,
+        "angle_deg": [
+          -0.037893065,
+          3.3998107e-05
+        ],
+        "yaw_deg": [
+          -4.6925513e-09,
+          1.4996783e-08
+        ],
+        "peak_N": 1.7552444,
+        "patch_peak_N": 0.87895173,
+        "max_depth_mm": 0.0055728842,
+        "momentum_error_Ns": 8.5856779e-10,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6611,
+          "angle_deg": 1.7433882e-06,
+          "torque_Nmm": -3.8843849,
+          "normal_Nmm": -6.9026475,
+          "compression_N": 0.36797871,
+          "point_mm": [
+            2.946372e-15,
+            -50.764513,
+            4.6609357
+          ]
+        },
+        "hold": {
+          "clearance_mm": -139.35023,
+          "ring_up_N": 0.0,
+          "backing_up_N": 0.0,
+          "guide_peak_N": 2.943,
+          "minimum_contact_N": 0.0,
+          "travel_mm": 2.4134882e-14,
+          "angle_range_deg": 3.0118681e-07
+        },
+        "opening_work_mJ": 0.0,
+        "closing_work_mJ": 0.12077982,
+        "guide_max_angle_deg": 3.3998107e-05,
+        "initial_change_deg": -0.020685393,
+        "first_15ms_Nmm_s": -0.10554215,
+        "free_at_s": null
+      }
+    },
+    "flat-mesh": {
+      "trial": {
+        "tilt": 0,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 64,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 0.00038142184,
+        "final_mm": -0.00022492234,
+        "com_peak_mm": 7.5169638e-05,
+        "com_final_mm": -0.00022115566,
+        "angle_deg": [
+          -0.042403275,
+          1.3430339e-05
+        ],
+        "yaw_deg": [
+          -1.6831509e-08,
+          1.2498184e-08
+        ],
+        "peak_N": 1.8829544,
+        "patch_peak_N": 0.94176721,
+        "max_depth_mm": 0.0081602181,
+        "momentum_error_Ns": 7.0828455e-09,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6618,
+          "angle_deg": 1.7428409e-06,
+          "torque_Nmm": -3.9508169,
+          "normal_Nmm": -6.9786746,
+          "compression_N": 0.36965979,
+          "point_mm": [
+            7.699054e-16,
+            -50.815869,
+            4.6666037
+          ]
+        },
+        "hold": {
+          "clearance_mm": -139.35023,
+          "ring_up_N": 0.0,
+          "backing_up_N": 0.0,
+          "guide_peak_N": 2.943,
+          "minimum_contact_N": 0.0,
+          "travel_mm": 3.0588189e-14,
+          "angle_range_deg": 2.9010352e-07
+        },
+        "opening_work_mJ": 0.0,
+        "closing_work_mJ": 0.23917841,
+        "guide_max_angle_deg": 1.3430339e-05,
+        "initial_change_deg": -0.021226764,
+        "first_15ms_Nmm_s": -0.10684688,
+        "free_at_s": null
+      }
+    },
+    "flat-hard": {
+      "trial": {
+        "tilt": 0,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0009,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 0.00061963147,
+        "final_mm": -8.0971275e-05,
+        "com_peak_mm": 0.00030008218,
+        "com_final_mm": -7.9616009e-05,
+        "angle_deg": [
+          -0.043135253,
+          0.00019054408
+        ],
+        "yaw_deg": [
+          -4.4218401e-09,
+          6.5484853e-09
+        ],
+        "peak_N": 2.2176166,
+        "patch_peak_N": 1.1104443,
+        "max_depth_mm": 0.0062867015,
+        "momentum_error_Ns": 2.043754e-08,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6612,
+          "angle_deg": 8.5754358e-07,
+          "torque_Nmm": -6.5006348,
+          "normal_Nmm": -11.53724,
+          "compression_N": 0.61443759,
+          "point_mm": [
+            2.7350432e-15,
+            -50.767146,
+            4.6612793
+          ]
+        },
+        "hold": {
+          "clearance_mm": -139.35008,
+          "ring_up_N": 0.0,
+          "backing_up_N": 0.0,
+          "guide_peak_N": 2.943,
+          "minimum_contact_N": 0.0,
+          "travel_mm": 2.1306375e-14,
+          "angle_range_deg": 3.132077e-07
+        },
+        "opening_work_mJ": 0.0,
+        "closing_work_mJ": 0.4170401,
+        "guide_max_angle_deg": 0.00019054408,
+        "initial_change_deg": -0.020017359,
+        "first_15ms_Nmm_s": -0.10493648,
+        "free_at_s": null
+      }
+    },
+    "flat-fine": {
+      "trial": {
+        "tilt": 0,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0001,
+        "contact_time": 0.0009,
+        "facets": 64,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 0.00055152452,
+        "final_mm": -8.0971274e-05,
+        "com_peak_mm": 0.00025708165,
+        "com_final_mm": -7.9616008e-05,
+        "angle_deg": [
+          -0.037821299,
+          9.6258326e-05
+        ],
+        "yaw_deg": [
+          -2.2899015e-08,
+          6.5545784e-10
+        ],
+        "peak_N": 2.0566878,
+        "patch_peak_N": 1.0287782,
+        "max_depth_mm": 0.002780635,
+        "momentum_error_Ns": 2.4381916e-09,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6617,
+          "angle_deg": 8.6206196e-07,
+          "torque_Nmm": -6.3393282,
+          "normal_Nmm": -11.212092,
+          "compression_N": 0.59449829,
+          "point_mm": [
+            9.3465974e-16,
+            -50.813419,
+            4.6661852
+          ]
+        },
+        "hold": {
+          "clearance_mm": -139.35008,
+          "ring_up_N": 0.0,
+          "backing_up_N": 0.0,
+          "guide_peak_N": 2.943,
+          "minimum_contact_N": 0.0,
+          "travel_mm": 8.8166236e-15,
+          "angle_range_deg": 1.884229e-07
+        },
+        "opening_work_mJ": 0.0,
+        "closing_work_mJ": 0.16487477,
+        "guide_max_angle_deg": 9.6258326e-05,
+        "initial_change_deg": -0.022045676,
+        "first_15ms_Nmm_s": -0.10725382,
+        "free_at_s": null
+      }
+    },
+    "carry-time": {
+      "trial": {
+        "tilt": 10,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0001,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 211.20093,
+        "final_mm": 210.27903,
+        "com_peak_mm": 208.84783,
+        "com_final_mm": 208.11218,
+        "angle_deg": [
+          8.2101056,
+          39.309068
+        ],
+        "yaw_deg": [
+          -2.1558002,
+          0.30621458
+        ],
+        "peak_N": 5.5049925,
+        "patch_peak_N": 4.0355515,
+        "max_depth_mm": 0.060903934,
+        "momentum_error_Ns": 1.1853995e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6164,
+          "angle_deg": 10.07158,
+          "torque_Nmm": 0.57917172,
+          "normal_Nmm": -2.2835714,
+          "compression_N": 0.7370147,
+          "point_mm": [
+            3.6776816e-16,
+            -49.774865,
+            8.2010448
+          ]
+        },
+        "hold": {
+          "clearance_mm": 68.193032,
+          "ring_up_N": 2.9274983,
+          "backing_up_N": 0.010770706,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.8214959,
+          "travel_mm": 3.2854086,
+          "angle_range_deg": 27.484558
+        },
+        "opening_work_mJ": 0.4177978,
+        "closing_work_mJ": 0.30707656,
+        "guide_max_angle_deg": 19.529264,
+        "initial_change_deg": 0.32944961,
+        "first_15ms_Nmm_s": 0.0042057831,
+        "free_at_s": 1.5822,
+        "loss_after_1mm_ms": 0.0,
+        "first_loss_s": null,
+        "backing_peak_N": 2.8197775,
+        "withdrawal": {
+          "duration_s": 0.9033,
+          "mean_ring_N": 3.2001344,
+          "mean_backing_N": -0.0042959922,
+          "mean_guide_N": -0.20816075,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.044677636,
+          "gravity_gain_mJ": 407.62611
+        },
+        "after_exit": {
+          "min_clear_mm": 0.0039422808,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 1.8231192,
+          "min_normal_N": 2.0206581
+        }
+      }
+    },
+    "carry-mesh": {
+      "trial": {
+        "tilt": 10,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 64,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 211.08123,
+        "final_mm": 210.17183,
+        "com_peak_mm": 208.75105,
+        "com_final_mm": 208.02995,
+        "angle_deg": [
+          8.244889,
+          40.062439
+        ],
+        "yaw_deg": [
+          -1.8235378,
+          0.18187541
+        ],
+        "peak_N": 5.9126535,
+        "patch_peak_N": 3.15851,
+        "max_depth_mm": 0.058928098,
+        "momentum_error_Ns": 2.4637441e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6174,
+          "angle_deg": 10.071708,
+          "torque_Nmm": 0.58474229,
+          "normal_Nmm": -2.5446008,
+          "compression_N": 0.80965127,
+          "point_mm": [
+            7.6998119e-16,
+            -49.833149,
+            8.2141632
+          ]
+        },
+        "hold": {
+          "clearance_mm": 68.096323,
+          "ring_up_N": 2.9292178,
+          "backing_up_N": 0.0095224751,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.8217729,
+          "travel_mm": 3.1958938,
+          "angle_range_deg": 26.975711
+        },
+        "opening_work_mJ": 0.4306,
+        "closing_work_mJ": 0.33424307,
+        "guide_max_angle_deg": 19.474671,
+        "initial_change_deg": 0.33682296,
+        "first_15ms_Nmm_s": 0.0042140021,
+        "free_at_s": 1.5826,
+        "loss_after_1mm_ms": 0.0,
+        "first_loss_s": null,
+        "backing_peak_N": 2.8931585,
+        "withdrawal": {
+          "duration_s": 0.9032,
+          "mean_ring_N": 3.2227354,
+          "mean_backing_N": -0.0025736553,
+          "mean_guide_N": -0.22430594,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.052855745,
+          "gravity_gain_mJ": 407.69408
+        },
+        "after_exit": {
+          "min_clear_mm": 0.013235507,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 1.8189167,
+          "min_normal_N": 1.6261442
+        }
+      }
+    },
+    "carry-hard": {
+      "trial": {
+        "tilt": 10,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0009,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 211.24657,
+        "final_mm": 210.35558,
+        "com_peak_mm": 208.87575,
+        "com_final_mm": 208.16712,
+        "angle_deg": [
+          8.5418546,
+          38.153952
+        ],
+        "yaw_deg": [
+          -0.0038677474,
+          0.0036111449
+        ],
+        "peak_N": 8.1040805,
+        "patch_peak_N": 4.8701236,
+        "max_depth_mm": 0.036970317,
+        "momentum_error_Ns": 2.3666753e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6164,
+          "angle_deg": 10.071591,
+          "torque_Nmm": 0.80147623,
+          "normal_Nmm": -3.787566,
+          "compression_N": 1.2221081,
+          "point_mm": [
+            -2.3281227e-12,
+            -49.775126,
+            8.2010227
+          ]
+        },
+        "hold": {
+          "clearance_mm": 68.221054,
+          "ring_up_N": 2.9255338,
+          "backing_up_N": 0.011434599,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.7871035,
+          "travel_mm": 3.309542,
+          "angle_range_deg": 27.49803
+        },
+        "opening_work_mJ": 0.41316111,
+        "closing_work_mJ": 0.3078708,
+        "guide_max_angle_deg": 19.575134,
+        "initial_change_deg": 0.35097192,
+        "first_15ms_Nmm_s": 0.0042091178,
+        "free_at_s": 1.5836,
+        "loss_after_1mm_ms": 0.0,
+        "first_loss_s": null,
+        "backing_peak_N": 4.8701236,
+        "withdrawal": {
+          "duration_s": 0.9048,
+          "mean_ring_N": 3.228075,
+          "mean_backing_N": -0.003395631,
+          "mean_guide_N": -0.22819632,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.053483086,
+          "gravity_gain_mJ": 407.58938
+        },
+        "after_exit": {
+          "min_clear_mm": 0.038324131,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 1.6694699,
+          "min_normal_N": 1.7744423
+        }
+      }
+    },
+    "carry-fine": {
+      "trial": {
+        "tilt": 10,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0001,
+        "contact_time": 0.0009,
+        "facets": 64,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 211.2164,
+        "final_mm": 210.34527,
+        "com_peak_mm": 208.84468,
+        "com_final_mm": 208.14978,
+        "angle_deg": [
+          8.4551887,
+          38.087866
+        ],
+        "yaw_deg": [
+          -0.10552127,
+          2.2347742
+        ],
+        "peak_N": 6.628281,
+        "patch_peak_N": 5.1850371,
+        "max_depth_mm": 0.032155881,
+        "momentum_error_Ns": 1.1878003e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6173,
+          "angle_deg": 10.071685,
+          "torque_Nmm": 0.81838329,
+          "normal_Nmm": -4.026611,
+          "compression_N": 1.2832581,
+          "point_mm": [
+            -5.0692945e-16,
+            -49.831197,
+            8.2135126
+          ]
+        },
+        "hold": {
+          "clearance_mm": 68.175882,
+          "ring_up_N": 2.9253962,
+          "backing_up_N": 0.011407232,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.7815977,
+          "travel_mm": 3.3127282,
+          "angle_range_deg": 27.561048
+        },
+        "opening_work_mJ": 0.40739213,
+        "closing_work_mJ": 0.29388606,
+        "guide_max_angle_deg": 19.517992,
+        "initial_change_deg": 0.35315294,
+        "first_15ms_Nmm_s": 0.0042158659,
+        "free_at_s": 1.5831,
+        "loss_after_1mm_ms": 0.0,
+        "first_loss_s": null,
+        "backing_peak_N": 4.5618434,
+        "withdrawal": {
+          "duration_s": 0.904,
+          "mean_ring_N": 3.2123525,
+          "mean_backing_N": -0.0044745716,
+          "mean_guide_N": -0.21627469,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.048603222,
+          "gravity_gain_mJ": 407.62145
+        },
+        "after_exit": {
+          "min_clear_mm": 0.020840376,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 1.7469667,
+          "min_normal_N": 2.0083009
+        }
+      }
+    },
+    "slip-time": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0001,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 185.61826,
+        "final_mm": 165.57662,
+        "com_peak_mm": 183.26457,
+        "com_final_mm": 162.78001,
+        "angle_deg": [
+          13.806553,
+          56.148408
+        ],
+        "yaw_deg": [
+          -0.019494779,
+          4.1785487
+        ],
+        "peak_N": 7.2077128,
+        "patch_peak_N": 6.1008093,
+        "max_depth_mm": 0.081513662,
+        "momentum_error_Ns": 1.11488e-06,
+        "duration_s": 1.9777,
+        "first": {
+          "time_s": 0.6161,
+          "angle_deg": 15.106629,
+          "torque_Nmm": 0.45686414,
+          "normal_Nmm": 2.1176408,
+          "compression_N": 0.75490638,
+          "point_mm": [
+            7.1810373e-16,
+            -49.351007,
+            10.08721
+          ]
+        },
+        "hold": null,
+        "opening_work_mJ": 0.47641106,
+        "closing_work_mJ": 0.097053689,
+        "guide_max_angle_deg": 24.494672,
+        "initial_change_deg": 0.19618813,
+        "first_15ms_Nmm_s": 0.0037111985,
+        "free_at_s": 1.584,
+        "loss_after_1mm_ms": 115.8,
+        "first_loss_s": 1.7953,
+        "backing_peak_N": 5.764917,
+        "withdrawal": {
+          "duration_s": 0.9049,
+          "mean_ring_N": 3.3333168,
+          "mean_backing_N": -0.0046794843,
+          "mean_guide_N": -0.32221483,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.063422464,
+          "gravity_gain_mJ": 407.85255
+        },
+        "after_exit": {
+          "min_clear_mm": 0.015413748,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 5.764917,
+          "min_normal_N": 0.0
+        }
+      }
+    },
+    "slip-mesh": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 64,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 185.76493,
+        "final_mm": 165.75323,
+        "com_peak_mm": 183.41819,
+        "com_final_mm": 162.94668,
+        "angle_deg": [
+          13.783296,
+          57.32666
+        ],
+        "yaw_deg": [
+          -0.33621104,
+          4.1782221
+        ],
+        "peak_N": 7.2060363,
+        "patch_peak_N": 6.7346256,
+        "max_depth_mm": 0.056870552,
+        "momentum_error_Ns": 2.2548829e-06,
+        "duration_s": 1.9798,
+        "first": {
+          "time_s": 0.617,
+          "angle_deg": 15.106803,
+          "torque_Nmm": 0.46570415,
+          "normal_Nmm": 2.2788342,
+          "compression_N": 0.8166468,
+          "point_mm": [
+            0.0,
+            -49.406918,
+            10.104227
+          ]
+        },
+        "hold": null,
+        "opening_work_mJ": 0.51422926,
+        "closing_work_mJ": 0.10372086,
+        "guide_max_angle_deg": 24.441691,
+        "initial_change_deg": 0.19816627,
+        "first_15ms_Nmm_s": 0.0037165636,
+        "free_at_s": 1.585,
+        "loss_after_1mm_ms": 116.2,
+        "first_loss_s": 1.7978,
+        "backing_peak_N": 5.2904169,
+        "withdrawal": {
+          "duration_s": 0.9054,
+          "mean_ring_N": 3.341569,
+          "mean_backing_N": -0.0060927438,
+          "mean_guide_N": -0.32829505,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.064181179,
+          "gravity_gain_mJ": 408.16421
+        },
+        "after_exit": {
+          "min_clear_mm": 0.0046458474,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 5.2904169,
+          "min_normal_N": 0.0
+        }
+      }
+    },
+    "slip-hard": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0009,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 186.80154,
+        "final_mm": 166.71573,
+        "com_peak_mm": 184.49013,
+        "com_final_mm": 163.9216,
+        "angle_deg": [
+          13.852798,
+          59.944836
+        ],
+        "yaw_deg": [
+          -5.4124654,
+          0.504036
+        ],
+        "peak_N": 10.171511,
+        "patch_peak_N": 8.0966075,
+        "max_depth_mm": 0.037168865,
+        "momentum_error_Ns": 2.2526732e-06,
+        "duration_s": 1.9888,
+        "first": {
+          "time_s": 0.6162,
+          "angle_deg": 15.106663,
+          "torque_Nmm": 0.63042207,
+          "normal_Nmm": 4.0242361,
+          "compression_N": 1.4354704,
+          "point_mm": [
+            8.5461515e-14,
+            -49.35308,
+            10.087985
+          ]
+        },
+        "hold": null,
+        "opening_work_mJ": 0.58455725,
+        "closing_work_mJ": 0.1382323,
+        "guide_max_angle_deg": 24.514923,
+        "initial_change_deg": 0.20821041,
+        "first_15ms_Nmm_s": 0.0037145615,
+        "free_at_s": 1.588,
+        "loss_after_1mm_ms": 127.2,
+        "first_loss_s": 1.8056,
+        "backing_peak_N": 8.0966075,
+        "withdrawal": {
+          "duration_s": 0.9092,
+          "mean_ring_N": 3.3949719,
+          "mean_backing_N": -0.0038566597,
+          "mean_guide_N": -0.37037597,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.077739239,
+          "gravity_gain_mJ": 408.36837
+        },
+        "after_exit": {
+          "min_clear_mm": 0.025427884,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 8.0966075,
+          "min_normal_N": 0.0
+        }
+      }
+    },
+    "slip-fine": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0001,
+        "contact_time": 0.0009,
+        "facets": 64,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 185.76762,
+        "final_mm": 165.72635,
+        "com_peak_mm": 183.42425,
+        "com_final_mm": 162.93831,
+        "angle_deg": [
+          13.81917,
+          56.459246
+        ],
+        "yaw_deg": [
+          -0.9402625,
+          4.8489777
+        ],
+        "peak_N": 8.8692645,
+        "patch_peak_N": 9.9338141,
+        "max_depth_mm": 0.042781185,
+        "momentum_error_Ns": 1.1123568e-06,
+        "duration_s": 1.9788,
+        "first": {
+          "time_s": 0.6169,
+          "angle_deg": 15.106768,
+          "torque_Nmm": 0.62379851,
+          "normal_Nmm": 3.5930391,
+          "compression_N": 1.2872251,
+          "point_mm": [
+            1.4529306e-15,
+            -49.404995,
+            10.103258
+          ]
+        },
+        "hold": null,
+        "opening_work_mJ": 0.49529172,
+        "closing_work_mJ": 0.096744822,
+        "guide_max_angle_deg": 24.460869,
+        "initial_change_deg": 0.20850596,
+        "first_15ms_Nmm_s": 0.0037186376,
+        "free_at_s": 1.585,
+        "loss_after_1mm_ms": 124.8,
+        "first_loss_s": 1.7973,
+        "backing_peak_N": 9.9338141,
+        "withdrawal": {
+          "duration_s": 0.9058,
+          "mean_ring_N": 3.3455489,
+          "mean_backing_N": -0.0037696448,
+          "mean_guide_N": -0.33215117,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.066628063,
+          "gravity_gain_mJ": 408.07236
+        },
+        "after_exit": {
+          "min_clear_mm": 0.026298942,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 9.9338141,
+          "min_normal_N": 0.0
+        }
+      }
+    },
+    "catch-time": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.5,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0001,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 210.45256,
+        "final_mm": 209.57753,
+        "com_peak_mm": 208.28097,
+        "com_final_mm": 207.4751,
+        "angle_deg": [
+          13.827751,
+          41.308165
+        ],
+        "yaw_deg": [
+          -4.6996342,
+          0.74229415
+        ],
+        "peak_N": 6.9322665,
+        "patch_peak_N": 5.7656517,
+        "max_depth_mm": 0.087033555,
+        "momentum_error_Ns": 1.6403379e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6161,
+          "angle_deg": 15.106629,
+          "torque_Nmm": 0.45672405,
+          "normal_Nmm": 2.098251,
+          "compression_N": 0.74799424,
+          "point_mm": [
+            1.0871095e-15,
+            -49.351007,
+            10.08721
+          ]
+        },
+        "hold": {
+          "clearance_mm": 67.815049,
+          "ring_up_N": 2.9111197,
+          "backing_up_N": 0.025689738,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.6883912,
+          "travel_mm": 2.8670795,
+          "angle_range_deg": 21.354942
+        },
+        "opening_work_mJ": 0.34717352,
+        "closing_work_mJ": 0.2884481,
+        "guide_max_angle_deg": 24.494519,
+        "initial_change_deg": 0.19602629,
+        "first_15ms_Nmm_s": 0.0037111567,
+        "free_at_s": 1.5869,
+        "loss_after_1mm_ms": 0.0,
+        "first_loss_s": null,
+        "backing_peak_N": 2.9724348,
+        "withdrawal": {
+          "duration_s": 0.9078,
+          "mean_ring_N": 3.3686203,
+          "mean_backing_N": -0.0084160951,
+          "mean_guide_N": -0.34384529,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.073358911,
+          "gravity_gain_mJ": 408.65692
+        },
+        "after_exit": {
+          "min_clear_mm": 0.027456421,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 2.9724348,
+          "min_normal_N": 1.1029566
+        }
+      }
+    },
+    "catch-mesh": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.5,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 64,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 210.41773,
+        "final_mm": 209.43826,
+        "com_peak_mm": 208.24269,
+        "com_final_mm": 207.37652,
+        "angle_deg": [
+          13.759524,
+          41.748523
+        ],
+        "yaw_deg": [
+          -8.0509267e-08,
+          1.1188177e-08
+        ],
+        "peak_N": 7.3202636,
+        "patch_peak_N": 3.6838008,
+        "max_depth_mm": 0.057847783,
+        "momentum_error_Ns": 3.3350594e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.617,
+          "angle_deg": 15.106803,
+          "torque_Nmm": 0.46570415,
+          "normal_Nmm": 2.2788342,
+          "compression_N": 0.8166468,
+          "point_mm": [
+            2.9871603e-16,
+            -49.406918,
+            10.104227
+          ]
+        },
+        "hold": {
+          "clearance_mm": 67.945223,
+          "ring_up_N": 2.9144397,
+          "backing_up_N": 0.023210876,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.6862343,
+          "travel_mm": 2.8540013,
+          "angle_range_deg": 21.324078
+        },
+        "opening_work_mJ": 0.36288275,
+        "closing_work_mJ": 0.3236199,
+        "guide_max_angle_deg": 24.441617,
+        "initial_change_deg": 0.19809106,
+        "first_15ms_Nmm_s": 0.0037165444,
+        "free_at_s": 1.5824,
+        "loss_after_1mm_ms": 0.0,
+        "first_loss_s": null,
+        "backing_peak_N": 3.4238913,
+        "withdrawal": {
+          "duration_s": 0.9028,
+          "mean_ring_N": 3.3292966,
+          "mean_backing_N": -0.01010729,
+          "mean_guide_N": -0.31387067,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.062318592,
+          "gravity_gain_mJ": 407.60029
+        },
+        "after_exit": {
+          "min_clear_mm": 0.04206251,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 3.1415203,
+          "min_normal_N": 1.1014264
+        }
+      }
+    },
+    "catch-hard": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.5,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0009,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 210.53824,
+        "final_mm": 209.43663,
+        "com_peak_mm": 208.33206,
+        "com_final_mm": 207.40577,
+        "angle_deg": [
+          13.80883,
+          41.579124
+        ],
+        "yaw_deg": [
+          -0.74253989,
+          4.0039432
+        ],
+        "peak_N": 7.4943934,
+        "patch_peak_N": 7.4943934,
+        "max_depth_mm": 0.038084709,
+        "momentum_error_Ns": 3.3743981e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6162,
+          "angle_deg": 15.106663,
+          "torque_Nmm": 0.63008576,
+          "normal_Nmm": 4.0499643,
+          "compression_N": 1.4446478,
+          "point_mm": [
+            1.345639e-13,
+            -49.35308,
+            10.087985
+          ]
+        },
+        "hold": {
+          "clearance_mm": 68.008521,
+          "ring_up_N": 2.9170865,
+          "backing_up_N": 0.021352581,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.7101909,
+          "travel_mm": 2.9038547,
+          "angle_range_deg": 21.582959
+        },
+        "opening_work_mJ": 0.36107561,
+        "closing_work_mJ": 0.32169954,
+        "guide_max_angle_deg": 24.514268,
+        "initial_change_deg": 0.20810178,
+        "first_15ms_Nmm_s": 0.003714533,
+        "free_at_s": 1.5824,
+        "loss_after_1mm_ms": 0.0,
+        "first_loss_s": null,
+        "backing_peak_N": 5.9813265,
+        "withdrawal": {
+          "duration_s": 0.9036,
+          "mean_ring_N": 3.3221729,
+          "mean_backing_N": -0.0074614726,
+          "mean_guide_N": -0.3118382,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.059873204,
+          "gravity_gain_mJ": 407.82056
+        },
+        "after_exit": {
+          "min_clear_mm": 0.047984265,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 5.3607697,
+          "min_normal_N": 1.3543678
+        }
+      }
+    },
+    "catch-fine": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.5,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0001,
+        "contact_time": 0.0009,
+        "facets": 64,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 210.48007,
+        "final_mm": 209.4865,
+        "com_peak_mm": 208.28503,
+        "com_final_mm": 207.42579,
+        "angle_deg": [
+          13.799593,
+          41.674601
+        ],
+        "yaw_deg": [
+          -3.4207608e-08,
+          2.0373067e-08
+        ],
+        "peak_N": 9.0736116,
+        "patch_peak_N": 5.6784561,
+        "max_depth_mm": 0.037135917,
+        "momentum_error_Ns": 1.6781844e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6169,
+          "angle_deg": 15.106768,
+          "torque_Nmm": 0.62379243,
+          "normal_Nmm": 3.5925932,
+          "compression_N": 1.2870654,
+          "point_mm": [
+            1.6426471e-15,
+            -49.404995,
+            10.103258
+          ]
+        },
+        "hold": {
+          "clearance_mm": 67.976447,
+          "ring_up_N": 2.9148276,
+          "backing_up_N": 0.022894242,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.7005213,
+          "travel_mm": 2.8812964,
+          "angle_range_deg": 21.511064
+        },
+        "opening_work_mJ": 0.35762541,
+        "closing_work_mJ": 0.31027843,
+        "guide_max_angle_deg": 24.461031,
+        "initial_change_deg": 0.20845584,
+        "first_15ms_Nmm_s": 0.0037186245,
+        "free_at_s": 1.5825,
+        "loss_after_1mm_ms": 0.0,
+        "first_loss_s": null,
+        "backing_peak_N": 5.6784561,
+        "withdrawal": {
+          "duration_s": 0.9033,
+          "mean_ring_N": 3.3349663,
+          "mean_backing_N": -0.0079826651,
+          "mean_guide_N": -0.31871919,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.065264422,
+          "gravity_gain_mJ": 407.54775
+        },
+        "after_exit": {
+          "min_clear_mm": 0.010701075,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 5.2154705,
+          "min_normal_N": 0.9083321
+        }
+      }
+    },
+    "reverse-time": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 180,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0001,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 0.0003573638,
+        "final_mm": -0.00022784508,
+        "com_peak_mm": 0.028644405,
+        "com_final_mm": 0.027269863,
+        "angle_deg": [
+          14.886451,
+          47.536971
+        ],
+        "yaw_deg": [
+          180.0,
+          180.0
+        ],
+        "peak_N": 2.0861294,
+        "patch_peak_N": 1.1472093,
+        "max_depth_mm": 0.26290665,
+        "momentum_error_Ns": 1.301218e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6608,
+          "angle_deg": 14.886451,
+          "torque_Nmm": 0.96308065,
+          "normal_Nmm": -0.034685859,
+          "compression_N": 1.0560851,
+          "point_mm": [
+            -6.6730554e-16,
+            -50.752044,
+            4.6735212
+          ]
+        },
+        "hold": {
+          "clearance_mm": -139.35023,
+          "ring_up_N": 0.0,
+          "backing_up_N": 0.0,
+          "guide_peak_N": 2.943,
+          "minimum_contact_N": 0.0,
+          "travel_mm": 9.3433817e-09,
+          "angle_range_deg": 0.19393006
+        },
+        "opening_work_mJ": 0.55009401,
+        "closing_work_mJ": 0.0,
+        "guide_max_angle_deg": 47.536971,
+        "initial_change_deg": 0.89555103,
+        "first_15ms_Nmm_s": 0.0079496094,
+        "free_at_s": null
+      }
+    },
+    "reverse-mesh": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 180,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 64,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 0.00040972932,
+        "final_mm": -0.00022783744,
+        "com_peak_mm": 0.028467397,
+        "com_final_mm": 0.027072431,
+        "angle_deg": [
+          14.886262,
+          47.376669
+        ],
+        "yaw_deg": [
+          180.0,
+          180.0
+        ],
+        "peak_N": 2.1028976,
+        "patch_peak_N": 1.1107004,
+        "max_depth_mm": 0.21156736,
+        "momentum_error_Ns": 2.4478096e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6618,
+          "angle_deg": 14.886262,
+          "torque_Nmm": 0.9954952,
+          "normal_Nmm": -0.0090050048,
+          "compression_N": 1.0861468,
+          "point_mm": [
+            5.2406007e-16,
+            -50.814603,
+            4.6700231
+          ]
+        },
+        "hold": {
+          "clearance_mm": -139.35023,
+          "ring_up_N": 0.0,
+          "backing_up_N": 0.0,
+          "guide_peak_N": 2.943,
+          "minimum_contact_N": 0.0,
+          "travel_mm": 9.3440972e-09,
+          "angle_range_deg": 0.19337555
+        },
+        "opening_work_mJ": 0.54081318,
+        "closing_work_mJ": 0.0,
+        "guide_max_angle_deg": 47.376669,
+        "initial_change_deg": 0.92673354,
+        "first_15ms_Nmm_s": 0.0081516567,
+        "free_at_s": null
+      }
+    },
+    "reverse-hard": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 180,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0009,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 0.00088923443,
+        "final_mm": -8.2023423e-05,
+        "com_peak_mm": 0.029125926,
+        "com_final_mm": 0.027452729,
+        "angle_deg": [
+          14.886433,
+          47.569639
+        ],
+        "yaw_deg": [
+          180.0,
+          180.0
+        ],
+        "peak_N": 3.1300251,
+        "patch_peak_N": 1.5891718,
+        "max_depth_mm": 0.10386467,
+        "momentum_error_Ns": 2.6350666e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6608,
+          "angle_deg": 14.886433,
+          "torque_Nmm": 1.59219,
+          "normal_Nmm": -0.057344883,
+          "compression_N": 1.7459155,
+          "point_mm": [
+            -1.073232e-11,
+            -50.752176,
+            4.6734778
+          ]
+        },
+        "hold": {
+          "clearance_mm": -139.35008,
+          "ring_up_N": 0.0,
+          "backing_up_N": 0.0,
+          "guide_peak_N": 2.943,
+          "minimum_contact_N": 0.0,
+          "travel_mm": 3.3606765e-09,
+          "angle_range_deg": 0.19398683
+        },
+        "opening_work_mJ": 0.56609803,
+        "closing_work_mJ": 0.0,
+        "guide_max_angle_deg": 47.569639,
+        "initial_change_deg": 0.89171433,
+        "first_15ms_Nmm_s": 0.0079747714,
+        "free_at_s": null
+      }
+    },
+    "reverse-fine": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 180,
+        "radius": 6.75,
+        "diagonal": 0.0,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0001,
+        "contact_time": 0.0009,
+        "facets": 64,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 0.00069223716,
+        "final_mm": -8.2019975e-05,
+        "com_peak_mm": 0.02876542,
+        "com_final_mm": 0.027204916,
+        "angle_deg": [
+          14.886296,
+          47.368717
+        ],
+        "yaw_deg": [
+          180.0,
+          180.0
+        ],
+        "peak_N": 2.9753477,
+        "patch_peak_N": 1.5576497,
+        "max_depth_mm": 0.13417058,
+        "momentum_error_Ns": 1.2132575e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6617,
+          "angle_deg": 14.886296,
+          "torque_Nmm": 1.6341207,
+          "normal_Nmm": -0.014754938,
+          "compression_N": 1.7814982,
+          "point_mm": [
+            -1.1258917e-15,
+            -50.812153,
+            4.6695936
+          ]
+        },
+        "hold": {
+          "clearance_mm": -139.35008,
+          "ring_up_N": 0.0,
+          "backing_up_N": 0.0,
+          "guide_peak_N": 2.943,
+          "minimum_contact_N": 0.0,
+          "travel_mm": 3.3628098e-09,
+          "angle_range_deg": 0.19340068
+        },
+        "opening_work_mJ": 0.54289109,
+        "closing_work_mJ": 0.0,
+        "guide_max_angle_deg": 47.368717,
+        "initial_change_deg": 0.93551756,
+        "first_15ms_Nmm_s": 0.0080388922,
+        "free_at_s": null
+      }
+    },
+    "diagonal-time": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 15,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0001,
+        "contact_time": 0.0015,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 192.94247,
+        "final_mm": 172.91055,
+        "com_peak_mm": 190.63112,
+        "com_final_mm": 170.42583,
+        "angle_deg": [
+          14.128974,
+          55.766487
+        ],
+        "yaw_deg": [
+          -27.956571,
+          11.264926
+        ],
+        "peak_N": 11.32218,
+        "patch_peak_N": 8.277917,
+        "max_depth_mm": 0.22392455,
+        "momentum_error_Ns": 2.6738018e-06,
+        "duration_s": 2.009,
+        "first": {
+          "time_s": 0.6157,
+          "angle_deg": 15.106559,
+          "torque_Nmm": 0.45986748,
+          "normal_Nmm": 1.8852485,
+          "compression_N": 0.72104519,
+          "point_mm": [
+            -3.3099237,
+            -48.922052,
+            9.9828638
+          ]
+        },
+        "hold": null,
+        "opening_work_mJ": 0.52292086,
+        "closing_work_mJ": 0.18451803,
+        "guide_max_angle_deg": 24.235188,
+        "initial_change_deg": 0.22408457,
+        "first_15ms_Nmm_s": 0.0037433661,
+        "free_at_s": 1.6326,
+        "loss_after_1mm_ms": 192.0,
+        "first_loss_s": 1.6463,
+        "backing_peak_N": 4.6106685,
+        "withdrawal": {
+          "duration_s": 0.9509,
+          "mean_ring_N": 4.5488558,
+          "mean_backing_N": -0.0044978009,
+          "mean_guide_N": -1.4075755,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.19378251,
+          "gravity_gain_mJ": 410.65918
+        },
+        "after_exit": {
+          "min_clear_mm": 0.0097367251,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 4.6106685,
+          "min_normal_N": 0.0
+        }
+      }
+    },
+    "diagonal-mesh": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 15,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0015,
+        "facets": 64,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 192.51888,
+        "final_mm": 172.43715,
+        "com_peak_mm": 190.05187,
+        "com_final_mm": 169.74198,
+        "angle_deg": [
+          14.081498,
+          57.956488
+        ],
+        "yaw_deg": [
+          -11.055179,
+          10.179699
+        ],
+        "peak_N": 11.893921,
+        "patch_peak_N": 6.8484921,
+        "max_depth_mm": 0.21475533,
+        "momentum_error_Ns": 6.1648726e-06,
+        "duration_s": 2.0058,
+        "first": {
+          "time_s": 0.617,
+          "angle_deg": 15.106803,
+          "torque_Nmm": 0.47429799,
+          "normal_Nmm": 2.0529138,
+          "compression_N": 0.78993316,
+          "point_mm": [
+            -3.0032836,
+            -49.051167,
+            10.020609
+          ]
+        },
+        "hold": null,
+        "opening_work_mJ": 0.58106317,
+        "closing_work_mJ": 0.21924798,
+        "guide_max_angle_deg": 24.180979,
+        "initial_change_deg": 0.22537772,
+        "first_15ms_Nmm_s": 0.0037447547,
+        "free_at_s": 1.6354,
+        "loss_after_1mm_ms": 184.6,
+        "first_loss_s": 1.6492,
+        "backing_peak_N": 6.8484921,
+        "withdrawal": {
+          "duration_s": 0.9534,
+          "mean_ring_N": 4.5649288,
+          "mean_backing_N": -0.005164397,
+          "mean_guide_N": -1.4253108,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.19145366,
+          "gravity_gain_mJ": 410.92163
+        },
+        "after_exit": {
+          "min_clear_mm": 0.11524198,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 6.8484921,
+          "min_normal_N": 0.0
+        }
+      }
+    },
+    "diagonal-hard": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 15,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0002,
+        "contact_time": 0.0009,
+        "facets": 32,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 210.26144,
+        "final_mm": 210.26144,
+        "com_peak_mm": 208.04187,
+        "com_final_mm": 207.95027,
+        "angle_deg": [
+          7.738308,
+          38.802683
+        ],
+        "yaw_deg": [
+          -10.977219,
+          10.260527
+        ],
+        "peak_N": 14.062172,
+        "patch_peak_N": 14.062172,
+        "max_depth_mm": 0.13667879,
+        "momentum_error_Ns": 2.0961928e-06,
+        "duration_s": 2.7,
+        "first": {
+          "time_s": 0.6158,
+          "angle_deg": 15.106594,
+          "torque_Nmm": 0.63709225,
+          "normal_Nmm": 3.3029221,
+          "compression_N": 1.2641598,
+          "point_mm": [
+            -3.3103295,
+            -48.92405,
+            9.9836192
+          ]
+        },
+        "hold": {
+          "clearance_mm": 66.394511,
+          "ring_up_N": 2.945816,
+          "backing_up_N": -0.0090293177,
+          "guide_peak_N": 0.0,
+          "minimum_contact_N": 2.7653161,
+          "travel_mm": 2.8457783,
+          "angle_range_deg": 26.114251
+        },
+        "opening_work_mJ": 0.39460748,
+        "closing_work_mJ": 0.2976425,
+        "guide_max_angle_deg": 24.252538,
+        "initial_change_deg": 0.23706548,
+        "first_15ms_Nmm_s": 0.0037483013,
+        "free_at_s": 1.6274,
+        "loss_after_1mm_ms": 129.2,
+        "first_loss_s": 1.64,
+        "backing_peak_N": 7.0330628,
+        "withdrawal": {
+          "duration_s": 0.9458,
+          "mean_ring_N": 4.5242261,
+          "mean_backing_N": -0.0029313024,
+          "mean_guide_N": -1.3874248,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.19087,
+          "gravity_gain_mJ": 411.32111
+        },
+        "after_exit": {
+          "min_clear_mm": 0.08740821,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 7.0330628,
+          "min_normal_N": 0.0
+        }
+      }
+    },
+    "diagonal-fine": {
+      "trial": {
+        "tilt": 15,
+        "yaw": 0,
+        "radius": 6.75,
+        "diagonal": 15,
+        "aim": 0.0,
+        "high": 0.0,
+        "friction": 0.4,
+        "drag": 0.3,
+        "guide_friction": 0.1,
+        "dt": 0.0001,
+        "contact_time": 0.0009,
+        "facets": 64,
+        "control": "draw",
+        "returning": false
+      },
+      "result": {
+        "peak_mm": 192.34133,
+        "final_mm": 172.33525,
+        "com_peak_mm": 190.10485,
+        "com_final_mm": 169.88088,
+        "angle_deg": [
+          14.100791,
+          55.900559
+        ],
+        "yaw_deg": [
+          -32.395306,
+          10.589813
+        ],
+        "peak_N": 14.265759,
+        "patch_peak_N": 7.6930049,
+        "max_depth_mm": 0.13833038,
+        "momentum_error_Ns": 2.3995832e-06,
+        "duration_s": 2.0045,
+        "first": {
+          "time_s": 0.6169,
+          "angle_deg": 15.106768,
+          "torque_Nmm": 0.64213656,
+          "normal_Nmm": 3.3082945,
+          "compression_N": 1.2724938,
+          "point_mm": [
+            -3.0027967,
+            -49.049306,
+            10.019654
+          ]
+        },
+        "hold": null,
+        "opening_work_mJ": 0.51216821,
+        "closing_work_mJ": 0.17350596,
+        "guide_max_angle_deg": 24.20833,
+        "initial_change_deg": 0.23502583,
+        "first_15ms_Nmm_s": 0.0037492519,
+        "free_at_s": 1.6321,
+        "loss_after_1mm_ms": 211.8,
+        "first_loss_s": 1.6454,
+        "backing_peak_N": 6.9368272,
+        "withdrawal": {
+          "duration_s": 0.9504,
+          "mean_ring_N": 4.5573481,
+          "mean_backing_N": -0.004414176,
+          "mean_guide_N": -1.4177525,
+          "weight_N": 2.943,
+          "net_from_momentum_N": 0.19218149,
+          "gravity_gain_mJ": 410.79438
+        },
+        "after_exit": {
+          "min_clear_mm": 0.0088486544,
+          "guide_peak_N": 0.0,
+          "backing_peak_N": 6.9368272,
+          "min_normal_N": 0.0
+        }
+      }
+    }
+  },
+  "screens": {
+    "rocker": [
+      {
+        "tail": 14.8,
+        "gap": 0.2,
+        "yaw_fraction": 0.5,
+        "tilt_deg": 0.77429086,
+        "rise_mm": 0.2,
+        "underside_mm": 0.4,
+        "through_vertical": false
+      },
+      {
+        "tail": 4.0,
+        "gap": 0.2,
+        "yaw_fraction": 0.23964588,
+        "tilt_deg": 2.865984,
+        "rise_mm": 1.28,
+        "underside_mm": 1.48,
+        "through_vertical": false
+      },
+      {
+        "tail": 1.0,
+        "gap": 0.2,
+        "yaw_fraction": 0.11768212,
+        "tilt_deg": 11.536959,
+        "rise_mm": 5.72,
+        "underside_mm": 5.92,
+        "through_vertical": false
+      },
+      {
+        "tail": 0.5,
+        "gap": 0.2,
+        "yaw_fraction": 0.082975445,
+        "tilt_deg": 23.578178,
+        "rise_mm": 11.64,
+        "underside_mm": 11.84,
+        "through_vertical": false
+      },
+      {
+        "tail": 0.2,
+        "gap": 0.2,
+        "yaw_fraction": 0.052388933,
+        "tilt_deg": 90.0,
+        "rise_mm": 29.4,
+        "underside_mm": 29.6,
+        "through_vertical": true
+      },
+      {
+        "tail": 14.8,
+        "gap": 0.6,
+        "yaw_fraction": 0.5,
+        "tilt_deg": 2.3234386,
+        "rise_mm": 0.6,
+        "underside_mm": 1.2,
+        "through_vertical": false
+      },
+      {
+        "tail": 4.0,
+        "gap": 0.6,
+        "yaw_fraction": 0.23964588,
+        "tilt_deg": 8.6269266,
+        "rise_mm": 3.84,
+        "underside_mm": 4.44,
+        "through_vertical": false
+      },
+      {
+        "tail": 1.0,
+        "gap": 0.6,
+        "yaw_fraction": 0.11768212,
+        "tilt_deg": 36.869898,
+        "rise_mm": 17.16,
+        "underside_mm": 17.76,
+        "through_vertical": false
+      },
+      {
+        "tail": 0.5,
+        "gap": 0.6,
+        "yaw_fraction": 0.082975445,
+        "tilt_deg": 90.0,
+        "rise_mm": 29.1,
+        "underside_mm": 29.7,
+        "through_vertical": true
+      },
+      {
+        "tail": 0.2,
+        "gap": 0.6,
+        "yaw_fraction": 0.052388933,
+        "tilt_deg": 90.0,
+        "rise_mm": 29.4,
+        "underside_mm": 30.0,
+        "through_vertical": true
+      }
+    ],
+    "strap": [
+      {
+        "diameter": 12.0,
+        "span_mm": 26.0,
+        "payout_mm": 10.377787,
+        "stretch_percent": 39.914564,
+        "wrap_deg": 99.100562
+      },
+      {
+        "diameter": 13.5,
+        "span_mm": 26.0,
+        "payout_mm": 12.930667,
+        "stretch_percent": 49.733335,
+        "wrap_deg": 109.75891
+      },
+      {
+        "diameter": 15.0,
+        "span_mm": 26.0,
+        "payout_mm": 15.69835,
+        "stretch_percent": 60.378268,
+        "wrap_deg": 119.92656
+      },
+      {
+        "diameter": 18.0,
+        "span_mm": 26.0,
+        "payout_mm": 21.799608,
+        "stretch_percent": 83.844646,
+        "wrap_deg": 138.78061
+      },
+      {
+        "diameter": 23.0,
+        "span_mm": 26.0,
+        "payout_mm": 33.3155,
+        "stretch_percent": 128.13654,
+        "wrap_deg": 165.98587
+      }
+    ],
+    "toggle": [
+      {
+        "height": 1.0,
+        "run_mm": 25.980762,
+        "closure_mm": 0.019237886,
+        "input_per_output_N": 25.980762
+      },
+      {
+        "height": 4.0,
+        "run_mm": 25.690465,
+        "closure_mm": 0.30953484,
+        "input_per_output_N": 6.4226163
+      },
+      {
+        "height": 12.0,
+        "run_mm": 23.065125,
+        "closure_mm": 2.9348748,
+        "input_per_output_N": 1.9220938
+      },
+      {
+        "height": 18.0,
+        "run_mm": 18.761663,
+        "closure_mm": 7.238337,
+        "input_per_output_N": 1.0423146
+      },
+      {
+        "height": 23.0,
+        "run_mm": 12.124356,
+        "closure_mm": 13.875644,
+        "input_per_output_N": 0.5271459
+      }
+    ],
+    "smooth": [
+      {
+        "radius": 6.0,
+        "normal_z_max": -0.42168675,
+        "edge_normal_arm_mm": -12.481928,
+        "friction_for_positive_z": 0.46505725,
+        "extra_height_to_level_mm": 3.5
+      },
+      {
+        "radius": 6.75,
+        "normal_z_max": -0.46961326,
+        "edge_normal_arm_mm": -13.900552,
+        "friction_for_positive_z": 0.53191531,
+        "extra_height_to_level_mm": 4.25
+      },
+      {
+        "radius": 7.5,
+        "normal_z_max": -0.51020408,
+        "edge_normal_arm_mm": -15.102041,
+        "friction_for_positive_z": 0.59322375,
+        "extra_height_to_level_mm": 5.0
+      },
+      {
+        "radius": 9.0,
+        "normal_z_max": -0.57522124,
+        "edge_normal_arm_mm": -17.026549,
+        "friction_for_positive_z": 0.70320627,
+        "extra_height_to_level_mm": 6.5
+      }
+    ],
+    "slider": {
+      "angles": 72,
+      "forward": 35,
+      "reversible": 70
+    },
+    "pressure_N": {
+      "0.3": 9.81,
+      "0.4": 7.3575,
+      "0.5": 5.886
+    }
+  },
+  "smooth": [
+    {
+      "tilt": 0,
+      "route": "inside",
+      "total": 12960,
+      "misses": 0,
+      "positive": [
+        0,
+        2998,
+        3466
+      ],
+      "all_at_yaw": [
+        0,
+        0,
+        0
+      ],
+      "any_at_yaw": [
+        0,
+        49,
+        72
+      ]
+    },
+    {
+      "tilt": 0,
+      "route": "outside",
+      "total": 12960,
+      "misses": 0,
+      "positive": [
+        0,
+        2146,
+        4094
+      ],
+      "all_at_yaw": [
+        0,
+        0,
+        0
+      ],
+      "any_at_yaw": [
+        0,
+        57,
+        72
+      ]
+    },
+    {
+      "tilt": 5,
+      "route": "inside",
+      "total": 12960,
+      "misses": 0,
+      "positive": [
+        0,
+        7358,
+        10510
+      ],
+      "all_at_yaw": [
+        0,
+        0,
+        1
+      ],
+      "any_at_yaw": [
+        0,
+        72,
+        72
+      ]
+    },
+    {
+      "tilt": 5,
+      "route": "outside",
+      "total": 12960,
+      "misses": 0,
+      "positive": [
+        113,
+        7432,
+        9220
+      ],
+      "all_at_yaw": [
+        0,
+        21,
+        21
+      ],
+      "any_at_yaw": [
+        19,
+        61,
+        72
+      ]
+    },
+    {
+      "tilt": 10,
+      "route": "inside",
+      "total": 12960,
+      "misses": 0,
+      "positive": [
+        178,
+        9152,
+        12960
+      ],
+      "all_at_yaw": [
+        0,
+        0,
+        72
+      ],
+      "any_at_yaw": [
+        45,
+        72,
+        72
+      ]
+    },
+    {
+      "tilt": 10,
+      "route": "outside",
+      "total": 12960,
+      "misses": 0,
+      "positive": [
+        4096,
+        6180,
+        9790
+      ],
+      "all_at_yaw": [
+        0,
+        0,
+        29
+      ],
+      "any_at_yaw": [
+        45,
+        61,
+        72
+      ]
+    },
+    {
+      "tilt": 15,
+      "route": "inside",
+      "total": 12960,
+      "misses": 0,
+      "positive": [
+        3272,
+        8669,
+        12450
+      ],
+      "all_at_yaw": [
+        0,
+        0,
+        38
+      ],
+      "any_at_yaw": [
+        65,
+        72,
+        72
+      ]
+    },
+    {
+      "tilt": 15,
+      "route": "outside",
+      "total": 12960,
+      "misses": 0,
+      "positive": [
+        5940,
+        5657,
+        10048
+      ],
+      "all_at_yaw": [
+        15,
+        0,
+        31
+      ],
+      "any_at_yaw": [
+        51,
+        61,
+        72
+      ]
+    }
+  ],
+  "half_step": [
+    {
+      "tilt": 0,
+      "route": "inside",
+      "total": 25920,
+      "misses": 0,
+      "positive": [
+        0,
+        5992,
+        6952
+      ],
+      "all_at_yaw": [
+        0,
+        0,
+        0
+      ],
+      "any_at_yaw": [
+        0,
+        97,
+        144
+      ]
+    },
+    {
+      "tilt": 0,
+      "route": "outside",
+      "total": 25920,
+      "misses": 0,
+      "positive": [
+        0,
+        4286,
+        8148
+      ],
+      "all_at_yaw": [
+        0,
+        0,
+        0
+      ],
+      "any_at_yaw": [
+        0,
+        115,
+        144
+      ]
+    },
+    {
+      "tilt": 5,
+      "route": "inside",
+      "total": 25920,
+      "misses": 0,
+      "positive": [
+        0,
+        14728,
+        21014
+      ],
+      "all_at_yaw": [
+        0,
+        0,
+        1
+      ],
+      "any_at_yaw": [
+        0,
+        144,
+        144
+      ]
+    },
+    {
+      "tilt": 5,
+      "route": "outside",
+      "total": 25920,
+      "misses": 0,
+      "positive": [
+        225,
+        14858,
+        18440
+      ],
+      "all_at_yaw": [
+        0,
+        41,
+        41
+      ],
+      "any_at_yaw": [
+        39,
+        121,
+        144
+      ]
+    },
+    {
+      "tilt": 10,
+      "route": "inside",
+      "total": 25920,
+      "misses": 0,
+      "positive": [
+        352,
+        18312,
+        25920
+      ],
+      "all_at_yaw": [
+        0,
+        0,
+        144
+      ],
+      "any_at_yaw": [
+        89,
+        144,
+        144
+      ]
+    },
+    {
+      "tilt": 10,
+      "route": "outside",
+      "total": 25920,
+      "misses": 0,
+      "positive": [
+        8206,
+        12366,
+        19622
+      ],
+      "all_at_yaw": [
+        0,
+        0,
+        57
+      ],
+      "any_at_yaw": [
+        89,
+        121,
+        144
+      ]
+    },
+    {
+      "tilt": 15,
+      "route": "inside",
+      "total": 25920,
+      "misses": 0,
+      "positive": [
+        6534,
+        17359,
+        24870
+      ],
+      "all_at_yaw": [
+        0,
+        0,
+        74
+      ],
+      "any_at_yaw": [
+        131,
+        144,
+        144
+      ]
+    },
+    {
+      "tilt": 15,
+      "route": "outside",
+      "total": 25920,
+      "misses": 0,
+      "positive": [
+        11880,
+        11335,
+        20128
+      ],
+      "all_at_yaw": [
+        29,
+        0,
+        63
+      ],
+      "any_at_yaw": [
+        103,
+        121,
+        144
+      ]
+    }
+  ],
+  "support": {
+    "top_mm": 6.5,
+    "window_mm": [
+      73.0,
+      40.7,
+      69.8
+    ],
+    "hole_mm": 18.0,
+    "thickness_mm": 16.3,
+    "solid_above_cm3": 28.843559,
+    "room_mm": 0.4,
+    "yaw_count": 72,
+    "limit_deg": 0.77429086,
+    "chord_mm": 11.034831,
+    "groups": {
+      "bank": {
+        "count": 162,
+        "fields": 486,
+        "margin_mm": 21.497384,
+        "at": "60x95 @ -5,-5 / 5deg",
+        "rise_mm": {
+          "value": 0.66104182,
+          "axis": "Y",
+          "at": "70x110 @ -5,0 / -5deg"
+        },
+        "tilt_deg": {
+          "value": 0.46771026,
+          "axis": "X",
+          "at": "60x95 @ 0,-5 / 0deg"
+        }
+      },
+      "disc": {
+        "count": 18,
+        "fields": 54,
+        "margin_mm": 12.970563,
+        "at": "D40 @ -5,-5 / 0deg",
+        "rise_mm": {
+          "value": 0.4728117,
+          "axis": "diagonal",
+          "at": "D56 @ -5,0 / 0deg"
+        },
+        "tilt_deg": {
+          "value": 0.5729387,
+          "axis": "Y",
+          "at": "D40 @ -5,5 / 0deg"
+        }
+      },
+      "USB disc": {
+        "count": 18,
+        "fields": 54,
+        "margin_mm": 5.5,
+        "at": "D40 @ 0,-20 / 0deg",
+        "rise_mm": {
+          "value": 0.65481897,
+          "axis": "X",
+          "at": "D40 @ 5,-20 / 0deg"
+        },
+        "tilt_deg": {
+          "value": 0.9378753,
+          "axis": "X",
+          "at": "D40 @ 5,-20 / 0deg"
+        }
+      },
+      "envelope": {
+        "count": 162,
+        "fields": 486,
+        "margin_mm": 24.5,
+        "at": "70.6x102.0 @ -5,-5 / -5deg",
+        "rise_mm": {
+          "value": 0.62718539,
+          "axis": "Y",
+          "at": "70.6x104.0 @ -5,0 / -5deg"
+        },
+        "tilt_deg": {
+          "value": 0.38844001,
+          "axis": "X",
+          "at": "70.6x102.0 @ 0,-5 / 0deg"
+        }
+      }
+    },
+    "examples": [
+      {
+        "width": 60,
+        "length": 95,
+        "y": 0,
+        "residual_mm": 21.5,
+        "area_mm2": 5700
+      },
+      {
+        "width": 60,
+        "length": 95,
+        "y": -20,
+        "residual_mm": 21.5,
+        "area_mm2": 5700
+      },
+      {
+        "width": 60,
+        "length": 95,
+        "y": -15,
+        "residual_mm": 21.5,
+        "area_mm2": 5700
+      },
+      {
+        "width": 65,
+        "length": 100,
+        "y": 0,
+        "residual_mm": 24.0,
+        "area_mm2": 6500
+      },
+      {
+        "width": 65,
+        "length": 100,
+        "y": -20,
+        "residual_mm": 24.0,
+        "area_mm2": 6500
+      },
+      {
+        "width": 65,
+        "length": 100,
+        "y": -15,
+        "residual_mm": 24.0,
+        "area_mm2": 6500
+      },
+      {
+        "width": 70,
+        "length": 110,
+        "y": 0,
+        "residual_mm": 26.5,
+        "area_mm2": 7700
+      },
+      {
+        "width": 70,
+        "length": 110,
+        "y": -20,
+        "residual_mm": 26.5,
+        "area_mm2": 7700
+      },
+      {
+        "width": 70,
+        "length": 110,
+        "y": -15,
+        "residual_mm": 26.5,
+        "area_mm2": 7700
+      },
+      {
+        "width": 40,
+        "length": 0,
+        "y": 0,
+        "residual_mm": 15.0,
+        "area_mm2": 1256.6371
+      },
+      {
+        "width": 56,
+        "length": 0,
+        "y": 0,
+        "residual_mm": 20.0,
+        "area_mm2": 2463.0086
+      },
+      {
+        "width": 40,
+        "length": 0,
+        "y": -20,
+        "residual_mm": 5.5,
+        "area_mm2": 1256.6371
+      },
+      {
+        "width": 40,
+        "length": 0,
+        "y": -15,
+        "residual_mm": 8.0,
+        "area_mm2": 1256.6371
+      },
+      {
+        "width": 56,
+        "length": 0,
+        "y": -20,
+        "residual_mm": 16.0,
+        "area_mm2": 2463.0086
+      },
+      {
+        "width": 56,
+        "length": 0,
+        "y": -15,
+        "residual_mm": 16.0,
+        "area_mm2": 2463.0086
+      },
+      {
+        "width": 70.6,
+        "length": 102.0,
+        "y": 0,
+        "residual_mm": 26.5,
+        "area_mm2": 7201.2
+      },
+      {
+        "width": 70.6,
+        "length": 102.0,
+        "y": -20,
+        "residual_mm": 26.5,
+        "area_mm2": 7201.2
+      },
+      {
+        "width": 70.6,
+        "length": 102.0,
+        "y": -15,
+        "residual_mm": 26.5,
+        "area_mm2": 7201.2
+      },
+      {
+        "width": 70.6,
+        "length": 104.0,
+        "y": 0,
+        "residual_mm": 26.5,
+        "area_mm2": 7342.4
+      },
+      {
+        "width": 70.6,
+        "length": 104.0,
+        "y": -20,
+        "residual_mm": 26.5,
+        "area_mm2": 7342.4
+      },
+      {
+        "width": 70.6,
+        "length": 104.0,
+        "y": -15,
+        "residual_mm": 26.5,
+        "area_mm2": 7342.4
+      },
+      {
+        "width": 72.0,
+        "length": 103.0,
+        "y": 0,
+        "residual_mm": 27.5,
+        "area_mm2": 7416.0
+      },
+      {
+        "width": 72.0,
+        "length": 103.0,
+        "y": -20,
+        "residual_mm": 27.5,
+        "area_mm2": 7416.0
+      },
+      {
+        "width": 72.0,
+        "length": 103.0,
+        "y": -15,
+        "residual_mm": 27.5,
+        "area_mm2": 7416.0
+      }
+    ],
+    "continuous": {
+      "bank": {
+        "cells": 250,
+        "covered": 250,
+        "extra_inset_mm": 5.6082259,
+        "residual_mm": 14.792893,
+        "at": "60x95 @ -0.5,-0.5 / 0deg"
+      },
+      "discs": {
+        "cells": 100,
+        "covered": 100,
+        "extra_inset_mm": 0.70710678,
+        "residual_mm": 11.792893,
+        "at": "D40 @ -0.5,-4.5 / 0deg"
+      }
+    },
+    "witnesses": {
+      "shift": {
+        "centre_y": -20,
+        "width": 40,
+        "length": 0,
+        "crest": -20.0,
+        "runs": [
+          12.0,
+          20.0
+        ],
+        "arm": 16.0,
+        "states": [
+          {
+            "load_y": -24,
+            "tilt_deg": 0.95484125,
+            "rise_mm": 0.66657409,
+            "lower_001_mm3": 1.5052364,
+            "intersection_mm3": 0.0
+          },
+          {
+            "load_y": -16,
+            "tilt_deg": -0.5729387,
+            "rise_mm": 0.39998,
+            "lower_001_mm3": 6.3380933,
+            "intersection_mm3": 0.0
+          }
+        ],
+        "reversal_mm": 0.53327705
+      },
+      "full": {
+        "centre_y": 5,
+        "width": 65,
+        "length": 100,
+        "crest": 12.0,
+        "runs": [
+          57.0,
+          29.0
+        ],
+        "arm": 22.0,
+        "states": [
+          {
+            "load_y": -3,
+            "tilt_deg": 0.201037,
+            "rise_mm": 0.35087503,
+            "lower_001_mm3": 29.751736,
+            "intersection_mm3": 0.0
+          },
+          {
+            "load_y": 13,
+            "tilt_deg": -0.39513704,
+            "rise_mm": 0.68963877,
+            "lower_001_mm3": 18.96734,
+            "intersection_mm3": 0.0
+          }
+        ],
+        "reversal_mm": 0.59309287
+      },
+      "disc": {
+        "centre_y": 5,
+        "width": 40,
+        "length": 0,
+        "crest": 5.0,
+        "runs": [
+          20.0,
+          20.0
+        ],
+        "arm": 10.0,
+        "states": [
+          {
+            "load_y": 1,
+            "tilt_deg": 0.5729387,
+            "rise_mm": 0.39998,
+            "lower_001_mm3": 6.382886,
+            "intersection_mm3": 0.0
+          },
+          {
+            "load_y": 9,
+            "tilt_deg": -0.5729387,
+            "rise_mm": 0.39998,
+            "lower_001_mm3": 6.382886,
+            "intersection_mm3": 0.0
+          }
+        ],
+        "reversal_mm": 0.39998
+      }
+    }
+  }
+}
