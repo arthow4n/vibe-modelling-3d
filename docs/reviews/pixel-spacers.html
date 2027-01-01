@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; media-src blob:; img-src 'self'">
+<link rel="icon" href="../workshop.svg">
+<title>Pixel 11 Pro XL · Charging spacers</title>
+<link rel="stylesheet" href="../objects/product.css">
+<link rel="stylesheet" href="../objects/use.css">
+<script type="module" src="../objects/pixel-spacers-ui.mjs"></script>
+<style>
+h1{font-size:clamp(1.9rem,4vw,3.8rem)}
+.guide nav{margin:14px 0}
+#motion{margin:12px 0}
+#motion input{width:100%}
+#note{margin:8px 0 16px}
+#test{max-width:72ch;margin-bottom:32px}
+#test p,li{margin:10px 0}
+#files{display:flex;flex-wrap:wrap;gap:12px;font-weight:650;margin-block:16px}
+#files a{padding:10px;background:#e2eee8;border-radius:8px}
+#files a:first-child{background:var(--accent);color:white}
+@media(max-width:850px){.scene{height:36svh}header{font-size:.84rem}.guide nav a{padding:6px}.under{flex-wrap:wrap;gap:4px}}
+</style>
+</head>
+<body>
+<header><a href="../#review-pixel-spacers">← Workshop</a><span class="status">Wireless charging untested</span></header>
+<main>
+<section class="product">
+<div class="intro">
+<small>Pixel 11 Pro XL · Measurement only</small>
+<h1>Charging spacers</h1>
+<p>How much space can you leave between your phone and power bank? Try one flat 71.5 × 120 mm block at a time. These loose samples are not a case.</p>
+</div>
+  <div class="stage">
+    <div class="scene">
+      <canvas tabindex="0" aria-label="Turn the Pixel" hidden></canvas>
+      <img id="poster" src="../images/spacers/phone.webp" alt="5 mm block below the camera on the Pixel back">
+      <div id="pin" hidden></div>
+      <div class="tools" id="tools" hidden>
+        <button id="minus" aria-label="Zoom out">−</button>
+        <button id="plus" aria-label="Zoom in">+</button>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+    <div class="under">
+      <span id="hint">Still image · Print files below</span>
+      <button id="share" hidden>Copy for chat</button>
+    </div>
+    <div id="message" role="status"></div>
+    <input id="manual" hidden readonly aria-label="Link to this view">
+  </div>
+
+<div class="guide">
+<nav id="sizes" aria-label="Spacer thickness" hidden>
+<a href="#bare">0 mm</a><a href="#5">5 mm</a><a href="#10">10 mm</a><a href="#15">15 mm</a><a href="#plate">Plate</a>
+</nav>
+<strong id="reading">5 mm block</strong>
+<div id="motion" hidden><label for="lift">Lift off the phone</label><input id="lift" type="range" min="0" max="22" value="0"></div>
+<p id="note">Rounded corners toward USB. Keep clear of the camera.</p>
+<div id="useTools" hidden><a data-assembly href="pixel-spacers-d5dcdff4bd85.html#play=all">Play all · Setup</a></div>
+<a href="pixel-spacers-d5dcdff4bd85.html#view=sample&amp;sample=8">Inspect step · Contact</a>
+<div id="files">
+<a href="https://raw.githubusercontent.com/arthow4n/vibe-modelling-3d/master/model/pixel_spacers/pixel_spacers.step">One plate · STEP</a>
+<a href="https://raw.githubusercontent.com/arthow4n/vibe-modelling-3d/master/model/pixel_spacers/spacer_5mm.step">5 mm STEP</a>
+<a href="https://raw.githubusercontent.com/arthow4n/vibe-modelling-3d/master/model/pixel_spacers/spacer_10mm.step">10 mm STEP</a>
+<a href="https://raw.githubusercontent.com/arthow4n/vibe-modelling-3d/master/model/pixel_spacers/spacer_15mm.step">15 mm STEP</a>
+</div>
+</div>
+</section>
+<section id="test">
+<h2>Start with the bare phone</h2>
+<p>One Q2C trial · No print reported · Orca estimates 75.82 g of plain PETG and 2 h 2 min. Print flat at 100%, left to right 5 / 10 / 15 mm. Watch the first layer. Let cool, trim the brim and check each face for rocking.</p>
+<ol>
+<li>Measure centre and corners with calipers. Remove tools before charging. Keep the setup horizontal, cool and attended. Use the same bank, battery levels, temperature and coil alignment throughout.</li>
+<li>Check steady charging for several minutes at 0 mm. Note its position against the phone edges. Lift off and disconnect fully before every trial. Centre one measured block below the camera, then replace the bank in the same position. Stop if anything tips, slips or needs pressure.</li>
+<li>Try 5 mm first. Record start and continuous charging separately from magnetic pull or measured watts. Stop for unusual heat, warnings, interruptions or failure. Check for battery gain. A bank LED or icon alone is inconclusive. If unclear, cool down and repeat bare unless there was a safety warning. Only continue to 10 and 15 mm after a stable repeat. Never hang the phone.</li>
+</ol>
+<a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_spacers/README.md">Print settings, sources and test log</a>
+</section>
+</main></body></html>

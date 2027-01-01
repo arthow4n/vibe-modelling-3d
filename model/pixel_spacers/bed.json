@@ -1,0 +1,94 @@
+[
+  {
+    "name": "pixel_spacers",
+    "step_sha256": "26c0e05c67be132a6af00b378d5da4f57bdf748db213e3d7d1cba06211b667c9",
+    "stl_sha256": "ed1073dbd09ad97ee1f7777913d49b48fd2efb63d8f39f96bd695ecc0cec5bb2",
+    "solids": 3,
+    "enclosed_voids": 0,
+    "triangles": 1140,
+    "step_mm3": 256112.389,
+    "stl_mm3": 256111.4733,
+    "max_coordinate_error_mm": 0.000203,
+    "max_relative_volume_error": 3.58e-06,
+    "orca": {
+      "slicer_version": "2.4.2",
+      "placement": "center",
+      "temperatures": {
+        "requested": "Textured PEI Plate",
+        "bed_type": "Textured PEI Plate",
+        "bed_initial_c": [
+          "80"
+        ],
+        "bed_c": [
+          "80"
+        ],
+        "nozzle_initial_c": [
+          "245"
+        ],
+        "nozzle_c": [
+          "250"
+        ],
+        "q2c_starts": [
+          {
+            "plate": 1,
+            "print_start": {
+              "bed_c": 80,
+              "hotend_c": 245
+            },
+            "verified": true
+          }
+        ]
+      },
+      "plate_estimates": [
+        {
+          "plate": 1,
+          "filament_g": 75.82,
+          "normal_time": "2h 2m 14s"
+        }
+      ],
+      "review_required": false,
+      "primary_gcode_sha256": {
+        "plate_1.gcode": "2293deeaf4015fa9542a9dc26f4b2483b08cd2488dc3173bb60c44a7597d4006"
+      },
+      "notice_count": 0,
+      "support_probe": {
+        "ok": true,
+        "generated": false,
+        "supported_plates": [],
+        "effective_support_type": "tree(auto)",
+        "effective_support_threshold_angle": "30",
+        "effective_max_bridge_length_mm": "10"
+      },
+      "profiles": {
+        "printer": {
+          "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.4-nozzle.json",
+          "sha256": "9c90ce4b621cbdea40fcc457361ecbab7734c6fbd2be56fdcb8e15a69a767cfd"
+        },
+        "process": {
+          "file": "model/pixel_spacers/process.json",
+          "sha256": "a01b11a276a02305d6b9d02d8a654d250ea1785548c8c0b395f099e1ea66aa2c"
+        },
+        "filament": {
+          "file": ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json",
+          "sha256": "186159c2b3f1e046f0004e86bdf99722da291e31cc6472be277302767113e2db"
+        }
+      },
+      "cad": {
+        "source_sha256": "906d6f9def1e9cdb1a8012acb9527d37bee8ec2f692f3b1523ac4024c8555142",
+        "versions": {
+          "python": "3.14.11",
+          "cadquery": "2.8.0",
+          "ocp": "7.9.3.1"
+        },
+        "artifact_identity": "c7a79a823b122f48b7cba386e02aef6c5374e783ec4a171455168088f28e1dd1",
+        "step_sha256": "26c0e05c67be132a6af00b378d5da4f57bdf748db213e3d7d1cba06211b667c9",
+        "stl_sha256": "ed1073dbd09ad97ee1f7777913d49b48fd2efb63d8f39f96bd695ecc0cec5bb2",
+        "tessellation": {
+          "linear_mm": 0.003,
+          "angular_rad": 0.5,
+          "relative": false
+        }
+      }
+    }
+  }
+]
