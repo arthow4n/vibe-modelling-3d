@@ -571,6 +571,36 @@ gauge first. A clear local section cannot settle the rest of the solid.
 Always rebuild the chosen design from the production source and check its
 actual STEP, fit, motion and print evidence.
 
+## Build a sealed panel with ties
+
+For a flat sandwich with two solid skins, draw the rectangular air space
+once. Put square holes in that sketch wherever material should connect
+the skins. [`TiePanel`](panels.py) extrudes it perpendicular to the named
+plane. All lengths are in mm.
+
+```python
+import cadquery as cq
+from cad_inspection.panels import TiePanel, enclose_panels
+
+stock = cq.Workplane().box(12, 10, 2).val()
+air = TiePanel(plane='XY', centre=(0, 0, 0), width=10, height=8,
+               thickness=.4, tie=.8, columns=(-3, 0, 3), rows=(-2, 2))
+result = enclose_panels(stock, air)
+```
+
+This leaves six square posts and two 0.8 mm skins. `centre` is the world
+centre of the air box. Column and row offsets follow the named axes in
+order (`XY`, `XZ` or `YZ`). Keep every tie clear of the others and of
+the panel edges. Supply all panels at once on a valid solid with one
+closed outer shell. Their entire rectangular boxes must lie strictly
+inside that shell and clear of each other. For an open or clipped
+channel, use an ordinary Boolean such as `stock.cut(air.cutter())`.
+
+[Try the liner edit and see the checks](../performance/fixtures/panels/README.md).
+The helper only constructs geometry. Verify the actual skin thickness,
+tie spacing, assembly and toolpaths for the new design. Equal surfaces
+can tessellate differently and change a print program.
+
 ## Run a view
 
 From the repository root:

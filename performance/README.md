@@ -42,7 +42,16 @@ No performance study is required for ordinary modelling or documentation edits.
 
 ## Compare CAD edits
 
-[Try the two modelling studies](fixtures/features/README.md). If the edit
+If a wall has hundreds of through ties,
+[sketch the air space once](../cad_inspection/README.md#build-a-sealed-panel-with-ties).
+In [three warm liner comparisons](fixtures/panels/README.md#three-warm-pairs)
+against the original builder at `17a922bd`, median construction fell
+from 102.10 to 6.51 s. Including STEP, STL, review, slicing, reimport,
+path inspection and the independent fit checks, the median fell from
+**758.37 to 506.88 s**. Use this for new work. The changed triangulation
+needs fresh print evidence.
+
+For [Cove and Sprig](fixtures/features/README.md), if the edit
 changes a late feature, [keep the common solid](../cad_inspection/README.md#compare-edits-to-one-solid).
 If the edit reaches all the way back to a surface, [try a smaller view or
 a different way to make the cuts](#change-the-skin-itself). Neither study
