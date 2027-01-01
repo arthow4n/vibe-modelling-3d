@@ -7,6 +7,8 @@ description: Investigate articulated hand/arm contacts and sampled access paths 
 
 ## First watch a person do the job
 
+[Trace the approach](../cadquery-3d-design/references/design-decisions.md#pre-cad-concept-screen)
+before even a simplified probe study.
 Use the [worked sequence](../../../examples/fit/motion.md). Before fitting
 a pose, record an observed action, the differences from this product and
 the points hidden from view. Include grip changes, work height, shoulder

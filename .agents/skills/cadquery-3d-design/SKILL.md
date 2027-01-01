@@ -25,6 +25,9 @@ and verify the rest still fits. Move on when the complaint is addressed.
 
 For a new or reworked consumer product exterior, [study real products first](references/design-research.md#find-references-for-the-actual-problem).
 
+For a handling or access change, [check the approach against real use](references/design-decisions.md#pre-cad-concept-screen)
+before choosing a mechanism or a test.
+
 For an open design, start with the action you'd like to show the owner.
 Try it with the simplest familiar solution. **What still gets in the way?**
 

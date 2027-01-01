@@ -120,6 +120,32 @@ matching a reference.
 
 ## Pre-CAD concept screen
 
+For new or changed handling, access or a proxy for either, first
+[watch the action](design-research.md#watch-the-action). Reuse directly
+comparable observations. Before fitting poses or spending compute, sketch
+the loaded scene beside the real views. Use a section for tight access.
+
+Start clear of the object, outside any opening. Mark landmarks, wrist, palm,
+neighbouring fingers and the direction from knuckle to tip **before**
+curling. Does the probe stem point back along the observed finger in that
+frame? Trace the whole reach past obstructions to first purchase,
+through load, regrips and release to a stable end. Can the arm follow
+without a jump? At each change, show which surface drives the movement
+and what supports the load between poses, or explain passive motion.
+
+Compare the sketch and proposed test against a working example and a
+real failure. [Holding down a base and driving a slider](../../articulated-human-interaction/SKILL.md#put-the-hands-on-the-object-before-choosing-a-shape)
+require different contacts. Try reversing the probe, blocking entry or
+[lifting a driving pad](../../../../model/sunglasses_wrap/notes/grip.md).
+If the check misses the difference, fix it before running a sweep.
+
+If the approach contradicts the evidence or a critical step is unseen,
+stop that study. Change the approach or keep only an independent, narrower
+result. A [flat landing](../../../../model/pixel_pickup/notes/fill.md) can hide
+a lifting edge. Trace the finger from the pocket mouth to that edge.
+Clearance alone cannot decide usability. Leave the action
+unknown instead of animating or simulating an invented grip.
+
 Find what makes a dimension too small and what makes it too large. A guide
 must admit the thickest card. With the thinnest, can it stop a lean before
 the weight passes the bottom corner? A deeper guide can hide the picture.

@@ -29,6 +29,11 @@ Respect stopped work. Preserve accepted objects.
   representation of the loaded product to find a reason to drop your
   favourite. Check the silhouette, effort and print burden together.
 
+Before costly CAD, simulation, rendering or slicing for a new or changed
+human action, **[watch real use and trace the motion](.agents/skills/cadquery-3d-design/references/design-decisions.md#pre-cad-concept-screen)**.
+Include changes to access and tests that stand in for a person, even a
+single probe. Stop dependent work if the action is unsupported.
+
 For a new or changed grip, **try the whole action before detailing the joint**.
 Render and inspect [full hands](.agents/skills/articulated-human-interaction/SKILL.md)
 from both sides. Include the palm, neighbouring fingers, wrists, other hand

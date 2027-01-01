@@ -1,17 +1,17 @@
 # Learn from products in use
 
 Look outside the repository while the [layout](design-decisions.md#inexpensive-visual-and-form-exploration)
-can still change. A routine spacer, known solution or local revision needs
-no survey. For a consequential open choice, find out how someone already
+can still change. A routine spacer or local fix with unchanged handling
+and access needs no survey. For a consequential open choice, find out how someone already
 does the job, including the version without an accessory.
 
 ## Find references for the actual problem
 
 For a new or reworked consumer product shape, start with several verified
-manufacturer or retailer photos of products on sale. Look for actual use
-when available. Favour a familiar silhouette with proportions, closure
-and seams that make sense together. Compare the proposal and references
-side by side at comparable angles and scale. Identify each product, link
+manufacturer or retailer photos of products on sale. Open the photos and
+compare real examples before sketching. Favour a familiar silhouette
+with proportions, closure and seams that make sense together.
+Compare the proposal and references side by side at comparable angles and scale. Identify each product, link
 its source and state what the view shows. Omit trademarks and leave
 hidden dimensions unknown unless documented or measured.
 
@@ -43,20 +43,39 @@ can change the pose without picking anything up.
   Seek independent makes and failures. Check material, orientation,
   supports, hardware and cleanup against the [owner's setup](user-preferences.md#printer-manufacturing-and-available-hardware).
 
+## Watch the action
+
+Name the job in its setting, such as getting a phone out of a pocket.
+Search across real products and demonstrations by task, including ordinary
+use without the proposed mechanism. Open the photographs and step through
+camera footage of a person doing it. Inspect the lead-in and aftermath.
+A posed still or product shot can show shape. Neither establishes motion.
+Captions, search previews and generated images cannot supply an observation.
+
+With the object, link the original public source and identify the photo
+or video timestamps and view. Say what you saw, what you inferred and
+what remains hidden. Record visible contacts and hand orientation
+relative to the object. Compare size, openings, support and mechanism.
+A different catch may explain the reach but say nothing about release.
+Keep each take separate across cuts and examples. Never join fragments
+into an observed sequence. Seek another angle or demonstration for a
+decisive gap. Keep third-party media and private feedback out of GitHub.
+No private recording is required.
+
 ## Convert precedents into original, printable concepts
 
 Inspect the source. Separate observed operation from inferred internals and
 a render from a physical print. An AI-generated picture can suggest a form
 but cannot show how an existing product works. Seek corroboration when
 consequential. If access fails, use supplied material or [local evidence](reusable-model-lessons.md)
-and identify important gaps. Stop searching when the choice is informed.
+only for what it shows. Leave gaps open. Stop when the choice is informed.
 
 Try the borrowed principle with the **actual constraints**. Draw it in
 [original sketches](design-decisions.md#inexpensive-visual-and-form-exploration)
 and [try to rule it out](design-decisions.md#pre-cad-concept-screen). Is
 it still easier to carry, operate, put away and make? Preserve only
 decision-relevant links, observations, transfer limits and rationale with
-the object. Link third-party images instead of copying them without permission.
+the object. Link to third-party images at the source.
 Respect [licensing and attribution](../../../../AGENTS.md#delivery-and-provenance).
 
 ## What to borrow from other modelling workflows

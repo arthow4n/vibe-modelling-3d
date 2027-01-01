@@ -17,7 +17,8 @@ grips](../../model/sunglasses_wrap/notes/comparison.md) with the
 See the slide for a change of grip and the wrap for a second guiding
 digit during only part of the opening.
 
-**Start here for a new action.** [Observe and compare two real presses](pump.md).
+**Start here for a new action.** [Check the approach against real use](../../.agents/skills/cadquery-3d-design/references/design-decisions.md#pre-cad-concept-screen)
+before fitting. [Observe and compare two real presses](pump.md).
 Then follow the [fit](../../tests/test_contact_pose.py) and the
 [independent scene test](../../tests/pump.mjs). Both run offline.
 
