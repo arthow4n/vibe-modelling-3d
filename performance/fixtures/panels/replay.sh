@@ -43,8 +43,8 @@ if [[ "$1" == liner ]]; then
     if [[ "$2" == .7 ]]; then
         time ./evaluate_model.py "$n/brush.py" --threads 1 --fresh "${dependencies[@]}" \
             --summary --report "$n/brush.json"
-        cat "$n/contact.json"
-        echo
+        jq -e 'select(.clear_mm < 255 and .overlap_mm3.body <= 0.001 and
+                      .overlap_mm3.cap > 0.001)' "$n/contact.json"
         exit
     fi
     entry="${prefix}_liner.py"

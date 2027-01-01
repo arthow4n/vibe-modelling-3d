@@ -1,4 +1,4 @@
-"""Cross-check two disposable liner studies after their own exchange and fit checks."""
+"""Compare matching liner or cup studies after their own exchange and fit checks."""
 from collections import Counter
 import json
 from math import gcd
@@ -68,18 +68,21 @@ def solids(path):
         yield exterior, sorted(cavities)
 
 
-def study(root):
-    folder = Path(root) / 'model/dental_travel_case_liner'
+def study(root, case):
+    model, stem = {
+        'liner': ('dental_travel_case_liner', 'rotary_l20_uniform_liner'),
+        'sample': ('tpu_damping_box', 'uniform_l20'),
+    }[case]
+    folder = Path(root) / 'model' / model
     notes = folder / 'notes/uniform_l20'
     cad = json.loads((notes / 'cad.json').read_text())
     del cad['source_sha256']
-    stem = 'rotary_l20_uniform_liner'
     return cad, folder / '.execution' / (stem + '.stl'), folder / (stem + '.step')
 
 
-def compare(original, candidate):
-    cad, stl, step = study(original)
-    other, new_stl, new_step = study(candidate)
+def compare(case, original, candidate):
+    cad, stl, step = study(original, case)
+    other, new_stl, new_step = study(candidate, case)
     assert cad == other
     vertices, faces = mesh(stl)
     points, triangles = mesh(new_stl)
