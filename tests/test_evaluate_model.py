@@ -354,6 +354,46 @@ def test_geometry_reuse_selects_the_entry_even_with_identical_inputs(tmp_path, o
         assert build(name, [*options, "--fresh"], False) == first[name]
 
 
+def test_declared_geometry_tracks_new_modules_and_transitive_edits_with_unchanged_mtime(tmp_path):
+    import os
+    from execution.identity import digest
+
+    source = tmp_path / "part.py"
+    source.write_text("import cadquery as cq\nfrom builder import width\n"
+                      "result = cq.Workplane('XY').box(width, 4, 5)\n")
+    source.with_suffix(".execution.json").write_text(json.dumps(dict(
+        schema_version=1, deterministic=True, inputs=[])))
+    (tmp_path / "builder.py").write_text(
+        "from importlib import import_module\nfrom pathlib import Path\n"
+        "override = max(Path().glob('width_*.py'), default=None)\n"
+        "width = import_module(override.stem).WIDTH if override else 3\n")
+    helper = tmp_path / "dimensions.py"
+    helper.write_text("WIDTH = 6\n")
+
+    def build(width, hit, *options):
+        command = [COMMAND, source, "--mesh", "--threads", "1", "--summary", *options]
+        report = json.loads(subprocess.check_output(command))
+        assert report["ok"] and report["source_sha256"] == digest(source)
+        assert report["reuse"]["geometry"] is hit
+        step, mesh = report["exports"]
+        assert all(e["sha256"] == digest(e["path"]) for e in (step, mesh))
+        assert cq.importers.importStep(step["path"]).val().BoundingBox().xlen == pytest.approx(width)
+        return report["reuse"]["identity"], mesh["sha256"]
+
+    original = build(3, False)
+    assert build(3, True) == original
+    # Nothing previously imported changed. Even a trace of those imports would miss this.
+    (tmp_path / "width_custom.py").write_text("from dimensions import WIDTH\n")
+    override = build(6, False)
+    before = helper.stat()
+    helper.write_text("WIDTH = 9\n")
+    os.utime(helper, ns=(before.st_atime_ns, before.st_mtime_ns))
+    edited = build(9, False)
+    identities, meshes = zip(original, override, edited, strict=True)
+    assert len(set(identities)) == len(set(meshes)) == 3
+    assert build(9, False, "--fresh") == edited
+
+
 def test_cad_inputs_include_unrelated_python_and_lockfile(tmp_path, monkeypatch):
     from execution import identity
 
