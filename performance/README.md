@@ -177,6 +177,74 @@ The [original evidence](../model/squirrel_sprig/notes/evidence.json) and
 all criteria remain intact. The tested grip still fails and both claims
 remain **DENY**.
 
+## Can Sprig reuse the old decision?
+
+**Keep all 169 inputs and repeat the affected checks.** Matching CAD
+cannot establish that a changed verifier applies the same criteria.
+The coordinator change made all 13 digital results inconclusive under
+the old pin. A missing dependency stopped the plan.
+Changing the grip criterion or dropping the paired fixture left all 169
+files untouched. The [acceptance command](../product_verification/acceptance.py)
+also binds the report to the registration. [Regression tests](../tests/test_product_verification_sprig.py)
+cover those changes and a false PASS over failed grip measurements.
+
+The archive holds hashes for the primary G-code, but no raw programs to
+compare after the timestamps change. In a scratch copy, changing one fan
+command left all 289,640 [deposition rows](../model/squirrel_sprig/paths.py)
+byte-identical. The [raw toolpath check](../cad_inspection/sliced.py)
+caught it.
+
+On 2027-01-01 the seven fresh commands took 222.35 s at `107098bd`
+and 226.10 s at `39189ef9`. Comparing the files and pins added 3.57 s
+and saved no computation. The two primary programs and the tail support
+probe matched between fresh runs apart from Orca’s timestamp comment.
+The STEP files differed only in creation time. Each proof used its own
+raw hashes and CAD identities. Meshes, effective settings, assembly HTML
+and all proof, passage, retention and grip measurements agreed.
+
+We checked each full report against its own input hashes. All six user
+requirements, 13 digital and six physical questions, 45 fixture cases,
+47 observations and both sets of denial reasons matched. The
+[grip check](../model/squirrel_sprig/notes/handling.md#rejected-placements)
+still found 2.61 mm of penetration and ten missed targets. Both claims
+remain **DENY**.
+
+### Run assembly and grip together
+
+Once both STEP files exist, the checks can read them independently.
+Three alternating pairs at `39189ef9` took a median 85.80 s in sequence
+and 39.89 s together on a two-thread budget. The assembly image, HTML,
+pose data and grip JSON matched in every pair. One full fresh replay
+with this change took **185.01 s**, saving 41.1 s (18%) over the serial
+run. These local times exclude setup and acceptance. We used Python
+3.14.11, CadQuery 2.8.0 and OrcaSlicer 2.4.2.
+
+In a **disposable worktree**, follow [Repeat the studies](../model/squirrel_sprig/notes/print.md#repeat-the-studies)
+with `--fresh --threads 2` on both plates. Using the same `D` and `S`,
+replace the assembly and final grip commands with this block immediately
+after slicing. Continue to the two-thread proof only if both finish
+successfully and the grip matches the recorded failure.
+
+```bash
+set -eu
+./evaluate_model.py "$D/assembly_guide.py" --fresh --threads 1 --compare all \
+  --output-dir "$S/guide" --report "$S/assembly.json" --summary &
+assembly=$!
+./execute.py --threads 1 "$D/access.py" > "$S/access.json" &
+grip=$!
+status=0
+wait "$assembly" || status=$?
+wait "$grip" || status=$?
+if ((status)); then exit "$status"; fi
+cmp "$S/access.json" "$D/notes/access.json"
+```
+
+After the proof, copy `$S/checked/evidence.json` to `$D/notes/evidence.json`
+**only in that disposable worktree** so passage and retention check
+the new run against its own hashes. Preserve the archives and run
+[both acceptance commands](../model/squirrel_sprig/notes/checks.md#repeat-the-decision)
+in the clean checkout.
+
 ## Independent variant batching
 
 The [dependency-ordering review](reviews/2026-10-04-212902-dependency-ordering-and-key-batches.md)
