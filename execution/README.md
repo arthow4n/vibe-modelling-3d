@@ -487,10 +487,11 @@ does not require constructing the same inspection geometry again.
 
 Keep Python files in the repository and under the entry script's directory
 stable during CAD work. Even editing an unrelated script while CAD is queued
-or running can invalidate publication. For experiments outside the repository,
-use a dedicated folder per study. A script directly in a shared temporary
-directory brings the Python files in its scanned subdirectories into that
-study. If inputs changed, rerun the affected request once they are stable.
+or running can invalidate publication. Keep [independent scratch scripts](../performance/README.md#why-an-unrelated-python-edit-still-rebuilds-geometry)
+outside both the repository and the entry directory. Give each external
+study its own folder so a shared temporary directory does not bring other
+studies into the scan. Declare any external files the model actually reads.
+If inputs changed, rerun the affected request once they are stable.
 Content-verified exports and images can still be reused.
 
 Resource leases cover external tasks and script budgets; nested operations inherit

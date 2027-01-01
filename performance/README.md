@@ -177,6 +177,57 @@ The [original evidence](../model/squirrel_sprig/notes/evidence.json) and
 all criteria remain intact. The tested grip still fails and both claims
 remain **DENY**.
 
+### Why an unrelated Python edit still rebuilds geometry
+
+**Keep the full Python check.** A deterministic model can discover new
+modules at run time. In the [evaluator test](../tests/test_evaluate_model.py),
+adding a module changed a box from 3 to 6 mm wide without changing
+any previously imported file. Editing a transitive helper changed it to
+9 mm at the same file size and modification time. Reopening each STEP
+confirmed the width. The last mesh matched a forced rebuild.
+
+In a separate test we omitted a settings file from the declaration.
+Changing the file left a stale mesh. Both `--fresh` and the default
+without a declaration read the new value. [Declare extra inputs](../execution/README.md#cad-iterations-and-incremental-outputs)
+and keep construction fresh when the inputs are unknown.
+
+We timed [disposable copies](#check-which-entry-supplied-the-mesh) at
+`513b2a5a` with Python 3.14.11 and CadQuery 2.8.0. Each cell gives
+median seconds for three one-thread CLI calls including STEP and STL.
+We seeded both workers and alternated unchanged and forced builds.
+Queue waits stayed below 1 ms.
+
+| Trial call | Cove (s) | Rail (s) |
+| --- | ---: | ---: |
+| Warm, unchanged | 0.87 | 0.94 |
+| Forced fresh | 9.11 | 6.43 |
+| Edit unused Python | 9.50 | 6.01 |
+| Repeat after edit | 1.29 | 0.98 |
+| Move layout 1 mm | 7.21 | 5.89 |
+| Same move, fresh | 8.10 | 6.29 |
+
+Each trial had a deterministic declaration with `"inputs":[]`. Editing
+a constant in an unused sibling Python file caused six rebuilds with
+both exports reused. All original STLs matched the [plate record](../model/dental_duo/notes/beds.json).
+Appending `result = result.translate((1., 0., 0.))` to one entry at a
+time changed the mesh in all six cases. Each matched its fresh control.
+Corresponding STEP files differed at most in creation time.
+
+Keep independent experiments outside both scanned trees. With the [stand](../model/analysis_phone_stand/phone_stand_v3.execution.json)
+and [feet](../model/analysis_phone_stand/phone_stand_v3_feet.execution.json)
+declarations, editing a disposable script under `tests/` rebuilt both.
+The same edit outside the repository and entry directory kept both
+workers warm. Median times over three rounds with other checks running
+on separate CPUs were 7.00 versus 1.03 s for the stand and 1.92 versus
+1.41 s for the feet. Editing the shared helper changed both meshes.
+Every mesh matched its fresh control.
+
+We also tested two ways to reduce hashing work on the feet. Across
+30 warm calls each, median times were 0.94 s with the current code,
+0.97 s sharing file digests within one identity check and 0.92 s reading
+16 KiB chunks. The fastest method varied by round. All 18 unused Python
+edits still rebuilt geometry. We kept the current implementation.
+
 ## Can Sprig reuse the old decision?
 
 **Keep all 169 inputs and repeat the affected checks.** Matching CAD
