@@ -27,6 +27,37 @@ to install that Codex release or reproduce its environment for ordinary work.
 Current tooling requirements remain with the locked project and available local
 telemetry. Missing observations stay unavailable rather than being inferred.
 
+## Quick timing handoff without session files
+
+If the evidence already rules out a design, act on it. Use timing only when
+it could change what you run next. For a requested comparison, note the UTC
+start and end of the work (`date -u +%FT%T.%NZ` on Linux). Use existing tool
+timestamps for each milestone reached: research/first evidence, concept
+screen, CAD construction/export, slicing, rendering and verification.
+Record the first result that rules out a candidate and its time from start.
+Read the check evidence even when the command exits successfully.
+
+At handoff, set `start` and `end` to those timestamps and run once:
+
+```sh
+.venv/bin/python performance/workflow.py --execution-only --since "$start" --until "$end"
+```
+
+- Give elapsed time per milestone and the decision it changed. Mark skipped
+  work separately from missing observations. If the start is missing, report
+  only the measured interval (e.g. check launch to result).
+- Count overlapping tool intervals once. Report summed tool time minus that
+  union as duplicate time and window length minus the union as unattributed.
+  Without tool timestamps these figures are unavailable. Execution-only
+  `tool_union_s` has no session data. No gap measures backend inference.
+- Use `summary.execution_union_s` for recorded runs and `stages` → `union_s`
+  for individual operations. These can nest inside each other and tools.
+  Check for unrelated or boundary-crossing runs before attributing totals.
+  Pair `repeated_identity_runs` and `artifact_reuse` with coverage and actual
+  first/repeat wall times. A faster repeat alone cannot isolate cache savings.
+
+## Analyzer commands
+
 Run from the repository root in the locked environment:
 
 ```sh
