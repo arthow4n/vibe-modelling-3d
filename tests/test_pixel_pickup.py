@@ -41,6 +41,39 @@ def test_recipe_and_replays_are_current():
                 assert abs(cleared[15]) < 1e-8
 
 
+def test_each_loss_and_recontact_is_retained():
+    for name,r in RUNS.items():
+        if 'loss_after_1mm_ms' not in r:
+            continue
+        windows = r['interruptions']
+        assert sum(w['duration_ms'] for w in windows) == pytest.approx(r['loss_after_1mm_ms'])
+        if not windows:
+            assert r['first_loss_s'] is None
+            continue
+        assert windows[0]['lost_ms'] == pytest.approx(r['first_loss_s']*1000)
+        last = 0.
+        for w in windows:
+            start = w['lost_ms']
+            stop = w['resumed_ms'] if w['resumed_ms'] is not None else r['duration_s']*1000
+            assert last < start < stop
+            assert stop-start == pytest.approx(w['duration_ms'],abs=1.e-6)
+            last = stop
+            if name in VIEW['trials']:
+                by_time = {f[0]:f for f in VIEW['trials'][name]['frames']}
+                assert by_time[start][19] is None
+                assert all(f[17]<=motion.EPS for ms,f in by_time.items() if start<=ms<stop)
+                if w['resumed_ms'] is not None:
+                    assert by_time[stop][19] is not None and by_time[stop][17]>motion.EPS
+    pauses = RUNS['slip']['interruptions']
+    assert len(pauses)==74 and pauses[-1]['resumed_ms'] is None
+    assert pauses[0]['duration_ms']==.2 and pauses[-1]['duration_ms']==63.
+    assert pauses[-1]['lost_ms']==1918.
+    assert pauses[0]['resumed_ms']<1850.<pauses[-1]['lost_ms']
+    rebound = next(f for f in VIEW['trials']['slip']['frames'] if f[0]==1850.)
+    assert rebound[13]==pytest.approx(6.83,abs=.005)
+    assert RUNS['diagonal']['interruptions'][-1]['resumed_ms'] is not None
+
+
 def test_known_rays_and_normal_moment_sign():
     radius = rig.TUBE+6.75
     p = np.array([[0.,0.,0.], [0.,rig.RADIUS,20.], [0.,0.,20.]])

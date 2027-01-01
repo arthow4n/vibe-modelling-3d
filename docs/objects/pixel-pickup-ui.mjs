@@ -74,9 +74,9 @@ const findings={
   carry:'A temporary catch at 10°. The hoop swings through 27.6° in the last 0.4 s. The probe also touches the back after leaving the guides.',
   reverse:'The hinge faces USB. The hoop opens to 47.5° but the finger substitute pulls out. The stop still carries the entire block.',
   across:'A quarter turn redirects the pull. Ring contact breaks before the block clears the guides. The calculation stops on a 20 mm fall.',
-  slip:'At 15° and friction 0.4 the block rises 186 mm. Contact breaks at 1.799 s, after the last corner clears. The block falls.',
+  slip:'At 15° and friction 0.4 the first loss is at 1.799 s, after the last corner clears. Contact comes and goes until 1.918 s. The block falls.',
   catch:'Change only friction to 0.5. The block stays on the probe for this short run. Neither friction value is measured on the working grip.',
-  diagonal:'At a 15° diagonal the probe loses the hoop for 108 ms. Some numerical settings recover the load, others drop it. Inconclusive.',
+  diagonal:'At a 15° diagonal the probe loses the hoop for 108 ms in total. Some numerical settings recover the load, others drop it. Inconclusive.',
   return:'The probe reverses after 2.7 s. The stop takes the load again, but a 12.82 N contact and 0.28 mm overlap make the return inconclusive.',
   lever:'Press under a rim already 35° up. The measured normal lever arm is 24.249 mm. Geometry predicts 24.247 mm. This isolates opening direction.',
   hang:'The probe starts inside a raised hoop. With the block free, the final 0.4 s averages 2.94306 N against 2.943 N of weight. Entry was bypassed.',
@@ -87,32 +87,49 @@ function trace(item,f){
   const {frames,trial,result:r}=item
   const indices=[15,14,13],values=frames.flatMap(p=>indices.map(i=>p[i]))
   const max=Math.max(4,Math.ceil(Math.max(...values))),min=Math.min(0,Math.floor(Math.min(...values)))
-  const x=t=>29+344*t/frames.at(-1)[0],y=v=>9+75*(max-v)/(max-min)
+  const x=t=>29+344*t/frames.at(-1)[0],y=v=>18+66*(max-v)/(max-min)
   const target=model.data.controls.load_N
   ruler([['Block lift',signed(-f[2],1)+' mm'],['Probe moment',signed(f[16])+' N·mm',f[16]<-.005],
     ['Hoop lift force',signed(f[13])+' N']])
   let chart=line(29,y(0),373,y(0),'#adc1c3')+line(29,y(target),373,y(target),'#607778',1,dashed)
-  chart+=label(23,13,max,'end')+label(23,88,min,'end')+label(0,52,'N')
+  chart+=label(23,22,max,'end')+label(23,88,min,'end')+label(0,52,'N')
+  for(const pause of r.interruptions??[]){
+    const left=x(pause.lost_ms),right=x(pause.resumed_ms??frames.at(-1)[0])
+    chart+='<rect y="16" height="70" fill="#b23b4930" x="'+left+'" width="'+(right-left)+'"/>'
+  }
+  // Opposite sides keep the words legible even when the first loss
+  // follows guide exit by only a few milliseconds.
+  for(const [stamp,caption,color] of [[r.free_at_s,'Clear',teal],[r.first_loss_s,'Lost',red]]){
+    if(stamp==null)continue
+    const mark=x(1000*stamp)
+    const right=caption==='Lost'&&r.free_at_s!=null
+    chart+=line(mark,13,mark,87,color,1.2,dashed)+label(mark+(right?2:-2),11,caption,right?'start':'end')
+  }
   for(const [j,key] of indices.entries()){
     chart+=poly(frames.map(p=>[x(p[0]),y(p[key])]),[teal,blue,gold][j],'none',1.8)
   }
-  chart+=line(x(f[0]),3,x(f[0]),88,red,1.3)+dot(x(f[0]),y(f[13]),3.2,red)
+  chart+=line(x(f[0]),15,x(f[0]),88,red,1.3)+dot(x(f[0]),y(f[13]),3.2,red)
   chart+=label(29,102,'0 s')+label(373,102,fixed(frames.at(-1)[0]/1000)+' s','end')
   ;[['Hoop',gold,34],['Back',blue,109],['Guides',teal,184],['2.943 N','#607778',286]].forEach(([name,c,x],i)=>{
     chart+=line(x,118,x+14,118,c,2,i===3?dashed:'')+label(x+18,122,name)
   })
   diagram.innerHTML=chart
-  diagram.setAttribute('aria-label','Upward force through the hoop, backing and guides over time. Dashed line at 2.943 newtons.')
+  diagram.setAttribute('aria-label','Upward force through the hoop, backing and guides over time. Dashed line at 2.943 newtons.'+
+    (r.free_at_s?' Clear of guides at '+r.free_at_s+' seconds.':'')+
+    (r.first_loss_s?' Lost ring contact at '+r.first_loss_s+' seconds.':''))
   $('cue').textContent=findings[state.page]
   const clearance=trial.control==='draw'?(f[18]>0?fixed(f[18],1)+' mm clear. ':fixed(-f[18],1)+' mm to clear. '):''
   $('chartReading').textContent=clearance+'Upward force on the back '+signed(f[14])+' N, guides '+signed(f[15])+
-    ' N. Normal moment '+signed(f[20])+' N·mm. Positive opens. Tap the chart to move.'
+    ' N. Normal moment '+signed(f[20])+' N·mm. Positive opens. '+
+    (r.interruptions?.length?'Red bands show '+fixed(r.loss_after_1mm_ms,1)+' ms total without hoop contact during withdrawal. ':'')+
+    'Tap the chart to move.'
   const collision=item.overlay?.first_ms
   $('limits').textContent=(trial.control==='draw'?
     'Start '+trial.tilt+'° up, '+trial.yaw+'° swivel, friction '+trial.friction+'. ':'Calibration only. ')+
     'Peak solver overlap '+fixed(r.max_depth_mm,3)+' mm. '+
     (collision?'A solid fill would intercept this trace by '+fixed(collision/1000,3)+' s. ':
       'No raised fill in this solve. ')+
+    (r.interruptions?.length>1?'Rapid changes can be numerical. ':'')+
     'Samples every 10 ms plus events. The graph can miss short peaks.'
 }
 

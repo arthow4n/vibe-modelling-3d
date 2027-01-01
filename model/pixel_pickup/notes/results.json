@@ -1,7 +1,7 @@
 {
   "inputs": {
     "model/pixel_pickup/contact.py": "32ea79098d64e77c1dec457fe1d010da6e09946dc538a5a35b661ae22223f9c9",
-    "model/pixel_pickup/motion.py": "dd669ca59b7dcb09a9fa9a27b7089c42fd80f986138d1bd02f4e53026243b0cb",
+    "model/pixel_pickup/motion.py": "0aa5d686a44db288708a4b8639234d28deeca7f84710ee21a07ab08c6e79afa9",
     "model/pixel_pickup/rig.py": "e17d9278d2e76185d903f13f40d01f2403d1c2510d0bc1e451e86ab2480a7359",
     "model/pixel_pickup/rocker.py": "116cbe1e0aee7be81b6ced7f3bf7d40b1d4cbb14db3314b178f4c69a2dcd2c4c",
     "model/pixel_pickup/screens.py": "f984628a82cbfeecd7a3b47286aa82b681117b67cd4f5e4dbccaff3f7e4249f7",
@@ -387,6 +387,7 @@
         "initial_change_deg": 0.3324844,
         "first_15ms_Nmm_s": 0.0042062096,
         "free_at_s": 1.582,
+        "interruptions": [],
         "loss_after_1mm_ms": 0.0,
         "first_loss_s": null,
         "backing_peak_N": 2.9580036,
@@ -467,6 +468,378 @@
         "initial_change_deg": 0.19693126,
         "first_15ms_Nmm_s": 0.0037118571,
         "free_at_s": 1.5852,
+        "interruptions": [
+          {
+            "lost_ms": 1799.0,
+            "resumed_ms": 1799.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1800.0,
+            "resumed_ms": 1800.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1801.2,
+            "resumed_ms": 1801.8,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1802.4,
+            "resumed_ms": 1803.6,
+            "duration_ms": 1.2
+          },
+          {
+            "lost_ms": 1803.8,
+            "resumed_ms": 1804.4,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1804.6,
+            "resumed_ms": 1811.4,
+            "duration_ms": 6.8
+          },
+          {
+            "lost_ms": 1811.6,
+            "resumed_ms": 1816.8,
+            "duration_ms": 5.2
+          },
+          {
+            "lost_ms": 1817.0,
+            "resumed_ms": 1818.4,
+            "duration_ms": 1.4
+          },
+          {
+            "lost_ms": 1818.6,
+            "resumed_ms": 1820.6,
+            "duration_ms": 2.0
+          },
+          {
+            "lost_ms": 1820.8,
+            "resumed_ms": 1822.2,
+            "duration_ms": 1.4
+          },
+          {
+            "lost_ms": 1822.4,
+            "resumed_ms": 1824.0,
+            "duration_ms": 1.6
+          },
+          {
+            "lost_ms": 1824.2,
+            "resumed_ms": 1825.4,
+            "duration_ms": 1.2
+          },
+          {
+            "lost_ms": 1825.6,
+            "resumed_ms": 1827.0,
+            "duration_ms": 1.4
+          },
+          {
+            "lost_ms": 1827.4,
+            "resumed_ms": 1829.6,
+            "duration_ms": 2.2
+          },
+          {
+            "lost_ms": 1830.2,
+            "resumed_ms": 1832.0,
+            "duration_ms": 1.8
+          },
+          {
+            "lost_ms": 1832.8,
+            "resumed_ms": 1833.8,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1835.2,
+            "resumed_ms": 1835.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1845.2,
+            "resumed_ms": 1845.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1846.4,
+            "resumed_ms": 1846.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1847.4,
+            "resumed_ms": 1847.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1848.2,
+            "resumed_ms": 1848.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1849.2,
+            "resumed_ms": 1849.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1851.0,
+            "resumed_ms": 1851.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1853.0,
+            "resumed_ms": 1853.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1854.2,
+            "resumed_ms": 1854.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1855.8,
+            "resumed_ms": 1856.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1857.0,
+            "resumed_ms": 1857.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1858.2,
+            "resumed_ms": 1858.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1859.4,
+            "resumed_ms": 1859.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1860.4,
+            "resumed_ms": 1860.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1861.2,
+            "resumed_ms": 1861.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1862.2,
+            "resumed_ms": 1862.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1862.8,
+            "resumed_ms": 1863.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1863.8,
+            "resumed_ms": 1864.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1865.4,
+            "resumed_ms": 1865.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1866.8,
+            "resumed_ms": 1867.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1868.2,
+            "resumed_ms": 1868.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1869.6,
+            "resumed_ms": 1870.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1870.8,
+            "resumed_ms": 1871.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1872.0,
+            "resumed_ms": 1872.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1873.2,
+            "resumed_ms": 1873.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1874.2,
+            "resumed_ms": 1874.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1875.4,
+            "resumed_ms": 1876.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1876.8,
+            "resumed_ms": 1877.4,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1878.2,
+            "resumed_ms": 1878.8,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1879.4,
+            "resumed_ms": 1880.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1880.6,
+            "resumed_ms": 1881.2,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1881.8,
+            "resumed_ms": 1882.6,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1883.2,
+            "resumed_ms": 1883.8,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1884.2,
+            "resumed_ms": 1884.8,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1885.2,
+            "resumed_ms": 1886.0,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1886.6,
+            "resumed_ms": 1887.6,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1888.0,
+            "resumed_ms": 1888.8,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1889.2,
+            "resumed_ms": 1890.0,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1890.2,
+            "resumed_ms": 1890.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1890.8,
+            "resumed_ms": 1891.4,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1891.6,
+            "resumed_ms": 1892.2,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1892.6,
+            "resumed_ms": 1893.8,
+            "duration_ms": 1.2
+          },
+          {
+            "lost_ms": 1903.2,
+            "resumed_ms": 1903.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1904.0,
+            "resumed_ms": 1904.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1906.0,
+            "resumed_ms": 1906.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1906.6,
+            "resumed_ms": 1906.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1907.6,
+            "resumed_ms": 1907.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1908.4,
+            "resumed_ms": 1908.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1908.8,
+            "resumed_ms": 1909.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1909.8,
+            "resumed_ms": 1910.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1910.8,
+            "resumed_ms": 1911.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1912.0,
+            "resumed_ms": 1912.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1913.0,
+            "resumed_ms": 1913.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1914.0,
+            "resumed_ms": 1914.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1914.4,
+            "resumed_ms": 1914.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1915.0,
+            "resumed_ms": 1915.8,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1916.2,
+            "resumed_ms": 1917.8,
+            "duration_ms": 1.6
+          },
+          {
+            "lost_ms": 1918.0,
+            "resumed_ms": null,
+            "duration_ms": 63.0
+          }
+        ],
         "loss_after_1mm_ms": 116.4,
         "first_loss_s": 1.799,
         "backing_peak_N": 5.8338114,
@@ -487,10 +860,10 @@
         }
       },
       "overlay": {
-        "min_sample_mm": -5.8104557,
-        "at_ms": 1900.0,
+        "min_sample_mm": -5.8325672,
+        "at_ms": 1893.8,
         "station": 0,
-        "first_ms": 1860.0
+        "first_ms": 1853.0
       }
     },
     "catch": {
@@ -555,6 +928,7 @@
         "initial_change_deg": 0.19676024,
         "first_15ms_Nmm_s": 0.003711813,
         "free_at_s": 1.5832,
+        "interruptions": [],
         "loss_after_1mm_ms": 0.0,
         "first_loss_s": null,
         "backing_peak_N": 3.4875399,
@@ -705,6 +1079,43 @@
         "initial_change_deg": 1.2543775,
         "first_15ms_Nmm_s": 0.0061342916,
         "free_at_s": null,
+        "interruptions": [
+          {
+            "lost_ms": 1523.6,
+            "resumed_ms": 1523.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1524.4,
+            "resumed_ms": 1524.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1525.4,
+            "resumed_ms": 1525.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1526.4,
+            "resumed_ms": 1526.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1555.0,
+            "resumed_ms": 1555.8,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1556.2,
+            "resumed_ms": 1558.0,
+            "duration_ms": 1.8
+          },
+          {
+            "lost_ms": 1558.2,
+            "resumed_ms": null,
+            "duration_ms": 69.0
+          }
+        ],
         "loss_after_1mm_ms": 72.4,
         "first_loss_s": 1.5236,
         "backing_peak_N": 0.0
@@ -778,6 +1189,28 @@
         "initial_change_deg": 0.22537261,
         "first_15ms_Nmm_s": 0.0037442786,
         "free_at_s": 1.6304,
+        "interruptions": [
+          {
+            "lost_ms": 1643.6,
+            "resumed_ms": 1643.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1644.0,
+            "resumed_ms": 1683.6,
+            "duration_ms": 39.6
+          },
+          {
+            "lost_ms": 1702.4,
+            "resumed_ms": 1744.0,
+            "duration_ms": 41.6
+          },
+          {
+            "lost_ms": 1803.0,
+            "resumed_ms": 1829.6,
+            "duration_ms": 26.6
+          }
+        ],
         "loss_after_1mm_ms": 108.0,
         "first_loss_s": 1.6436,
         "backing_peak_N": 4.3821192,
@@ -798,8 +1231,8 @@
         }
       },
       "overlay": {
-        "min_sample_mm": 3.315305,
-        "at_ms": 1700.0,
+        "min_sample_mm": 3.31519,
+        "at_ms": 1702.4,
         "station": 5,
         "first_ms": null
       }
@@ -866,6 +1299,7 @@
         "initial_change_deg": 0.3324844,
         "first_15ms_Nmm_s": 0.0042062096,
         "free_at_s": 1.582,
+        "interruptions": [],
         "loss_after_1mm_ms": 0.0,
         "first_loss_s": null,
         "backing_peak_N": 2.9580036,
@@ -960,6 +1394,28 @@
         "initial_change_deg": 0.22537261,
         "first_15ms_Nmm_s": 0.0037442786,
         "free_at_s": 1.6304,
+        "interruptions": [
+          {
+            "lost_ms": 1643.6,
+            "resumed_ms": 1643.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1644.0,
+            "resumed_ms": 1683.6,
+            "duration_ms": 39.6
+          },
+          {
+            "lost_ms": 1702.4,
+            "resumed_ms": 1744.0,
+            "duration_ms": 41.6
+          },
+          {
+            "lost_ms": 1803.0,
+            "resumed_ms": 1829.6,
+            "duration_ms": 26.6
+          }
+        ],
         "loss_after_1mm_ms": 108.0,
         "first_loss_s": 1.6436,
         "backing_peak_N": 4.3821192,
@@ -1090,6 +1546,13 @@
         "initial_change_deg": -0.08383704,
         "first_15ms_Nmm_s": -0.0053358472,
         "free_at_s": 1.5902,
+        "interruptions": [
+          {
+            "lost_ms": 1607.2,
+            "resumed_ms": 1615.2,
+            "duration_ms": 8.0
+          }
+        ],
         "loss_after_1mm_ms": 8.0,
         "first_loss_s": 1.6072,
         "backing_peak_N": 2.4156319,
@@ -1172,6 +1635,13 @@
         "initial_change_deg": -0.08383704,
         "first_15ms_Nmm_s": -0.0053358472,
         "free_at_s": 1.5902,
+        "interruptions": [
+          {
+            "lost_ms": 1607.2,
+            "resumed_ms": 1615.2,
+            "duration_ms": 8.0
+          }
+        ],
         "loss_after_1mm_ms": 8.0,
         "first_loss_s": 1.6072,
         "backing_peak_N": 2.415631,
@@ -1254,6 +1724,7 @@
         "initial_change_deg": 0.44398822,
         "first_15ms_Nmm_s": 0.0043537087,
         "free_at_s": 1.5904,
+        "interruptions": [],
         "loss_after_1mm_ms": 0.0,
         "first_loss_s": null,
         "backing_peak_N": 2.2861063,
@@ -1336,6 +1807,7 @@
         "initial_change_deg": -0.09574889,
         "first_15ms_Nmm_s": -0.0053390064,
         "free_at_s": 1.5802,
+        "interruptions": [],
         "loss_after_1mm_ms": 0.0,
         "first_loss_s": null,
         "backing_peak_N": 2.9877218,
@@ -1418,6 +1890,218 @@
         "initial_change_deg": -0.15784983,
         "first_15ms_Nmm_s": -0.0019603067,
         "free_at_s": null,
+        "interruptions": [
+          {
+            "lost_ms": 687.6,
+            "resumed_ms": 687.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 689.2,
+            "resumed_ms": 689.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 689.8,
+            "resumed_ms": 690.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 690.6,
+            "resumed_ms": 690.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 691.0,
+            "resumed_ms": 691.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 691.4,
+            "resumed_ms": 691.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 692.0,
+            "resumed_ms": 692.6,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 693.0,
+            "resumed_ms": 694.0,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 694.2,
+            "resumed_ms": 694.8,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 695.0,
+            "resumed_ms": 711.6,
+            "duration_ms": 16.6
+          },
+          {
+            "lost_ms": 712.2,
+            "resumed_ms": 719.2,
+            "duration_ms": 7.0
+          },
+          {
+            "lost_ms": 719.6,
+            "resumed_ms": 726.4,
+            "duration_ms": 6.8
+          },
+          {
+            "lost_ms": 726.6,
+            "resumed_ms": 730.0,
+            "duration_ms": 3.4
+          },
+          {
+            "lost_ms": 730.8,
+            "resumed_ms": 732.0,
+            "duration_ms": 1.2
+          },
+          {
+            "lost_ms": 732.4,
+            "resumed_ms": 733.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 733.4,
+            "resumed_ms": 734.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 734.2,
+            "resumed_ms": 734.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 734.6,
+            "resumed_ms": 735.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 735.2,
+            "resumed_ms": 735.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 735.8,
+            "resumed_ms": 736.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 736.2,
+            "resumed_ms": 736.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 736.8,
+            "resumed_ms": 737.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 737.2,
+            "resumed_ms": 738.0,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 738.8,
+            "resumed_ms": 739.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 739.8,
+            "resumed_ms": 740.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 740.6,
+            "resumed_ms": 740.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 741.4,
+            "resumed_ms": 741.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 742.2,
+            "resumed_ms": 742.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 743.2,
+            "resumed_ms": 743.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 744.0,
+            "resumed_ms": 744.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 744.6,
+            "resumed_ms": 745.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 745.4,
+            "resumed_ms": 745.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 745.8,
+            "resumed_ms": 746.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 746.2,
+            "resumed_ms": 746.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 746.6,
+            "resumed_ms": 746.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 747.0,
+            "resumed_ms": 747.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 747.4,
+            "resumed_ms": 747.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 748.2,
+            "resumed_ms": 749.0,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 749.2,
+            "resumed_ms": 749.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 749.6,
+            "resumed_ms": 750.2,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 750.4,
+            "resumed_ms": 751.2,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 751.4,
+            "resumed_ms": null,
+            "duration_ms": 1948.6
+          }
+        ],
         "loss_after_1mm_ms": 1996.8,
         "first_loss_s": 0.6876,
         "backing_peak_N": 0.0
@@ -1485,6 +2169,7 @@
         "initial_change_deg": 0.33208916,
         "first_15ms_Nmm_s": 0.0042061072,
         "free_at_s": 1.5822,
+        "interruptions": [],
         "loss_after_1mm_ms": 0.0,
         "first_loss_s": null,
         "backing_peak_N": 2.9535374,
@@ -1567,6 +2252,7 @@
         "initial_change_deg": 0.34886002,
         "first_15ms_Nmm_s": 0.0012100924,
         "free_at_s": 1.5832,
+        "interruptions": [],
         "loss_after_1mm_ms": 0.0,
         "first_loss_s": null,
         "backing_peak_N": 2.7697912,
@@ -1649,6 +2335,7 @@
         "initial_change_deg": 0.30649302,
         "first_15ms_Nmm_s": 0.0087002685,
         "free_at_s": 1.582,
+        "interruptions": [],
         "loss_after_1mm_ms": 0.0,
         "first_loss_s": null,
         "backing_peak_N": 2.7729522,
@@ -1731,6 +2418,7 @@
         "initial_change_deg": 0.26042713,
         "first_15ms_Nmm_s": 0.0042160837,
         "free_at_s": 1.5844,
+        "interruptions": [],
         "loss_after_1mm_ms": 0.0,
         "first_loss_s": null,
         "backing_peak_N": 2.8571937,
@@ -1805,6 +2493,533 @@
         "initial_change_deg": 0.33248169,
         "first_15ms_Nmm_s": 0.004206209,
         "free_at_s": 1.6302,
+        "interruptions": [
+          {
+            "lost_ms": 1646.2,
+            "resumed_ms": 1685.0,
+            "duration_ms": 38.8
+          },
+          {
+            "lost_ms": 1705.4,
+            "resumed_ms": 1747.8,
+            "duration_ms": 42.4
+          },
+          {
+            "lost_ms": 1796.4,
+            "resumed_ms": 1796.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1796.8,
+            "resumed_ms": 1797.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1797.6,
+            "resumed_ms": 1798.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1798.4,
+            "resumed_ms": 1799.2,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1799.6,
+            "resumed_ms": 1838.2,
+            "duration_ms": 38.6
+          },
+          {
+            "lost_ms": 1840.4,
+            "resumed_ms": 1842.2,
+            "duration_ms": 1.8
+          },
+          {
+            "lost_ms": 1842.8,
+            "resumed_ms": 1843.8,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1844.2,
+            "resumed_ms": 1845.0,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1845.4,
+            "resumed_ms": 1846.2,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1846.6,
+            "resumed_ms": 1847.2,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1847.8,
+            "resumed_ms": 1848.6,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1849.8,
+            "resumed_ms": 1850.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1864.8,
+            "resumed_ms": 1865.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1866.2,
+            "resumed_ms": 1866.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1867.2,
+            "resumed_ms": 1867.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1868.4,
+            "resumed_ms": 1868.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1869.4,
+            "resumed_ms": 1869.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1871.0,
+            "resumed_ms": 1871.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1873.6,
+            "resumed_ms": 1873.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1876.4,
+            "resumed_ms": 1876.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1877.8,
+            "resumed_ms": 1878.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1878.8,
+            "resumed_ms": 1879.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1879.6,
+            "resumed_ms": 1879.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1880.6,
+            "resumed_ms": 1880.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1881.2,
+            "resumed_ms": 1881.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1882.2,
+            "resumed_ms": 1882.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1884.0,
+            "resumed_ms": 1884.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1885.8,
+            "resumed_ms": 1886.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1887.8,
+            "resumed_ms": 1888.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1889.8,
+            "resumed_ms": 1890.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1891.4,
+            "resumed_ms": 1891.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1892.8,
+            "resumed_ms": 1893.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1893.8,
+            "resumed_ms": 1894.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1895.0,
+            "resumed_ms": 1895.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1895.8,
+            "resumed_ms": 1896.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1896.8,
+            "resumed_ms": 1897.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1897.6,
+            "resumed_ms": 1897.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1898.0,
+            "resumed_ms": 1898.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1899.0,
+            "resumed_ms": 1899.6,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1900.2,
+            "resumed_ms": 1900.8,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1901.4,
+            "resumed_ms": 1902.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1902.6,
+            "resumed_ms": 1903.4,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1904.2,
+            "resumed_ms": 1905.0,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1905.4,
+            "resumed_ms": 1905.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1905.8,
+            "resumed_ms": 1906.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1906.6,
+            "resumed_ms": 1907.2,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1907.6,
+            "resumed_ms": 1908.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1908.4,
+            "resumed_ms": 1909.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1909.4,
+            "resumed_ms": 1910.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1910.4,
+            "resumed_ms": 1910.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1911.0,
+            "resumed_ms": 1911.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1911.8,
+            "resumed_ms": 1912.4,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1912.6,
+            "resumed_ms": 1912.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1913.0,
+            "resumed_ms": 1913.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1913.6,
+            "resumed_ms": 1913.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1914.0,
+            "resumed_ms": 1914.6,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1915.0,
+            "resumed_ms": 1915.6,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1915.8,
+            "resumed_ms": 1916.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1916.2,
+            "resumed_ms": 1916.8,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1917.2,
+            "resumed_ms": 1918.0,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1918.4,
+            "resumed_ms": 1919.2,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1919.6,
+            "resumed_ms": 1920.4,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1920.8,
+            "resumed_ms": 1921.6,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1922.0,
+            "resumed_ms": 1922.8,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1923.2,
+            "resumed_ms": 1924.2,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1924.8,
+            "resumed_ms": 1926.0,
+            "duration_ms": 1.2
+          },
+          {
+            "lost_ms": 1926.6,
+            "resumed_ms": 1927.8,
+            "duration_ms": 1.2
+          },
+          {
+            "lost_ms": 1928.4,
+            "resumed_ms": 1929.4,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1930.0,
+            "resumed_ms": 1931.0,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1931.6,
+            "resumed_ms": 1932.6,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1933.4,
+            "resumed_ms": 1934.4,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1935.0,
+            "resumed_ms": 1935.6,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1937.8,
+            "resumed_ms": 1938.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1938.2,
+            "resumed_ms": 1938.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1938.8,
+            "resumed_ms": 1939.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1940.0,
+            "resumed_ms": 1940.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1940.6,
+            "resumed_ms": 1940.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1941.6,
+            "resumed_ms": 1941.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1943.2,
+            "resumed_ms": 1943.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1944.6,
+            "resumed_ms": 1944.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1945.8,
+            "resumed_ms": 1946.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1947.0,
+            "resumed_ms": 1947.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1948.0,
+            "resumed_ms": 1948.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1949.0,
+            "resumed_ms": 1949.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1949.8,
+            "resumed_ms": 1950.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1950.6,
+            "resumed_ms": 1951.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1952.0,
+            "resumed_ms": 1952.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1953.0,
+            "resumed_ms": 1953.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1954.2,
+            "resumed_ms": 1954.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1955.8,
+            "resumed_ms": 1956.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1956.6,
+            "resumed_ms": 1956.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1957.4,
+            "resumed_ms": 1957.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1958.4,
+            "resumed_ms": 1958.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1959.0,
+            "resumed_ms": 1959.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1960.0,
+            "resumed_ms": 1960.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1960.8,
+            "resumed_ms": 1961.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1961.6,
+            "resumed_ms": 1961.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1962.4,
+            "resumed_ms": 1962.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1963.0,
+            "resumed_ms": 1963.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1963.6,
+            "resumed_ms": 1964.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1964.4,
+            "resumed_ms": 1965.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1965.2,
+            "resumed_ms": 1965.8,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1966.0,
+            "resumed_ms": null,
+            "duration_ms": 59.4
+          }
+        ],
         "loss_after_1mm_ms": 224.6,
         "first_loss_s": 1.6462,
         "backing_peak_N": 4.319032,
@@ -2143,6 +3358,7 @@
         "initial_change_deg": 0.32944961,
         "first_15ms_Nmm_s": 0.0042057831,
         "free_at_s": 1.5822,
+        "interruptions": [],
         "loss_after_1mm_ms": 0.0,
         "first_loss_s": null,
         "backing_peak_N": 2.8197775,
@@ -2225,6 +3441,7 @@
         "initial_change_deg": 0.33682296,
         "first_15ms_Nmm_s": 0.0042140021,
         "free_at_s": 1.5826,
+        "interruptions": [],
         "loss_after_1mm_ms": 0.0,
         "first_loss_s": null,
         "backing_peak_N": 2.8931585,
@@ -2307,6 +3524,7 @@
         "initial_change_deg": 0.35097192,
         "first_15ms_Nmm_s": 0.0042091178,
         "free_at_s": 1.5836,
+        "interruptions": [],
         "loss_after_1mm_ms": 0.0,
         "first_loss_s": null,
         "backing_peak_N": 4.8701236,
@@ -2389,6 +3607,7 @@
         "initial_change_deg": 0.35315294,
         "first_15ms_Nmm_s": 0.0042158659,
         "free_at_s": 1.5831,
+        "interruptions": [],
         "loss_after_1mm_ms": 0.0,
         "first_loss_s": null,
         "backing_peak_N": 4.5618434,
@@ -2463,6 +3682,658 @@
         "initial_change_deg": 0.19618813,
         "first_15ms_Nmm_s": 0.0037111985,
         "free_at_s": 1.584,
+        "interruptions": [
+          {
+            "lost_ms": 1795.3,
+            "resumed_ms": 1795.5,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1796.2,
+            "resumed_ms": 1796.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1796.8,
+            "resumed_ms": 1797.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1797.3,
+            "resumed_ms": 1797.5,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1797.7,
+            "resumed_ms": 1797.9,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1798.1,
+            "resumed_ms": 1798.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1798.4,
+            "resumed_ms": 1798.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1798.8,
+            "resumed_ms": 1799.3,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1799.5,
+            "resumed_ms": 1800.2,
+            "duration_ms": 0.7
+          },
+          {
+            "lost_ms": 1800.3,
+            "resumed_ms": 1800.6,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1800.7,
+            "resumed_ms": 1802.0,
+            "duration_ms": 1.3
+          },
+          {
+            "lost_ms": 1802.1,
+            "resumed_ms": 1807.4,
+            "duration_ms": 5.3
+          },
+          {
+            "lost_ms": 1807.5,
+            "resumed_ms": 1810.3,
+            "duration_ms": 2.8
+          },
+          {
+            "lost_ms": 1810.4,
+            "resumed_ms": 1811.9,
+            "duration_ms": 1.5
+          },
+          {
+            "lost_ms": 1812.0,
+            "resumed_ms": 1813.3,
+            "duration_ms": 1.3
+          },
+          {
+            "lost_ms": 1813.4,
+            "resumed_ms": 1814.4,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1814.5,
+            "resumed_ms": 1815.4,
+            "duration_ms": 0.9
+          },
+          {
+            "lost_ms": 1815.5,
+            "resumed_ms": 1816.4,
+            "duration_ms": 0.9
+          },
+          {
+            "lost_ms": 1816.5,
+            "resumed_ms": 1817.3,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1817.4,
+            "resumed_ms": 1818.2,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1818.3,
+            "resumed_ms": 1819.0,
+            "duration_ms": 0.7
+          },
+          {
+            "lost_ms": 1819.1,
+            "resumed_ms": 1819.9,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1820.0,
+            "resumed_ms": 1820.6,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1820.7,
+            "resumed_ms": 1821.5,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1821.7,
+            "resumed_ms": 1823.2,
+            "duration_ms": 1.5
+          },
+          {
+            "lost_ms": 1823.5,
+            "resumed_ms": 1825.0,
+            "duration_ms": 1.5
+          },
+          {
+            "lost_ms": 1825.3,
+            "resumed_ms": 1826.4,
+            "duration_ms": 1.1
+          },
+          {
+            "lost_ms": 1826.7,
+            "resumed_ms": 1827.5,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1827.8,
+            "resumed_ms": 1828.4,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1828.7,
+            "resumed_ms": 1829.1,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1829.3,
+            "resumed_ms": 1829.5,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1829.7,
+            "resumed_ms": 1829.9,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1830.2,
+            "resumed_ms": 1830.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1830.7,
+            "resumed_ms": 1830.9,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1841.4,
+            "resumed_ms": 1841.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1842.7,
+            "resumed_ms": 1842.9,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1843.6,
+            "resumed_ms": 1843.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1844.5,
+            "resumed_ms": 1844.7,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1845.3,
+            "resumed_ms": 1845.5,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1846.2,
+            "resumed_ms": 1846.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1846.9,
+            "resumed_ms": 1847.0,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1847.4,
+            "resumed_ms": 1847.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1848.6,
+            "resumed_ms": 1848.7,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1848.9,
+            "resumed_ms": 1849.0,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1849.9,
+            "resumed_ms": 1850.0,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1850.6,
+            "resumed_ms": 1850.7,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1851.4,
+            "resumed_ms": 1851.5,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1852.0,
+            "resumed_ms": 1852.1,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1852.8,
+            "resumed_ms": 1852.9,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1853.3,
+            "resumed_ms": 1853.4,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1854.1,
+            "resumed_ms": 1854.2,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1854.6,
+            "resumed_ms": 1854.7,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1855.3,
+            "resumed_ms": 1855.5,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1856.5,
+            "resumed_ms": 1856.7,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1857.4,
+            "resumed_ms": 1857.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1858.3,
+            "resumed_ms": 1858.5,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1859.1,
+            "resumed_ms": 1859.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1859.9,
+            "resumed_ms": 1860.1,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1860.7,
+            "resumed_ms": 1860.9,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1861.4,
+            "resumed_ms": 1861.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1862.2,
+            "resumed_ms": 1862.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1862.9,
+            "resumed_ms": 1863.1,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1863.6,
+            "resumed_ms": 1863.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1864.4,
+            "resumed_ms": 1864.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1865.0,
+            "resumed_ms": 1865.1,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1865.3,
+            "resumed_ms": 1865.4,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1865.7,
+            "resumed_ms": 1865.8,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1866.0,
+            "resumed_ms": 1866.1,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1866.4,
+            "resumed_ms": 1866.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1867.1,
+            "resumed_ms": 1867.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1867.7,
+            "resumed_ms": 1867.9,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1868.3,
+            "resumed_ms": 1868.5,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1868.8,
+            "resumed_ms": 1868.9,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1869.1,
+            "resumed_ms": 1869.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1869.8,
+            "resumed_ms": 1870.1,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1870.6,
+            "resumed_ms": 1870.9,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1871.4,
+            "resumed_ms": 1871.7,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1872.1,
+            "resumed_ms": 1872.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1872.5,
+            "resumed_ms": 1872.6,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1872.8,
+            "resumed_ms": 1873.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1873.4,
+            "resumed_ms": 1873.7,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1874.0,
+            "resumed_ms": 1874.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1874.5,
+            "resumed_ms": 1874.8,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1875.2,
+            "resumed_ms": 1875.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1876.1,
+            "resumed_ms": 1876.6,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1877.1,
+            "resumed_ms": 1877.6,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1878.1,
+            "resumed_ms": 1878.7,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1879.2,
+            "resumed_ms": 1879.7,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1880.0,
+            "resumed_ms": 1880.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1880.7,
+            "resumed_ms": 1881.0,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1881.1,
+            "resumed_ms": 1881.2,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1881.3,
+            "resumed_ms": 1881.5,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1881.7,
+            "resumed_ms": 1882.1,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1882.4,
+            "resumed_ms": 1883.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1883.4,
+            "resumed_ms": 1884.1,
+            "duration_ms": 0.7
+          },
+          {
+            "lost_ms": 1884.4,
+            "resumed_ms": 1884.9,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1885.1,
+            "resumed_ms": 1885.5,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1885.7,
+            "resumed_ms": 1886.2,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1886.4,
+            "resumed_ms": 1886.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1887.0,
+            "resumed_ms": 1887.6,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1887.8,
+            "resumed_ms": 1888.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1888.3,
+            "resumed_ms": 1888.5,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1888.6,
+            "resumed_ms": 1889.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1898.7,
+            "resumed_ms": 1898.8,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1899.4,
+            "resumed_ms": 1899.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1901.2,
+            "resumed_ms": 1901.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1902.0,
+            "resumed_ms": 1902.1,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1902.8,
+            "resumed_ms": 1903.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1903.2,
+            "resumed_ms": 1903.3,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1903.9,
+            "resumed_ms": 1904.1,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1904.6,
+            "resumed_ms": 1904.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1905.2,
+            "resumed_ms": 1905.5,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1906.1,
+            "resumed_ms": 1906.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1906.8,
+            "resumed_ms": 1907.1,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1907.4,
+            "resumed_ms": 1907.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1907.8,
+            "resumed_ms": 1908.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1908.2,
+            "resumed_ms": 1908.3,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1908.7,
+            "resumed_ms": 1908.8,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1908.9,
+            "resumed_ms": 1909.0,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1909.1,
+            "resumed_ms": 1909.2,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1909.4,
+            "resumed_ms": 1909.5,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1909.6,
+            "resumed_ms": 1909.7,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1909.8,
+            "resumed_ms": 1909.9,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1910.1,
+            "resumed_ms": 1910.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1910.6,
+            "resumed_ms": 1910.9,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1911.2,
+            "resumed_ms": 1911.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1911.8,
+            "resumed_ms": 1912.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1912.4,
+            "resumed_ms": 1913.1,
+            "duration_ms": 0.7
+          },
+          {
+            "lost_ms": 1913.3,
+            "resumed_ms": 1915.1,
+            "duration_ms": 1.8
+          },
+          {
+            "lost_ms": 1915.2,
+            "resumed_ms": null,
+            "duration_ms": 62.5
+          }
+        ],
         "loss_after_1mm_ms": 115.8,
         "first_loss_s": 1.7953,
         "backing_peak_N": 5.764917,
@@ -2537,6 +4408,408 @@
         "initial_change_deg": 0.19816627,
         "first_15ms_Nmm_s": 0.0037165636,
         "free_at_s": 1.585,
+        "interruptions": [
+          {
+            "lost_ms": 1797.8,
+            "resumed_ms": 1798.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1798.6,
+            "resumed_ms": 1798.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1799.4,
+            "resumed_ms": 1799.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1800.4,
+            "resumed_ms": 1801.2,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1801.6,
+            "resumed_ms": 1802.4,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1802.6,
+            "resumed_ms": 1804.0,
+            "duration_ms": 1.4
+          },
+          {
+            "lost_ms": 1804.2,
+            "resumed_ms": 1815.0,
+            "duration_ms": 10.8
+          },
+          {
+            "lost_ms": 1815.4,
+            "resumed_ms": 1819.0,
+            "duration_ms": 3.6
+          },
+          {
+            "lost_ms": 1819.4,
+            "resumed_ms": 1822.2,
+            "duration_ms": 2.8
+          },
+          {
+            "lost_ms": 1822.4,
+            "resumed_ms": 1823.2,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1823.4,
+            "resumed_ms": 1824.8,
+            "duration_ms": 1.4
+          },
+          {
+            "lost_ms": 1825.0,
+            "resumed_ms": 1826.0,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1826.2,
+            "resumed_ms": 1827.2,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1827.4,
+            "resumed_ms": 1828.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1828.2,
+            "resumed_ms": 1829.2,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1829.6,
+            "resumed_ms": 1830.6,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1831.0,
+            "resumed_ms": 1831.6,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1832.0,
+            "resumed_ms": 1832.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1833.0,
+            "resumed_ms": 1833.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1844.0,
+            "resumed_ms": 1844.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1845.2,
+            "resumed_ms": 1845.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1846.2,
+            "resumed_ms": 1846.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1847.0,
+            "resumed_ms": 1847.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1847.8,
+            "resumed_ms": 1848.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1848.6,
+            "resumed_ms": 1848.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1849.6,
+            "resumed_ms": 1849.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1850.4,
+            "resumed_ms": 1850.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1851.8,
+            "resumed_ms": 1852.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1853.2,
+            "resumed_ms": 1853.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1854.6,
+            "resumed_ms": 1854.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1855.8,
+            "resumed_ms": 1856.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1857.0,
+            "resumed_ms": 1857.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1858.2,
+            "resumed_ms": 1858.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1859.2,
+            "resumed_ms": 1859.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1860.2,
+            "resumed_ms": 1860.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1861.0,
+            "resumed_ms": 1861.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1862.0,
+            "resumed_ms": 1862.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1863.6,
+            "resumed_ms": 1864.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1865.0,
+            "resumed_ms": 1865.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1866.4,
+            "resumed_ms": 1866.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1867.8,
+            "resumed_ms": 1868.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1869.0,
+            "resumed_ms": 1869.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1869.4,
+            "resumed_ms": 1869.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1870.2,
+            "resumed_ms": 1870.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1870.8,
+            "resumed_ms": 1871.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1872.2,
+            "resumed_ms": 1872.8,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1873.8,
+            "resumed_ms": 1874.4,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1875.2,
+            "resumed_ms": 1875.8,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1876.6,
+            "resumed_ms": 1877.2,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1877.8,
+            "resumed_ms": 1878.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1878.6,
+            "resumed_ms": 1879.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1879.4,
+            "resumed_ms": 1879.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1880.2,
+            "resumed_ms": 1880.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1881.0,
+            "resumed_ms": 1881.6,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1882.2,
+            "resumed_ms": 1883.0,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1883.6,
+            "resumed_ms": 1884.6,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1885.2,
+            "resumed_ms": 1886.2,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1886.8,
+            "resumed_ms": 1888.0,
+            "duration_ms": 1.2
+          },
+          {
+            "lost_ms": 1888.4,
+            "resumed_ms": 1889.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1889.2,
+            "resumed_ms": 1889.8,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1890.2,
+            "resumed_ms": 1891.4,
+            "duration_ms": 1.2
+          },
+          {
+            "lost_ms": 1891.8,
+            "resumed_ms": 1892.8,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1902.4,
+            "resumed_ms": 1902.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1904.0,
+            "resumed_ms": 1904.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1905.4,
+            "resumed_ms": 1905.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1906.2,
+            "resumed_ms": 1906.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1907.2,
+            "resumed_ms": 1907.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1908.0,
+            "resumed_ms": 1908.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1908.6,
+            "resumed_ms": 1909.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1909.8,
+            "resumed_ms": 1910.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1910.4,
+            "resumed_ms": 1910.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1910.8,
+            "resumed_ms": 1911.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1911.2,
+            "resumed_ms": 1911.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1911.8,
+            "resumed_ms": 1912.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1912.8,
+            "resumed_ms": 1913.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1913.2,
+            "resumed_ms": 1913.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1913.8,
+            "resumed_ms": 1914.4,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1914.6,
+            "resumed_ms": 1915.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1915.2,
+            "resumed_ms": 1916.4,
+            "duration_ms": 1.2
+          },
+          {
+            "lost_ms": 1916.6,
+            "resumed_ms": null,
+            "duration_ms": 63.2
+          }
+        ],
         "loss_after_1mm_ms": 116.2,
         "first_loss_s": 1.7978,
         "backing_peak_N": 5.2904169,
@@ -2611,6 +4884,478 @@
         "initial_change_deg": 0.20821041,
         "first_15ms_Nmm_s": 0.0037145615,
         "free_at_s": 1.588,
+        "interruptions": [
+          {
+            "lost_ms": 1805.6,
+            "resumed_ms": 1805.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1806.6,
+            "resumed_ms": 1806.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1807.2,
+            "resumed_ms": 1807.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1807.6,
+            "resumed_ms": 1807.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1808.0,
+            "resumed_ms": 1808.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1808.4,
+            "resumed_ms": 1808.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1809.2,
+            "resumed_ms": 1810.4,
+            "duration_ms": 1.2
+          },
+          {
+            "lost_ms": 1810.8,
+            "resumed_ms": 1817.4,
+            "duration_ms": 6.6
+          },
+          {
+            "lost_ms": 1817.6,
+            "resumed_ms": 1827.4,
+            "duration_ms": 9.8
+          },
+          {
+            "lost_ms": 1827.8,
+            "resumed_ms": 1831.8,
+            "duration_ms": 4.0
+          },
+          {
+            "lost_ms": 1832.0,
+            "resumed_ms": 1833.4,
+            "duration_ms": 1.4
+          },
+          {
+            "lost_ms": 1833.6,
+            "resumed_ms": 1835.6,
+            "duration_ms": 2.0
+          },
+          {
+            "lost_ms": 1835.8,
+            "resumed_ms": 1837.0,
+            "duration_ms": 1.2
+          },
+          {
+            "lost_ms": 1837.2,
+            "resumed_ms": 1838.4,
+            "duration_ms": 1.2
+          },
+          {
+            "lost_ms": 1838.6,
+            "resumed_ms": 1839.2,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1839.4,
+            "resumed_ms": 1840.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1840.2,
+            "resumed_ms": 1840.8,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1841.2,
+            "resumed_ms": 1841.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1842.0,
+            "resumed_ms": 1842.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1851.4,
+            "resumed_ms": 1851.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1852.6,
+            "resumed_ms": 1852.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1853.2,
+            "resumed_ms": 1853.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1854.0,
+            "resumed_ms": 1854.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1854.4,
+            "resumed_ms": 1854.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1855.2,
+            "resumed_ms": 1855.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1856.4,
+            "resumed_ms": 1856.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1857.4,
+            "resumed_ms": 1857.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1858.6,
+            "resumed_ms": 1859.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1860.0,
+            "resumed_ms": 1860.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1861.6,
+            "resumed_ms": 1861.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1862.2,
+            "resumed_ms": 1862.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1863.0,
+            "resumed_ms": 1863.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1863.8,
+            "resumed_ms": 1864.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1864.4,
+            "resumed_ms": 1864.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1865.2,
+            "resumed_ms": 1865.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1865.8,
+            "resumed_ms": 1866.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1866.6,
+            "resumed_ms": 1867.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1867.8,
+            "resumed_ms": 1868.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1868.2,
+            "resumed_ms": 1868.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1869.0,
+            "resumed_ms": 1869.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1870.0,
+            "resumed_ms": 1870.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1871.0,
+            "resumed_ms": 1871.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1872.0,
+            "resumed_ms": 1872.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1873.0,
+            "resumed_ms": 1873.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1873.8,
+            "resumed_ms": 1874.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1874.4,
+            "resumed_ms": 1874.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1875.4,
+            "resumed_ms": 1875.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1876.2,
+            "resumed_ms": 1876.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1877.2,
+            "resumed_ms": 1877.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1878.0,
+            "resumed_ms": 1878.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1878.8,
+            "resumed_ms": 1879.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1879.6,
+            "resumed_ms": 1880.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1880.4,
+            "resumed_ms": 1880.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1881.2,
+            "resumed_ms": 1881.8,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1882.4,
+            "resumed_ms": 1883.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1883.2,
+            "resumed_ms": 1883.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1883.6,
+            "resumed_ms": 1884.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1884.4,
+            "resumed_ms": 1885.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1885.4,
+            "resumed_ms": 1886.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1886.2,
+            "resumed_ms": 1886.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1887.0,
+            "resumed_ms": 1887.8,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1888.2,
+            "resumed_ms": 1889.0,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1889.4,
+            "resumed_ms": 1890.4,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1890.8,
+            "resumed_ms": 1891.6,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1891.8,
+            "resumed_ms": 1892.4,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1892.6,
+            "resumed_ms": 1893.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1893.2,
+            "resumed_ms": 1894.2,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1894.6,
+            "resumed_ms": 1896.0,
+            "duration_ms": 1.4
+          },
+          {
+            "lost_ms": 1896.4,
+            "resumed_ms": 1898.0,
+            "duration_ms": 1.6
+          },
+          {
+            "lost_ms": 1898.4,
+            "resumed_ms": 1900.2,
+            "duration_ms": 1.8
+          },
+          {
+            "lost_ms": 1900.4,
+            "resumed_ms": 1901.2,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1901.4,
+            "resumed_ms": 1902.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1908.4,
+            "resumed_ms": 1908.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1910.0,
+            "resumed_ms": 1910.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1911.4,
+            "resumed_ms": 1911.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1912.4,
+            "resumed_ms": 1912.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1913.2,
+            "resumed_ms": 1913.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1914.0,
+            "resumed_ms": 1914.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1914.8,
+            "resumed_ms": 1915.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1915.6,
+            "resumed_ms": 1916.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1916.8,
+            "resumed_ms": 1917.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1917.2,
+            "resumed_ms": 1917.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1917.6,
+            "resumed_ms": 1918.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1918.4,
+            "resumed_ms": 1918.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1918.8,
+            "resumed_ms": 1919.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1919.2,
+            "resumed_ms": 1919.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1919.6,
+            "resumed_ms": 1920.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1920.4,
+            "resumed_ms": 1920.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1921.4,
+            "resumed_ms": 1921.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1922.0,
+            "resumed_ms": 1922.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1922.4,
+            "resumed_ms": 1922.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1923.2,
+            "resumed_ms": 1924.2,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1924.4,
+            "resumed_ms": 1925.8,
+            "duration_ms": 1.4
+          },
+          {
+            "lost_ms": 1926.0,
+            "resumed_ms": null,
+            "duration_ms": 62.8
+          }
+        ],
         "loss_after_1mm_ms": 127.2,
         "first_loss_s": 1.8056,
         "backing_peak_N": 8.0966075,
@@ -2685,6 +5430,713 @@
         "initial_change_deg": 0.20850596,
         "first_15ms_Nmm_s": 0.0037186376,
         "free_at_s": 1.585,
+        "interruptions": [
+          {
+            "lost_ms": 1797.3,
+            "resumed_ms": 1797.4,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1797.8,
+            "resumed_ms": 1797.9,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1798.3,
+            "resumed_ms": 1798.4,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1798.6,
+            "resumed_ms": 1798.7,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1798.9,
+            "resumed_ms": 1799.0,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1799.2,
+            "resumed_ms": 1799.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1799.7,
+            "resumed_ms": 1800.0,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1800.2,
+            "resumed_ms": 1800.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1800.5,
+            "resumed_ms": 1800.7,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1800.8,
+            "resumed_ms": 1801.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1801.1,
+            "resumed_ms": 1801.4,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1801.6,
+            "resumed_ms": 1802.6,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1802.8,
+            "resumed_ms": 1805.6,
+            "duration_ms": 2.8
+          },
+          {
+            "lost_ms": 1805.7,
+            "resumed_ms": 1814.7,
+            "duration_ms": 9.0
+          },
+          {
+            "lost_ms": 1814.9,
+            "resumed_ms": 1818.2,
+            "duration_ms": 3.3
+          },
+          {
+            "lost_ms": 1818.3,
+            "resumed_ms": 1818.9,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1819.0,
+            "resumed_ms": 1820.8,
+            "duration_ms": 1.8
+          },
+          {
+            "lost_ms": 1821.0,
+            "resumed_ms": 1823.6,
+            "duration_ms": 2.6
+          },
+          {
+            "lost_ms": 1823.8,
+            "resumed_ms": 1825.7,
+            "duration_ms": 1.9
+          },
+          {
+            "lost_ms": 1825.9,
+            "resumed_ms": 1827.6,
+            "duration_ms": 1.7
+          },
+          {
+            "lost_ms": 1827.8,
+            "resumed_ms": 1829.0,
+            "duration_ms": 1.2
+          },
+          {
+            "lost_ms": 1829.2,
+            "resumed_ms": 1830.2,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1830.4,
+            "resumed_ms": 1831.1,
+            "duration_ms": 0.7
+          },
+          {
+            "lost_ms": 1831.3,
+            "resumed_ms": 1831.8,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1832.0,
+            "resumed_ms": 1832.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1832.6,
+            "resumed_ms": 1832.9,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1833.1,
+            "resumed_ms": 1833.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1833.5,
+            "resumed_ms": 1833.7,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1834.1,
+            "resumed_ms": 1834.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1843.4,
+            "resumed_ms": 1843.5,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1844.0,
+            "resumed_ms": 1844.1,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1844.6,
+            "resumed_ms": 1844.7,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1845.0,
+            "resumed_ms": 1845.1,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1845.5,
+            "resumed_ms": 1845.7,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1846.2,
+            "resumed_ms": 1846.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1846.8,
+            "resumed_ms": 1846.9,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1847.0,
+            "resumed_ms": 1847.1,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1847.4,
+            "resumed_ms": 1847.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1848.0,
+            "resumed_ms": 1848.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1848.6,
+            "resumed_ms": 1848.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1849.1,
+            "resumed_ms": 1849.2,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1849.4,
+            "resumed_ms": 1849.5,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1849.7,
+            "resumed_ms": 1849.8,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1850.1,
+            "resumed_ms": 1850.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1850.8,
+            "resumed_ms": 1851.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1851.5,
+            "resumed_ms": 1851.7,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1852.4,
+            "resumed_ms": 1852.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1853.3,
+            "resumed_ms": 1853.4,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1853.6,
+            "resumed_ms": 1853.7,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1854.2,
+            "resumed_ms": 1854.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1855.1,
+            "resumed_ms": 1855.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1855.8,
+            "resumed_ms": 1855.9,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1856.1,
+            "resumed_ms": 1856.2,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1856.6,
+            "resumed_ms": 1856.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1857.4,
+            "resumed_ms": 1857.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1858.1,
+            "resumed_ms": 1858.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1858.8,
+            "resumed_ms": 1859.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1859.4,
+            "resumed_ms": 1859.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1860.1,
+            "resumed_ms": 1860.4,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1861.0,
+            "resumed_ms": 1861.3,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1861.8,
+            "resumed_ms": 1862.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1862.2,
+            "resumed_ms": 1862.3,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1862.5,
+            "resumed_ms": 1862.7,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1863.1,
+            "resumed_ms": 1863.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1863.5,
+            "resumed_ms": 1863.6,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1863.8,
+            "resumed_ms": 1864.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1864.4,
+            "resumed_ms": 1864.7,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1865.2,
+            "resumed_ms": 1865.5,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1865.9,
+            "resumed_ms": 1866.2,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1866.7,
+            "resumed_ms": 1867.0,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1867.3,
+            "resumed_ms": 1867.4,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1867.5,
+            "resumed_ms": 1867.6,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1867.8,
+            "resumed_ms": 1868.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1868.4,
+            "resumed_ms": 1868.7,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1869.0,
+            "resumed_ms": 1869.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1869.5,
+            "resumed_ms": 1869.8,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1870.2,
+            "resumed_ms": 1870.5,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1870.8,
+            "resumed_ms": 1871.1,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1871.5,
+            "resumed_ms": 1871.9,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1872.3,
+            "resumed_ms": 1872.6,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1872.8,
+            "resumed_ms": 1872.9,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1873.0,
+            "resumed_ms": 1873.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1873.5,
+            "resumed_ms": 1873.9,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1874.3,
+            "resumed_ms": 1874.7,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1875.0,
+            "resumed_ms": 1875.3,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1875.5,
+            "resumed_ms": 1875.7,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1875.9,
+            "resumed_ms": 1876.2,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1876.4,
+            "resumed_ms": 1876.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1876.8,
+            "resumed_ms": 1877.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1877.5,
+            "resumed_ms": 1877.9,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1878.1,
+            "resumed_ms": 1878.4,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1878.6,
+            "resumed_ms": 1878.9,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1879.1,
+            "resumed_ms": 1879.5,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1879.7,
+            "resumed_ms": 1880.0,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1880.2,
+            "resumed_ms": 1880.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1880.8,
+            "resumed_ms": 1881.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1881.4,
+            "resumed_ms": 1881.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1882.0,
+            "resumed_ms": 1882.5,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1882.8,
+            "resumed_ms": 1883.6,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1883.9,
+            "resumed_ms": 1884.6,
+            "duration_ms": 0.7
+          },
+          {
+            "lost_ms": 1884.8,
+            "resumed_ms": 1885.3,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1885.5,
+            "resumed_ms": 1886.2,
+            "duration_ms": 0.7
+          },
+          {
+            "lost_ms": 1886.4,
+            "resumed_ms": 1887.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1887.2,
+            "resumed_ms": 1888.0,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1888.2,
+            "resumed_ms": 1888.9,
+            "duration_ms": 0.7
+          },
+          {
+            "lost_ms": 1889.0,
+            "resumed_ms": 1889.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1889.3,
+            "resumed_ms": 1889.9,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1890.0,
+            "resumed_ms": 1890.3,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1890.4,
+            "resumed_ms": 1891.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1891.1,
+            "resumed_ms": 1891.5,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1891.6,
+            "resumed_ms": 1892.2,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1892.4,
+            "resumed_ms": 1892.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1898.8,
+            "resumed_ms": 1898.9,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1899.4,
+            "resumed_ms": 1899.5,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1900.3,
+            "resumed_ms": 1900.4,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1900.9,
+            "resumed_ms": 1901.0,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1901.4,
+            "resumed_ms": 1901.5,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1902.2,
+            "resumed_ms": 1902.3,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1902.7,
+            "resumed_ms": 1902.8,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1903.0,
+            "resumed_ms": 1903.1,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1903.7,
+            "resumed_ms": 1903.8,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1904.2,
+            "resumed_ms": 1904.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1904.7,
+            "resumed_ms": 1904.8,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1905.3,
+            "resumed_ms": 1905.5,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1905.7,
+            "resumed_ms": 1905.8,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1906.2,
+            "resumed_ms": 1906.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1906.7,
+            "resumed_ms": 1906.9,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1907.2,
+            "resumed_ms": 1907.3,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1907.6,
+            "resumed_ms": 1907.9,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1908.2,
+            "resumed_ms": 1908.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1908.6,
+            "resumed_ms": 1908.7,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1908.9,
+            "resumed_ms": 1909.1,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1909.4,
+            "resumed_ms": 1909.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1910.2,
+            "resumed_ms": 1910.5,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1910.8,
+            "resumed_ms": 1911.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1911.5,
+            "resumed_ms": 1911.8,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1912.1,
+            "resumed_ms": 1912.4,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1912.6,
+            "resumed_ms": 1913.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1913.2,
+            "resumed_ms": 1913.8,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1914.0,
+            "resumed_ms": 1915.2,
+            "duration_ms": 1.2
+          },
+          {
+            "lost_ms": 1915.4,
+            "resumed_ms": null,
+            "duration_ms": 63.4
+          }
+        ],
         "loss_after_1mm_ms": 124.8,
         "first_loss_s": 1.7973,
         "backing_peak_N": 9.9338141,
@@ -2767,6 +6219,7 @@
         "initial_change_deg": 0.19602629,
         "first_15ms_Nmm_s": 0.0037111567,
         "free_at_s": 1.5869,
+        "interruptions": [],
         "loss_after_1mm_ms": 0.0,
         "first_loss_s": null,
         "backing_peak_N": 2.9724348,
@@ -2849,6 +6302,7 @@
         "initial_change_deg": 0.19809106,
         "first_15ms_Nmm_s": 0.0037165444,
         "free_at_s": 1.5824,
+        "interruptions": [],
         "loss_after_1mm_ms": 0.0,
         "first_loss_s": null,
         "backing_peak_N": 3.4238913,
@@ -2931,6 +6385,7 @@
         "initial_change_deg": 0.20810178,
         "first_15ms_Nmm_s": 0.003714533,
         "free_at_s": 1.5824,
+        "interruptions": [],
         "loss_after_1mm_ms": 0.0,
         "first_loss_s": null,
         "backing_peak_N": 5.9813265,
@@ -3013,6 +6468,7 @@
         "initial_change_deg": 0.20845584,
         "first_15ms_Nmm_s": 0.0037186245,
         "free_at_s": 1.5825,
+        "interruptions": [],
         "loss_after_1mm_ms": 0.0,
         "first_loss_s": null,
         "backing_peak_N": 5.6784561,
@@ -3343,6 +6799,878 @@
         "initial_change_deg": 0.22408457,
         "first_15ms_Nmm_s": 0.0037433661,
         "free_at_s": 1.6326,
+        "interruptions": [
+          {
+            "lost_ms": 1646.3,
+            "resumed_ms": 1681.7,
+            "duration_ms": 35.4
+          },
+          {
+            "lost_ms": 1705.1,
+            "resumed_ms": 1744.9,
+            "duration_ms": 39.8
+          },
+          {
+            "lost_ms": 1805.0,
+            "resumed_ms": 1826.7,
+            "duration_ms": 21.7
+          },
+          {
+            "lost_ms": 1829.9,
+            "resumed_ms": 1831.5,
+            "duration_ms": 1.6
+          },
+          {
+            "lost_ms": 1832.2,
+            "resumed_ms": 1833.4,
+            "duration_ms": 1.2
+          },
+          {
+            "lost_ms": 1833.7,
+            "resumed_ms": 1834.2,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1834.4,
+            "resumed_ms": 1835.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1835.2,
+            "resumed_ms": 1835.7,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1835.9,
+            "resumed_ms": 1836.6,
+            "duration_ms": 0.7
+          },
+          {
+            "lost_ms": 1836.8,
+            "resumed_ms": 1837.3,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1837.4,
+            "resumed_ms": 1837.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1837.7,
+            "resumed_ms": 1838.1,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1838.3,
+            "resumed_ms": 1838.8,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1839.1,
+            "resumed_ms": 1839.6,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1840.0,
+            "resumed_ms": 1840.6,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1841.1,
+            "resumed_ms": 1841.5,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1842.0,
+            "resumed_ms": 1842.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1842.4,
+            "resumed_ms": 1842.5,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1842.9,
+            "resumed_ms": 1843.0,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1843.3,
+            "resumed_ms": 1843.4,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1859.8,
+            "resumed_ms": 1859.9,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1861.0,
+            "resumed_ms": 1861.1,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1862.0,
+            "resumed_ms": 1862.1,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1862.8,
+            "resumed_ms": 1862.9,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1863.6,
+            "resumed_ms": 1863.7,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1864.5,
+            "resumed_ms": 1864.6,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1865.3,
+            "resumed_ms": 1865.4,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1866.3,
+            "resumed_ms": 1866.4,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1867.5,
+            "resumed_ms": 1867.6,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1868.9,
+            "resumed_ms": 1869.0,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1870.6,
+            "resumed_ms": 1870.7,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1871.7,
+            "resumed_ms": 1871.8,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1872.6,
+            "resumed_ms": 1872.7,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1873.3,
+            "resumed_ms": 1873.4,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1874.0,
+            "resumed_ms": 1874.1,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1874.6,
+            "resumed_ms": 1874.7,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1875.1,
+            "resumed_ms": 1875.2,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1875.6,
+            "resumed_ms": 1875.7,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1876.1,
+            "resumed_ms": 1876.2,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1876.6,
+            "resumed_ms": 1876.7,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1877.2,
+            "resumed_ms": 1877.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1878.1,
+            "resumed_ms": 1878.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1878.9,
+            "resumed_ms": 1879.1,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1879.8,
+            "resumed_ms": 1879.9,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1880.0,
+            "resumed_ms": 1880.1,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1880.8,
+            "resumed_ms": 1881.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1881.8,
+            "resumed_ms": 1881.9,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1882.1,
+            "resumed_ms": 1882.2,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1882.9,
+            "resumed_ms": 1883.1,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1884.0,
+            "resumed_ms": 1884.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1884.9,
+            "resumed_ms": 1885.0,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1885.3,
+            "resumed_ms": 1885.4,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1885.9,
+            "resumed_ms": 1886.0,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1886.2,
+            "resumed_ms": 1886.3,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1886.8,
+            "resumed_ms": 1886.9,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1887.1,
+            "resumed_ms": 1887.2,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1887.6,
+            "resumed_ms": 1887.7,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1887.9,
+            "resumed_ms": 1888.0,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1888.4,
+            "resumed_ms": 1888.5,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1888.7,
+            "resumed_ms": 1888.8,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1889.1,
+            "resumed_ms": 1889.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1889.9,
+            "resumed_ms": 1890.1,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1890.4,
+            "resumed_ms": 1890.5,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1890.7,
+            "resumed_ms": 1890.8,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1891.1,
+            "resumed_ms": 1891.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1891.8,
+            "resumed_ms": 1892.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1892.4,
+            "resumed_ms": 1892.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1893.0,
+            "resumed_ms": 1893.3,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1894.0,
+            "resumed_ms": 1894.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1895.1,
+            "resumed_ms": 1895.4,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1895.8,
+            "resumed_ms": 1896.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1896.4,
+            "resumed_ms": 1896.7,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1897.3,
+            "resumed_ms": 1897.7,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1898.4,
+            "resumed_ms": 1898.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1899.4,
+            "resumed_ms": 1899.7,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1900.1,
+            "resumed_ms": 1900.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1900.6,
+            "resumed_ms": 1900.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1901.1,
+            "resumed_ms": 1901.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1901.6,
+            "resumed_ms": 1901.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1902.1,
+            "resumed_ms": 1902.4,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1902.9,
+            "resumed_ms": 1903.2,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1903.6,
+            "resumed_ms": 1903.9,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1904.3,
+            "resumed_ms": 1904.5,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1904.7,
+            "resumed_ms": 1904.8,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1905.0,
+            "resumed_ms": 1905.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1905.5,
+            "resumed_ms": 1905.7,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1906.0,
+            "resumed_ms": 1906.3,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1906.8,
+            "resumed_ms": 1907.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1907.6,
+            "resumed_ms": 1907.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1908.0,
+            "resumed_ms": 1908.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1908.5,
+            "resumed_ms": 1908.7,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1909.0,
+            "resumed_ms": 1909.3,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1909.7,
+            "resumed_ms": 1910.0,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1910.4,
+            "resumed_ms": 1910.7,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1911.0,
+            "resumed_ms": 1911.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1911.4,
+            "resumed_ms": 1911.5,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1911.6,
+            "resumed_ms": 1911.7,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1911.9,
+            "resumed_ms": 1912.1,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1912.3,
+            "resumed_ms": 1912.5,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1912.8,
+            "resumed_ms": 1913.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1913.1,
+            "resumed_ms": 1913.2,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1913.4,
+            "resumed_ms": 1913.5,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1913.6,
+            "resumed_ms": 1913.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1914.1,
+            "resumed_ms": 1914.4,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1914.8,
+            "resumed_ms": 1915.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1915.6,
+            "resumed_ms": 1915.9,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1916.1,
+            "resumed_ms": 1916.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1916.6,
+            "resumed_ms": 1916.9,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1917.1,
+            "resumed_ms": 1917.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1917.6,
+            "resumed_ms": 1918.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1918.4,
+            "resumed_ms": 1918.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1919.2,
+            "resumed_ms": 1919.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1919.9,
+            "resumed_ms": 1920.2,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1920.4,
+            "resumed_ms": 1920.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1920.8,
+            "resumed_ms": 1921.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1921.2,
+            "resumed_ms": 1921.5,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1921.8,
+            "resumed_ms": 1922.1,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1922.3,
+            "resumed_ms": 1922.5,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1922.7,
+            "resumed_ms": 1923.0,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1923.3,
+            "resumed_ms": 1923.6,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1923.9,
+            "resumed_ms": 1924.3,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1924.6,
+            "resumed_ms": 1924.9,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1925.2,
+            "resumed_ms": 1925.5,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1925.7,
+            "resumed_ms": 1925.9,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1926.1,
+            "resumed_ms": 1926.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1926.5,
+            "resumed_ms": 1926.8,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1927.2,
+            "resumed_ms": 1927.7,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1928.2,
+            "resumed_ms": 1928.7,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1929.2,
+            "resumed_ms": 1929.7,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1930.2,
+            "resumed_ms": 1930.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1931.0,
+            "resumed_ms": 1931.3,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1931.5,
+            "resumed_ms": 1931.6,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1931.7,
+            "resumed_ms": 1931.8,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1931.9,
+            "resumed_ms": 1932.0,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1932.2,
+            "resumed_ms": 1932.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1932.6,
+            "resumed_ms": 1932.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1933.1,
+            "resumed_ms": 1933.4,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1933.8,
+            "resumed_ms": 1934.1,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1934.4,
+            "resumed_ms": 1934.7,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1935.2,
+            "resumed_ms": 1935.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1936.0,
+            "resumed_ms": 1936.3,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1936.7,
+            "resumed_ms": 1937.0,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1937.4,
+            "resumed_ms": 1937.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1938.4,
+            "resumed_ms": 1938.9,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1939.5,
+            "resumed_ms": 1939.9,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1940.3,
+            "resumed_ms": 1940.6,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1941.0,
+            "resumed_ms": 1941.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1941.9,
+            "resumed_ms": 1942.3,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1942.8,
+            "resumed_ms": 1943.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1943.6,
+            "resumed_ms": 1943.9,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1944.2,
+            "resumed_ms": 1944.5,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1944.9,
+            "resumed_ms": 1945.2,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1945.5,
+            "resumed_ms": 1945.8,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1946.2,
+            "resumed_ms": 1946.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1947.1,
+            "resumed_ms": 1947.6,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1948.2,
+            "resumed_ms": 1948.7,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1949.2,
+            "resumed_ms": 1949.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1950.0,
+            "resumed_ms": 1950.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1950.9,
+            "resumed_ms": 1951.3,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1951.6,
+            "resumed_ms": 1951.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1952.0,
+            "resumed_ms": 1952.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1952.4,
+            "resumed_ms": 1952.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1952.9,
+            "resumed_ms": 1953.2,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1953.5,
+            "resumed_ms": 1953.8,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1954.1,
+            "resumed_ms": 1954.4,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1954.8,
+            "resumed_ms": 1955.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1955.5,
+            "resumed_ms": 1955.7,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1955.9,
+            "resumed_ms": 1956.2,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1956.6,
+            "resumed_ms": 1957.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1957.2,
+            "resumed_ms": 1957.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1957.6,
+            "resumed_ms": 1958.1,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1958.4,
+            "resumed_ms": 1959.4,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1959.5,
+            "resumed_ms": 1959.9,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1960.0,
+            "resumed_ms": null,
+            "duration_ms": 49.0
+          }
+        ],
         "loss_after_1mm_ms": 192.0,
         "first_loss_s": 1.6463,
         "backing_peak_N": 4.6106685,
@@ -3417,6 +7745,613 @@
         "initial_change_deg": 0.22537772,
         "first_15ms_Nmm_s": 0.0037447547,
         "free_at_s": 1.6354,
+        "interruptions": [
+          {
+            "lost_ms": 1649.2,
+            "resumed_ms": 1649.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1649.6,
+            "resumed_ms": 1684.6,
+            "duration_ms": 35.0
+          },
+          {
+            "lost_ms": 1708.4,
+            "resumed_ms": 1748.0,
+            "duration_ms": 39.6
+          },
+          {
+            "lost_ms": 1809.8,
+            "resumed_ms": 1826.8,
+            "duration_ms": 17.0
+          },
+          {
+            "lost_ms": 1832.4,
+            "resumed_ms": 1832.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1833.6,
+            "resumed_ms": 1834.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1834.6,
+            "resumed_ms": 1835.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1835.6,
+            "resumed_ms": 1836.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1836.6,
+            "resumed_ms": 1837.2,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1837.8,
+            "resumed_ms": 1838.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1838.6,
+            "resumed_ms": 1839.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1839.4,
+            "resumed_ms": 1839.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1840.2,
+            "resumed_ms": 1840.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1841.0,
+            "resumed_ms": 1841.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1842.0,
+            "resumed_ms": 1842.6,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1843.4,
+            "resumed_ms": 1843.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1844.2,
+            "resumed_ms": 1844.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1844.8,
+            "resumed_ms": 1845.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1845.4,
+            "resumed_ms": 1845.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1846.2,
+            "resumed_ms": 1846.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1847.4,
+            "resumed_ms": 1847.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1857.0,
+            "resumed_ms": 1857.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1858.8,
+            "resumed_ms": 1859.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1860.0,
+            "resumed_ms": 1860.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1861.2,
+            "resumed_ms": 1861.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1862.6,
+            "resumed_ms": 1862.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1864.4,
+            "resumed_ms": 1864.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1867.6,
+            "resumed_ms": 1867.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1870.8,
+            "resumed_ms": 1871.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1872.4,
+            "resumed_ms": 1872.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1873.6,
+            "resumed_ms": 1873.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1874.6,
+            "resumed_ms": 1874.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1875.8,
+            "resumed_ms": 1876.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1876.8,
+            "resumed_ms": 1877.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1877.8,
+            "resumed_ms": 1878.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1879.2,
+            "resumed_ms": 1879.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1880.4,
+            "resumed_ms": 1880.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1881.8,
+            "resumed_ms": 1882.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1883.2,
+            "resumed_ms": 1883.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1884.4,
+            "resumed_ms": 1884.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1885.6,
+            "resumed_ms": 1885.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1886.4,
+            "resumed_ms": 1886.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1887.4,
+            "resumed_ms": 1887.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1888.0,
+            "resumed_ms": 1888.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1889.0,
+            "resumed_ms": 1889.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1890.4,
+            "resumed_ms": 1890.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1891.8,
+            "resumed_ms": 1892.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1892.8,
+            "resumed_ms": 1893.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1893.4,
+            "resumed_ms": 1893.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1894.0,
+            "resumed_ms": 1894.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1894.6,
+            "resumed_ms": 1894.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1895.2,
+            "resumed_ms": 1895.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1895.8,
+            "resumed_ms": 1896.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1896.4,
+            "resumed_ms": 1896.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1897.0,
+            "resumed_ms": 1897.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1897.6,
+            "resumed_ms": 1897.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1898.2,
+            "resumed_ms": 1898.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1898.8,
+            "resumed_ms": 1899.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1899.4,
+            "resumed_ms": 1899.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1900.8,
+            "resumed_ms": 1901.4,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1902.4,
+            "resumed_ms": 1902.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1903.2,
+            "resumed_ms": 1903.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1904.4,
+            "resumed_ms": 1905.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1905.8,
+            "resumed_ms": 1906.4,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1907.2,
+            "resumed_ms": 1907.8,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1908.2,
+            "resumed_ms": 1908.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1908.6,
+            "resumed_ms": 1908.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1909.0,
+            "resumed_ms": 1909.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1909.4,
+            "resumed_ms": 1909.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1909.8,
+            "resumed_ms": 1910.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1910.2,
+            "resumed_ms": 1910.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1910.6,
+            "resumed_ms": 1910.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1911.0,
+            "resumed_ms": 1911.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1911.4,
+            "resumed_ms": 1911.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1912.4,
+            "resumed_ms": 1913.2,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1914.0,
+            "resumed_ms": 1914.8,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1915.4,
+            "resumed_ms": 1916.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1916.4,
+            "resumed_ms": 1916.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1917.2,
+            "resumed_ms": 1917.8,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1918.4,
+            "resumed_ms": 1919.0,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1919.4,
+            "resumed_ms": 1919.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1920.0,
+            "resumed_ms": 1920.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1920.4,
+            "resumed_ms": 1920.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1920.8,
+            "resumed_ms": 1921.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1921.2,
+            "resumed_ms": 1921.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1922.0,
+            "resumed_ms": 1922.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1922.8,
+            "resumed_ms": 1923.4,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1924.0,
+            "resumed_ms": 1924.6,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1925.2,
+            "resumed_ms": 1926.0,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1926.8,
+            "resumed_ms": 1927.6,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1928.2,
+            "resumed_ms": 1928.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1928.8,
+            "resumed_ms": 1929.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1929.2,
+            "resumed_ms": 1929.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1929.6,
+            "resumed_ms": 1930.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1930.6,
+            "resumed_ms": 1931.2,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1931.6,
+            "resumed_ms": 1932.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1932.4,
+            "resumed_ms": 1932.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1933.2,
+            "resumed_ms": 1933.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1934.0,
+            "resumed_ms": 1934.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1934.8,
+            "resumed_ms": 1935.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1935.6,
+            "resumed_ms": 1936.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1936.4,
+            "resumed_ms": 1936.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1937.2,
+            "resumed_ms": 1937.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1938.0,
+            "resumed_ms": 1938.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1939.0,
+            "resumed_ms": 1939.6,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1940.2,
+            "resumed_ms": 1940.8,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1941.6,
+            "resumed_ms": 1942.2,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1942.8,
+            "resumed_ms": 1943.4,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1944.2,
+            "resumed_ms": 1944.8,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1945.4,
+            "resumed_ms": 1945.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1946.2,
+            "resumed_ms": 1946.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1947.2,
+            "resumed_ms": 1947.6,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1947.8,
+            "resumed_ms": 1948.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1948.4,
+            "resumed_ms": 1948.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1948.8,
+            "resumed_ms": 1949.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1949.8,
+            "resumed_ms": 1950.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1950.6,
+            "resumed_ms": 1951.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1951.6,
+            "resumed_ms": 1952.2,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1952.6,
+            "resumed_ms": 1953.4,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1953.6,
+            "resumed_ms": 1954.6,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1954.8,
+            "resumed_ms": null,
+            "duration_ms": 51.0
+          }
+        ],
         "loss_after_1mm_ms": 184.6,
         "first_loss_s": 1.6492,
         "backing_peak_N": 6.8484921,
@@ -3499,6 +8434,58 @@
         "initial_change_deg": 0.23706548,
         "first_15ms_Nmm_s": 0.0037483013,
         "free_at_s": 1.6274,
+        "interruptions": [
+          {
+            "lost_ms": 1640.0,
+            "resumed_ms": 1686.6,
+            "duration_ms": 46.6
+          },
+          {
+            "lost_ms": 1689.0,
+            "resumed_ms": 1689.8,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1690.4,
+            "resumed_ms": 1690.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1691.0,
+            "resumed_ms": 1691.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1691.6,
+            "resumed_ms": 1692.2,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1692.6,
+            "resumed_ms": 1693.2,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1693.4,
+            "resumed_ms": 1693.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1693.8,
+            "resumed_ms": 1695.0,
+            "duration_ms": 1.2
+          },
+          {
+            "lost_ms": 1695.2,
+            "resumed_ms": 1742.8,
+            "duration_ms": 47.6
+          },
+          {
+            "lost_ms": 1803.8,
+            "resumed_ms": 1834.8,
+            "duration_ms": 31.0
+          }
+        ],
         "loss_after_1mm_ms": 129.2,
         "first_loss_s": 1.64,
         "backing_peak_N": 7.0330628,
@@ -3573,6 +8560,963 @@
         "initial_change_deg": 0.23502583,
         "first_15ms_Nmm_s": 0.0037492519,
         "free_at_s": 1.6321,
+        "interruptions": [
+          {
+            "lost_ms": 1645.4,
+            "resumed_ms": 1645.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1645.8,
+            "resumed_ms": 1683.1,
+            "duration_ms": 37.3
+          },
+          {
+            "lost_ms": 1704.6,
+            "resumed_ms": 1745.8,
+            "duration_ms": 41.2
+          },
+          {
+            "lost_ms": 1802.5,
+            "resumed_ms": 1802.7,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1804.0,
+            "resumed_ms": 1804.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1804.4,
+            "resumed_ms": 1804.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1805.2,
+            "resumed_ms": 1806.2,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1806.3,
+            "resumed_ms": 1806.4,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1806.5,
+            "resumed_ms": 1827.5,
+            "duration_ms": 21.0
+          },
+          {
+            "lost_ms": 1829.8,
+            "resumed_ms": 1830.8,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1831.3,
+            "resumed_ms": 1832.2,
+            "duration_ms": 0.9
+          },
+          {
+            "lost_ms": 1832.5,
+            "resumed_ms": 1833.3,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1833.5,
+            "resumed_ms": 1834.0,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1834.1,
+            "resumed_ms": 1834.4,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1834.5,
+            "resumed_ms": 1834.9,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1835.0,
+            "resumed_ms": 1835.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1835.5,
+            "resumed_ms": 1836.0,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1836.2,
+            "resumed_ms": 1837.2,
+            "duration_ms": 1.0
+          },
+          {
+            "lost_ms": 1837.4,
+            "resumed_ms": 1838.2,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1838.4,
+            "resumed_ms": 1839.3,
+            "duration_ms": 0.9
+          },
+          {
+            "lost_ms": 1839.5,
+            "resumed_ms": 1840.3,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1840.5,
+            "resumed_ms": 1841.3,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1841.5,
+            "resumed_ms": 1842.0,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1842.1,
+            "resumed_ms": 1842.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1842.4,
+            "resumed_ms": 1842.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1842.7,
+            "resumed_ms": 1843.0,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1843.2,
+            "resumed_ms": 1843.7,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1844.1,
+            "resumed_ms": 1844.7,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1845.3,
+            "resumed_ms": 1845.7,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1846.4,
+            "resumed_ms": 1846.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1856.4,
+            "resumed_ms": 1856.5,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1857.5,
+            "resumed_ms": 1857.6,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1858.2,
+            "resumed_ms": 1858.3,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1858.8,
+            "resumed_ms": 1858.9,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1859.3,
+            "resumed_ms": 1859.4,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1859.9,
+            "resumed_ms": 1860.1,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1860.7,
+            "resumed_ms": 1860.9,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1861.4,
+            "resumed_ms": 1861.5,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1861.6,
+            "resumed_ms": 1861.7,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1862.2,
+            "resumed_ms": 1862.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1863.0,
+            "resumed_ms": 1863.2,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1863.8,
+            "resumed_ms": 1864.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1864.6,
+            "resumed_ms": 1864.7,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1864.9,
+            "resumed_ms": 1865.0,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1865.6,
+            "resumed_ms": 1865.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1866.6,
+            "resumed_ms": 1866.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1867.5,
+            "resumed_ms": 1867.7,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1868.5,
+            "resumed_ms": 1868.7,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1869.4,
+            "resumed_ms": 1869.5,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1869.8,
+            "resumed_ms": 1869.9,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1870.5,
+            "resumed_ms": 1870.6,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1871.1,
+            "resumed_ms": 1871.2,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1871.7,
+            "resumed_ms": 1871.8,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1872.3,
+            "resumed_ms": 1872.4,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1872.8,
+            "resumed_ms": 1872.9,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1873.3,
+            "resumed_ms": 1873.4,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1873.7,
+            "resumed_ms": 1873.8,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1874.1,
+            "resumed_ms": 1874.2,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1874.5,
+            "resumed_ms": 1874.6,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1874.8,
+            "resumed_ms": 1874.9,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1875.2,
+            "resumed_ms": 1875.3,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1875.5,
+            "resumed_ms": 1875.6,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1875.9,
+            "resumed_ms": 1876.1,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1876.6,
+            "resumed_ms": 1876.9,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1877.5,
+            "resumed_ms": 1877.8,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1878.3,
+            "resumed_ms": 1878.6,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1879.2,
+            "resumed_ms": 1879.5,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1880.0,
+            "resumed_ms": 1880.3,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1880.9,
+            "resumed_ms": 1881.2,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1881.8,
+            "resumed_ms": 1882.1,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1882.8,
+            "resumed_ms": 1883.1,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1883.7,
+            "resumed_ms": 1883.9,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1884.4,
+            "resumed_ms": 1884.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1885.0,
+            "resumed_ms": 1885.1,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1885.3,
+            "resumed_ms": 1885.4,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1885.7,
+            "resumed_ms": 1885.8,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1886.0,
+            "resumed_ms": 1886.1,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1886.4,
+            "resumed_ms": 1886.5,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1886.7,
+            "resumed_ms": 1886.8,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1887.1,
+            "resumed_ms": 1887.2,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1887.4,
+            "resumed_ms": 1887.5,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1887.7,
+            "resumed_ms": 1887.8,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1888.1,
+            "resumed_ms": 1888.3,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1888.7,
+            "resumed_ms": 1888.9,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1889.3,
+            "resumed_ms": 1889.6,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1890.1,
+            "resumed_ms": 1890.4,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1890.8,
+            "resumed_ms": 1891.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1891.2,
+            "resumed_ms": 1891.4,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1891.8,
+            "resumed_ms": 1892.1,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1892.5,
+            "resumed_ms": 1892.8,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1893.2,
+            "resumed_ms": 1893.5,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1893.8,
+            "resumed_ms": 1894.0,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1894.2,
+            "resumed_ms": 1894.3,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1894.4,
+            "resumed_ms": 1894.6,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1894.9,
+            "resumed_ms": 1895.1,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1895.3,
+            "resumed_ms": 1895.5,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1895.7,
+            "resumed_ms": 1895.9,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1896.2,
+            "resumed_ms": 1896.5,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1896.8,
+            "resumed_ms": 1897.1,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1897.5,
+            "resumed_ms": 1897.9,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1898.3,
+            "resumed_ms": 1898.7,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1899.1,
+            "resumed_ms": 1899.5,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1899.9,
+            "resumed_ms": 1900.3,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1900.7,
+            "resumed_ms": 1901.1,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1901.4,
+            "resumed_ms": 1901.7,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1902.0,
+            "resumed_ms": 1902.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1902.8,
+            "resumed_ms": 1903.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1903.4,
+            "resumed_ms": 1903.5,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1903.6,
+            "resumed_ms": 1903.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1904.0,
+            "resumed_ms": 1904.3,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1904.6,
+            "resumed_ms": 1905.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1905.3,
+            "resumed_ms": 1905.7,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1906.0,
+            "resumed_ms": 1906.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1906.7,
+            "resumed_ms": 1907.1,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1907.3,
+            "resumed_ms": 1907.6,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1907.9,
+            "resumed_ms": 1908.4,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1908.7,
+            "resumed_ms": 1909.2,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1909.5,
+            "resumed_ms": 1909.9,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1910.1,
+            "resumed_ms": 1910.5,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1910.8,
+            "resumed_ms": 1911.4,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1911.7,
+            "resumed_ms": 1912.2,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1912.5,
+            "resumed_ms": 1913.1,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1913.3,
+            "resumed_ms": 1913.6,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1913.8,
+            "resumed_ms": 1914.3,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1914.5,
+            "resumed_ms": 1914.9,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1915.1,
+            "resumed_ms": 1915.5,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1915.6,
+            "resumed_ms": 1915.7,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1915.8,
+            "resumed_ms": 1916.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1916.4,
+            "resumed_ms": 1916.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1916.9,
+            "resumed_ms": 1917.1,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1917.3,
+            "resumed_ms": 1917.9,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1918.1,
+            "resumed_ms": 1918.6,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1918.8,
+            "resumed_ms": 1919.3,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1919.4,
+            "resumed_ms": 1919.5,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1919.6,
+            "resumed_ms": 1920.1,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1920.3,
+            "resumed_ms": 1920.8,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1920.9,
+            "resumed_ms": 1921.0,
+            "duration_ms": 0.1
+          },
+          {
+            "lost_ms": 1921.1,
+            "resumed_ms": 1921.6,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1921.8,
+            "resumed_ms": 1922.4,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1922.6,
+            "resumed_ms": 1923.2,
+            "duration_ms": 0.6
+          },
+          {
+            "lost_ms": 1923.4,
+            "resumed_ms": 1923.9,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1924.1,
+            "resumed_ms": 1924.8,
+            "duration_ms": 0.7
+          },
+          {
+            "lost_ms": 1925.1,
+            "resumed_ms": 1925.9,
+            "duration_ms": 0.8
+          },
+          {
+            "lost_ms": 1926.1,
+            "resumed_ms": 1926.5,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1926.6,
+            "resumed_ms": 1926.8,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1926.9,
+            "resumed_ms": 1927.3,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1927.5,
+            "resumed_ms": 1928.0,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1928.2,
+            "resumed_ms": 1928.7,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1928.9,
+            "resumed_ms": 1929.4,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1929.6,
+            "resumed_ms": 1930.0,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1930.2,
+            "resumed_ms": 1930.7,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1931.0,
+            "resumed_ms": 1931.7,
+            "duration_ms": 0.7
+          },
+          {
+            "lost_ms": 1932.1,
+            "resumed_ms": 1932.8,
+            "duration_ms": 0.7
+          },
+          {
+            "lost_ms": 1933.1,
+            "resumed_ms": 1933.6,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1933.9,
+            "resumed_ms": 1934.4,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1934.7,
+            "resumed_ms": 1935.2,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1935.5,
+            "resumed_ms": 1935.9,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1936.1,
+            "resumed_ms": 1936.4,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1936.6,
+            "resumed_ms": 1936.9,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1937.1,
+            "resumed_ms": 1937.4,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1937.6,
+            "resumed_ms": 1937.9,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1938.1,
+            "resumed_ms": 1938.4,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1938.6,
+            "resumed_ms": 1938.9,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1939.1,
+            "resumed_ms": 1939.4,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1939.6,
+            "resumed_ms": 1939.9,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1940.1,
+            "resumed_ms": 1940.4,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1940.6,
+            "resumed_ms": 1940.9,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1941.1,
+            "resumed_ms": 1941.4,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1941.6,
+            "resumed_ms": 1941.9,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1942.1,
+            "resumed_ms": 1942.5,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1942.8,
+            "resumed_ms": 1943.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1943.4,
+            "resumed_ms": 1943.7,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1943.9,
+            "resumed_ms": 1944.3,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1944.6,
+            "resumed_ms": 1945.1,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1945.4,
+            "resumed_ms": 1945.8,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1946.0,
+            "resumed_ms": 1946.4,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1946.7,
+            "resumed_ms": 1947.2,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1947.5,
+            "resumed_ms": 1948.0,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1948.3,
+            "resumed_ms": 1948.8,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1949.1,
+            "resumed_ms": 1949.6,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1949.9,
+            "resumed_ms": 1950.4,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1950.7,
+            "resumed_ms": 1951.2,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1951.4,
+            "resumed_ms": 1951.7,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1951.9,
+            "resumed_ms": 1952.3,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1952.5,
+            "resumed_ms": 1952.9,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1953.1,
+            "resumed_ms": 1953.4,
+            "duration_ms": 0.3
+          },
+          {
+            "lost_ms": 1953.5,
+            "resumed_ms": 1953.7,
+            "duration_ms": 0.2
+          },
+          {
+            "lost_ms": 1953.8,
+            "resumed_ms": 1954.2,
+            "duration_ms": 0.4
+          },
+          {
+            "lost_ms": 1954.3,
+            "resumed_ms": 1954.8,
+            "duration_ms": 0.5
+          },
+          {
+            "lost_ms": 1954.9,
+            "resumed_ms": 1955.6,
+            "duration_ms": 0.7
+          },
+          {
+            "lost_ms": 1955.7,
+            "resumed_ms": null,
+            "duration_ms": 48.8
+          }
+        ],
         "loss_after_1mm_ms": 211.8,
         "first_loss_s": 1.6454,
         "backing_peak_N": 6.9368272,

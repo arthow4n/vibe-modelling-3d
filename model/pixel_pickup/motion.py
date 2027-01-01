@@ -63,7 +63,7 @@ def simulate(case: Trial, *, replay=False):
     impulse = np.zeros(3)
     highest = 0.
     origin = None
-    lost_contact = cleared = False
+    separated = cleared = False
     for i, (p, velocity) in enumerate(zip(commands, speeds)):
         f = K*(p-state.qpos[9:])+DAMPING*(velocity-state.qvel[8:])
         state.qfrc_applied[8:] = f*min(1., LIMIT/max(np.linalg.norm(f), 1.e-12))
@@ -98,14 +98,18 @@ def simulate(case: Trial, *, replay=False):
                     clearance, gap, peak, np.linalg.norm(ring+backing), com_rise, -momentum[1])
         highest = max(highest, rise)
         falling = case.control == 'draw' and i*case.dt < 2.7 and highest-rise >= 20.
-        loss = highest >= 1. and fn <= EPS and not lost_contact
+        # Keep *every* change of load during the draw, even a short
+        # recontact between two zero-force samples. The guide reaction and
+        # probe-to-backing contact are measured separately throughout.
+        now_separated = case.control == 'draw' and highest >= 1. and fn <= EPS
+        transition = now_separated != separated
+        separated = now_separated
         exit_guide = case.guided and clearance > 0. and not cleared
-        lost_contact |= loss
         cleared |= exit_guide
         new = fn > EPS and first is None
         if new:
             first = (i, angle, moment, normal, fn, point.tolist())
-        if replay and (new or i%round(.01/case.dt) == 0 or i == n-1 or loss or exit_guide or falling):
+        if replay and (new or i%round(.01/case.dt) == 0 or i == n-1 or transition or exit_guide or falling):
             frames.append([round(i*case.dt*1000, 4), *(before[:3]*1000), *before[3:7],
                            degrees(before[7]), angle, *(before[9:]*1000), -ring[1],
                            -backing[1], -guide[1], moment, fn, clearance,
@@ -136,7 +140,9 @@ def simulate(case: Trial, *, replay=False):
             result['guide_max_angle_deg'] = angle[:end[0] if end.size else len(steps)].max()
         result['initial_change_deg'] = angle[min(i+round(.015/case.dt), len(steps)-1)]-initial_angle
         result['first_15ms_Nmm_s'] = moment[i:i+round(.015/case.dt)].sum()*case.dt
-    stop_at = round(2.7/case.dt) if case.returning else n
+    # A fall truncates the observation. The last recorded step is not
+    # followed by an inferred recontact at the planned end of the command.
+    stop_at = min(len(steps),round(2.7/case.dt)) if case.returning else len(steps)
     leaving = np.flatnonzero(clear[:stop_at] > 0.)
     raised = np.flatnonzero(lift[:stop_at] >= 1.)
     if case.control == 'draw':
@@ -144,6 +150,16 @@ def simulate(case: Trial, *, replay=False):
         if raised.size:
             on_way = slice(raised[0], stop_at)
             lost = np.flatnonzero(fn[on_way] <= EPS)
+            # Half-open intervals end at the first resumed compression, or
+            # at the end of the observation if the hoop is still unloaded.
+            absent = np.r_[False, fn[on_way] <= EPS, False]
+            edges = np.flatnonzero(absent[1:] != absent[:-1]).reshape(-1, 2)+raised[0]
+            result['interruptions'] = [
+                dict(lost_ms=begin*case.dt*1000,
+                     resumed_ms=end*case.dt*1000 if end < stop_at else None,
+                     duration_ms=(end-begin)*case.dt*1000)
+                for begin,end in edges
+            ]
             result['loss_after_1mm_ms'] = len(lost)*case.dt*1000
             result['first_loss_s'] = (raised[0]+lost[0])*case.dt if lost.size else None
             result['backing_peak_N'] = panel[on_way].max()

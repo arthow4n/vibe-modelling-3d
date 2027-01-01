@@ -70,7 +70,20 @@ test('Pickup study at mobile width',{skip},async t=>{
     await tab.selectOption('#trial','slip')
     await tab.locator('#ticks button').filter({hasText:'Lost'}).tap()
     assert.match(await tab.innerText('#position'),/1.799/)
+    assert.match(await tab.textContent('#labels'),/Lost · 0.00 N/)
+    assert.match(await tab.textContent('#diagram'),/ClearLost/)
+    assert.match(await tab.getAttribute('#diagram','aria-label'),/1.5852.*1.799/)
     assert.match(await tab.innerText('#numbers'),/0.00 N/)
+    assert.equal(await tab.locator('#diagram rect').count(),model.data.trials.slip.result.interruptions.length)
+    await tab.getByRole('button',{name:'Recontact',exact:true}).tap()
+    assert.ok((await painted(tab)).some(row=>row[0]==='contact'))
+    assert.match(await tab.innerText('#position'),/1.7992/)
+    await tab.getByRole('button',{name:'1.85 s',exact:true}).tap()
+    assert.match(await tab.innerText('#numbers'),/6.83 N/)
+    await tab.getByRole('button',{name:'Last slip',exact:true}).tap()
+    assert.match(await tab.innerText('#position'),/1.9180/)
+    assert.ok(!(await painted(tab)).some(row=>row[0]==='contact'))
+    await tab.getByRole('button',{name:'Lost',exact:true}).tap()
     await tab.tap('#diagram')
     assert.doesNotMatch(await tab.innerText('#position'),/1.799/)
   })
@@ -105,7 +118,10 @@ test('Pickup study at mobile width',{skip},async t=>{
       for(const at of [0,1]){
         await tab.tap('#ticks button[value="'+at+'"]')
         assert.deepEqual(await painted(tab),summary(model.pose({page,at})))
-        if(at===+(page==='full'))assert.ok((await tab.innerText('#numbers')).includes(expected))
+        if(at===+(page==='full')){
+          assert.ok((await tab.innerText('#numbers')).includes(expected))
+          assert.ok((await tab.textContent('#labels')).includes(expected))
+        }
       }
     }
     await tab.tap('a[href="#bench"]')

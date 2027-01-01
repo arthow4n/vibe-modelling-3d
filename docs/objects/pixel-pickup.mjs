@@ -67,7 +67,16 @@ export function events({frames,result,trial}){
   if(trial.control==='draw'){
     list.push(['Curl',tick(800)])
     if(result.free_at_s)list.push(['Clear',tick(result.free_at_s*1000)])
-    if(result.first_loss_s)list.push(['Lost',tick(result.first_loss_s*1000)])
+    if(result.first_loss_s){
+      list.push(['Lost',tick(result.first_loss_s*1000)])
+      const spans=result.interruptions
+      if(spans[0].resumed_ms!=null)list.push(['Recontact',tick(spans[0].resumed_ms)])
+      if(spans[0].lost_ms<1850&&spans.at(-1).lost_ms>1850)list.push(['1.85 s',tick(1850)])
+      if(spans.length>1){
+        list.push(['Last slip',tick(spans.at(-1).lost_ms)])
+        if(spans.at(-1).resumed_ms!=null)list.push(['Last catch',tick(spans.at(-1).resumed_ms)])
+      }
+    }
     if(trial.returning)list.push(['Hold',tick(2550)],['Back',tick(4000)])
   }
   list.push(['End',frames.length-1])
@@ -112,7 +121,7 @@ function walkthrough(trials){
       ]),
       step('across','Try a quarter turn',[
         [1523.6,4.2,'At 90° the swivel turns under load. Contact breaks while the block is still inside the guides.'],
-        [1627,2.4,'The block drops. Travel in the guides alone gives no free hold.']
+        [1627,2.4,'A brief recontact ends in a drop. The guides are still in reach.']
       ]),
       step('carry','Watch the weight transfer',[
         [1582,4.1,'Start at 10°. The hoop supplies 3.20 N on average during withdrawal. Guide drag opposes the lift.'],
@@ -126,7 +135,9 @@ function walkthrough(trials){
       ]),
       step('slip','Lose the load',[
         [1585,4,'New trial. Begin at 15° with friction set to 0.4. The entire block clears.'],
-        [1799,2.8,'The ring loses contact during withdrawal. The probe continues up.',true],
+        [1799,2.8,'The first break in contact is at 1.799 s. The block is still moving up.',true],
+        [1850,3.8,'The solver alternates rapidly between contact and no contact. At 1.850 s the hoop gives 6.83 N upward.',true],
+        [1918,3.3,'The last contact breaks at 1.918 s. The guide and probe both carry zero load.'],
         [1981,2.8,'Stop the calculation after a 20 mm fall from the peak.']
       ]),
       step('catch','Change only friction',[
@@ -178,7 +189,7 @@ export function fixture(data){
       tip=f.slice(10,13)
       probe=probes[page]
       contact=f[19]
-      value=(f[0]/1000).toFixed(3)+' s · '+tilt.toFixed(1)+'°'
+      value=(f[0]/1000).toFixed(4)+' s · '+tilt.toFixed(1)+'°'
       reading=f
       if(['draw','lever'].includes(trial.trial.control)){
         for(const [key,mesh] of guides)add(key,'Fixed guide · '+key,mesh,colour.guide)
@@ -203,8 +214,14 @@ export function fixture(data){
       pins.push({point:upright(ring([0,0,0])),text:'Free hinge',color:colour.axis})
       if(contact){
         const torque=survey?reading[0]:reading[16]
-        const text=Math.abs(torque)<1e-6?'Contact':torque>0?'Opening push':'Closing push'
-        pins.push({point:upright(contact),text,color:torque>0?'#006050':'#a13645'})
+        const transfer=trial&&(reading[18]>0&&trial.trial.control==='draw'||trial.trial.control==='hang')
+        const text=transfer?'Hoop '+(reading[13]>=.005?'+':'')+reading[13].toFixed(2)+' N':
+          Math.abs(torque)<1e-6?'Contact':torque>0?'Opening push':'Closing push'
+        pins.push({point:upright(contact),text,color:(transfer?reading[13]:torque)>0?'#006050':'#a13645'})
+      }else if(trial?.result.first&&trial.trial.control==='draw'&&reading[0]+1e-6>=1000*trial.result.first.time_s){
+        // No real contact point exists now. Point at the probe itself.
+        const lost=reading[0]+1e-6>=1000*(trial.result.first_loss_s??Infinity)
+        pins.push({point:upright(tip),text:lost?'Lost · 0.00 N':'Hoop 0.00 N',color:'#a13645'})
       }else if(!detail){
         pins.push({point:upright(local([0,-g.half[1],0])),text:'USB end',color:colour.body})
       }
@@ -252,7 +269,8 @@ export function fixture(data){
         const arrow=oval(2,[[z,0,load,.09,.09],[z+5,0,load,2.7,2.7],
           [z+5.01,0,load,1,1],[z+16,0,load,1,1]],18)
         add('load','Normal load position',arrow,colour.mark)
-        pins.push({point:[load,0,z+16],text:at?'Camera load':'USB load',color:'#923746'})
+        const measure=length?test.states[at].rise_mm.toFixed(3)+' mm':Math.abs(test.states[at].tilt_deg).toFixed(3)+'°'
+        pins.push({point:[load,0,z+16],text:(at?'Camera':'USB')+' · '+measure,color:'#923746'})
         pins.push({point:[crest,-test.arm,top],text:'Ridge below',color:colour.body})
       }
       reading={width,length,x,y,skew,angle,lift,test}

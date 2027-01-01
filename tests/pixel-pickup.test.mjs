@@ -33,6 +33,9 @@ test('every draw event, free joint and contact belongs to the saved trace',()=>{
     for(const [at,f] of t.frames.entries()){
       const scene=model.pose({page,at})
       assert.equal(scene.reading,f)
+      if(Math.abs(f[0]-1000*(t.result.first_loss_s??Infinity))<1e-6){
+        assert.ok(scene.pins.some(pin=>pin.text==='Lost · 0.00 N'))
+      }
       near(centre(part(scene,'body')),transform(f,data.geometry.mid))
       const [x,y,z]=t.stem.map((d,i)=>f[10+i]+.5*d)
       near(centre(part(scene,'probe')),[x,z,-y])
@@ -47,7 +50,9 @@ test('every draw event, free joint and contact belongs to the saved trace',()=>{
       count++
     }
   }
-  assert.equal(count,2673)
+  const final=data.trials.slip.frames.length-1
+  assert.ok(readFileSync('README.md','utf8').includes('images/pickup/drop.webp#slip&at='+final+')'))
+  assert.equal(count,2921)
 })
 
 test('all full gauges, offsets and ridge reversals preserve the rigid footprint',()=>{

@@ -22,7 +22,7 @@ This is a quasistatic upper bound on the **first** move, with a braced back, kno
 | 15° | 0.80 mm | 0 | 0° | 0 | The initial arm is −0.00431 mm. |
 | 90° and 180° | 0.80 mm | 0 | 0° | 0 | Initial arms −14.3 and −29.1 mm. |
 
-At only 0.20 mm of clearance, the **aligned** tail meets the sheet at 23.58°. Even the 23.15 mm value in the table is a rise at one point. No useful opening diameter or finger passage follows.
+The 15° start is a boundary case. Just 0.005 mm of pivot displacement can change that sign. The quarter and half turns still close by large margins. At only 0.20 mm of clearance, the **aligned** tail meets the sheet at 23.58°. Even the 23.15 mm value in the table is a rise at one point. No useful opening diameter or finger passage follows.
 
 - Of 72 orientations 5° apart, only five give a positive start. Two of those lose the arm before vertical. At 1° steps 29 of 360 give a positive start and just 11 reach the vertical geometric limit. The latter count changes to 13, 11 and 7 for 12, 15 and 18 mm balls respectively. These are geometric counts.
 - With a uniform hoop, its centre must rise against gravity. At 90° the ideal normal force needed just for that is **5.08 N per gram** of hoop when aligned, **22.94 N per gram** at 5°. At the 12 N per-contact screen, that allows about 2.36 g and 0.52 g respectively, before bearing friction or pocket loads. No actual mass, breakaway torque or available finger force is asserted.
