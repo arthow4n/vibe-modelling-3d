@@ -102,8 +102,9 @@ function snapshot(){
   return Object.fromEntries(files.map((file,i)=>[file,ids[i]]))
 }
 const blobs=snapshot()
-const previous=update?JSON.parse(readFileSync(output,'utf8')):null
-const coverage=Object.fromEntries(routes.map(({key})=>[key,previous?.coverage[key]]))
+const saved=update?readFileSync(output,'utf8'):null
+const previous=update?JSON.parse(saved):null
+const coverage={}
 const require=createRequire(new URL('../../cad_inspection/read-sketch.mjs',import.meta.url))
 const playwright=require('playwright/package.json').version
 const browser=await launchBrowser()
@@ -113,6 +114,7 @@ try{
   console.log('Replaying',pending.length,'of',routes.length,'legacy guides')
   // Take opposite ends to keep the largest mesh loads apart. Results
   // retain the original registry order regardless of completion order.
+  for(const {key} of routes)coverage[key]=previous?.coverage[key]
   async function worker(next){
     while(pending.length){
       const route=next()
@@ -126,6 +128,8 @@ try{
 const report={coverage,browser:versions,blobs}
 checkReport(routes,report,new Map(Object.entries(snapshot())))
 const value=JSON.stringify(report,null,2)+'\n'
-if(write||update)writeFileSync(output,value)
-else if(readFileSync(output,'utf8')!==value)throw Error('Changed playback results '+output)
-console.log(write||update?'Wrote':'Verified',output)
+if(update&&readFileSync(output,'utf8')!==saved)throw Error('Playback report changed during update')
+const replace=write||update&&value!==saved
+if(replace)writeFileSync(output,value)
+else if(!update&&readFileSync(output,'utf8')!==value)throw Error('Changed playback results '+output)
+console.log(replace?'Wrote':'Verified',output)

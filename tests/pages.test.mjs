@@ -117,7 +117,13 @@ test('only routes using the changed playback input need another browser comparis
     'docs/guide-proof.mjs','docs/portable-review.mjs','docs/objects/use-guides.mjs','docs/objects/orbit.mjs',
     'docs/objects/use-movie.mjs','docs/objects/mp4.mjs','docs/objects/use.css','docs/sketch/ink.mjs'])
     assert.deepEqual(affected(file),Object.keys(coverage),file)
-  assert.deepEqual(changedRoutes(routes,report,{...browser,chromium:'1.2.3.4'},blobs),routes)
+  for(const version of [{chromium:'1.2.3.4'},{playwright:'1.2.3'},{node:'v1.2.3'}])
+    assert.deepEqual(changedRoutes(routes,report,{...browser,...version},blobs),routes)
+  // A new transitive import changes one route's graph even if the global
+  // list already contained the file. The old receipt must fail closed.
+  const edited=guideRoutes(file=>read(file)+(file==='docs/objects/shades.mjs'?"\nimport './pixel.mjs'":''))
+  assert.deepEqual(inputFiles(edited),inputFiles(routes))
+  assert.throws(()=>changedRoutes(edited,report,browser,blobs),/inconsistent receipt for sunglasses-shell/)
 })
 
 test('a valid-looking hash or changed pose count cannot replace a painted route',()=>{
@@ -130,6 +136,9 @@ test('a valid-looking hash or changed pose count cannot replace a painted route'
     assert.throws(()=>changedRoutes(routes,bad,browser,blobs))
     assert.throws(()=>checkReport(routes,bad,new Map(Object.entries(blobs))))
   }
+  reject(r=>delete r.coverage)
+  reject(r=>r.extra=true)
+  reject(r=>r.browser.extra=true)
   reject(r=>delete r.coverage[first.key])
   reject(r=>delete r.coverage[first.key].receipt)
   reject(r=>r.coverage.extra=r.coverage[first.key])
@@ -241,6 +250,16 @@ test('the Pages guide gate verifies staged reports and dependencies outside the 
   assert.throws(check,/Stale guide comparison.*dental-wrap/)
   write(local,source(local))
   run('git','add',local)
+  // The original page must still pass the independent frozen-control gate.
+  const page='docs/reviews/pixel-grip.html'
+  const controls=()=>run(process.execPath,'--input-type=module','-e',
+    "import {checkActions} from './docs/interaction-proof.mjs';checkActions(new Set(['"+page+"']))")
+  controls()
+  write(page,source(page)+'\n')
+  run('git','add',page)
+  assert.throws(controls,/needs an interaction check/)
+  write(page,source(page))
+  run('git','add',page)
   rmSync(join(cwd,output))
   run('git','add','-u',output)
   assert.throws(check,/guide-playback\.json/)

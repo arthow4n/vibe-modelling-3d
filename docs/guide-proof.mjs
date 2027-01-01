@@ -53,9 +53,15 @@ export function receipt(route,browser,blobs,{poses,digest}) {
 // The original 15 route names, counts and ordered painted pose digests at
 // 39189ef9. Changing a control or its coverage needs review, even on --write.
 const frozen='bc99867895c711ee1ff1610bd92cba3a0aeebf0dc843b68702c93dab945037ae'
-export function checkReport(routes,{browser,coverage,blobs},index) {
-  if(!isDeepStrictEqual(browser?.settings,settings)||!/^\d+\.\d+\.\d+\.\d+$/.test(browser?.chromium)||
-     !/^\d+\.\d+\.\d+$/.test(browser?.playwright)||!/^v\d+\.\d+\.\d+$/.test(browser?.node))
+export function checkReport(routes,report,index) {
+  const {browser,coverage,blobs}=report
+  if(!isDeepStrictEqual(report,{coverage,browser,blobs}))
+    throw Error('Expected coverage, browser and blobs in '+output)
+  const {chromium,playwright,node}=browser??{}
+  if(!isDeepStrictEqual(browser,{chromium,playwright,node,settings})||
+     ![chromium,playwright,node].every(v=>typeof v==='string')||
+     !/^\d+\.\d+\.\d+\.\d+$/.test(chromium)||
+     !/^\d+\.\d+\.\d+$/.test(playwright)||!/^v\d+\.\d+\.\d+$/.test(node))
     throw Error('Missing guide browser versions or changed playback settings')
   const files=inputFiles(routes)
   if(!isDeepStrictEqual(Object.keys(blobs),files))throw Error('Incomplete guide dependencies')

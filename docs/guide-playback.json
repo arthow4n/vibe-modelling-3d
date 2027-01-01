@@ -3,77 +3,77 @@
     "pixel-three#case&v=bow&play=use": {
       "poses": 106,
       "digest": "dbb731ef8c8400d8c9ea9063bdab68c0d0680333a57defcc124d3abbf6990f77",
-      "receipt": "04734bd4504af7564fd9ae1d79de980c8351bd449e99a1930da53fb97b5326cb"
+      "receipt": "e1d28c0be31164547b9cb0a79ab49482a1cd71cc6bbf40576ed79b9a7c628660"
     },
     "pixel-three#case&v=bow&hand=left&play=use": {
       "poses": 106,
       "digest": "936915a9ddd89ebafeb76eeaa3200895470030bf419aa5ca3fc6f397fb3f7f2f",
-      "receipt": "708d3e97470ef27bcebe09ad55eb7f4e95223e52ec2e351d283f0cb2b6e0bd07"
+      "receipt": "7279fb111a837665650af488331859cfc73e76fa1db64ad9ed71bfe9a04bb553"
     },
     "pixel-three#case&v=glide&play=use": {
       "poses": 106,
       "digest": "3c660e63f6f87f022e14396819033b69c9e6533d6b716c7bfa517ff2c4249f68",
-      "receipt": "0e6cdbfd1a72d1326d9c57c1964880d9b3c71e8f38574cac452c899a56735374"
+      "receipt": "3d530ac12a2cfb19d12845ccff272cf91300e31cf69840f2e59e43fce02896bf"
     },
     "pixel-three#case&v=glide&hand=left&play=use": {
       "poses": 106,
       "digest": "9cf00b2dc0163d831333499f37dc73226c86c49257e014308e0c2d13c2e53895",
-      "receipt": "1bf5e2e7d8311fb789a77a80af9a415b4cb14c4fcfda676e5bc539fd50e9a12d"
+      "receipt": "1575f900e22927a5bd53441179c682177ffeba55225d4acdb660b06676b2f4d9"
     },
     "pixel-three#case&v=span&play=use": {
       "poses": 131,
       "digest": "9b2261b02f104d506234ea6dfc7fe463b93802009b4d164b2029bd590cc45d2a",
-      "receipt": "dd5586b0623a5b3cb71c774f8d5e1fca0ea0a0ddfe5c385b46153ea24c7e4b50"
+      "receipt": "83ada8f7fb3532686a1618246d2dc6ad54e4628c3a72ce5bcae602b96c5962ec"
     },
     "pixel-three#case&v=span&hand=left&play=use": {
       "poses": 131,
       "digest": "7158017c3b34a6ceeb5629a5ba3669d2504608411294b7804d3a21770045f3c8",
-      "receipt": "9c993303655ebd76114e3f11b1e54e494e4d1f9504d8fccb90cbfc10a0ba25e4"
+      "receipt": "74161da9c0461ea6a1842fd265fce1b1257c4f4ea36868a19f2175da2b8ee7ff"
     },
     "pixel-pocket#case&play=use": {
       "poses": 146,
       "digest": "31eb062722fdefb369d517a959faea376f57ba1f4d1f51198a2a095f20583746",
-      "receipt": "71233bf88440b00ec8f0b99076c84a3d343281babc20da80619acc63e19ab057"
+      "receipt": "e18197cbb2498dd387cfd6eea65308e568e2525e1238174cfc3e01f94a130285"
     },
     "pixel-pocket#case&hand=left&play=use": {
       "poses": 146,
       "digest": "5f88de467fd95968162382ee39689fe6d26d70f8733061f348e988cddcd1ac5c",
-      "receipt": "9d45fae2df32cf89869879ac355fc9e13563e2ffdd1d5122d7a2da67f03c086a"
+      "receipt": "3d0a13139230ec6fae0b96393906b01939e0240260db91d453ca7019f6bae20b"
     },
     "pixel-grip#scoop&play=use": {
       "poses": 383,
       "digest": "e0f5ab5b997c21492318dad380166535c99ea5cd2c13ae12704880cdde9bc6f7",
-      "receipt": "432a30a641864fd15f745061a2e857f88e77c0828e6b6f47c34f2eebcd4ef348"
+      "receipt": "f6a0e2990680b6f4bbac12a3780ecec2417b2f3ae8453ddb8b41e0abd27c76cb"
     },
     "dental-cup#open&goal=brush&play=use": {
       "poses": 287,
       "digest": "5935763c7db56df75cb799a54611015a9451781ce0b8df6d7291e790b586a091",
-      "receipt": "e31445bd56f59ae2b51ab0296cb03b010093a7a90c9394278e57f4e7c5ef6c01"
+      "receipt": "5784f6eb762583dfd3a868b553adc496d65cc6828b7c986175888bb193ecce23"
     },
     "dental-cup#open&goal=paste&play=use": {
       "poses": 287,
       "digest": "06f7ca161aa61b617eaf790cea59c83f5ea475714dcd8b0abdf5e75bb9a36453",
-      "receipt": "668223c4c27e66564d028716f09ffa15498557aff6a25538aa2d01e2f4842e4e"
+      "receipt": "a38246c60a0d01c14b928fb0bf3f070a8bb48233f17daedfec37b3dc6ada258e"
     },
     "dental-packing#pods&goal=brush&play=use": {
       "poses": 830,
       "digest": "7144cbc0e0ed196d02c5bb309ddac2d76fba9e723b280374b0321c9007c406f5",
-      "receipt": "0f80508722da3f3ea9811ceb51e80ea2b602ad55ea8ad202948adb779cc88ce3"
+      "receipt": "0fce1425078253d0eef7c9560f3e1512dd67c489e243644ba6f229ca7989b289"
     },
     "dental-packing#pods&goal=paste&play=use": {
       "poses": 830,
       "digest": "b86ace1a2864d5a82509a349819f44368ab1012ca9d5f73fee53dfea6e13c938",
-      "receipt": "82d01db89c00b49e36b2252baccc94bc283e5cf144fdf7f4915a9619a6f55edb"
+      "receipt": "45681de43199a86c71009ede647c1ac13710b3732155ae86219c6bcc64678b70"
     },
     "dental-packing#wrap&play=use": {
       "poses": 507,
       "digest": "119edc869694f2e4f2c93c77a36d2e5a0ae3c581b8402c0175e26256eacf8ee2",
-      "receipt": "22761348e86b633f735733a2a7b5492567809cae6946280155f924ffe99abac0"
+      "receipt": "ead6027bf22a3633cd42843c599117162901aae89ac41032811eb62ca43c34ce"
     },
     "sunglasses-shell#open&play=use": {
       "poses": 255,
       "digest": "87bd6f7678ddd8154e80034861c2749281f86d37068a66154071d1177a33fe5a",
-      "receipt": "6342885f22fe05359f775f17338e9fc8da9079ae74b2fd1a60433f02b3718dd4"
+      "receipt": "35f81609e88b1e28daf3a11613f45eeace400f03195ae036c96dc11afc8c4aeb"
     }
   },
   "browser": {
@@ -91,7 +91,7 @@
   },
   "blobs": {
     "cad_inspection/read-sketch.mjs": "74631dd55a78f8354a5d69b090ebe8e0f061e49c",
-    "docs/guide-proof.mjs": "7eb207dc00e424b5b8e5287f31de9236f3e35022",
+    "docs/guide-proof.mjs": "3b82ef077c2e7b1d701df99236191db7a4d50602",
     "docs/images/dental-pods/family.webp": "abbf46d4694a089beded50ccc98b2e61e64f7366",
     "docs/images/dental-pods/three-closed.webp": "67200dee840c5a16c6f3047ac4b357266d6f5cad",
     "docs/images/dental-pods/three-open.webp": "2f7de6a835a292055ff38d88f82ba87dc8acfe7d",
@@ -218,7 +218,7 @@
     "docs/sketch/transfer.mjs": "b2d733c28db3271b4d276474abd4ebdff629a5e6",
     "docs/sketch/ui.mjs": "cae9bb1b4145ec5441b08e993a74543187c062f4",
     "docs/workshop.svg": "4ae6f2284690cedb5ce8838f92492a32ec6cc1f9",
-    "examples/fit/check-guides.mjs": "ad00c109b268cf9d3966de4aa6fa5667dac3d0d3",
+    "examples/fit/check-guides.mjs": "55150479c4eaf1787ddd509ac7666c334e16e3f7",
     "examples/fit/controls.mjs": "dbda670f94a07be2c8f09bdc33523868244ccac0"
   }
 }

@@ -337,10 +337,15 @@ The quality of those grips remains unverified.
 After a local edit, replay the affected guides with
 `node examples/fit/check-guides.mjs --update`. A change to the front-opening
 case mesh replays just the wrap route. The two pod routes use another
-mesh. A change to the shared player, checker, browser or Playwright version
-requires all 15 comparisons. The checker retains a route's receipt only
-when its inputs and painted poses still match. A missing or damaged receipt
-or a changed dependency list requires a full run.
+mesh. Changes to the shared player, checker or versions of Chromium,
+Playwright or Node require all 15 comparisons.
+
+Each receipt ties the route and ordered pose digest to the browser
+settings and the files used by both loads. The checker follows imports
+and includes the selected meshes, styles, images and video worker.
+An unexpected browser request stops the check. If a receipt is missing
+or damaged, or the list of inputs changes, investigate and run a full
+comparison. Even a full run rejects a change to the original poses.
 
 Use `--write` for a fresh report or omit it to replay every route and
 compare with the saved report. Add `--serial` to run one guide at a time
@@ -362,6 +367,27 @@ requires the frozen manual controls and checks the full list of blobs.
 node docs/guide-proof.mjs
 node docs/build-index.mjs --check
 ```
+
+#### Playback cost
+
+On one Linux runner with a four-CPU quota and headless Chromium 151,
+the original checker at `39189ef9` took 244 s. In a separate timed
+profile, 30 page loads hashed 8,714 painted surfaces for 4,357 poses.
+Waiting for animation frames took 102 s, including 85 s in callbacks
+that painted the canvas. Packing geometry took 26 s and hashing took 21 s.
+
+Running two guides together cut the profiled run from 253 s to 190 s.
+Neither run sampled a hidden tab. The CPU quota throttled 248 of 1,901
+periods with two guides and 12 of 2,535 with one. Peak summed process
+RSS rose from 1,645 to 2,140 MiB, sampled every 200 ms with shared
+memory counted per process. Use `--serial` if memory is tight.
+
+For the same accent colour edit in `sunglasses.css`, the original full
+run took 281 s and peaked at 1,654 MiB. The update took 16.5 s and
+934 MiB, rechecked all 255 poses on the one affected route and preserved
+the other 14 receipts. Changing `pixel-pocket.json` replayed eight
+guides. Changing `use.css` replayed all 15. These are single runs on
+the same machine. Timing varies with load.
 
 ## Follow real triangles
 
