@@ -40,6 +40,25 @@ Reproducing an old comparison requires its matched environment; running the same
 command under a newer lock is a new observation, not that original benchmark.
 No performance study is required for ordinary modelling or documentation edits.
 
+## Compare CAD edits
+
+[Run the two modelling studies](fixtures/features/README.md) to compare
+three lid stops or three socket allowances at a fixed scale. Each study
+changes a late feature. [Build the unchanged solid once](../cad_inspection/README.md#compare-edits-to-one-solid)
+and finish independent copies. When an edit changes the underlying skin,
+try the [surface study](fixtures/features/README.md#change-the-sculpted-outline)
+or [compare two ways to finish the face](fixtures/features/README.md#finish-curved-faces-faster).
+
+On the original Sprig body, three ear lifts changed the overall height
+from 103.78455 to 108.12609 mm. With a fixed side view, the 214 untrimmed
+patches near the ears gave the same three heights to five decimal places
+as the finished solids. Median time for all three views was 17.38 s with
+those patches, 40.17 s with the whole sewn skin and 172.59 s with the
+finished solids. These were three one-thread `--fresh --compare all`
+runs per method on Linux with Python 3.14.11, CadQuery 2.8.0 and OCP 7.9.3.1.
+The patches show the outline only. The full part still needs its cuts,
+raised details, sole and socket, and all the usual checks.
+
 ## Two decisions from one full run
 
 Use [`--accept both`](../product_verification/acceptance.md#check-both-claims)

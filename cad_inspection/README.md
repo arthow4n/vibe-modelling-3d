@@ -519,6 +519,58 @@ For a [card display](../model/postcard_display/README.md)
 the loaded front view hides nearly every difference. The empty and side views
 reveal the backing height, footprint and silhouette.
 
+## Compare edits to one solid
+
+How low can the two stops on a lid hang before they hit the handle?
+[Try three heights](../performance/fixtures/features/cove.py). The rounded
+lid, hinge eyes and release window stay the same. Build that shape once.
+Join both stops at each height and section each complete lid against the
+same handle.
+
+```sh
+./evaluate_model.py performance/fixtures/features/cove.py --inspect all --fresh \
+  --output-dir "$(mktemp -d)" --summary
+```
+
+Open the reported sheet. At 41.6 mm the outlines cross and the solids
+overlap by 27.878 mm³. At 42.2 and 42.8 mm there is room with the handle
+seated. There is still a separate [travel check](../model/dental_duo/checks.py).
+The case remains a declined study.
+
+For your own scratch entry point, use
+[`feature_inspections`](features.py) with named, immutable parameter values.
+
+```python
+from cad_inspection.features import feature_inspections
+
+result, inspections = feature_inspections(
+    blank, finish, inspect, choices={'low': 41.6, 'middle': 42.2, 'current': 42.8},
+    selected='current')
+```
+
+- `blank()` returns a common `cq.Shape` before the first operation
+  affected by any choice. Include fillets here only when their edges and
+  radii are independent of the edit.
+- `finish(shape, value)` returns the complete edited shape. Keep the
+  connectivity, dimensions and other part requirements in the builder.
+- `inspect(shape, value)` checks that part and returns an `Inspection` or
+  `CheckedInspection`. Use the same datum, frame and gauge each time.
+  Try a setting that should fail.
+
+The selected edit runs on the original blank. It alone supplies `result`.
+Other edits run only when requested, each on a separate copy of the blank
+taken before the selected operation. Inspecting the selected part also
+uses a copy. `--inspect low` cannot switch the export to the low setting.
+Sharing happens inside this evaluation. The existing [reuse rules](../execution/README.md#cad-iterations-and-incremental-outputs)
+still govern later calls.
+
+Use this when several known edits share expensive work. If a dimension
+changes an earlier operation, move the split earlier or rebuild each part.
+For a quick rejection, try just the actual contact features against the
+gauge first. A clear local section cannot settle the rest of the solid.
+Always rebuild the chosen design from the production source and check its
+actual STEP, fit, motion and print evidence.
+
 ## Run a view
 
 From the repository root:

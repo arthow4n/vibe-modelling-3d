@@ -40,6 +40,16 @@ Trace a likely user edit through the design. Test an alternate size when a
 dependency might break. Rebuild the requested configuration for delivery.
 State known limits. One successful change cannot qualify the whole range.
 
+When a few alternative dimensions affect only a late feature, [build the
+common solid once and compare independent edits](../../../../cad_inspection/README.md#compare-edits-to-one-solid).
+Try the real tool or contact feature against its gauge before building the
+rest. Keep the full check for every setting you rely on.
+
+On a detailed skin, try [CadQuery's free functions with grouped cutters](../../../../performance/fixtures/features/README.md#finish-curved-faces-faster)
+if cuts and joins dominate construction. Compare a real edit through STEP,
+mesh and review. Recheck the seams and fit. A valid solid alone can hide a
+change in geometry.
+
 ## Components and shared parameters
 
 Keep a clear main entry point in `model/<object>/`. Use small builders,

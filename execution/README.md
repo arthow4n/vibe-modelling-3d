@@ -272,6 +272,11 @@ fresh child of the import-only CAD host; user modules and globals aren't shared.
 reports and exit codes remain compatible. Each report separates dependency load,
 construction, selection, validation, export format and individual view durations.
 
+When comparing several edits to the same part, [build the unchanged
+shape once](../cad_inspection/README.md#compare-edits-to-one-solid).
+`--inspect all --fresh` runs the edited parts and their checks together.
+Use the normal production entry point for the final STEP and mesh.
+
 Validated actual BREP content (excluding export triangulations), implementation,
 runtime and export/render settings identify controlled artifacts automatically,
 even when construction must run freshly. Dynamic model inputs therefore change

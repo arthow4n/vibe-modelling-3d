@@ -94,6 +94,11 @@ the comparison and state what is schematic. When depth matters [compare
 rough assemblies](../../../../cad_inspection/README.md#compare-before-detailing)
 at common scale with the same contents, camera and setting.
 
+For a sculpted outline, [compare the relevant surface patches](../../../../performance/fixtures/features/README.md#change-the-sculpted-outline)
+before sewing the whole skin. Keep every patch that could enter the fixed
+view. Label missing details and compare the finished solid before relying
+on the silhouette or dimensions.
+
 ## Whole-object form and handling
 
 Choose a visible idea that suits the setting. Should the contents appear
