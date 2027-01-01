@@ -3,8 +3,10 @@
 import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {readFileSync,writeFileSync} from 'node:fs'
+import {createRequire} from 'node:module'
+import {parseArgs} from 'node:util'
 import {launchBrowser,openReview} from '../../cad_inspection/read-sketch.mjs'
-import {playback} from '../../docs/portable-review.mjs'
+import {guideRoutes,inputFiles,output,settings,receipt,checkReport,changedRoutes} from '../../docs/guide-proof.mjs'
 import {packet} from './controls.mjs'
 
 // Two independent loads. First operate the published guide. Then open each
@@ -17,7 +19,7 @@ async function walk(expected){
   async function surface(){
     await next()
     const painted=lastPaint(canvas)
-    if(!canvas.checkVisibility()||!painted||!document.getElementById('poster').hidden)
+    if(document.hidden||!canvas.checkVisibility()||!painted||!document.getElementById('poster').hidden)
       throw Error('Missing live canvas at '+location.hash)
     const bytes=window.reviewPacket(painted.parts)
     const hash=await crypto.subtle.digest('SHA-256',bytes)
@@ -51,50 +53,79 @@ async function walk(expected){
   return [...shots]
 }
 
-const browser=await launchBrowser()
-const coverage={},files=new Set([
-  'examples/fit/check-guides.mjs','examples/fit/controls.mjs','cad_inspection/read-sketch.mjs',
-  'docs/portable-review.mjs','docs/objects/use-movie.mjs','docs/objects/mp4.mjs'
-])
-try{
-  for(const [name,starts] of Object.entries(playback)){
-    const page='reviews/'+name+'.html',errors=[]
-    async function open(hash,original=false){
-      const tab=await browser.newPage({viewport:{width:520,height:790},reducedMotion:'reduce'})
-      tab.on('pageerror',err=>errors.push(err.message))
-      tab.on('request',req=>{
-        const {pathname}=new URL(req.url())
-        if(/\.(?:html|mjs|json|css)$/.test(pathname))files.add('docs'+pathname)
-      })
+async function compare(browser,{key,page,start,guided,manual}){
+  const errors=new Set()
+  async function load(original,expected){
+    // newPage creates an isolated browser context with its own caches.
+    const tab=await browser.newPage(settings)
+    const files=original?manual:guided
+    const required=new Set(files.filter(f=>/\.(?:html|mjs|json|css)$/.test(f)))
+    tab.on('pageerror',err=>errors.add(err.message))
+    tab.context().on('request',req=>{
+      const url=new URL(req.url())
+      if(url.origin!=='https://sketch.invalid'||url.search||!files.includes('docs'+url.pathname))
+        errors.add('Undeclared guide dependency '+url.pathname)
+    })
+    tab.context().on('response',response=>{
+      if(response.ok())required.delete('docs'+new URL(response.url()).pathname)
+    })
+    try{
       await tab.addInitScript({content:'window.reviewPacket = '+packet.toString()})
+      const hash=original?start:start+'&play=use'
       await openReview(tab,{page,hash},undefined,{original})
       await tab.waitForSelector(original?'#sketch:visible':'#useTime:visible')
-      return tab
-    }
-    for(const start of starts){
-      const guide=start+'&play=use'
-      const tab=await open(guide)
-      const shots=await tab.evaluate(walk)
-      await tab.close()
-      // Start on the matching product. Dental packing fetches the two
-      // cases independently, so a change of family can outlast a paint.
-      const manual=await open(start,true)
-      if(name==='dental-packing')await manual.waitForSelector(
+      // Dental packing fetches each case independently. Wait for the
+      // matching family before seeking the first manual pose.
+      if(original&&page==='reviews/dental-packing.html')await tab.waitForSelector(
         '#select-'+start.slice(1).split('&')[0]+'[aria-current="page"]')
-      await manual.evaluate(walk,shots)
-      await manual.close()
-      if(errors.length)throw Error(errors.join('\n'))
-      const digest=createHash('sha256').update(JSON.stringify(shots)).digest('hex')
-      coverage[name+guide]={poses:shots.length,digest}
-      console.log(name+guide,shots.length,'matching poses')
+      const result=await tab.evaluate(walk,expected)
+      if(required.size)throw Error('Missing playback inputs for '+key+' '+[...required].join(', '))
+      return result
+    }finally{await tab.close()}
+  }
+  const shots=await load(false)
+  await load(true,shots)
+  if(errors.size)throw Error(key+'\n'+[...errors].join('\n'))
+  const digest=createHash('sha256').update(JSON.stringify(shots)).digest('hex')
+  console.log(key,shots.length,'matching poses')
+  return {poses:shots.length,digest}
+}
+
+const {values:{write,update,serial}}=parseArgs({options:{
+  write:{type:'boolean'},update:{type:'boolean'},serial:{type:'boolean'}
+}})
+if(update&&write)throw Error('Choose --update for changed guides or --write for a full replay')
+const routes=guideRoutes(file=>readFileSync(file,'utf8'))
+const files=inputFiles(routes)
+function snapshot(){
+  const ids=execFileSync('git',['hash-object','--',...files],{encoding:'utf8'}).trim().split('\n')
+  return Object.fromEntries(files.map((file,i)=>[file,ids[i]]))
+}
+const blobs=snapshot()
+const previous=update?JSON.parse(readFileSync(output,'utf8')):null
+const coverage=Object.fromEntries(routes.map(({key})=>[key,previous?.coverage[key]]))
+const require=createRequire(new URL('../../cad_inspection/read-sketch.mjs',import.meta.url))
+const playwright=require('playwright/package.json').version
+const browser=await launchBrowser()
+const versions={chromium:browser.version(),playwright,node:process.version,settings}
+try{
+  const pending=update?changedRoutes(routes,previous,versions,blobs):[...routes]
+  console.log('Replaying',pending.length,'of',routes.length,'legacy guides')
+  // Take opposite ends to keep the largest mesh loads apart. Results
+  // retain the original registry order regardless of completion order.
+  async function worker(next){
+    while(pending.length){
+      const route=next()
+      const result=await compare(browser,route)
+      coverage[route.key]=receipt(route,versions,blobs,result)
     }
   }
+  await Promise.all([worker(()=>pending.shift()),!serial&&worker(()=>pending.pop())])
 } finally { await browser.close() }
-const paths=[...files].sort()
-const ids=execFileSync('git',['hash-object','--stdin-paths'],{input:paths.join('\n')+'\n',encoding:'utf8'}).trim().split('\n')
-const blobs=Object.fromEntries(paths.map((file,i)=>[file,ids[i]]))
-const output='docs/guide-playback.json'
-const value=JSON.stringify({coverage,blobs},null,2)+'\n'
-if(process.argv[2]==='--write')writeFileSync(output,value)
+
+const report={coverage,browser:versions,blobs}
+checkReport(routes,report,new Map(Object.entries(snapshot())))
+const value=JSON.stringify(report,null,2)+'\n'
+if(write||update)writeFileSync(output,value)
 else if(readFileSync(output,'utf8')!==value)throw Error('Changed playback results '+output)
-console.log(process.argv[2]==='--write'?'Wrote':'Verified',output)
+console.log(write||update?'Wrote':'Verified',output)

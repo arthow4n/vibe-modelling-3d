@@ -7,6 +7,7 @@ import {dirname, join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {withSketch,withUse,playback} from '../docs/portable-review.mjs'
 import {checkPlayback,inputs,modules} from '../docs/interaction-proof.mjs'
+import {guideRoutes,inputFiles,output,receipt,changedRoutes,checkReport} from '../docs/guide-proof.mjs'
 import {compare} from '../examples/fit/review.mjs'
 
 test('published reviews keep their STEP links and drop obsolete mesh downloads',()=>{
@@ -93,6 +94,56 @@ test('older use guides keep the manual controls and require fresh comparisons',(
   assert.equal(withUse(read(file),file),read(file))
 })
 
+test('only routes using the changed playback input need another browser comparison',()=>{
+  const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8')
+  const routes=guideRoutes(read),report=JSON.parse(read(output))
+  const {blobs,browser,coverage}=report
+  assert.equal(routes.length,15)
+  assert.equal(Object.values(coverage).reduce((n,c)=>n+c.poses,0),4357)
+  assert.deepEqual(changedRoutes(routes,report,browser,blobs),[])
+  const changed='0'.repeat(40)
+  const affected=file=>changedRoutes(routes,report,browser,{...blobs,[file]:changed}).map(r=>r.key)
+  const keys=(...names)=>routes.filter(r=>names.includes(r.key.split('#')[0])).map(r=>r.key)
+  assert.deepEqual(affected('docs/objects/dental-wrap.json'),['dental-packing#wrap&play=use'])
+  assert.deepEqual(affected('docs/objects/dental-pods.json'),
+    ['dental-packing#pods&goal=brush&play=use','dental-packing#pods&goal=paste&play=use'])
+  assert.deepEqual(affected('docs/objects/pixel-pocket.json'),keys('pixel-three','pixel-pocket'))
+  assert.deepEqual(affected('docs/objects/three-reaches.json'),keys('pixel-three'))
+  assert.deepEqual(affected('docs/objects/pixel.mjs'),keys('pixel-three','pixel-pocket','pixel-grip'))
+  for(const file of ['docs/reviews/sunglasses-shell.html','docs/objects/sunglasses.css',
+    'docs/images/sunglasses/inside.webp'])
+    assert.deepEqual(affected(file),keys('sunglasses-shell'))
+  for(const file of ['examples/fit/check-guides.mjs','examples/fit/controls.mjs','cad_inspection/read-sketch.mjs',
+    'docs/guide-proof.mjs','docs/portable-review.mjs','docs/objects/use-guides.mjs','docs/objects/orbit.mjs',
+    'docs/objects/use-movie.mjs','docs/objects/mp4.mjs','docs/objects/use.css','docs/sketch/ink.mjs'])
+    assert.deepEqual(affected(file),Object.keys(coverage),file)
+  assert.deepEqual(changedRoutes(routes,report,{...browser,chromium:'1.2.3.4'},blobs),routes)
+})
+
+test('a valid-looking hash or changed pose count cannot replace a painted route',()=>{
+  const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8')
+  const routes=guideRoutes(read),report=JSON.parse(read(output)),[first,second]=routes
+  const {blobs,browser}=report
+  function reject(edit){
+    const bad=structuredClone(report)
+    edit(bad)
+    assert.throws(()=>changedRoutes(routes,bad,browser,blobs))
+    assert.throws(()=>checkReport(routes,bad,new Map(Object.entries(blobs))))
+  }
+  reject(r=>delete r.coverage[first.key])
+  reject(r=>delete r.coverage[first.key].receipt)
+  reject(r=>r.coverage.extra=r.coverage[first.key])
+  reject(r=>r.coverage[first.key]=r.coverage[second.key])
+  reject(r=>r.browser.settings.viewport.width--)
+  reject(r=>delete r.browser.playwright)
+  reject(r=>delete r.blobs['docs/objects/three-reaches.json'])
+  reject(r=>r.blobs['docs/objects/pixel-pocket.json']='a'.repeat(40))
+  // Even a freshly recalculated receipt cannot bless different frozen poses.
+  for(const change of [{poses:2},{digest:'b'.repeat(64)}]){
+    reject(r=>r.coverage[first.key]=receipt(first,browser,blobs,{...r.coverage[first.key],...change}))
+  }
+})
+
 test('a standalone scene keeps its dependencies local and preserves the export graph',()=>{
   const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8')
   const report=JSON.parse(read('docs/checks/sunglasses-carry.json'))
@@ -167,6 +218,33 @@ function workshop(t) {
                       'docs/images/side.png','model/bracket/README.md']) write(file, '')
   return {cwd,run,build,write}
 }
+
+test('the Pages guide gate verifies staged reports and dependencies outside the sparse tree',t=>{
+  const {run,write,cwd}=workshop(t)
+  const source=file=>readFileSync(new URL('../'+file,import.meta.url))
+  const routes=guideRoutes(file=>source(file).toString())
+  for(const file of [...inputFiles(routes),output])write(file,source(file))
+  run('git','add','.')
+  for(const dir of ['examples','cad_inspection'])rmSync(join(cwd,dir),{recursive:true})
+  const check=()=>run(process.execPath,'docs/guide-proof.mjs').toString()
+  const tampered=JSON.parse(source(output))
+  tampered.coverage[routes[0].key].digest='f'.repeat(64)
+  write(output,JSON.stringify(tampered))
+  assert.match(check(),/15 legacy guides/) // The working copy is not staged.
+  run('git','add',output)
+  assert.throws(check,/inconsistent receipt/)
+  write(output,source(output))
+  run('git','add',output)
+  const local='docs/objects/dental-wrap.json'
+  write(local,source(local)+'\n')
+  run('git','add',local)
+  assert.throws(check,/Stale guide comparison.*dental-wrap/)
+  write(local,source(local))
+  run('git','add',local)
+  rmSync(join(cwd,output))
+  run('git','add','-u',output)
+  assert.throws(check,/guide-playback\.json/)
+})
 
 test('Pages requires a fresh staged report for a new hand review, even in a sparse checkout',t=>{
   const {run,build,write,cwd}=workshop(t)

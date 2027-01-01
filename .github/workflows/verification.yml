@@ -2,7 +2,7 @@ name: Check print claims
 on:
   push:
     branches: ['codex/**']
-    paths: ['product_verification/**', 'tests/test_product_verification*.py', 'tests/pages.test.mjs', 'tests/pixel-arc.test.mjs', 'model/**', 'docs/**', 'README.md', 'uv.lock', 'pyproject.toml', '.github/workflows/**']
+    paths: ['product_verification/**', 'tests/test_product_verification*.py', 'tests/pages.test.mjs', 'tests/pixel-arc.test.mjs', 'model/**', 'docs/**', 'README.md', 'uv.lock', 'pyproject.toml', '.github/workflows/**', 'examples/fit/check-guides.mjs', 'examples/fit/controls.mjs', 'cad_inspection/read-sketch.mjs']
 
 permissions:
   contents: read
@@ -28,5 +28,6 @@ jobs:
       - name: Exercise the catalog and build the Pages copy without deploying
         run: |
           node --test tests/pages.test.mjs tests/pixel-arc.test.mjs
+          node docs/guide-proof.mjs
           node docs/build-index.mjs --check
           node docs/build-index.mjs

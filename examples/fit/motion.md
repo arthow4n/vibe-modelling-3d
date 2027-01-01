@@ -334,12 +334,33 @@ manual controls in another browser tab. It compares the painted meshes,
 including shifts. This establishes that the guide replays existing poses.
 The quality of those grips remains unverified.
 
-After changing a player or pose dependency, run the comparison and stage
-`docs/guide-playback.json` with the sources.
+After a local edit, replay the affected guides with
+`node examples/fit/check-guides.mjs --update`. A change to the front-opening
+case mesh replays just the wrap route. The two pod routes use another
+mesh. A change to the shared player, checker, browser or Playwright version
+requires all 15 comparisons. The checker retains a route's receipt only
+when its inputs and painted poses still match. A missing or damaged receipt
+or a changed dependency list requires a full run.
+
+Use `--write` for a fresh report or omit it to replay every route and
+compare with the saved report. Add `--serial` to run one guide at a time
+instead of two. Both modes use separate browser contexts for the guide
+and original controls.
 
 ```sh
 node examples/fit/check-guides.mjs --write
 node examples/fit/check-guides.mjs
+```
+
+Stage [the report](../../docs/guide-playback.json) with all changed inputs.
+Run both Pages checks. The [first](../../docs/guide-proof.mjs) verifies each
+receipt against the staged files, including the recorded meshes, browser
+settings and original pose counts and digests. The catalog check still
+requires the frozen manual controls and checks the full list of blobs.
+
+```sh
+node docs/guide-proof.mjs
+node docs/build-index.mjs --check
 ```
 
 ## Follow real triangles
