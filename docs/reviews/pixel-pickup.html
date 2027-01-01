@@ -61,7 +61,8 @@ select{max-width:100%;font:inherit;color:var(--ink);border:1px solid #adbfba;bac
 #principle{min-height:4.7em;font-size:.95rem}
 #test .columns{margin-block:20px}
 #test .columns p{font-size:.95rem;line-height:1.55}
-.guide-links{margin-top:15px}
+.guide-links{margin-top:15px;align-items:center}
+#test .guide-links span{max-width:49ch;color:var(--sub);font-weight:450}
 @media(max-width:850px){
   .guide nav{margin-block:0 9px}
   .guide nav a{min-height:38px}
@@ -117,7 +118,7 @@ select{max-width:100%;font:inherit;color:var(--ink);border:1px solid #adbfba;bac
       </div>
     </div>
     <div class="under">
-      <span id="hint">Loading measured poses…</span>
+      <span id="hint">Loading calculated poses…</span>
       <button id="share" hidden>Copy for chat</button>
     </div>
     <p id="message" role="status"></p>
@@ -192,7 +193,7 @@ select{max-width:100%;font:inherit;color:var(--ink);border:1px solid #adbfba;bac
   <div>
     <small>Before choosing a mechanism</small>
     <h2>Which surface takes the first push?</h2>
-    <p>A flush rocker can lift its opposite edge. A strap has to grow around the finger. A crossed linkage trades travel for force. Each needs a way to take the load after the first push ends.</p>
+    <p>A flush rocker can lift its opposite edge. Try moving its tail from 0° to 10°, then 15° under the same blue probe. Compare a strap and a crossed linkage. Each needs a way to take the load after the first push ends.</p>
     <div class="guide-links">
       <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_pickup/notes/sources.md">Products and demonstrations</a>
       <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_pickup/notes/mechanics.md">Calculations and limits</a>
@@ -200,25 +201,34 @@ select{max-width:100%;font:inherit;color:var(--ink);border:1px solid #adbfba;bac
   </div>
   <div class="controls">
     <label>Compare the load paths<select id="mechanisms">
-      <option value="rocker">Press the short end of a rocker</option>
-      <option value="strap">Draw a strip around the probe</option>
-      <option value="toggle">Shorten a crossed linkage</option>
+      <option value="rocker">Press a rocker</option>
+      <option value="strap">Pull a strap</option>
+      <option value="toggle">Raise a crossed linkage</option>
     </select></label>
     <div class="choose">
       <label><span id="which">Tail length</span><select id="parameter"></select></label>
-      <label id="room">Under the rim<select id="gap"><option value="0">0.20 mm</option><option value="1">0.60 mm</option></select></label>
+      <label id="room">Under the rim<select id="gap"><option value="0">0.20 mm</option><option value="1" selected>0.60 mm</option></select></label>
+    </div>
+    <div id="rockerPress" class="choose">
+      <label>Tail from USB<select id="tailYaw"></select></label>
+      <label>Requested push<select id="plunge"></select></label>
     </div>
     <svg id="mechanism" viewBox="0 0 360 170" role="img"></svg>
     <output id="answer"></output>
     <p id="principle"></p>
+    <small id="conditions">Ideal pressing test · Fixed swivel · Braced back · Ø13.5 mm probe</small>
   </div>
 </section>
 <section id="test">
   <small>Next physical test · No new print</small>
   <h2>Locate the first catch on a working grip</h2>
   <p>Use a padded catch area and an inert, weighed block with a working reference grip. Keep a real phone clear. A complete video is optional. Record every miss as well as every lift.</p>
+  <div class="guide-links">
+    <button id="sheet" hidden>Download a blank trial sheet · CSV</button>
+    <span>Six natural starts first. Twelve separate comparison trials follow. The sheet stays on your device.</span>
+  </div>
   <div class="columns">
-    <div><h3>1 · Mark a hidden start</h3><p>Have an observer randomise the swivel, record the resting angle and put the block camera down. Leave the grip alone. Try the usual blind middle-finger draw, straight and diagonally.</p></div>
+    <div><h3>1 · Mark a hidden start</h3><p>Begin with the grip as found. In a separate series an observer varies the swivel before pocketing and steps away. Record the actual resting angle when visible. Try the usual blind middle-finger draw, straight and diagonally.</p></div>
     <div><h3>2 · Separate the reactions</h3><p>In a separate visible bench repeat, check which edge moves first. Measure lift-off from a support and the force after the last corner clears. A pre-hooked pull checks the load reading. A clear probe must give zero.</p></div>
     <div><h3>3 · Reverse the pressure</h3><p>With the grip folded, put the entire bank at centre and toward USB. Check a small face too. Alternate loads while measuring opposite edge heights. Record any rocking, gap or need to align the grip.</p></div>
   </div>

@@ -6,9 +6,10 @@ from math import cos, radians, sin
 
 import numpy as np
 import pytest
+from scipy.optimize import minimize_scalar
 
 from model.pixel_bridge import seating
-from model.pixel_pickup import contact, rig, screens, study, support
+from model.pixel_pickup import contact, rig, rocker, screens, study, support
 
 REPORT = json.loads(study.REPORT.read_text())
 VIEW = json.loads(study.PUBLIC.read_text())
@@ -131,6 +132,53 @@ def test_discriminators_have_positive_and_negative_controls():
     assert screens.strap(13.)['payout_mm'] == pytest.approx(13*np.pi)
     assert screens.toggle(26/2**.5)['input_per_output_N'] == pytest.approx(1.)
     assert screens.screen()['slider'] == dict(angles=72,forward=35,reversible=70)
+
+
+def test_rocker_press_load_and_loss_of_leverage():
+    # Independent closest point on the moving 3D circle in laboratory axes.
+    # No projection of a point into the ring frame is used in this check.
+    r, b, inflated = rig.RADIUS, .5, rig.TUBE+6.75
+    for yaw, stroke in product((0,5,10,15,90,180,350),(.1,.4,.8)):
+        row = rocker.press(b,.6,yaw,stroke)
+        angle, phi = radians(row['angle_deg']), radians(yaw)
+        up = np.array([sin(phi), cos(phi), 0.])
+        tip = r*up+[0.,b-r,inflated-row['input_mm']]
+
+        def at(t):
+            length = b-r+r*cos(t)
+            return np.array([r*sin(t),length*cos(angle),-length*sin(angle)])
+
+        def distance(t):
+            return np.linalg.norm(at(t)-tip)
+
+        initial = min(np.linspace(-np.pi,np.pi,361), key=distance)
+        choice = minimize_scalar(distance, bounds=(initial-.02,initial+.02),
+                                 method='bounded',options={'xatol':1.e-12})
+        assert choice.success and choice.fun == pytest.approx(inflated,abs=1.e-8)
+        q = at(choice.x)
+        n = (q-tip)/inflated
+        assert np.cross(q,n)[0] == pytest.approx(-row['arm_mm'],abs=2.e-6)
+        assert n@up == pytest.approx(row['upward_per_N'],abs=2.e-7)
+        assert row['upward_per_N'] <= 1.e-8
+        if yaw in (15,90,180):
+            assert row['stop']=='blocked' and row['angle_deg']==0.
+        elif yaw in (10,350):
+            assert row['stop']=='zero arm' and row['normal_N_per_g'] is None
+            assert row['input_mm'] == pytest.approx(.09019,abs=1.e-5)
+        elif yaw==0:
+            # At exact alignment the tail remains the nearest point.
+            travel = b*sin(angle)+inflated-np.sqrt(inflated**2-(b*(1-cos(angle)))**2)
+            assert row['input_mm'] == pytest.approx(travel)
+            assert row['normal_N_per_g']*row['arm_mm'] == pytest.approx(
+                rig.G*.001*(r-b)*sin(angle))
+    assert rocker.press(.5,.2,0,.8)['stop']=='sheet'
+    assert rocker.press(.5,.6,0,.8)['stop']=='vertical'
+    assert rocker.press(.5,.6,0,.4)['angle_deg']==pytest.approx(52.722,abs=.001)
+    assert rocker.press(.5,.6,5,.8)['normal_N_per_g'] > 12.
+    study_case = REPORT['screens']['rocker'][8]['press']
+    assert [row['vertical'] for row in study_case['one_degree']] == [13,11,11,7]
+    assert (study_case['positive'],study_case['vertical'],study_case['stops'])==(5,3,2)
+    assert study_case == VIEW['screens']['rocker'][8]['press']
 
 
 def test_entire_gauges_and_missing_pose_controls(monkeypatch):

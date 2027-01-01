@@ -3,7 +3,8 @@
     "model/pixel_pickup/contact.py": "32ea79098d64e77c1dec457fe1d010da6e09946dc538a5a35b661ae22223f9c9",
     "model/pixel_pickup/motion.py": "dd669ca59b7dcb09a9fa9a27b7089c42fd80f986138d1bd02f4e53026243b0cb",
     "model/pixel_pickup/rig.py": "e17d9278d2e76185d903f13f40d01f2403d1c2510d0bc1e451e86ab2480a7359",
-    "model/pixel_pickup/screens.py": "71410fe3f476e757c017c217c6adbb859b9f1ef1d809981517d5eda0d726f438",
+    "model/pixel_pickup/rocker.py": "116cbe1e0aee7be81b6ced7f3bf7d40b1d4cbb14db3314b178f4c69a2dcd2c4c",
+    "model/pixel_pickup/screens.py": "f984628a82cbfeecd7a3b47286aa82b681117b67cd4f5e4dbccaff3f7e4249f7",
     "model/pixel_pickup/study.py": "275522aa1a5f3b536b6603cc12d84bf89a96c91e2fca5921d168bd565ed9aa0f",
     "model/pixel_pickup/support.py": "7130ac4fb40a26070eab048e20ff3ea59802bd4fc4f973a164ba6c9e635c209b",
     "model/pixel_bridge/seating.py": "4a64ced20c8fc09adf77f5c628c76cf572f70b9267dd94cfd9834ca4db1d71ab",
@@ -3602,7 +3603,532 @@
         "tilt_deg": 0.77429086,
         "rise_mm": 0.2,
         "underside_mm": 0.4,
-        "through_vertical": false
+        "through_vertical": false,
+        "press": {
+          "one_degree": [
+            {
+              "diameter_mm": 12.0,
+              "positive": 179,
+              "vertical": 0
+            },
+            {
+              "diameter_mm": 13.5,
+              "positive": 179,
+              "vertical": 0
+            },
+            {
+              "diameter_mm": 15.0,
+              "positive": 179,
+              "vertical": 0
+            },
+            {
+              "diameter_mm": 18.0,
+              "positive": 179,
+              "vertical": 0
+            }
+          ],
+          "positive": 35,
+          "vertical": 0,
+          "stops": 0,
+          "samples": [
+            [
+              {
+                "yaw": 0,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 14.8,
+                "arm_mm": 14.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 0.38713657,
+                "rise_mm": 0.099999994,
+                "start_arm_mm": 14.8,
+                "arm_mm": 14.799666,
+                "upward_per_N": -3.7330569e-05,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 0.77429047,
+                "rise_mm": 0.1999999,
+                "start_arm_mm": 14.8,
+                "arm_mm": 14.798678,
+                "upward_per_N": -0.00014932726,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.4,
+                "input_mm": 0.2000001,
+                "angle_deg": 0.77429086,
+                "rise_mm": 0.2,
+                "start_arm_mm": 14.8,
+                "arm_mm": 14.798678,
+                "upward_per_N": -0.00014932741,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.8,
+                "input_mm": 0.2000001,
+                "angle_deg": 0.77429086,
+                "rise_mm": 0.2,
+                "start_arm_mm": 14.8,
+                "arm_mm": 14.798678,
+                "upward_per_N": -0.00014932741,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 5,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 14.743682,
+                "arm_mm": 14.743682,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 0.38862149,
+                "rise_mm": 0.10038355,
+                "start_arm_mm": 14.743682,
+                "arm_mm": 14.742882,
+                "upward_per_N": -3.7437104e-05,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.2,
+                "input_mm": 0.19923285,
+                "angle_deg": 0.77429086,
+                "rise_mm": 0.2,
+                "start_arm_mm": 14.743682,
+                "arm_mm": 14.741445,
+                "upward_per_N": -0.00014860542,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.4,
+                "input_mm": 0.19923285,
+                "angle_deg": 0.77429086,
+                "rise_mm": 0.2,
+                "start_arm_mm": 14.743682,
+                "arm_mm": 14.741445,
+                "upward_per_N": -0.00014860542,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.8,
+                "input_mm": 0.19923285,
+                "angle_deg": 0.77429086,
+                "rise_mm": 0.2,
+                "start_arm_mm": 14.743682,
+                "arm_mm": 14.741445,
+                "upward_per_N": -0.00014860542,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 10,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 14.575155,
+                "arm_mm": 14.575155,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 0.39313394,
+                "rise_mm": 0.10154913,
+                "start_arm_mm": 14.575155,
+                "arm_mm": 14.572952,
+                "upward_per_N": -3.7763349e-05,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.2,
+                "input_mm": 0.19693707,
+                "angle_deg": 0.77429086,
+                "rise_mm": 0.2,
+                "start_arm_mm": 14.575155,
+                "arm_mm": 14.5702,
+                "upward_per_N": -0.00014646194,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.4,
+                "input_mm": 0.19693707,
+                "angle_deg": 0.77429086,
+                "rise_mm": 0.2,
+                "start_arm_mm": 14.575155,
+                "arm_mm": 14.5702,
+                "upward_per_N": -0.00014646194,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.8,
+                "input_mm": 0.19693707,
+                "angle_deg": 0.77429086,
+                "rise_mm": 0.2,
+                "start_arm_mm": 14.575155,
+                "arm_mm": 14.5702,
+                "upward_per_N": -0.00014646194,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 15,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 14.295702,
+                "arm_mm": 14.295702,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 0.40085253,
+                "rise_mm": 0.10354286,
+                "start_arm_mm": 14.295702,
+                "arm_mm": 14.291136,
+                "upward_per_N": -3.8330126e-05,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.2,
+                "input_mm": 0.19313065,
+                "angle_deg": 0.77429086,
+                "rise_mm": 0.2,
+                "start_arm_mm": 14.295702,
+                "arm_mm": 14.28631,
+                "upward_per_N": -0.00014296369,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.4,
+                "input_mm": 0.19313065,
+                "angle_deg": 0.77429086,
+                "rise_mm": 0.2,
+                "start_arm_mm": 14.295702,
+                "arm_mm": 14.28631,
+                "upward_per_N": -0.00014296369,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.8,
+                "input_mm": 0.19313065,
+                "angle_deg": 0.77429086,
+                "rise_mm": 0.2,
+                "start_arm_mm": 14.295702,
+                "arm_mm": 14.28631,
+                "upward_per_N": -0.00014296369,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 30,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 12.817176,
+                "arm_mm": 12.817176,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 0.44733405,
+                "rise_mm": 0.11554911,
+                "start_arm_mm": 12.817176,
+                "arm_mm": 12.799211,
+                "upward_per_N": -4.1976255e-05,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.2,
+                "input_mm": 0.17300106,
+                "angle_deg": 0.77429086,
+                "rise_mm": 0.2,
+                "start_arm_mm": 12.817176,
+                "arm_mm": 12.785712,
+                "upward_per_N": -0.00012561723,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.4,
+                "input_mm": 0.17300106,
+                "angle_deg": 0.77429086,
+                "rise_mm": 0.2,
+                "start_arm_mm": 12.817176,
+                "arm_mm": 12.785712,
+                "upward_per_N": -0.00012561723,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.8,
+                "input_mm": 0.17300106,
+                "angle_deg": 0.77429086,
+                "rise_mm": 0.2,
+                "start_arm_mm": 12.817176,
+                "arm_mm": 12.785712,
+                "upward_per_N": -0.00012561723,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 45,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 10.46518,
+                "arm_mm": 10.46518,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 0.54862579,
+                "rise_mm": 0.14171267,
+                "start_arm_mm": 10.46518,
+                "arm_mm": 10.421589,
+                "upward_per_N": -5.1306107e-05,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.2,
+                "input_mm": 0.14101227,
+                "angle_deg": 0.77429086,
+                "rise_mm": 0.2,
+                "start_arm_mm": 10.46518,
+                "arm_mm": 10.403511,
+                "upward_per_N": -0.00010203246,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.4,
+                "input_mm": 0.14101227,
+                "angle_deg": 0.77429086,
+                "rise_mm": 0.2,
+                "start_arm_mm": 10.46518,
+                "arm_mm": 10.403511,
+                "upward_per_N": -0.00010203246,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.8,
+                "input_mm": 0.14101227,
+                "angle_deg": 0.77429086,
+                "rise_mm": 0.2,
+                "start_arm_mm": 10.46518,
+                "arm_mm": 10.403511,
+                "upward_per_N": -0.00010203246,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 90,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 9.0623863e-16,
+                "arm_mm": 9.0623863e-16,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 9.0623863e-16,
+                "arm_mm": 9.0623863e-16,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 9.0623863e-16,
+                "arm_mm": 9.0623863e-16,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 9.0623863e-16,
+                "arm_mm": 9.0623863e-16,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 9.0623863e-16,
+                "arm_mm": 9.0623863e-16,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 180,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.8,
+                "arm_mm": -14.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.8,
+                "arm_mm": -14.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.8,
+                "arm_mm": -14.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.8,
+                "arm_mm": -14.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.8,
+                "arm_mm": -14.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ]
+          ]
+        }
       },
       {
         "tail": 4.0,
@@ -3611,7 +4137,532 @@
         "tilt_deg": 2.865984,
         "rise_mm": 1.28,
         "underside_mm": 1.48,
-        "through_vertical": false
+        "through_vertical": false,
+        "press": {
+          "one_degree": [
+            {
+              "diameter_mm": 12.0,
+              "positive": 87,
+              "vertical": 0
+            },
+            {
+              "diameter_mm": 13.5,
+              "positive": 87,
+              "vertical": 0
+            },
+            {
+              "diameter_mm": 15.0,
+              "positive": 87,
+              "vertical": 0
+            },
+            {
+              "diameter_mm": 18.0,
+              "positive": 87,
+              "vertical": 0
+            }
+          ],
+          "positive": 17,
+          "vertical": 0,
+          "stops": 0,
+          "samples": [
+            [
+              {
+                "yaw": 0,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 4.0,
+                "arm_mm": 4.0,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 1.4325425,
+                "rise_mm": 0.63999945,
+                "start_arm_mm": 4.0,
+                "arm_mm": 3.9987636,
+                "upward_per_N": -0.0001381429,
+                "normal_N_per_g": 0.00066237917,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 2.8659641,
+                "rise_mm": 1.2799911,
+                "start_arm_mm": 4.0,
+                "arm_mm": 3.9951069,
+                "upward_per_N": -0.00055282427,
+                "normal_N_per_g": 0.0013259629,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.4,
+                "input_mm": 0.20000138,
+                "angle_deg": 2.865984,
+                "rise_mm": 1.28,
+                "start_arm_mm": 4.0,
+                "arm_mm": 3.9951068,
+                "upward_per_N": -0.00055283192,
+                "normal_N_per_g": 0.0013259721,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.8,
+                "input_mm": 0.20000138,
+                "angle_deg": 2.865984,
+                "rise_mm": 1.28,
+                "start_arm_mm": 4.0,
+                "arm_mm": 3.9951068,
+                "upward_per_N": -0.00055283192,
+                "normal_N_per_g": 0.0013259721,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 5,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 3.9436815,
+                "arm_mm": 3.9436815,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 1.4533273,
+                "rise_mm": 0.64928322,
+                "start_arm_mm": 3.9436815,
+                "arm_mm": 3.9406624,
+                "upward_per_N": -0.00014110625,
+                "normal_N_per_g": 0.00067930056,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.2,
+                "input_mm": 0.19709874,
+                "angle_deg": 2.865984,
+                "rise_mm": 1.28,
+                "start_arm_mm": 3.9436815,
+                "arm_mm": 3.9353379,
+                "upward_per_N": -0.00054852293,
+                "normal_N_per_g": 0.0013409882,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.4,
+                "input_mm": 0.19709874,
+                "angle_deg": 2.865984,
+                "rise_mm": 1.28,
+                "start_arm_mm": 3.9436815,
+                "arm_mm": 3.9353379,
+                "upward_per_N": -0.00054852293,
+                "normal_N_per_g": 0.0013409882,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.8,
+                "input_mm": 0.19709874,
+                "angle_deg": 2.865984,
+                "rise_mm": 1.28,
+                "start_arm_mm": 3.9436815,
+                "arm_mm": 3.9353379,
+                "upward_per_N": -0.00054852293,
+                "normal_N_per_g": 0.0013409882,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 10,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 3.7751547,
+                "arm_mm": 3.7751547,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 1.5193464,
+                "rise_mm": 0.67877093,
+                "start_arm_mm": 3.7751547,
+                "arm_mm": 3.7665141,
+                "upward_per_N": -0.00015076419,
+                "normal_N_per_g": 0.00073449338,
+                "stop": "press"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.2,
+                "input_mm": 0.18841465,
+                "angle_deg": 2.865984,
+                "rise_mm": 1.28,
+                "start_arm_mm": 3.7751547,
+                "arm_mm": 3.75656,
+                "upward_per_N": -0.00053588578,
+                "normal_N_per_g": 0.0013887494,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.4,
+                "input_mm": 0.18841465,
+                "angle_deg": 2.865984,
+                "rise_mm": 1.28,
+                "start_arm_mm": 3.7751547,
+                "arm_mm": 3.75656,
+                "upward_per_N": -0.00053588578,
+                "normal_N_per_g": 0.0013887494,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.8,
+                "input_mm": 0.18841465,
+                "angle_deg": 2.865984,
+                "rise_mm": 1.28,
+                "start_arm_mm": 3.7751547,
+                "arm_mm": 3.75656,
+                "upward_per_N": -0.00053588578,
+                "normal_N_per_g": 0.0013887494,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 15,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 3.4957022,
+                "arm_mm": 3.4957022,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 1.6433687,
+                "rise_mm": 0.73416349,
+                "start_arm_mm": 3.4957022,
+                "arm_mm": 3.4766472,
+                "upward_per_N": -0.00016991593,
+                "normal_N_per_g": 0.00084416773,
+                "stop": "press"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.2,
+                "input_mm": 0.17402045,
+                "angle_deg": 2.865984,
+                "rise_mm": 1.28,
+                "start_arm_mm": 3.4957022,
+                "arm_mm": 3.4603539,
+                "upward_per_N": -0.00051577805,
+                "normal_N_per_g": 0.0014787203,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.4,
+                "input_mm": 0.17402045,
+                "angle_deg": 2.865984,
+                "rise_mm": 1.28,
+                "start_arm_mm": 3.4957022,
+                "arm_mm": 3.4603539,
+                "upward_per_N": -0.00051577805,
+                "normal_N_per_g": 0.0014787203,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.8,
+                "input_mm": 0.17402045,
+                "angle_deg": 2.865984,
+                "rise_mm": 1.28,
+                "start_arm_mm": 3.4957022,
+                "arm_mm": 3.4603539,
+                "upward_per_N": -0.00051577805,
+                "normal_N_per_g": 0.0014787203,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 30,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 2.017176,
+                "arm_mm": 2.017176,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.1,
+                "input_mm": 0.097985578,
+                "angle_deg": 2.865984,
+                "rise_mm": 1.28,
+                "start_arm_mm": 2.017176,
+                "arm_mm": 1.8983044,
+                "upward_per_N": -0.00042684031,
+                "normal_N_per_g": 0.0024167267,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.2,
+                "input_mm": 0.097985578,
+                "angle_deg": 2.865984,
+                "rise_mm": 1.28,
+                "start_arm_mm": 2.017176,
+                "arm_mm": 1.8983044,
+                "upward_per_N": -0.00042684031,
+                "normal_N_per_g": 0.0024167267,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.4,
+                "input_mm": 0.097985578,
+                "angle_deg": 2.865984,
+                "rise_mm": 1.28,
+                "start_arm_mm": 2.017176,
+                "arm_mm": 1.8983044,
+                "upward_per_N": -0.00042684031,
+                "normal_N_per_g": 0.0024167267,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.8,
+                "input_mm": 0.097985578,
+                "angle_deg": 2.865984,
+                "rise_mm": 1.28,
+                "start_arm_mm": 2.017176,
+                "arm_mm": 1.8983044,
+                "upward_per_N": -0.00042684031,
+                "normal_N_per_g": 0.0024167267,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 45,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.33481964,
+                "arm_mm": -0.33481964,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.33481964,
+                "arm_mm": -0.33481964,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.33481964,
+                "arm_mm": -0.33481964,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.33481964,
+                "arm_mm": -0.33481964,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.33481964,
+                "arm_mm": -0.33481964,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 90,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -10.8,
+                "arm_mm": -10.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -10.8,
+                "arm_mm": -10.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -10.8,
+                "arm_mm": -10.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -10.8,
+                "arm_mm": -10.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -10.8,
+                "arm_mm": -10.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 180,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -25.6,
+                "arm_mm": -25.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -25.6,
+                "arm_mm": -25.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -25.6,
+                "arm_mm": -25.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -25.6,
+                "arm_mm": -25.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -25.6,
+                "arm_mm": -25.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ]
+          ]
+        }
       },
       {
         "tail": 1.0,
@@ -3620,7 +4671,532 @@
         "tilt_deg": 11.536959,
         "rise_mm": 5.72,
         "underside_mm": 5.92,
-        "through_vertical": false
+        "through_vertical": false,
+        "press": {
+          "one_degree": [
+            {
+              "diameter_mm": 12.0,
+              "positive": 43,
+              "vertical": 0
+            },
+            {
+              "diameter_mm": 13.5,
+              "positive": 43,
+              "vertical": 0
+            },
+            {
+              "diameter_mm": 15.0,
+              "positive": 43,
+              "vertical": 0
+            },
+            {
+              "diameter_mm": 18.0,
+              "positive": 43,
+              "vertical": 0
+            }
+          ],
+          "positive": 9,
+          "vertical": 0,
+          "stops": 2,
+          "samples": [
+            [
+              {
+                "yaw": 0,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 1.0,
+                "arm_mm": 1.0,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 5.7390905,
+                "rise_mm": 2.8599603,
+                "start_arm_mm": 1.0,
+                "arm_mm": 0.99504281,
+                "upward_per_N": -0.00055385894,
+                "normal_N_per_g": 0.013605055,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 11.535641,
+                "rise_mm": 5.7193553,
+                "start_arm_mm": 1.0,
+                "arm_mm": 0.98024441,
+                "upward_per_N": -0.0022319891,
+                "normal_N_per_g": 0.027618161,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.4,
+                "input_mm": 0.20002255,
+                "angle_deg": 11.536959,
+                "rise_mm": 5.72,
+                "start_arm_mm": 1.0,
+                "arm_mm": 0.98023995,
+                "upward_per_N": -0.0022324976,
+                "normal_N_per_g": 0.0276214,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.8,
+                "input_mm": 0.20002255,
+                "angle_deg": 11.536959,
+                "rise_mm": 5.72,
+                "start_arm_mm": 1.0,
+                "arm_mm": 0.98023995,
+                "upward_per_N": -0.0022324976,
+                "normal_N_per_g": 0.0276214,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 5,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 0.94368153,
+                "arm_mm": 0.94368153,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 6.1079603,
+                "rise_mm": 3.0431034,
+                "start_arm_mm": 0.94368153,
+                "arm_mm": 0.9304277,
+                "upward_per_N": -0.0006143803,
+                "normal_N_per_g": 0.015422699,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.2,
+                "input_mm": 0.18722472,
+                "angle_deg": 11.536959,
+                "rise_mm": 5.72,
+                "start_arm_mm": 0.94368153,
+                "arm_mm": 0.90895622,
+                "upward_per_N": -0.0021796593,
+                "normal_N_per_g": 0.029674222,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.4,
+                "input_mm": 0.18722472,
+                "angle_deg": 11.536959,
+                "rise_mm": 5.72,
+                "start_arm_mm": 0.94368153,
+                "arm_mm": 0.90895622,
+                "upward_per_N": -0.0021796593,
+                "normal_N_per_g": 0.029674222,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.8,
+                "input_mm": 0.18722472,
+                "angle_deg": 11.536959,
+                "rise_mm": 5.72,
+                "start_arm_mm": 0.94368153,
+                "arm_mm": 0.90895622,
+                "upward_per_N": -0.0021796593,
+                "normal_N_per_g": 0.029674222,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 10,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 0.77515474,
+                "arm_mm": 0.77515474,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 7.6033087,
+                "rise_mm": 3.7841698,
+                "start_arm_mm": 0.77515474,
+                "arm_mm": 0.72829777,
+                "upward_per_N": -0.00089101923,
+                "normal_N_per_g": 0.024221172,
+                "stop": "press"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.2,
+                "input_mm": 0.14894527,
+                "angle_deg": 11.536959,
+                "rise_mm": 5.72,
+                "start_arm_mm": 0.77515474,
+                "arm_mm": 0.69587739,
+                "upward_per_N": -0.0020279552,
+                "normal_N_per_g": 0.03831747,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.4,
+                "input_mm": 0.14894527,
+                "angle_deg": 11.536959,
+                "rise_mm": 5.72,
+                "start_arm_mm": 0.77515474,
+                "arm_mm": 0.69587739,
+                "upward_per_N": -0.0020279552,
+                "normal_N_per_g": 0.03831747,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.8,
+                "input_mm": 0.14894527,
+                "angle_deg": 11.536959,
+                "rise_mm": 5.72,
+                "start_arm_mm": 0.77515474,
+                "arm_mm": 0.69587739,
+                "upward_per_N": -0.0020279552,
+                "normal_N_per_g": 0.03831747,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 15,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 0.49570223,
+                "arm_mm": 0.49570223,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.1,
+                "input_mm": 0.085526378,
+                "angle_deg": 11.536959,
+                "rise_mm": 5.72,
+                "start_arm_mm": 0.49570223,
+                "arm_mm": 0.34331884,
+                "upward_per_N": -0.0017973888,
+                "normal_N_per_g": 0.076177064,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.2,
+                "input_mm": 0.085526378,
+                "angle_deg": 11.536959,
+                "rise_mm": 5.72,
+                "start_arm_mm": 0.49570223,
+                "arm_mm": 0.34331884,
+                "upward_per_N": -0.0017973888,
+                "normal_N_per_g": 0.076177064,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.4,
+                "input_mm": 0.085526378,
+                "angle_deg": 11.536959,
+                "rise_mm": 5.72,
+                "start_arm_mm": 0.49570223,
+                "arm_mm": 0.34331884,
+                "upward_per_N": -0.0017973888,
+                "normal_N_per_g": 0.076177064,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.8,
+                "input_mm": 0.085526378,
+                "angle_deg": 11.536959,
+                "rise_mm": 5.72,
+                "start_arm_mm": 0.49570223,
+                "arm_mm": 0.34331884,
+                "upward_per_N": -0.0017973888,
+                "normal_N_per_g": 0.076177064,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 30,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.98282402,
+                "arm_mm": -0.98282402,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.98282402,
+                "arm_mm": -0.98282402,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.98282402,
+                "arm_mm": -0.98282402,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.98282402,
+                "arm_mm": -0.98282402,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.98282402,
+                "arm_mm": -0.98282402,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 45,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -3.3348196,
+                "arm_mm": -3.3348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -3.3348196,
+                "arm_mm": -3.3348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -3.3348196,
+                "arm_mm": -3.3348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -3.3348196,
+                "arm_mm": -3.3348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -3.3348196,
+                "arm_mm": -3.3348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 90,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -13.8,
+                "arm_mm": -13.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -13.8,
+                "arm_mm": -13.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -13.8,
+                "arm_mm": -13.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -13.8,
+                "arm_mm": -13.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -13.8,
+                "arm_mm": -13.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 180,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -28.6,
+                "arm_mm": -28.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -28.6,
+                "arm_mm": -28.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -28.6,
+                "arm_mm": -28.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -28.6,
+                "arm_mm": -28.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -28.6,
+                "arm_mm": -28.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ]
+          ]
+        }
       },
       {
         "tail": 0.5,
@@ -3629,7 +5205,532 @@
         "tilt_deg": 23.578178,
         "rise_mm": 11.64,
         "underside_mm": 11.84,
-        "through_vertical": false
+        "through_vertical": false,
+        "press": {
+          "one_degree": [
+            {
+              "diameter_mm": 12.0,
+              "positive": 29,
+              "vertical": 0
+            },
+            {
+              "diameter_mm": 13.5,
+              "positive": 29,
+              "vertical": 0
+            },
+            {
+              "diameter_mm": 15.0,
+              "positive": 29,
+              "vertical": 0
+            },
+            {
+              "diameter_mm": 18.0,
+              "positive": 29,
+              "vertical": 0
+            }
+          ],
+          "positive": 5,
+          "vertical": 0,
+          "stops": 0,
+          "samples": [
+            [
+              {
+                "yaw": 0,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 0.5,
+                "arm_mm": 0.5,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 11.5363,
+                "rise_mm": 5.8196719,
+                "start_arm_mm": 0.5,
+                "arm_mm": 0.4900104,
+                "upward_per_N": -0.0011161216,
+                "normal_N_per_g": 0.057253925,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 23.566167,
+                "rise_mm": 11.634408,
+                "start_arm_mm": 0.5,
+                "arm_mm": 0.45921574,
+                "upward_per_N": -0.0046077914,
+                "normal_N_per_g": 0.12213485,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.4,
+                "input_mm": 0.20009627,
+                "angle_deg": 23.578178,
+                "rise_mm": 11.64,
+                "start_arm_mm": 0.5,
+                "arm_mm": 0.45917518,
+                "upward_per_N": -0.0046124233,
+                "normal_N_per_g": 0.12220434,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.8,
+                "input_mm": 0.20009627,
+                "angle_deg": 23.578178,
+                "rise_mm": 11.64,
+                "start_arm_mm": 0.5,
+                "arm_mm": 0.45917518,
+                "upward_per_N": -0.0046124233,
+                "normal_N_per_g": 0.12220434,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 5,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 0.44368153,
+                "arm_mm": 0.44368153,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 13.301977,
+                "rise_mm": 6.6954248,
+                "start_arm_mm": 0.44368153,
+                "arm_mm": 0.41277142,
+                "upward_per_N": -0.0014161657,
+                "normal_N_per_g": 0.077897729,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.2,
+                "input_mm": 0.17042544,
+                "angle_deg": 23.578178,
+                "rise_mm": 11.64,
+                "start_arm_mm": 0.44368153,
+                "arm_mm": 0.36941156,
+                "upward_per_N": -0.0043291244,
+                "normal_N_per_g": 0.15132085,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.4,
+                "input_mm": 0.17042544,
+                "angle_deg": 23.578178,
+                "rise_mm": 11.64,
+                "start_arm_mm": 0.44368153,
+                "arm_mm": 0.36941156,
+                "upward_per_N": -0.0043291244,
+                "normal_N_per_g": 0.15132085,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.8,
+                "input_mm": 0.17042544,
+                "angle_deg": 23.578178,
+                "rise_mm": 11.64,
+                "start_arm_mm": 0.44368153,
+                "arm_mm": 0.36941156,
+                "upward_per_N": -0.0043291244,
+                "normal_N_per_g": 0.15132085,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 10,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 0.27515474,
+                "arm_mm": 0.27515474,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.1,
+                "input_mm": 0.081576924,
+                "angle_deg": 23.578178,
+                "rise_mm": 11.64,
+                "start_arm_mm": 0.27515474,
+                "arm_mm": 0.10077434,
+                "upward_per_N": -0.0035305401,
+                "normal_N_per_g": 0.54836099,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.2,
+                "input_mm": 0.081576924,
+                "angle_deg": 23.578178,
+                "rise_mm": 11.64,
+                "start_arm_mm": 0.27515474,
+                "arm_mm": 0.10077434,
+                "upward_per_N": -0.0035305401,
+                "normal_N_per_g": 0.54836099,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.4,
+                "input_mm": 0.081576924,
+                "angle_deg": 23.578178,
+                "rise_mm": 11.64,
+                "start_arm_mm": 0.27515474,
+                "arm_mm": 0.10077434,
+                "upward_per_N": -0.0035305401,
+                "normal_N_per_g": 0.54836099,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.8,
+                "input_mm": 0.081576924,
+                "angle_deg": 23.578178,
+                "rise_mm": 11.64,
+                "start_arm_mm": 0.27515474,
+                "arm_mm": 0.10077434,
+                "upward_per_N": -0.0035305401,
+                "normal_N_per_g": 0.54836099,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 15,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.0042977709,
+                "arm_mm": -0.0042977709,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.0042977709,
+                "arm_mm": -0.0042977709,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.0042977709,
+                "arm_mm": -0.0042977709,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.0042977709,
+                "arm_mm": -0.0042977709,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.0042977709,
+                "arm_mm": -0.0042977709,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 30,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -1.482824,
+                "arm_mm": -1.482824,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -1.482824,
+                "arm_mm": -1.482824,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -1.482824,
+                "arm_mm": -1.482824,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -1.482824,
+                "arm_mm": -1.482824,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -1.482824,
+                "arm_mm": -1.482824,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 45,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -3.8348196,
+                "arm_mm": -3.8348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -3.8348196,
+                "arm_mm": -3.8348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -3.8348196,
+                "arm_mm": -3.8348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -3.8348196,
+                "arm_mm": -3.8348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -3.8348196,
+                "arm_mm": -3.8348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 90,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.3,
+                "arm_mm": -14.3,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.3,
+                "arm_mm": -14.3,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.3,
+                "arm_mm": -14.3,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.3,
+                "arm_mm": -14.3,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.3,
+                "arm_mm": -14.3,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 180,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -29.1,
+                "arm_mm": -29.1,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -29.1,
+                "arm_mm": -29.1,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -29.1,
+                "arm_mm": -29.1,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -29.1,
+                "arm_mm": -29.1,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -29.1,
+                "arm_mm": -29.1,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ]
+          ]
+        }
       },
       {
         "tail": 0.2,
@@ -3638,7 +5739,532 @@
         "tilt_deg": 90.0,
         "rise_mm": 29.4,
         "underside_mm": 29.6,
-        "through_vertical": true
+        "through_vertical": true,
+        "press": {
+          "one_degree": [
+            {
+              "diameter_mm": 12.0,
+              "positive": 19,
+              "vertical": 9
+            },
+            {
+              "diameter_mm": 13.5,
+              "positive": 19,
+              "vertical": 7
+            },
+            {
+              "diameter_mm": 15.0,
+              "positive": 19,
+              "vertical": 7
+            },
+            {
+              "diameter_mm": 18.0,
+              "positive": 19,
+              "vertical": 5
+            }
+          ],
+          "positive": 3,
+          "vertical": 1,
+          "stops": 2,
+          "samples": [
+            [
+              {
+                "yaw": 0,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 0.2,
+                "arm_mm": 0.2,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 29.986902,
+                "rise_mm": 14.694179,
+                "start_arm_mm": 0.2,
+                "arm_mm": 0.17352289,
+                "upward_per_N": -0.002958239,
+                "normal_N_per_g": 0.41253718,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 82.577308,
+                "rise_mm": 29.15363,
+                "start_arm_mm": 0.2,
+                "arm_mm": 0.02964952,
+                "upward_per_N": -0.019244457,
+                "normal_N_per_g": 4.7901543,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.4,
+                "input_mm": 0.20221021,
+                "angle_deg": 90.0,
+                "rise_mm": 29.4,
+                "start_arm_mm": 0.2,
+                "arm_mm": 0.0044198895,
+                "upward_per_N": -0.022099448,
+                "normal_N_per_g": 32.404883,
+                "stop": "vertical"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.8,
+                "input_mm": 0.20221021,
+                "angle_deg": 90.0,
+                "rise_mm": 29.4,
+                "start_arm_mm": 0.2,
+                "arm_mm": 0.0044198895,
+                "upward_per_N": -0.022099448,
+                "normal_N_per_g": 32.404882,
+                "stop": "vertical"
+              }
+            ],
+            [
+              {
+                "yaw": 5,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 0.14368153,
+                "arm_mm": 0.14368153,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.1,
+                "input_mm": 0.072600183,
+                "angle_deg": 50.478072,
+                "rise_mm": 22.678604,
+                "start_arm_mm": 0.14368153,
+                "arm_mm": -1.1431126e-15,
+                "upward_per_N": -0.0048857418,
+                "normal_N_per_g": null,
+                "stop": "zero arm"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.2,
+                "input_mm": 0.072600183,
+                "angle_deg": 50.478072,
+                "rise_mm": 22.678604,
+                "start_arm_mm": 0.14368153,
+                "arm_mm": -1.1431126e-15,
+                "upward_per_N": -0.0048857418,
+                "normal_N_per_g": null,
+                "stop": "zero arm"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.4,
+                "input_mm": 0.072600183,
+                "angle_deg": 50.478072,
+                "rise_mm": 22.678604,
+                "start_arm_mm": 0.14368153,
+                "arm_mm": 0.0,
+                "upward_per_N": -0.0048857418,
+                "normal_N_per_g": null,
+                "stop": "zero arm"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.8,
+                "input_mm": 0.072600183,
+                "angle_deg": 50.478072,
+                "rise_mm": 22.678604,
+                "start_arm_mm": 0.14368153,
+                "arm_mm": 0.0,
+                "upward_per_N": -0.0048857418,
+                "normal_N_per_g": null,
+                "stop": "zero arm"
+              }
+            ],
+            [
+              {
+                "yaw": 10,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.024845255,
+                "arm_mm": -0.024845255,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.024845255,
+                "arm_mm": -0.024845255,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.024845255,
+                "arm_mm": -0.024845255,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.024845255,
+                "arm_mm": -0.024845255,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.024845255,
+                "arm_mm": -0.024845255,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 15,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.30429777,
+                "arm_mm": -0.30429777,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.30429777,
+                "arm_mm": -0.30429777,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.30429777,
+                "arm_mm": -0.30429777,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.30429777,
+                "arm_mm": -0.30429777,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.30429777,
+                "arm_mm": -0.30429777,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 30,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -1.782824,
+                "arm_mm": -1.782824,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -1.782824,
+                "arm_mm": -1.782824,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -1.782824,
+                "arm_mm": -1.782824,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -1.782824,
+                "arm_mm": -1.782824,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -1.782824,
+                "arm_mm": -1.782824,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 45,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -4.1348196,
+                "arm_mm": -4.1348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -4.1348196,
+                "arm_mm": -4.1348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -4.1348196,
+                "arm_mm": -4.1348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -4.1348196,
+                "arm_mm": -4.1348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -4.1348196,
+                "arm_mm": -4.1348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 90,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.6,
+                "arm_mm": -14.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.6,
+                "arm_mm": -14.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.6,
+                "arm_mm": -14.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.6,
+                "arm_mm": -14.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.6,
+                "arm_mm": -14.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 180,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -29.4,
+                "arm_mm": -29.4,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -29.4,
+                "arm_mm": -29.4,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -29.4,
+                "arm_mm": -29.4,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -29.4,
+                "arm_mm": -29.4,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -29.4,
+                "arm_mm": -29.4,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ]
+          ]
+        }
       },
       {
         "tail": 14.8,
@@ -3647,7 +6273,532 @@
         "tilt_deg": 2.3234386,
         "rise_mm": 0.6,
         "underside_mm": 1.2,
-        "through_vertical": false
+        "through_vertical": false,
+        "press": {
+          "one_degree": [
+            {
+              "diameter_mm": 12.0,
+              "positive": 179,
+              "vertical": 0
+            },
+            {
+              "diameter_mm": 13.5,
+              "positive": 179,
+              "vertical": 0
+            },
+            {
+              "diameter_mm": 15.0,
+              "positive": 179,
+              "vertical": 0
+            },
+            {
+              "diameter_mm": 18.0,
+              "positive": 179,
+              "vertical": 0
+            }
+          ],
+          "positive": 35,
+          "vertical": 0,
+          "stops": 0,
+          "samples": [
+            [
+              {
+                "yaw": 0,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 14.8,
+                "arm_mm": 14.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 0.38713657,
+                "rise_mm": 0.099999994,
+                "start_arm_mm": 14.8,
+                "arm_mm": 14.799666,
+                "upward_per_N": -3.7330569e-05,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 0.77429047,
+                "rise_mm": 0.1999999,
+                "start_arm_mm": 14.8,
+                "arm_mm": 14.798678,
+                "upward_per_N": -0.00014932726,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.4,
+                "input_mm": 0.4,
+                "angle_deg": 1.5487169,
+                "rise_mm": 0.39999839,
+                "start_arm_mm": 14.8,
+                "arm_mm": 14.79483,
+                "upward_per_N": -0.00059738665,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.8,
+                "input_mm": 0.60000818,
+                "angle_deg": 2.3234386,
+                "rise_mm": 0.6,
+                "start_arm_mm": 14.8,
+                "arm_mm": 14.788626,
+                "upward_per_N": -0.001344438,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 5,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 14.743682,
+                "arm_mm": 14.743682,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 0.38862149,
+                "rise_mm": 0.10038355,
+                "start_arm_mm": 14.743682,
+                "arm_mm": 14.742882,
+                "upward_per_N": -3.7437104e-05,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 0.77727255,
+                "rise_mm": 0.20077013,
+                "start_arm_mm": 14.743682,
+                "arm_mm": 14.741431,
+                "upward_per_N": -0.00014975208,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.4,
+                "input_mm": 0.4,
+                "angle_deg": 1.5547298,
+                "rise_mm": 0.40155099,
+                "start_arm_mm": 14.743682,
+                "arm_mm": 14.736663,
+                "upward_per_N": -0.00059907428,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.8,
+                "input_mm": 0.59767082,
+                "angle_deg": 2.3234386,
+                "rise_mm": 0.6,
+                "start_arm_mm": 14.743682,
+                "arm_mm": 14.729644,
+                "upward_per_N": -0.0013377186,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 10,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 14.575155,
+                "arm_mm": 14.575155,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 0.39313394,
+                "rise_mm": 0.10154913,
+                "start_arm_mm": 14.575155,
+                "arm_mm": 14.572952,
+                "upward_per_N": -3.7763349e-05,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 0.7863355,
+                "rise_mm": 0.20311095,
+                "start_arm_mm": 14.575155,
+                "arm_mm": 14.570104,
+                "upward_per_N": -0.00015105319,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.4,
+                "input_mm": 0.4,
+                "angle_deg": 1.5730071,
+                "rise_mm": 0.40627043,
+                "start_arm_mm": 14.575155,
+                "arm_mm": 14.562559,
+                "upward_per_N": -0.00060424431,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.8,
+                "input_mm": 0.59067765,
+                "angle_deg": 2.3234386,
+                "rise_mm": 0.6,
+                "start_arm_mm": 14.575155,
+                "arm_mm": 14.553202,
+                "upward_per_N": -0.00131778,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 15,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 14.295702,
+                "arm_mm": 14.295702,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 0.40085253,
+                "rise_mm": 0.10354286,
+                "start_arm_mm": 14.295702,
+                "arm_mm": 14.291136,
+                "upward_per_N": -3.8330126e-05,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 0.80184083,
+                "rise_mm": 0.20711573,
+                "start_arm_mm": 14.295702,
+                "arm_mm": 14.285932,
+                "upward_per_N": -0.00015331418,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.4,
+                "input_mm": 0.4,
+                "angle_deg": 1.6042892,
+                "rise_mm": 0.41434776,
+                "start_arm_mm": 14.295702,
+                "arm_mm": 14.273705,
+                "upward_per_N": -0.0006132331,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.8,
+                "input_mm": 0.57908521,
+                "angle_deg": 2.3234386,
+                "rise_mm": 0.6,
+                "start_arm_mm": 14.295702,
+                "arm_mm": 14.260817,
+                "upward_per_N": -0.0012852733,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 30,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 12.817176,
+                "arm_mm": 12.817176,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 0.44733405,
+                "rise_mm": 0.11554911,
+                "start_arm_mm": 12.817176,
+                "arm_mm": 12.799211,
+                "upward_per_N": -4.1976255e-05,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 0.89530018,
+                "rise_mm": 0.23125444,
+                "start_arm_mm": 12.817176,
+                "arm_mm": 12.780639,
+                "upward_per_N": -0.00016787735,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.4,
+                "input_mm": 0.4,
+                "angle_deg": 1.7931902,
+                "rise_mm": 0.46312107,
+                "start_arm_mm": 12.817176,
+                "arm_mm": 12.741768,
+                "upward_per_N": -0.00067127356,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.8,
+                "input_mm": 0.51782946,
+                "angle_deg": 2.3234386,
+                "rise_mm": 0.6,
+                "start_arm_mm": 12.817176,
+                "arm_mm": 12.717855,
+                "upward_per_N": -0.0011247509,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 45,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 10.46518,
+                "arm_mm": 10.46518,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 0.54862579,
+                "rise_mm": 0.14171267,
+                "start_arm_mm": 10.46518,
+                "arm_mm": 10.421589,
+                "upward_per_N": -5.1306107e-05,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 1.0995438,
+                "rise_mm": 0.28400433,
+                "start_arm_mm": 10.46518,
+                "arm_mm": 10.377311,
+                "upward_per_N": -0.00020528551,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.4,
+                "input_mm": 0.4,
+                "angle_deg": 2.2083697,
+                "rise_mm": 0.57029995,
+                "start_arm_mm": 10.46518,
+                "arm_mm": 10.286804,
+                "upward_per_N": -0.00082151149,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.8,
+                "input_mm": 0.42065813,
+                "angle_deg": 2.3234386,
+                "rise_mm": 0.6,
+                "start_arm_mm": 10.46518,
+                "arm_mm": 10.277313,
+                "upward_per_N": -0.00090858888,
+                "normal_N_per_g": 0.0,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 90,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 9.0623863e-16,
+                "arm_mm": 9.0623863e-16,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 9.0623863e-16,
+                "arm_mm": 9.0623863e-16,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 9.0623863e-16,
+                "arm_mm": 9.0623863e-16,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 9.0623863e-16,
+                "arm_mm": 9.0623863e-16,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 9.0623863e-16,
+                "arm_mm": 9.0623863e-16,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 180,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.8,
+                "arm_mm": -14.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.8,
+                "arm_mm": -14.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.8,
+                "arm_mm": -14.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.8,
+                "arm_mm": -14.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.8,
+                "arm_mm": -14.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ]
+          ]
+        }
       },
       {
         "tail": 4.0,
@@ -3656,7 +6807,532 @@
         "tilt_deg": 8.6269266,
         "rise_mm": 3.84,
         "underside_mm": 4.44,
-        "through_vertical": false
+        "through_vertical": false,
+        "press": {
+          "one_degree": [
+            {
+              "diameter_mm": 12.0,
+              "positive": 87,
+              "vertical": 0
+            },
+            {
+              "diameter_mm": 13.5,
+              "positive": 87,
+              "vertical": 0
+            },
+            {
+              "diameter_mm": 15.0,
+              "positive": 87,
+              "vertical": 0
+            },
+            {
+              "diameter_mm": 18.0,
+              "positive": 87,
+              "vertical": 0
+            }
+          ],
+          "positive": 17,
+          "vertical": 0,
+          "stops": 2,
+          "samples": [
+            [
+              {
+                "yaw": 0,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 4.0,
+                "arm_mm": 4.0,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 1.4325425,
+                "rise_mm": 0.63999945,
+                "start_arm_mm": 4.0,
+                "arm_mm": 3.9987636,
+                "upward_per_N": -0.0001381429,
+                "normal_N_per_g": 0.00066237917,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 2.8659641,
+                "rise_mm": 1.2799911,
+                "start_arm_mm": 4.0,
+                "arm_mm": 3.9951069,
+                "upward_per_N": -0.00055282427,
+                "normal_N_per_g": 0.0013259629,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.4,
+                "input_mm": 0.4,
+                "angle_deg": 5.7388508,
+                "rise_mm": 2.5598579,
+                "start_arm_mm": 4.0,
+                "arm_mm": 3.9808283,
+                "upward_per_N": -0.0022152508,
+                "normal_N_per_g": 0.0026613084,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.8,
+                "input_mm": 0.60011316,
+                "angle_deg": 8.6269266,
+                "rise_mm": 3.84,
+                "start_arm_mm": 4.0,
+                "arm_mm": 3.9576949,
+                "upward_per_N": -0.0050006645,
+                "normal_N_per_g": 0.0040155192,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 5,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 3.9436815,
+                "arm_mm": 3.9436815,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 1.4533273,
+                "rise_mm": 0.64928322,
+                "start_arm_mm": 3.9436815,
+                "arm_mm": 3.9406624,
+                "upward_per_N": -0.00014110625,
+                "normal_N_per_g": 0.00067930056,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 2.9082249,
+                "rise_mm": 1.2988495,
+                "start_arm_mm": 3.9436815,
+                "arm_mm": 3.9351432,
+                "upward_per_N": -0.00056480345,
+                "normal_N_per_g": 0.0013608031,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.4,
+                "input_mm": 0.4,
+                "angle_deg": 5.8263419,
+                "rise_mm": 2.5987503,
+                "start_arm_mm": 3.9436815,
+                "arm_mm": 3.9168955,
+                "upward_per_N": -0.0022642064,
+                "normal_N_per_g": 0.0027353922,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.8,
+                "input_mm": 0.59086799,
+                "angle_deg": 8.6269266,
+                "rise_mm": 3.84,
+                "start_arm_mm": 3.9436815,
+                "arm_mm": 3.8909191,
+                "upward_per_N": -0.0049560728,
+                "normal_N_per_g": 0.004068891,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 10,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 3.7751547,
+                "arm_mm": 3.7751547,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 1.5193464,
+                "rise_mm": 0.67877093,
+                "start_arm_mm": 3.7751547,
+                "arm_mm": 3.7665141,
+                "upward_per_N": -0.00015076419,
+                "normal_N_per_g": 0.00073449338,
+                "stop": "press"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 3.0427127,
+                "rise_mm": 1.3588581,
+                "start_arm_mm": 3.7751547,
+                "arm_mm": 3.7550973,
+                "upward_per_N": -0.00060392316,
+                "normal_N_per_g": 0.0014748817,
+                "stop": "press"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.4,
+                "input_mm": 0.4,
+                "angle_deg": 6.1059001,
+                "rise_mm": 2.7229815,
+                "start_arm_mm": 3.7751547,
+                "arm_mm": 3.7241992,
+                "upward_per_N": -0.0024247357,
+                "normal_N_per_g": 0.0029799985,
+                "stop": "press"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.8,
+                "input_mm": 0.56321402,
+                "angle_deg": 8.6269266,
+                "rise_mm": 3.84,
+                "start_arm_mm": 3.7751547,
+                "arm_mm": 3.6912847,
+                "upward_per_N": -0.0048257807,
+                "normal_N_per_g": 0.0042399227,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 15,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 3.4957022,
+                "arm_mm": 3.4957022,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 1.6433687,
+                "rise_mm": 0.73416349,
+                "start_arm_mm": 3.4957022,
+                "arm_mm": 3.4766472,
+                "upward_per_N": -0.00016991593,
+                "normal_N_per_g": 0.00084416773,
+                "stop": "press"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 3.2964839,
+                "rise_mm": 1.4720707,
+                "start_arm_mm": 3.4957022,
+                "arm_mm": 3.4541976,
+                "upward_per_N": -0.00068186972,
+                "normal_N_per_g": 0.0017036409,
+                "stop": "press"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.4,
+                "input_mm": 0.4,
+                "angle_deg": 6.6385465,
+                "rise_mm": 2.959499,
+                "start_arm_mm": 3.4957022,
+                "arm_mm": 3.3992671,
+                "upward_per_N": -0.0027478071,
+                "normal_N_per_g": 0.0034804025,
+                "stop": "press"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.8,
+                "input_mm": 0.51739535,
+                "angle_deg": 8.6269266,
+                "rise_mm": 3.84,
+                "start_arm_mm": 3.4957022,
+                "arm_mm": 3.3608656,
+                "upward_per_N": -0.0046200487,
+                "normal_N_per_g": 0.00456748,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 30,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 2.017176,
+                "arm_mm": 2.017176,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 2.9268064,
+                "rise_mm": 1.307141,
+                "start_arm_mm": 2.017176,
+                "arm_mm": 1.8956595,
+                "upward_per_N": -0.00044501103,
+                "normal_N_per_g": 0.0024714142,
+                "stop": "press"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 6.0632579,
+                "rise_mm": 2.7040361,
+                "start_arm_mm": 2.017176,
+                "arm_mm": 1.7525229,
+                "upward_per_N": -0.0018772479,
+                "normal_N_per_g": 0.00553009,
+                "stop": "press"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.4,
+                "input_mm": 0.27579355,
+                "angle_deg": 8.6269266,
+                "rise_mm": 3.84,
+                "start_arm_mm": 2.017176,
+                "arm_mm": 1.6258806,
+                "upward_per_N": -0.0037406526,
+                "normal_N_per_g": 0.0084649815,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.8,
+                "input_mm": 0.27579355,
+                "angle_deg": 8.6269266,
+                "rise_mm": 3.84,
+                "start_arm_mm": 2.017176,
+                "arm_mm": 1.6258806,
+                "upward_per_N": -0.0037406526,
+                "normal_N_per_g": 0.0084649815,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 45,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.33481964,
+                "arm_mm": -0.33481964,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.33481964,
+                "arm_mm": -0.33481964,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.33481964,
+                "arm_mm": -0.33481964,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.33481964,
+                "arm_mm": -0.33481964,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.33481964,
+                "arm_mm": -0.33481964,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 90,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -10.8,
+                "arm_mm": -10.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -10.8,
+                "arm_mm": -10.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -10.8,
+                "arm_mm": -10.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -10.8,
+                "arm_mm": -10.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -10.8,
+                "arm_mm": -10.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 180,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -25.6,
+                "arm_mm": -25.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -25.6,
+                "arm_mm": -25.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -25.6,
+                "arm_mm": -25.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -25.6,
+                "arm_mm": -25.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -25.6,
+                "arm_mm": -25.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ]
+          ]
+        }
       },
       {
         "tail": 1.0,
@@ -3665,7 +7341,532 @@
         "tilt_deg": 36.869898,
         "rise_mm": 17.16,
         "underside_mm": 17.76,
-        "through_vertical": false
+        "through_vertical": false,
+        "press": {
+          "one_degree": [
+            {
+              "diameter_mm": 12.0,
+              "positive": 43,
+              "vertical": 0
+            },
+            {
+              "diameter_mm": 13.5,
+              "positive": 43,
+              "vertical": 0
+            },
+            {
+              "diameter_mm": 15.0,
+              "positive": 43,
+              "vertical": 0
+            },
+            {
+              "diameter_mm": 18.0,
+              "positive": 43,
+              "vertical": 0
+            }
+          ],
+          "positive": 9,
+          "vertical": 0,
+          "stops": 4,
+          "samples": [
+            [
+              {
+                "yaw": 0,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 1.0,
+                "arm_mm": 1.0,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 5.7390905,
+                "rise_mm": 2.8599603,
+                "start_arm_mm": 1.0,
+                "arm_mm": 0.99504281,
+                "upward_per_N": -0.00055385894,
+                "normal_N_per_g": 0.013605055,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 11.535641,
+                "rise_mm": 5.7193553,
+                "start_arm_mm": 1.0,
+                "arm_mm": 0.98024441,
+                "upward_per_N": -0.0022319891,
+                "normal_N_per_g": 0.027618161,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.4,
+                "input_mm": 0.4,
+                "angle_deg": 23.554204,
+                "rise_mm": 11.429031,
+                "start_arm_mm": 1.0,
+                "arm_mm": 0.9203226,
+                "upward_per_N": -0.0092063612,
+                "normal_N_per_g": 0.058782951,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.8,
+                "input_mm": 0.60221021,
+                "angle_deg": 36.869898,
+                "rise_mm": 17.16,
+                "start_arm_mm": 1.0,
+                "arm_mm": 0.81306429,
+                "upward_per_N": -0.022099448,
+                "normal_N_per_g": 0.099902063,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 5,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 0.94368153,
+                "arm_mm": 0.94368153,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 6.1079603,
+                "rise_mm": 3.0431034,
+                "start_arm_mm": 0.94368153,
+                "arm_mm": 0.9304277,
+                "upward_per_N": -0.0006143803,
+                "normal_N_per_g": 0.015422699,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 12.343809,
+                "rise_mm": 6.1140329,
+                "start_arm_mm": 0.94368153,
+                "arm_mm": 0.90501222,
+                "upward_per_N": -0.0024926166,
+                "normal_N_per_g": 0.031856614,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.4,
+                "input_mm": 0.4,
+                "angle_deg": 25.604552,
+                "rise_mm": 12.359702,
+                "start_arm_mm": 0.94368153,
+                "arm_mm": 0.81420054,
+                "upward_per_N": -0.010458736,
+                "normal_N_per_g": 0.071581844,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.8,
+                "input_mm": 0.54997471,
+                "angle_deg": 36.869898,
+                "rise_mm": 17.16,
+                "start_arm_mm": 0.94368153,
+                "arm_mm": 0.70338343,
+                "upward_per_N": -0.020933861,
+                "normal_N_per_g": 0.11504068,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 10,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 0.77515474,
+                "arm_mm": 0.77515474,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 7.6033087,
+                "rise_mm": 3.7841698,
+                "start_arm_mm": 0.77515474,
+                "arm_mm": 0.72829777,
+                "upward_per_N": -0.00089101923,
+                "normal_N_per_g": 0.024221172,
+                "stop": "press"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 15.862428,
+                "rise_mm": 7.8171949,
+                "start_arm_mm": 0.77515474,
+                "arm_mm": 0.65405702,
+                "upward_per_N": -0.0037734588,
+                "normal_N_per_g": 0.055714578,
+                "stop": "press"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.4,
+                "input_mm": 0.39286585,
+                "angle_deg": 36.869898,
+                "rise_mm": 17.16,
+                "start_arm_mm": 0.77515474,
+                "arm_mm": 0.37335262,
+                "upward_per_N": -0.017660055,
+                "normal_N_per_g": 0.21425531,
+                "stop": "sheet"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.8,
+                "input_mm": 0.39286585,
+                "angle_deg": 36.869898,
+                "rise_mm": 17.16,
+                "start_arm_mm": 0.77515474,
+                "arm_mm": 0.37335262,
+                "upward_per_N": -0.017660055,
+                "normal_N_per_g": 0.21425531,
+                "stop": "sheet"
+              }
+            ],
+            [
+              {
+                "yaw": 15,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 0.49570223,
+                "arm_mm": 0.49570223,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 14.102234,
+                "rise_mm": 6.968471,
+                "start_arm_mm": 0.49570223,
+                "arm_mm": 0.30133288,
+                "upward_per_N": -0.0026367519,
+                "normal_N_per_g": 0.10573453,
+                "stop": "press"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.2,
+                "input_mm": 0.14189399,
+                "angle_deg": 29.216577,
+                "rise_mm": 13.960009,
+                "start_arm_mm": 0.49570223,
+                "arm_mm": 3.1471088e-15,
+                "upward_per_N": -0.0095122717,
+                "normal_N_per_g": null,
+                "stop": "zero arm"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.4,
+                "input_mm": 0.14189399,
+                "angle_deg": 29.216577,
+                "rise_mm": 13.960009,
+                "start_arm_mm": 0.49570223,
+                "arm_mm": 3.1471088e-15,
+                "upward_per_N": -0.0095122717,
+                "normal_N_per_g": null,
+                "stop": "zero arm"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.8,
+                "input_mm": 0.14189399,
+                "angle_deg": 29.216577,
+                "rise_mm": 13.960009,
+                "start_arm_mm": 0.49570223,
+                "arm_mm": 3.1471088e-15,
+                "upward_per_N": -0.0095122717,
+                "normal_N_per_g": null,
+                "stop": "zero arm"
+              }
+            ],
+            [
+              {
+                "yaw": 30,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.98282402,
+                "arm_mm": -0.98282402,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.98282402,
+                "arm_mm": -0.98282402,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.98282402,
+                "arm_mm": -0.98282402,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.98282402,
+                "arm_mm": -0.98282402,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.98282402,
+                "arm_mm": -0.98282402,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 45,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -3.3348196,
+                "arm_mm": -3.3348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -3.3348196,
+                "arm_mm": -3.3348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -3.3348196,
+                "arm_mm": -3.3348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -3.3348196,
+                "arm_mm": -3.3348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -3.3348196,
+                "arm_mm": -3.3348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 90,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -13.8,
+                "arm_mm": -13.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -13.8,
+                "arm_mm": -13.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -13.8,
+                "arm_mm": -13.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -13.8,
+                "arm_mm": -13.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -13.8,
+                "arm_mm": -13.8,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 180,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -28.6,
+                "arm_mm": -28.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -28.6,
+                "arm_mm": -28.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -28.6,
+                "arm_mm": -28.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -28.6,
+                "arm_mm": -28.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -28.6,
+                "arm_mm": -28.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ]
+          ]
+        }
       },
       {
         "tail": 0.5,
@@ -3674,7 +7875,532 @@
         "tilt_deg": 90.0,
         "rise_mm": 29.1,
         "underside_mm": 29.7,
-        "through_vertical": true
+        "through_vertical": true,
+        "press": {
+          "one_degree": [
+            {
+              "diameter_mm": 12.0,
+              "positive": 29,
+              "vertical": 13
+            },
+            {
+              "diameter_mm": 13.5,
+              "positive": 29,
+              "vertical": 11
+            },
+            {
+              "diameter_mm": 15.0,
+              "positive": 29,
+              "vertical": 11
+            },
+            {
+              "diameter_mm": 18.0,
+              "positive": 29,
+              "vertical": 7
+            }
+          ],
+          "positive": 5,
+          "vertical": 3,
+          "stops": 2,
+          "samples": [
+            [
+              {
+                "yaw": 0,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 0.5,
+                "arm_mm": 0.5,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 11.5363,
+                "rise_mm": 5.8196719,
+                "start_arm_mm": 0.5,
+                "arm_mm": 0.4900104,
+                "upward_per_N": -0.0011161216,
+                "normal_N_per_g": 0.057253925,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 23.566167,
+                "rise_mm": 11.634408,
+                "start_arm_mm": 0.5,
+                "arm_mm": 0.45921574,
+                "upward_per_N": -0.0046077914,
+                "normal_N_per_g": 0.12213485,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.4,
+                "input_mm": 0.4,
+                "angle_deg": 52.721834,
+                "rise_mm": 23.154997,
+                "start_arm_mm": 0.5,
+                "arm_mm": 0.31143809,
+                "upward_per_N": -0.021785347,
+                "normal_N_per_g": 0.35841407,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.8,
+                "input_mm": 0.51382271,
+                "angle_deg": 90.0,
+                "rise_mm": 29.1,
+                "start_arm_mm": 0.5,
+                "arm_mm": 0.027624309,
+                "upward_per_N": -0.055248619,
+                "normal_N_per_g": 5.0782446,
+                "stop": "vertical"
+              }
+            ],
+            [
+              {
+                "yaw": 5,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 0.44368153,
+                "arm_mm": 0.44368153,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 13.301977,
+                "rise_mm": 6.6954248,
+                "start_arm_mm": 0.44368153,
+                "arm_mm": 0.41277142,
+                "upward_per_N": -0.0014161657,
+                "normal_N_per_g": 0.077897729,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 28.316867,
+                "rise_mm": 13.803509,
+                "start_arm_mm": 0.44368153,
+                "arm_mm": 0.34429778,
+                "upward_per_N": -0.006134073,
+                "normal_N_per_g": 0.19253583,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.4,
+                "input_mm": 0.36461587,
+                "angle_deg": 90.0,
+                "rise_mm": 29.1,
+                "start_arm_mm": 0.44368153,
+                "arm_mm": 0.0060906341,
+                "upward_per_N": -0.029347665,
+                "normal_N_per_g": 22.944931,
+                "stop": "vertical"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.8,
+                "input_mm": 0.36461587,
+                "angle_deg": 90.0,
+                "rise_mm": 29.1,
+                "start_arm_mm": 0.44368153,
+                "arm_mm": 0.0060906341,
+                "upward_per_N": -0.029347665,
+                "normal_N_per_g": 22.944931,
+                "stop": "vertical"
+              }
+            ],
+            [
+              {
+                "yaw": 10,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 0.27515474,
+                "arm_mm": 0.27515474,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.1,
+                "input_mm": 0.090193857,
+                "angle_deg": 33.1215,
+                "rise_mm": 15.900713,
+                "start_arm_mm": 0.27515474,
+                "arm_mm": 1.5024072e-15,
+                "upward_per_N": -0.0060638117,
+                "normal_N_per_g": null,
+                "stop": "zero arm"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.2,
+                "input_mm": 0.090193857,
+                "angle_deg": 33.1215,
+                "rise_mm": 15.900713,
+                "start_arm_mm": 0.27515474,
+                "arm_mm": 0.0,
+                "upward_per_N": -0.0060638117,
+                "normal_N_per_g": null,
+                "stop": "zero arm"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.4,
+                "input_mm": 0.090193857,
+                "angle_deg": 33.1215,
+                "rise_mm": 15.900713,
+                "start_arm_mm": 0.27515474,
+                "arm_mm": 0.0,
+                "upward_per_N": -0.0060638117,
+                "normal_N_per_g": null,
+                "stop": "zero arm"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.8,
+                "input_mm": 0.090193857,
+                "angle_deg": 33.1215,
+                "rise_mm": 15.900713,
+                "start_arm_mm": 0.27515474,
+                "arm_mm": 0.0,
+                "upward_per_N": -0.0060638117,
+                "normal_N_per_g": null,
+                "stop": "zero arm"
+              }
+            ],
+            [
+              {
+                "yaw": 15,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.0042977709,
+                "arm_mm": -0.0042977709,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.0042977709,
+                "arm_mm": -0.0042977709,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.0042977709,
+                "arm_mm": -0.0042977709,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.0042977709,
+                "arm_mm": -0.0042977709,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.0042977709,
+                "arm_mm": -0.0042977709,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 30,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -1.482824,
+                "arm_mm": -1.482824,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -1.482824,
+                "arm_mm": -1.482824,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -1.482824,
+                "arm_mm": -1.482824,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -1.482824,
+                "arm_mm": -1.482824,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -1.482824,
+                "arm_mm": -1.482824,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 45,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -3.8348196,
+                "arm_mm": -3.8348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -3.8348196,
+                "arm_mm": -3.8348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -3.8348196,
+                "arm_mm": -3.8348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -3.8348196,
+                "arm_mm": -3.8348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -3.8348196,
+                "arm_mm": -3.8348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 90,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.3,
+                "arm_mm": -14.3,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.3,
+                "arm_mm": -14.3,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.3,
+                "arm_mm": -14.3,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.3,
+                "arm_mm": -14.3,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.3,
+                "arm_mm": -14.3,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 180,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -29.1,
+                "arm_mm": -29.1,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -29.1,
+                "arm_mm": -29.1,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -29.1,
+                "arm_mm": -29.1,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -29.1,
+                "arm_mm": -29.1,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -29.1,
+                "arm_mm": -29.1,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ]
+          ]
+        }
       },
       {
         "tail": 0.2,
@@ -3683,7 +8409,532 @@
         "tilt_deg": 90.0,
         "rise_mm": 29.4,
         "underside_mm": 30.0,
-        "through_vertical": true
+        "through_vertical": true,
+        "press": {
+          "one_degree": [
+            {
+              "diameter_mm": 12.0,
+              "positive": 19,
+              "vertical": 9
+            },
+            {
+              "diameter_mm": 13.5,
+              "positive": 19,
+              "vertical": 7
+            },
+            {
+              "diameter_mm": 15.0,
+              "positive": 19,
+              "vertical": 7
+            },
+            {
+              "diameter_mm": 18.0,
+              "positive": 19,
+              "vertical": 5
+            }
+          ],
+          "positive": 3,
+          "vertical": 1,
+          "stops": 2,
+          "samples": [
+            [
+              {
+                "yaw": 0,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 0.2,
+                "arm_mm": 0.2,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.1,
+                "input_mm": 0.1,
+                "angle_deg": 29.986902,
+                "rise_mm": 14.694179,
+                "start_arm_mm": 0.2,
+                "arm_mm": 0.17352289,
+                "upward_per_N": -0.002958239,
+                "normal_N_per_g": 0.41253718,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.2,
+                "input_mm": 0.2,
+                "angle_deg": 82.577308,
+                "rise_mm": 29.15363,
+                "start_arm_mm": 0.2,
+                "arm_mm": 0.02964952,
+                "upward_per_N": -0.019244457,
+                "normal_N_per_g": 4.7901543,
+                "stop": "press"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.4,
+                "input_mm": 0.20221021,
+                "angle_deg": 90.0,
+                "rise_mm": 29.4,
+                "start_arm_mm": 0.2,
+                "arm_mm": 0.0044198895,
+                "upward_per_N": -0.022099448,
+                "normal_N_per_g": 32.404883,
+                "stop": "vertical"
+              },
+              {
+                "yaw": 0,
+                "requested_mm": 0.8,
+                "input_mm": 0.20221021,
+                "angle_deg": 90.0,
+                "rise_mm": 29.4,
+                "start_arm_mm": 0.2,
+                "arm_mm": 0.0044198895,
+                "upward_per_N": -0.022099448,
+                "normal_N_per_g": 32.404882,
+                "stop": "vertical"
+              }
+            ],
+            [
+              {
+                "yaw": 5,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": 0.14368153,
+                "arm_mm": 0.14368153,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "press"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.1,
+                "input_mm": 0.072600183,
+                "angle_deg": 50.478072,
+                "rise_mm": 22.678604,
+                "start_arm_mm": 0.14368153,
+                "arm_mm": -1.1431126e-15,
+                "upward_per_N": -0.0048857418,
+                "normal_N_per_g": null,
+                "stop": "zero arm"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.2,
+                "input_mm": 0.072600183,
+                "angle_deg": 50.478072,
+                "rise_mm": 22.678604,
+                "start_arm_mm": 0.14368153,
+                "arm_mm": -1.1431126e-15,
+                "upward_per_N": -0.0048857418,
+                "normal_N_per_g": null,
+                "stop": "zero arm"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.4,
+                "input_mm": 0.072600183,
+                "angle_deg": 50.478072,
+                "rise_mm": 22.678604,
+                "start_arm_mm": 0.14368153,
+                "arm_mm": 0.0,
+                "upward_per_N": -0.0048857418,
+                "normal_N_per_g": null,
+                "stop": "zero arm"
+              },
+              {
+                "yaw": 5,
+                "requested_mm": 0.8,
+                "input_mm": 0.072600183,
+                "angle_deg": 50.478072,
+                "rise_mm": 22.678604,
+                "start_arm_mm": 0.14368153,
+                "arm_mm": 0.0,
+                "upward_per_N": -0.0048857418,
+                "normal_N_per_g": null,
+                "stop": "zero arm"
+              }
+            ],
+            [
+              {
+                "yaw": 10,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.024845255,
+                "arm_mm": -0.024845255,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.024845255,
+                "arm_mm": -0.024845255,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.024845255,
+                "arm_mm": -0.024845255,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.024845255,
+                "arm_mm": -0.024845255,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 10,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.024845255,
+                "arm_mm": -0.024845255,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 15,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.30429777,
+                "arm_mm": -0.30429777,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.30429777,
+                "arm_mm": -0.30429777,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.30429777,
+                "arm_mm": -0.30429777,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.30429777,
+                "arm_mm": -0.30429777,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 15,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -0.30429777,
+                "arm_mm": -0.30429777,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 30,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -1.782824,
+                "arm_mm": -1.782824,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -1.782824,
+                "arm_mm": -1.782824,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -1.782824,
+                "arm_mm": -1.782824,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -1.782824,
+                "arm_mm": -1.782824,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 30,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -1.782824,
+                "arm_mm": -1.782824,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 45,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -4.1348196,
+                "arm_mm": -4.1348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -4.1348196,
+                "arm_mm": -4.1348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -4.1348196,
+                "arm_mm": -4.1348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -4.1348196,
+                "arm_mm": -4.1348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 45,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -4.1348196,
+                "arm_mm": -4.1348196,
+                "upward_per_N": 2.7758541e-16,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 90,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.6,
+                "arm_mm": -14.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.6,
+                "arm_mm": -14.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.6,
+                "arm_mm": -14.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.6,
+                "arm_mm": -14.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 90,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -14.6,
+                "arm_mm": -14.6,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ],
+            [
+              {
+                "yaw": 180,
+                "requested_mm": 0.0,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -29.4,
+                "arm_mm": -29.4,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.1,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -29.4,
+                "arm_mm": -29.4,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.2,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -29.4,
+                "arm_mm": -29.4,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.4,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -29.4,
+                "arm_mm": -29.4,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              },
+              {
+                "yaw": 180,
+                "requested_mm": 0.8,
+                "input_mm": 0.0,
+                "angle_deg": 0.0,
+                "rise_mm": 0.0,
+                "start_arm_mm": -29.4,
+                "arm_mm": -29.4,
+                "upward_per_N": 0.0,
+                "normal_N_per_g": 0.0,
+                "stop": "blocked"
+              }
+            ]
+          ]
+        }
       }
     ],
     "strap": [

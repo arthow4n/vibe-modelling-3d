@@ -162,7 +162,7 @@ function gaugeDiagram({reading:g}){
     label(60,66,'USB','end')+label(324,66,'Camera')
   diagram.setAttribute('aria-label','Whole gauge in violet. Green outline joins fixed contacts. Yellow disc gives all load centres.')
   const reference=state.size>4?'An extra product envelope. ':!l&&state.base===-15?'Extra shifted disc. ':''
-  $('cue').textContent=reference+(g.lift?'Raised 20 mm. The outline shows the landing position.':
+  $('cue').textContent=reference+(g.lift?'Raised '+g.lift+' mm. The outline shows the landing position.':
     'The entire gauge sits on a perfect plane above the folded hoop, with no change of swivel required.')
   $('chartReading').textContent='Violet shows the full face. Green joins outer fixed contacts. Yellow covers possible loads. The spare margin includes load shift and a 0.5 mm edge reserve.'
   $('limits').textContent='Gap after height errors and play with the hoop fully flat. Just 0.77° of residual tilt could consume it. Solid fill adds 28.84 cm³ above 3.40 mm, over the 5.11 cm³ limit. No charging or device fit test.'
@@ -197,7 +197,7 @@ function ridgeDiagram({reading:{test:t}}){
     state.page==='shift'?'The 40 mm disc sits 20 mm toward USB. The grip opening shortens the supporting surface. Both slopes exceed 0.5°.':
     'Even with uninterrupted support, a 0.20 mm crest over 20 mm on either side lets a 40 mm disc tip past 0.5° in both directions.'
   $('chartReading').textContent='Section at X = ±'+t.arm+' mm. The red load moves across the crest. Dashed line shows the other position. Edge motion '+fixed(t.reversal_mm,3)+' mm.'
-  $('limits').textContent='The 3D view is true scale. Both rigid placements clear the land. Lowering this gauge another 0.01 mm intersects '+fixed(current.lower_001_mm3,2)+' mm³ of material. These are imposed surface errors, not measured prints.'
+  $('limits').textContent='The 3D view is true scale. Both rigid placements clear the land. Lowering this gauge another 0.01 mm intersects '+fixed(current.lower_001_mm3,2)+' mm³ of material. The ridge is an assumed surface error. No print was measured.'
 }
 
 function configure(page){
@@ -317,7 +317,7 @@ function route(){
 
 function mechanismOptions(){
   const family=$('mechanisms').value
-  $('room').hidden=family!=='rocker'
+  $('room').hidden=$('conditions').hidden=$('rockerPress').hidden=family!=='rocker'
   const [label,choices]={
     rocker:['Tail length',[14.8,4,1,.5,.2]],
     strap:['Probe diameter',[12,13.5,15,18,23]],
@@ -325,7 +325,7 @@ function mechanismOptions(){
   }[family]
   $('which').textContent=label
   $('parameter').replaceChildren(...choices.map((v,i)=>new Option(v+' mm',i)))
-  $('parameter').value=family==='strap'?1:0
+  $('parameter').value={rocker:3,strap:1,toggle:0}[family]
   mechanism()
 }
 function mechanism(){
@@ -333,20 +333,27 @@ function mechanism(){
   const items=model.data.screens[family]
   let figure,answer,principle
   if(family==='rocker'){
-    const {tail,gap,tilt_deg:a,rise_mm:rise,yaw_fraction:f}=items[i+5*+$('gap').value]
-    const b=a*Math.PI/180,r=4,x=170,z=140-gap*r
+    const {tail,gap,yaw_fraction:f,press}=items[i+5*+$('gap').value]
+    const row=press.samples[+$('tailYaw').value][+$('plunge').value]
+    const {angle_deg:a,input_mm:d,rise_mm:rise,start_arm_mm:start,arm_mm:arm,normal_N_per_g:need}=row
+    const b=a*Math.PI/180,r=3.65,x=142,z=146-(2.3+gap)*r
     const l=x-(29.6-tail)*r*Math.cos(b),v=z-rise*r
     const h=x+tail*r*Math.cos(b),k=z+tail*r*Math.sin(b)
-    const p=f*Math.PI,q=278+45*Math.cos(p),y=45*Math.sin(p)
-    figure=line(15,145,240,145,teal,3)+line(x-(29.6-tail)*r,z,x+tail*r,z,'#879c9c',2,dashed)+
-      line(l,v,h,k,gold,6)+dot(x,z,5,red)+dot(h,k,3,red)+label(16,163,'Side · maximum swing')+
+    const p=f*Math.PI,q=278+45*Math.cos(p),y=45*Math.sin(p),phi=row.yaw*Math.PI/180
+    figure=line(12,146,213,146,teal,3)+line(x-(29.6-tail)*r,z,x+tail*r,z,'#879c9c',2,dashed)+
+      line(l,v,h,k,gold,4.6*r,'stroke-linecap="round"')+dot(x,z,4,red)+
+      dot(x+start*r,z-(9.05-d)*r,6.75*r,'#356caa96')+label(103,164,'Along pivot','middle')+
       '<circle cx="278" cy="69" r="45" fill="none" stroke="#9caaa8" stroke-width="5"/>'+
       '<path d="M'+q+' '+(69-y)+'A45 45 0 0 1 '+q+' '+(69+y)+'" stroke="'+gold+'" stroke-width="7" fill="none"/>'+
-      line(q,69-y,q,69+y,red,1.4)+label(278,136,'Active arc','middle')
-    answer=fixed(rise)+' mm rise · '+fixed(100*f,1)+'% of the rim'
-    principle='Only the amber arc on the short side opens under an inward press. '+(gap>=tail?
-      'The short arm clears the sheet through vertical, but a blind press can miss it.':
-      'The short arm bottoms against the sheet at '+fixed(a,1)+'°. A free fold through vertical is blocked.')
+      line(q,69-y,q,69+y,red,1.4)+dot(278+45*Math.cos(phi),69-45*Math.sin(phi),5,blue)+
+      label(278,136,'Blue aim at start','middle')+label(278,154,'Amber opens','middle')
+    const reason={blocked:'The initial normal has no opening leverage.',vertical:'The ideal rocker can reach vertical.',
+      sheet:'The short arm bottoms against the sheet.','zero arm':'The lever arm vanishes. Any resisting torque stops it earlier.',
+      press:'The short arm still drives the opposite rim.'}[row.stop]
+    const load=need>0?' Reaching this angle needs '+fixed(need,2)+' N per gram of uniform hoop, before bearing drag.':''
+    answer=fixed(rise)+' mm rise · '+fixed(a,1)+'° fold · '+fixed(100*f,1)+'% active rim'
+    principle=fixed(d,3)+' mm of push. The opening arm goes from '+signed(start,3)+' to '+signed(arm,3)+' mm. '+
+      reason+load+' This normal push gives no upward support. A second contact would have to take the weight.'
   }else if(family==='strap'){
     const {diameter:d,payout_mm:pay,wrap_deg:wrap,stretch_percent:strain}=items[i]
     const r=2.6*d,a=wrap*Math.PI/360,x=180,z=143-r
@@ -370,7 +377,34 @@ function mechanism(){
   $('principle').textContent=principle
 }
 
+// This form has no fields for identifying a person or for recording video.
+// Keep natural trials separate from deliberately varied starting positions.
+function trialSheet(){
+  const columns=['series','row','requested_reach','preset_swivel_deg','actual_swivel_deg',
+    'rest_tilt_deg','actual_reach','mass_g','first_edge','direction','evidence',
+    'opened','clear_of_pocket','unassisted_hold_s','lost_or_regripped','extra_help',
+    'returned','released','discomfort_or_snag','notes']
+  const rows=[columns]
+  const append=(kind,i,reach,yaw)=>{
+    rows.push([kind,i,reach,yaw,...Array(columns.length-4).fill('')])
+  }
+  for(let i=1;i<=6;i++)append('natural',i,'usual','')
+  const tests=[0,90,180,270].flatMap(a=>['straight','left','right'].map(reach=>[reach,a]))
+  for(let i=1;tests.length;i++){
+    const [pair]=tests.splice(Math.floor(Math.random()*tests.length),1)
+    append('observer setup',i,...pair)
+  }
+  const csv=rows.map(row=>row.join(',')).join('\r\n')+'\r\n'
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}))
+  a.download='pixel-pickup-blank.csv'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+
 async function start(){
+  $('sheet').hidden=false
+  $('sheet').onclick=trialSheet
   model=await load()
   for(const [i,[w,l]] of model.gauges.entries())$('size').add(new Option(l?w+' × '+l:'Ø'+w,i))
   for(const id of ['x','y','skew'])for(const v of [0,-5,5])$(id).add(new Option(signed(v,0)+(id==='skew'?'°':''),v))
@@ -392,11 +426,18 @@ async function start(){
     if(current)adjust({at:nearest(current.frames,(x-29)/344*current.frames.at(-1)[0])})
     if(state.page==='map')adjust({at:5*Math.max(0,Math.min(71,Math.round((x-23)/4.85)))})
   }
+  const {samples}=model.data.screens.rocker[0].press
+  for(const [i,[row]] of samples.entries())$('tailYaw').add(new Option(row.yaw+'°',i))
+  for(const [i,row] of samples[0].entries())$('plunge').add(new Option(row.requested_mm+' mm',i))
+  $('tailYaw').value=2
+  $('plunge').value=4
+  $('tailYaw').onchange=$('plunge').onchange=mechanism
   $('mechanisms').onchange=mechanismOptions
   $('parameter').onchange=$('gap').onchange=mechanism
   mechanismOptions()
   $('share').hidden=$('controls').hidden=document.querySelector('.guide nav').hidden=false
   route()
+  if(['#bench','#test'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView()
   addEventListener('hashchange',route)
 }
 

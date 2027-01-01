@@ -2,6 +2,7 @@
 
 from math import acos, asin, atan, cos, degrees, hypot, pi, radians, sin, sqrt
 
+from model.pixel_pickup.rocker import sweep
 from model.pixel_pickup.rig import FLOOR, G, MASS, PIVOT_Z, RADIUS, TUBE
 
 
@@ -43,7 +44,7 @@ def toggle(height, length=26.):
 def screen():
     # 6.50 fixed face, 0.20 errors on each part and 0.20 upward play.
     # This clearance is a best-case ceiling before any local surface error.
-    max_gap = 6.50-.60-FLOOR-2*TUBE
+    max_gap = round(6.50-.60-FLOOR-2*TUBE, 6)
     # Compare circular probes at a flat rim, and an overhanging edge.
     # Floor tangency puts the ball centre at F+r. Even perfect lateral
     # reach needs the rim to be at least that high to push it outward.
@@ -60,7 +61,7 @@ def screen():
     # Narrow cap over a sloped or unhooked patch, with no second contact.
     # For pure friction take the pressure into the phone from the probe.
     # A second contact must react it when the article is free.
-    return dict(rocker=[rocker(t,g) for g in (.20,max_gap) for t in (RADIUS,4.,1.,.50,.20)],
+    return dict(rocker=[dict(**rocker(t,g), press=sweep(t,g)) for g in (.20,max_gap) for t in (RADIUS,4.,1.,.50,.20)],
                 strap=[strap(d/2) for d in (12.,13.5,15.,18.,23.)],
                 toggle=[toggle(h) for h in (1.,4.,12.,18.,23.)],
                 smooth=tip,

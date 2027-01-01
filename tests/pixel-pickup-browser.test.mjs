@@ -108,6 +108,17 @@ test('Pickup study at mobile width',{skip},async t=>{
         if(at===+(page==='full'))assert.ok((await tab.innerText('#numbers')).includes(expected))
       }
     }
+    await tab.tap('a[href="#bench"]')
+    assert.match(await tab.textContent('#answer'),/15.90 mm rise/)
+    assert.match(await tab.textContent('#principle'),/arm vanishes/)
+    await tab.selectOption('#tailYaw','0')
+    await tab.selectOption('#plunge','3')
+    assert.match(await tab.textContent('#answer'),/23.15 mm rise/)
+    await tab.selectOption('#tailYaw','3')
+    assert.match(await tab.textContent('#principle'),/no opening leverage/)
+    await tab.selectOption('#tailYaw','1')
+    await tab.selectOption('#plunge','4')
+    assert.match(await tab.textContent('#principle'),/22.9[0-9] N per gram/)
     for(const family of ['rocker','strap','toggle']){
       await tab.selectOption('#mechanisms',family)
       const first=await tab.textContent('#answer')
@@ -187,6 +198,21 @@ test('Pickup study at mobile width',{skip},async t=>{
     t.after(()=>reader.close())
     await openReview(reader,saved)
     await reader.locator('#preview canvas').waitFor()
+  })
+
+  await t.test('local blank sheet keeps observation separate from controlled setup',async t=>{
+    const tab=await visit(t,'#test')
+    const [file]=await Promise.all([tab.waitForEvent('download'),tab.tap('#sheet')])
+    assert.equal(file.suggestedFilename(),'pixel-pickup-blank.csv')
+    const [head,...rows]=readFileSync(await file.path(),'utf8').trimEnd().split(/\r?\n/).map(line=>line.split(','))
+    assert.equal(rows.length,18)
+    for(const row of rows){
+      assert.equal(row.length,head.length)
+      assert.ok(row.slice(4).every(cell=>cell===''))
+    }
+    assert.ok(rows.slice(0,6).every(row=>row[0]==='natural'&&row[3]===''))
+    assert.deepEqual(new Set(rows.slice(6).map(row=>row[2]+row[3])),
+      new Set(['left','right','straight'].flatMap(s=>[0,90,180,270].map(yaw=>s+yaw))))
   })
 
   await t.test('captioned MP4 of the loss of contact',async t=>{

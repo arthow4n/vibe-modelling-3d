@@ -223,7 +223,7 @@ export function fixture(data){
       const y=flat?(state.base??0)+(state.y??0):test.centre_y
       const skew=flat&&length?(state.skew??0):0
       const angle=flat?0:rad*test.states[at].tilt_deg
-      const lift=flat&&state.above?20:0
+      const lift=flat&&state.above?48:0
       const crest=flat?0:test.crest
       const top=s.top_mm
       const tool=length?block([width/2,length/2,4.5],[0,0,4.5]):
@@ -238,7 +238,10 @@ export function fixture(data){
       if(flat){
         const [i,j,k]=gauge([0,0,9])
         pins.push({point:[j,-i,k],text:length?width+' × '+length+' mm':'Ø'+width+' mm',color:'#624d86'})
-        if(!detail)pins.push({point:[g.centre,0,5.5],text:lift?'Folded hoop':'Hoop below',color:'#874707'})
+        if(!detail){
+          const [i,j,k]=ring([0,-2*g.radius,g.tube])
+          pins.push({point:[j,-i,k],text:'Folded hoop',color:'#874707'})
+        }
       }
       if(!flat){
         const {load_y:load}=test.states[at]
