@@ -55,6 +55,11 @@ def test_separated_boxes_must_also_be_inside_and_clear_of_the_whole_boundary():
     for shift in (1, 1.1, 12):
         with pytest.raises(ValueError, match='strictly inside'):
             enclose_panels(stock.translate((shift, 0, 0)), GRID)
+    # Neither a sub-tolerance gap nor an oversized box around the stock is safe.
+    for p in (replace(GRID, centre=(0, 0, .8-1e-7)),
+              replace(GRID, width=14, height=12, thickness=4)):
+        with pytest.raises(ValueError, match='strictly inside'):
+            enclose_panels(stock, p)
     # Centre and all eight corners stay inside. A port cuts into one face.
     pierced, = stock.cut(cq.Solid.makeCylinder(.3, 5, (2, 1, -2))).Solids()
     with pytest.raises(ValueError, match='strictly inside'):
@@ -71,6 +76,17 @@ def test_separated_boxes_must_also_be_inside_and_clear_of_the_whole_boundary():
     nested = replace(GRID, width=9, height=7, thickness=.2)
     with pytest.raises(ValueError, match='separated'):
         enclose_panels(stock, GRID, nested)
+
+
+def test_open_channel_uses_a_regular_cut():
+    stock = cq.Workplane().box(12, 10, 2).val()
+    panel = replace(GRID, centre=(0, 0, .9))
+    with pytest.raises(ValueError, match='strictly inside'):
+        enclose_panels(stock, panel)
+    opened, = stock.cut(panel.cutter()).Solids()
+    assert opened.isValid() and len(opened.Shells()) == 1
+    assert opened.Volume() == pytest.approx(240 - .3*(80 - 6*.8**2))
+    assert opened.isInside((0, 2, .9)) and not opened.isInside((1, 0, .9))
 
 
 def test_edit_and_failed_panel_do_not_publish_stale_step_or_mesh(tmp_path):
