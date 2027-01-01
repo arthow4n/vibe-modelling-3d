@@ -2,7 +2,22 @@ name: Check print claims
 on:
   push:
     branches: ['codex/**']
-    paths: ['product_verification/**', 'tests/test_product_verification*.py', 'tests/pages.test.mjs', 'tests/pixel-arc.test.mjs', 'model/**', 'docs/**', 'README.md', 'uv.lock', 'pyproject.toml', '.github/workflows/**']
+    paths:
+      - product_verification/**
+      - tests/test_product_verification*.py
+      - execution/**
+      - execute.py
+      - evaluate_model.py
+      - tests/test_execution*.py
+      - tests/test_evaluate_model.py
+      - tests/pages.test.mjs
+      - tests/pixel-arc.test.mjs
+      - model/**
+      - docs/**
+      - README.md
+      - uv.lock
+      - pyproject.toml
+      - .github/workflows/**
 
 permissions:
   contents: read
@@ -18,13 +33,14 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin master
           git diff --word-diff=plain FETCH_HEAD HEAD -- 'model/*/notes/verification_sources.json' 'model/*/verification.py' model/pixel_three/access.mjs docs/objects/three-seating.mjs
-      - name: Check reporting, acceptance, entry points and Arc
+      - name: Check reporting, acceptance, entry points, Arc and CAD reuse
         run: |
           python3 -m venv "$RUNNER_TEMP/tools"
           "$RUNNER_TEMP/tools/bin/pip" install uv==0.13.16
           export PATH="$RUNNER_TEMP/tools/bin:$PATH"
           uv run --locked pytest -q tests/test_product_verification{,_cli,_entrypoints,_acceptance,_pixel}.py
           node model/pixel_three/access.mjs glide
+          uv run --locked pytest -q tests/test_evaluate_model.py tests/test_execution*.py
       - name: Exercise the catalog and build the Pages copy without deploying
         run: |
           node --test tests/pages.test.mjs tests/pixel-arc.test.mjs
