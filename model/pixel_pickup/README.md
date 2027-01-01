@@ -1,8 +1,15 @@
-# Pixel pickup · Can one pull open the ring and carry the phone?
+<a id="pixel-pickup--can-one-pull-open-the-ring-and-carry-the-phone"></a>
 
-**CQ-016 · Diagnostic study · DENY print and product.** Skip printing. A rounded probe can briefly carry a 300 g block from a favourable start. It leaves the flat ring shut, opens a reversed ring without lifting the block and drops another after leaving the guides. A separate solid fill supports a whole bank on an ideal plane but still allows rocking. No new case is proposed.
+# Pixel pickup · Archived fixture study
 
-[Play all](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#lever&at=0&play=use) · [Inspect step · first loss](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#slip) · [Try other mechanisms](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#bench) · [Try a full bank](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#bank&base=-15&above=1&at=90) · [Next physical test](notes/bench.md)
+**CQ-016 correction · Dynamic traces INVALID for human pocket pickup. DENY print and product.** These traces cannot predict whether a person can catch, lift or return the phone. Keep the study for instrument readings and separate accessory checks only.
+
+- **[Flat start](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#flat&at=67) at 0.6612 s.** From the tip the stem extends 13 mm toward the camera and 21 mm away from the back. That puts the implied hand toward the pocket bottom. The wrist should remain at the USB end as the finger reaches down. The unfilled 300 g fixture has no connected hand or cloth boundary.
+- **[Raised land](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#shift).** Only 0.90 mm separates the folded rim from the surrounding wall. The rim sits 1 mm below the surface. The land [blocks the recorded flat path](notes/fill.md) with 0.30 mm of overlap. **Human grasp access from USB is unverified.** The central opening alone establishes no entry route. The separate 65 × 100 mm bank and offset disc checks still show rocking on uneven support.
+
+**[Observed handling and limits](notes/handling.md)** · Stop before modelling. The available footage leaves the first blind catch and transfer to the same finger unseen.
+
+[Play all](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#lever&at=0&play=use) · [Inspect step · first loss](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#slip) · [Try other mechanisms](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#bench) · [Try a full bank](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#bank&base=-15&above=1&at=90) · [Archived protocol](notes/bench.md)
 
 | From flat | After guide exit | Separate flat fill |
 | --- | --- | --- |
@@ -14,7 +21,9 @@ The camera goes down into the pocket. The middle finger reaches down from the US
 
 The [owner's working grip](../pixel_grip/feedback.md) is evidence that this action is possible. Its local geometry and the actual initiating force are unknown. [CQ-015](../pixel_harbour/notes/contact.md) found seven skin contacts, all driving towards closed. Its 77 clear poses started open. It correctly rejected 20 displaced poses. [Two Syncwire sequences](../pixel_harbour/notes/observations.md) show supported opening and suspension of an already raised grip separately. **CQ-015 remains inconclusive.** No hand pose, drive or force from those comparisons enters this experiment.
 
-## Follow the contact
+<a id="follow-the-contact"></a>
+
+## Archived instrument readings
 
 Only the blue probe is driven in the dynamic trials. The block, swivel and hoop respond to gravity and the forces at each contact. The rigid guides can supply a reaction until the last corner clears. They leave the middle exposed and differ from a cloth pocket. Use the slider, event buttons or graph to inspect the recorded poses. Turn the scene or switch to the close view. Mark a point or draw a numbered note and use **Copy for chat**.
 
@@ -64,7 +73,7 @@ The [family requirements](../pixel_arc/notes/verification_sources.json), [detail
 
 [Run the study](study.py) · [First contact](contact.py) · [Free article](rig.py) · [Load record](motion.py) · [Rocker](rocker.py) · [Section comparisons](screens.py) · [Accessory solids](support.py) · [Interactive review source](../../docs/objects/pixel-pickup.mjs)
 
-**Next test.** On an inert weighed block with a working example, record the first edge motion separately from loss of support at exit. Keep ordinary blind starts separate from a visible repeat and a pre-engaged load check. No full video is required. [Blank trial sheet](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#test) · [Protocol](notes/bench.md)
+**Archived test protocol.** On an inert weighed block with a working example, record the first edge motion separately from loss of support at exit. Keep ordinary blind starts separate from a visible repeat and a pre-engaged load check. No full video is required. [Blank trial sheet](https://arthow4n.github.io/vibe-modelling-3d/reviews/pixel-pickup.html#test) · [Protocol](notes/bench.md)
 
 ## Credits
 

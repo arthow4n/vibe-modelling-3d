@@ -121,7 +121,7 @@ function walkthrough(trials){
   const reversal=(id,title,seconds,first,last)=>action(id,title,{page:id},1,[
     [1,seconds,first,{at:0}],[1,seconds,last,{at:1}]
   ],'detail')
-  return {name:'Pixel · Pickup fixture',notice:'DENY · Mechanical test only · No print',
+  return {name:'Pixel · Pickup fixture',notice:'DENY · Traces INVALID for human pocket pickup',
     steps:[
       step('lever','Check the opening sign',[
         [47,3,'Only the blue probe is driven. It starts beneath an already raised rim. The red bands mark the hinge.',true],
@@ -134,7 +134,7 @@ function walkthrough(trials){
         [125,2.6,'Move the probe 35 mm sideways. The unrestrained block falls. The probe carries zero load.']
       ]),
       step('flat','Start flat',[
-        [661.2,4,'Camera down in open guides. A blue probe approaches from USB, dips into the hole and curls back.'],
+        [661.2,4,'At 0.6612 s the probe stem points toward the camera. A hand would reach from the USB end.'],
         [800,3.4,'At touch the ring feels a closing moment. It stays shut. Watch the block remain on its stop.',true],
         [1600,2.6,'Withdrawing the probe leaves the block behind. The flat start fails.']
       ]),
@@ -181,7 +181,7 @@ function walkthrough(trials){
       ]),
       action('bank','Try the solid fill',{page:'bank',size:1,base:-15,above:1},0,[
         [180,3,'Separate coupon. Turn the folded hoop under a full 65 × 100 mm bank shifted 15 mm toward USB.'],
-        [180,3,'The flat bank seats on the stationary fill. This fill alone exceeds the material allowance.',{above:0}]
+        [180,3,'The bank seats on this ideal plane. The fill exceeds the material allowance and blocks the recorded path.',{above:0}]
       ]),
       reversal('disc','Check a small face',2.8,
         'A 40 mm disc on a 0.20 mm ridge tips by 0.573°, even with support under both halves.',
@@ -190,7 +190,7 @@ function walkthrough(trials){
         'New back with 0.20 mm of height variation. Load the bank toward USB. Its face rises 0.351 mm.',
         'Press toward the camera. The bank rises 0.690 mm across its face. The limit is 0.65 mm.'),
       reversal('shift','Move to the small disc',3.4,
-        'The hole shortens support under a shifted 40 mm disc. A USB load tips it by 0.955°.',
+        'The shifted 40 mm disc tips 0.955° under a USB load. The recessed rim leaves grasp access unverified.',
         'Reverse the load. The disc tips the other way. Both slopes exceed 0.5°. Skip printing.')
     ]}
 }

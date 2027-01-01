@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; media-src blob:; img-src 'self' data:">
 <link rel="icon" href="../workshop.svg">
-<title>Pixel pickup · Where the pull fails</title>
-<meta name="description" content="Follow the forces on a free 300 g block, reverse the hinge and test full power banks on flat and uneven supports. Rejected mechanical study.">
+<title>Pixel pickup · Archived fixture study</title>
+<meta name="description" content="Dynamic traces INVALID for human pocket pickup. The raised land blocks the recorded path. Grasp access remains unverified.">
 <link rel="stylesheet" href="../objects/product.css">
 <link rel="stylesheet" href="../objects/use.css">
 <script type="module" src="../objects/pixel-pickup-ui.mjs"></script>
@@ -17,6 +17,7 @@ header{padding-block:14px}
 .product{margin-block:24px;column-gap:clamp(20px,3.8vw,60px)}
 h1{font-size:clamp(2rem,3.9vw,3.6rem);margin-block:6px 11px}
 .intro p{font-size:1rem}
+#scope{display:block;color:var(--warm);font-size:.9rem;margin-bottom:6px}
 #useTools{margin:12px 0}
 #useTools>a,#useTools>button{padding-inline:11px}
 .scene{height:clamp(395px,67svh,690px)}
@@ -102,10 +103,11 @@ select{max-width:100%;font:inherit;color:var(--ink);border:1px solid #adbfba;bac
 <section class="product" aria-label="Inspect the pickup and support experiments">
   <div class="intro">
     <small>Pixel 11 Pro XL · Mechanical study</small>
-    <h1>Where the pull fails</h1>
-    <p id="intro">Only the blue probe is driven. The block, swivel and hoop respond to contact and gravity. No human pickup has been verified.</p>
+    <h1>Archived fixture study</h1>
+    <p id="intro">The probe stem points toward the camera. The wrist belongs at the USB end. The raised land blocks the recorded path. Grasp access remains unverified.</p>
   </div>
   <div class="stage">
+    <strong id="scope">Dynamic traces INVALID for human pocket pickup</strong>
     <div class="scene">
       <canvas hidden tabindex="0" aria-label="Turn the fixture with the arrow keys or by dragging."></canvas>
       <img id="poster" alt="A rounded probe at the folded hoop on the test block" src="../images/pickup/flat.webp">
@@ -191,7 +193,7 @@ select{max-width:100%;font:inherit;color:var(--ink);border:1px solid #adbfba;bac
 </section>
 <section id="bench">
   <div>
-    <small>Before choosing a mechanism</small>
+    <small>Archived fixture · Traces INVALID for human pocket pickup</small>
     <h2>Which surface takes the first push?</h2>
     <p>A flush rocker can lift its opposite edge. Try moving its tail from 0° to 10°, then 15° under the same blue probe. Compare a strap and a crossed linkage. Each needs a way to take the load after the first push ends.</p>
     <div class="guide-links">
@@ -220,7 +222,7 @@ select{max-width:100%;font:inherit;color:var(--ink);border:1px solid #adbfba;bac
   </div>
 </section>
 <section id="test">
-  <small>Next physical test · No new print</small>
+  <small>Archived protocol · No new print</small>
   <h2>Locate the first catch on a working grip</h2>
   <p>Use a padded catch area and an inert, weighed block with a working reference grip. Keep a real phone clear. A complete video is optional. Record every miss as well as every lift.</p>
   <div class="guide-links">
@@ -233,6 +235,7 @@ select{max-width:100%;font:inherit;color:var(--ink);border:1px solid #adbfba;bac
     <div><h3>3 · Reverse the pressure</h3><p>With the grip folded, put the entire bank at centre and toward USB. Check a small face too. Alternate loads while measuring opposite edge heights. Record any rocking, gap or need to align the grip.</p></div>
   </div>
   <div class="guide-links">
+    <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_pickup/notes/handling.md">Observed handling and limits</a>
     <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_pickup/notes/bench.md">Protocol and recording sheet</a>
     <a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/pixel_pickup">Decision and sources</a>
     <a href="pixel-harbour.html#examples">Earlier hand comparison</a>

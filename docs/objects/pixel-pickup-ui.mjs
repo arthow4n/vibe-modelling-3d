@@ -72,7 +72,7 @@ const findings={
   flat:'The first moment closes the ring. Even at peak lift the block moves less than 0.001 mm. The stop takes its weight.',
   slight:'The first instant looks promising. Over 15 ms the moment reverses and the hoop closes by 0.14°. The block stays put.',
   carry:'A temporary catch at 10°. The hoop swings through 27.6° in the last 0.4 s. The probe also touches the back after leaving the guides.',
-  reverse:'The hinge faces USB. The hoop opens to 47.5° but the finger substitute pulls out. The stop still carries the entire block.',
+  reverse:'The hinge faces USB. The hoop opens to 47.5° but the probe pulls out. The stop still carries the entire block.',
   across:'A quarter turn redirects the pull. Ring contact breaks before the block clears the guides. The calculation stops on a 20 mm fall.',
   slip:'At 15° and friction 0.4 the first loss is at 1.799 s, after the last corner clears. Contact comes and goes until 1.918 s. The block falls.',
   catch:'Change only friction to 0.5. The block stays on the probe for this short run. Neither friction value is measured on the working grip.',
@@ -289,9 +289,9 @@ function paint(params,keep=false){
   }
   for(const button of $('ticks').children)button.setAttribute('aria-pressed',String(+button.value===at))
   $('hint').textContent='Drag to turn · Pinch to zoom'
-  $('intro').textContent=sample?'Only the blue probe is driven. The block, swivel and hoop respond to contact and gravity. No human pickup has been verified.':
-    map?'Change the approach or swivel. Does the first contact open the hoop? This test stops at touch.':
-    'A separate solid fill leaves the grip attached. Compare a perfectly flat surface with a rise of just one print layer.'
+  $('intro').textContent=sample?'The probe stem points toward the camera at the flat start. The wrist belongs at the USB end. Forces apply only to the unfilled fixture.':
+    map?'This map stops at the first probe contact. It cannot establish finger access or load transfer.':
+    'Separate accessory test. The raised land blocks the recorded path. The rim sits 1 mm below it with 0.90 mm side clearance. Grasp access from USB remains unverified.'
   if(sample||map)legend([['Probe','#4788be'],['Hoop','#e39630'],['Hinge marks','#773944'],
     ...(sample&&sample.trial.control==='draw'?[['Guides','#a6b8b2']]:[])])
   else legend([['Test surface','#6a9c92'],['Gauge','#967bb4'],['Hoop','#e39630'],...(bank?[]:[['Load',red]])])
