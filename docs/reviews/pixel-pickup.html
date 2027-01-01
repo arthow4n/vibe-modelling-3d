@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; media-src blob:; img-src 'self' data:">
+<link rel="icon" href="../workshop.svg">
+<title>Pixel pickup · Where the pull fails</title>
+<meta name="description" content="Follow the forces on a free 300 g block, reverse the hinge and test full power banks on flat and uneven supports. Rejected mechanical study.">
+<link rel="stylesheet" href="../objects/product.css">
+<link rel="stylesheet" href="../objects/use.css">
+<script type="module" src="../objects/pixel-pickup-ui.mjs"></script>
+<style>
+:root{--accent:#11635f;--ink:#172f39;--sub:#415861;--panel:#edf1ed;--warm:#a13542;--paper:#fbfcf9}
+header{padding-block:14px}
+.status{background:#ffeadf;color:#90382b}
+.product{margin-block:24px;column-gap:clamp(20px,3.8vw,60px)}
+h1{font-size:clamp(2rem,3.9vw,3.6rem);margin-block:6px 11px}
+.intro p{font-size:1rem}
+#useTools{margin:12px 0}
+#useTools>a,#useTools>button{padding-inline:11px}
+.scene{height:clamp(395px,67svh,690px)}
+#labels{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#useScreen #labels,.scene:has(#pin:not([hidden])) #labels,canvas.marking~#labels{display:none}
+#labels text{font:650 12px system-ui,sans-serif}
+#legend button{min-height:32px;font-size:.8rem;padding:4px 9px;margin-left:auto}
+#legend button[aria-pressed=true]{color:var(--accent);border-color:#b9ccc7;background:#f0f7f4}
+.guide nav,#ticks,.actions,.swatches,.choose{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.guide nav{margin:12px 0}
+.guide nav a,#ticks button{padding:7px 9px;min-height:37px;flex:auto}
+.guide nav a{font-size:.84rem}
+#controls:not([hidden]){margin-top:8px}
+select{max-width:100%;font:inherit;color:var(--ink);border:1px solid #adbfba;background:white;border-radius:8px;padding:8px}
+#trial{width:100%;font-size:.98rem;font-weight:625;margin:2px 0 11px}
+.choose{margin:0 0 11px;align-items:end}
+.choose label,.controls label{font-size:.85rem;color:var(--sub);display:block;flex:auto}
+.choose select,.controls select{display:block;width:100%;margin-top:3px;min-height:38px}
+#ticks{gap:4px}
+#ticks button{font-size:.83rem;padding-inline:5px}
+.actions{margin:9px 0}
+.actions button{font-size:.84rem;min-height:38px;padding-block:6px}
+#cue{font-size:.95rem;line-height:1.42;min-height:3em;margin:12px 0 9px}
+#panel{border:1px solid var(--line);border-radius:15px;padding:12px 14px;background:white}
+#numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#numbers div{font-size:.77rem;line-height:1.4;color:var(--sub)}
+#numbers strong,#answer{color:var(--accent);font-size:clamp(1rem,1.35vw,1.24rem);font-weight:690;display:block;font-variant-numeric:tabular-nums}
+#numbers .bad{color:var(--warm)}
+#diagram,#mechanism{width:100%;display:block}
+#diagram{margin-top:5px}
+#chartReading,#limits{font-size:.84rem;line-height:1.45;color:var(--sub);margin-top:8px}
+#diagram text,#mechanism text{fill:var(--sub);font-family:system-ui,sans-serif}
+.swatches{font-size:.83rem;gap:6px 14px;line-height:1.4;color:var(--sub);margin-top:6px}
+.swatches i{width:.82em;height:.82em;border-radius:50%;display:inline-block;margin-right:5px}
+#bench,#test{margin:42px 0;border-top:1px solid var(--line);padding-top:30px}
+#bench{display:grid;grid-template-columns:1fr 1fr;gap:20px 46px;align-items:center}
+#bench p,#test p{max-width:73ch}
+#bench .controls{background:var(--panel);border-radius:16px;padding:18px}
+#answer{margin:8px 0}
+#bench .choose{margin-bottom:3px}
+#bench select{font-size:.93rem}
+#principle{min-height:4.7em;font-size:.95rem}
+#test .columns{margin-block:20px}
+#test .columns p{font-size:.95rem;line-height:1.55}
+.guide-links{margin-top:15px}
+@media(max-width:850px){
+  .guide nav{margin-block:0 9px}
+  .guide nav a{min-height:38px}
+  .scene{height:clamp(295px,39svh,435px)}
+  .status{font-size:.73rem}
+  #useTools{margin:0 0 9px}
+  #bench{grid-template-columns:1fr}
+  #bench,#test{margin:22px auto;max-width:620px}
+  #legend{margin-bottom:8px}
+}
+@media(max-width:520px),(min-width:851px) and (max-width:1130px){
+  #useTools>a,#useTools>button{font-size:.81rem;padding-inline:7px}
+  #panel{padding:11px}
+  .guide nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .guide nav a{padding:6px 2px;font-size:.8rem}
+  #numbers strong{font-size:1rem}
+  #numbers div{font-size:.75rem}
+  #test .columns{grid-template-columns:1fr}
+}
+@media(max-width:400px){
+  header{font-size:.81rem;gap:5px;padding-block:10px}
+  header a{white-space:nowrap}
+  .status{font-size:.68rem;letter-spacing:0;padding:4px 6px;text-align:center;text-wrap:balance}
+  .choose select{padding-inline:6px}
+  #numbers strong{font-size:.9rem}
+  .swatches{font-size:.77rem}
+}
+</style>
+</head>
+<body data-model="pixel-pickup">
+<header>
+  <a href="../#pixel_pickup">← Workshop</a>
+  <span class="status">DENY · Do not print</span>
+  <a href="#test">Bench test</a>
+</header>
+<main>
+<section class="product" aria-label="Inspect the pickup and support experiments">
+  <div class="intro">
+    <small>Pixel 11 Pro XL · Mechanical study</small>
+    <h1>Where the pull fails</h1>
+    <p id="intro">Only the blue probe is driven. The block, swivel and hoop respond to contact and gravity. No human pickup has been verified.</p>
+  </div>
+  <div class="stage">
+    <div class="scene">
+      <canvas hidden tabindex="0" aria-label="Turn the fixture with the arrow keys or by dragging."></canvas>
+      <img id="poster" alt="A rounded probe at the folded hoop on the test block" src="../images/pickup/flat.webp">
+      <svg id="labels" aria-hidden="true"></svg>
+      <div id="pin" hidden></div>
+      <div class="tools" id="tools" hidden>
+        <button id="minus" aria-label="Zoom out">−</button>
+        <button id="plus" aria-label="Zoom in">+</button>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+    <div class="under">
+      <span id="hint">Loading measured poses…</span>
+      <button id="share" hidden>Copy for chat</button>
+    </div>
+    <p id="message" role="status"></p>
+    <input hidden id="manual" readonly aria-label="View link for chat">
+    <div id="legend" class="swatches"><div id="keys" class="swatches"></div><button id="annotate" aria-pressed="true">Labels</button></div>
+  </div>
+  <div class="guide">
+    <div id="useTools">
+      <a href="#slip">Inspect loss</a>
+    </div>
+    <nav aria-label="Key experiments" hidden>
+      <a href="#flat">Flat start</a><a href="#slip">Lost load</a><a href="#map">All angles</a>
+      <a href="#bank">Flat fill</a><a href="#full">Bank tilt</a><a href="#shift">Disc tilt</a>
+    </nav>
+    <div id="controls" hidden>
+      <select id="trial" aria-label="Choose a test">
+        <optgroup label="Open guides · camera down">
+          <option value="flat">0° · Stays shut</option>
+          <option value="slight">5° · First push reverses</option>
+          <option value="carry">10° · Temporary suspension</option>
+          <option value="reverse">15° · Reversed hinge, no lift</option>
+          <option value="across">15° · Quarter turn, falls early</option>
+          <option value="slip">15° · Friction 0.4, slips</option>
+          <option value="catch">15° · Friction 0.5, stays up briefly</option>
+          <option value="diagonal">15° · Diagonal, contact breaks</option>
+          <option value="return">10° · Draw and return</option>
+        </optgroup>
+        <optgroup label="Instrument checks">
+          <option value="lever">Push under a raised rim</option>
+          <option value="hang">Already hanging</option>
+          <option value="miss">Probe moved clear</option>
+          <option value="map">First touch around the swivel</option>
+        </optgroup>
+        <optgroup label="Separate solid fill">
+          <option value="bank">Flat surface · entire gauge</option>
+          <option value="full">65 × 100 mm · near the camera window</option>
+          <option value="disc">Ø40 mm · on a common ridge</option>
+          <option value="shift">Ø40 mm · over the grip opening</option>
+        </optgroup>
+      </select>
+      <div id="paths" class="choose" hidden>
+        <label>Approach<select id="route"><option value="inside">Inside curl</option><option value="outside">Outer sweep</option></select></label>
+        <label>Initial tilt<select id="tilt"><option value="0">0°</option><option value="5">5°</option><option value="10">10°</option><option value="15">15°</option></select></label>
+        <label>Diagonal<select id="diagonal"><option value="0">Straight</option><option value="-15">−15°</option><option value="15">+15°</option></select></label>
+      </div>
+      <div id="faces" class="choose" hidden>
+        <label>Full face, mm<select id="size"></select></label>
+        <label>Centre<select id="base"><option value="0">Body</option><option value="-15">15 mm to USB</option></select></label>
+        <label>X, mm<select id="x"></select></label>
+        <label>Y, mm<select id="y"></select></label>
+        <label>Skew<select id="skew"></select></label>
+      </div>
+      <label for="move"><span id="action">Trace time</span><output id="position" for="move"></output></label>
+      <input type="range" id="move" min="0" max="1" step="1" value="0">
+      <div id="ticks"></div>
+      <div class="actions">
+        <button id="detail" aria-pressed="false">Close view</button>
+        <button id="above" aria-pressed="false" hidden>Raise gauge</button>
+        <a href="#bench">Other mechanisms</a>
+      </div>
+      <p id="cue"></p>
+      <div id="panel">
+        <div id="numbers"></div>
+        <svg id="diagram" viewBox="0 0 386 125" role="img"></svg>
+        <p id="chartReading"></p>
+      </div>
+      <p id="limits"></p>
+    </div>
+  </div>
+</section>
+<section id="bench">
+  <div>
+    <small>Before choosing a mechanism</small>
+    <h2>Which surface takes the first push?</h2>
+    <p>A flush rocker can lift its opposite edge. A strap has to grow around the finger. A crossed linkage trades travel for force. Each needs a way to take the load after the first push ends.</p>
+    <div class="guide-links">
+      <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_pickup/notes/sources.md">Products and demonstrations</a>
+      <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_pickup/notes/mechanics.md">Calculations and limits</a>
+    </div>
+  </div>
+  <div class="controls">
+    <label>Compare the load paths<select id="mechanisms">
+      <option value="rocker">Press the short end of a rocker</option>
+      <option value="strap">Draw a strip around the probe</option>
+      <option value="toggle">Shorten a crossed linkage</option>
+    </select></label>
+    <div class="choose">
+      <label><span id="which">Tail length</span><select id="parameter"></select></label>
+      <label id="room">Under the rim<select id="gap"><option value="0">0.20 mm</option><option value="1">0.60 mm</option></select></label>
+    </div>
+    <svg id="mechanism" viewBox="0 0 360 170" role="img"></svg>
+    <output id="answer"></output>
+    <p id="principle"></p>
+  </div>
+</section>
+<section id="test">
+  <small>Next physical test · No new print</small>
+  <h2>Locate the first catch on a working grip</h2>
+  <p>Use a padded catch area and an inert, weighed block with a working reference grip. Keep a real phone clear. A complete video is optional. Record every miss as well as every lift.</p>
+  <div class="columns">
+    <div><h3>1 · Mark a hidden start</h3><p>Have an observer randomise the swivel, record the resting angle and put the block camera down. Leave the grip alone. Try the usual blind middle-finger draw, straight and diagonally.</p></div>
+    <div><h3>2 · Separate the reactions</h3><p>In a separate visible bench repeat, check which edge moves first. Measure lift-off from a support and the force after the last corner clears. A pre-hooked pull checks the load reading. A clear probe must give zero.</p></div>
+    <div><h3>3 · Reverse the pressure</h3><p>With the grip folded, put the entire bank at centre and toward USB. Check a small face too. Alternate loads while measuring opposite edge heights. Record any rocking, gap or need to align the grip.</p></div>
+  </div>
+  <div class="guide-links">
+    <a href="https://github.com/arthow4n/vibe-modelling-3d/blob/master/model/pixel_pickup/notes/bench.md">Protocol and recording sheet</a>
+    <a href="https://github.com/arthow4n/vibe-modelling-3d/tree/master/model/pixel_pickup">Decision and sources</a>
+    <a href="pixel-harbour.html#examples">Earlier hand comparison</a>
+  </div>
+</section>
+</main>
+<footer><span>Rejected fixture study · No fitted case or printable parts</span><a href="../#pixel_pickup">Workshop</a></footer>
+</body>
+</html>
