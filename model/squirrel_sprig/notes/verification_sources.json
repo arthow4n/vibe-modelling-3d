@@ -322,7 +322,7 @@
     {
       "variant": "sprig",
       "model": "squirrel_sprig",
-      "tested_sha256": "0b11f6482d13c9038ec4a9e77a8b05cef1a2ff80f4b4b2bd9913be14df21f0f1",
+      "tested_sha256": "ca5779668a230817a23a5ee07859d596f7c74a7c46794cf597116a23e88e1442",
       "inputs": [
         ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/generic-petg-qidi-q2c-0.4.json",
         ".codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg/qidi-q2c-0.20-standard-adaptive-cubic-7.json",

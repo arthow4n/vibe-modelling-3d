@@ -96,11 +96,12 @@ in all three modes.
 
 ### Check which entry supplied the mesh
 
-The five layouts above have different meshes. In the evaluator at
-`193c745c` they share a [geometry key](../execution/identity.py)
-unless their declared inputs distinguish them. Keep ordinary construction
-fresh. A matching source hash alone cannot clear a suspect export.
+The [coordinator](../execution/coordinator.py) now distinguishes the
+selected script from the [set of inputs](../execution/identity.py) it can
+read. On these five layouts, expect five different `reuse.identity`
+values per run. A matching source hash alone cannot clear an older export.
 
+At `193c745c` and again at `41dbedb6`, all five entries shared a key.
 With bare `--reuse`, the four entries after Cove trial received its
 STEP and STL. Reversing the order gave all four the spacer instead.
 Every invocation succeeded and reported the requested source hash.
@@ -108,7 +109,18 @@ All ten default and ten `--fresh` controls matched their recorded STL.
 Distinct [complete declarations](../execution/README.md#cad-iterations-and-incremental-outputs)
 also kept the two trials separate across four alternating pairs.
 
-To reproduce on those inputs, run this from the repository root in an
+After the fix, all ten opt-in calls and all twenty controls matched the
+recorded meshes in both orders. STEP files matched apart from the creation
+timestamp. Repeating the last entry in each order reused its own shape.
+
+We also gave each trial its own complete declaration and ran Cove then
+Rail once to populate the workers. Three subsequent warm pairs took a
+median 2.56 s before and 1.86 s after. Three `--fresh` pairs took 13.49 s
+and 12.60 s. These are one-thread CLI times including both exports, with
+other checks running. Valid hits saved time in both versions. Exclude the
+old wrong shapes from speed comparisons.
+
+To check the current evaluator, run this from the repository root in an
 idle workspace after `uv sync --locked`. The probe starts its own
 coordinator, uses only disposable copies and makes **no slices**.
 Never use its exports for printing or evidence. The last column compares
@@ -134,12 +146,12 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 print("mode entry reused key STEP STL recorded_STL match")
-for mode in ("default", "reuse", "fresh"):
-    for name in entries:
+for mode in ("default", "reuse", "repeat", "fresh"):
+    for name in entries[-1:] if mode == "repeat" else entries:
         source = scratch/f"{name}.py"
         cmd = ["./evaluate_model.py", source, "--mesh", "--threads", "1", "--summary"]
         if mode != "default":
-            cmd.append("--"+mode)
+            cmd.append("--reuse" if mode == "repeat" else "--"+mode)
         result = json.loads(subprocess.check_output(cmd, env=env))
         assert result["ok"] and digest(source) == result["source_sha256"] == digest(base/source.name)
         step, mesh = result["exports"]
@@ -149,6 +161,21 @@ for mode in ("default", "reuse", "fresh"):
               mesh["sha256"][:10], expected[name][:10], mesh["sha256"] == expected[name], flush=True)
 PY
 ```
+
+#### Why Sprig needed a new input digest
+
+[Sprig](../model/squirrel_sprig/notes/verification_sources.json) pins
+169 inputs. Only `execution/coordinator.py` changed in that set. With the
+old digest, even the failed grip check became inconclusive. Before updating
+`tested_sha256`, we repeated the [two plates and assembly](../model/squirrel_sprig/notes/print.md#repeat-the-studies)
+in disposable copies on both revisions with fresh construction and Orca runs.
+Both STL files, effective settings and the assembly review matched byte for
+byte. The two sets of STEP and G-code files differed only in creation times.
+The two-thread proof, passage, retention and grip checks reproduced the
+recorded measurements. Each passage check used its own run's G-code hashes.
+The [original evidence](../model/squirrel_sprig/notes/evidence.json) and
+all criteria remain intact. The tested grip still fails and both claims
+remain **DENY**.
 
 ## Independent variant batching
 

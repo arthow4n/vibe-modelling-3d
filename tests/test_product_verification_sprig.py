@@ -48,8 +48,9 @@ def test_conflicting_gravity_observation_denies_a_nominal_pass(evaluation):
 
 
 @pytest.mark.parametrize('path', ['model/squirrel_sprig/tail.step', 'model/squirrel_sprig/profiles/seat.json',
-                                  'docs/objects/view-link.mjs', 'docs/sketch/selection.js'])
-def test_change_to_plate_process_or_shared_viewer_invalidates_retained_evidence(path, monkeypatch):
+                                  'docs/objects/view-link.mjs', 'docs/sketch/selection.js',
+                                  'execution/coordinator.py'])
+def test_change_to_a_checked_input_invalidates_retained_evidence(path, monkeypatch):
     digest = verification.digest
     changed = verification.REPO/path
     monkeypatch.setattr(verification, 'digest', lambda p: '0'*64 if p == changed else digest(p))

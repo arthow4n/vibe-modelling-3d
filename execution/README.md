@@ -288,13 +288,19 @@ together. Recheck the hashes before using that evidence. If the deployment
 behind a launcher might have changed, use `--fresh` and verify the version
 directly. The launcher's cached version string can outlive that change.
 
-**Avoid bare `--reuse` across entry points.** Two different scripts can have
-the same set of Python files and declared dependencies. The current
-[geometry key](identity.py) hashes that set without recording which script
-ran. In a [five-entry test](../performance/README.md#check-which-entry-supplied-the-mesh),
-Rail reported the right source hash but returned Cove's mesh. Use the
-ordinary fresh construction above or `--fresh` if a declaration already
-exists. Rebuild suspect outputs and downstream evidence.
+Use `--reuse` only when construction is deterministic and all inputs are
+known. Add `--dependency PATH` for each extra input. The [coordinator](coordinator.py)
+combines the resolved entry path with the [input digest](identity.py) in
+`reuse.identity`. Two scripts can share every dependency and even have
+identical bytes. Each needs its own build. Check `reuse.geometry` for a
+construction hit and each export's `reused` and `sha256` for the actual file.
+
+**Rebuild suspect older exports.** Repeat the original output options with
+`--fresh`, for example `./evaluate_model.py model/object/object.py --mesh --fresh`.
+In a
+[five-entry test](../performance/README.md#check-which-entry-supplied-the-mesh),
+the old worker reported Rail's source hash but returned Cove's mesh.
+Repeat any downstream checks that used the wrong shape.
 
 For deterministic models, declare complete inputs once beside the source.
 
@@ -303,12 +309,9 @@ For deterministic models, declare complete inputs once beside the source.
 ```
 
 Name it `object.execution.json` for `object.py`. Paths are relative to the source.
-Use a distinct declaration file for each entry. Its resolved path and bytes
-enter the identity alongside every file in declared directories. Two entries
-can share settings. Including both declaration files in both input sets
-can erase the distinction. Subsequent ordinary calls automatically use
-compatible geometry. Check each result against `--fresh` when alternating
-scripts.
+The declaration's resolved path and bytes enter the identity alongside
+every file in declared directories. Entries can share settings. Subsequent
+ordinary calls automatically reuse compatible geometry for that entry.
 
 The evaluator trusts the declaration. List every external or non-Python input.
 An omitted file can silently leave a stale shape. Keep construction fresh for
@@ -464,8 +467,8 @@ are queued. A long active job does not consume the subsequent idle allowance.
 
 Geometry reuse requires a closed-input declaration because trusted model scripts may read arbitrary
 files, clocks or environment and write side effects. The `--reuse` flag declares
-determinism and repeated `--dependency` options add inputs. Read the
-[entry point limitation](#cad-iterations-and-incremental-outputs) before using it.
+determinism and repeated `--dependency` options add inputs. See
+[how to declare inputs](#cad-iterations-and-incremental-outputs).
 All repository Python sources (excluding virtual environments/generated caches), adjacent Python modules, declared inputs, lockfile,
 worker implementation and process environment are content-identified. Unknown
 inputs require fresh execution. Validation results carry their originating identity;

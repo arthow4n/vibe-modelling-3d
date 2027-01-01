@@ -28,7 +28,8 @@ class CADPool:
 
     def get(self,request):
         from .identity import fingerprint
-        key=fingerprint(dict(identity=request['identity'],threads=request['threads'],environment=request['environment'].get('ENGINEERING_THREADS')))
+        key = fingerprint(dict(identity=request['cad']['identity'], threads=request['threads'],
+                               environment=request['environment'].get('ENGINEERING_THREADS')))
         with self.lock:
             now=time.monotonic()
             for old,(process,connection,touched,jobs) in list(self.entries.items()):
@@ -68,9 +69,14 @@ def run_cad(request,pool,cancelled,deadline,isolated=False,progress=None):
     """Stage outputs, check final source identity, then publish with exclusive ownership."""
     import copy
     from .artifacts import destinations, validate_output_paths
-    from .identity import cad_identity
+    from .identity import cad_identity, fingerprint
     from .telemetry import child_environment
     managed=request['cad']
+    if managed['file_path'] != request['source']:
+        raise ValueError('CAD entry must match the source checked for publication')
+    # The publication guard hashes the whole input set. Siblings can share
+    # that set, even with identical source bytes and different __file__ values.
+    geometry_identity = fingerprint(dict(entry=request['source'], inputs=request['identity']))
     output_paths=[item['path'] for item in managed['exports']]
     mesh_record_path = managed.get("mesh_record")
     if mesh_record_path:
@@ -81,12 +87,13 @@ def run_cad(request,pool,cancelled,deadline,isolated=False,progress=None):
         # Names are discovered inside trusted model execution. Own this source's
         # inspection directory through the same destination-lock mechanism.
         output_paths.append(str(inspection_folder))
-    geometry_ownership = ([str(data_root()/'geometry-ownership'/request['identity'])]
+    geometry_ownership = ([str(data_root()/'geometry-ownership'/geometry_identity)]
                           if request.get('reuse') else [])
     started=time.monotonic()
     staging=ROOT/'.execution';staging.mkdir(exist_ok=True)
     with destinations(geometry_ownership,cancelled,deadline),tempfile.TemporaryDirectory(prefix='engineering-cad-',dir=staging) as directory:
-        original=copy.deepcopy(request);request=copy.deepcopy(request)
+        request = copy.deepcopy(request)
+        request['cad']['identity'] = geometry_identity
         request['environment']=child_environment(request['environment'])
         request['environment']['ENGINEERING_LEASE_THREADS']=str(request['threads'])
         remap={}

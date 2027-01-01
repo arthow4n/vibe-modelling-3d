@@ -302,6 +302,86 @@ def test_default_skips_views_and_geometry_reuse_invalidates_inputs(tmp_path):
     assert changed_data['ok'] and not changed_data['reuse']['geometry']
 
 
+@pytest.mark.parametrize("order, declaration", [
+    (("small", "large"), "bare"),
+    (("large", "small"), "bare"),
+    (("small", "large"), "dependency"),
+    (("large", "small"), "sidecar"),
+])
+def test_geometry_reuse_selects_the_entry_even_with_identical_inputs(tmp_path, order, declaration):
+    from execution.identity import digest
+
+    # These entry points have identical bytes. Only the chosen path sets the width.
+    data = tmp_path / "height"
+    options = ["--reuse"]
+    height = "5"
+    if declaration != "bare":
+        data.write_text("5")
+        height = "int(Path('height').read_text())"
+        if declaration == "dependency":
+            options += ["--dependency", str(data)]
+        else:
+            options = []
+            # Both declarations cover the same files, including one another.
+            for name in order:
+                (tmp_path / f"{name}.execution.json").write_text(json.dumps(dict(
+                    schema_version=1, deterministic=True,
+                    inputs=["height", "small.execution.json", "large.execution.json"])))
+    for name in order:
+        (tmp_path / f"{name}.py").write_text(
+            "import cadquery as cq\nfrom pathlib import Path\n"
+            "width = 3 if Path(__file__).stem == 'small' else 9\n"
+            f"result = cq.Workplane('XY').box(width, 4, {height})\n")
+
+    def build(name, flags, hit):
+        source = tmp_path / f"{name}.py"
+        cmd = [COMMAND, source, "--mesh", "--threads", "1", "--summary", *flags]
+        report = json.loads(subprocess.check_output(cmd))
+        assert report["ok"] and report["source_sha256"] == digest(source)
+        step, mesh = report["exports"]
+        assert all(e["sha256"] == digest(e["path"]) for e in (step, mesh))
+        reuse = report["reuse"]
+        assert reuse["geometry"] is hit
+        # A fresh STEP has a new creation timestamp in its header.
+        entities = Path(step["path"]).read_bytes().split(b"DATA;", 1)[1]
+        return reuse["identity"], reuse["artifact_identity"], entities, mesh["sha256"]
+
+    first = {name: build(name, options, False) for name in order}
+    assert all(a != b for a, b in zip(first["small"], first["large"], strict=True))
+    for name in order:
+        assert build(name, options, True) == first[name]
+    for name in order:
+        assert build(name, [*options, "--fresh"], False) == first[name]
+
+
+def test_cad_inputs_include_unrelated_python_and_lockfile(tmp_path, monkeypatch):
+    from execution import identity
+
+    monkeypatch.setattr(identity, "ROOT", tmp_path)
+    source = tmp_path / "model" / "part.py"
+    source.parent.mkdir()
+    source.touch()
+    other = tmp_path / "other.py"
+    lock = tmp_path / "uv.lock"
+    other.write_text("a = 1")
+    lock.write_text("version = 1")
+    original = identity.cad_identity(source)
+    other.write_text("a = 2")
+    assert identity.cad_identity(source) != original
+    other.write_text("a = 1")
+    assert identity.cad_identity(source) == original
+    lock.write_text("version = 2")
+    assert identity.cad_identity(source) != original
+
+
+def test_cad_rejects_an_entry_different_from_the_guarded_source():
+    from execution.coordinator import run_cad
+
+    request = {"source": "a.py", "cad": {"file_path": "b.py"}}
+    with pytest.raises(ValueError, match="CAD entry"):
+        run_cad(request, None, lambda: False, None)
+
+
 def test_reused_exports_are_identity_bound_and_restore_tampered_output(tmp_path):
     source=tmp_path/'piece.py';source.write_text('import cadquery as cq\nresult=cq.Workplane("XY").box(3,4,5)\n')
     first=json.loads(call(source,'--reuse','--export').stdout)
