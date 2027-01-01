@@ -548,9 +548,9 @@ result, inspections = feature_inspections(
     selected='current')
 ```
 
-- `blank()` returns a common `cq.Shape` before the first operation
-  affected by any choice. Include fillets here only when their edges and
-  radii are independent of the edit.
+- `blank()` returns a fresh `cq.Shape` before the first operation affected
+  by any choice. Include fillets here only when their edges and radii
+  are independent of the edit.
 - `finish(shape, value)` returns the complete edited shape. Keep the
   connectivity, dimensions and other part requirements in the builder.
 - `inspect(shape, value)` checks that part and returns an `Inspection` or

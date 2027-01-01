@@ -42,22 +42,157 @@ No performance study is required for ordinary modelling or documentation edits.
 
 ## Compare CAD edits
 
-[Run the two modelling studies](fixtures/features/README.md) to compare
-three lid stops or three socket allowances at a fixed scale. Each study
-changes a late feature. [Build the unchanged solid once](../cad_inspection/README.md#compare-edits-to-one-solid)
-and finish independent copies. When an edit changes the underlying skin,
-try the [surface study](fixtures/features/README.md#change-the-sculpted-outline)
-or [compare two ways to finish the face](fixtures/features/README.md#finish-curved-faces-faster).
+[Try the two modelling studies](fixtures/features/README.md). If the edit
+changes a late feature, [keep the common solid](../cad_inspection/README.md#compare-edits-to-one-solid).
+If the edit reaches all the way back to a surface, [try a smaller view or
+a different way to make the cuts](#change-the-skin-itself). Neither study
+changes a production model.
 
-On the original Sprig body, three ear lifts changed the overall height
-from 103.78455 to 108.12609 mm. With a fixed side view, the 214 untrimmed
-patches near the ears gave the same three heights to five decimal places
-as the finished solids. Median time for all three views was 17.38 s with
-those patches, 40.17 s with the whole sewn skin and 172.59 s with the
-finished solids. These were three one-thread `--fresh --compare all`
-runs per method on Linux with Python 3.14.11, CadQuery 2.8.0 and OCP 7.9.3.1.
-The patches show the outline only. The full part still needs its cuts,
-raised details, sole and socket, and all the usual checks.
+On 2027-01-01 we timed the ordinary commands from launch to exit on Linux
+with Python 3.14.11, CadQuery 2.8.0, OCP 7.9.3.1 and OrcaSlicer 2.4.2.
+Use `--threads 1 --fresh` for CAD unless noted. We varied the order
+over three rounds and report medians in the tables. Other studies
+shared a four-CPU quota. [Execution traces](WORKFLOW.md#quick-timing-handoff-without-session-files)
+distinguish worker startup from construction. We did not flush file caches.
+Agent research, decisions, rework and total labour remain unmeasured.
+
+### Change a late feature
+
+[Change the two lid stops or the socket allowance](fixtures/features/README.md#three-settings-for-one-feature).
+For the first warning, select and inspect `low` or `wide` alone in each
+entry. The local study keeps just the two pads or the socket cutter and its
+gauge. For the complete comparison select `current` and use `--inspect all`.
+Each full comparison builds each of the three parts once, including the
+selected part. The checks returned the same three images and sheet byte
+for byte.
+
+| Warm CAD host | Cove | Sprig |
+| --- | ---: | ---: |
+| First warning, one finished part | 6.15 s | 54.95 s |
+| First warning, local check only | 3.63 s | 3.73 s |
+| Three complete edits, rebuilt in sequence | 11.40 s | 156.60 s |
+| Three complete edits, one shared blank | 8.20 s | 70.67 s |
+| Three complete edits, three concurrent jobs | 7.78 s | 77.35 s |
+
+Prime the CAD host once. For the concurrent comparison give each
+setting its own entry, select and inspect only that setting and run all
+three together with one CPU each. Include a fourth command to assemble
+their SVGs in order with [`png(sheet(...))`](../cad_inspection/render.py).
+The traces confirm that construction overlapped in all six groups.
+The faster choice varied across rounds. Sharing the blank needed one
+CPU. Independent jobs can also compare edits that have no common blank.
+
+A 30 mm handle intersects the low stops by 27.878 mm³. The wider socket
+loses the angle guarantee. These warnings can stop an edit. An empty local
+section cannot clear a whole design. For each model we also exported all
+three variants together for comparison, 180 mm apart along Y. Rebuilding
+each from the original builders with the corresponding `STOP_Z` or `ROOM`
+gave the same STEP apart from its creation time and the same binary STL.
+After STEP import the [full stop check](../model/dental_duo/checks.py)
+failed at 41.6 mm and passed at 42.2 and 42.8 mm. The [guide and stem
+check](../model/squirrel_sprig/retention.py) found the expected walls and
+clearances at all three settings and rejected the wrong allowance and a
+1 mm key displacement. Only 0.20 and 0.25 mm met the 7° bound.
+
+### Change the skin itself
+
+[Three ear lifts](fixtures/features/README.md#change-the-sculpted-outline)
+put the tops at 103.78455, 106.07372 and 108.12609 mm. With a fixed side
+view, the 214 untrimmed patches near the ears gave the same heights to
+five decimal places as the finished solids. Time to `--compare all` was
+17.38 s with those patches, 40.17 s with the whole sewn skin and 172.59 s
+with the finished solids. Use the patches for the outline only. They omit
+the seat, socket, eye and ear cuts, lids and nose. After adding the
+check for malformed nets, three further warm runs gave the same board
+byte for byte. A non-finite pole below the frame and a fully lowered
+control net both stopped the preview.
+
+To [build a complete part after each edit](fixtures/features/README.md#finish-curved-faces-faster),
+put the four cutters in a compound and use CadQuery's `cut` and `fuse`
+functions. In 2.8.0 these use a different boolean builder with oriented
+bounding boxes and non-destructive mode. The comparison changes both the
+builder and the grouping. Keep cutter geometry and operation order fixed.
+
+| Ear lift | Construction, methods → functions | Whole `--mesh --review` command |
+| --- | ---: | ---: |
+| 7.5 mm | 60.73 → 27.94 s | 84.85 → 48.51 s |
+| 10.4 mm | 58.15 → 26.00 s | 83.60 → 52.93 s |
+| 13 mm | 53.17 → 28.35 s | 82.72 → 54.17 s |
+
+All nine pairs used a warm CAD host. Across the nine runs per method,
+median construction fell from 58.15 to 27.94 s and whole command time
+from 83.60 to 52.93 s. STEP export took 1.33 → 1.15 s, meshing 9.94 →
+10.80 s and review 10.70 → 8.94 s. Each matched pair was faster with
+identical STEP content outside the creation timestamp and identical STL
+and review PNG bytes.
+
+We dropped a faster sole join using `fuse(trimmed, pad, glue='full')`.
+It still passed STEP-to-mesh checks and Orca still estimated 26.99 g,
+but it changed the mesh from 466,926 to 466,852 triangles. With identical
+settings the Q2C program had 318,383 instead of 318,392 G0–G3 commands
+with X or Y coordinates. Coordinates also changed. The existing print
+evidence cannot cover that substitution.
+
+[Combine the two changes](fixtures/features/README.md#combine-the-two-changes)
+to compare socket sizes on a detailed body. In three more pairs with
+a shared blank on **both** sides, the three-section command
+took 97.37 s with methods and 58.35 s with functions. The images matched.
+Keep these times separate from the cold comparisons below.
+
+In a separate one-thread profile, the original face cuts and joins took
+31.94 s of wall time and 29.75 s of process CPU. The functions took
+16.85 s and 13.47 s respectively. Cove's 26 fillets together took 0.40 s
+of a 7.06 s build. Its 14 cuts and five joins took 4.30 s. Timing a single
+fillet would have missed where the work was going.
+
+### Include the remaining work
+
+In a separate series each sequence began with a cold CAD host.
+Startup took 3.87–13.33 s. Use the original face operations
+on both sides so that only the comparison changes. After each comparison
+run the original [Cove case](../model/dental_duo/notes/repeat.md#rebuild-the-plates)
+or [Sprig body](../model/squirrel_sprig/notes/print.md#repeat-the-studies)
+in a scratch copy with its Q2C settings. Replace `--views none` with
+`--mesh --review` and keep the centred run. Reopen the new STEP against
+that slice with [exchange](../cad_inspection/README.md#check-an-exported-bed),
+using `./execute.py --threads 1 --strategy preinitialized --preload cad`.
+Keep the limits of 0.04 mm and 0.002 relative for Cove, 0.03 mm and
+0.001 for Sprig. Run `--accept both` on the registered original inputs.
+Those decisions only cover the originals.
+
+| Rebuild each → share once | Cove | Sprig |
+| --- | ---: | ---: |
+| Three complete edits and sheet, cold | 23.27 → 16.08 s | 167.47 → 100.02 s |
+| ↳ CAD worker within that command | 10.75 → 5.51 s | 157.50 → 88.53 s |
+| Original build, STEP, mesh, review and slice | 98.82 → 103.65 s | 113.48 → 116.63 s |
+| Reopen STEP and check slice inputs | 9.54 → 11.85 s | 19.77 → 14.69 s |
+| Original print and product decisions | 64.78 → 52.87 s | 13.19 → 13.95 s |
+| **Four commands together** | **194.71 → 184.90 s** | **313.91 → 245.29 s** |
+
+Totals use the median of the four-command sums, excluding the optional
+local screen. The traces recorded 30 fresh evaluations and 24 fresh
+exports. The last three commands were unchanged and varied under load.
+One cold Cove comparison took longer even though its CAD worker finished
+sooner. Across the six runs of each model the production mesh, images,
+effective settings and decisions matched. Sprig still required slicer
+review (exit 2).
+
+All six Cove runs reproduced the recorded command checks on 335,725
+strokes, including 15,287 starts with zero misses. We also [repeated the
+seven live Sprig commands](#run-assembly-and-grip-together) on separate
+disposable copies, changing only the face booleans. From the first
+plate through retention they took 397.27 and 387.67 s on two
+threads. One pair cannot establish faster qualification. Each run used
+its own verified hashes. The two meshes, settings, 19 assembly poses,
+three bad fits, grip failure, passage and retention results matched.
+Both primary programs and the tail support probe matched across fresh runs
+except for the creation comment.
+
+Print and product decisions remain **DENY**. Cove retains 14 digital
+passes and two inconclusive results. Sprig retains eight passes, four
+inconclusive results and the failed grip. Five physical questions on
+Cove and six on Sprig remain **UNKNOWN**. These studies include no GUI
+STEP import or new prints.
 
 ## Two decisions from one full run
 

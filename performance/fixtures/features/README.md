@@ -54,6 +54,12 @@ do
 done
 ```
 
+For time to the first warning, change `selected='current'` in the scratch
+copies to `selected='low'` for Cove or `selected='wide'` for Sprig.
+Use `--inspect low` or `--inspect wide` respectively. With that choice
+the full control builds just the part under test. The screen still
+makes tools for all three choices. Restore `current` for the full sheet.
+
 ## Change the sculpted outline
 
 The ear lift changes the original control net. There is no unchanged
@@ -82,10 +88,17 @@ done
 
 [Compare the same three lifts](ears.py) from the side. Each [Bézier
 surface](https://pages.mtu.edu/~shene/COURSES/cs3621/NOTES/surface/bezier-properties.html)
-stays within the convex hull of its poles. The side view starts at 74 mm.
-The first command keeps every patch whose highest pole can reach 71 mm
-after raising the sole. It builds those exact faces without sewing.
-Keep the camera fixed. Turning a partial head exposes the missing faces.
+stays within the convex hull of its poles. The requested frame spans
+Z = 74 to 111 mm. In these three [shaded panels](../../../cad_inspection/shading.py)
+the 37 mm height fits in 430 of 458 pixels. Including the border, the
+lowest visible point is at Z = 92.5 − 229 × 37 / 430 ≈ 72.80 mm.
+The first command checks every net for non-finite values, keeps every
+patch whose highest pole can reach 71 mm after raising the sole and
+builds these faces without sewing.
+
+Use this cut only for the fixed side view. Check the visible limits again
+if the framing or renderer changes. Shading and seams can differ from
+the sewn skin. Turning a partial head exposes the missing faces.
 
 The second command sews the complete skin. Both quick views omit the seat,
 eye and ear cuts, raised details and socket. Check the third board for what
@@ -93,14 +106,35 @@ they change. The reports give the same three top heights to five decimal places
 (103.78455, 106.07372 and 108.12609 mm). Another trim could change those
 heights. Check the finished solid every time.
 
+For negative controls in the scratch `skin.py`, set a pole to NaN on
+a low patch, or lower every net by 200 mm just before `yield net`.
+Both runs must stop without publishing an outline.
+
 ## Finish curved faces faster
 
-The grooves on this body are separate tools. Compare the shape methods
-with [CadQuery's free functions](https://cadquery.readthedocs.io/en/stable/free-func.html).
-Keep the same cutters, the same operation order and the same raised details.
+Compare the shape methods with [CadQuery's free functions](https://cadquery.readthedocs.io/en/stable/free-func.html).
+Check the cutters before grouping them. Here all six pairwise intersections
+were empty and the smallest distance was 7.21 mm. Repeat that check if the
+cutters move or grow.
+
 Pass the grooves together as one compound to `cut`, then fuse the additions.
-This changes both the grouping and the boolean implementation. Results can
-depend on the surfaces and the CadQuery version.
+Keep the same tools, operation order and raised details. This changes both
+the grouping and the boolean implementation. Results can depend on the
+surfaces and the CadQuery version.
+
+In [Sprig’s face builder](../../../model/squirrel_sprig/face.py), the
+replacement for the final cut and join is small.
+
+```python
+import cadquery as cq
+from cadquery.func import cut, fuse
+
+def finish_face(body, grooves, lids, nose):
+    recessed = cut(body, cq.Compound.makeCompound(grooves))
+    return fuse(recessed, *lids, nose)
+```
+
+Run both versions in separate scratch copies.
 
 ```bash
 set -eu
@@ -132,6 +166,25 @@ creation timestamp in `FILE_NAME`. Compare mesh bytes and inspect the
 review images. Keep the original hashes for all evidence. A faster boolean
 that changes a seam, the solid count or a critical clearance needs a new
 geometric check before use.
+
+### Combine the two changes
+
+In a new model, finish the common face before branching on socket size.
+To try it here, put a copy of [sprig.py](sprig.py) next to each scratch
+`face.py`. Insert this block before `from model import squirrel_sprig`
+to verify the local builder loads before Sprig imports its siblings.
+
+```python
+from pathlib import Path
+import face
+if Path(face.__file__).resolve() != Path(__file__).resolve().with_name('face.py'):
+    raise ValueError('Wrong face source')
+```
+
+Use `--threads 1 --fresh --inspect all` on each copy. Compare the three
+images and the sheet. A run with `--mesh --review` added should export
+the current body and show the three sections. For the four outside
+views, run the body by itself.
 
 ## Qualify the selected design separately
 

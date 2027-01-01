@@ -2,6 +2,7 @@
 from functools import partial
 
 import cadquery as cq
+import numpy as np
 from cad_inspection import Camera, Frame, Inspection, Region, View
 import brush
 import face
@@ -16,8 +17,14 @@ def form(lift):
     if MODE == 'patches':
         # A polynomial Bézier patch cannot rise above its highest pole.
         # The side view starts at 74 mm. Keep another 3 mm below it.
-        faces = [cq.Face(skin.patch(net)) for net in skin.nets(lift)
-                 if net[:, :, 2].max() + brush.SOLE >= 71.]
+        faces = []
+        for net in skin.nets(lift):
+            if not np.isfinite(net).all():
+                raise ValueError('Invalid control net')
+            if net[:, :, 2].max() + brush.SOLE >= 71.:
+                faces.append(cq.Face(skin.patch(net)))
+        if not faces:
+            raise ValueError('No patches reach the study region')
         shape = cq.Compound.makeCompound(faces)
     elif MODE == 'sewn':
         shape = skin.blank(lift)
