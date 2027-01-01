@@ -17,7 +17,7 @@ const label=(x,y,t,align='start',size=12)=>'<text x="'+x+'" y="'+y+'" text-ancho
 const poly=(points,c,fill='none',w=1.6)=>'<polyline points="'+points.map(p=>p.join(',')).join(' ')+
   '" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>'
 const dashed='stroke-dasharray="4 3"'
-const angles=[['USB side',0],['Across',90],['Reverse',180],['Across',270]]
+const angles=[0,90,180,270].map(yaw=>[yaw+'°',yaw])
 let model,link,state,defaults,display
 // Project the marked physical points with the camera that actually painted
 // the canvas. Dashed leaders can refer to a point hidden behind the probe.
@@ -120,8 +120,8 @@ function mapDiagram(scene){
   const {at,route,tilt,diagonal}=state
   const {rows}=model.data.contacts.find(d=>d.tilt===tilt&&d.route===route&&d.diagonal===diagonal)
   const [normal,slide,best]=scene.reading
-  ruler([['Normal',signed(normal)+' mm',normal<=0],['Sliding',signed(slide)+' mm',slide<=0],
-    ['Cone limit',signed(best)+' mm',best<=0]])
+  ruler([['Normal',signed(normal)+' mm',normal<=1e-7],['Sliding',signed(slide)+' mm',slide<=1e-7],
+    ['Cone limit',signed(best)+' mm',best<=1e-7]])
   const x=i=>23+i*4.85,y=v=>52-v*1.35
   let graph=line(20,52,371,52,'#829999')
   for(const [i,[push]] of rows.entries()){
@@ -138,7 +138,7 @@ function mapDiagram(scene){
   $('cue').textContent='Normal pressure opens at '+count+' of 72 turns for this path. '+
     (normal>1e-7?'The selected first contact can start opening.':normal< -1e-7?'Here the first normal push closes the hoop.':'The normal passes through the hinge.')
   $('chartReading').textContent='Opening moment per newton of normal force. Green bars open, red close. Blue assumes sliding with the stroke. Gold allows any traction direction at friction 0.5.'
-  $('limits').textContent='13.5 mm ball, 0.20 mm running gap, centred aim. A stationary smooth hoop, no stem or raised fill. A favourable sign cannot establish travel, effort or continued support.'
+  $('limits').textContent='0° puts the hinge toward the camera, 180° toward USB. Centred 13.5 mm ball, 0.20 mm gap, stationary smooth hoop. No stem or raised fill. A favourable sign cannot establish travel, effort or continued support.'
 }
 
 function gaugeDiagram({reading:g}){

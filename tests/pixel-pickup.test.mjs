@@ -82,9 +82,12 @@ test('guide and export sample only existing poses, including the five-degree map
   assert.deepEqual(new Set(plan.steps.map(s=>s.id)),
     new Set([...Object.keys(data.trials),'bank','map','full','disc','shift']))
   for(let i=0;i<Math.ceil(plan.duration*24);i++){
-    const {state:{page,at}}=plan.sample(i/24)
+    const {state:{page,at},caption,step}=plan.sample(i/24)
     if(data.trials[page])assert.ok(data.trials[page].frames[at])
     else if(page==='map')assert.equal(at%5,0)
-    else if(page!=='bank')assert.ok(data.support.witnesses[page].states[at])
+    else if(page!=='bank'){
+      assert.ok(data.support.witnesses[page].states[at])
+      assert.equal(at,step.cues.findIndex(cue=>cue[2]===caption))
+    }
   }
 })

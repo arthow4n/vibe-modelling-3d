@@ -4,12 +4,13 @@ from itertools import product
 import json
 from math import cos, radians, sin
 
+import mujoco as mj
 import numpy as np
 import pytest
 from scipy.optimize import minimize_scalar
 
 from model.pixel_bridge import seating
-from model.pixel_pickup import contact, rig, rocker, screens, study, support
+from model.pixel_pickup import contact, motion, rig, rocker, screens, study, support
 
 REPORT = json.loads(study.REPORT.read_text())
 VIEW = json.loads(study.PUBLIC.read_text())
@@ -122,6 +123,31 @@ def test_calibrated_reactions_and_load_path():
     bad = {**RUNS,'miss':RUNS['hang']}
     with pytest.raises(ValueError):
         study.controls(bad)
+
+
+def test_shear_reversal_on_one_actual_facet():
+    # Calibrate the sign, saturation and torque of a single sliding patch in
+    # the real numerical fixture. No material property is inferred here.
+    for mu in (0., .4, .5):
+        trial = rig.Trial(0.,0.,friction=mu)
+        model = rig.system(trial)
+        angle = np.pi/trial.facets
+        x = rig.RADIUS*sin(2*angle)/2
+        y = rig.CENTRE_Y-rig.RADIUS*cos(angle)**2
+        for sign in (-1,1):
+            state = mj.MjData(model)
+            z = rig.PIVOT_Z+rig.TUBE+trial.radius-.04
+            state.qpos[9:] = np.array([x,y,z])*.001
+            state.qvel[8:] = [0.,sign*.15,0.]
+            mj.mj_forward(model,state)
+            ring,backing,_,fn,_,total,normal,_,_ = motion.contacts(model,state)
+            assert fn > .01 and np.linalg.norm(backing)==0.
+            assert len([pair for pair in state.contact.geom
+                        if set(model.geom_bodyid[pair])=={3,4}])==1
+            assert -ring[2] == pytest.approx(fn)
+            assert ring[1]/fn == pytest.approx(sign*mu,abs=2.e-5)
+            assert normal == pytest.approx((y-rig.PIVOT_Y)*fn)
+            assert total-normal == pytest.approx((rig.TUBE-.02)*ring[1],abs=1.e-8)
 
 
 def test_discriminators_have_positive_and_negative_controls():

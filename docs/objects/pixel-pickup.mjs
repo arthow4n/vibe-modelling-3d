@@ -77,6 +77,11 @@ export function events({frames,result,trial}){
 function walkthrough(trials){
   const step=(id,title,cues)=>action(id,title,{page:id},0,cues.map(([ms,seconds,text,detail])=>
     [nearest(trials[id].frames,ms),seconds,text,{detail:detail?1:0}]))
+  // Opposed loads have two separate static equilibria. Cut directly
+  // between them at the cue boundary, keeping the side view throughout.
+  const reversal=(id,title,seconds,first,last)=>action(id,title,{page:id},1,[
+    [1,seconds,first,{at:0}],[1,seconds,last,{at:1}]
+  ],'detail')
   return {name:'Pixel · Pickup fixture',notice:'DENY · Mechanical test only · No print',
     steps:[
       step('lever','Check the opening sign',[
@@ -135,17 +140,15 @@ function walkthrough(trials){
         [180,3,'Separate coupon. Turn the folded hoop under a full 65 × 100 mm bank shifted 15 mm toward USB.'],
         [180,3,'The flat bank seats on the stationary fill. This fill alone exceeds the material allowance.',{above:0}]
       ]),
-      action('disc','Check a small face',{page:'disc',detail:1},0,[
-        [0,2.6,'A 40 mm disc on a 0.20 mm ridge tips by 0.573°, even with support under both halves.'],
-        [1,2.8,'Reverse the pressure on the same gauge. The slope changes sign.']
-      ]),
-      ...['full','shift'].map((page,i)=>action(page,i?'Move to the small disc':'Load the full bank',
-        {page,detail:1},0,[
-          [0,3.4,i?'The hole shortens support under a shifted 40 mm disc. A USB load tips it by 0.955°.':
-            'New back with 0.20 mm of height variation. Load the bank toward USB. Its face rises 0.351 mm.'],
-          [1,3.4,i?'Reverse the load. The disc tips the other way. Both slopes exceed 0.5°. Skip printing.':
-            'Press toward the camera. The bank rises 0.690 mm across its face. The limit is 0.65 mm.']
-        ]))
+      reversal('disc','Check a small face',2.8,
+        'A 40 mm disc on a 0.20 mm ridge tips by 0.573°, even with support under both halves.',
+        'Reverse the pressure on the same gauge. The slope changes sign.'),
+      reversal('full','Load the full bank',3.4,
+        'New back with 0.20 mm of height variation. Load the bank toward USB. Its face rises 0.351 mm.',
+        'Press toward the camera. The bank rises 0.690 mm across its face. The limit is 0.65 mm.'),
+      reversal('shift','Move to the small disc',3.4,
+        'The hole shortens support under a shifted 40 mm disc. A USB load tips it by 0.955°.',
+        'Reverse the load. The disc tips the other way. Both slopes exceed 0.5°. Skip printing.')
     ]}
 }
 
