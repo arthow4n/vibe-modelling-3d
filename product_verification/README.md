@@ -127,6 +127,29 @@ No detailed MotionResult/solver trace is duplicated by default; linked existing
 checks/native records own their diagnostics. Python checker/factory output is
 redirected to stderr, preserving JSON stdout. Saved receipts are not result caches.
 
+### Try the motion that can rule out a shape
+
+In [the dental case study](../performance/reviews/2027-01-01-024534-measured-dental-beds.md),
+the upright toothbrush gauge cleared both original trays in CAD.
+The rotating head's swept volume overlapped a corner in each tray.
+On Rail, the 27 mm handle exposed the collision and the 30 mm handle
+cleared it. Try all relevant sizes while the outline can still change.
+With an unfinished solid, confirm that any obstructing material will
+survive later cuts before rejecting the design.
+
+The [case checks](../model/dental_duo/checks.py) include a focused roll
+test for the detailed parts. Run it from the repository root.
+
+```sh
+./execute.py --threads 1 --strategy preinitialized --preload cad model/dental_duo/verification.py --variant rail --check roll
+```
+
+Read the selected evidence in the JSON. A failure can justify revising
+the outline before exporting, slicing or rendering it. Keep a rejected
+study when it explains the problem. A clear sweep still leaves other
+obligations open. Keep the full [acceptance runs](acceptance.md),
+including applicable hand, reference case and print checks.
+
 ## When a missing check must block delivery
 
 The [Pixel case](../model/pixel_bridge/notes/contract.md) has a separate

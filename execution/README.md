@@ -263,7 +263,7 @@ follow the current object record and any importer warning.
 ./evaluate_model.py model/object/object.py
 ./evaluate_model.py model/object/object.py --views isometric,front
 ./evaluate_model.py model/object/object.py --export --slice
-./evaluate_model.py model/object/object.py --reuse --dependency model/object/input.json
+./evaluate_model.py model/object/object.py --fresh
 ```
 
 No views, exports or slices are produced by default. Ordinary evaluations use a
@@ -277,25 +277,43 @@ runtime and export/render settings identify controlled artifacts automatically,
 even when construction must run freshly. Dynamic model inputs therefore change
 artifact identities; required model side effects still execute. Complete slice
 reviews also reuse automatically by input/profile bytes, placement and tool identity.
-`--fresh` forces new construction, exports, renders and slices; retained diagnostics
-with `--slice-keep-run` always perform a new slice.
+`--fresh` forces new construction, exports, renders and slices.
 
-For deterministic models, declare complete inputs once beside the source:
+Save the full report on the first run. Reopen it for the same question about
+those exact inputs. Use `--slice-keep-run` when you need the actual paths,
+logs or [exchange check](../cad_inspection/README.md#check-an-exported-bed).
+It always runs Orca again and bypasses the ordinary slice cache for both reads
+and writes. Keep the matching STEP, mesh, settings and retained directory
+together. Recheck the hashes before using that evidence. If the deployment
+behind a launcher might have changed, use `--fresh` and verify the version
+directly. The launcher's cached version string can outlive that change.
+
+**Avoid bare `--reuse` across entry points.** Two different scripts can have
+the same set of Python files and declared dependencies. The current
+[geometry key](identity.py) hashes that set without recording which script
+ran. In a [five-entry test](../performance/README.md#check-which-entry-supplied-the-mesh),
+Rail reported the right source hash but returned Cove's mesh. Use the
+ordinary fresh construction above or `--fresh` if a declaration already
+exists. Rebuild suspect outputs and downstream evidence.
+
+For deterministic models, declare complete inputs once beside the source.
 
 ```json
 {"schema_version":1,"deterministic":true,"inputs":["settings.json"]}
 ```
 
-Name it `object.execution.json` for `object.py`. Paths are relative to the source;
-files/directories and the declaration itself enter the content identity. Subsequent
-ordinary evaluator calls automatically use compatible geometry. Undeclared inputs,
-randomness, clocks and required construction side effects cannot use this contract.
+Name it `object.execution.json` for `object.py`. Paths are relative to the source.
+Use a distinct declaration file for each entry. Its resolved path and bytes
+enter the identity alongside every file in declared directories. Two entries
+can share settings. Including both declaration files in both input sets
+can erase the distinction. Subsequent ordinary calls automatically use
+compatible geometry. Check each result against `--fresh` when alternating
+scripts.
 
-`--reuse` also declares that geometry construction is deterministic, has no required
-side effects, and depends only on repository/adjacent Python sources and declared
-inputs. Declare *every* external/non-Python input with repeated `--dependency`.
-Do not use it for unknown inputs, clocks, random state or required model-written
-side effects. Two bounded idle workers can retain geometry; they recycle after
+The evaluator trusts the declaration. List every external or non-Python input.
+An omitted file can silently leave a stale shape. Keep construction fresh for
+unknown or dynamic inputs, clocks, randomness and required side effects.
+Two bounded idle workers can retain geometry. They recycle after
 100 jobs, 60 seconds idle or input/environment changes. Unchanged geometry and
 validated artifacts carry explicit reuse flags and content identities. Outputs
 are staged and published atomically only after current-input checks under
@@ -368,6 +386,30 @@ work before changing a workload's budget; do not assume every solver is single
 threaded. Compare complete batch elapsed time at equal total capacity and
 preserve numerical results and quality checks.
 
+With **one verified mesh and two free CPUs**, give Orca two threads.
+When the profile explicitly specifies the support settings, the evaluator
+can run the support probe alongside the primary slice. For the Cove trial,
+set `mesh` to its exact STL and `report` to a new local JSON path.
+
+```sh
+profiles=.codex/skills/orca-slicer-printability/profiles/qidi-q2c-petg
+./evaluate_model.py --slice-existing "${mesh:?Set mesh first}" --threads 2 --summary \
+  --slice-printer "$profiles/qidi-q2c-0.4-nozzle.json" \
+  --slice-filament "$profiles/generic-petg-qidi-q2c-0.4.json" \
+  --slice-process model/dental_duo/notes/process_2mm_brim.json \
+  --slice-placement center --slice-bed 'High Temp Plate' --report "${report:?Set report first}"
+```
+
+Across three pairs of fresh reviews on that mesh, median time fell from
+9.39 seconds with one thread to 4.75 with two. For new CAD exchange
+evidence use the source with `--slice --slice-keep-run`.
+
+With **two independent layouts** on the same budget, give each one
+thread and separate outputs. The
+[five-bed replay](../performance/README.md#five-dental-beds) runs each
+exchange check in a fresh child with CAD imports preloaded. Both groups
+must finish successfully before the final path audit.
+
 Do not batch a correction with the check that decides it, or speculate past a
 study's adaptive stopping rule. Finish Python edits before CAD launch under the
 [input identity contract](#architecture-contract-version-1); review existing
@@ -421,8 +463,9 @@ timeout starts after the last request completes and does not expire while handle
 are queued. A long active job does not consume the subsequent idle allowance.
 
 Geometry reuse requires a closed-input declaration because trusted model scripts may read arbitrary
-files, clocks or environment and write side effects. `--reuse` declares deterministic
-construction and complete inputs; extra non-Python inputs use `--dependency`.
+files, clocks or environment and write side effects. The `--reuse` flag declares
+determinism and repeated `--dependency` options add inputs. Read the
+[entry point limitation](#cad-iterations-and-incremental-outputs) before using it.
 All repository Python sources (excluding virtual environments/generated caches), adjacent Python modules, declared inputs, lockfile,
 worker implementation and process environment are content-identified. Unknown
 inputs require fresh execution. Validation results carry their originating identity;

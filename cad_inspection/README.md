@@ -768,9 +768,9 @@ Rerun an old slice if the retained hashes are missing.
 
 ## Identity and qualification
 
-`--reuse` retains lazy results only under the evaluator's existing deterministic,
-closed-input declaration. Non-Python assets/state require `--dependency` or an
-execution declaration; unknown/stateful factories stay fresh. Subject geometry,
+Retain lazy results only under a distinct, complete deterministic declaration
+for each entry. [Bare `--reuse` can select another entry's shape](../execution/README.md#cad-iterations-and-incremental-outputs).
+Declare non-Python assets and keep unknown or stateful factories fresh. Subject geometry,
 resolved settings, annotations, check results, runtime and implementation identify
 image artifacts. `--fresh` bypasses reuse. Image reuse does not mean fresh checking
 or fresh visual review. Reconstructed kernel geometry need not serialize identically;

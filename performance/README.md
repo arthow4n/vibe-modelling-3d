@@ -40,6 +40,116 @@ Reproducing an old comparison requires its matched environment; running the same
 command under a newer lock is a new observation, not that original benchmark.
 No performance study is required for ordinary modelling or documentation edits.
 
+## Five dental beds
+
+Use the [Cove and Rail replay](dental_beds.sh) to compare scheduling
+on five settled layouts. In [three rounds](reviews/2027-01-01-024534-measured-dental-beds.md)
+on two CPUs, the paired run took a median **110.72 seconds** against
+234.76 seconds in sequence. Both studies
+[remain unapproved for printing](../model/dental_duo/README.md).
+For one existing mesh, use the [ordinary evaluator command](../execution/README.md#dependency-and-capacity-planning).
+For a design still in progress, start with the
+[motion check](../product_verification/README.md#try-the-motion-that-can-rule-out-a-shape).
+
+From the repository root, run `uv sync --locked` and make
+[OrcaSlicer](../.agents/skills/orca-slicer-printability/SKILL.md) available.
+Choose one command. All modes use the [case settings](../model/dental_duo/notes/repeat.md#rebuild-the-plates).
+The comparison used two CPUs and two job slots in one coordinator.
+
+```sh
+bash performance/dental_beds.sh paired
+bash performance/dental_beds.sh probes
+bash performance/dental_beds.sh serial
+```
+
+| Mode | Bed evaluations | Exchange checks |
+| --- | --- | --- |
+| paired | One thread per group, Cove and Rail together | Preloaded CAD imports |
+| probes | One bed at a time, two threads for its slice and support probe | Preloaded CAD imports |
+| serial | One bed at a time, one thread | Isolated |
+
+The script copies five entry files into a new ignored directory and imports
+the repository's builders. Keep Python and profiles fixed. It rebuilds
+geometry, permits verified export hits, retains fresh slices and waits for
+all exchanges before the common path audit. Check each full report and
+`beds.json` in the printed directory. A failed job or a slice requiring
+review stops its group and blocks the final audit. Follow each report's
+`slice.kept_run_directory` to the exact temporary files. Keep those bytes
+for any exchange or path comparison. The replay leaves the object's
+exports and acceptance records untouched.
+
+For the same question, reopen `beds.json`. To repeat just the path
+calculation on those verified bytes, set `reports` to the printed
+directory and choose an unused output name. The command checks the
+G-code hashes and relies on the saved exchange records. Changed inputs
+need matching new evidence.
+
+```sh
+./execute.py --threads 1 --strategy preinitialized --preload cad \
+  model/dental_duo/paths.py "${reports:?Set reports first}" "$reports/beds-repeat.json"
+```
+
+In three paired repeats, this took a median 15.08 seconds with CAD
+imports preloaded and 19.24 seconds in isolation. All six JSON files
+matched byte for byte. The full replay kept this final step isolated
+in all three modes.
+
+### Check which entry supplied the mesh
+
+The five layouts above have different meshes. In the evaluator at
+`193c745c` they share a [geometry key](../execution/identity.py)
+unless their declared inputs distinguish them. Keep ordinary construction
+fresh. A matching source hash alone cannot clear a suspect export.
+
+With bare `--reuse`, the four entries after Cove trial received its
+STEP and STL. Reversing the order gave all four the spacer instead.
+Every invocation succeeded and reported the requested source hash.
+All ten default and ten `--fresh` controls matched their recorded STL.
+Distinct [complete declarations](../execution/README.md#cad-iterations-and-incremental-outputs)
+also kept the two trials separate across four alternating pairs.
+
+To reproduce on those inputs, run this from the repository root in an
+idle workspace after `uv sync --locked`. The probe starts its own
+coordinator, uses only disposable copies and makes **no slices**.
+Never use its exports for printing or evidence. The last column compares
+the actual STL with the [recorded hash](../model/dental_duo/notes/beds.json).
+Check that default and forced-fresh controls agree with the record before
+interpreting the reuse rows. To change the first shape, reverse the entry
+list and run the entire block again.
+
+```sh
+.venv/bin/python - <<'PY'
+import hashlib, json, os, shutil, subprocess, tempfile
+from pathlib import Path
+
+base = Path("model/dental_duo")
+expected = {b["name"]: b["stl_sha256"] for b in json.loads((base/"notes/beds.json").read_bytes())}
+entries = ["cove_trial", "rail_trial", "cove_case", "rail_case", "spacer"]
+Path(".execution").mkdir(exist_ok=True)
+scratch = Path(tempfile.mkdtemp(prefix="entry-test-", dir=".execution")).resolve()
+env = dict(os.environ, ENGINEERING_INSTANCE=scratch.name, ENGINEERING_DATA=str(scratch/"runs"))
+for name in entries:
+    shutil.copyfile(base/f"{name}.py", scratch/f"{name}.py")
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+print("mode entry reused key STEP STL recorded_STL match")
+for mode in ("default", "reuse", "fresh"):
+    for name in entries:
+        source = scratch/f"{name}.py"
+        cmd = ["./evaluate_model.py", source, "--mesh", "--threads", "1", "--summary"]
+        if mode != "default":
+            cmd.append("--"+mode)
+        result = json.loads(subprocess.check_output(cmd, env=env))
+        assert result["ok"] and digest(source) == result["source_sha256"] == digest(base/source.name)
+        step, mesh = result["exports"]
+        assert all(digest(x["path"]) == x["sha256"] for x in (step, mesh))
+        reuse = result["reuse"]
+        print(mode, name, reuse["geometry"], reuse["identity"][:10], step["sha256"][:10],
+              mesh["sha256"][:10], expected[name][:10], mesh["sha256"] == expected[name], flush=True)
+PY
+```
+
 ## Independent variant batching
 
 The [dependency-ordering review](reviews/2026-10-04-212902-dependency-ordering-and-key-batches.md)
