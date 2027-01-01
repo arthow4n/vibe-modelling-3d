@@ -20,6 +20,29 @@ Only PASS exits 0 in this mode. A wrong candidate, invalid checker or
 missing input can prevent a report. A failed criterion can deny acceptance
 even when other work remains unresolved.
 
+## Check both claims
+
+When you need both decisions on the same observations, use `--accept both`.
+For example, [Lookout Flex](../model/squirrel_lookout_flex/notes/checks.md#acceptance)
+passes the digital checks. Its physical use remains unverified. Run these
+commands separately. The first should exit 1.
+
+```sh
+./execute.py --threads 1 model/squirrel_lookout_flex/verification.py --variant flex --accept both > /tmp/flex-claims.json
+jq '.print.acceptance, .product.acceptance' /tmp/flex-claims.json
+```
+
+Expect print **PASS** and product **DENY**. Each key holds the same full
+receipt as its single-claim command. Check both `error` fields as well as
+the decisions. A missing input, interrupted evaluation or invalid report
+denies both. Use `--accept` only once, without `--check` or `--help`.
+
+The [verifier](acceptance.py) checks the registered plan, runs every check
+once and compares input identities again before applying each decision
+rule. This gives one observation. For a repeatability test, or after an
+edit, run the plan again. Each provider still checks its own retained
+measurements. The CLI has no option to import a saved run for approval.
+
 ## Keep the behaviour when the design changes
 
 Use the family's existing [reviewed inventory](../model/pixel_arc/notes/verification_sources.json).
@@ -47,8 +70,11 @@ be repaired by adding another PASS.
 
 ## Publish the decision
 
-Save stdout from a successful full acceptance run in the **candidate's**
-`notes/acceptance.json`. In its [catalog row](../README.md#models), use
+Save stdout from a successful single-claim run in the **candidate's**
+`notes/acceptance.json`. From a paired run, save only the complete receipt
+for the passing claim you reviewed, such as `jq '.print' /tmp/flex-claims.json`
+for Flex. The paired wrapper cannot support a catalog claim. In the
+[catalog row](../README.md#models), use
 `**Print-ready · variant**` or `**Product verified · variant**` with that exact
 variant. Link the receipt and matching STEP set. Stage these together with
 the sources. Link other summaries to the record. Use **Study only**,

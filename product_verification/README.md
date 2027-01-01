@@ -87,7 +87,9 @@ names, rather than guessing arguments. Omitted checks remain visibly UNKNOWN.
 The shared execution wrapper's own options are unchanged.
 
 Stdout is one JSON envelope for results, help, invalid arguments, interrupted
-checks and fatal runner errors. Progress and exception diagnostics go to stderr.
+checks and fatal runner errors. The optional [paired decision](acceptance.md#check-both-claims)
+returns two such envelopes under `print` and `product` in one JSON object.
+Progress and exception diagnostics go to stderr.
 Redirect stdout to save a receipt. The envelope always contains `schema_version`,
 `variant`, `selected_checks`, `available_variants`, `available_checks`, `exit_reason`,
 `error`, `report` and `help`. `report` contains the detailed verification
@@ -103,6 +105,7 @@ Shell codes are **0** or **1** only. The table covers ordinary diagnostics.
 Read `exit_reason` and the per-question results to distinguish engineering
 outcomes. [`--accept print` or `--accept product`](acceptance.md) adds an
 `acceptance` decision and exits 1 on denial, even for a completed run.
+Use `--accept both` once for both decisions from one full run. Either denial exits 1.
 
 | `exit_reason` | Meaning |
 | --- | --- |

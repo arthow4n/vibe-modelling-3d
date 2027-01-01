@@ -10,7 +10,7 @@
       "variant": "arc",
       "model": "pixel_arc",
       "owner": "pixel_arc",
-      "inputs": "ea76210b4249a81a73571b98764423d6d0df420292aeb11aa1a85ed9fb12636a"
+      "inputs": "59929e62db19d657006c276d9ca7c37c5abe4046c1245d594d6194826b2c263e"
     },
     "focused": false,
     "directives": [],
@@ -398,7 +398,7 @@
           "variant": "arc",
           "model": "pixel_arc",
           "owner": "pixel_arc",
-          "inputs": "ea76210b4249a81a73571b98764423d6d0df420292aeb11aa1a85ed9fb12636a"
+          "inputs": "59929e62db19d657006c276d9ca7c37c5abe4046c1245d594d6194826b2c263e"
         }
       },
       {
@@ -416,7 +416,7 @@
           "variant": "arc",
           "model": "pixel_arc",
           "owner": "pixel_arc",
-          "inputs": "ea76210b4249a81a73571b98764423d6d0df420292aeb11aa1a85ed9fb12636a"
+          "inputs": "59929e62db19d657006c276d9ca7c37c5abe4046c1245d594d6194826b2c263e"
         },
         "observations": [
           {
@@ -465,7 +465,8 @@
     "arc",
     "bridge",
     "roll",
-    "key"
+    "key",
+    "harbour"
   ],
   "available_checks": [
     "disc",

@@ -17,15 +17,15 @@ and the strength of the loaded restraint. The product decisions also
 lack physical results for the brush, toothpaste, spring effort, life
 and short trials. Nothing in a slicer estimate can answer those questions.
 
-Run each command separately. Each study should produce **DENY** with a
-completed report and no command error. A denial uses exit code 1. Check
-the reasons and the measured observations, including the control failures.
+Run each command separately. Each [paired run](../../../product_verification/acceptance.md#check-both-claims)
+should exit 1 and return both `print` and `product` receipts with **DENY**,
+a completed report and no command error. Check the reasons and the
+measured observations, including the control failures. For independent
+repeats use `--accept print` and `--accept product` in separate runs.
 
 ```sh
-./execute.py --threads 1 model/dental_duo/verification.py --variant cove --accept print
-./execute.py --threads 1 model/dental_duo/verification.py --variant cove --accept product
-./execute.py --threads 1 model/dental_duo/verification.py --variant rail --accept print
-./execute.py --threads 1 model/dental_duo/verification.py --variant rail --accept product
+./execute.py --threads 1 model/dental_duo/verification.py --variant cove --accept both
+./execute.py --threads 1 model/dental_duo/verification.py --variant rail --accept both
 ```
 
 The [historical case command](../../dental_travel_case/verification.py)

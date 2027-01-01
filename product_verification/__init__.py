@@ -383,6 +383,13 @@ class _JSONArgumentParser(argparse.ArgumentParser):
         raise _CLIArgumentError(message)
 
 
+class _AcceptOnce(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):
+        if namespace.accept:
+            raise _CLIArgumentError('Use --accept once. Choose both for the two decisions.')
+        namespace.accept = ('print', 'product') if values == 'both' else (values,)
+
+
 def _check_depth(obj, depth=0, max_depth=50):
     if depth > max_depth:
         raise RecursionError(f'Report exceeds maximum allowed nesting depth of {max_depth}')
@@ -392,6 +399,21 @@ def _check_depth(obj, depth=0, max_depth=50):
     elif isinstance(obj, (list, tuple)):
         for v in obj:
             _check_depth(v, depth + 1, max_depth)
+
+
+def _encode_cli(result, claims, reasons):
+    """Keep each decision a complete, independently publishable v1 envelope."""
+    if claims:
+        receipts = {}
+        for claim in claims:
+            messages = [result['error']['message']] if result['error'] else reasons[claim]
+            decision = dict(claim=claim, decision='DENY' if messages else 'PASS', reasons=messages)
+            receipts[claim] = dict(result, acceptance=decision)
+            _check_depth(receipts[claim])
+        result = receipts if len(claims) > 1 else receipts[claims[0]]
+    else:
+        _check_depth(result)
+    return json.dumps(result, indent=2, allow_nan=False)+'\n'
 
 
 def report_outcome(report):
@@ -408,7 +430,8 @@ def report_outcome(report):
 def cli(make_plan, variants, *, argv=None):
     """Mandatory command adapter for object-owned verification.py entry points.
 
-    One JSON envelope on stdout. Completed diagnostics or help exit 0.
+    One JSON envelope on stdout, or a pair keyed by claim for --accept both.
+    Completed diagnostics or help exit 0.
     Command failures and explicit acceptance denials exit 1.
 
     Fatal runner errors remain errors, never synthetic requirement outcomes.
@@ -419,6 +442,7 @@ def cli(make_plan, variants, *, argv=None):
     result = dict(schema_version=1, variant=args.variant, selected_checks=None,
                   exit_reason=None, error=None, report=None, help=None,
                   available_variants=[], available_checks=None)
+    reasons = {}
     stage = 'arguments'
     try:
         variants = tuple(variants)
@@ -427,20 +451,18 @@ def cli(make_plan, variants, *, argv=None):
             raise ValueError('Declared variant names must be unique nonempty strings')
         result['available_variants'] = list(variants)
         parser = _JSONArgumentParser(add_help=False, allow_abbrev=False,
-            usage='%(prog)s --variant VARIANT [--check ID | --accept {print,product}] | --help',
+            usage='%(prog)s --variant VARIANT [--check ID | --accept {print,product,both}] | --help',
             description='Declared product verification; JSON stdout, no global product score')
         parser.add_argument('--variant', metavar='{' + ','.join(variants) + '}',
                             help='Required candidate variant; listed in available_variants')
         parser.add_argument('--check', action='append', help='Focus a check ID; all requirements remain visible')
-        parser.add_argument('--accept', choices=('print', 'product'),
-                            help='Require a full run against recorded obligations. Denial exits 1.')
+        parser.add_argument('--accept', choices=('print', 'product', 'both'), action=_AcceptOnce,
+                            help='Require one full run. Choose both for two decisions. Any denial exits 1.')
         parser.add_argument('-h', '--help', action='store_true', help='Return usage in the JSON help field')
         with redirect_stdout(sys.stderr):
             parser.parse_args(argv, namespace=args)
-            if args.accept:
-                result['acceptance'] = dict(claim=args.accept, decision='DENY', reasons=[])
-                if args.check or args.help:
-                    raise _CLIArgumentError('Acceptance requires a full run without --check or --help')
+            if args.accept and (args.check or args.help):
+                raise _CLIArgumentError('Acceptance requires a full run without --check or --help')
             plan = None
             if args.variant is not None:
                 if args.variant not in variants:
@@ -468,17 +490,14 @@ def cli(make_plan, variants, *, argv=None):
                 stage = 'verification'
                 if args.accept:
                     from inspect import getfile
-                    from product_verification.acceptance import assess
+                    from product_verification.acceptance import assess_claims
                     root = Path(getfile(make_plan)).resolve().parent
-                    report, reasons = assess(root, plan, variant=args.variant, claim=args.accept)
-                    result['acceptance'].update(decision='DENY' if reasons else 'PASS', reasons=reasons)
+                    report, reasons = assess_claims(root, plan, variant=args.variant, claims=args.accept)
                 else:
                     report = plan.evaluate(args.check)
                 result['exit_reason'] = report_outcome(report)
                 result['report'] = report
     except (Exception, KeyboardInterrupt, SystemExit) as exc:
-        if args.accept:
-            result['acceptance'] = dict(claim=args.accept, decision='DENY', reasons=[str(exc)])
         result['exit_reason'] = ('argument_error' if isinstance(exc, _CLIArgumentError) else
                                 'interrupted' if isinstance(exc, KeyboardInterrupt) else 'execution_error')
         result['error'] = dict(type=type(exc).__name__, message=str(exc), stage=stage)
@@ -486,18 +505,15 @@ def cli(make_plan, variants, *, argv=None):
             traceback.print_exc(file=sys.stderr)
     result['variant'], result['selected_checks'] = args.variant, args.check
     try:
-        _check_depth(result)
-        encoded = json.dumps(result, indent=2, allow_nan=False)+'\n'
+        encoded = _encode_cli(result, args.accept, reasons)
     except (TypeError, ValueError, RecursionError) as exc:
         # An invalid report cannot be represented as trustworthy JSON evidence.
         result.update(exit_reason='report_error', report=None,
                       error=dict(type=type(exc).__name__, message=str(exc), stage='serialization'))
-        if args.accept:
-            result['acceptance'] = dict(claim=args.accept, decision='DENY', reasons=[str(exc)])
-        encoded = json.dumps(result, indent=2, allow_nan=False)+'\n'
+        encoded = _encode_cli(result, args.accept, reasons)
     print(encoded, end='')
     if args.accept:
-        return int(result['acceptance']['decision'] != 'PASS')
+        return int(result['error'] is not None or any(reasons.values()))
     # A completed, serializable report is command success, regardless of its
     # engineering outcomes. Inspect the JSON for product evidence and coverage.
     return 0 if result['exit_reason'] in ('verification_complete', 'criterion_failed',

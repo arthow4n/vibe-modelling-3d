@@ -9,12 +9,13 @@ import sys
 import pytest
 
 from product_verification import Check, Evidence, Plan, Status, assertion_check, cli
-from product_verification.acceptance import assess, denials, reviewed
+from product_verification.acceptance import assess, assess_claims, denials, reviewed
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = 'new-rails'
 TARGET = (('rest', 'balance'),)
 ARGS = ['--variant', NAME, '--accept', 'print']
+BOTH = [*ARGS[:-1], 'both']
 
 
 @pytest.fixture
@@ -160,6 +161,88 @@ def test_acceptance_cli_refuses_focus_and_preserves_run_status(family, capsys):
     assert result['acceptance'] == dict(claim='print', decision='PASS', reasons=[])
 
 
+@pytest.mark.parametrize(('physical', 'codes'), [
+    (None, (0, 1)), (Status.UNKNOWN, (0, 1)), (Status.PASS, (0, 0)),
+    (Status.INCONCLUSIVE, (1, 1)), (Status.FAIL, (1, 1)),
+])
+def test_two_decisions_share_one_full_evaluation(family, monkeypatch, capsys, physical, codes):
+    make = factory(family)
+    evaluate = Plan.evaluate
+    calls = []
+
+    def observe(plan, selected=None):
+        calls.append((plan.variant, selected))
+        if physical is not None:
+            trial = Evidence('trial', (('rest', 'feel'),), physical, 'Trial status', 'fixture', plan.scope)
+            plan = replace(plan, retained=(trial,))
+        return evaluate(plan, selected)
+
+    monkeypatch.setattr(Plan, 'evaluate', observe)
+    assert cli(make, (NAME,), argv=BOTH) == max(codes)
+    pair = json.loads(capsys.readouterr().out)
+    assert calls == [(NAME, None)]
+    assert set(pair) == {'print', 'product'}
+    for claim, code in zip(('print', 'product'), codes, strict=True):
+        assert cli(make, (NAME,), argv=[*ARGS[:-1], claim]) == code
+        assert pair[claim] == json.loads(capsys.readouterr().out)
+        assert pair[claim]['acceptance']['decision'] == ('DENY' if code else 'PASS')
+    assert calls == [(NAME, None)] * 3
+
+
+@pytest.mark.parametrize('extra', [['--check', 'rails'], ['--help'], ['--accept', 'print']])
+def test_paired_request_cannot_be_narrowed(family, capsys, extra):
+    assert cli(factory(family), (NAME,), argv=BOTH + extra) == 1
+    pair = json.loads(capsys.readouterr().out)
+    for claim in ('print', 'product'):
+        assert pair[claim]['exit_reason'] == 'argument_error'
+        assert pair[claim]['acceptance']['decision'] == 'DENY'
+
+
+@pytest.mark.parametrize('claims', [(), ('print', 'print'), ('print', 'unregistered')])
+def test_invalid_claims_stop_before_measurement(family, monkeypatch, claims):
+    plan = factory(family)(NAME)
+    monkeypatch.setattr(Plan, 'evaluate', lambda self: pytest.fail('Ran a check for invalid claims'))
+    with pytest.raises(ValueError, match='claim'):
+        assess_claims(family, plan, variant=NAME, claims=claims)
+
+
+@pytest.mark.parametrize(('defect', 'outcome'), [
+    ('registration', 'execution_error'), ('changed-step', 'execution_error'),
+    ('changed-criterion', 'execution_error'), ('wrong-scope', 'execution_error'),
+    ('interrupted', 'interrupted'), ('nan', 'report_error'),
+])
+def test_no_partial_success_on_paired_error(family, capsys, monkeypatch, defect, outcome):
+    evaluate = Plan.evaluate
+    path = family / 'notes/verification_sources.json'
+
+    def broken(plan, selected=None):
+        result = evaluate(plan, selected)
+        if defect == 'changed-step':
+            (family.parent / 'replacement/kit.step').write_text('different print')
+        elif defect == 'changed-criterion':
+            current = json.loads(path.read_text())
+            current['digital'][0][3] = 'There are two supports'
+            path.write_text(json.dumps(current))
+        elif defect == 'wrong-scope':
+            result['scope'] = {**result['scope'], 'inputs': 'stale'}
+        elif defect == 'interrupted':
+            raise KeyboardInterrupt
+        elif defect == 'nan':
+            result['measurement'] = float('nan')
+        return result
+
+    if defect == 'registration':
+        path.write_text(json.dumps({**json.loads(path.read_text()), 'candidates': []}))
+    monkeypatch.setattr(Plan, 'evaluate', broken)
+    assert cli(factory(family), (NAME,), argv=BOTH) == 1
+    pair = json.loads(capsys.readouterr().out)
+    for claim in ('print', 'product'):
+        receipt = pair[claim]
+        assert receipt['exit_reason'] == outcome and receipt['report'] is None
+        assert receipt['acceptance'] == dict(claim=claim, decision='DENY',
+                                              reasons=[receipt['error']['message']])
+
+
 @pytest.mark.parametrize(('defect', 'reason', 'outcome'), [
     ('return replace(plan, requirements=(), questions=())', 'user instruction', 'execution_error'),
     ('return replace(plan, non_applicable={"rest": "new mechanism"})', 'cannot exclude', 'execution_error'),
@@ -178,6 +261,12 @@ def test_real_command_denies_dropped_or_broken_checks(family, defect, reason, ou
     assert run.returncode == 1 and result['acceptance']['decision'] == 'DENY'
     assert result['exit_reason'] == outcome, run.stderr
     assert reason in ' '.join(result['acceptance']['reasons'])
+    paired = subprocess.run([sys.executable, entry, *BOTH], cwd=family.parents[1],
+                            text=True, capture_output=True)
+    pair = json.loads(paired.stdout)
+    assert paired.returncode == 1 and pair['print'] == result
+    assert pair['product']['acceptance']['decision'] == 'DENY'
+    assert reason in ' '.join(pair['product']['acceptance']['reasons'])
 
 
 def test_inputs_must_stay_current_throughout_evaluation(family):
@@ -234,7 +323,14 @@ def test_print_claim_checks_staged_evidence_and_offered_files(family):
     rejected('acceptance.json')
     passed = run(sys.executable, family / 'verification.py', *ARGS).stdout
     assert json.loads(passed)['acceptance'] == dict(claim='print', decision='PASS', reasons=[])
-    receipt.write_text(passed)
+    paired = subprocess.run([sys.executable, family / 'verification.py', *BOTH], cwd=repo,
+                            text=True, capture_output=True)
+    pair = json.loads(paired.stdout)
+    assert paired.returncode == 1 and pair['print'] == json.loads(passed)
+    assert pair['product']['acceptance']['decision'] == 'DENY'
+    receipt.write_text(paired.stdout)
+    rejected('schema_version')
+    receipt.write_text(json.dumps(pair['print']))
     run('git', 'add', '.')
     assert build('--check').returncode == 0
     assert build().returncode == 0

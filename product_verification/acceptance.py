@@ -153,7 +153,12 @@ def denials(expected, candidate, fixtures, report, *, claim):
     return reasons
 
 
-def assess(root, plan, *, variant, claim):
+def assess_claims(root, plan, *, variant, claims):
+    """Run the full plan once. Each claim gets its own decision on that observation."""
+    claims = tuple(claims)
+    requested = set(claims)
+    if not requested or requested - {'print', 'product'} or len(requested) != len(claims):
+        raise ValueError('Choose at least one valid acceptance claim and request each only once')
     protect_recorded_intent(root, plan.requirements)
     expected, candidate, fixtures = reviewed(root, variant)
     if plan.variant != variant or plan.scope != expected.scope:
@@ -161,7 +166,13 @@ def assess(root, plan, *, variant, claim):
     report = plan.evaluate()
     if reviewed(root, variant)[0].scope != expected.scope:
         raise ValueError('Verification inputs changed during the run')
-    return report, denials(expected, candidate, fixtures, report, claim=claim)
+    return report, {claim: denials(expected, candidate, fixtures, report, claim=claim)
+                    for claim in claims}
+
+
+def assess(root, plan, *, variant, claim):
+    report, reasons = assess_claims(root, plan, variant=variant, claims=(claim,))
+    return report, reasons[claim]
 
 
 def check_publication(owner, model, variant, claim):

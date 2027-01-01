@@ -40,6 +40,108 @@ Reproducing an old comparison requires its matched environment; running the same
 command under a newer lock is a new observation, not that original benchmark.
 No performance study is required for ordinary modelling or documentation edits.
 
+## Two decisions from one full run
+
+Use [`--accept both`](../product_verification/acceptance.md#check-both-claims)
+to decide whether to print and whether use has been verified on the same
+observations. [Flex](../model/squirrel_lookout_flex/notes/checks.md#acceptance)
+passes all 11 digital checks. Its six physical questions remain open.
+The command returns **print PASS**, **product DENY** and exits 1.
+
+### What the second run could detect
+
+A repeat can reveal a changing input or a non-repeatable result. Keep
+separate commands for that purpose. Neither single command compares its
+measurements to another run. The claim selects a decision rule only after
+`plan.evaluate()`. It changes no measurement or fixture.
+
+| Work kept | Failure it detects | Limit |
+| --- | --- | --- |
+| [Review before and after the full plan](../product_verification/acceptance.py) | Mismatch with recorded intent, missing fixture, wrong variant or stale inputs | Identity alone cannot validate a measurement. |
+| [Run the plan](../product_verification/__init__.py) | Violations such as a contact on the wrong side of a STEP surface | Digital checks cannot establish physical use. |
+| Apply `denials` separately to the same report | Missing, conflicting or incomplete evidence, unmet obligations and physical failures | An unreported trial may leave print eligible. It cannot verify use. |
+| [Check the staged receipt](../docs/build-index.mjs) | Changed print files, invalid links or a mismatched recommendation | Publication does not repeat the live checks. |
+
+[The command tests](../tests/test_product_verification_acceptance.py)
+count one evaluation, compare each receipt with its single command and
+exercise a positive trial, a failed trial, dropped requirements, changing
+inputs and an interrupted run.
+
+### Reproduce the comparison
+
+On 2027-01-01 we used Linux, Python 3.14.11, CadQuery 2.8.0 and
+OCP 7.9.3.1. Run `uv sync --locked` from the root. Use two coordinator
+slots with two CPUs, one isolated command at a time. For each row,
+run `./execute.py --threads 1 model/OWNER/verification.py --variant NAME`
+with `--accept print` followed by `--accept product`, or once with
+`--accept both`. Capture each command separately, including exit 1.
+Check for a complete report, a null error and the actual decision.
+[The dental examples](../model/dental_duo/notes/repeat.md#check-the-decision)
+and [Sprig](../model/squirrel_sprig/notes/checks.md#repeat-the-decision)
+need both decisions. Arc adds a failed bank control. The
+[push workflow](../.github/workflows/verification.yml) does not routinely
+request both claims for each model.
+
+| OWNER | NAME | Separate, median s | Both, median s |
+| --- | --- | ---: | ---: |
+| squirrel_lookout_flex | flex | 38.75 | 19.50 |
+| squirrel_sprig | sprig | 11.45 | 5.04 |
+| dental_duo | rail | 33.43 | 15.39 |
+| dental_duo | cove | 42.61 | 18.85 |
+| squirrel_bramble | bramble | 48.06 | 22.70 |
+| pixel_arc | arc | 34.37 | 16.52 |
+| pixel_arc | harbour | 18.91 | 9.17 |
+| **Whole batch** | **7 variants** | **225.17** | **107.52** |
+
+We ran the paired mode first, then second, then first. Each batch
+started a new coordinator. We left the OS cache alone. Summed command
+times were 250.92, 225.17 and 221.49 s separately and 106.96, 107.52 and
+108.36 s paired. Median batch time fell **52%**. The execution records
+show median sampled CPU lower bounds of 214.13 and 102.09 s, with under
+1 ms total admission wait per batch.
+
+All 14 full receipts matched in each round, including observations and
+denial reasons. The 42 physical questions stayed UNKNOWN. At `485614a0`
+the separate commands took 213.37 and 215.51 s. Only the reviewed input
+identities changed between revisions. Allow roughly half the time for
+both claims together. A single claim still needs the full plan.
+
+We also ran Cove and Rail concurrently in a two-slot pilot. Four
+single decisions took 34.66 s and the two paired commands took 18.98 s.
+Overlap can hide some waiting but still runs each plan twice. On Sprig,
+adding `--strategy preinitialized --preload cad` took 6.53 s for the
+first print command. Two later rounds on that coordinator took 7.45 and
+6.57 s separately, 3.84 and 3.11 s paired. All receipts matched.
+
+### Where this does not save work
+
+For the known failure on unchanged Sprig inputs, run
+`./execute.py --threads 1 model/squirrel_sprig/verification.py --variant sprig --check hands`.
+The grip failed in 0.80 s on first invocation and 0.54 s on repeat,
+against 5.00 and 4.80 s for print acceptance. This focused screen
+cannot approve a print. With a changed verifier it returned INCONCLUSIVE.
+Rechecking the 169 inputs restored the measured failure. Both decisions
+remained **DENY**.
+
+[Fresh Sprig construction and verification](#run-assembly-and-grip-together)
+still requires the raw files. One complete replay with OrcaSlicer 2.4.2
+took 111.41 s on the base and 123.77 s on the candidate. The grip failure
+was available after about 60 and 67 s respectively. Both runs reproduced
+the 19 assembly poses, 18 travel samples, 2.61 mm grip penetration and
+ten missed targets. The two primary programs matched apart from the
+creation time. A changed fan command failed the raw file check. In nine
+fresh tail slices with the same settings, one optional probe generated
+40 extra G1 commands. All nine probes found no supports. Even matching
+decisions cannot justify transferring a raw program.
+
+The [Bridge](../model/pixel_bridge/notes/print.md#reproduce),
+[Roll](../model/pixel_roll/notes/checks.md#reproduce) and
+[Key](../model/pixel_key/notes/checks.md#reproduce) controls are outside
+the timed batch. At `485614a0` their movie records predated five shared
+viewer changes. Playback was INCONCLUSIVE. We exported and checked the
+six videos again, then reran the full plans. The refreshed reports retain
+the original denials and use the new measured values.
+
 ## Five dental beds
 
 Use the [Cove and Rail replay](dental_beds.sh) to compare scheduling
