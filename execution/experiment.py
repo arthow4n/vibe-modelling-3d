@@ -42,7 +42,8 @@ class Limit:
 
     def __post_init__(self):
         bounds = [x for x in (self.minimum, self.maximum) if x is not None]
-        if len(bounds) != 1 or not _number(bounds[0]) or not self.unit.strip():
+        if (len(bounds) != 1 or not _number(bounds[0]) or not self.unit.strip()
+                or isinstance(self.parts, str) or any(not part.strip() for part in self.parts)):
             raise ValueError('Give one finite minimum or maximum and its units')
 
     def margin(self, value):
@@ -67,6 +68,21 @@ def _grid(axes):
             raise ValueError(f'{key} needs a nonempty tuple of distinct choices or a Span')
         values.append(steps)
     return list(product(*values))
+
+
+def _point(mapping, axes, *, reference=False):
+    if mapping.keys() != axes.keys():
+        raise ValueError(f'Provide exactly {list(axes)}')
+    for k, axis in axes.items():
+        x = mapping[k]
+        if isinstance(axis, Span):
+            valid = _number(x) and (reference or axis.low <= x <= axis.high)
+        else:
+            valid = any((_number(x) and _number(y) or type(x) is type(y))
+                        and (reference or x == y) for y in axis)
+        if not valid:
+            raise ValueError(f'{k}={x!r} outside the declared range or wrong type')
+    return tuple(mapping[k] for k in axes)
 
 
 def _ranges(axes):
@@ -106,40 +122,33 @@ class Experiment:
         if not (self.question.strip() and self.action.strip() and self.assumptions.strip()
                 and self.mode in ('calculation', 'CAD', 'simulation', 'measurement')):
             raise ValueError('State the question, action, assumptions and evidence mode')
-        if not self.limits or self.design.keys() & self.vary.keys():
+        if (not self.limits or self.design.keys() & self.vary.keys()
+                or any(not isinstance(k, str) or not k.strip() for k in (*self.design, *self.vary, *self.limits))
+                or any(not isinstance(v, Limit) for v in self.limits.values())):
             raise ValueError('Provide limits and distinct design and variation names')
+        if self.view is not None and (not isinstance(self.view, str) or not self.view.strip()):
+            raise ValueError('Name the inspection that could change the decision')
         if self.objective is not None and self.objective not in self.limits:
             raise ValueError('The objective must name a measured margin')
         if any(type(n) is not int or n < 0 for n in (self.refine, self.extra)):
             raise ValueError('Use nonnegative integer refinement and sample counts')
-        if self.extra and type(self.seed) is not int:
+        if (self.extra or self.seed is not None) and type(self.seed) is not int:
             raise ValueError('Extra samples need an integer seed')
         designs, settings = _grid(self.design), _grid(self.vary)
-
-        def values(point, axes):
-            if point.keys() != axes.keys():
-                raise ValueError(f'Provide exactly {list(axes)}')
-            return tuple(point[k] for k in axes)
-
-        def inside(point):
-            for x, axis in zip(point, self.vary.values()):
-                valid = (_number(x) and axis.low <= x <= axis.high if isinstance(axis, Span)
-                         else x in axis)
-                if not valid:
-                    raise ValueError(f'Condition {x!r} outside the declared range')
-            return point
-
-        origin = (inside(values(self.nominal, self.vary)) if self.nominal is not None else
+        origin = (_point(self.nominal, self.vary) if self.nominal is not None else
                   tuple((a.low+a.high)/2 if isinstance(a, Span) else a[0] for a in self.vary.values()))
         rng = Random(self.seed)
         extra = [tuple(rng.uniform(a.low, a.high) if isinstance(a, Span) else rng.choice(a)
                        for a in self.vary.values()) for _ in range(self.extra)]
         conditions = list(dict.fromkeys([origin, *settings, *extra]))
-        confirm = [inside(values(p, self.vary)) for p in self.confirm]
-        if set(conditions).intersection(confirm) or len(set(confirm)) != len(confirm):
+        confirm = [_point(p, self.vary) for p in self.confirm]
+        references = [(_point(c.design, self.design, reference=True),
+                       _point(c.at, self.vary, reference=True)) for c in self.controls]
+        known = set(conditions) | {p for _, p in references}
+        if known.intersection(confirm) or len(set(confirm)) != len(confirm):
             raise ValueError('Confirmation needs previously untested conditions')
         if probe is not None:
-            conditions, confirm = [inside(values(probe, self.vary))], []
+            conditions, confirm = [_point(probe, self.vary)], []
 
         @cache
         def build(design):
@@ -148,7 +157,10 @@ class Experiment:
         @cache
         def test(design, point):
             spec, at = dict(zip(self.design, design)), dict(zip(self.vary, point))
-            if not self.feasible(**spec, **at):
+            possible = self.feasible(**spec, **at)
+            if type(possible) is not bool:
+                raise TypeError('feasible must return True or False')
+            if not possible:
                 return None
             try:
                 raw = self.measure(build(design), **at)
@@ -171,10 +183,10 @@ class Experiment:
                         margins=margins, failed=failed, missing=missing)
 
         controls = []
-        for c in self.controls:
+        for c, (d, p) in zip(self.controls, references):
             if not c.source.strip() or c.expected not in (Status.PASS, Status.FAIL):
                 raise ValueError('Give the control source and expected outcome')
-            row = test(values(c.design, self.design), values(c.at, self.vary))
+            row = test(d, p)
             controls.append(dict(source=c.source, expected=c.expected, measured=row,
                                  agrees=bool(row and row['status'] == c.expected)))
         disputed = any(not c['agrees'] for c in controls)
@@ -199,6 +211,9 @@ class Experiment:
             batch(new)
             conditions.extend(new)
 
+        # A joint constraint may exclude a condition for *all* designs.
+        # Excluding a difficult case for just one design cannot improve it.
+        covered = set().union(*rows.values())
         alternatives = []
         for design, group in rows.items():
             if not group:
@@ -206,10 +221,11 @@ class Experiment:
             counts = Counter(r['status'] for r in group.values())
             worst = {k: min((r['margins'][k] for r in group.values()
                              if k in r.get('margins', {})), default=None) for k in self.limits}
+            status = Status.INCONCLUSIVE if disputed or unsupported else _outcome(counts)
             alternatives.append(dict(design=dict(zip(self.design, design)), tested=len(group),
-                                     counts=dict(counts), worst=worst, status=_outcome(counts)))
+                                     counts=dict(counts), worst=worst, status=status))
         survivors = [a for a in alternatives if a['status'] == Status.PASS]
-        eligible = [a for a in survivors if a['tested'] == len(conditions)]
+        eligible = [a for a in survivors if a['tested'] == len(covered)]
         proposal = None
         if not (disputed or unsupported) and self.objective and eligible:
             proposal = max(eligible, key=lambda a: a['worst'][self.objective])
@@ -223,6 +239,8 @@ class Experiment:
             reasons.append('Check the simulation against a relevant reference.')
         if not alternatives:
             reasons.append('No feasible observations.')
+        elif self.nominal is not None and origin not in covered and probe is None:
+            reasons.append('The named nominal condition was excluded.')
         if probe is not None:
             reasons.append('Focused measurement only. Compare the full set before choosing.')
         elif self.objective:
@@ -236,16 +254,33 @@ class Experiment:
         details = _contrast(rows, origin, self.vary)
         if probe is None:
             # Offer a real, as yet untested point near the observed change.
-            between = _between(rows, None, tuple(self.vary.values())) - set(conditions) - set(confirm)
-            for point in sorted(between, key=repr):
+            between = _between(rows, None, tuple(self.vary.values())) - known - set(conditions) - set(confirm)
+            anchor = tuple(details['counterexample']['at'].values()) if details else origin
+            candidates = sorted(between, key=lambda p: (_distance(p, anchor, self.vary), repr(p)))
+            if not candidates and not details:
+                # All sampled states can agree and still miss an interior problem.
+                # Offer one new intermediate value next to a limiting sample.
+                if proposal:
+                    group = rows[tuple(proposal['design'].values())]
+                    anchor = min(group, key=lambda p: group[p]['margins'][self.objective])
+                for i, axis in enumerate(self.vary.values()):
+                    if not isinstance(axis, Span):
+                        continue
+                    for x in axis.grid():
+                        p = anchor[:i]+((anchor[i]+x)/2,)+anchor[i+1:]
+                        if p not in known and p not in confirm and p not in covered:
+                            candidates.append(p)
+            for point in candidates:
                 at = dict(zip(self.vary, point))
-                if all(self.feasible(**dict(zip(self.design, d)), **at) for d in designs if rows[d]):
+                active = [d for d in designs if rows[d]]
+                if active and all(self.feasible(**dict(zip(self.design, d)), **at) for d in active):
                     details['try_next'] = at
                     break
         return dict(question=self.question, action=self.action, assumptions=self.assumptions,
                     mode=self.mode, limits={k: asdict(v) for k, v in self.limits.items()},
                     design=_ranges(self.design), vary=_ranges(self.vary), nominal=dict(zip(self.vary, origin)),
-                    seed=self.seed, extra=self.extra, refine=self.refine, conditions=len(conditions),
+                    seed=self.seed, extra=self.extra, refine=self.refine, conditions=len(covered),
+                    excluded=len(conditions) - len(covered),
                     controls=controls, alternatives=alternatives, objective=self.objective,
                     choice=proposal['design'] if proposal and not reasons and not self.view else None,
                     calibration='inconclusive' if disputed or unsupported else 'matched' if controls else 'untested',
@@ -274,22 +309,27 @@ def _between(rows, origin, axes):
     return additions
 
 
-def _contrast(rows, origin, axes):
-    def distance(a, b):
-        return (sum(x != y for x, y in zip(a, b)),
-                sum(abs(x-y)/(axis.high-axis.low) for x, y, axis in zip(a, b, axes.values())
-                    if isinstance(axis, Span)))
+def _distance(a, b, axes):
+    return (sum(x != y for x, y in zip(a, b)),
+            sum(abs(x-y)/(axis.high-axis.low) if isinstance(axis, Span) else int(x != y)
+                for x, y, axis in zip(a, b, axes.values())))
 
+
+def _contrast(rows, origin, axes):
     for group in rows.values():
         failed = [p for p, r in group.items() if r['status'] == Status.FAIL]
         if not failed:
             continue
-        p = min(failed, key=lambda x: distance(x, origin))
+        p = min(failed, key=lambda x: _distance(x, origin, axes))
         row = group[p]
         passing = [q for q, r in group.items() if r['status'] == Status.PASS]
         contrast = dict(counterexample=row, nominal_sample=group.get(origin))
+        for alternative in rows.values():
+            if p in alternative and alternative[p]['status'] == Status.PASS:
+                contrast['same_conditions'] = alternative[p]
+                break
         if passing:
-            q = min(passing, key=lambda x: distance(x, p))
+            q = min(passing, key=lambda x: _distance(x, p, axes))
             contrast.update(neighbour=group[q], changed=[k for k, a, b in zip(axes, q, p) if a != b])
             i = next(i for i, (x, y) in enumerate(zip(q, p)) if x != y)
             if len(contrast['changed']) == 1 and _number(p[i]) and _number(q[i]):

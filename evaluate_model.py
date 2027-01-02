@@ -201,7 +201,7 @@ def evaluate_request(args, cache=None, progress=None):
                 shown.append((obj, options.get('name'), style.get('color') if isinstance(style, dict) else None))
             before = time.monotonic()
             identity=args.get("identity")
-            reused=cache is not None and cache.get("identity")==identity
+            reused=cache is not None and cache.get("identity")==identity and 'shape' in cache
             experiment = None
             if reused:
                 shape=cache["shape"]
@@ -225,9 +225,9 @@ def evaluate_request(args, cache=None, progress=None):
                 if (experiment is not None and namespace.get('result') is None and not outputs
                         and not any(args.get(k) for k in ('exports','views','review','inspect',
                                                           'list_inspections','inspection_specs'))):
-                    _measure(experiment, report, error, args.get('probe'))
-                    report['ok'] = not report['errors']
                     report['reuse'] = dict(identity=identity)
+                    _measure(experiment, report, error, args.get('probe'), cache)
+                    report['ok'] = not report['errors']
                     return report
                 before=time.monotonic()
                 with span("cad.selection"):
@@ -256,12 +256,14 @@ def evaluate_request(args, cache=None, progress=None):
             if args.get('probe') is not None and experiment is None:
                 raise ValueError('--probe needs an experiment on this entry')
             if experiment is not None and not args.get('list_inspections') and not args.get('first_look'):
-                _measure(experiment, report, error, args.get('probe'))
+                _measure(experiment, report, error, args.get('probe'), cache)
                 if report['errors']:
                     return report
             elif experiment is None and not args.get('first_look'):
                 from cad_inspection import PoseSeries
-                actions = [name for name, item in inspections.items() if isinstance(item, PoseSeries)] if isinstance(inspections, dict) else []
+                from collections.abc import Mapping
+                actions = ([name for name, item in inspections.items() if isinstance(item, PoseSeries)]
+                           if isinstance(inspections, Mapping) else [])
                 if actions or isinstance(subject, cq.Assembly) and sum(1 for _ in subject) > 1:
                     report['untested'] = dict(actions=actions)
             artifact_identity=None
@@ -367,11 +369,24 @@ def evaluate_request(args, cache=None, progress=None):
     return report
 
 
-def _measure(experiment, report, error, probe):
+def _measure(experiment, report, error, probe, cache):
+    """Keep at most one complete study in an explicitly deterministic worker."""
     start = time.monotonic()
+    reuse = report['reuse']
     try:
         with span('cad.experiment'):
-            report['experiment'] = experiment.run(probe=probe)
+            key = reuse['identity'], json.dumps(probe, sort_keys=True, allow_nan=False)
+            reuse['experiment'] = cache is not None and cache.get('measured') == key
+            if reuse['experiment']:
+                report['experiment'] = cache['study']
+            else:
+                study = experiment.run(probe=probe)
+                json.dumps(study, allow_nan=False)
+                report['experiment'] = study
+                if (cache is not None and study['calibration'] != 'inconclusive'
+                        and study['samples'] and all(row['status'] in ('PASS', 'FAIL')
+                            for row in (*study['samples'], *study['confirmation']))):
+                    cache.update(measured=key, study=study)
     except Exception as exc:
         error('experiment', exc)
     report['timings_seconds']['experiment'] = time.monotonic()-start
@@ -379,8 +394,6 @@ def _measure(experiment, report, error, probe):
 
 def _next_experiment(report, args, source, run_id):
     """Keep the next useful test beside the evidence. Never consume a saved verdict."""
-    from execution.identity import fingerprint
-    from execution.telemetry import write_record
     untested = report.pop('untested', None)
     study = report.get('experiment')
     if not (study or untested or args.first_look):
@@ -404,9 +417,17 @@ def _next_experiment(report, args, source, run_id):
     if args.first_look:
         decision['next'] = ('Open 01.png. What happens next, what is hidden, and which angle or '
                             'measurement could prove your reading wrong? Then compare with the checks.')
-        command.extend(['--compare', 'all'] if args.compare else ['--review'])
+        if args.compare:
+            command.extend(arg for item in args.compare for arg in ('--compare', item))
+        else:
+            command.append('--review')
     elif study:
         view = study['view']
+        if args.probe is not None:
+            command.extend(['--probe', json.dumps(args.probe)])
+        elif 'counterexample' in study:
+            bad = study['counterexample']
+            decision['reproduce'] = shlex.join([*command, '--probe', json.dumps(bad['at'])])
         if 'try_next' in study:
             decision['countercheck'] = shlex.join([*command, '--probe', json.dumps(study['try_next'])])
         if view:
@@ -437,12 +458,26 @@ def _next_experiment(report, args, source, run_id):
                                 'with the earlier parts in place.')
         decision['help'] = 'execution/README.md#try-to-disprove-a-design'
     decision['command'] = shlex.join(command)
-    history = dict(state=decision['state'], image_sha256=picture.get('sha256'))
-    if study:
+
+
+def _record_experiment(report):
+    """Link the decisive observations in the existing bounded local history."""
+    from execution.identity import fingerprint
+    from execution.telemetry import write_record
+    decision = report.get('decision')
+    if not decision or not decision['run_id'] or not report['ok']:
+        return
+    history = dict(state=decision['state'], identity=report.get('reuse', {}).get('identity'))
+    if picture := report.get('review_image'):
+        history.update(image_sha256=picture['sha256'], opened='unknown')
+    if study := report.get('experiment'):
         history.update(question_sha256=fingerprint(study['question']), samples_sha256=fingerprint(study),
-                       conditions=study['conditions'], counterexample='counterexample' in study)
-    if run_id:
-        write_record(run_id, dict(exploration=history, source_sha256=report['source_sha256']))
+                       conditions=study['conditions'], calibration=study['calibration'],
+                       choice=study['choice'], probe=study['probe'], counterexample=study.get('counterexample'))
+        if study['probe'] is not None:
+            history['observations'] = study['samples']
+    write_record(decision['run_id'], dict(exploration=history, source=report['file_path'],
+                                          source_sha256=report['source_sha256']))
 
 
 def worker(request, response):
@@ -884,7 +919,9 @@ def emit_report(report, args):
             from execution.artifacts import destinations, validate_output_paths
             from execution.identity import cad_identity, digest
             exports = [item for item in report.get("exports", []) if item.get("ok")]
-            with destinations([args.report, *(item["path"] for item in exports)]):
+            image = report.get('review_image')
+            with destinations([args.report, *(item["path"] for item in exports),
+                               *([image['path']] if image else [])]):
                 publication=getattr(args,'_publication',None)
                 if publication:
                     validate_output_paths([args.report], [publication[0], *publication[1]])
@@ -896,6 +933,8 @@ def emit_report(report, args):
                     raise RuntimeError('Slice input changed before report publication; previous report preserved')
                 if any(digest(Path(item["path"])) != item["sha256"] for item in exports):
                     raise RuntimeError("Export changed before report publication. Previous report preserved.")
+                if image and digest(image['path']) != image['sha256']:
+                    raise RuntimeError('Image changed before report publication. Previous report preserved.')
                 args.report.parent.mkdir(parents=True, exist_ok=True)
                 # A failed write must not truncate an earlier useful report.
                 with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=args.report.parent,
@@ -910,6 +949,10 @@ def emit_report(report, args):
         except (OSError,RuntimeError,ValueError) as exc:
             report["ok"] = False
             report.setdefault("errors", []).append({"stage": "report", "message": str(exc)})
+            if 'decision' in report:
+                report['decision'].update(state='open', next='Resolve the report error before choosing.')
+            if 'experiment' in report:
+                report['experiment']['choice'] = None
     output = report
     if args.summary:
         output = {key: report[key] for key in
@@ -917,7 +960,7 @@ def emit_report(report, args):
                    "inspections", "inspection_sheet", "available_inspections", "review", "review_image",
                    "timings_seconds", "versions", "diagnostics", "reuse", "decision") if key in report}
         if 'experiment' in report:
-            output['experiment'] = {k:v for k,v in report['experiment'].items()
+            output['experiment'] = {k: v for k, v in report['experiment'].items()
                                     if k != 'samples' or args.probe is not None}
         if 'inspections' in report:
             # Long comparisons can have dozens of ordinary motion samples.
@@ -1014,7 +1057,7 @@ def main(argv=None):
     parser.add_argument('--first-look', action='store_true',
                         help='Show only numbered pictures at the same scale before reading explanations. '
                              'Use with --compare all for alternatives.')
-    parser.add_argument('--probe', metavar='JSON', type=json.loads,
+    parser.add_argument('--probe', metavar='JSON',
                         help='Measure one set of conditions on every design in the declared experiment')
     parser.add_argument('--list-inspections', action='store_true',
                         help='List object inspection names without invoking their factories')
@@ -1054,9 +1097,13 @@ def main(argv=None):
                         help="Print compact stage and check results. Add --report to retain the complete evidence")
     args = parser.parse_args(argv)
     args._explicit_dependencies = args.dependency.copy()
-    if args.probe is not None and (not isinstance(args.probe, dict) or args.first_look
-                                   or args.slice_existing or args.list_inspections):
-        parser.error('--probe needs a JSON object and a model experiment')
+    if args.probe is not None:
+        try:
+            args.probe = json.loads(args.probe)
+        except ValueError as exc:
+            parser.error(f'Invalid --probe: {exc}')
+        if not isinstance(args.probe, dict) or args.first_look or args.slice_existing or args.list_inspections:
+            parser.error('--probe needs a JSON object and a model experiment')
     if args.first_look:
         if args.inspect or args.export or args.mesh or args.slice or args.views != 'none':
             parser.error('Use --first-look alone or with --compare before drawings and exports')
@@ -1285,6 +1332,7 @@ def main(argv=None):
         _cancellation.reset(cancellation_token)
     _next_experiment(report, args, source, request['run_id'])
     emit_report(report, args)
+    _record_experiment(report)
     if not report["ok"]:
         return 1
     return 2 if args.slice and pair_ready and report["slice"]["review_required"] else 0

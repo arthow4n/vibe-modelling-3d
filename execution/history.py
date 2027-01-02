@@ -57,12 +57,20 @@ def perfetto_event(resource, span):
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument('--last', type=int, default=20)
+    p.add_argument('--model', type=Path, help='Follow an entry’s local experiments and generated views')
     p.add_argument('--perfetto', type=Path)
     p.add_argument('--run')
     p.add_argument('--incomplete',action='store_true')
     p.add_argument('--stats',action='store_true',help='Compare grouped historical latency without rerunning work')
     p.add_argument('--compare',nargs=2,metavar=('RUN_A','RUN_B'))
     args = p.parse_args(argv)
+    if args.model:
+        model = str(args.model.resolve())
+        rows = [r for r in iter_records() if r.get('source') == model and 'exploration' in r]
+        rows.sort(key=lambda r: r.get('start_unix_ns', 0))
+        keys = ('start_unix_ns', 'run_id', 'source_sha256', 'revision', 'status', 'exploration')
+        print(json.dumps([{k: r.get(k) for k in keys} for r in rows[-args.last:]], indent=2))
+        return 0
     if args.incomplete:
         files=list((data_root()/'jobs').glob('*.json'))
         from .lifecycle import process_identity

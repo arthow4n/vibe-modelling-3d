@@ -77,13 +77,16 @@ or one action as a silent video. Keep the same actions in the manual review.
 Label assumptions, omitted handoffs and known problems where they occur.
 
 **Before detailing a consequential choice, try to disprove it.** Which
-variation in fit, action, load or release would change your choice? Run
+variation in fit, action, manufacture, load or release would change it? Run
 the [cheap countercheck](execution/README.md#try-to-disprove-a-design)
 in the rough model with `./evaluate_model.py path/to/rough.py --summary`.
 Start without a drawing if useful. For a visual question, add
 `--compare all --first-look`, open the board and choose the next view
 and measurement yourself. Change or keep the design on the evidence.
-Leave unsupported decisions open. A simple part can keep a local check.
+Use [mechanics](physical_analysis/README.md#design-backwards-from-a-press)
+when the input and reaction matter. Leave unsupported decisions open and
+identify the smallest physical trial that would settle them. A simple part
+can keep a local check.
 
 ## Shared engineering execution
 
