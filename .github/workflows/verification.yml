@@ -36,8 +36,16 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin master
           git diff --word-diff=plain FETCH_HEAD HEAD -- 'model/*/notes/verification_sources.json' 'model/*/verification.py' model/pixel_three/access.mjs docs/objects/three-seating.mjs
+      - name: Provide software EGL for the headless CAD comparison
+        run: |
+          packages=(libegl1 libegl-mesa0 libgl1-mesa-dri)
+          if ! dpkg -s "${packages[@]}" >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends "${packages[@]}"
+          fi
       - name: Check reporting, acceptance, entry points, Arc and CAD reuse
         run: |
+          export LIBGL_ALWAYS_SOFTWARE=1
           python3 -m venv "$RUNNER_TEMP/tools"
           "$RUNNER_TEMP/tools/bin/pip" install uv==0.13.16
           export PATH="$RUNNER_TEMP/tools/bin:$PATH"
