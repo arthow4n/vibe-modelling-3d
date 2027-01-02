@@ -370,6 +370,7 @@ supported Ubuntu images and syncs [locked dependencies](uv.lock).
 On a provisioned worker use `uv sync --locked` or `uv run --locked`.
 For the first look, try `./evaluate_model.py model/storage_tray/storage_tray.py --review --summary`.
 
+- [Test a design before detailing it](execution/README.md#try-to-disprove-a-design). Try [a float without CAD or a contact seen from another angle](examples/experiments/README.md).
 - [Export STEP](execution/README.md#cad-evaluation-and-exports) with `./evaluate_model.py model/<object>/<object>.py --export`. Use `--slice` for an OrcaSlicer check on a local mesh. [Reproduce an earlier slice](execution/README.md#recover-an-earlier-slice-input) · [Execution contracts](execution/README.md).
 - [Physical analysis](physical_analysis/README.md) covers force and moment balance, deflection and contact. [Design backwards from a press](physical_analysis/README.md#design-backwards-from-a-press) or [release a lid](physical_analysis/README.md#what-happens-when-you-let-go) to see how a MuJoCo experiment drives the CAD review.
 - [Assembly from loose parts](cad_inspection/README.md#assembly-from-loose-parts) combines a visual guide and [rigid-path checks](assembly_geometry/README.md#from-loose-parts-to-a-fitted-assembly). Try `./evaluate_model.py examples/quarter_turn.py --compare all --summary`.

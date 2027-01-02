@@ -103,6 +103,7 @@ experiment = Experiment(
     assumptions='Archived return samples. Rigid plane from mouth toward cameras. No cloth or human.',
     design={'include_stem': (True, False)},
     vary={'phase': ('touch', 'loaded return', 'cycle'), 'mouth_mm': (-58, -48, -38),
-          'front_mm': Span(20, 60)},
+          'front_mm': Span(40, 60)},
+    nominal={'phase': 'touch', 'mouth_mm': -58, 'front_mm': 40},
     measure=clearance, limits={'reserve': Limit('mm', minimum=0, parts=('probe', 'face'))},
     view='after')

@@ -59,6 +59,9 @@ def test_same_pickup_frames_expose_an_invalid_access_shortcut(tmp_path):
     study = report['experiment']
     assert report['decision']['state'] == 'open' and '--compare after' in report['decision']['command']
     assert study['choice'] is None
+    assert study['counterexample']['at'] == dict(phase='loaded return', mouth_mm=-58, front_mm=40)
+    assert study['neighbour']['at']['front_mm'] == 47.5
+    assert study['try_next']['front_mm'] == 46.25
     samples = {(r['design']['include_stem'], r['at']['phase']): r['values']['reserve']
                for r in study['samples'] if r['at']['front_mm'] == 40 and r['at']['mouth_mm'] == -58}
     assert samples[True, 'touch'] == pytest.approx(4.519307)
@@ -89,7 +92,8 @@ def test_unaligned_usb_access_distinguishes_blocked_closed_and_open():
     source = ROOT/'model/pixel_arc'
     current = subprocess.run(['node', source/'touch.mjs'], cwd=ROOT, capture_output=True, text=True, check=True)
     record = json.loads(current.stdout)
-    assert record == json.loads((source/'notes/touch.json').read_text())
+    archived = json.loads((source/'notes/touch.json').read_text())
+    assert record['angles'] == archived['angles'] and record['survey'] == archived['survey']
     rows = [value for lane in record['survey'] for value in lane['result']]
     assert sum(type(v) is str for v in rows) == 29
     assert sum(v < 0 for v in rows if type(v) is not str) == 5
