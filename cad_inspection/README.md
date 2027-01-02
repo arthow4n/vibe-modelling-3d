@@ -478,6 +478,8 @@ before using colour to explain the joint.
 Start with `./evaluate_model.py path/to/rough.py --compare all --first-look`.
 Open `review_image.path`. The numbered board keeps one scale and hides
 captions, arrows and verdicts. Compare with [real use](../examples/fit/motion.md#before-fitting-the-hand).
+For an assembly, the middle panel shows the middle sample. The annotated
+review may show a different pose selected for the worst overlap.
 Which part looks heavy or unnecessary? Where would you reach? What
 supports the load when contact changes? Name something hidden that could
 reverse your reading. Choose a section, other side or in-between pose and

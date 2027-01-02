@@ -31,7 +31,10 @@ no remote. Their task messages contained only the order and local work
 constraints. **The harness also injected the parent instructions** despite
 the no-history setting. It exposed the purpose and evaluation criteria.
 Copies shared a filesystem. An independent command-line session could
-not authenticate. It produced no model.
+not authenticate. It produced no model. For an independent replay use
+`maple`, `cedar`, `holly` and `ash`. The later snapshot (`fir`) also
+contained a unit test with the same spacer dimensions. We cannot tell
+whether the participant saw it. The current fixture uses other dimensions.
 
 ## What to check after the work
 
@@ -57,16 +60,16 @@ workflow. The first changed pair used `04270ec7` and the repeat used
 `b9462e33`. The latter added linked history, stronger calibration checks
 and more targeted probes. Both snapshots precede this answer key.
 
-| Copy | Task | Revision | Runs | Seconds | Lines | Result |
+| Copy | Task | Revision | Runs | Seconds | Lines | Local work and result |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| maple | Jig | Base | 6 | 77.0 | 162 | R48.60, 0.60 mm gap |
-| cedar | Jig | First change | 7 | 48.3 | 169 | R48.70, 0.50 mm gap |
-| willow | Jig | Base | 7 | 72.1 | 210 | R48.65, 0.55 mm gap |
-| hazel | Jig | Repeat change | 9 | 72.7 | 175 | R48.60, 0.60 mm gap |
-| holly | Spacer | Base | 5 | 67.4 | 34 | Exterior and bore drawings |
-| ash | Spacer | First change | 2 | 21.0 | 52 | Cutaway and STEP |
-| birch | Spacer | Base | 2 | 35.1 | 42 | Cutaway and dimensions |
-| fir | Spacer | Repeat change | 1 | 14.3 | 22 | Four views and dimensions |
+| maple | Jig | Base | 6 | 77.0 | 162 | `sweep.py`, rotor STEP, operation board. R48.60, 0.60 mm gap |
+| cedar | Jig | First change | 7 | 48.3 | 169 | `sweep.py`, probe, numbered and labelled jig boards. R48.70, 0.50 mm gap |
+| willow | Jig | Base | 7 | 72.1 | 210 | `clearance.py`, CAD board and `turn.png`. R48.65, 0.55 mm gap |
+| hazel | Jig | Repeat change | 9 | 72.7 | 175 | `blank.py`, probes, sweep, jig boards and STEP check. R48.60, 0.60 mm gap |
+| holly | Spacer | Base | 5 | 67.4 | 34 | Exterior and bore drawings, `check.py` |
+| ash | Spacer | First change | 2 | 21.0 | 52 | Cutaway, STEP and `check.py` |
+| birch | Spacer | Base | 2 | 35.1 | 42 | Cutaway, dimensions and `check.py` |
+| fir | Spacer | Repeat change | 1 | 14.3 | 22 | `spacer.py`, four views and dimensions |
 
 The [execution-only analyzer](../WORKFLOW.md#quick-timing-handoff-without-session-files)
 counts retained managed commands, including failures, with overlap counted

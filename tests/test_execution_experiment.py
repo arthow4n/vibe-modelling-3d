@@ -299,7 +299,7 @@ def test_history_does_not_save_free_text_and_incomplete_rows_are_not_reused(tmp_
 def test_no_form_for_a_spacer_and_no_promotion_from_an_image(tmp_path, monkeypatch):
     monkeypatch.setenv('ENGINEERING_DATA', str(tmp_path/'data'))
     path = tmp_path/'rough.py'
-    plain = "import cadquery as cq\nresult = cq.Workplane().circle(6).circle(2.6).extrude(6)\n"
+    plain = "import cadquery as cq\nresult = cq.Workplane().circle(8).circle(3.1).extrude(5)\n"
     path.write_text(plain)
     assert 'decision' not in evaluate(path)
     path.write_text(plain + 'result = [result, result.translate((20,0,0))]\n')

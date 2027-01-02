@@ -22,6 +22,10 @@ The brief came after the shared search was frozen at `b9462e33`. A separate
 agent supplied dimensions and a goal without a solution. We set aside a
 first brief too similar to the rotating jig. The float was new to the
 implementer. No answer or failure location was given to the search.
+After the trial, tests prompted fixes to the treatment of known failures,
+missing readings and unsigned instrument counts. Replaying all 2,395
+design and condition pairs and 15 held-out readings gave the same
+measurements, failures and choice.
 
 | Change from nominal | Dry height at Ø44 | Decision |
 | --- | ---: | --- |
