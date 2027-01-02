@@ -104,7 +104,10 @@ def run_cad(request,pool,cancelled,deadline,isolated=False,progress=None):
         for view in managed['views']:
             name=f"{Path(request['source']).stem}_{view}.png"
             remap[str(Path(directory)/name)]=str(Path(managed['output_dir'])/name)
-        if managed.get('review'):
+        if managed.get('first_look'):
+            name = Path(Path(request['source']).stem + '_first') / '01.png'
+            remap[str(Path(directory)/name)] = str(Path(managed['output_dir'])/name)
+        elif managed.get('review'):
             for ext in ('html', 'png'):
                 name = Path(request['source']).stem + '_review.' + ext
                 remap[str(Path(directory)/name)] = str(Path(managed['output_dir'])/name)

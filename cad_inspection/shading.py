@@ -91,6 +91,8 @@ def panel_scales(scenes, framing, width, height):
     fit = [min((width-48)/max(x, 1e-6), (height-28)/max(y, 1e-6))
            for _, (x, y, _) in framing]
     common = min(fit)
+    if all(s.get('neutral') for s in scenes):
+        return [common]*len(fit)
     # A single uncropped pose makes the entire series a whole-object view.
     full = {s['series']['name'] for s in scenes if s.get('series') and not s.get('frame')}
     return [f if s.get('installation') or s.get('frame') and not (s.get('series') and s['series']['name'] in full)
@@ -244,7 +246,7 @@ def sheet(data):
         image.paste(pic, (x+(width-dx)//2, y+54+(h-dy)//2))
         draw.rectangle((x, y, x+width-1, y+h+61), outline='#dce2e0')
         title = ' '.join(scene['title'].split())
-        if seq := scene.get('series'):
+        if not scene.get('neutral') and (seq := scene.get('series')):
             title = f"{seq['value']:g} {seq['units']}  ·  {title}"
         if scale > common*1.001:
             draw.text((x+width-22, y+43), f'Enlarged ×{scale/common:.3g}', font=small,

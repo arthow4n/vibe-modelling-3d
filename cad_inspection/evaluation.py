@@ -85,7 +85,7 @@ def evaluate(registry, subject, args, report, artifacts, retained, write, error)
                 row['instruction'] = checked.caption
             view = inspection.view
             # Keep drawings with details the shaded views cannot show.
-            if (args.get('compare') and not view.section and not view.show_hidden
+            if args.get('first_look') or (args.get('compare') and not view.section and not view.show_hidden
                     and all(isinstance(a, Arrow) for a in view.annotations)):
                 if view.frame.region:
                     projected_frame(view, prepared)

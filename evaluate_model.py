@@ -202,11 +202,13 @@ def evaluate_request(args, cache=None, progress=None):
             before = time.monotonic()
             identity=args.get("identity")
             reused=cache is not None and cache.get("identity")==identity
+            experiment = None
             if reused:
                 shape=cache["shape"]
                 subject=cache['subject']
                 shown=cache['shown']
                 inspections=cache['inspections']
+                experiment=cache.get('experiment')
                 report["geometry"]=cache["geometry"].copy()
                 report["reuse"]={"geometry":True,"identity":identity,
                     "origin_build_seconds":cache["build_seconds"]}
@@ -215,6 +217,18 @@ def evaluate_request(args, cache=None, progress=None):
                 with span("cad.construction"):
                     namespace = runpy.run_path(str(path), init_globals={"show_object": show_object}, run_name="__cqgi__")
                 report["timings_seconds"]["build"] = time.monotonic() - before
+                experiment = namespace.get('experiment')
+                if experiment is not None:
+                    from execution.experiment import Experiment
+                    if type(experiment) is not Experiment:
+                        raise TypeError('Declare an Experiment with a measurement function, not a saved report')
+                if (experiment is not None and namespace.get('result') is None and not outputs
+                        and not any(args.get(k) for k in ('exports','views','review','inspect',
+                                                          'list_inspections','inspection_specs'))):
+                    _measure(experiment, report, error, args.get('probe'))
+                    report['ok'] = not report['errors']
+                    report['reuse'] = dict(identity=identity)
+                    return report
                 before=time.monotonic()
                 with span("cad.selection"):
                     subject = namespace.get("result")
@@ -234,10 +248,22 @@ def evaluate_request(args, cache=None, progress=None):
                 if cache is not None and report["geometry"]["valid"]:
                     cache.clear()
                     cache.update(identity=identity,shape=shape,subject=subject,shown=shown,inspections=inspections,
+                        experiment=experiment,
                         inspection_results={},geometry=report["geometry"].copy(),
                         build_seconds=report["timings_seconds"]["build"])
             if not report["geometry"]["valid"]:
                 raise ValueError("Selected geometry is invalid; exports and views skipped")
+            if args.get('probe') is not None and experiment is None:
+                raise ValueError('--probe needs an experiment on this entry')
+            if experiment is not None and not args.get('list_inspections') and not args.get('first_look'):
+                _measure(experiment, report, error, args.get('probe'))
+                if report['errors']:
+                    return report
+            elif experiment is None and not args.get('first_look'):
+                from cad_inspection import PoseSeries
+                actions = [name for name, item in inspections.items() if isinstance(item, PoseSeries)] if isinstance(inspections, dict) else []
+                if actions or isinstance(subject, cq.Assembly) and sum(1 for _ in subject) > 1:
+                    report['untested'] = dict(actions=actions)
             artifact_identity=None
             if reused:artifact_identity=cache.get('artifact_identity')
             if (args['exports'] or args['views']) and artifact_identity is None:
@@ -314,22 +340,109 @@ def evaluate_request(args, cache=None, progress=None):
                 try:
                     from cad_inspection.review import build
                     target = Path(args['output_dir']) / f'{path.stem}_review.html'
-                    contents, image, details = build(path, subject, shown, report.get('inspections', ()), retained)
+                    contents, image, details = build(path, subject, shown, report.get('inspections', ()), retained,
+                                                     first_look=args.get('first_look', False))
                     if image:
-                        atomic_bytes(target.with_suffix('.png'), image)
-                        report['review_image'] = dict(ok=True, path=str(target.with_suffix('.png')))
-                    atomic_bytes(target, contents)
-                    report['review'] = dict(ok=True, path=str(target), **details)
+                        picture = (target.parent / (path.stem+'_first') / '01.png'
+                                   if args.get('first_look') else target.with_suffix('.png'))
+                        atomic_bytes(picture, image)
+                        report['review_image'] = dict(ok=True, path=str(picture), sha256=digest(picture))
+                    if args.get('first_look'):
+                        for k in ('assembly', 'inspections', 'available_inspections'):
+                            report.pop(k, None)
+                    else:
+                        atomic_bytes(target, contents)
+                        report['review'] = dict(ok=True, path=str(target), **details)
                 except Exception as exc:
                     error('review', exc)
                 report['timings_seconds']['review'] = time.monotonic()-before
         except Exception as exc:
             error("build", exc)
-    os.chdir(previous_cwd);sys.path[:]=previous_path
+        finally:
+            os.chdir(previous_cwd)
+            sys.path[:]=previous_path
     if report["errors"] and log.getvalue():
         report["diagnostics"] = log.getvalue()[:16384]
     report["ok"] = not report["errors"]
     return report
+
+
+def _measure(experiment, report, error, probe):
+    start = time.monotonic()
+    try:
+        with span('cad.experiment'):
+            report['experiment'] = experiment.run(probe=probe)
+    except Exception as exc:
+        error('experiment', exc)
+    report['timings_seconds']['experiment'] = time.monotonic()-start
+
+
+def _next_experiment(report, args, source, run_id):
+    """Keep the next useful test beside the evidence. Never consume a saved verdict."""
+    from execution.identity import fingerprint
+    from execution.telemetry import write_record
+    untested = report.pop('untested', None)
+    study = report.get('experiment')
+    if not (study or untested or args.first_look):
+        return
+    command = ['./evaluate_model.py', os.path.relpath(source, REPO_ROOT), '--summary']
+    for p in args._explicit_dependencies:
+        command.extend(['--dependency', os.path.relpath(p, REPO_ROOT)])
+    if args.output_dir != 'renders/scratch':
+        command.extend(['--output-dir', args.output_dir])
+    command.extend(arg for p in args.view_spec for arg in ('--view-spec', os.path.relpath(p, REPO_ROOT)))
+    decision = dict(run_id=run_id, state='open')
+    report['decision'] = decision
+    picture = report.get('review_image', {})
+    if picture:
+        decision.update(image='generated', opened='unknown')
+    if not report['ok']:
+        decision['next'] = 'Resolve the command error before using the results.'
+        if study:
+            study['choice'] = None
+        return
+    if args.first_look:
+        decision['next'] = ('Open 01.png. What happens next, what is hidden, and which angle or '
+                            'measurement could prove your reading wrong? Then compare with the checks.')
+        command.extend(['--compare', 'all'] if args.compare else ['--review'])
+    elif study:
+        view = study['view']
+        if 'try_next' in study:
+            decision['countercheck'] = shlex.join([*command, '--probe', json.dumps(study['try_next'])])
+        if view:
+            command.extend(['--compare', view])
+            if not picture or not any(r.get('series', {}).get('name', r['name']) == view
+                                      for r in report.get('inspections', [])):
+                study['unresolved'].append('Inspect the named comparison on this revision.')
+            # A generated view can help falsify a proposal. It cannot certify interpretation.
+            study['choice'] = None
+            decision['next'] = 'Open the comparison and test a competing explanation before choosing.'
+        if study['unresolved']:
+            decision['next'] = study['unresolved'][0]
+        elif study['choice'] is not None:
+            decision.update(state='candidate on tested conditions only',
+                            next='Check the limiting case against the actual part. No release claim.')
+        elif not view:
+            decision['next'] = ('Reproduce the difference before changing the design.' if 'counterexample' in study
+                                else 'Challenge the most uncertain assumption or measure the missing quantity.')
+    else:
+        actions = untested['actions']
+        if actions:
+            command.extend(['--compare', actions[0], '--first-look'])
+            decision['next'] = ('What drives and supports the moving part between these poses? '
+                                'Inspect the sequence and vary the most doubtful start or load.')
+        else:
+            command.extend(['--first-look'])
+            decision['next'] = ('Can the loose parts reach these positions? Check the tightest move '
+                                'with the earlier parts in place.')
+        decision['help'] = 'execution/README.md#try-to-disprove-a-design'
+    decision['command'] = shlex.join(command)
+    history = dict(state=decision['state'], image_sha256=picture.get('sha256'))
+    if study:
+        history.update(question_sha256=fingerprint(study['question']), samples_sha256=fingerprint(study),
+                       conditions=study['conditions'], counterexample='counterexample' in study)
+    if run_id:
+        write_record(run_id, dict(exploration=history, source_sha256=report['source_sha256']))
 
 
 def worker(request, response):
@@ -802,7 +915,10 @@ def emit_report(report, args):
         output = {key: report[key] for key in
                   ("ok", "file_path", "source_sha256", "geometry", "views", "exports", "errors", "assembly",
                    "inspections", "inspection_sheet", "available_inspections", "review", "review_image",
-                   "timings_seconds", "versions", "diagnostics", "reuse") if key in report}
+                   "timings_seconds", "versions", "diagnostics", "reuse", "decision") if key in report}
+        if 'experiment' in report:
+            output['experiment'] = {k:v for k,v in report['experiment'].items()
+                                    if k != 'samples' or args.probe is not None}
         if 'inspections' in report:
             # Long comparisons can have dozens of ordinary motion samples.
             # Keep every check and error, plus the chosen stills in chat.
@@ -895,6 +1011,11 @@ def main(argv=None):
                              'Repeat for several or use all. Implies --review.')
     parser.add_argument('--review', action='store_true',
                         help='Offline interactive HTML of the result or ordered --inspect poses, plus a shaded PNG with EGL')
+    parser.add_argument('--first-look', action='store_true',
+                        help='Show only numbered pictures at the same scale before reading explanations. '
+                             'Use with --compare all for alternatives.')
+    parser.add_argument('--probe', metavar='JSON', type=json.loads,
+                        help='Measure one set of conditions on every design in the declared experiment')
     parser.add_argument('--list-inspections', action='store_true',
                         help='List object inspection names without invoking their factories')
     parser.add_argument('--view-spec', type=Path, action='append', default=[], metavar='JSON',
@@ -932,6 +1053,14 @@ def main(argv=None):
     parser.add_argument("--summary", action="store_true",
                         help="Print compact stage and check results. Add --report to retain the complete evidence")
     args = parser.parse_args(argv)
+    args._explicit_dependencies = args.dependency.copy()
+    if args.probe is not None and (not isinstance(args.probe, dict) or args.first_look
+                                   or args.slice_existing or args.list_inspections):
+        parser.error('--probe needs a JSON object and a model experiment')
+    if args.first_look:
+        if args.inspect or args.export or args.mesh or args.slice or args.views != 'none':
+            parser.error('Use --first-look alone or with --compare before drawings and exports')
+        args.review = True
     if args.compare:
         if args.inspect:
             parser.error('Choose --compare for the comparison or --inspect for full drawings')
@@ -1047,7 +1176,9 @@ def main(argv=None):
             parser.error(f"{item['format']} output path must be distinct from the source")
         paths.add(path)
     destinations = {output_dir / f"{source.stem}_{view}.png" for view in views}
-    if args.review:
+    if args.first_look:
+        destinations.add(output_dir / (source.stem+'_first') / '01.png')
+    elif args.review:
         args.dependency.extend(REPO_ROOT / 'cad_inspection' / filename for filename in
                                ('review.html', 'walkthrough.js', 'assembly_movie.js', 'export_video.js'))
         editor = REPO_ROOT / 'docs/sketch/portable.txt'
@@ -1068,7 +1199,7 @@ def main(argv=None):
                "show_hidden": args.show_hidden, "exports": exports,"fresh":args.fresh}
     if args.mesh or args.slice:
         request["mesh_record"] = str(record)
-    request.update(inspect=args.inspect, compare=bool(args.compare),
+    request.update(inspect=args.inspect, compare=bool(args.compare), first_look=args.first_look, probe=args.probe,
                    list_inspections=args.list_inspections, review=args.review,
                    inspection_specs=inspection_specs)
     from execution.identity import cad_identity, digest, runtime_identity
@@ -1152,6 +1283,7 @@ def main(argv=None):
         if slice_executor:slice_executor.shutdown(wait=True,cancel_futures=True)
         if slice_temporary:slice_temporary.cleanup()
         _cancellation.reset(cancellation_token)
+    _next_experiment(report, args, source, request['run_id'])
     emit_report(report, args)
     if not report["ok"]:
         return 1

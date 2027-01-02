@@ -50,6 +50,12 @@ Recommend one direction. Where delegated, choose and continue.
 
 ## Test an idea before detailing it
 
+For an uncertain choice, [put the cheapest disproof in the rough model](../../../execution/README.md#try-to-disprove-a-design).
+Run `./evaluate_model.py path/to/rough.py --summary` before committing to
+the layout. For visual alternatives, start with `--compare all --first-look`.
+Open the image. What would happen next? Pick a more revealing view and test
+that prediction. Report the observation that kept or changed the decision.
+
 See the [whole object](references/design-decisions.md#whole-object-form-and-handling)
 where it lives. Shape the outside, openings and transitions together in
 one finish. What do you reach for first? For handling changes, inspect

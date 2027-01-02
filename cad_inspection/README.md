@@ -475,6 +475,17 @@ before using colour to explain the joint.
 
 ## Compare before detailing
 
+Start with `./evaluate_model.py path/to/rough.py --compare all --first-look`.
+Open `review_image.path`. The numbered board keeps one scale and hides
+captions, arrows and verdicts. Compare with [real use](../examples/fit/motion.md#before-fitting-the-hand).
+Which part looks heavy or unnecessary? Where would you reach? What
+supports the load when contact changes? Name something hidden that could
+reverse your reading. Choose a section, other side or in-between pose and
+[measure the difference](../execution/README.md#try-to-disprove-a-design).
+Use `view='name'` in the experiment to point to that inspection. Rerun
+without `--first-look` to see the explanation and numbers. Keep the same
+camera and conditions through the revision.
+
 Use `--compare all --summary` for the shaded board and interactive review.
 Or select only the useful scenes with `--compare flat --compare standing`.
 This runs the same factories and checks as `--inspect`. It skips individual
