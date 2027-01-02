@@ -10,7 +10,7 @@
       "variant": "flex",
       "model": "squirrel_lookout_flex",
       "owner": "squirrel_lookout_flex",
-      "inputs": "0141598f5d6c4d664ae6759b82928792533921d1364c4e91e3300d3060d2bec3"
+      "inputs": "cc15559c9fad41d3a5774be7463249a01534c83b762c750b2ad17c4aa2c385be"
     },
     "focused": false,
     "directives": [],
@@ -366,7 +366,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "0141598f5d6c4d664ae6759b82928792533921d1364c4e91e3300d3060d2bec3"
+          "inputs": "cc15559c9fad41d3a5774be7463249a01534c83b762c750b2ad17c4aa2c385be"
         }
       },
       {
@@ -384,7 +384,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "0141598f5d6c4d664ae6759b82928792533921d1364c4e91e3300d3060d2bec3"
+          "inputs": "cc15559c9fad41d3a5774be7463249a01534c83b762c750b2ad17c4aa2c385be"
         }
       },
       {
@@ -402,7 +402,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "0141598f5d6c4d664ae6759b82928792533921d1364c4e91e3300d3060d2bec3"
+          "inputs": "cc15559c9fad41d3a5774be7463249a01534c83b762c750b2ad17c4aa2c385be"
         }
       },
       {
@@ -420,7 +420,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "0141598f5d6c4d664ae6759b82928792533921d1364c4e91e3300d3060d2bec3"
+          "inputs": "cc15559c9fad41d3a5774be7463249a01534c83b762c750b2ad17c4aa2c385be"
         }
       },
       {
@@ -438,7 +438,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "0141598f5d6c4d664ae6759b82928792533921d1364c4e91e3300d3060d2bec3"
+          "inputs": "cc15559c9fad41d3a5774be7463249a01534c83b762c750b2ad17c4aa2c385be"
         },
         "observations": [
           {
@@ -714,7 +714,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "0141598f5d6c4d664ae6759b82928792533921d1364c4e91e3300d3060d2bec3"
+          "inputs": "cc15559c9fad41d3a5774be7463249a01534c83b762c750b2ad17c4aa2c385be"
         }
       },
       {
@@ -732,7 +732,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "0141598f5d6c4d664ae6759b82928792533921d1364c4e91e3300d3060d2bec3"
+          "inputs": "cc15559c9fad41d3a5774be7463249a01534c83b762c750b2ad17c4aa2c385be"
         }
       },
       {
@@ -750,7 +750,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "0141598f5d6c4d664ae6759b82928792533921d1364c4e91e3300d3060d2bec3"
+          "inputs": "cc15559c9fad41d3a5774be7463249a01534c83b762c750b2ad17c4aa2c385be"
         }
       },
       {
@@ -768,7 +768,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "0141598f5d6c4d664ae6759b82928792533921d1364c4e91e3300d3060d2bec3"
+          "inputs": "cc15559c9fad41d3a5774be7463249a01534c83b762c750b2ad17c4aa2c385be"
         }
       },
       {
@@ -786,7 +786,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "0141598f5d6c4d664ae6759b82928792533921d1364c4e91e3300d3060d2bec3"
+          "inputs": "cc15559c9fad41d3a5774be7463249a01534c83b762c750b2ad17c4aa2c385be"
         },
         "observations": [
           {
@@ -882,7 +882,7 @@
           "variant": "flex",
           "model": "squirrel_lookout_flex",
           "owner": "squirrel_lookout_flex",
-          "inputs": "0141598f5d6c4d664ae6759b82928792533921d1364c4e91e3300d3060d2bec3"
+          "inputs": "cc15559c9fad41d3a5774be7463249a01534c83b762c750b2ad17c4aa2c385be"
         }
       }
     ],
