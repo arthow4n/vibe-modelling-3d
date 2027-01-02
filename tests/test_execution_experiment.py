@@ -9,7 +9,7 @@ import sys
 import pytest
 
 from execution.experiment import Control, Experiment, Limit, Span
-from execution.identity import digest
+from execution.identity import digest, fingerprint
 from product_verification import CalculationInconclusive, Status
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -103,6 +103,48 @@ def test_missing_bad_calibration_and_invalid_solve_are_not_design_failures():
             replace(spec, measure=lambda d, **kw: {'height': bad}).run()
 
 
+def test_control_between_samples_is_compared_and_must_fail_for_the_right_reason():
+    def measure(d, x):
+        return {'gap': (x-.25)**2 + .05*d['lift'], 'height': d['lift']}
+
+    working = Control('Runs free', Status.PASS, {'lift': 0}, {'x': 0})
+    broken = Control('Catches', Status.FAIL, {'lift': 0}, {'x': .25}, criterion='gap')
+    spec = replace(fixture(), mode='simulation', measure=measure, design={'lift': (0, 1)},
+                   limits={'gap': Limit('mm', minimum=.04), 'height': Limit('mm', maximum=1)},
+                   vary={'x': Span(0, 1)}, nominal={'x': 0}, confirm=({'x': .9},),
+                   objective='height', controls=(working, broken))
+    result = spec.run()
+    assert result['choice'] == {'lift': 1}
+    assert [r['status'] for r in result['samples'] if r['at'] == broken.at] == ['FAIL', 'PASS']
+    for wrong in ({'height': 2}, {'height': 2, 'gap': 1}):
+        invalid = replace(spec, measure=lambda d, x: wrong if x == .25 and not d['lift'] else measure(d, x))
+        refused = invalid.run()
+        assert refused['calibration'] == 'inconclusive' and refused['choice'] is None
+    separate = replace(spec, controls=(working, replace(broken, at={'x': -.1}, expected=Status.PASS,
+                                                       criterion=None))).run()
+    assert all(r['at']['x'] >= 0 for r in separate['samples'])
+
+
+def test_instrument_types_cannot_wrap_to_a_passing_margin():
+    import numpy as np
+
+    for value in (np.uint8(0), np.int8(-127)):
+        study = replace(fixture(), measure=lambda d, **at: {'gap': value},
+                        limits={'gap': Limit('items', minimum=4)}).run()
+        assert study['choice'] is None and study['counterexample']['margins']['gap'] == int(value)-4
+    with pytest.raises(ValueError, match='finite'):
+        Limit('N', maximum=1e308).margin(-1e308)
+
+
+def test_discrete_conditions_can_be_reserved():
+    reserved = {'x': 1, 'loaded': True}
+    spec = replace(fixture(), vary={'x': (-1, 0, 1), 'loaded': (False, True)}, confirm=(reserved,))
+    result = spec.run()
+    assert all(r['at'] != reserved for r in result['samples'])
+    assert result['conditions'] == 5 and result['choice'] == {'raise_mm': 1}
+    assert [r['at'] for r in result['confirmation']] == [reserved]*3
+
+
 def test_unsampled_between_agreeing_outcomes_and_failed_confirmation():
     def trough(design, x):
         return {'gap': (x + .5)**2}
@@ -113,10 +155,51 @@ def test_unsampled_between_agreeing_outcomes_and_failed_confirmation():
     assert result['alternatives'][0]['status'] == 'PASS'
     assert result['try_next'] == {'x': -.5}
     assert spec.run(probe=result['try_next'])['counterexample']['status'] == 'FAIL'
+    pin = Control('Reproduced intermediate miss', Status.FAIL, {}, result['try_next'])
+    assert replace(spec, controls=(pin,)).run()['choice'] is None
     result = replace(spec, confirm=(result['try_next'],)).run()
     assert result['choice'] is None and result['confirmation'][0]['status'] == 'FAIL'
     with pytest.raises(ValueError):
         spec.run(probe={'x': True})
+
+
+def test_recorded_measurements_need_the_actual_observation():
+    measured = {0: .6, 1: .8, 2: .4}
+    study = replace(fixture(), mode='measurement', design={}, vary={'x': Span(0, 2)},
+                    nominal={'x': 0}, confirm=({'x': .7},), limits={'gap': Limit('mm', minimum=.4)},
+                    measure=lambda _, x: {'gap': measured.get(x)})
+    missing = study.run()
+    assert missing['choice'] is None and missing['confirmation'][0]['status'] == 'UNKNOWN'
+    measured[.7] = .3
+    assert study.run()['confirmation'][0]['status'] == 'FAIL'
+    measured[.7] = .5
+    assert study.run()['confirmation'][0]['status'] == 'PASS'
+
+
+def test_neutral_board_drops_annotations_and_uses_the_same_scale(monkeypatch):
+    import cadquery as cq
+    from cad_inspection import Arrow, Camera, Inspection, View, review
+    from cad_inspection.render import prepare
+    from cad_inspection.shading import panel_scales
+
+    shape = cq.Workplane().box(3, 4, 5)
+    arrow = Arrow((0, 0, 0), (1, 0, 0), 'Try here')
+    item = Inspection(shape, View(Camera.named('top'), annotations=(arrow,)), 'A cue', 'The answer')
+    captured = []
+
+    def shade(meshes, views):
+        captured.extend(views)
+        return b'png', None
+
+    monkeypatch.setattr(review, '_shading', shade)
+    result = review.build(Path('fixture.py'), shape, [], [{'name': 'reply'}],
+                          {'reply': (item, prepare(item), None)}, first_look=True)
+    assert result == (None, b'png', {})
+    assert captured[0]['title'] == '01' and not captured[0]['arrows'] and not captured[0]['hits']
+    assert captured[0]['neutral']
+    scales = panel_scales([captured[0], dict(captured[0], frame=True)],
+                          [(None, (80, 60, 10)), (None, (10, 10, 10))], 600, 400)
+    assert scales[0] == scales[1]
 
 
 def run(*args, expected=0):
@@ -143,10 +226,15 @@ def test_ordinary_entry_point_countercheck_renaming_and_history(tmp_path, monkey
         assert check['experiment']['choice'] is None
         assert len(check['experiment']['samples']) == 3
         assert check['decision']['state'] == 'open'
+        assert '--probe' not in check['decision']['command']
+        if command == 'reproduce':
+            assert 'Control' in check['decision']['next']
     history = run('-m', 'execution.history', '--model', source)
     assert [r['source_sha256'] for r in history] == [digest(source)]*3
-    assert history[0]['exploration']['counterexample']['at'] == history[1]['exploration']['probe']
-    assert history[-1]['exploration']['observations'] == check['experiment']['samples']
+    first, replay, last = (r['exploration'] for r in history)
+    assert first['counterexample_sha256'] == replay['probe_sha256']
+    assert last['probe_sha256'] == first['try_next_sha256'] == fingerprint(check['experiment']['probe'])
+    assert 'probe' not in last and 'observations' not in last and 'choice' not in first
 
     renamed = source.rename(tmp_path/'final.py')
     renamed.write_text("import json\nexperiment = json.load(open('answer.json'))\n")
@@ -161,12 +249,37 @@ def test_ordinary_entry_point_countercheck_renaming_and_history(tmp_path, monkey
     assert missing['ok'] and missing['experiment']['choice'] is None
 
 
+def test_history_does_not_save_free_text_and_incomplete_rows_are_not_reused(tmp_path, monkeypatch):
+    from evaluate_model import _experiment_summary, _measure, _record_experiment
+
+    def observe(d, x):
+        if x == 'confidential setting':
+            raise CalculationInconclusive('confidential reason')
+        return {'height': 5}
+
+    monkeypatch.setenv('ENGINEERING_DATA', str(tmp_path))
+    spec = replace(fixture(), vary={'x': ('confidential setting', 'other')}, nominal=None,
+                   measure=observe, confirm=())
+    report = dict(ok=True, file_path='rough.py', source_sha256='example', timings_seconds={},
+                  reuse={'identity': 'current'},
+                  decision={'run_id': 'example', 'state': 'open'})
+    cache = {}
+    for x in spec.vary['x']:
+        _measure(spec, report, pytest.fail, {'x': x}, cache)
+        assert not cache
+        _record_experiment(report)
+        assert 'confidential' not in (tmp_path/'runs/example.json').read_text()
+    assert _experiment_summary(spec.run())['first_incomplete']['reason'] == 'confidential reason'
+
+
 def test_no_form_for_a_spacer_and_no_promotion_from_an_image(tmp_path, monkeypatch):
     monkeypatch.setenv('ENGINEERING_DATA', str(tmp_path/'data'))
     path = tmp_path/'rough.py'
     plain = "import cadquery as cq\nresult = cq.Workplane().circle(6).circle(2.6).extrude(6)\n"
     path.write_text(plain)
     assert 'decision' not in evaluate(path)
+    path.write_text(plain + 'result = [result, result.translate((20,0,0))]\n')
+    assert '--first-look' in evaluate(path)['decision']['command']
     path.write_text(plain + """from cad_inspection import Camera, Inspection, PoseSeries, View
 def at(x):
     return Inspection(result.translate((x,0,0)), View(Camera.named('top')), 'The secret answer')
@@ -181,6 +294,9 @@ inspections = {'travel': PoseSeries(at, 'x', 'mm', (0., 1.))}
     assert image.name == '01.png' and digest(image) == board['review_image']['sha256']
     assert board['decision']['opened'] == 'unknown'
     assert not list(tmp_path.rglob('*.html'))
+    path.write_text(path.read_text() + "inspections['broken'] = lambda: 1/0\n")
+    failed = evaluate(path, '--first-look', '--compare', 'all', expected=1)
+    assert failed['errors'] and 'inspections' not in failed and 'secret' not in json.dumps(failed)
     recipe = example()
     path.write_text(path.read_text() + recipe.replace("mode='calculation'", "mode='calculation', view='travel'"))
     assert evaluate(path)['experiment']['choice'] is None

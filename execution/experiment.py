@@ -47,7 +47,12 @@ class Limit:
             raise ValueError('Give one finite minimum or maximum and its units')
 
     def margin(self, value):
-        return value-self.minimum if self.minimum is not None else self.maximum-value
+        # A small unsigned instrument count can wrap before conversion.
+        margin = (float(value) - float(self.minimum) if self.minimum is not None
+                  else float(self.maximum) - float(value))
+        if not isfinite(margin):
+            raise ValueError('The signed margin must be finite')
+        return margin
 
 
 @dataclass(frozen=True)
@@ -56,6 +61,7 @@ class Control:
     expected: Status
     design: dict
     at: dict
+    criterion: str | None = None
 
 
 def _grid(axes):
@@ -78,7 +84,7 @@ def _point(mapping, axes, *, reference=False):
         if isinstance(axis, Span):
             valid = _number(x) and (reference or axis.low <= x <= axis.high)
         else:
-            valid = any((_number(x) and _number(y) or type(x) is type(y))
+            valid = any((_number(x) and _number(y) or type(x) is type(y) and isinstance(x, (str, bool)))
                         and (reference or x == y) for y in axis)
         if not valid:
             raise ValueError(f'{k}={x!r} outside the declared range or wrong type')
@@ -140,11 +146,19 @@ class Experiment:
         rng = Random(self.seed)
         extra = [tuple(rng.uniform(a.low, a.high) if isinstance(a, Span) else rng.choice(a)
                        for a in self.vary.values()) for _ in range(self.extra)]
-        conditions = list(dict.fromkeys([origin, *settings, *extra]))
         confirm = [_point(p, self.vary) for p in self.confirm]
         references = [(_point(c.design, self.design, reference=True),
                        _point(c.at, self.vary, reference=True)) for c in self.controls]
-        known = set(conditions) | {p for _, p in references}
+        # A known failure inside the domain must challenge every alternative.
+        # Calibration can also use references outside the working range.
+        cases = [p for _, p in references if all(
+            (a.low <= x <= a.high if isinstance(a, Span) else x in a)
+            for x, a in zip(p, self.vary.values()))]
+        discrete = not any(isinstance(a, Span) for a in self.vary.values())
+        if discrete:
+            settings = [p for p in settings if p not in confirm]
+        conditions = list(dict.fromkeys([origin, *settings, *extra, *cases]))
+        known = set(conditions)
         if known.intersection(confirm) or len(set(confirm)) != len(confirm):
             raise ValueError('Confirmation needs previously untested conditions')
         if probe is not None:
@@ -175,7 +189,7 @@ class Experiment:
                     if not _number(value):
                         raise ValueError(f'{name} must be a finite number or None')
                     readings[name] = float(value)
-                    margins[name] = float(limit.margin(value))
+                    margins[name] = limit.margin(value)
             failed = [k for k, v in margins.items() if v < 0]
             missing = [k for k in self.limits if k not in margins]
             status = Status.FAIL if failed else Status.UNKNOWN if missing else Status.PASS
@@ -186,9 +200,13 @@ class Experiment:
         for c, (d, p) in zip(self.controls, references):
             if not c.source.strip() or c.expected not in (Status.PASS, Status.FAIL):
                 raise ValueError('Give the control source and expected outcome')
+            if c.criterion is not None and (c.criterion not in self.limits or c.expected != Status.FAIL):
+                raise ValueError('Name a measured criterion for a failure control')
             row = test(d, p)
-            controls.append(dict(source=c.source, expected=c.expected, measured=row,
-                                 agrees=bool(row and row['status'] == c.expected)))
+            agrees = bool(row and row['status'] == c.expected and not row['missing']
+                          and (c.criterion is None or c.criterion in row['failed']))
+            controls.append(dict(source=c.source, expected=c.expected, criterion=c.criterion,
+                                 measured=row, agrees=agrees))
         disputed = any(not c['agrees'] for c in controls)
         unsupported = self.mode == 'simulation' and not any(c['expected'] == Status.PASS for c in controls)
         rows = {d: {} for d in designs}
@@ -203,6 +221,8 @@ class Experiment:
         batch(conditions)
         for _ in range(self.refine if probe is None else 0):
             additions = _between(rows, origin, tuple(self.vary.values())) - set(conditions)
+            if discrete:
+                additions.difference_update(confirm)
             if not additions:
                 break
             if additions.intersection(confirm):
@@ -242,6 +262,8 @@ class Experiment:
         elif self.nominal is not None and origin not in covered and probe is None:
             reasons.append('The named nominal condition was excluded.')
         if probe is not None:
+            if any(r['status'] == Status.FAIL for group in rows.values() for r in group.values()):
+                reasons.append('Keep the failing setting as a Control in the model and rerun the comparison.')
             reasons.append('Focused measurement only. Compare the full set before choosing.')
         elif self.objective:
             if not confirm:

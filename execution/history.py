@@ -65,8 +65,9 @@ def main(argv=None):
     p.add_argument('--compare',nargs=2,metavar=('RUN_A','RUN_B'))
     args = p.parse_args(argv)
     if args.model:
-        model = str(args.model.resolve())
-        rows = [r for r in iter_records() if r.get('source') == model and 'exploration' in r]
+        from .identity import fingerprint
+        model = fingerprint(str(args.model.resolve()))
+        rows = [r for r in iter_records() if r.get('model_sha256') == model and 'exploration' in r]
         rows.sort(key=lambda r: r.get('start_unix_ns', 0))
         keys = ('start_unix_ns', 'run_id', 'source_sha256', 'revision', 'status', 'exploration')
         print(json.dumps([{k: r.get(k) for k in keys} for r in rows[-args.last:]], indent=2))

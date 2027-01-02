@@ -264,7 +264,7 @@ def evaluate_request(args, cache=None, progress=None):
                 from collections.abc import Mapping
                 actions = ([name for name, item in inspections.items() if isinstance(item, PoseSeries)]
                            if isinstance(inspections, Mapping) else [])
-                if actions or isinstance(subject, cq.Assembly) and sum(1 for _ in subject) > 1:
+                if actions or len(shown) > 1 or isinstance(shape, cq.Compound) and len(shape.Solids()) > 1:
                     report['untested'] = dict(actions=actions)
             artifact_identity=None
             if reused:artifact_identity=cache.get('artifact_identity')
@@ -349,10 +349,7 @@ def evaluate_request(args, cache=None, progress=None):
                                    if args.get('first_look') else target.with_suffix('.png'))
                         atomic_bytes(picture, image)
                         report['review_image'] = dict(ok=True, path=str(picture), sha256=digest(picture))
-                    if args.get('first_look'):
-                        for k in ('assembly', 'inspections', 'available_inspections'):
-                            report.pop(k, None)
-                    else:
+                    if not args.get('first_look'):
                         atomic_bytes(target, contents)
                         report['review'] = dict(ok=True, path=str(target), **details)
                 except Exception as exc:
@@ -361,6 +358,9 @@ def evaluate_request(args, cache=None, progress=None):
         except Exception as exc:
             error("build", exc)
         finally:
+            if args.get('first_look'):
+                for k in ('assembly', 'inspections', 'available_inspections'):
+                    report.pop(k, None)
             os.chdir(previous_cwd)
             sys.path[:]=previous_path
     if report["errors"] and log.getvalue():
@@ -384,7 +384,7 @@ def _measure(experiment, report, error, probe, cache):
                 json.dumps(study, allow_nan=False)
                 report['experiment'] = study
                 if (cache is not None and study['calibration'] != 'inconclusive'
-                        and study['samples'] and all(row['status'] in ('PASS', 'FAIL')
+                        and study['samples'] and all(row['status'] in ('PASS', 'FAIL') and not row['missing']
                             for row in (*study['samples'], *study['confirmation']))):
                     cache.update(measured=key, study=study)
     except Exception as exc:
@@ -423,9 +423,7 @@ def _next_experiment(report, args, source, run_id):
             command.append('--review')
     elif study:
         view = study['view']
-        if args.probe is not None:
-            command.extend(['--probe', json.dumps(args.probe)])
-        elif 'counterexample' in study:
+        if 'counterexample' in study:
             bad = study['counterexample']
             decision['reproduce'] = shlex.join([*command, '--probe', json.dumps(bad['at'])])
         if 'try_next' in study:
@@ -461,7 +459,8 @@ def _next_experiment(report, args, source, run_id):
 
 
 def _record_experiment(report):
-    """Link the decisive observations in the existing bounded local history."""
+    """Link explicit reports without retaining parameter values or tool output."""
+    from collections import Counter
     from execution.identity import fingerprint
     from execution.telemetry import write_record
     decision = report.get('decision')
@@ -473,10 +472,13 @@ def _record_experiment(report):
     if study := report.get('experiment'):
         history.update(question_sha256=fingerprint(study['question']), samples_sha256=fingerprint(study),
                        conditions=study['conditions'], calibration=study['calibration'],
-                       choice=study['choice'], probe=study['probe'], counterexample=study.get('counterexample'))
-        if study['probe'] is not None:
-            history['observations'] = study['samples']
-    write_record(decision['run_id'], dict(exploration=history, source=report['file_path'],
+                       counts=dict(Counter(r['status'] for r in study['samples'])))
+        for key in ('choice', 'probe', 'try_next'):
+            if study.get(key) is not None:
+                history[key+'_sha256'] = fingerprint(study[key])
+        if 'counterexample' in study:
+            history['counterexample_sha256'] = fingerprint(study['counterexample']['at'])
+    write_record(decision['run_id'], dict(exploration=history, model_sha256=fingerprint(report['file_path']),
                                           source_sha256=report['source_sha256']))
 
 
@@ -912,6 +914,33 @@ def add_slice_review(report, model, args):
     report.setdefault("timings_seconds", {})["slice"] = time.monotonic() - before
 
 
+def _experiment_summary(study):
+    """Keep the matched contrast visible without printing every held-out reading."""
+    from collections import Counter
+
+    compact = {k: v for k, v in study.items() if k not in ('samples', 'confirmation', 'controls')}
+    if study['probe'] is not None:
+        compact['samples'] = study['samples']
+    else:
+        issue = next((r for r in study['samples'] if r.get('missing') or r.get('reason')), None)
+        if issue:
+            compact['first_incomplete'] = issue
+    if study['controls']:
+        compact['controls'] = [dict(source=c['source'], expected=c['expected'], criterion=c['criterion'], agrees=True)
+                               if c['agrees'] else c for c in study['controls']]
+    if study['confirmation']:
+        compact['alternatives'] = []
+        for option in study['alternatives']:
+            held = [r for r in study['confirmation'] if r['design'] == option['design']]
+            row = dict(option, confirmation=dict(Counter(r['status'] for r in held)))
+            if option['status'] == 'PASS':
+                issue = next((r for r in held if r['status'] != 'PASS'), None)
+                if issue:
+                    row['first_confirmation_issue'] = issue
+            compact['alternatives'].append(row)
+    return compact
+
+
 def emit_report(report, args):
     """Retain native evidence and optionally shorten console output, without rerunning stages."""
     if args.report:
@@ -960,8 +989,7 @@ def emit_report(report, args):
                    "inspections", "inspection_sheet", "available_inspections", "review", "review_image",
                    "timings_seconds", "versions", "diagnostics", "reuse", "decision") if key in report}
         if 'experiment' in report:
-            output['experiment'] = {k: v for k, v in report['experiment'].items()
-                                    if k != 'samples' or args.probe is not None}
+            output['experiment'] = _experiment_summary(report['experiment'])
         if 'inspections' in report:
             # Long comparisons can have dozens of ordinary motion samples.
             # Keep every check and error, plus the chosen stills in chat.

@@ -321,6 +321,13 @@ def test_print_claim_checks_staged_evidence_and_offered_files(family):
         assert result.returncode != 0 and message in result.stderr, result.stderr
 
     rejected('acceptance.json')
+    # A real, successful exploration cannot be relabelled as evidence for
+    # a renamed replacement. No variant or affirmative claim is inferred.
+    exploration = run(sys.executable, ROOT / 'evaluate_model.py',
+                      ROOT / 'examples/experiments/level.py', '--summary').stdout
+    assert json.loads(exploration)['experiment']['choice']
+    receipt.write_text(exploration)
+    rejected('schema_version')
     passed = run(sys.executable, family / 'verification.py', *ARGS).stdout
     assert json.loads(passed)['acceptance'] == dict(claim='print', decision='PASS', reasons=[])
     paired = subprocess.run([sys.executable, family / 'verification.py', *BOTH], cwd=repo,
