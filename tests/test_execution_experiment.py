@@ -179,6 +179,7 @@ def test_recorded_measurements_need_the_actual_observation():
 def test_neutral_board_drops_annotations_and_uses_the_same_scale(monkeypatch):
     import cadquery as cq
     from cad_inspection import Arrow, Camera, Inspection, View, review
+    from cad_inspection.first_look import board
     from cad_inspection.render import prepare
     from cad_inspection.shading import panel_scales
 
@@ -192,14 +193,37 @@ def test_neutral_board_drops_annotations_and_uses_the_same_scale(monkeypatch):
         return b'png', None
 
     monkeypatch.setattr(review, '_shading', shade)
-    result = review.build(Path('fixture.py'), shape, [], [{'name': 'reply'}],
-                          {'reply': (item, prepare(item), None)}, first_look=True)
-    assert result == (None, b'png', {})
-    assert captured[0]['title'] == '01' and not captured[0]['arrows'] and not captured[0]['hits']
+    result = board(shape, [], [{'name': 'reply'}], {'reply': (item, prepare(item), None)})
+    assert result == b'png'
+    assert captured[0]['title'] == '01' and 'arrows' not in captured[0] and 'hits' not in captured[0]
     assert captured[0]['neutral']
     scales = panel_scales([captured[0], dict(captured[0], frame=True)],
                           [(None, (80, 60, 10)), (None, (10, 10, 10))], 600, 400)
     assert scales[0] == scales[1]
+
+
+def test_neutral_assembly_samples_the_path_without_selecting_the_failure(monkeypatch):
+    import cadquery as cq
+    from assembly_geometry import Configuration, Join, Move, PairRequirement
+    from cad_inspection import AssemblyStep, Camera, View, assembly_inspections, review
+    from cad_inspection.first_look import board
+    from cad_inspection.render import prepare
+
+    shape = cq.Workplane().box(1, 1, 1)
+    kit = cq.Assembly(name='kit').add(shape, name='peg').add(shape.translate((-3, 0, 0)), name='ear')
+    step = AssemblyStep(Join('peg', 'ear', [Move((12, 0, 0), 8)]),
+                        View(Camera.named('top')), 'The answer', 'Move the peg')
+    check = assembly_inspections(Configuration.explicit(kit, name='ready'), {'fit': step},
+                                 title='Example', assumptions='Rigid',
+                                 requirement=PairRequirement('No overlap', max_overlap_mm3=0))['fit']()
+    poses = check.answer.poses
+    assert check.answer.status == 'failed' and poses[len(poses)//2].status == 'passed'
+    captured = []
+    monkeypatch.setattr(review, '_shading', lambda _, panels: (captured.extend(panels) or b'png', None))
+    board(kit, [], [{'name': 'fit'}], {'fit': (check.inspection, prepare(check.inspection), check)})
+    assert len(captured) == 3 and all('hits' not in p for p in captured)
+    moved, = [p for p in captured[1]['parts'] if 'placement' in p]
+    assert moved['placement'] == poses[len(poses)//2].delta
 
 
 def run(*args, expected=0):

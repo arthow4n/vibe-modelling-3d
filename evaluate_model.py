@@ -340,10 +340,14 @@ def evaluate_request(args, cache=None, progress=None):
             if args.get('review') and not report['errors']:
                 before = time.monotonic()
                 try:
-                    from cad_inspection.review import build
                     target = Path(args['output_dir']) / f'{path.stem}_review.html'
-                    contents, image, details = build(path, subject, shown, report.get('inspections', ()), retained,
-                                                     first_look=args.get('first_look', False))
+                    scenes = report.get('inspections', ())
+                    if args.get('first_look'):
+                        from cad_inspection.first_look import board
+                        image = board(subject, shown, scenes, retained)
+                    else:
+                        from cad_inspection.review import build
+                        contents, image, details = build(path, subject, shown, scenes, retained)
                     if image:
                         picture = (target.parent / (path.stem+'_first') / '01.png'
                                    if args.get('first_look') else target.with_suffix('.png'))

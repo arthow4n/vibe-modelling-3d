@@ -228,7 +228,7 @@ def _walkthroughs(scenes):
     return routes
 
 
-def build(source, subject, shown, inspections, retained, *, first_look=False):
+def build(source, subject, shown, inspections, retained):
     """Make a self-contained HTML file. Drawings stay at the exact inspected pose."""
     meshes, indices, scenes = [], {}, []
 
@@ -311,14 +311,6 @@ def build(source, subject, shown, inspections, retained, *, first_look=False):
                            parts=components(_result_parts(subject, shown))))
         views = [dict(title=view.title(), axes=axes(Camera.named(view)), parts=scenes[0]['parts'])
                  for view in ('isometric', 'top', 'front', 'right')]
-    if first_look:
-        # Preserve sequence framing, strip the explanation and result overlays.
-        neutral = [dict(v, title=f'{i:02}', arrows=[], hits=[], neutral=True)
-                   for i, v in enumerate(views, 1)]
-        image, warning = _shading(meshes, neutral)
-        if not image:
-            raise RuntimeError(warning)
-        return None, image, {}
     image, warning = _shading(meshes, views)
     data = dict(source=source.name, scenes=scenes, meshes=meshes)
     for scene in scenes:
